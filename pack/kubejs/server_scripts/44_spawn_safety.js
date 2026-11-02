@@ -5,6 +5,8 @@ var LDSpawnSafety = (() => {
   var cfg = JsonIO.read('kubejs/config/liandong_spawn_safety.json');
   var MobEffectInstance = Java.loadClass('net.minecraft.world.effect.MobEffectInstance');
   var MobEffects = Java.loadClass('net.minecraft.world.effect.MobEffects');
+  // 只在当前运行期记连死；重生换玩家对象，仍按 UUID 续上，不写玩家存档。
+  var chains = {};
 
   function protectedAt(level, x, z) {
     if (String(level.dimension) !== 'minecraft:overworld') return false;
@@ -19,15 +21,27 @@ var LDSpawnSafety = (() => {
     if (protectedAt(e.level, e.entity.x, e.entity.z)) e.cancel();
   }
 
-  function respawned(p) {
+  function died(p) {
     if (!cfg.enabled) return;
-    // 直接加效果，不走 effect 命令：命令按名字/UUID 找人，刚重生的新玩家对象可能还查不到。
-    p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, Number(cfg.respawn_resistance_seconds) * 20,
-      Number(cfg.respawn_resistance_amplifier), false, true));
-    p.setStatusMessage(Text.green(cfg.respawn_message));
+    var key = String(p.uuid), now = Date.now(), prev = chains[key];
+    var n = prev && now - prev.at <= Number(cfg.chain_window_seconds) * 1000 ? prev.n : 0;
+    chains[key] = {n: n + 1, at: now};
   }
 
-  return {cfg: cfg, protectedAt: protectedAt, checkSpawn: checkSpawn, respawned: respawned};
+  function respawned(p) {
+    if (!cfg.enabled) return;
+    var chain = chains[String(p.uuid)];
+    var extended = chain && chain.n >= Number(cfg.chain_start);
+    var seconds = extended ? cfg.chain_resistance_seconds : cfg.respawn_resistance_seconds;
+    var message = extended ? String(cfg.chain_message).replace(/%n/g, String(chain.n)) : cfg.respawn_message;
+    // 直接加效果，不走 effect 命令：命令按名字/UUID 找人，刚重生的新玩家对象可能还查不到。
+    p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, Number(seconds) * 20,
+      Number(cfg.respawn_resistance_amplifier), false, true));
+    p.setStatusMessage(Text.green(message));
+  }
+
+  return {cfg: cfg, chains: chains, protectedAt: protectedAt, checkSpawn: checkSpawn, died: died, respawned: respawned};
 })();
 EntityEvents.checkSpawn(e => LDSpawnSafety.checkSpawn(e));
 PlayerEvents.respawned(e => LDSpawnSafety.respawned(e.player));
+EntityEvents.death('minecraft:player', e => LDSpawnSafety.died(e.entity));
