@@ -17,6 +17,7 @@
       "next": null
     }
   },
+  "first": "cmd:deepseek/deepseek-v4.1-flash:high",
   "review": {
     "codex": ["cmd:deepseek/deepseek-v4-pro:high", "cmd:zai-org/glm-5.3:high"],
     "cmd": ["codex:gpt-6.1-sol:high", "codex:gpt-6.1-terra:medium"]

@@ -284,7 +284,7 @@ def 进行中的轮不算成功():
 
 
 @case
-def 只有写任务才给写权限():
+def 权限放开写入靠沙箱限制():
     d = setup(["fake:w.sh:good"], ["fake:w.sh:good"])
     m = module(d)
     seen = []
@@ -292,7 +292,9 @@ def 只有写任务才给写权限():
                                   "TimeoutExpired": subprocess.TimeoutExpired, "DEVNULL": subprocess.DEVNULL})
     m.call("cmd:x:high", "p", d, False, 5)
     m.call("cmd:x:high", "p", d, True, 5)
-    assert "--yolo" in seen[0] and "--yolo" not in seen[1], seen
+    assert "--yolo" in seen[0] and "--yolo" in seen[1], seen  # 复核也要能跑工具，否则中途收尾
+    assert m.sandbox_profile(d, True).count("allow file-write") == 1
+    assert "allow file-write" not in m.sandbox_profile(d, False)
 
 
 @case

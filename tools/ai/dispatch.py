@@ -196,9 +196,7 @@ def call(engine, prompt, tree, readonly, timeout):
         os.close(fd)
         args = ["sandbox-exec", "-f", sb, "node", CMD, "-p", prompt, "--model", model, "--effort", effort,
                 "--trust", "--skip-onboarding", "--no-auto-update", "--tools-all", "--max-turns", "80",
-                "--output-format", "json"]
-        if not readonly:  # -p 模式没有确认弹窗，不给就只能读；写入范围由 sandbox-exec 限在工作区
-            args.append("--yolo")
+                "--output-format", "json", "--yolo"]  # -p 模式没有确认弹窗，不给会在第一个受限工具处提前收尾；写入范围由 sandbox-exec 限定
         env = clean_env()
     try:
         r = subprocess.run(args, cwd=tree, env=env, stdin=subprocess.DEVNULL, capture_output=True,
@@ -429,8 +427,13 @@ def run_task(t, q):
         done = settle(t, q, kind, feedback)
         if done is not None:
             return done
+    # 最便宜的模型先试一轮：做成就省钱，失败带着反馈走原角色链，不占升档。
+    first = cfg.get("first")
+    if first and not held and not t.get("first_done") and role != "文书" and not cooled(first):
+        t["first_done"] = True
+        role = "首发"
     while role:
-        spec = cfg["roles"][role]
+        spec = {"chain": [first], "next": t["role"]} if role == "首发" else cfg["roles"][role]
         moved = False
         for engine in spec["chain"]:
             if cooled(engine) or (t.get("net") and engine.startswith("codex:")):
@@ -453,7 +456,7 @@ def run_task(t, q):
                 continue
             moved = True
             break  # 做不下去才升级
-        if not moved and not feedback:
+        if not moved and not feedback and role != "首发":
             t.pop("current", None)
             t.update(status="等额度", note=f"{role}额度已用完，冷却后自动重试")
             save_queue(q)
