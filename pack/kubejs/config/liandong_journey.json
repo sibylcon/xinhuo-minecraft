@@ -2081,6 +2081,46 @@
       "stage": 2,
       "xp": 38,
       "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_0",
+      "name": "探访档0险地",
+      "source": "exploration",
+      "stage": 0,
+      "xp": 25,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_1",
+      "name": "探访档1险地",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 35,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_2",
+      "name": "探访档2险地",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 50,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_3",
+      "name": "探访档3险地",
+      "source": "exploration",
+      "stage": 3,
+      "xp": 70,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_4",
+      "name": "探访档4险地",
+      "source": "exploration",
+      "stage": 4,
+      "xp": 100,
+      "direction": "exploration"
     }
   ]
 }
