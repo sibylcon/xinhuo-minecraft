@@ -65,9 +65,9 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         var seen = {}, valid = true;
         ids.forEach(id => { valid = valid && !seen[id] && Reg.ITEM.containsKey(RL.parse(id)); seen[id] = true; });
         checks['饰品清单无重复且物品全部注册'] = valid && ids.length >= 50;
-        checks['五档门槛和累计数值正确'] = tiers.length === 5 && JSON.stringify(tiers.map(t => t.count)) === '[5,10,20,35,50]' &&
-          JSON.stringify(tiers.map(t => t.add)) === '[2,1,4,2,4]' &&
-          tiers.map(t => t.attr).join(',') === ['minecraft:generic.max_health', 'minecraft:generic.attack_damage',
+        checks['五档门槛和累计数值正确'] = tiers.length === 5 && JSON.stringify(tiers.map(t => Number(t.count))) === '[5,10,20,35,50]' &&
+          JSON.stringify(tiers.map(t => Number(t.add))) === '[2,1,4,2,4]' &&
+          tiers.map(t => String(t.attr)).join(',') === ['minecraft:generic.max_health', 'minecraft:generic.attack_damage',
             'minecraft:generic.max_health', 'minecraft:generic.armor', 'minecraft:generic.max_health'].join(',');
         checks['属性均在真实注册表'] = tiers.every(t => Reg.ATTRIBUTE.getHolder(RL.parse(t.attr)).isPresent());
         notes['配置'] = {items: ids.length, tiers: tiers};
