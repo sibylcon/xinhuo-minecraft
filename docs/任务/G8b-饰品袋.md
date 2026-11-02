@@ -66,3 +66,10 @@
 - 当前工作区的目标断言已使用 `Number(t.count)`、`Number(t.add)` 和 `String(t.attr)`，与本轮指定修法一致；无需重复改动 `tools/scenarios/g8b.js`，未动 pack、STATUS 或任务板。
 - 本次 `node --check tools/scenarios/g8b.js`、`git diff --check` 通过，仅达到静态语法与差异格式检查；唯一失败是否消除仍未验证。
 - 已补写 `tools/reports/ai/G8b/结果.md`。按指令未运行数据检查或场景，交调度器运行 `datacheck.py` 和 `scenario.py g8b`。
+
+### 11-02 16:34 校验退回定点修复（Codex）
+
+- 只读核对总监指定的 `6-校验.log` 与 `6-场景.json`：仍为 30 项通过、唯一门槛断言失败；证据中五档门槛、加成、属性 ID 均与预期一致。上一轮仅转换字段类型不足以解决问题。
+- 仅修改 `tools/scenarios/g8b.js` 的该断言：移除数组 `JSON.stringify(...)` 和属性拼串比较，改为检查档数并逐档比较数值及属性 ID，保留 `Number(...)` / `String(...)` 转换。仍核对全部 5 档、15 个字段及顺序，未改 pack 或其他场景逻辑。序列化格式差异是推测，具体 KubeJS 运行时原因未验证。
+- 自检：`node --check tools/scenarios/g8b.js` 通过；在 Node 内提取实际断言运行 20 例，原值、包装值与数字字符串通过，逐个篡改 15 个字段及增减档数均正确判失败；禁用测试上下文的 `JSON.stringify` 后仍通过。以上仅是局部静态与 Node 逻辑证据，不代表 KubeJS 场景通过。
+- 未运行 `datacheck.py` 或 `scenario.py g8b`，未起服、未连接服务器、未提交，STATUS 和任务板未改。ERROR/异常签名未作任务外处理。结果记录已更新，交调度器重跑验证。
