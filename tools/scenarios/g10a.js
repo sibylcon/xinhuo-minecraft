@@ -14,37 +14,38 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       var Click = Java.loadClass('net.minecraft.world.inventory.ClickType');
       var Components = Java.loadClass('net.minecraft.core.component.DataComponents');
       var cfg = LDHearth.cfg;
-      function near(a, b) { return Math.abs(Number(a) - Number(b)) < 1e-8; }
-      function fresh(name) {
+      // try 块内的辅助函数显式赋值，避免 Rhino 块级函数声明在调用时仍为 undefined。
+      var near = function (a, b) { return Math.abs(Number(a) - Number(b)) < 1e-8; };
+      var fresh = function (name) {
         var p = LDTest.player(server, name);
         players.push(p);
         p.getInventory().clearContent();
         p.persistentData.remove('ld_hearth');
         return p;
-      }
-      function setLevel(p, n) {
+      };
+      var setLevel = function (p, n) {
         // 仅对夹具玩家补角色经验，不刷新角色系统、不动服务器榜或真实玩家。
         var raw = Number(LDLevel.xp(p)) - Number(p.persistentData.getLong('ld_legacy_xp'));
         p.persistentData.putLong('ld_legacy_xp', Math.max(0, n * Number(LDLevel.cfg.xp_per_level) - raw));
-      }
-      function setBranch(p, key, n) {
+      };
+      var setBranch = function (p, key, n) {
         var root = p.persistentData.getCompound('ld_hearth').copy();
         root.putInt(key, n); p.persistentData.put('ld_hearth', root);
-      }
-      function attribute(p, id) {
+      };
+      var attribute = function (p, id) {
         var h = Reg.ATTRIBUTE.getHolder(RL.parse(id));
         return h.isPresent() ? p.getAttribute(h.get()) : null;
-      }
-      function modifier(p, attr, suffix) {
+      };
+      var modifier = function (p, attr, suffix) {
         var inst = attribute(p, attr);
         return inst ? inst.getModifier(RL.parse('liandong:hearth_' + suffix)) : null;
-      }
-      function lore(stack) {
+      };
+      var lore = function (stack) {
         var value = stack.get(Components.LORE), out = [];
         if (value) value.lines().forEach(function (line) { out.push(String(line.getString())); });
         return out;
-      }
-      function contains(lines, text) { return lines.some(function (line) { return line.indexOf(text) >= 0; }); }
+      };
+      var contains = function (lines, text) { return lines.some(function (line) { return line.indexOf(text) >= 0; }); };
       var sum = 0;
       checks['第一二级花费4和9'] = LDHearth.cost(1) === 4 && LDHearth.cost(2) === 9;
       for (var n = 1; n <= 20; n++) {
