@@ -9,4 +9,13 @@ StartupEvents.registry('item', event => {
   event.create('token_rot').displayName('腐朽讨伐令').texture('minecraft:item/fermented_spider_eye').rarity('rare');
   event.create('token_void').displayName('虚空讨伐令').texture('minecraft:item/ender_eye').rarity('rare');
   event.create('epoch_relic_1').displayName('初纪遗物·烬心').texture('minecraft:item/nether_star').maxStackSize(1);
+  event.create('tinder').displayName('火种').texture('minecraft:item/blaze_powder')
+    .tooltip(Text.translate('item.kubejs.tinder.desc'));
+});
+
+StartupEvents.registry('block', event => {
+  // 本包 KubeJS 的全表面纹理入口是 texture，自动生成 cube_all 模型。
+  event.create('hearth').displayName('心火炉').stoneSoundType().hardness(3.5)
+    .requiresTool(true).lightLevel(0.8).texture('minecraft:block/magma')
+    .tagBlock('minecraft:mineable/pickaxe');
 });

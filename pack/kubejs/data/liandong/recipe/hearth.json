@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["BCB", "SFS", "BBB"],
+  "key": {
+    "B": {"item": "minecraft:polished_blackstone_bricks"},
+    "C": {"item": "create:brass_casing"},
+    "S": {"item": "ars_nouveau:source_gem"},
+    "F": {"item": "minecraft:blast_furnace"}
+  },
+  "result": {"id": "kubejs:hearth", "count": 1}
+}

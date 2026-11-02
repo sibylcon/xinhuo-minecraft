@@ -34,7 +34,7 @@ var LDGui = (() => {
     col_farming: '收藏 · 农耕', col_combat: '收藏 · 战斗', col_fishing: '收藏 · 垂钓',
     col_husbandry: '收藏 · 畜牧', col_points: '收藏点', museum: '典藏',
     museum_food: '典藏 · 料理', museum_fish: '典藏 · 鱼', museum_spell: '典藏 · 法术',
-    museum_relic: '典藏 · 遗物', museum_creature: '典藏 · 生物', epoch: '纪元 · 终极门'
+    museum_relic: '典藏 · 遗物', museum_creature: '典藏 · 生物', epoch: '纪元 · 终极门', hearth: '心火炉'
   };
   function gray(s) { return Text.gray(Text.of(String(s))); }
   function gold(s) { return Text.gold(Text.of(String(s))); }
@@ -947,7 +947,33 @@ var LDGui = (() => {
       st.museumOffset = offset + size; go(gui, st, p, st.page);
     });
   }
-  var PAGES = {main: main, epoch: epoch, profile: profile, skills: skills, orders: orders, shop: shop, shop_sell: shopSell, catalyst: catalyst, travel: travel,
+  function hearth(gui, st, p) {
+    var min = Number(LDHearth.cfg.min_level), missing = Math.max(0, min - Number(LDLevel.level(p)));
+    function percent(n) { return (n * 100).toFixed(2) + '%'; }
+    LDHearth.BRANCHES.forEach(function (key, i) {
+      var b = LDHearth.cfg.branches[key], n = LDHearth.level(p, key), need = LDHearth.cost(n + 1);
+      var lines = [gray('当前 ' + n + ' 级'), green(b.label + ' +' + percent(LDHearth.effect(key, n))),
+        gray('下一级：' + b.label + ' +' + percent(LDHearth.effect(key, n + 1))), yellow('下一级花费：' + need + ' 火种')];
+      var next = null;
+      b.nodes.forEach(function (node) {
+        if (n >= Number(node.level)) lines.push(green('已解锁 ' + node.level + ' 级：' + node.label));
+        else if (!next) next = node;
+      });
+      if (next) lines.push(gray('下一节点 ' + next.level + ' 级：' + next.label + ' · 还差 ' + (Number(next.level) - n) + ' 级'));
+      else lines.push(gray('节点已全部解锁，仍可继续提升主属性'));
+      lines.push(missing > 0 ? red('火候 ' + min + ' 开炉，还差 ' + missing + ' 级') : yellow('点击投料，提升一级'));
+      put(gui, 2 + i, 1, Item.of(b.icon), gold(b.name + ' · 心火'), lines, function () {
+        var reason = LDHearth.invest(p, key), ok = reason === null;
+        var msg = ok ? b.name + ' · 心火升至 ' + LDHearth.level(p, key) + ' 级' : reason;
+        setLast(p, ok, msg);
+        go(gui, st, p, 'hearth');
+        safe('心火提示', function () { p.setStatusMessage(ok ? green(msg) : red(msg)); });
+      });
+    });
+    put(gui, 4, 3, Item.of('kubejs:tinder'), gold('背包火种：' + LDHearth.tinder(p)),
+      [gray('只统计主背包与快捷栏'), gray('每次点击只投一级；五个方向自由投入')]);
+  }
+  var PAGES = {main: main, epoch: epoch, hearth: hearth, profile: profile, skills: skills, orders: orders, shop: shop, shop_sell: shopSell, catalyst: catalyst, travel: travel,
     tools: tools, homes: homes, home_detail: homeDetail, home_confirm: homeConfirm,
     players: players, team: team, claim: claim, bosses: bosses, gates: gates, books: books, calendar: calendar, top: top,
     collections: collections, col_mining: (g, s, p) => collection(g, s, p, 'mining'),
