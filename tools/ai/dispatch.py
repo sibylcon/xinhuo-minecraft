@@ -167,6 +167,18 @@ def clean_env():
     return env
 
 
+def parse_cmd(stdout):
+    """Command Code 的 json 输出：返回 (最终文字, 用量)。解析不了就原样返回，额度报错才认得出。"""
+    for line in reversed(stdout.splitlines()):
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(row, dict) and row.get("type") == "result" and "finalText" in row:
+            return row["finalText"], row.get("usage")
+    return stdout, None
+
+
 def call(engine, prompt, tree, readonly, timeout):
     """返回 (退出码, 标准输出, 全部输出)。"""
     tool, model, effort = engine.split(":", 2)
@@ -183,14 +195,19 @@ def call(engine, prompt, tree, readonly, timeout):
         os.write(fd, sandbox_profile(tree, not readonly).encode())
         os.close(fd)
         args = ["sandbox-exec", "-f", sb, "node", CMD, "-p", prompt, "--model", model, "--effort", effort,
-                "--trust", "--skip-onboarding", "--no-auto-update", "--tools-all", "--max-turns", "80"]
+                "--trust", "--skip-onboarding", "--no-auto-update", "--tools-all", "--max-turns", "80",
+                "--output-format", "json"]
         if not readonly:  # -p 模式没有确认弹窗，不给就只能读；写入范围由 sandbox-exec 限在工作区
             args.append("--yolo")
         env = clean_env()
     try:
         r = subprocess.run(args, cwd=tree, env=env, stdin=subprocess.DEVNULL, capture_output=True,
                            text=True, errors="replace", timeout=timeout)
-        return r.returncode, r.stdout, r.stdout + "\n" + r.stderr
+        if tool != "cmd":
+            return r.returncode, r.stdout, r.stdout + "\n" + r.stderr
+        text, usage = parse_cmd(r.stdout)
+        tail = f"\n[用量] {json.dumps(usage)}" if usage else ""
+        return r.returncode, text, text + "\n" + r.stderr + tail
     except subprocess.TimeoutExpired as e:
         text = e.stdout.decode(errors="ignore") if isinstance(e.stdout, bytes) else (e.stdout or "")
         return 124, text, text + "\n[超时]"
@@ -253,15 +270,21 @@ def verify(t, paths, tree):
     return ""
 
 
+def cool_key(engine):
+    """GOAT 每个模型有自己的月额度，只冷却用完的那个；Plus 共用一个池，整体冷却。"""
+    tool, model = engine.split(":")[:2]
+    return f"{tool}:{model}" if tool == "cmd" else tool
+
+
 def cooled(engine):
     with MU:
-        return load(STATE, {}).get("cooldown", {}).get(engine.split(":")[0], 0) > time.time()
+        return load(STATE, {}).get("cooldown", {}).get(cool_key(engine), 0) > time.time()
 
 
 def set_cooldown(engine, minutes):
     with MU:
         state = load(STATE, {})
-        state.setdefault("cooldown", {})[engine.split(":")[0]] = time.time() + minutes * 60
+        state.setdefault("cooldown", {})[cool_key(engine)] = time.time() + minutes * 60
         save(STATE, state)
 
 
@@ -555,22 +578,93 @@ def cmd_status():
     if left:
         print("额度冷却（分钟）：", left)
     print("\n模型 执行轮数/成功：")
-    for model, (runs, wins) in scoreboard().items():
-        print(f"  {model:<36} {runs}/{wins}")
+    for model, (runs, wins, spent) in scoreboard().items():
+        print(f"  {model:<36} {runs}/{wins}" + (f"  约${spent:.2f}" if spent else ""))
     return 0
 
 
-def scoreboard():
-    cfg = roles()
-    stats = {e.split(":")[1]: [0, 0] for r in cfg.get("roles", {}).values() for e in r["chain"]}
-    for log in REPORTS.glob("*/*-执行.log"):
-        with open(log, encoding="utf-8", errors="replace") as f:
-            head = f.readline().strip().strip("[]").split(":")
+def read_log(log):
+    """日志可能很大：只取第一行的模型和结尾 20KB（用量、复核结论都在结尾）。"""
+    with open(log, "rb") as f:
+        head = f.readline().decode("utf-8", "replace").strip().strip("[]").split(":")
+        f.seek(0, 2)
+        f.seek(max(0, f.tell() - 20000))
+        return head, f.read().decode("utf-8", "replace")
+
+
+def tokens_of(text):
+    m = re.search(r"^\[用量\] (\{.*\})$", text, re.M)
+    if m:
+        return json.loads(m.group(1))
+    m = re.search(r"tokens used\s+([\d,]+)", text)  # Codex 只给总数
+    return {"total": int(m.group(1).replace(",", ""))} if m else None
+
+
+def cost_of(model, usage, cfg):
+    """按官方单价估算美元；走 Plus 的不按量计费，返回 None。"""
+    p = cfg.get("goat", {}).get("prices", {}).get(model)
+    if not p or not usage or "inputTokens" not in usage:
+        return None
+    return (usage["inputTokens"] * p[0] + usage["outputTokens"] * p[1] + usage.get("cacheReadTokens", 0) * p[2]) / 1e6
+
+
+def round_times():
+    """(任务, 轮次) → 分钟，来自事件流水。"""
+    marks = {}
+    for line in EVENTS.read_text("utf-8", "replace").splitlines() if EVENTS.exists() else []:
+        m = re.match(r"(\d\d-\d\d \d\d:\d\d) (\S+) 第(\d+)轮(开始|结果)", line)
+        if m:
+            marks.setdefault((m[2], int(m[3])), {})[m[4]] = time.mktime(time.strptime("2026-" + m[1], "%Y-%m-%d %H:%M"))
+    return {k: int((v["结果"] - v["开始"]) / 60) for k, v in marks.items() if len(v) == 2}
+
+
+def rounds(t, cfg=None, times=None):
+    """一张任务每轮的明细，面板和战绩都用它。"""
+    cfg = cfg or roles()
+    times = round_times() if times is None else times
+    logdir, out = REPORTS / t["id"], []
+    logs = sorted(logdir.glob("*-执行.log"), key=lambda p: int(p.name.split("-")[0])) if logdir.exists() else []
+    last = int(logs[-1].name.split("-")[0]) if logs else 0
+    for log in logs:
+        n = int(log.name.split("-")[0])
+        head, text = read_log(log)
         if len(head) < 2:
             continue
-        s = stats.setdefault(head[1], [0, 0])
-        s[0] += 1
-        s[1] += not log.with_name(log.name.replace("执行.log", "问题.md")).exists()
+        problem = logdir / f"{n}-问题.md"
+        status = t.get("status", "待办")
+        state = "没过" if problem.exists() else {"完成": "通过", "进行中": "进行中", "等复核": "等复核",
+                                                  "等合并": "等合并"}.get(status, "中断") if n == last else "中断"
+        usage = tokens_of(text)
+        row = {"n": n, "model": head[1], "tool": head[0], "state": state, "time": time.strftime("%m-%d %H:%M", time.localtime(log.stat().st_mtime)),
+               "at": log.stat().st_mtime, "minutes": times.get((t["id"], n)), "usage": usage, "cost": cost_of(head[1], usage, cfg),
+               "reason": problem.read_text("utf-8", "replace")[:6000] if problem.exists() else ""}
+        revlog = logdir / f"{n}-复核.log"
+        if revlog.exists():
+            rev, tail = read_log(revlog)
+            verdict = re.findall(r"结论：(通过|退回)", tail)
+            rev_usage = tokens_of(tail)
+            if len(rev) >= 2:
+                row.update(reviewer=rev[1], verdict=verdict[-1] if verdict else "未给结论", review_usage=rev_usage,
+                           review_cost=cost_of(rev[1], rev_usage, cfg))
+        out.append(row)
+    return out
+
+
+def scoreboard():
+    """模型 → [执行轮数, 成功, 花费估算]。进行中和被打断的轮不算成功。"""
+    cfg = roles()
+    groups = [r["chain"] for r in cfg.get("roles", {}).values()]
+    groups += [[v] if isinstance(v, str) else v for v in cfg.get("review", {}).values()]
+    stats = {e.split(":")[1]: [0, 0, 0.0] for g in groups for e in g}
+    times = round_times()
+    for t in queue()["tasks"]:
+        for r in rounds(t, cfg, times):
+            s = stats.setdefault(r["model"], [0, 0, 0.0])
+            s[0] += 1
+            s[1] += r["state"] == "通过"
+            s[2] += r["cost"] or 0
+            if r.get("review_cost"):
+                stats.setdefault(r["reviewer"], [0, 0, 0.0])[2] += r["review_cost"]
     return stats
 
 

@@ -248,6 +248,42 @@ def module(d):
 
 
 @case
+def 额度只冷却用完的模型():
+    d = setup(["fake:w.sh:good"], ["fake:w.sh:good"])
+    m = module(d)
+    assert m.cool_key("cmd:a:high") == "cmd:a" and m.cool_key("codex:a:high") == "codex"
+    m.set_cooldown("cmd:a:high", 60)
+    assert m.cooled("cmd:a:high") and not m.cooled("cmd:b:high")
+
+
+@case
+def 解析用量和最终文字():
+    d = setup(["fake:w.sh:good"], ["fake:w.sh:good"])
+    m = module(d)
+    row = json.dumps({"type": "result", "finalText": "结论：通过", "usage": {"inputTokens": 1000000, "outputTokens": 0}})
+    text, usage = m.parse_cmd('{"type":"event"}\n' + row)
+    assert text == "结论：通过" and usage["inputTokens"] == 1000000
+    assert m.parse_cmd("usage limit reached") == ("usage limit reached", None)
+    assert m.tokens_of("x\n[用量] " + json.dumps(usage) + "\n") == usage
+    assert m.tokens_of("tokens used\n82,776\n") == {"total": 82776}
+    assert m.cost_of("p", usage, {"goat": {"prices": {"p": [2, 10, 0.1, 20]}}}) == 2
+
+
+@case
+def 进行中的轮不算成功():
+    d = setup(["fake:w.sh:good"], ["fake:w.sh:good"])
+    m = module(d)
+    logdir = m.REPORTS / "T1"
+    logdir.mkdir(parents=True)
+    (logdir / "1-执行.log").write_text("[cmd:甲:high]\n", "utf-8")
+    (logdir / "1-问题.md").write_text("复核退回：错", "utf-8")
+    (logdir / "2-执行.log").write_text("[cmd:乙:high]\n", "utf-8")
+    t = {"id": "T1", "status": "进行中"}
+    assert [r["state"] for r in m.rounds(t)] == ["没过", "进行中"]
+    assert m.rounds({"id": "T1", "status": "完成"})[1]["state"] == "通过"
+
+
+@case
 def 只有写任务才给写权限():
     d = setup(["fake:w.sh:good"], ["fake:w.sh:good"])
     m = module(d)
