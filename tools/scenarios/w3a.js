@@ -75,6 +75,15 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         return lines;
       };
 
+      // 只核档位表已加载，不滚表；档1/2含探路图池，定位耗时由F25处理。
+      [0, 1, 2].forEach(function(tier) {
+        run('档' + tier + '奖励表加载', function() {
+          var id = 'liandong:tier/tier_' + tier;
+          var table = server.reloadableRegistries().getLootTable(RK.create(Registries.LOOT_TABLE, RL.parse(id)));
+          checks['档' + tier + '奖励表原生加载'] = table !== LootTable.EMPTY;
+        });
+      });
+
       ['ore', 'log', 'crop', 'mob', 'chest_0', 'chest_1', 'chest_2'].forEach(function(name) {
         run(name + '滚表', function() {
           var id = 'liandong:discover/' + name;
@@ -215,7 +224,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         checks['无实体破坏不触发发现奖励'] = rewards === 0;
         notes['无实体破坏'] = {成功破坏: destroyed, 掉落数量: drops, 发现奖励数量: rewards};
       });
-      notes['边界'] = '仅验证W3a发现表、组件、说明和两条挖矿掉落路径；法术施放、门波次、机器运转及长期体验未验证。g7b由调度器另跑。';
+      notes['边界'] = '仅滚W3a的7张discover表并验证组件、说明和两条挖矿掉落路径；tier_0/1/2仅核不为LootTable.EMPTY，不滚表。g7b已从W3v校验移除，探路图定位由F25处理；法术施放、门波次、机器运转及长期体验未验证。';
     } catch (err) { error = String(err); }
     finally {
       try {
