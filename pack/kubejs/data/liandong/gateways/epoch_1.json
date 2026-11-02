@@ -1,0 +1,116 @@
+{
+  "type": "gateways:normal",
+  "size": "large",
+  "color": "#B030FF",
+  "waves": [
+    {
+      "max_wave_time": 6000,
+      "setup_time": 200,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "cataclysm:ancient_remnant",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "max_wave_time": 6000,
+      "setup_time": 200,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "cataclysm:maledictus",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "max_wave_time": 6000,
+      "setup_time": 200,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "cataclysm:ignis",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "kubejs:epoch_relic_1",
+        "count": 1,
+        "components": {
+          "minecraft:lore": [
+            {
+              "translate": "item.kubejs.epoch_relic_1.desc",
+              "italic": false
+            }
+          ],
+          "curios:attribute_modifiers": {
+            "modifiers": [
+              {
+                "type": "minecraft:generic.max_health",
+                "id": "liandong:epoch_relic_1_health",
+                "amount": -0.2,
+                "operation": "add_multiplied_total",
+                "slot": "epoch_relic"
+              },
+              {
+                "type": "minecraft:generic.attack_damage",
+                "id": "liandong:epoch_relic_1_attack",
+                "amount": 0.2,
+                "operation": "add_multiplied_total",
+                "slot": "epoch_relic"
+              },
+              {
+                "type": "irons_spellbooks:spell_power",
+                "id": "liandong:epoch_relic_1_spell",
+                "amount": 0.2,
+                "operation": "add_multiplied_total",
+                "slot": "epoch_relic"
+              },
+              {
+                "type": "minecraft:generic.movement_speed",
+                "id": "liandong:epoch_relic_1_speed",
+                "amount": 0.1,
+                "operation": "add_multiplied_base",
+                "slot": "epoch_relic"
+              }
+            ],
+            "show_in_tooltip": true
+          }
+        }
+      }
+    },
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "apotheosis:gem_dust",
+        "count": 16
+      }
+    },
+    {
+      "type": "gateways:experience",
+      "experience": 4000,
+      "orb_size": 100
+    }
+  ],
+  "rules": {
+    "lives": 3,
+    "requires_nearby_player": true,
+    "leash_range": 64,
+    "spacing": 48
+  },
+  "failures": [
+    {
+      "type": "gateways:mob_effect",
+      "effect": "minecraft:slowness",
+      "duration": 600,
+      "amplifier": 0
+    }
+  ]
+}

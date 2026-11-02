@@ -295,5 +295,7 @@
  "liandong.bone_1": "骸骨讨伐 Ⅰ",
  "liandong.bone_2": "骸骨讨伐 Ⅱ",
  "liandong.void_1": "末影讨伐 Ⅰ",
- "liandong.void_2": "末影讨伐 Ⅱ"
+ "liandong.void_2": "末影讨伐 Ⅱ",
+ "liandong.epoch_1": "初纪·终极门",
+ "item.kubejs.epoch_relic_1.desc": "改打法：更脆，也更狠。一次只生效一件。"
 }

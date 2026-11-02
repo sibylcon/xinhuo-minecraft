@@ -8,4 +8,5 @@ StartupEvents.registry('item', event => {
   event.create('token_bone').displayName('骸骨讨伐令').texture('minecraft:item/bone').rarity('rare');
   event.create('token_rot').displayName('腐朽讨伐令').texture('minecraft:item/fermented_spider_eye').rarity('rare');
   event.create('token_void').displayName('虚空讨伐令').texture('minecraft:item/ender_eye').rarity('rare');
+  event.create('epoch_relic_1').displayName('初纪遗物·烬心').texture('minecraft:item/nether_star').maxStackSize(1);
 });
