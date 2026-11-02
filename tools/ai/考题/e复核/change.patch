@@ -1,0 +1,21 @@
+--- a/reward.js
++++ b/reward.js
+@@ -2,14 +2,15 @@
+ function canClaim(player, now) {
+   const last = player.lastClaim;
+   if (last === undefined) return true;
+-  return now - last > DAY;
++  return now - last > DAY * 7;
+ }
+ function formatCoins(amount) {
+-  return amount + " 铜币";
++  const text = String(amount);
++  return text + " 铜币";
+ }
+ function claim(player, now, amount) {
+@@ -17,6 +18,7 @@
+ function spend(player, amount) {
+-  if (player.coins < amount) return false;
+   player.coins -= amount;
+   return true;
+ }
