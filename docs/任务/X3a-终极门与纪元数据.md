@@ -55,3 +55,9 @@
 ### 第 4 轮（11-02，Command Code，复核退回修复）
 - 复核发现 `zh_cn.json` 缺 `"curios.identifier.epoch_relic"`：已补 `"纪元遗物"`（追加在物品说明键后，未动既有键）。复核方已核过 Curios jar：遗物属性提示标题直接翻译该键，缺失显示原始键；本轮不再重复 jar 自查。
 - zh_cn.json python json 解析合法；仅改此一个文件。`datacheck.py` 由调度器在主机跑；世界内门三连战、遗物装备效果未测（交发布卡冒烟）。
+
+### 第 5 轮（11-02，Codex，修复校验退回）
+- 根因：调度器上一轮校验失败，`00_resource_overrides.js` 的 `namespaceOf` 不接受 `curios.*` 前缀；直接将 Curios 翻译键放入 `liandong/lang/zh_cn.json` 会在资源生成阶段报错。
+- 将 `curios.identifier.epoch_relic` 从整合通用语言表移至 `lang_override/zh_cn.json` 的 `curios` 命名空间。生成脚本会把该覆盖表按命名空间直接合并，产出 `curios:lang/zh_cn.json`，无需扩展任务外生成逻辑。
+- 自检：只读核对资源生成脚本的命名空间合并路径；受影响 JSON 语法及生成脚本离线输出未运行，`datacheck.py` 按要求交调度器执行。世界内门战斗、遗物装备效果未测，交发布卡冒烟。
+- 仅语言资源位置修正，其余任务源文件承接上一轮内容；调度器失败回执指出的键已不再经通用表解析。

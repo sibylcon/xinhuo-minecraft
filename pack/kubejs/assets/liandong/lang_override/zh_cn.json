@@ -2031,5 +2031,8 @@
     "liandong.gates.clear_boss_remnant.desc": "击败首领门·远古遗骸的全部敌人，领到通关奖励。",
     "liandong.gates.clear_boss_frostmaw.title": "通关·首领门·霜颚",
     "liandong.gates.clear_boss_frostmaw.desc": "击败首领门·霜颚的全部敌人，领到通关奖励。"
+  },
+  "curios": {
+    "curios.identifier.epoch_relic": "纪元遗物"
   }
 }
