@@ -934,7 +934,7 @@ class Check:
         kinds = collections.get('collections') or []
         col_coins = sum(r.get('coins', 0) for r in rewards) * len(kinds)
         fee_total = sum(f for f in fees if cents(f))
-        rows = [('淬炼满冲 +1→+' + str(quench.get('max_level')), fee_total)]
+        rows = [('淬炼全成功最低手续费 +1→+' + str(quench.get('max_level')) + '（非期望，失败掉级另计）', fee_total)]
         for key, label in (('reset_cost', '重置一项技能'), ('study_cost', '研习一点技能')):
             if cents(econ.get(key)): rows.append((label, econ[key]))
         for g in buys.values():
@@ -1179,7 +1179,7 @@ def main():
     print(f"⑥ 数值总账：{counts['达标']} 项达标 / {counts['已知偏差']} 项已知偏差；未记录 {counts['未记录偏差']} 项、过期 {counts['过期记录']} 项")
     flow = report['钱流水账']
     if flow:
-        print('⑦ 钱流水账：订单每人日限额 %d 铜；收购全服当日软上限 %d 铜；淬炼满冲 %d 铜 → tools/reports/economy/flow.md'
+        print('⑦ 钱流水账：订单每人日限额 %d 铜；收购全服当日软上限 %d 铜；淬炼全成功最低手续费 %d 铜 → tools/reports/economy/flow.md'
               % (flow['订单个人日限额'], flow['收购全服当日软上限'], flow['满冲手续费']))
     for row in report['材料锁']:
         print('  ' + row['材料'] + ' → ' + ' → '.join(row['来源'] or ['未找到自然来源']))
