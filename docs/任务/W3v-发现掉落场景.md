@@ -36,4 +36,11 @@
 - 静态自检：`node --check tools/scenarios/w3a.js` 通过；7 表＋4 修改器 JSON 解析、表类型/单池/rolls、修改器引用及方块掉落玩家条件检查通过；`git -c core.fsmonitor=false diff --check` 通过。
 - 证据等级：当前仅「静」。`python3 tools/scripts/scenario.py w3a`、`python3 tools/scripts/scenario.py g7b` 按用户要求留给调度器主机运行，均未运行；「对」级、g7b 回归及运行时新报错未验证。不改 STATUS、任务板或全局夹具，不连服务器、不提交。
 
+11-02 22:57，Codex 首轮校验返修：
+- 主机证据：`/Users/tirn/Documents/minecraft/tools/reports/ai/W3v/1-场景.json`、`1-校验.log`；首轮 40 项通过、6 项失败。卷轴、门珍珠、原生玩家挖矿、无实体破坏均已通过；仅修滚表白名单和精华说明断言，其余检查保留。
+- 3 项精华断言误用了 `stack.has(LORE)`。原版 jar 的 `DataComponents.COMMON_ITEM_COMPONENTS` 默认设置 `LORE = ItemLore.EMPTY`，首轮说明行检查也已通过。因此改为说明行数为 0，检查名改「奥术精华无lore文字」，不删物品默认组件、不改掉落数据。
+- 3 项箱子白名单失败的额外物品均仅为 `touhou_little_maid:power_point`。女仆 jar 的 `data/touhou_little_maid/loot_modifiers/chest_power_point.json` 按 `minecraft:chest` 类型注入 P 点，属于现成模组行为。7 表抽样改用 `getRandomItemsRaw(LootContext, Consumer)`，保持种子 1–300；此原生接口仍执行本表池及组件函数，只把子表断言与全局追加分开。完整全局掉落链继续由原生玩家挖矿断言覆盖，不扩大白名单、不改全局修改器或公用夹具。
+- 新写法已核原版 jar 的方法签名/字节码，`Consumer` 写法沿用 `_lib.js` 的现有接口适配。返修代码 **未运行**；`node --check tools/scenarios/w3a.js`、`git -c core.fsmonitor=false diff --check` 通过。按首轮证据与表源逐表核实：三个箱子额外产物只含 P 点，三个精华对应表原说明行检查均通过。
+- 已通过部分有首轮「对」级证据；整卡仍待调度器重跑 `w3a`、`g7b`。首轮记录 32 种 ERROR/异常签名，缺基线差集，是否新增未验证；不处理范围外模组错误。本轮不起服、不提交，不改 STATUS 或任务板。
+
 ## 验收记录

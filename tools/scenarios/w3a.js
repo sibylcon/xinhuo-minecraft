@@ -1,5 +1,5 @@
 // PHASES: run
-// W3v：W3a 发现掉落。仅由调度器在隔离临时世界运行；本轮沙箱未运行。
+// W3v：W3a 发现掉落。仅由调度器在隔离临时世界运行；返修后待主机复跑。
 ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
   .then(e.commands.argument('phase', Java.loadClass('com.mojang.brigadier.arguments.StringArgumentType').word())
   .requires(s => s.hasPermission(2)).executes(ctx => {
@@ -30,6 +30,8 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       var JsonOps = Java.loadClass('com.mojang.serialization.JsonOps');
       var Parser = Java.loadClass('com.google.gson.JsonParser');
       var Optional = Java.loadClass('java.util.Optional');
+      var List = Java.loadClass('java.util.ArrayList');
+      var Consumer = Java.loadClass('java.util.function.Consumer');
       var Spells = Java.loadClass('io.redspace.ironsspellbooks.api.spells.ISpellContainer');
       var SpellComponents = Java.loadClass('io.redspace.ironsspellbooks.registries.ComponentRegistry');
       var Gates = Java.loadClass('dev.shadowsoffire.gateways.GatewayObjects');
@@ -82,8 +84,14 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           var totals = {}, spellIds = {}, gates = {}, loreSeen = {};
           var nonempty = true, known = true, spellsOK = true, gatesOK = true, loreOK = true, essenceOK = true;
           var scrolls = 0, pearls = 0, essences = 0;
+          var items = new List();
+          var rawCollector = new Consumer({accept: function(stack) { items.add(stack); }});
           for (var roll = 1; roll <= 300; roll++) {
-            var items = table.getRandomItems(params, roll), it = items.iterator(), count = 0;
+            // 原生子表产物单独核白名单；getRandomItems 会再执行女仆等模组的全局追加。
+            // 全局掉落链由下方原生玩家挖矿验证。Raw 仍执行本表各池和组件函数。
+            items.clear();
+            table.getRandomItemsRaw(new Context(params).withOptionalRandomSeed(roll).create(Optional.empty()), rawCollector);
+            var it = items.iterator(), count = 0;
             while (it.hasNext()) {
               var stack = it.next();
               if (stack.isEmpty()) continue;
@@ -97,7 +105,8 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
               } else if (lines.length !== 0) loreOK = false;
               if (itemId === 'irons_spellbooks:arcane_essence') {
                 essences += n;
-                if (stack.has(Components.LORE)) essenceOK = false;
+                // COMMON_ITEM_COMPONENTS 默认含 ItemLore.EMPTY；无说明应核行数。
+                if (lines.length !== 0) essenceOK = false;
               }
               if (itemId === 'irons_spellbooks:scroll') {
                 scrolls += n;
@@ -125,7 +134,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           if (expected[name].indexOf('irons_spellbooks:scroll') >= 0)
             checks[name + '卷轴均带有效法术'] = scrolls > 0 && spellsOK;
           if (expected[name].indexOf('irons_spellbooks:arcane_essence') >= 0)
-            checks[name + '奥术精华无lore组件'] = essences > 0 && essenceOK;
+            checks[name + '奥术精华无lore文字'] = essences > 0 && essenceOK;
           if (name === 'chest_1' || name === 'chest_2')
             checks[name + '三种门珍珠组件有效且门已加载'] = pearls > 0 && gatesOK && gateIds.every(gateId => Number(gates[gateId] || 0) > 0);
           else checks[name + '不出门珍珠'] = pearls === 0;
