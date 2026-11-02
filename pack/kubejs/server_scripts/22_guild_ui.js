@@ -26,7 +26,7 @@ var LDGui = (() => {
   };
   var ELEVATED = {crafting: true, stonecutter: true, anvil: true, smithing: true};
   var TITLES = {
-    main: '联动菜单', profile: '我的档案', skills: '技能', orders: '订单', shop: '系统商店 · 买', shop_sell: '系统商店 · 卖', catalyst: '首领催化物',
+    main: '联动菜单', profile: '我的档案', skills: '技能', orders: '委托', shop: '系统商店 · 买', shop_sell: '系统商店 · 卖', catalyst: '首领催化物',
     travel: '传送', homes: '我的家', home_detail: '家与远行点', home_confirm: '确认覆盖', tools: '随身工具',
     players: '在线玩家', team: '队伍', claim: '领地',
     bosses: '首领录', gates: '讨伐门', books: '指南书', calendar: '日历', top: '排行榜',
@@ -356,7 +356,7 @@ var LDGui = (() => {
     nav(gui, st, p, 'bosses', 3, 1, 'minecraft:wither_skeleton_skull', '首领录',
       [gray(bosses.some(function (b) { return b.count === null; }) ? '暂时读不到' :
         '已击败 ' + bosses.filter(function (b) { return b.count > 0; }).length + '/' + cfg.bosses.length)]);
-    nav(gui, st, p, 'orders', 5, 1, 'minecraft:wheat', '订单', [gray('今日 ' + r.orders + '/' + LDShop.cfg.daily_orders + ' 单')]);
+    nav(gui, st, p, 'orders', 5, 1, 'minecraft:wheat', '委托', [gray('今日 ' + r.orders + '/' + LDShop.cfg.daily_orders + ' 单')]);
     nav(gui, st, p, 'shop', 6, 1, 'minecraft:emerald', '系统商店',
       [gray('买基础材料 · 卖杂物'), gray(featuredLine())]);
     commandButton(gui, st, p, 7, 1, 'lightmanscurrency:terminal', '玩家市场', 'market',
@@ -441,15 +441,17 @@ var LDGui = (() => {
     put(gui, 4, 2, Item.of('minecraft:experience_bottle'), gold('技能平均 Lv.' + skillAverage(rows)), [gray('升级奖励自动生效，不用加点')]);
   }
   function orders(gui, st, p) {
-    var r = rec(p);
-    Object.keys(LDShop.cfg.orders).forEach(function (k, i) {
+    var r = rec(p), daily = LDShop.todayOrders(p);
+    daily.forEach(function (k, i) {
       var o = LDShop.cfg.orders[k], xy = grid(i), used = r.used[k] || 0;
-      var full = r.orders >= LDShop.cfg.daily_orders || r.earned + o.pay > LDShop.cfg.daily_copper || used >= 2;
+      var full = r.orders >= LDShop.cfg.daily_orders || r.earned + o.pay > LDShop.cfg.daily_copper || used >= 1;
       put(gui, xy[0], xy[1], Item.of(o.item), gold(o.name), [
         gray('交货：' + o.count + ' × ' + o.item_name), yellow('报酬：' + o.pay + ' 铜（' + LDShop.cfg.skill_names[o.skill] + '）'),
-        gray('今日：' + used + ' / 2 单'), full ? red('今日额度已满') : yellow('点击执行')
-      ], function () { act(gui, st, p, function () { return LDShop.transact(p.server, p, 'sell', k); }); });
+        used >= 1 ? green('已交') : gray('未交'), used >= 1 ? gray('这张委托已完成') : full ? red('今日额度已满') : yellow('点击交货')
+      ], full ? null : function () { act(gui, st, p, function () { return LDShop.transact(p.server, p, 'sell', k); }); });
     });
+    if (r.orders >= LDShop.cfg.daily_orders || daily.every(k => (r.used[k] || 0) >= 1))
+      put(gui, 4, 2, Item.of('minecraft:clock'), gold('今日委托已完成'), [gray('北京时间明天零点换新委托')]);
     quotaItem(gui, p, 4, 3);
   }
   function featuredLine() {

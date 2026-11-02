@@ -177,18 +177,28 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       });
       run('订单经验', function() {
         var p = fresh('LDK4Orders'); login(p); p.getInventory().clearContent();
-        p.getInventory().setItem(0, Item.of('minecraft:raw_iron', 32));
+        // X1：同张单只能交一次；寻找同一天两张同系委托，保留「每天每系只奖一次」断言。
+        var date = Java.loadClass('java.time.LocalDate').parse(LDShop.today()), pair = null, orderDate = '';
+        for (var offset = 0; offset < 60 && !pair; offset++) {
+          orderDate = String(date.plusDays(offset));
+          var daily = LDShop.todayOrders(p, orderDate);
+          for (var i = 0; i < daily.length && !pair; i++) for (var j = i + 1; j < daily.length; j++)
+            if (LDShop.cfg.orders[daily[i]].skill === LDShop.cfg.orders[daily[j]].skill) { pair = [daily[i],daily[j]]; break; }
+        }
+        if (!pair) throw Error('60天内未找到两张同系委托');
+        var skill = LDShop.cfg.orders[pair[0]].skill;
+        pair.forEach((key, i) => { var o = LDShop.cfg.orders[key]; p.getInventory().setItem(i, Item.of(o.item, o.count)); });
         var NativeIo = Java.loadClass('net.minecraft.nbt.NbtIo');
         var LevelRes = Java.loadClass('net.minecraft.world.level.storage.LevelResource');
         // 和既有经济场景一样，非在线测试玩家显式保存真实玩家 NBT，交易/落盘核验仍走生产路径。
         var save = pl => NativeIo.writeCompressed(pl.saveWithoutId(new NBT()), String(server.getWorldPath(LevelRes.PLAYER_DATA_DIR)) + '/' + pl.uuid + '.dat');
-        var first = LDShop.transact(server, p, 'sell', 'mineral', null, save), a = xp('mining').getTotal(p);
-        var second = LDShop.transact(server, p, 'sell', 'mineral', null, save), b = xp('mining').getTotal(p);
-        checks['每日首单采矿经验50'] = a === 50 && first.indexOf('采矿经验 +50') >= 0;
+        var first = LDShop.transact(server, p, 'sell', pair[0], orderDate, save), a = xp(skill).getTotal(p);
+        var second = LDShop.transact(server, p, 'sell', pair[1], orderDate, save), b = xp(skill).getTotal(p);
+        checks['每日首单对应技能经验50'] = a === 50 && first.indexOf(LDShop.cfg.skill_names[skill] + '经验 +50') >= 0;
         checks['同日同系第二单不加经验'] = b === a && second.indexOf('经验') < 0;
         var guild = server.getCommands().getDispatcher().getRoot().getChild('guild');
         checks['研习与重置命令已移除'] = guild.getChild('study') === null && guild.getChild('reset') === null;
-        notes['订单'] = {first: first, second: second, xp: [a, b]};
+        notes['订单'] = {first: first, second: second, xp: [a, b], keys: pair, skill: skill, day: orderDate};
       });
       run('升级反馈', function() {
         var p = fresh('LDK4Feedback'); login(p); p.getInventory().clearContent();

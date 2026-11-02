@@ -116,7 +116,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           String(item(g,7,3).id) === 'ars_nouveau:novice_spell_book' && name(g,4,2).indexOf('技能平均') >= 0;
         var mining = name(g,2,3) + '\n' + lore(g,2,3);
         checks['采矿6级显示12%与下级奖励'] = ['Lv.6','挖掘速度 +12%','下一级'].every(s => mining.indexOf(s) >= 0) && mining.indexOf('暂时读不到') < 0;
-        var pages = {skills:'技能',orders:'订单',shop:'系统商店 · 买',shop_sell:'系统商店 · 卖',catalyst:'首领催化物',travel:'传送',players:'在线玩家',team:'队伍',claim:'领地',bosses:'首领录',gates:'讨伐门',books:'指南书',calendar:'日历',top:'排行榜'};
+        var pages = {skills:'技能',orders:'委托',shop:'系统商店 · 买',shop_sell:'系统商店 · 卖',catalyst:'首领催化物',travel:'传送',players:'在线玩家',team:'队伍',claim:'领地',bosses:'首领录',gates:'讨伐门',books:'指南书',calendar:'日历',top:'排行榜'};
         var rendered = [];
         Object.keys(pages).forEach(page => { var a = open(p,page); rendered.push({page:page,title:name(a,4,0),ok:name(a,4,0) === pages[page]}); });
         checks['14子页均能打开且非主页回退'] = rendered.length === 14 && rendered.every(r => r.ok);
@@ -178,8 +178,9 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         var rec = LDShop.getLedger().players[String(seller.uuid)];
         checks['连续收购按现价到账且价格不升'] = balance(seller) === earned && falling && count(seller,flesh.item) === 2 * Number(flesh.count);
         checks['收购不占订单额度'] = rec.orders === 0 && rec.earned === 0;
-        seller.getInventory().setItem(35,Item.of('minecraft:raw_iron',16));
-        tx(seller,'sell','mineral'); rec=LDShop.getLedger().players[String(seller.uuid)];
+        var orderKey = LDShop.todayOrders(seller)[0], order = LDShop.cfg.orders[orderKey];
+        seller.getInventory().setItem(35,Item.of(order.item,order.count));
+        tx(seller,'sell',orderKey); rec=LDShop.getLedger().players[String(seller.uuid)];
         checks['收购后订单仍可成交'] = rec.orders === 1 && rec.earned > 0;
         var date = Java.loadClass('java.time.LocalDate').parse(today).plusDays(1).toString();
         tx(seller,'syssell','flesh',String(date)); rec=LDShop.getLedger().players[String(seller.uuid)];
