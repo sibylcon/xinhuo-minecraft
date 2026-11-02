@@ -51,3 +51,7 @@
   1. `zh_cn.json` 补 `"liandong.epoch_1": "初纪·终极门"`。用 javap 证实（GatewaysToEternity 5.1.0 `GatePearlItem.getName`）：珍珠名 = `Component.translatable("gateways.gate_pearl", 门ID.replace(':','.'))`，实参是可翻译组件，故键名确为 `liandong.epoch_1`。
   2. `epoch_1.json` 遗物奖励 stack 的 `components` 内加 `minecraft:lore`，值为 `{"translate":"item.kubejs.epoch_relic_1.desc","italic":false}`，说明文字有显示入口（1.21.1 原版 lore 组件编码为文本组件列表）。
 - 两文件 python json 解析合法；`datacheck.py` 仍由调度器在主机跑；世界内门三连战、遗物装备效果未测（交发布卡冒烟）。
+
+### 第 4 轮（11-02，Command Code，复核退回修复）
+- 复核发现 `zh_cn.json` 缺 `"curios.identifier.epoch_relic"`：已补 `"纪元遗物"`（追加在物品说明键后，未动既有键）。复核方已核过 Curios jar：遗物属性提示标题直接翻译该键，缺失显示原始键；本轮不再重复 jar 自查。
+- zh_cn.json python json 解析合法；仅改此一个文件。`datacheck.py` 由调度器在主机跑；世界内门三连战、遗物装备效果未测（交发布卡冒烟）。
