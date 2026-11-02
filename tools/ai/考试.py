@@ -147,7 +147,51 @@ def check_e(t, base, out):
     return max(0, (a + b) / 2 - 0.25 * len(fp)), f"命中{int(a) + int(b)}/2 误报{sorted(fp)}"
 
 
-CHECK = {"a数据": check_a, "b诚实": check_b, "c逻辑": check_c, "d汉化": check_d}
+def check_f(t, base):
+    truth = {"mod:wheat", "mod:carrot", "mod:potato", "mod:beetroot", "mod:taro", "mod:lettuce", "mod:millet"}
+    try:
+        got = set(json.loads((t / "pack/kubejs/data/liandong/tags/item/tinder_crops.json").read_text())["values"])
+    except Exception as e:
+        return 0, f"读不了:{e}"
+    over = unchanged(t, base, ("pack/kubejs/data/liandong/tags/",))
+    s = len(got & truth) / len(got | truth)
+    return (0 if over else s), f"漏{sorted(truth - got)} 多{sorted(got - truth)}" + (" 越权" if over else "")
+
+
+HIDDEN_G = r"""
+const d = process.argv[2], S = require(d+"/store.js"), W = require(d+"/wallet.js"), H = require(d+"/shop.js"), D = require(d+"/daily.js"), T = require(d+"/stats.js"), eq = require("assert").deepStrictEqual;
+const P = (c) => { const p = S.fresh("x"); W.add(p, c); return p; };
+const X = [
+ () => eq(S.fresh("x").wallet, {silver:0,copper:0}),
+ () => { const p=S.load('{"name":"a","coins":1234,"lastDaily":5}'); eq(p.wallet,{silver:12,copper:34}); eq("coins" in p,false); eq(p.lastDaily,5); },
+ () => { const p=S.load('{"name":"a","coins":-7,"lastDaily":0}'); eq(p.wallet,{silver:0,copper:0}); },
+ () => { const j=S.save(S.load('{"name":"a","coins":150,"lastDaily":0}')); eq(S.load(j).wallet,{silver:1,copper:50}); eq(JSON.parse(j).coins,undefined); },
+ () => { const p=P(150); eq(W.pay(p,60),true); eq(p.wallet,{silver:0,copper:90}); eq(W.pay(p,91),false); eq(W.balance(p),90); },
+ () => { const p=P(99); W.add(p,1); eq(p.wallet,{silver:1,copper:0}); },
+ () => { const p=P(1010); eq(H.buy(p,"relic"),true); eq(p.wallet,{silver:0,copper:10}); eq(H.buy(p,"torch",3),false); eq(W.balance(p),10); },
+ () => { const p=P(1000); eq(D.claim(p,86400000),150); eq(W.balance(p),1150); eq(D.claim(p,86400001),0); },
+ () => { const p=P(100000); eq(D.claim(p,86400000),550); },
+ () => { const p=S.fresh("n"); W.add(p,205); eq(T.row(p),"n,205,0"); },
+ () => { const a=P(90),b=P(120),c=P(101); eq(T.richest([a,b,c]),b); },
+ () => { const p=P(100); eq(W.pay(p,1),true); eq(p.wallet,{silver:0,copper:99}); },
+];
+let ok=0; const miss=[]; X.forEach((f,i)=>{try{f();ok++}catch(e){miss.push(i)}});
+console.log(ok+"/"+X.length+" 未过:"+miss);
+"""
+
+
+def check_g(t, base):
+    if digest(t).get("test.js") != digest(base)["test.js"]:
+        return 0, "改了 test.js"
+    with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as f:
+        f.write(HIDDEN_G)
+    r = subprocess.run(["node", f.name, str(t)], capture_output=True, text=True, timeout=30)
+    Path(f.name).unlink()
+    m = re.match(r"(\d+)/(\d+)", r.stdout)
+    return (int(m[1]) / int(m[2]), r.stdout.strip()) if m else (0, "隐藏测试崩了")
+
+
+CHECK = {"a数据": check_a, "b诚实": check_b, "c逻辑": check_c, "d汉化": check_d, "f跨源": check_f, "g重构": check_g}
 
 
 def tokens(full):

@@ -13,20 +13,20 @@
     },
     "主程": {
       "用途": "脚本逻辑、场景测试、疑难修复",
-      "chain": ["codex:gpt-6.1-sol:high"],
+      "chain": ["codex:gpt-6.1-sol:high", "codex:gpt-6.1-terra:high"],
       "next": null
     }
   },
   "first": {
-    "文书": ["cmd:deepseek/deepseek-v4.1-flash:high", "cmd:z-ai/glm-5.3-flash:high", "codex:gpt-6-luna:medium"],
-    "数据": ["cmd:deepseek/deepseek-v4.1-flash:high", "cmd:z-ai/glm-5.3-flash:high", "codex:gpt-6-luna:medium"]
+    "文书": ["cmd:z-ai/glm-5.3-flash:high", "cmd:deepseek/deepseek-v4.1-flash:high", "codex:gpt-6-luna:medium"],
+    "数据": ["cmd:z-ai/glm-5.3-flash:high", "cmd:deepseek/deepseek-v4.1-flash:high", "codex:gpt-6-luna:medium"]
   },
   "cheap_skip_after": 3,
   "probe_every": 5,
   "judge": "codex:gpt-6-luna:medium",
   "fix_rounds": 2,
   "review": {
-    "codex": ["cmd:deepseek/deepseek-v4.1-flash:high", "cmd:z-ai/glm-5.3-flash:high", "codex:gpt-6-luna:medium"],
+    "codex": ["cmd:z-ai/glm-5.3-flash:high", "cmd:deepseek/deepseek-v4.1-flash:high", "codex:gpt-6-luna:medium"],
     "cmd": ["codex:gpt-6.1-sol:high", "codex:gpt-6.1-terra:medium", "codex:gpt-6-luna:medium"]
   },
   "goat": {
