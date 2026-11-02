@@ -2,6 +2,7 @@
 // K3-B：原生玩家、真实箱子数据/点击与交易落盘；仅隔离临时世界。
 // T12：菜单重排、真实穿戴与快捷栏、传送合页、讨伐门。
 // T14 火候与四栏排行、T15 活市场、T16 十三门已同步；价格公式本身由 t15 覆盖。
+// G5：七系技能平均位于(4,2)；传送页以「我的家」合并家管理入口。
 ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
   .then(e.commands.argument('phase', Java.loadClass('com.mojang.brigadier.arguments.StringArgumentType').word())
   .requires(s => s.hasPermission(2)).executes(ctx => {
@@ -70,8 +71,8 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         teams.createPartyTeam(o, 'LDK3解析', '', Java.loadClass('dev.ftb.mods.ftblibrary.icon.Color4I').WHITE);
         commands.own.filter(partyOnly).forEach(c => parsed.push(parse(c, ownSource, 'own')));
         notes['命令解析'] = parsed;
-        checks['22条实际按钮命令可执行且来源正确'] = commands.own.length === 14 && commands.elevated.length === 8 &&
-          parsed.length === 22 && parsed.every(r => r.ok) && ownSource.hasPermission(2) === false &&
+        checks['25条实际按钮命令可执行且来源正确'] = commands.own.length === 14 && commands.elevated.length === 11 &&
+          parsed.length === 25 && parsed.every(r => r.ok) && ownSource.hasPermission(2) === false &&
           commands.own.every(c => !/^execute /.test(c)) &&
           commands.elevated.every(c => String(c).indexOf('execute as test-mock-player at test-mock-player run ') === 0);
         var root = dispatcher.getRoot(), guild = root.getChild('guild');
@@ -103,15 +104,16 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         checks['真实点击打开档案'] = name(g,4,0) === '我的档案' && lore(g,4,1).indexOf('足迹') >= 0 && name(g,4,4) === '怎么强化';
         checks['档案足迹四维度可读'] = ['下界','末地','暮色森林','地下花园'].every(s => lore(g,4,1).indexOf(s) >= 0) && lore(g,4,1).indexOf('暂时读不到') < 0;
         click(p,0,5,false); click(p,1,1,false);
-        checks['主页技能入口独立打开技能页'] = name(g,4,0) === '技能' && name(g,4,3).indexOf('技能平均') >= 0 && name(g,4,4) !== '怎么强化';
+        checks['主页技能入口独立打开技能页'] = name(g,4,0) === '技能' && name(g,4,2).indexOf('技能平均') >= 0 && name(g,4,4) !== '怎么强化';
         p.doCloseContainer();
         checks['关闭菜单保留背包'] = invText(p) === before;
         notes['主页'] = rows; notes['主页档案'] = profile; notes['主页日历'] = calendar;
       });
       run('技能与子页', function() {
         API.getCategory(RL.parse('liandong:mining')).get().getExperience().get().setLevel(p,6); LDSkills.apply(p);
-        var g = open(p,'skills'), xs = [1,2,3,5,6,7];
-        checks['技能六系图标与平均等级存在'] = xs.every(x => !item(g,x,3).isEmpty()) && name(g,4,3).indexOf('技能平均') >= 0;
+        var g = open(p,'skills'), xs = [1,2,3,4,5,6,7];
+        checks['技能七系图标与平均等级存在'] = xs.every(x => !item(g,x,3).isEmpty()) &&
+          String(item(g,7,3).id) === 'ars_nouveau:novice_spell_book' && name(g,4,2).indexOf('技能平均') >= 0;
         var mining = name(g,2,3) + '\n' + lore(g,2,3);
         checks['采矿6级显示12%与下级奖励'] = ['Lv.6','挖掘速度 +12%','下一级'].every(s => mining.indexOf(s) >= 0) && mining.indexOf('暂时读不到') < 0;
         var pages = {skills:'技能',orders:'订单',shop:'系统商店 · 买',shop_sell:'系统商店 · 卖',catalyst:'首领催化物',travel:'传送',players:'在线玩家',team:'队伍',claim:'领地',bosses:'首领录',gates:'讨伐门',books:'指南书',calendar:'日历',top:'排行榜'};
@@ -242,7 +244,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       run('传送合页空列表', function() {
         var g=open(p,'travel');
         checks['没有石碑显示空列表及点亮方法'] = name(g,4,3)==='还没有点亮的传送石碑' && lore(g,4,3).indexOf('右键点亮') >= 0;
-        checks['传送页五个操作按钮存在'] = ['回家','把这里设为家','出生点','回到上一个位置','随机远行'].every((s,i) => name(g,2+i,1) === s);
+        checks['传送页四个入口存在且家管理合并'] = [[2,'我的家'],[4,'出生点'],[5,'回到上一个位置'],[6,'随机远行']].every(r => name(g,r[0],1) === r[1]) && item(g,3,1).isEmpty();
       });
       run('传送页实际激活石碑列表', function() {
         // 复用公用完整连接夹具；只核我方列表，不执行模组传送。
@@ -258,7 +260,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         var g = open(onlinePlayer,'travel');
         checks['实际激活石碑出现在操作按钮下方'] = String(item(g,1,2).id) === 'waystones:waystone' &&
           name(g,1,2) === (String(stone.getName().getString()) || '无名石碑') && lore(g,1,2).indexOf('12, 200, 12') >= 0;
-        checks['石碑列表不挤占五个传送操作'] = ['回家','把这里设为家','出生点','回到上一个位置','随机远行'].every((s,i) => name(g,2+i,1) === s);
+        checks['石碑列表不挤占四个传送入口'] = [[2,'我的家'],[4,'出生点'],[5,'回到上一个位置'],[6,'随机远行']].every(r => name(g,r[0],1) === r[1]) && item(g,3,1).isEmpty();
         notes['石碑列表首格'] = {name:name(g,1,2),lore:lore(g,1,2)};
       });
       checks['场景执行完成']=true;
