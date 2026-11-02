@@ -1,5 +1,5 @@
 {
-  "_说明": "角色固定，不做自动判难度。chain 从左到右试，额度耗尽换下一个；失败升到 next。格式 工具:模型:强度。Claude Pro 与总监窗口共用额度，不进调度；需要 Claude 走 GOAT。",
+  "_说明": "角色固定，不做自动判难度。chain 从左到右试，额度耗尽换下一个；失败升到 next。格式 工具:模型:强度。Plus 模型按需分配，gpt-6-astra 消耗太大不用，主程解决不了交 Claude 攻坚；不用 DeepSeek Harness；GOAT 只用 prices 里的两个 Flash，别的 cmd 模型调度器直接拒绝。Claude Pro 与总监窗口共用额度，不进调度。",
   "roles": {
     "文书": {
       "用途": "资料整理、汉化、文档同步、日志归类、只读巡查",
@@ -17,12 +17,16 @@
       "next": null
     }
   },
-  "first": ["cmd:deepseek/deepseek-v4.1-flash:high", "cmd:z-ai/glm-5.3-flash:high", "codex:gpt-6-luna:medium"],
-  "first_roles": ["文书", "数据"],
+  "first": {
+    "文书": ["cmd:deepseek/deepseek-v4.1-flash:high", "cmd:z-ai/glm-5.3-flash:high", "codex:gpt-6-luna:medium"],
+    "数据": ["cmd:deepseek/deepseek-v4.1-flash:high", "cmd:z-ai/glm-5.3-flash:high", "codex:gpt-6-luna:medium"]
+  },
   "cheap_skip_after": 3,
+  "probe_every": 5,
+  "judge": "codex:gpt-6-luna:medium",
   "fix_rounds": 2,
   "review": {
-    "codex": ["dsh:deepseek-flash:high", "cmd:deepseek/deepseek-v4.1-flash:high", "cmd:z-ai/glm-5.3-flash:high", "codex:gpt-6-luna:medium"],
+    "codex": ["cmd:deepseek/deepseek-v4.1-flash:high", "cmd:z-ai/glm-5.3-flash:high", "codex:gpt-6-luna:medium"],
     "cmd": ["codex:gpt-6.1-sol:high", "codex:gpt-6.1-terra:medium", "codex:gpt-6-luna:medium"]
   },
   "goat": {
@@ -31,12 +35,7 @@
     "month": 100,
     "prices": {
       "deepseek/deepseek-v4.1-flash": [0.15, 0.6, 0.003, 100],
-      "z-ai/glm-5.3-flash": [0.15, 0.5, 0.03, 100],
-      "zai-org/glm-5.3": [1.4, 4.4, 0.26, 20],
-      "zai-org/glm-5.2": [1.4, 4.4, 0.26, 70],
-      "deepseek/deepseek-v4-pro": [0.66, 1.98, 0.022, 20],
-      "claude-sonnet-5-5": [2, 10, 0.1, 10],
-      "moonshotai/kimi-k3.1-pro": [2, 10, 0.2, 20]
+      "z-ai/glm-5.3-flash": [0.15, 0.5, 0.03, 100]
     }
   },
   "cooldown_minutes": 60,

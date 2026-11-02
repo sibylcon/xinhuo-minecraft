@@ -23,6 +23,9 @@ case "$1" in
   pass)    echo '看过了'; echo '结论：通过';;
   reject)  echo 'a.md 写错'; echo '结论：退回';;
   mumble)  echo '我觉得还行';;
+  blame)   echo '断言写错了'; echo '归因：夹具';;
+  blamem)  echo '模型没做对'; echo '归因：模型';;
+  outscope) echo '需总监：要改范围外的 x.json'; echo '结论：退回';;
   slow)    sleep 2; f=docs/a.md; case "$R" in *T2) f=docs/b.md;; esac; echo 并行 > $f; printf '完成\n' > "$R/结果.md";;
   crash)   echo 工具坏了 >&2; exit 3;;
   silent)  echo 只说话不干活;;
@@ -46,7 +49,7 @@ def setup(chain_a, chain_b, review="fake:w.sh:pass"):
     (d / "pack/x.txt").write_text("原包\n")
     (d / "docs/b.md").write_text("原b\n")
     (d / "STATUS.md").write_text("- 执行者：无\n")
-    (d / ".gitignore").write_text("/work\n/tools/reports\n/tools/ai/queue.json\n/tools/ai/运行状态.md\n/w.sh\n")
+    (d / ".gitignore").write_text("/work\n/tools/reports\n/tools/ai/queue.json\n/tools/ai/运行状态.md\n/tools/ai/战绩.jsonl\n/tools/ai/经验.md\n/w.sh\n")
     cfg = {"roles": {"低": {"chain": chain_a, "next": "高"}, "高": {"chain": chain_b, "next": None}},
            "review": {"fake": review, "codex": review}, "cooldown_minutes": 60, "timeout_minutes": 1}
     (d / "tools/ai/roles.json").write_text(json.dumps(cfg, ensure_ascii=False))
@@ -271,6 +274,7 @@ def 解析用量和最终文字():
     assert m.tokens_of("x\n[用量] " + json.dumps(usage) + "\n") == usage
     assert m.tokens_of("tokens used\n82,776\n") == {"total": 82776}
     assert m.cost_of("p", usage, {"goat": {"prices": {"p": [2, 10, 0.1, 20]}}}) == 2
+    assert m.cost_of("p", {"inputTokens": 1000000, "outputTokens": 0, "cacheReadTokens": 1000000}, {"goat": {"prices": {"p": [2, 10, 0.1, 20]}}}) == 0.1
 
 
 @case
@@ -288,21 +292,15 @@ def 进行中的轮不算成功():
 
 
 @case
-def 解析Harness事件流():
-    d = setup(["fake:w.sh:good"], ["fake:w.sh:good"])
-    m = module(d)
-    out = '{"type":"status","usage":{"inputTokens":3,"outputTokens":1}}\n{"type":"status","usage":{"inputTokens":2,"outputTokens":1}}\n{"type":"final","text":"结论：通过"}\n'
-    text, usage = m.parse_dsh(out)
-    assert text == "结论：通过" and usage["inputTokens"] == 5 and usage["outputTokens"] == 2
-
-
-@case
 def 便宜梯队按能力跳过():
     d = setup(["fake:w.sh:good"], ["fake:w.sh:good"])
     m = module(d)
-    cfg = {"first": ["cmd:甲:high", "cmd:乙:high"], "cheap_skip_after": 3}
-    m.role_record = lambda role, c: {"甲": [3, 0], "乙": [3, 1]}
+    cfg = {"first": {"数据": ["cmd:甲:high", "cmd:乙:high"]}, "cheap_skip_after": 3}
+    m.record_of = lambda t: {"甲": [3, 0], "乙": [3, 1]}
     assert m.ladder({"role": "数据"}, cfg) == ["cmd:乙:high"]
+    cfg["probe_every"] = 1  # 到了复试的那张，弱模型也放回来
+    assert m.ladder({"role": "数据"}, cfg) == ["cmd:甲:high", "cmd:乙:high"]
+    del cfg["probe_every"]
     assert m.ladder({"role": "数据", "hard": True}, cfg) == []
 
 
@@ -368,6 +366,76 @@ def 续修用完才升档():
     t = go(d)
     assert t["status"] == "已停止" and t["rounds"] == 6, t  # 两档各 1 次加 2 次续修
     clean(d)
+
+
+@case
+def 同一项连败判夹具就停不升档不记败():
+    d = setup(["fake:w.sh:good"], ["fake:w.sh:good"])
+    cfg = json.loads((d / "tools/ai/roles.json").read_text("utf-8"))
+    cfg["judge"] = "fake:w.sh:blame"
+    (d / "tools/ai/roles.json").write_text(json.dumps(cfg, ensure_ascii=False))
+    edit(d, verify=["echo '✗ run.档位 = False 用时 12'; false"])
+    t = go(d)
+    assert t["status"] == "已停止" and t["rounds"] == 2 and "归因夹具" in t["note"], t
+    row = json.loads((d / "tools/ai/战绩.jsonl").read_text("utf-8").splitlines()[-1])
+    assert row["结果"] == "不计" and row["原因"] == "夹具" and row["轮数"] == 2, row
+    clean(d)
+
+
+@case
+def 判模型才升档并记败():
+    d = setup(["fake:w.sh:good", "fake:w.sh:good2"], ["fake:w.sh:good"])
+    cfg = json.loads((d / "tools/ai/roles.json").read_text("utf-8"))
+    cfg["judge"] = "fake:w.sh:blamem"
+    (d / "tools/ai/roles.json").write_text(json.dumps(cfg, ensure_ascii=False))
+    edit(d, verify=["echo '✗ run.档位 = False'; false"])
+    go(d)
+    rows = [json.loads(x) for x in (d / "tools/ai/战绩.jsonl").read_text("utf-8").splitlines()]
+    assert rows and all(r["结果"] == "败" and r["来源"] == "归因" for r in rows), rows
+    clean(d)
+
+
+@case
+def 改判后战绩以最后一笔为准():
+    d = setup(["fake:w.sh:good"], ["fake:w.sh:good"])
+    m = module(d)
+    m.tally({"id": "A", "role": "数据"}, "x:甲:y", 3, "败", "模型")
+    assert m.record_of({"role": "数据"}) == {"甲": [1, 0]}
+    assert m.cmd_judge("A", "甲", "不计", "夹具") == 0
+    assert m.record_of({"role": "数据"}) == {}
+    clean(d)
+
+
+@case
+def 经验库注入提示词():
+    d = setup(["fake:w.sh:good"], ["fake:w.sh:good"])
+    m = module(d)
+    assert m.lessons() == ""
+    m.cmd_learn(["add", "别比较", "JSON 文本"])
+    assert "别比较 JSON 文本" in m.worker_prompt({"id": "A", "title": "t", "brief": "b"}, "")
+    clean(d)
+
+
+@case
+def 复核说要改范围外文件就停():
+    d = setup(["fake:w.sh:good"], ["fake:w.sh:good"], "fake:w.sh:outscope")
+    t = go(d)
+    assert t["status"] == "已停止" and t["rounds"] == 1 and "要总监定" in t["note"], t
+
+
+@case
+def GOAT只放行两个Flash():
+    d = setup(["fake:w.sh:good"], ["fake:w.sh:good"])
+    cfg = json.loads((d / "tools/ai/roles.json").read_text("utf-8"))
+    cfg["goat"] = {"prices": {"甲": [1, 1, 1, 1]}}
+    cfg["first"] = {"低": ["cmd:贵模型:high"]}
+    (d / "tools/ai/roles.json").write_text(json.dumps(cfg, ensure_ascii=False))
+    try:
+        module(d).roles()
+    except SystemExit as e:
+        assert "贵模型" in str(e)
+    else:
+        raise AssertionError("没拦住")
 
 
 @case
@@ -464,10 +532,23 @@ def 失败要点不被警告挤掉():
 
 
 @case
+def 便宜模型并行时各接各的卡():
+    d = setup(["fake:w.sh:good"], ["fake:w.sh:good"])
+    m = module(d)
+    ladder = ["fake:甲:x", "fake:乙:x", "fake:丙:x"]
+    assert m.spread({"id": "A"}, ladder) == ladder
+    assert m.spread({"id": "B"}, ladder) == ladder[1:]
+    assert m.spread({"id": "C"}, ladder) == ladder[2:]
+    assert m.spread({"id": "D"}, ladder) == ladder  # 全忙按原顺序排
+    m.LIVE.pop("A")
+    assert m.spread({"id": "E"}, ladder) == ladder
+
+
+@case
 def 主程不走便宜梯队():
     d = setup(["fake:w.sh:good"], ["fake:w.sh:good"])
     m = module(d)
-    cfg = {"first": ["fake:w.sh:good"], "first_roles": ["文书"], "cheap_skip_after": 3, "roles": {"主程": {"chain": []}}}
+    cfg = {"first": {"文书": ["fake:w.sh:good"]}, "cheap_skip_after": 3, "roles": {"主程": {"chain": []}}}
     assert m.ladder({"role": "主程", "id": "x"}, cfg) == []
 
 

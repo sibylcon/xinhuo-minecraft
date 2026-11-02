@@ -7,6 +7,8 @@ python3 tools/ai/dispatch.py start [并行数]  后台常驻跑（平时用这�
 python3 tools/ai/dispatch.py next            跑下一张可自动的任务
 python3 tools/ai/dispatch.py loop [并行数] [--watch]  前台连续跑；--watch 时没活也等到冷却结束再跑
 python3 tools/ai/dispatch.py run <id>        指定跑一张
+python3 tools/ai/dispatch.py learn           看学到了什么：各类卡各模型的战绩、不算模型账的原因；learn add 文字 记一条经验
+python3 tools/ai/dispatch.py judge <任务> <模型> <胜|败|不计> <原因>  Claude 改判战绩
 python3 tools/ai/dispatch.py retry <id> [提示]  把停下的任务放回队列，提示会交给执行模型；调度运行中也能用
 
 队列字段：verify 是完成后调度器在主机上跑的命令，起服场景写这里，执行模型不用自己跑；
@@ -50,7 +52,6 @@ JOB_FIELDS = ("title", "role", "card", "brief", "after", "write", "verify", "net
 STOPPED = ("已停止", "等合并")
 CMD = "/Applications/Command Code.app/Contents/Resources/app/node_modules/command-code/dist/index.mjs"
 CODEX = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
-DSH = "/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"
 HOME = str(Path.home())
 MU = threading.RLock()  # 队列文件、状态文件、main 分支都只许一个线程碰
 SERVER = threading.Lock()  # 测试服只有一个，场景排队跑
@@ -79,7 +80,13 @@ def save(path, data):
 
 
 def roles():
-    return load(AI / "roles.json", {})
+    cfg = load(AI / "roles.json", {})
+    groups = [r["chain"] for r in cfg.get("roles", {}).values()] + list(cfg.get("first", {}).values()) + list(cfg.get("review", {}).values())
+    used = {e.split(":")[1] for g in groups for e in ([g] if isinstance(g, str) else g) if e.startswith("cmd:")}
+    extra = used - set(cfg.get("goat", {}).get("prices", {}))
+    if extra:  # GOAT 上别的模型用不起，配错就别开跑
+        raise SystemExit(f"roles.json 用了 GOAT 不允许的模型：{'、'.join(sorted(extra))}")
+    return cfg
 
 
 def queue():
@@ -220,29 +227,6 @@ def parse_cmd(stdout):
     return stdout, None
 
 
-def parse_dsh(stdout):
-    """DeepSeek Harness 的事件流：返回 (最终文字, 累计用量)。"""
-    text, usage = stdout, {"inputTokens": 0, "outputTokens": 0, "cacheReadTokens": 0, "cacheWriteTokens": 0}
-    for line in stdout.splitlines():
-        try:
-            row = json.loads(line)
-        except ValueError:
-            continue
-        if not isinstance(row, dict):
-            continue
-        if row.get("type") == "final":
-            text = row.get("text", "")
-        for k, v in (row.get("usage") or {}).items():
-            if k in usage:
-                usage[k] += v
-    return text, usage
-
-
-def deepseek_key():
-    """沙箱读不到 ~/.claude，由调度器取好经环境变量传入，绝不写进日志。"""
-    return load(Path(HOME) / ".claude/deepseek.json", {}).get("env", {}).get("ANTHROPIC_AUTH_TOKEN", "")
-
-
 def call(engine, prompt, tree, readonly, timeout, session=None):
     """返回 (退出码, 标准输出, 全部输出)。session 只有 Codex 用得上，别的工具靠同一工作区和反馈接着做。"""
     tool, model, effort = engine.split(":", 2)
@@ -258,9 +242,6 @@ def call(engine, prompt, tree, readonly, timeout, session=None):
         args = [CODEX, "exec", "-m", model, "-c", f'model_reasoning_effort="{effort}"', "-C", str(tree),
                 "-s", "read-only" if readonly else "workspace-write", "--skip-git-repo-check", prompt]
         env = clean_env()
-    elif tool == "dsh":  # 只读由 Harness 自带沙箱保证；macOS 沙箱不能嵌套，外面不再套
-        args = [DSH, "headless", "--json", "-"]
-        env = {**clean_env(), "DEEPSEEK_API_KEY": deepseek_key(), "DSH_PERMISSION_MODE": "read-only" if readonly else "workspace-write"}
     else:
         fd, sb = tempfile.mkstemp(suffix=".sb", dir=ROOT / "work")
         os.write(fd, sandbox_profile(tree, not readonly).encode())
@@ -270,11 +251,10 @@ def call(engine, prompt, tree, readonly, timeout, session=None):
                 "--output-format", "json", "--yolo"]  # -p 模式没有确认弹窗，不给会在第一个受限工具处提前收尾；写入范围由 sandbox-exec 限定
         env = clean_env()
     try:
-        stdin = {"input": prompt} if tool == "dsh" else {"stdin": subprocess.DEVNULL}
-        r = subprocess.run(args, cwd=tree, env=env, capture_output=True, text=True, errors="replace", timeout=timeout, **stdin)
-        if tool not in ("cmd", "dsh"):
+        r = subprocess.run(args, cwd=tree, env=env, capture_output=True, text=True, errors="replace", timeout=timeout, stdin=subprocess.DEVNULL)
+        if tool != "cmd":
             return r.returncode, r.stdout, r.stdout + "\n" + r.stderr
-        text, usage = (parse_cmd if tool == "cmd" else parse_dsh)(r.stdout)
+        text, usage = parse_cmd(r.stdout)
         tail = f"\n[用量] {json.dumps(usage)}" if usage else ""
         return r.returncode, text, text + "\n" + r.stderr + tail
     except subprocess.TimeoutExpired as e:
@@ -291,14 +271,14 @@ def worker_prompt(t, feedback, resumed=False):
 
 {feedback[-4000:]}
 
-规则不变（只改任务允许的路径、不提交、不起服）。修完更新 tools/reports/ai/{t['id']}/结果.md，第一行仍写「完成」「卡住」或「需总监」。"""
+规则不变（只改任务允许的路径、不提交、不起服）。修完更新 tools/reports/ai/{t['id']}/结果.md，第一行仍写「完成」「卡住」或「需总监」。问题在写入范围外的文件、测试夹具或任务卡本身时写「需总监」，不要写「卡住」。"""
     brief = t["brief"]
     if t.get("card"):
         brief += f"\n任务卡：{t['card']}（只读这张卡的「需读」所列内容）。"
     if t.get("hint"):
         brief += f"\n总监补充：{t['hint']}"
     fix = f"\n\n上一轮没过，工作区里是它留下的内容，接着做，必须先解决：\n{feedback[-4000:]}" if feedback else ""
-    extra = ""
+    extra = lessons()
     if t.get("verify"):
         extra += f"\n- 你完成后调度器会在主机上跑：{'；'.join(t['verify'])}。你不用也不能自己跑，跑不了不算「卡住」，写「完成」交上来；失败会带着输出退回给你。"
     if t.get("net"):
@@ -314,10 +294,37 @@ def worker_prompt(t, feedback, resumed=False):
 - 不确定的写「未验证」，不编造。任务外的问题只记录，不顺手改。
 - 不更新 STATUS.md 和任务板，调度器和总监负责。{extra}
 - 查资料别全盘搜索：Java 工具（含 javap）在 tools/temurin-21/jdk-21.0.13+9/Contents/Home/bin，模组 jar 在 test-server/mods，原版 jar 是 tools/client-test/versions/1.21.1/1.21.1.jar，物品先查 docs/全量台账.md，不要 find /。
-- 完成后写 tools/reports/ai/{t['id']}/结果.md：第一行只写「完成」「卡住」或「需总监」，后面写做了什么、改了哪些文件、怎么验证的、还缺什么。「卡住」是你试过仍做不下去；「需总监」是任务卡有误或要定方向，换更强的模型也解决不了，写清要定什么。"""
+- 完成后写 tools/reports/ai/{t['id']}/结果.md：第一行只写「完成」「卡住」或「需总监」，后面写做了什么、改了哪些文件、怎么验证的、还缺什么。「卡住」是任务本身合理、你试过仍做不下去；「需总监」是任务卡有误、要改的文件不在写入范围、校验器或测试夹具有问题，或要定方向，换更强的模型也解决不了，写清要定什么。"""
+
+
+def lessons():
+    """经验库是踩过的坑，每张卡都带上，同样的错别再犯。"""
+    path = AI / "经验.md"
+    text = path.read_text("utf-8")[-3000:] if path.exists() else ""
+    return "\n- 已知的坑，动手前先看：\n" + text.rstrip() if text.strip() else ""
+
+
+def judge_prompt(t, text):
+    return f"""你是归因员，只判断这次失败的责任，不改文件，不修问题。升档会记成执行模型能力不够，所以判断要准。
+
+任务 {t['id']}：{t['title']}
+要求：{t['brief']}
+任务卡：{t.get('card') or '无'}
+写入范围：{', '.join(t.get('write', [])) or '无'}
+最后一轮的改动在分支：{t.get('base') or '（已丢弃，看失败信息）'}（用 git show、git diff main...分支 看）
+
+失败信息：
+{text[-4000:]}
+
+三选一：
+- 模型：任务合理、范围够用，模型做错了或做不出，换更强的模型能做成。
+- 夹具：产物本身是对的，错在场景断言、测试夹具、校验器或环境。
+- 卡片：任务卡要求矛盾、写入范围不够，或要总监定方向。
+拿不准就选夹具或卡片，不要选模型。最后一行必须是「归因：模型」「归因：夹具」或「归因：卡片」，前面用两三句写依据。"""
 
 
 def review_prompt(t, diff, report):
+    scope = ", ".join(t.get("write", [])) or "（不改项目文件）"
     return f"""你是独立复核员，和执行者不是同一家模型。不改任何文件，不相信执行者的自述，自己读文件核对。当前目录已是改动后的内容。
 
 任务 {t['id']}：{t['title']}
@@ -329,8 +336,10 @@ def review_prompt(t, diff, report):
 改动（超长时截断，完整的用 git diff main...HEAD 看）：
 {diff[:50000]}
 
-只查会让玩家或后续工作出错的真问题：要求没做到、事实或 ID 错误、改坏现有内容、越出任务范围。文风偏好不算。
-最后一行必须是「结论：通过」或「结论：退回」，退回时前面逐条写清文件、问题和怎么改。"""
+执行者只能改：{scope}
+
+只查会让玩家或后续工作出错的真问题：要求没做到、事实或 ID 错误、改坏现有内容、越出任务范围。文风偏好、任务卡和结果.md 里记录的措辞与编号不算。
+最后一行必须是「结论：通过」或「结论：退回」，退回时前面逐条写清文件、问题和怎么改。问题要改的文件不在上面的范围内时，执行者修不了，退回并单独写一行「需总监」说明要改哪里。"""
 
 
 def digest(out):
@@ -504,6 +513,8 @@ def attempt(t, q, engine, n, feedback, cfg, logdir, ctx):
             if ok is None:
                 return "hold", text
             if not ok:
+                if "需总监" in text:
+                    return "ask", "复核：" + text[-1000:]
                 ctx["live"] = True
                 return "fix", "复核退回：\n" + text
         if paths:
@@ -558,6 +569,11 @@ def recheck(t, cfg, logdir):
             git("branch", "-D", f"ai/{tag}", check=False)
 
 
+def failed_items(text):
+    """校验里没过的项，数字不算，用来认出「同一项又没过」。"""
+    return {re.sub(r"\d+", "#", x.strip()) for x in text.splitlines() if "✗" in x}
+
+
 def settle(t, q, kind, text):
     """done/hold/merge/ask/env 收尾，返回 True/False；其余返回 None 表示继续。"""
     if kind in ("done", "hold", "merge", "ask", "env"):
@@ -587,7 +603,29 @@ def settle(t, q, kind, text):
     return None
 
 
+LIVE = {}  # 任务 → 它正在用或已占下的模型
+
+
+def spread(t, cheap):
+    """并行时便宜模型各接各的卡：从第一个空闲的模型起步，升档只往上走。全忙就按原顺序。"""
+    usable = [e for e in cheap if not cooled(e)]
+    with MU:
+        free = [e for e in usable if e not in LIVE.values()]
+        if free:
+            LIVE[t["id"]] = free[0]
+            return cheap[cheap.index(free[0]):]
+    return cheap
+
+
 def run_task(t, q):
+    try:
+        return work_task(t, q)
+    finally:
+        with MU:
+            LIVE.pop(t["id"], None)
+
+
+def work_task(t, q):
     cfg = roles()
     if t["role"] not in cfg["roles"]:
         t.update(status="等Claude", note=f"角色{t['role']}不自动运行")
@@ -604,12 +642,15 @@ def run_task(t, q):
     if held:
         kind, feedback = recheck(t, cfg, logdir)
         t.pop("hold", None)
+        if kind == "done":
+            tally(t, t["engine"], 1, "胜", "通过", note="补复核后合并")
         done = settle(t, q, kind, feedback)
         if done is not None:
             return done
     # 便宜模型逐级试：做成就省钱，失败带着反馈升到下一级，都不行再走原角色链。
     cheap = [] if held or t.get("first_done") else ladder(t, cfg)
     tried = set(cheap)
+    cheap = spread(t, cheap)
     if cheap:
         t["first_done"] = True
         role = "首发"
@@ -621,10 +662,12 @@ def run_task(t, q):
         for engine in spec["chain"]:
             if cooled(engine) or (t.get("net") and engine.startswith("codex:")) or (role != "首发" and engine in tried):
                 continue
-            ctx, fixes = {}, 0
+            ctx, fixes, used = {}, 0, 0
             while True:
                 n += 1
+                used += 1
                 t["rounds"] = n
+                LIVE[t["id"]] = engine
                 t.update(current=engine.split(":")[1], phase="执行", round_started=time.time())
                 save_queue(q)
                 event(f"{t['id']} 第{n}轮开始：{engine.split(':')[1]}")
@@ -633,17 +676,36 @@ def run_task(t, q):
                 (logdir / f"{n}-问题.md").write_text(text, "utf-8") if kind != "done" and kind != "hold" else None
                 done = settle(t, q, kind, text)
                 if done is not None:
+                    if kind == "done":
+                        tally(t, engine, used, "胜", "通过")
+                    elif kind != "hold":
+                        tally(t, engine, used, "不计", {"ask": "卡片", "env": "环境", "merge": "合并"}[kind], note=text)
                     return done
                 if kind == "limit":
+                    tally(t, engine, used, "不计", "额度")
                     break
+                stuck = kind == "fix" and failed_items(text) and failed_items(text) == failed_items(feedback)
                 feedback = t["feedback"] = text
-                if kind != "fix" or fixes >= cfg.get("fix_rounds", 2):
+                if kind != "fix" or stuck or fixes >= cfg.get("fix_rounds", 2):  # 同样的项再修也一样，直接去定责任
                     break
                 fixes += 1
             if ctx.get("live"):
                 close_tree(ctx["tree"])
-            if kind in ("limit", "tool"):  # 额度没了或工具坏了换同级，不算这一档做不了
+            if kind == "limit":  # 额度没了换同级，不算这一档做不了
                 continue
+            if kind == "tool":
+                turns = "maximum conversation turns" in text  # 回合用完还没写出东西是它的账，工具坏了不是
+                tally(t, engine, used, "败" if turns else "不计", "模型" if turns else "工具", note=text[-200:])
+                continue
+            cause, why = attribute(t, text, cfg)
+            tally(t, engine, used, "败" if cause == "模型" else "不计", cause, "归因", why)
+            if cause != "模型":  # 不是能力问题，升档只会冤枉模型、白花钱
+                t.pop("current", None)
+                t.pop("phase", None)
+                event(f"{t['id']} 归因：{cause}，不升档，等 Claude 处理")
+                t.update(status="已停止", note=f"归因{cause}：" + digest(text).replace("\n", " ")[:80])
+                save_queue(q)
+                return False
             moved = True
             break  # 做不下去才升级
         if not moved and role != "首发" and (not feedback or not spec["next"]) and any(cooled(e) for e in spec["chain"]):
@@ -661,29 +723,72 @@ def run_task(t, q):
     return False
 
 
-NOT_COUNTED = ("中断", "额度", "环境")  # 这几种不是模型能力问题，不进战绩
+NOT_COUNTED = ("中断", "额度", "环境")  # 这几种不是模型能力问题，不进轮次统计
 
 
-def role_record(role, cfg):
-    """{模型: [该角色任务里的执行轮数, 成功数]}，按实际战绩决定便宜模型还接不接这类活。"""
-    record, times = {}, round_times()
-    for x in queue()["tasks"]:
-        if x["role"] == role:
-            for r in rounds(x, cfg, times):
-                row = record.setdefault(r["model"], [0, 0])
-                row[0] += r["state"] not in NOT_COUNTED
-                row[1] += r["state"] == "通过"
+def card_kind(t):
+    """同一模型做场景和做纯数据能力差很多，分开记。"""
+    return "场景" if any("scenario.py" in c for c in t.get("verify", [])) else t["role"]
+
+
+def tally(t, engine, rounds_used, result, cause, source="调度器", note=""):
+    """记一笔：胜=这个模型做成了这张卡，败=确认是它能力不够，不计=别的原因，不算它的账。"""
+    row = {"时间": now(), "任务": t["id"], "类型": card_kind(t), "模型": engine.split(":")[1], "轮数": rounds_used,
+           "结果": result, "原因": cause, "来源": source, "说明": note.replace("\n", " ")[:200]}
+    with MU:
+        with open(AI / "战绩.jsonl", "a", encoding="utf-8") as f:
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def ledger():
+    """同一任务同一模型只留最后一笔，Claude 改判直接追加就生效。"""
+    path = AI / "战绩.jsonl"
+    rows = [json.loads(x) for x in path.read_text("utf-8").splitlines() if x.strip()] if path.exists() else []
+    return list({(r["任务"], r["模型"]): r for r in rows}.values())
+
+
+def attribute(t, text, cfg):
+    """升档前先定责任，返回 (模型/夹具/卡片/待判, 依据)。复核退回和「卡住」是模型自己的账，校验失败可能是夹具或卡片，要判。"""
+    if text.startswith("复核退回") or text.startswith("结果.md 第一行是「卡住"):
+        return "模型", text[:200]
+    judge = cfg.get("judge")
+    if not judge:
+        return "模型", "未配置归因"
+    if cooled(judge):
+        return "待判", "归因模型额度冷却中"
+    code, out, full = call(judge, judge_prompt(t, text), ROOT, True, cfg["timeout_minutes"] * 60)
+    (REPORTS / t["id"] / f"{t['rounds']}-归因.log").write_text(f"[{judge}]\n{full}", "utf-8")
+    found = re.findall(r"归因[：:]\s*\**\s*(模型|夹具|卡片)", out)
+    return (found[-1], out[-300:]) if found else ("待判", f"归因没有结论（退出码{code}）")
+
+
+def record_of(t):
+    """{模型: [这类卡接过几张, 做成几张]}，不计的不进来，按实际战绩决定便宜模型还接不接这类活。"""
+    record = {}
+    for r in ledger():
+        if r["类型"] == card_kind(t) and r["结果"] != "不计":
+            row = record.setdefault(r["模型"], [0, 0])
+            row[0] += 1
+            row[1] += r["结果"] == "胜"
     return record
 
 
+def weak(row, limit):
+    """卡数够了还几乎做不成才算弱：全败，或胜率不到四分之一。"""
+    return row[0] >= limit and row[1] * 4 < row[0]
+
+
 def ladder(t, cfg):
-    """这张任务要试的便宜模型。hard 卡直接走角色链；同角色连败到门槛的模型自动跳过。"""
-    if t.get("hard") or t["role"] not in cfg.get("first_roles", [t["role"]]):
+    """这张任务要试的便宜模型。hard 卡直接走角色链；同类卡战绩差的模型自动跳过，隔几张复试。"""
+    if t.get("hard"):
         return []
-    record = role_record(t["role"], cfg)
-    limit = cfg.get("cheap_skip_after", 3)
-    return [e for e in cfg.get("first", []) if not (record.get(e.split(":")[1], [0, 0])[0] >= limit
-                                                     and record[e.split(":")[1]][1] == 0)]
+    record = record_of(t)
+    limit, every = cfg.get("cheap_skip_after", 3), cfg.get("probe_every", 5)
+    seen = len({r["任务"] for r in ledger() if r["类型"] == card_kind(t)})
+    first = cfg.get("first", {}).get(t["role"], [])
+    if every and (seen + 1) % every == 0:  # 隔几张让弱模型再试一次，它变强了或卡变了才看得出来
+        return first
+    return [e for e in first if not weak(record.get(e.split(":")[1], [0, 0]), limit)]
 
 
 def locked(fn):
@@ -887,11 +992,12 @@ def tokens_of(text):
 
 
 def cost_of(model, usage, cfg):
-    """按官方单价估算美元；走 Plus 的不按量计费，返回 None。"""
+    """按官方单价估算美元；走 Plus 的不按量计费，返回 None。Command Code 的 inputTokens 已含缓存命中，要扣掉。"""
     p = cfg.get("goat", {}).get("prices", {}).get(model)
     if not p or not usage or "inputTokens" not in usage:
         return None
-    return (usage["inputTokens"] * p[0] + usage["outputTokens"] * p[1] + usage.get("cacheReadTokens", 0) * p[2]) / 1e6
+    cached = usage.get("cacheReadTokens", 0)
+    return ((usage["inputTokens"] - cached) * p[0] + usage["outputTokens"] * p[1] + cached * p[2]) / 1e6
 
 
 def round_times():
@@ -955,6 +1061,43 @@ def scoreboard():
     return stats
 
 
+def cmd_learn(a):
+    """看调度器学到了什么；add 记一条经验。"""
+    if a and a[0] == "add":
+        with open(AI / "经验.md", "a", encoding="utf-8") as f:
+            f.write("- " + " ".join(a[1:]) + "\n")
+        print("已记入经验库，后续任务都会带上")
+        return 0
+    table, skipped = {}, {}
+    for r in ledger():
+        if r["结果"] == "不计":
+            skipped.setdefault(r["原因"], []).append(f"{r['任务']}/{r['模型'].split('/')[-1]}")
+        else:
+            x = table.setdefault((r["类型"], r["模型"]), [0, 0, 0])
+            x[0] += 1
+            x[1] += r["结果"] == "胜"
+            x[2] += r["轮数"]
+    print("类型   模型                            卡数 做成 平均轮数")
+    for (kind, model), x in sorted(table.items()):
+        print(f"{kind:<5}{model:<32}{x[0]:>3}{x[1]:>5}{x[2] / x[0]:>8.1f}")
+    print("\n不算模型的账：")
+    for cause, items in sorted(skipped.items()):
+        print(f"  {cause} {len(items)}：{'、'.join(items[:12])}")
+    return 0
+
+
+def cmd_judge(tid, model, result, cause):
+    """Claude 改判。自动归因可能判错，这里是最终说法。"""
+    last = next((r for r in reversed(ledger()) if r["任务"] == tid and model in r["模型"]), None)
+    if not last or result not in ("胜", "败", "不计"):
+        print("战绩里没有这一笔，或结果不是 胜/败/不计")
+        return 2
+    with open(AI / "战绩.jsonl", "a", encoding="utf-8") as f:
+        f.write(json.dumps(dict(last, 时间=now(), 结果=result, 原因=cause, 来源="Claude", 说明="改判"), ensure_ascii=False) + "\n")
+    print("已改判", tid, last["模型"], result, cause)
+    return 0
+
+
 def cmd_doctor():
     cfg = roles()
     workers = {e for r in cfg["roles"].values() for e in r["chain"]}
@@ -991,6 +1134,10 @@ def main():
         return cmd_status()
     if a[0] == "doctor":
         return cmd_doctor()
+    if a[0] == "learn":
+        return cmd_learn(a[1:])
+    if a[0] == "judge" and len(a) == 5:
+        return cmd_judge(*a[1:])
     if a[0] == "next":
         return locked(cmd_next)
     if a[0] == "loop":
