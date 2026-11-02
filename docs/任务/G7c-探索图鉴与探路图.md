@@ -118,3 +118,9 @@ Explorer's Compass 只有全局黑名单，做不到按档，不改模组配置�
 - 场景将 `level.dimension().location()` 改为读取 `level.dimension` 属性，再比较其字符串值，适配本包运行时暴露的属性形式。
 - 本轮静态自检：两个脚本的 `node --check`、`git diff --check`通过；Node隔离检查确认有效定位图通过，普通地图、缺ID、缺标记和非红X标记被拒绝，且没有调用 `is` 重载。Java对象为模拟，此项不代表原生场景通过。没有重跑已通过的进度与预算检查。
 - 完成上述接口修订；按要求未运行数据校验或场景、未起服、未连接服务器、未提交。修订后的原生接口兼容性、地图存档与交易仍待调度器复跑验证；★项未宣称通过。
+
+### 第10轮地图存档查询续修（Codex，2026-11-02）
+
+- 仅处理剩余的 `MapItem.getSavedData(ItemStack, Level)` 重载歧义：场景改为读取已有 `MAP_ID` 组件，调用唯一签名的 `world.getMapData(MapId)`，移除不再使用的 `MapItem` 类加载。仍要求存档非空，未放宽断言。
+- 本地1.21.1 jar字节码确认：原 `getSavedData(ItemStack, Level)` 读取相同组件后，最终就是调用 `Level.getMapData(MapId)`；`ServerLevel` 仅有这一条 `getMapData` 签名。此改动保留原检查含义，已通过的43项及生产脚本不改。
+- 自检：`node --check tools/scenarios/g7c.js`、`git diff --check`通过（静）。按要求未运行数据校验或场景、未起服、未连接服务器、未提交；本轮运行时结果未验证，交调度器复跑。

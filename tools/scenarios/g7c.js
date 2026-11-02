@@ -19,7 +19,6 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       var Registries = Java.loadClass('net.minecraft.core.registries.Registries');
       var TagKey = Java.loadClass('net.minecraft.tags.TagKey');
       var Components = Java.loadClass('net.minecraft.core.component.DataComponents');
-      var MapItem = Java.loadClass('net.minecraft.world.item.MapItem');
       var Vec3 = Java.loadClass('net.minecraft.world.phys.Vec3');
       var registry = server.registryAccess().registryOrThrow(Registries.STRUCTURE);
       var cfg = JSON.parse(String(JsonIO.readString('kubejs/config/liandong_journey.json')));
@@ -90,7 +89,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         var stack = generated[0];
         located = LDTierMaps.located(stack);
         if (located) {
-          var saved = MapItem.getSavedData(stack, world);
+          var saved = world.getMapData(stack.get(Components.MAP_ID));
           if (saved == null) throw Error('已填充地图没有存档数据');
           notes['地图定位'] = '已由原生地图表生成，有地图ID、存档数据和红X目标。';
           var it = stack.get(Components.MAP_DECORATIONS).decorations().values().iterator(), marks = [];
