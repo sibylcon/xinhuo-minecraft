@@ -1,0 +1,7 @@
+{
+  "type": "productivebees:centrifuge",
+  "ingredient": {"item": "minecraft:honeycomb_block"},
+  "outputs": [
+    {"item": {"item": "kubejs:tinder"}}
+  ]
+}

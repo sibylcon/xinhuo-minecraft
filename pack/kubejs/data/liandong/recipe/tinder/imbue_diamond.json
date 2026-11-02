@@ -1,0 +1,7 @@
+{
+  "type": "ars_nouveau:imbuement",
+  "input": {"tag": "c:gems/diamond"},
+  "output": {"count": 3, "id": "kubejs:tinder"},
+  "pedestalItems": [],
+  "source": 1500
+}

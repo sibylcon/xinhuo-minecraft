@@ -1,0 +1,8 @@
+{
+  "type": "mekanism:reaction",
+  "item_input": {"count": 64, "item": "minecraft:dirt"},
+  "fluid_input": {"amount": 100, "fluid": "minecraft:water"},
+  "chemical_input": {"amount": 100, "chemical": "mekanism:oxygen"},
+  "duration": 100,
+  "item_output": {"count": 1, "id": "kubejs:tinder"}
+}

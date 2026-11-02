@@ -1,0 +1,7 @@
+{
+  "type": "ars_nouveau:imbuement",
+  "input": {"tag": "c:ingots/gold"},
+  "output": {"count": 1, "id": "kubejs:tinder"},
+  "pedestalItems": [],
+  "source": 500
+}

@@ -1,0 +1,18 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {"item": "minecraft:rotten_flesh"},
+    {"item": "minecraft:rotten_flesh"},
+    {"item": "minecraft:rotten_flesh"},
+    {"item": "minecraft:rotten_flesh"},
+    {"item": "minecraft:rotten_flesh"},
+    {"item": "minecraft:rotten_flesh"},
+    {"item": "minecraft:rotten_flesh"},
+    {"item": "minecraft:rotten_flesh"},
+    {"item": "minecraft:rotten_flesh"}
+  ],
+  "results": [
+    {"count": 1, "id": "kubejs:tinder"}
+  ]
+}
