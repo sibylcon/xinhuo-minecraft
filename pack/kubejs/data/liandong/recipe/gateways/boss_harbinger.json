@@ -11,7 +11,7 @@
   "pattern": [
     "SOS",
     "ACA",
-    "SOS"
+    "FOF"
   ],
   "key": {
     "S": {
@@ -25,6 +25,9 @@
     },
     "C": {
       "item": "cataclysm:witherite_block"
+    },
+    "F": {
+      "item": "farmersdelight:vegetable_soup"
     }
   },
   "result": {

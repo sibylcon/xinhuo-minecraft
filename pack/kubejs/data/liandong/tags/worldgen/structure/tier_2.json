@@ -1,0 +1,189 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "apotheosis:tower_leaf",
+      "required": false
+    },
+    {
+      "id": "apotheosis:tower_main",
+      "required": false
+    },
+    {
+      "id": "apotheosis:tower_sand",
+      "required": false
+    },
+    {
+      "id": "apotheosis:tower_spruce",
+      "required": false
+    },
+    {
+      "id": "ars_additions:arcane_library",
+      "required": false
+    },
+    {
+      "id": "ars_additions:nexus_tower",
+      "required": false
+    },
+    {
+      "id": "ars_additions:ruined_portal",
+      "required": false
+    },
+    {
+      "id": "ars_additions:ruined_portal_large",
+      "required": false
+    },
+    {
+      "id": "ars_elemental:starbuncle_shrine",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:guardian_wilden_den",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:hunter_wilden_den",
+      "required": false
+    },
+    {
+      "id": "ars_nouveau:stalker_wilden_den",
+      "required": false
+    },
+    {
+      "id": "betterdeserttemples:desert_temple",
+      "required": false
+    },
+    {
+      "id": "betterjungletemples:jungle_temple",
+      "required": false
+    },
+    {
+      "id": "betteroceanmonuments:ocean_monument",
+      "required": false
+    },
+    {
+      "id": "betterstrongholds:stronghold",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:ancient_battleground",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:catacombs",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:citadel",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:evoker_fort",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:ice_spider_den",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:impaled_icebreaker",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:mangrove_hut",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:mountain_tower",
+      "required": false
+    },
+    {
+      "id": "irons_spellbooks:pyromancer_tower",
+      "required": false
+    },
+    {
+      "id": "minecraft:desert_pyramid",
+      "required": false
+    },
+    {
+      "id": "minecraft:jungle_pyramid",
+      "required": false
+    },
+    {
+      "id": "minecraft:monument",
+      "required": false
+    },
+    {
+      "id": "minecraft:stronghold",
+      "required": false
+    },
+    {
+      "id": "nova_structures:creeping_crypt",
+      "required": false
+    },
+    {
+      "id": "nova_structures:illager_manor",
+      "required": false
+    },
+    {
+      "id": "nova_structures:lone_citadel",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_big_remnant",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_big_remnant_2",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_big_remnant_3",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_taiga_castle",
+      "required": false
+    },
+    {
+      "id": "nova_structures:ruin_town",
+      "required": false
+    },
+    {
+      "id": "nova_structures:shrine_combat_tier_3",
+      "required": false
+    },
+    {
+      "id": "nova_structures:shrine_combat_tier_4",
+      "required": false
+    },
+    {
+      "id": "nova_structures:toxic_lair",
+      "required": false
+    },
+    {
+      "id": "nova_structures:trident_trial_monument",
+      "required": false
+    },
+    {
+      "id": "nova_structures:undead_crypt",
+      "required": false
+    },
+    {
+      "id": "undergarden:catacombs",
+      "required": false
+    },
+    {
+      "id": "undergarden:denizen_camp",
+      "required": false
+    },
+    {
+      "id": "undergarden:depleted_mine",
+      "required": false
+    },
+    {
+      "id": "undergarden:forgotten_vestige",
+      "required": false
+    }
+  ]
+}

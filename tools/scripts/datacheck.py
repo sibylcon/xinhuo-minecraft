@@ -101,7 +101,7 @@ class Check:
                         if tail.startswith(folder + '/'):
                             name = rel[0] + ':' + tail[len(folder)+1:-5]
                             old = set() if obj.get('replace') else self.tags.setdefault(k, {}).get(name, set())
-                            self.tags.setdefault(k, {})[name] = old | {v for v in obj.get('values', []) if isinstance(v, str)}
+                            self.tags.setdefault(k, {})[name] = old | {v if isinstance(v, str) else v.get('id', '') for v in obj.get('values', [])}
                 else:
                     kind = '/'.join(rel[1:-1])
                     # 资源类型可含子目录，取已知类型的最长前缀。
@@ -711,8 +711,10 @@ class Check:
                         if (kind, target) in locations: self.fail(where, '同一地点重复登记：' + str(target))
                         locations.add((kind, target))
                 else: self.fail(where, '自有进度只允许对应来源的获得/放置/首达触发器')
+        # G7c 起探索可在 G7a 的 100 条之上加结构首达，总条数上限见 05 规划的 240。
         for source, expected_counts in (('milestones', (30, 60, 70)), ('exploration', (20, 32, 48))):
-            if tuple(counts.get((source, s), 0) for s in range(3)) != expected_counts:
+            got = tuple(counts.get((source, s), 0) for s in range(3))
+            if got != expected_counts and not (source == 'exploration' and sum(got) <= 240 and all(g >= e for g, e in zip(got, expected_counts))):
                 self.fail(journey_path, '首批分阶条数与G7a不一致：' + source)
         if cfg.get('weekly_cap') != 150: self.fail(path, '委托每周上限必须150')
         rewards = cfg.get('rewards', [])

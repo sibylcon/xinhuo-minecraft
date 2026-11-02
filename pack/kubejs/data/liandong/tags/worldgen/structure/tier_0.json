@@ -1,0 +1,401 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "born_in_chaos_v1:grave_2003wise",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:grave_2_dling",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:grave_d_4rk_devil_x",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:grave_darktitan",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:grave_derivas",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:grave_euthymia",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:grave_feral",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:grave_fubuki_banzai",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:grave_memesus",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:grave_mike_and_rory",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:grave_nino_4416",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:grave_orion",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:grave_petasi",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:grave_plug",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:grave_rotborne",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:grave_somfunambulist",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:grave_tem_187",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:grave_the_gentleman_frog",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:gravecarrionexe",
+      "required": false
+    },
+    {
+      "id": "born_in_chaos_v1:infernal_pumpkin",
+      "required": false
+    },
+    {
+      "id": "minecraft:buried_treasure",
+      "required": false
+    },
+    {
+      "id": "minecraft:igloo",
+      "required": false
+    },
+    {
+      "id": "minecraft:nether_fossil",
+      "required": false
+    },
+    {
+      "id": "minecraft:ocean_ruin_cold",
+      "required": false
+    },
+    {
+      "id": "minecraft:ocean_ruin_warm",
+      "required": false
+    },
+    {
+      "id": "minecraft:ruined_portal",
+      "required": false
+    },
+    {
+      "id": "minecraft:ruined_portal_desert",
+      "required": false
+    },
+    {
+      "id": "minecraft:ruined_portal_jungle",
+      "required": false
+    },
+    {
+      "id": "minecraft:ruined_portal_mountain",
+      "required": false
+    },
+    {
+      "id": "minecraft:ruined_portal_nether",
+      "required": false
+    },
+    {
+      "id": "minecraft:ruined_portal_ocean",
+      "required": false
+    },
+    {
+      "id": "minecraft:ruined_portal_swamp",
+      "required": false
+    },
+    {
+      "id": "minecraft:shipwreck",
+      "required": false
+    },
+    {
+      "id": "minecraft:shipwreck_beached",
+      "required": false
+    },
+    {
+      "id": "minecraft:village_desert",
+      "required": false
+    },
+    {
+      "id": "minecraft:village_plains",
+      "required": false
+    },
+    {
+      "id": "minecraft:village_savanna",
+      "required": false
+    },
+    {
+      "id": "minecraft:village_snowy",
+      "required": false
+    },
+    {
+      "id": "minecraft:village_taiga",
+      "required": false
+    },
+    {
+      "id": "nova_structures:bunker",
+      "required": false
+    },
+    {
+      "id": "nova_structures:conduit_ruin",
+      "required": false
+    },
+    {
+      "id": "nova_structures:desert_ruins",
+      "required": false
+    },
+    {
+      "id": "nova_structures:end_ship",
+      "required": false
+    },
+    {
+      "id": "nova_structures:jungle_ruins",
+      "required": false
+    },
+    {
+      "id": "nova_structures:nether_port",
+      "required": false
+    },
+    {
+      "id": "nova_structures:piglin_outstation",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_bee_keeper",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_birch_graveyard",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_bridge_remnant",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_bunny_base",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_desert_remnant",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_forest_smith",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_frog_ranch",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_graveyard",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_mud_brick_constructor",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_ominous_shop",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_ruin_smith",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_sawmill",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_school_remnant",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_woodland_hud",
+      "required": false
+    },
+    {
+      "id": "nova_structures:remnant_zombie_horse_ranch",
+      "required": false
+    },
+    {
+      "id": "nova_structures:stray_fort",
+      "required": false
+    },
+    {
+      "id": "nova_structures:well_birch",
+      "required": false
+    },
+    {
+      "id": "nova_structures:well_dark_oak",
+      "required": false
+    },
+    {
+      "id": "nova_structures:well_jungle",
+      "required": false
+    },
+    {
+      "id": "nova_structures:well_oak",
+      "required": false
+    },
+    {
+      "id": "nova_structures:well_savana",
+      "required": false
+    },
+    {
+      "id": "nova_structures:well_spruce",
+      "required": false
+    },
+    {
+      "id": "nova_structures:wild_ruin",
+      "required": false
+    },
+    {
+      "id": "nova_structures:witch_villa",
+      "required": false
+    },
+    {
+      "id": "supplementaries:road_sign",
+      "required": false
+    },
+    {
+      "id": "terralith:desert_outpost",
+      "required": false
+    },
+    {
+      "id": "terralith:fortified_desert_village",
+      "required": false
+    },
+    {
+      "id": "terralith:fortified_village",
+      "required": false
+    },
+    {
+      "id": "terralith:glacial_hut",
+      "required": false
+    },
+    {
+      "id": "terralith:igloo",
+      "required": false
+    },
+    {
+      "id": "terralith:mage_complex",
+      "required": false
+    },
+    {
+      "id": "terralith:mage_tower",
+      "required": false
+    },
+    {
+      "id": "terralith:mage_tower_autumn",
+      "required": false
+    },
+    {
+      "id": "terralith:mage_tower_spring",
+      "required": false
+    },
+    {
+      "id": "terralith:mage_tower_summer",
+      "required": false
+    },
+    {
+      "id": "terralith:mage_tower_winter",
+      "required": false
+    },
+    {
+      "id": "terralith:rubble_desert",
+      "required": false
+    },
+    {
+      "id": "terralith:rubble_forest",
+      "required": false
+    },
+    {
+      "id": "terralith:rubble_jungle",
+      "required": false
+    },
+    {
+      "id": "terralith:rubble_mesa",
+      "required": false
+    },
+    {
+      "id": "terralith:rubble_mountain",
+      "required": false
+    },
+    {
+      "id": "terralith:rubble_taiga",
+      "required": false
+    },
+    {
+      "id": "terralith:spire",
+      "required": false
+    },
+    {
+      "id": "terralith:underground/frosted_dungeon",
+      "required": false
+    },
+    {
+      "id": "terralith:underground/giant_bee_hive",
+      "required": false
+    },
+    {
+      "id": "terralith:underground/mining_outpost",
+      "required": false
+    },
+    {
+      "id": "terralith:underground/oak_cabin",
+      "required": false
+    },
+    {
+      "id": "terralith:underground/old_refinery",
+      "required": false
+    },
+    {
+      "id": "terralith:underground/sunken_tower",
+      "required": false
+    },
+    {
+      "id": "terralith:underground/witch_hut",
+      "required": false
+    },
+    {
+      "id": "terralith:underground_cabin",
+      "required": false
+    },
+    {
+      "id": "terralith:valley_lodge",
+      "required": false
+    },
+    {
+      "id": "terralith:witch_hut",
+      "required": false
+    }
+  ]
+}
