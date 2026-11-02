@@ -108,12 +108,13 @@
 - 汇报只说：做了什么、验证到哪级、还缺什么。
 
 ## 8 模型分工（11-02 定，角色固定，配置在 `tools/ai/roles.json`）
+11-02 用户原话：「Command Code里面只能用 GLM-5.3 Flash和DeepSeek V4.1 Flash」，其他 Command Code 模型不进调度。
 | 角色 | 做什么 | 模型（左到右，额度用完换下一个） |
 |---|---|---|
 | 总监 Claude | 写卡、定方向、闸门与最终验收、发布、改线上 | 当前会话，不进调度 |
-| 主程 | 脚本逻辑、场景、疑难修复 | gpt-6.1-sol → Sonnet 5.5（GOAT）→ Kimi K3.1 Pro |
-| 数据 | 配方、战利品、进度、标签、配置 | gpt-6.1-terra → GLM-5.3 → GLM-5.2 |
+| 主程 | 脚本逻辑、场景、疑难修复 | gpt-6.1-sol |
+| 数据 | 配方、战利品、进度、标签、配置 | gpt-6.1-terra |
 | 文书 | 资料、汉化、文档、日志归类、只读巡查 | DeepSeek V4.1 Flash → GLM-5.3 Flash → gpt-6-luna |
-| 复核 | 只读核对，必须和执行者不同厂商 | Codex 做的给 DeepSeek V4 Pro → GLM-5.3；Command Code 做的给 gpt-6.1-sol → gpt-6.1-terra |
+| 复核 | 只读核对，必须和执行者不同厂商 | Codex 做的给 DeepSeek Harness 里的 V4.1 Flash（`dsh headless` 只读，11-02 用户定）→ Command Code 的 V4.1 Flash → GLM-5.3 Flash，额度没了用 gpt-6-luna（用户定，此时同厂商例外）；Command Code 做的给 gpt-6.1-sol → gpt-6.1-terra → gpt-6-luna |
 
-除文书外，所有新任务先由 DeepSeek V4.1 Flash 试一轮（`roles.json` 的 `first`，11-02 用户要求：最便宜，工作尽量让它做），失败带反馈走上表角色链。工具报错换同级下一个模型；卡住、校验失败、复核退回升一档并在上一轮分支上接着做，主程也失败就停下等 Claude。Claude 写卡后把任务加进 `tools/ai/queue.json`（id、title、role、brief、card、write 写入范围、after 依赖；要起服的场景写进 `verify`，由调度器在主机上排队跑，不留给执行模型；要联网的加 `net: true`，只派 Command Code），用 `python3 tools/ai/dispatch.py loop 3` 派活，`status` 看进度和各模型战绩，失败分支留在 `ai/<id>-<轮次>`；监控面板 `python3 tools/ai/panel.py`（http://127.0.0.1:8765）看每轮结果和 GOAT 估算花费。Command Code 的额度按单模型冷却，一个模型用完不拖累其他模型。Claude Pro 与总监窗口共用，不进调度；Glyph Cluster 等运营方不明的模型不用。改了调度器或换模型先跑 `doctor`（执行模型真写文件）。发布、mc update、动世界或玩家数据一律不进队列。复核是模型互审，不替代第 7 节「独立验收」档的卡由 Claude 把关。
+所有新任务先走便宜梯队（`roles.json` 的 `first`，11-02 用户要求：写好规划后简单工作让它们做，再逐步升档）：DeepSeek V4.1 Flash → GLM-5.3 Flash → gpt-6-luna，每级失败带反馈升下一级，都不行再走上表角色链。按实际能力分配：某模型在同角色任务里 `cheap_skip_after`（3）轮全败就自动跳过；Claude 判定难的卡在队列写 `hard: true`，直接走角色链。工具报错换同级下一个模型；卡住、校验失败、复核退回升一档并在上一轮分支上接着做，主程也失败就停下等 Claude。Claude 写卡后把任务加进 `tools/ai/queue.json`（id、title、role、brief、card、write 写入范围、after 依赖；要起服的场景写进 `verify`，由调度器在主机上排队跑，不留给执行模型；要联网的加 `net: true`，只派 Command Code），用 `python3 tools/ai/dispatch.py loop 3` 派活，`status` 看进度和各模型战绩，失败分支留在 `ai/<id>-<轮次>`；监控面板 `python3 tools/ai/panel.py`（http://127.0.0.1:8765）看每轮结果和 GOAT 估算花费。Command Code 的额度按单模型冷却，一个模型用完不拖累其他模型。Claude Pro 与总监窗口共用，不进调度；Glyph Cluster 等运营方不明的模型不用。改了调度器或换模型先跑 `doctor`（执行模型真写文件）。发布、mc update、动世界或玩家数据一律不进队列。复核是模型互审，不替代第 7 节「独立验收」档的卡由 Claude 把关。

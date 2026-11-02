@@ -41,6 +41,7 @@ SHARED = ["test-server", "tools/temurin-21", "tools/client-test", "tools/verify-
 LIMIT_RE = re.compile(r"rate.?limit|usage limit|quota|429|too many requests|credit|额度|limit reached|hit your", re.I)
 CMD = "/Applications/Command Code.app/Contents/Resources/app/node_modules/command-code/dist/index.mjs"
 CODEX = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
+DSH = "/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"
 HOME = str(Path.home())
 MU = threading.RLock()  # 队列文件、状态文件、main 分支都只许一个线程碰
 SERVER = threading.Lock()  # 测试服只有一个，场景排队跑
@@ -179,6 +180,29 @@ def parse_cmd(stdout):
     return stdout, None
 
 
+def parse_dsh(stdout):
+    """DeepSeek Harness 的事件流：返回 (最终文字, 累计用量)。"""
+    text, usage = stdout, {"inputTokens": 0, "outputTokens": 0, "cacheReadTokens": 0, "cacheWriteTokens": 0}
+    for line in stdout.splitlines():
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue
+        if not isinstance(row, dict):
+            continue
+        if row.get("type") == "final":
+            text = row.get("text", "")
+        for k, v in (row.get("usage") or {}).items():
+            if k in usage:
+                usage[k] += v
+    return text, usage
+
+
+def deepseek_key():
+    """沙箱读不到 ~/.claude，由调度器取好经环境变量传入，绝不写进日志。"""
+    return load(Path(HOME) / ".claude/deepseek.json", {}).get("env", {}).get("ANTHROPIC_AUTH_TOKEN", "")
+
+
 def call(engine, prompt, tree, readonly, timeout):
     """返回 (退出码, 标准输出, 全部输出)。"""
     tool, model, effort = engine.split(":", 2)
@@ -190,6 +214,9 @@ def call(engine, prompt, tree, readonly, timeout):
         args = [CODEX, "exec", "-m", model, "-c", f'model_reasoning_effort="{effort}"', "-C", str(tree),
                 "-s", "read-only" if readonly else "workspace-write", "--skip-git-repo-check", prompt]
         env = clean_env()
+    elif tool == "dsh":  # 只读由 Harness 自带沙箱保证；macOS 沙箱不能嵌套，外面不再套
+        args = [DSH, "headless", "--json", "-"]
+        env = {**clean_env(), "DEEPSEEK_API_KEY": deepseek_key(), "DSH_PERMISSION_MODE": "read-only" if readonly else "workspace-write"}
     else:
         fd, sb = tempfile.mkstemp(suffix=".sb", dir=ROOT / "work")
         os.write(fd, sandbox_profile(tree, not readonly).encode())
@@ -199,11 +226,11 @@ def call(engine, prompt, tree, readonly, timeout):
                 "--output-format", "json", "--yolo"]  # -p 模式没有确认弹窗，不给会在第一个受限工具处提前收尾；写入范围由 sandbox-exec 限定
         env = clean_env()
     try:
-        r = subprocess.run(args, cwd=tree, env=env, stdin=subprocess.DEVNULL, capture_output=True,
-                           text=True, errors="replace", timeout=timeout)
-        if tool != "cmd":
+        stdin = {"input": prompt} if tool == "dsh" else {"stdin": subprocess.DEVNULL}
+        r = subprocess.run(args, cwd=tree, env=env, capture_output=True, text=True, errors="replace", timeout=timeout, **stdin)
+        if tool not in ("cmd", "dsh"):
             return r.returncode, r.stdout, r.stdout + "\n" + r.stderr
-        text, usage = parse_cmd(r.stdout)
+        text, usage = (parse_cmd if tool == "cmd" else parse_dsh)(r.stdout)
         tail = f"\n[用量] {json.dumps(usage)}" if usage else ""
         return r.returncode, text, text + "\n" + r.stderr + tail
     except subprocess.TimeoutExpired as e:
@@ -427,16 +454,19 @@ def run_task(t, q):
         done = settle(t, q, kind, feedback)
         if done is not None:
             return done
-    # 最便宜的模型先试一轮：做成就省钱，失败带着反馈走原角色链，不占升档。
-    first = cfg.get("first")
-    if first and not held and not t.get("first_done") and role != "文书" and not cooled(first):
+    # 便宜模型逐级试：做成就省钱，失败带着反馈升到下一级，都不行再走原角色链。
+    cheap = [] if held or t.get("first_done") else ladder(t, cfg)
+    tried = set(cheap)
+    if cheap:
         t["first_done"] = True
         role = "首发"
     while role:
-        spec = {"chain": [first], "next": t["role"]} if role == "首发" else cfg["roles"][role]
+        if role == "首发" and not cheap:
+            role = t["role"]
+        spec = {"chain": [cheap.pop(0)], "next": "首发"} if role == "首发" else cfg["roles"][role]
         moved = False
         for engine in spec["chain"]:
-            if cooled(engine) or (t.get("net") and engine.startswith("codex:")):
+            if cooled(engine) or (t.get("net") and engine.startswith("codex:")) or (role != "首发" and engine in tried):
                 continue
             n += 1
             t["rounds"] = n
@@ -468,6 +498,28 @@ def run_task(t, q):
     t.update(status="已停止", note=(feedback.replace("\n", " ")[:80] or "已无可用模型"))
     save_queue(q)
     return False
+
+
+def role_record(role, cfg):
+    """{模型: [该角色任务里的执行轮数, 成功数]}，按实际战绩决定便宜模型还接不接这类活。"""
+    record, times = {}, round_times()
+    for x in queue()["tasks"]:
+        if x["role"] == role:
+            for r in rounds(x, cfg, times):
+                row = record.setdefault(r["model"], [0, 0])
+                row[0] += r["state"] != "中断"
+                row[1] += r["state"] == "通过"
+    return record
+
+
+def ladder(t, cfg):
+    """这张任务要试的便宜模型。hard 卡直接走角色链；同角色连败到门槛的模型自动跳过。"""
+    if t.get("hard"):
+        return []
+    record = role_record(t["role"], cfg)
+    limit = cfg.get("cheap_skip_after", 3)
+    return [e for e in cfg.get("first", []) if not (record.get(e.split(":")[1], [0, 0])[0] >= limit
+                                                     and record[e.split(":")[1]][1] == 0)]
 
 
 def locked(fn):

@@ -284,6 +284,25 @@ def 进行中的轮不算成功():
 
 
 @case
+def 解析Harness事件流():
+    d = setup(["fake:w.sh:good"], ["fake:w.sh:good"])
+    m = module(d)
+    out = '{"type":"status","usage":{"inputTokens":3,"outputTokens":1}}\n{"type":"status","usage":{"inputTokens":2,"outputTokens":1}}\n{"type":"final","text":"结论：通过"}\n'
+    text, usage = m.parse_dsh(out)
+    assert text == "结论：通过" and usage["inputTokens"] == 5 and usage["outputTokens"] == 2
+
+
+@case
+def 便宜梯队按能力跳过():
+    d = setup(["fake:w.sh:good"], ["fake:w.sh:good"])
+    m = module(d)
+    cfg = {"first": ["cmd:甲:high", "cmd:乙:high"], "cheap_skip_after": 3}
+    m.role_record = lambda role, c: {"甲": [3, 0], "乙": [3, 1]}
+    assert m.ladder({"role": "数据"}, cfg) == ["cmd:乙:high"]
+    assert m.ladder({"role": "数据", "hard": True}, cfg) == []
+
+
+@case
 def 权限放开写入靠沙箱限制():
     d = setup(["fake:w.sh:good"], ["fake:w.sh:good"])
     m = module(d)

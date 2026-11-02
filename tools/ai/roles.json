@@ -8,19 +8,20 @@
     },
     "数据": {
       "用途": "配方、战利品、进度、标签、配置等纯数据卡",
-      "chain": ["codex:gpt-6.1-terra:medium", "cmd:zai-org/glm-5.3:high", "cmd:zai-org/glm-5.2:high"],
+      "chain": ["codex:gpt-6.1-terra:medium"],
       "next": "主程"
     },
     "主程": {
       "用途": "脚本逻辑、场景测试、疑难修复",
-      "chain": ["codex:gpt-6.1-sol:high", "cmd:claude-sonnet-5-5:high", "cmd:moonshotai/kimi-k3.1-pro:high"],
+      "chain": ["codex:gpt-6.1-sol:high"],
       "next": null
     }
   },
-  "first": "cmd:deepseek/deepseek-v4.1-flash:high",
+  "first": ["cmd:deepseek/deepseek-v4.1-flash:high", "cmd:z-ai/glm-5.3-flash:high", "codex:gpt-6-luna:medium"],
+  "cheap_skip_after": 3,
   "review": {
-    "codex": ["cmd:deepseek/deepseek-v4-pro:high", "cmd:zai-org/glm-5.3:high"],
-    "cmd": ["codex:gpt-6.1-sol:high", "codex:gpt-6.1-terra:medium"]
+    "codex": ["dsh:deepseek-flash:high", "cmd:deepseek/deepseek-v4.1-flash:high", "cmd:z-ai/glm-5.3-flash:high", "codex:gpt-6-luna:medium"],
+    "cmd": ["codex:gpt-6.1-sol:high", "codex:gpt-6.1-terra:medium", "codex:gpt-6-luna:medium"]
   },
   "goat": {
     "_来源": "commandcode.ai 官方价格页与 GOAT 页，11-02 查；官方称额度可能调整。prices 为 [输入, 输出, 缓存读取, 月额度]，美元，DeepSeek 按错峰价",
