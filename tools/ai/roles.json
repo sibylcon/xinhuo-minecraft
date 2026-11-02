@@ -18,7 +18,9 @@
     }
   },
   "first": ["cmd:deepseek/deepseek-v4.1-flash:high", "cmd:z-ai/glm-5.3-flash:high", "codex:gpt-6-luna:medium"],
+  "first_roles": ["文书", "数据"],
   "cheap_skip_after": 3,
+  "fix_rounds": 2,
   "review": {
     "codex": ["dsh:deepseek-flash:high", "cmd:deepseek/deepseek-v4.1-flash:high", "cmd:z-ai/glm-5.3-flash:high", "codex:gpt-6-luna:medium"],
     "cmd": ["codex:gpt-6.1-sol:high", "codex:gpt-6.1-terra:medium", "codex:gpt-6-luna:medium"]

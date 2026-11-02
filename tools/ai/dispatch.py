@@ -3,14 +3,17 @@
 
 python3 tools/ai/dispatch.py status          看队列
 python3 tools/ai/dispatch.py doctor          逐个模型试通：执行模型真写文件，复核模型只读
+python3 tools/ai/dispatch.py start [并行数]  后台常驻跑（平时用这个）：额度冷却和等复核都自己等，到点继续，不用守着
 python3 tools/ai/dispatch.py next            跑下一张可自动的任务
-python3 tools/ai/dispatch.py loop [并行数]   连续跑到没有可跑的任务，写入范围重叠的不同时跑，一张失败不拦别张
+python3 tools/ai/dispatch.py loop [并行数] [--watch]  前台连续跑；--watch 时没活也等到冷却结束再跑
 python3 tools/ai/dispatch.py run <id>        指定跑一张
+python3 tools/ai/dispatch.py retry <id> [提示]  把停下的任务放回队列，提示会交给执行模型；调度运行中也能用
 
 队列字段：verify 是完成后调度器在主机上跑的命令，起服场景写这里，执行模型不用自己跑；
 net: true 只派给 Command Code（它的沙箱挡 ssh 和密钥，Codex 沙箱断网）。
-工具报错或没写结果换同级下一个模型；卡住、校验失败、复核退回升一档，并在上一轮分支上接着做。
-loop 运行时不要手改 queue.json，结束时会被覆盖。
+校验失败、复核退回不算模型不行：同一模型在同一工作区、同一上下文里续修（fix_rounds 次），修不好才升一档。
+工具报错或没写结果换同级下一个模型；环境坏了和结果写「需总监」的直接停，不扣模型、不升档。
+运行中可以改 queue.json 的任务定义（标题、brief、依赖等）和加新任务，下一次保存时读回；status 等运行字段以调度器内存为准。
 失败的分支保留在 ai/<id>-<次数>，main 不受影响。
 发布、改线上、动世界和玩家数据不进队列，由 Claude 与人工流程处理。
 """
@@ -39,6 +42,12 @@ EVENTS = ROOT / "work/ai-events.log"  # 面板读的流水
 HEALTH = ROOT / "work/ai-doctor.json"
 SHARED = ["test-server", "tools/temurin-21", "tools/client-test", "tools/verify-data", "tools/reports/registry", "tools/reports/lang"]  # 校验要读的大目录，不进 git，只读链接
 LIMIT_RE = re.compile(r"rate.?limit|usage limit|quota|429|too many requests|credit|额度|limit reached|hit your", re.I)
+RESET_RE = re.compile(r"(?:resets?|try again) in (?:(\d+)\s*h\w*\s*)?(\d+)\s*m", re.I)  # 报错里写了几时恢复就照它等
+SESSION_RE = re.compile(r"^session id: (\S+)", re.M)  # Codex 的会话 ID，续修靠它
+ENV_RE = re.compile(r"FileNotFoundError.*(temurin|/java)|No space left|Address already in use|没有世界 ")  # 这类失败与模型的改动无关
+SERVER_BUSY = "已有测试服在跑"
+JOB_FIELDS = ("title", "role", "card", "brief", "after", "write", "verify", "net", "review", "auto", "hard", "hint")  # Claude 写的任务定义，其余字段由调度器维护
+STOPPED = ("已停止", "等合并")
 CMD = "/Applications/Command Code.app/Contents/Resources/app/node_modules/command-code/dist/index.mjs"
 CODEX = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
 DSH = "/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"
@@ -77,8 +86,35 @@ def queue():
     return load(AI / "queue.json", {"tasks": []})
 
 
+def refresh(q):
+    """运行中读回 Claude 改的任务定义和新任务，内存只保留运行字段，手改不再被覆盖。"""
+    with MU:
+        mine = {t["id"]: t for t in q["tasks"]}
+        for d in queue()["tasks"]:
+            t = mine.get(d["id"])
+            if t is None:
+                q["tasks"].append(d)
+                continue
+            for k in JOB_FIELDS:
+                if k in d:
+                    t[k] = d[k]
+                else:
+                    t.pop(k, None)
+            if d.get("requeue") and t.get("requeued") != d["requeue"]:  # retry 命令留的记号
+                t["requeued"] = d["requeue"]
+                t["fresh"] = True
+                if t.get("status") in STOPPED:
+                    t.update(status="待办", note="Claude 放回队列")
+                t.pop("hold_tries", None)
+
+
 def save_queue(q):
     with MU:
+        refresh(q)
+        requeue = {x["id"]: x["requeue"] for x in queue()["tasks"] if x.get("requeue")}
+        for t in q["tasks"]:
+            if t["id"] in requeue:
+                t["requeue"] = requeue[t["id"]]
         save(AI / "queue.json", q)
         lines = ["# 调度运行状态", "", f"更新：{now()}（调度器自动写，勿手改）", "",
                  "| 任务 | 角色 | 状态 | 说明 |", "|---|---|---|---|"]
@@ -203,13 +239,17 @@ def deepseek_key():
     return load(Path(HOME) / ".claude/deepseek.json", {}).get("env", {}).get("ANTHROPIC_AUTH_TOKEN", "")
 
 
-def call(engine, prompt, tree, readonly, timeout):
-    """返回 (退出码, 标准输出, 全部输出)。"""
+def call(engine, prompt, tree, readonly, timeout, session=None):
+    """返回 (退出码, 标准输出, 全部输出)。session 只有 Codex 用得上，别的工具靠同一工作区和反馈接着做。"""
     tool, model, effort = engine.split(":", 2)
     sb = None
     if tool == "fake":  # 仅测试用
         args = ["bash", str(ROOT / model), effort]
-        env = {**os.environ, "PROMPT": prompt}
+        env = {**os.environ, "PROMPT": prompt, "RESUMED": session or ""}
+    elif tool == "codex" and session:
+        args = [CODEX, "exec", "resume", session, "-m", model, "-c", f'model_reasoning_effort="{effort}"',
+                "-c", 'sandbox_mode="workspace-write"', "--skip-git-repo-check", prompt]
+        env = clean_env()
     elif tool == "codex":
         args = [CODEX, "exec", "-m", model, "-c", f'model_reasoning_effort="{effort}"', "-C", str(tree),
                 "-s", "read-only" if readonly else "workspace-write", "--skip-git-repo-check", prompt]
@@ -241,14 +281,22 @@ def call(engine, prompt, tree, readonly, timeout):
             Path(sb).unlink(missing_ok=True)
 
 
-def worker_prompt(t, feedback):
+def worker_prompt(t, feedback, resumed=False):
+    if resumed:  # 模型还记得任务和读过的文件，只给这一次的问题
+        return f"""调度器校验或复核没过，你的上一轮改动已提交在当前工作区。只修下面的问题，不要重读无关内容，不要重做已经对的部分：
+
+{feedback[-4000:]}
+
+规则不变（只改任务允许的路径、不提交、不起服）。修完更新 tools/reports/ai/{t['id']}/结果.md，第一行仍写「完成」「卡住」或「需总监」。"""
     brief = t["brief"]
     if t.get("card"):
         brief += f"\n任务卡：{t['card']}（只读这张卡的「需读」所列内容）。"
-    fix = f"\n\n上一轮没过，工作区里是它留下的内容，接着做，必须先解决：\n{feedback[-3000:]}" if feedback else ""
+    if t.get("hint"):
+        brief += f"\n总监补充：{t['hint']}"
+    fix = f"\n\n上一轮没过，工作区里是它留下的内容，接着做，必须先解决：\n{feedback[-4000:]}" if feedback else ""
     extra = ""
     if t.get("verify"):
-        extra += f"\n- 你完成后调度器会在主机上跑：{'；'.join(t['verify'])}。你不用也不能自己跑，不要因为跑不了它写「卡住」；失败会带着输出退回给你。"
+        extra += f"\n- 你完成后调度器会在主机上跑：{'；'.join(t['verify'])}。你不用也不能自己跑，跑不了不算「卡住」，写「完成」交上来；失败会带着输出退回给你。"
     if t.get("net"):
         extra += "\n- 本任务可以联网只读查公开资料。"
     return f"""你是《薪火》Minecraft 整合包项目的执行者，只做下面这一件事。当前目录是这张任务专用的 git 工作区。
@@ -261,7 +309,8 @@ def worker_prompt(t, feedback):
 - 不跑 git 提交，不连服务器，不起测试服，不运行 packwiz update --all，不重跑一次性生成器。
 - 不确定的写「未验证」，不编造。任务外的问题只记录，不顺手改。
 - 不更新 STATUS.md 和任务板，调度器和总监负责。{extra}
-- 完成后写 tools/reports/ai/{t['id']}/结果.md：第一行只写「完成」或「卡住」，后面写做了什么、改了哪些文件、怎么验证的、还缺什么。"""
+- 查资料别全盘搜索：Java 工具（含 javap）在 tools/temurin-21/jdk-21.0.13+9/Contents/Home/bin，模组 jar 在 test-server/mods，原版 jar 是 tools/client-test/versions/1.21.1/1.21.1.jar，物品先查 docs/全量台账.md，不要 find /。
+- 完成后写 tools/reports/ai/{t['id']}/结果.md：第一行只写「完成」「卡住」或「需总监」，后面写做了什么、改了哪些文件、怎么验证的、还缺什么。「卡住」是你试过仍做不下去；「需总监」是任务卡有误或要定方向，换更强的模型也解决不了，写清要定什么。"""
 
 
 def review_prompt(t, diff, report):
@@ -273,26 +322,58 @@ def review_prompt(t, diff, report):
 执行者报告：
 {report[:6000]}
 
-改动：
+改动（超长时截断，完整的用 git diff main...HEAD 看）：
 {diff[:50000]}
 
 只查会让玩家或后续工作出错的真问题：要求没做到、事实或 ID 错误、改坏现有内容、越出任务范围。文风偏好不算。
 最后一行必须是「结论：通过」或「结论：退回」，退回时前面逐条写清文件、问题和怎么改。"""
 
 
-def verify(t, paths, tree):
+def digest(out):
+    """失败要点：场景的 ✗ 行不能被结尾的模组警告挤掉，否则模型根本不知道哪项没过。"""
+    keep = [x for x in out.splitlines() if re.search(r"✗|未通过|通过 \d+ 项|Error:|异常", x) and not re.match(r"\s*\[\d+\]", x)]
+    return "\n".join(keep)[:3000] or out[-1500:]
+
+
+def verify(t, paths, tree, logdir=None, n=0):
+    try:
+        return run_checks(t, paths, tree, logdir, n)
+    finally:  # 校验脚本生成的东西不算任务改动，续修时不能带进提交
+        git("checkout", "--", ".", cwd=tree, check=False)
+        git("clean", "-fdq", cwd=tree, check=False)
+
+
+def run_checks(t, paths, tree, logdir, n):
+    """返回 (问题文字, 种类)：种类 fix 是改动有问题，env 是环境有问题。"""
     cmds = list(t.get("verify", []))
-    if any(p.startswith("pack/") for p in paths):
+    if any(p.startswith("pack/") for p in paths) and "python3 tools/scripts/datacheck.py" not in cmds:
         cmds.append("python3 tools/scripts/datacheck.py")
     for c in cmds:
-        with SERVER if "scenario.py" in c else nullcontext():
-            try:
-                r = subprocess.run(c, shell=True, cwd=tree, capture_output=True, text=True, errors="replace", timeout=1800)
-            except subprocess.TimeoutExpired:
-                return f"校验超时：{c}"
-        if r.returncode:
-            return f"校验失败：{c}\n{(r.stdout + r.stderr)[-1500:]}"
-    return ""
+        for _ in range(10):  # 测试服被别的窗口占着就等，不算失败
+            with SERVER if "scenario.py" in c else nullcontext():
+                try:
+                    r = subprocess.run(c, shell=True, cwd=tree, capture_output=True, text=True, errors="replace", timeout=1800)
+                except subprocess.TimeoutExpired:
+                    return f"校验超时：{c}", "fix"
+            if SERVER_BUSY not in r.stdout + r.stderr:
+                break
+            time.sleep(60)
+        out = r.stdout + r.stderr
+        if not r.returncode:
+            continue
+        if SERVER_BUSY in out or ENV_RE.search(out):
+            return f"环境问题：{c}\n{out[-800:]}", "env"
+        where = ""
+        if logdir:
+            log = logdir / f"{n}-校验.log"
+            log.write_text(out, "utf-8")
+            where = f"\n完整输出：{log}"
+            m = re.search(r"详情 (\S+\.json)", out)
+            if m and (tree / m[1]).exists():
+                shutil.copy(tree / m[1], logdir / f"{n}-场景.json")
+                where += f"\n逐项结果：{logdir / f'{n}-场景.json'}"
+        return f"校验失败：{c}\n{digest(out)}{where}", "fix"
+    return "", ""
 
 
 def cool_key(engine):
@@ -303,14 +384,28 @@ def cool_key(engine):
 
 def cooled(engine):
     with MU:
-        return load(STATE, {}).get("cooldown", {}).get(cool_key(engine), 0) > time.time()
+        cd = load(STATE, {}).get("cooldown", {})
+    return max(cd.get(cool_key(engine), 0), cd.get(engine.split(":")[0], 0)) > time.time()
 
 
-def set_cooldown(engine, minutes):
+def set_cooldown(engine, minutes, pool=False):
     with MU:
         state = load(STATE, {})
-        state.setdefault("cooldown", {})[cool_key(engine)] = time.time() + minutes * 60
+        state.setdefault("cooldown", {})[engine.split(":")[0] if pool else cool_key(engine)] = time.time() + minutes * 60
         save(STATE, state)
+
+
+def hit_limit(engine, full, cfg):
+    """报错写了恢复时间就照它等；5 小时额度是整个账号共用，一个模型撞上，其余模型不用再试。"""
+    m = RESET_RE.search(full)
+    minutes = int(m[1] or 0) * 60 + int(m[2]) + 2 if m else cfg["cooldown_minutes"]
+    set_cooldown(engine, minutes, pool="5-hour" in full)
+
+
+def verdict(out):
+    """「结论：通过/退回」取最后一次出现，模型在后面多说一句也认得出。"""
+    found = re.findall(r"结论[：:]\s*\**\s*(通过|退回)", out)
+    return found[-1] if found else ""
 
 
 def review(t, engine, tree, cfg, logdir, n, report):
@@ -322,38 +417,59 @@ def review(t, engine, tree, cfg, logdir, n, report):
             continue
         code, out, full = call(rev, review_prompt(t, diff, report), tree, True, cfg["timeout_minutes"] * 60)
         (logdir / f"{n}-复核.log").write_text(f"[{rev}]\n{full}", "utf-8")
+        said = verdict(out)
+        if said:
+            return said == "通过", out
         if code and LIMIT_RE.search(full[-4000:]):
-            set_cooldown(rev, cfg["cooldown_minutes"])
+            hit_limit(rev, full, cfg)
             note = "复核方额度耗尽"
             continue
-        lines = [x.strip() for x in out.strip().splitlines() if x.strip()]
-        last = lines[-1] if lines else ""
-        if "结论：通过" in last:
-            return True, out
-        if "结论：退回" in last:
-            return False, out
         note = f"复核没有给出明确结论（退出码{code}）"
     return None, note
 
 
-def attempt(t, q, engine, n, feedback, cfg, logdir):
-    """跑一轮。返回 (结果, 文字)：done/limit/tool/retry/hold/merge。"""
-    tag = f"{t['id']}-{n}"
-    base = t.get("base", "main")
-    if not git("rev-parse", "--verify", "-q", base, check=False).strip():
-        base = "main"
-    tree = open_tree(tag, base)
+def sync_main(t, tree, paths):
+    """合并前先并入最新 main 再查一遍，别的任务刚合进去的内容可能和这张相撞。返回 (种类, 文字)，都空表示可以合并。"""
+    with MU:
+        checkpoint()
+        head = git("rev-parse", "HEAD", cwd=tree)
+        r = subprocess.run(["git", "merge", "-q", "--no-edit", "main"], cwd=tree, capture_output=True, text=True)
+        if r.returncode:
+            git("merge", "--abort", cwd=tree, check=False)
+            return "merge", (r.stdout + r.stderr)[-600:]
+    if head != git("rev-parse", "HEAD", cwd=tree) and any(p.startswith("pack/") for p in paths):
+        problem, why = verify({}, paths, tree)
+        if problem:
+            return ("env" if why == "env" else "fix"), "并入最新 main 后：" + problem
+    return "", ""
+
+
+def attempt(t, q, engine, n, feedback, cfg, logdir, ctx):
+    """跑一轮。返回 (结果, 文字)：done/limit/tool/retry/fix/ask/env/hold/merge。
+    ctx 记着这个模型的工作区和会话；返回 fix 时工作区留着，同一模型接着修。"""
+    tag = ctx.get("tag") or f"{t['id']}-{n}"
+    tree = ctx.get("tree")
+    if not tree:
+        base = t.get("base", "main")
+        if not git("rev-parse", "--verify", "-q", base, check=False).strip():
+            base = "main"
+        tree = open_tree(tag, base)
+        ctx.update(tag=tag, tree=tree)
+    ctx["live"] = False
     keep = False
     try:
-        code, _, full = call(engine, worker_prompt(t, feedback), tree, False, cfg["timeout_minutes"] * 60)
+        timeout = cfg["timeout_minutes"] * 60
+        code, _, full = call(engine, worker_prompt(t, feedback, bool(ctx.get("session"))), tree, False, timeout, ctx.get("session"))
+        if code and ctx.get("session") and not LIMIT_RE.search(full[-4000:]):  # 会话续不上就新开，工作区和反馈都还在
+            code, _, full = call(engine, worker_prompt(t, feedback), tree, False, timeout)
+        found = SESSION_RE.search(full)
+        ctx["session"] = found[1] if found else None
         (logdir / f"{n}-执行.log").write_text(f"[{engine}]\n{full}", "utf-8")
         result = tree / "tools/reports/ai" / t["id"] / "结果.md"
         report = result.read_text("utf-8") if result.exists() else ""
         if result.parent.exists():  # 报告目录不进 git，工作区删除前带回主目录
             shutil.copytree(result.parent, logdir / f"第{n}轮", dirs_exist_ok=True)
-        if (code or not report.strip()) and LIMIT_RE.search(full[-4000:]):
-            set_cooldown(engine, cfg["cooldown_minutes"])
-            return "limit", "额度耗尽"
+        limited = (code or not report.strip()) and LIMIT_RE.search(full[-4000:])
         paths = commit_tree(tree, f"{t['id']}：{t['title']}（第{n}轮，{engine.split(':')[1]}）")
         keep = bool(paths)
         bad = [p for p in paths if not allowed(p, t.get("write", []))]
@@ -363,13 +479,19 @@ def attempt(t, q, engine, n, feedback, cfg, logdir):
             return "retry", "越权改动：" + "、".join(bad[:10])
         if paths:
             t["base"] = f"ai/{tag}"
+        if limited:  # 半成品已提交，下一个模型接着做
+            hit_limit(engine, full, cfg)
+            return "limit", "额度耗尽"
         if code or not report.strip():
             return "tool", f"退出码 {code}，未写结果.md：{full[-1200:]}"
+        if head == "需总监":
+            return "ask", report[:1200]
         if head != "完成":
             return "retry", f"结果.md 第一行是「{head or '空'}」：{report[:1200] or '未写结果.md'}"
-        problem = verify(t, paths, tree)
+        problem, why = verify(t, paths, tree, logdir, n)
         if problem:
-            return "retry", problem
+            ctx["live"] = why != "env"
+            return why, problem
         t.update(engine=engine, changed=paths, branch=f"ai/{tag}")
         if t.get("review", True) and paths:
             t["phase"] = "复核"
@@ -378,21 +500,29 @@ def attempt(t, q, engine, n, feedback, cfg, logdir):
             if ok is None:
                 return "hold", text
             if not ok:
-                return "retry", "复核退回：\n" + text
+                ctx["live"] = True
+                return "fix", "复核退回：\n" + text
         if paths:
+            why, text = sync_main(t, tree, paths)
+            if why:
+                ctx["live"] = why == "fix"
+                return why, text
             err = merge(f"ai/{tag}", f"合并 {t['id']}：{t['title']}")
             if err:
                 return "merge", err
         keep = False
         return "done", f"{engine.split(':')[1]} 完成，改动{len(paths)}个文件"
     finally:
-        close_tree(tree)
-        if not keep:
-            with MU:
-                git("branch", "-D", f"ai/{tag}", check=False)
+        if not ctx["live"]:
+            close_tree(tree)
+            ctx.pop("tree", None)
+            if not keep:
+                with MU:
+                    git("branch", "-D", f"ai/{tag}", check=False)
 
 
 KINDS = {"done": "完成", "limit": "额度耗尽，换模型", "tool": "工具失败，换同级", "retry": "没过，升一档",
+         "fix": "校验或复核没过，同模型续修", "ask": "要总监定，停下", "env": "环境问题，停下",
          "hold": "等复核", "merge": "合并冲突，等 Claude"}
 
 
@@ -404,34 +534,50 @@ def recheck(t, cfg, logdir):
         path = logdir / f"第{t['rounds']}轮/结果.md"
         report = path.read_text("utf-8") if path.exists() else ""
         ok, text = review(t, t["engine"], tree, cfg, logdir, t["rounds"], report)
+        if ok is None:
+            return "hold", text
+        if not ok:
+            t["base"] = t["branch"]
+            text = "复核退回：\n" + text
+            (logdir / f"{t['rounds']}-问题.md").write_text(text, "utf-8")
+            return "retry", text
+        why, text = sync_main(t, tree, t.get("changed", []))
+        if why:
+            t["base"] = t["branch"]
+            return ("retry" if why == "fix" else why), text
+        git("update-ref", f"refs/heads/{t['branch']}", "HEAD", cwd=tree)  # 并入 main 的结果带回分支
+        err = merge(t["branch"], f"合并 {t['id']}：{t['title']}")
+        return ("merge", err) if err else ("done", f"{t['engine'].split(':')[1]} 完成，复核补过")
     finally:
         close_tree(tree)
         with MU:
             git("branch", "-D", f"ai/{tag}", check=False)
-    if ok is None:
-        return "hold", text
-    if not ok:
-        t["base"] = t["branch"]
-        return "retry", "复核退回：\n" + text
-    err = merge(t["branch"], f"合并 {t['id']}：{t['title']}")
-    return ("merge", err) if err else ("done", f"{t['engine'].split(':')[1]} 完成，复核补过")
 
 
 def settle(t, q, kind, text):
-    """done/hold/merge 收尾，返回 True/False；其余返回 None 表示继续。"""
-    if kind in ("done", "hold", "merge"):
+    """done/hold/merge/ask/env 收尾，返回 True/False；其余返回 None 表示继续。"""
+    if kind in ("done", "hold", "merge", "ask", "env"):
         t.pop("current", None)
         t.pop("phase", None)
     if kind == "done":
         t.pop("base", None)
+        t.pop("feedback", None)
         t.update(status="完成", note=text, finished=now())
         with MU:
             for i in range(1, t["rounds"] + 1):  # -d 只删已合并的，越权留底的不动
                 git("branch", "-d", f"ai/{t['id']}-{i}", check=False)
         save_queue(q)
         return True
-    if kind in ("hold", "merge"):
-        t.update(status="等复核" if kind == "hold" else "等合并", note=text.replace("\n", " ")[:80], hold=kind == "hold")
+    if kind == "hold":
+        if "没有给出明确结论" in text:
+            t["hold_tries"] = t.get("hold_tries", 0) + 1
+        gave_up = t.get("hold_tries", 0) >= 3
+        t.update(status="已停止" if gave_up else "等复核", note=text.replace("\n", " ")[:80], hold=not gave_up)
+        save_queue(q)
+        return False
+    if kind in ("merge", "ask", "env"):
+        event(f"{t['id']} {KINDS[kind]}")
+        t.update(status="等合并" if kind == "merge" else "已停止", note=("要总监定：" if kind == "ask" else "") + text.replace("\n", " ")[:100])
         save_queue(q)
         return False
     return None
@@ -445,12 +591,15 @@ def run_task(t, q):
         return False
     logdir = REPORTS / t["id"]
     logdir.mkdir(parents=True, exist_ok=True)
-    held = t.pop("hold", False)
+    held = t.get("hold", False)  # 复核跑完才清，半路被打断下次还是补复核
+    t.pop("note", None)
     t.update(status="进行中", started=now())
     save_queue(q)
-    role, feedback, n = t["role"], "", t.get("rounds", 0)
+    logs = [int(p.name.split("-")[0]) for p in logdir.glob("*-执行.log")]
+    role, feedback, n = t["role"], t.get("feedback", ""), max([t.get("rounds", 0), *logs])  # 轮次只增不减，旧日志不被盖掉
     if held:
         kind, feedback = recheck(t, cfg, logdir)
+        t.pop("hold", None)
         done = settle(t, q, kind, feedback)
         if done is not None:
             return done
@@ -468,26 +617,34 @@ def run_task(t, q):
         for engine in spec["chain"]:
             if cooled(engine) or (t.get("net") and engine.startswith("codex:")) or (role != "首发" and engine in tried):
                 continue
-            n += 1
-            t["rounds"] = n
-            t.update(current=engine.split(":")[1], phase="执行", round_started=time.time())
-            save_queue(q)
-            event(f"{t['id']} 第{n}轮开始：{engine.split(':')[1]}")
-            kind, text = attempt(t, q, engine, n, feedback, cfg, logdir)
-            event(f"{t['id']} 第{n}轮结果：{KINDS.get(kind, kind)}")
-            done = settle(t, q, kind, text)
-            if done is not None:
-                return done
-            (logdir / f"{n}-问题.md").write_text(text, "utf-8")
-            if kind == "limit":
-                continue
-            feedback = text
-            if kind == "tool":  # 工具坏了换同级，不算这一档做不了
+            ctx, fixes = {}, 0
+            while True:
+                n += 1
+                t["rounds"] = n
+                t.update(current=engine.split(":")[1], phase="执行", round_started=time.time())
+                save_queue(q)
+                event(f"{t['id']} 第{n}轮开始：{engine.split(':')[1]}")
+                kind, text = attempt(t, q, engine, n, feedback, cfg, logdir, ctx)
+                event(f"{t['id']} 第{n}轮结果：{KINDS.get(kind, kind)}")
+                (logdir / f"{n}-问题.md").write_text(text, "utf-8") if kind != "done" and kind != "hold" else None
+                done = settle(t, q, kind, text)
+                if done is not None:
+                    return done
+                if kind == "limit":
+                    break
+                feedback = t["feedback"] = text
+                if kind != "fix" or fixes >= cfg.get("fix_rounds", 2):
+                    break
+                fixes += 1
+            if ctx.get("live"):
+                close_tree(ctx["tree"])
+            if kind in ("limit", "tool"):  # 额度没了或工具坏了换同级，不算这一档做不了
                 continue
             moved = True
             break  # 做不下去才升级
-        if not moved and not feedback and role != "首发":
+        if not moved and role != "首发" and (not feedback or not spec["next"]) and any(cooled(e) for e in spec["chain"]):
             t.pop("current", None)
+            t.pop("phase", None)
             t.update(status="等额度", note=f"{role}额度已用完，冷却后自动重试")
             save_queue(q)
             return False
@@ -500,6 +657,9 @@ def run_task(t, q):
     return False
 
 
+NOT_COUNTED = ("中断", "额度", "环境")  # 这几种不是模型能力问题，不进战绩
+
+
 def role_record(role, cfg):
     """{模型: [该角色任务里的执行轮数, 成功数]}，按实际战绩决定便宜模型还接不接这类活。"""
     record, times = {}, round_times()
@@ -507,14 +667,14 @@ def role_record(role, cfg):
         if x["role"] == role:
             for r in rounds(x, cfg, times):
                 row = record.setdefault(r["model"], [0, 0])
-                row[0] += r["state"] != "中断"
+                row[0] += r["state"] not in NOT_COUNTED
                 row[1] += r["state"] == "通过"
     return record
 
 
 def ladder(t, cfg):
     """这张任务要试的便宜模型。hard 卡直接走角色链；同角色连败到门槛的模型自动跳过。"""
-    if t.get("hard"):
+    if t.get("hard") or t["role"] not in cfg.get("first_roles", [t["role"]]):
         return []
     record = role_record(t["role"], cfg)
     limit = cfg.get("cheap_skip_after", 3)
@@ -531,6 +691,18 @@ def locked(fn):
             print("已有调度在运行")
             return 0
         return fn()
+
+
+def running():
+    """有没有调度器拿着运行锁。"""
+    LOCK.parent.mkdir(parents=True, exist_ok=True)
+    with open(LOCK, "a") as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            return True
+        fcntl.flock(f, fcntl.LOCK_UN)
+    return False
 
 
 def busy():
@@ -550,9 +722,10 @@ def ready(t, q):
 
 def recover(q):
     """拿到运行锁时还写着进行中的，是上次被打断留下的，放回队列。"""
+    refresh(q)
     for t in q["tasks"]:
         if t.get("status") == "进行中":
-            t.update(status="待办", note="上次运行被打断，重新排队")
+            t.update(status="等复核" if t.get("hold") else "待办", note="上次运行被打断，重新排队")
 
 
 def overlap(a, b):
@@ -580,31 +753,53 @@ def cmd_next():
     return 3
 
 
-def cmd_loop(jobs):
+def waiting(q):
+    return [t for t in q["tasks"] if t.get("status") == "等额度" or (t.get("status") == "等复核" and t.get("hold"))]
+
+
+def next_wake(q):
+    """等额度、等复核的任务下一次该试的时间，没有这种任务返回 0。"""
+    if not waiting(q):
+        return 0
+    left = [v for v in load(STATE, {}).get("cooldown", {}).values() if v > time.time()]
+    return min(left) if left else time.time() + 1800
+
+
+def cmd_loop(jobs, watch=False):
     who = busy()
     if who:
         print("STATUS 显示有人在做，本次不跑：", who[:60])
         return 2
     q = queue()
     recover(q)
-    running, tried, failed = {}, set(), False
+    running_, tried, failed, wake = {}, set(), False, 0
     with ThreadPoolExecutor(jobs) as pool:
         while True:
             with MU:
+                refresh(q)
+                if wake and time.time() >= wake:
+                    tried -= {t["id"] for t in waiting(q)}
+                    wake = 0
                 for t in q["tasks"]:
-                    if len(running) >= jobs:
+                    if len(running_) >= jobs:
                         break
-                    if t["id"] in tried or not ready(t, q) or any(overlap(t, x) for x in running.values()):
+                    if not ready(t, q) or any(overlap(t, x) for x in running_.values()):
+                        continue
+                    if t["id"] in tried and not t.pop("fresh", False):
                         continue
                     print("开始", t["id"], t["title"], flush=True)
                     tried.add(t["id"])
                     t["status"] = "进行中"
-                    running[pool.submit(run_task, t, q)] = t
-            if not running:
-                return 1 if failed else 0
-            finished, _ = wait(running, return_when=FIRST_COMPLETED)
+                    running_[pool.submit(run_task, t, q)] = t
+                wake = wake or (next_wake(q) if watch else 0)
+            if not running_:
+                if not wake:
+                    return 1 if failed else 0
+                time.sleep(min(30, max(1, wake - time.time())))
+                continue
+            finished, _ = wait(running_, timeout=30 if watch else None, return_when=FIRST_COMPLETED)
             for f in finished:
-                t = running.pop(f)
+                t = running_.pop(f)
                 try:
                     failed = not f.result() or failed
                 except Exception as e:
@@ -612,6 +807,32 @@ def cmd_loop(jobs):
                     t.update(status="已停止", note=f"调度器出错：{e}"[:80])
                     save_queue(q)
                 report(t)
+
+
+def cmd_start(jobs):
+    if running():
+        print("调度器已在运行")
+        return 0
+    log = open(ROOT / "work/ai-loop.log", "a")
+    subprocess.Popen([sys.executable, str(Path(__file__).resolve()), "loop", str(jobs), "--watch"], cwd=ROOT,
+                     stdin=subprocess.DEVNULL, stdout=log, stderr=log, start_new_session=True)
+    print("已在后台启动，日志 work/ai-loop.log")
+    return 0
+
+
+def cmd_retry(tid, hint):
+    q = queue()
+    t = next((x for x in q["tasks"] if x["id"] == tid), None)
+    if not t:
+        print("队列里没有", tid)
+        return 2
+    t["requeue"] = time.time()
+    if hint:
+        t["hint"] = hint
+    with MU:
+        save(AI / "queue.json", q)
+    print("已放回队列" + ("，运行中的调度器会读到" if running() else "，dispatch.py start 后开跑"))
+    return 0
 
 
 def cmd_run(tid):
@@ -627,8 +848,14 @@ def cmd_run(tid):
 
 
 def cmd_status():
-    for t in queue()["tasks"]:
-        print(f"{t.get('status', '待办'):<6} {t['role']:<4} {t['id']:<10} {t.get('note', t['title'])[:70]}")
+    q = queue()
+    stuck = [t["id"] for t in q["tasks"] if t.get("status") in STOPPED]
+    print(f"调度器：{'运行中' if running() else '未运行'}" + (f"；停下等处理：{'、'.join(stuck)}" if stuck else ""))
+    for t in q["tasks"]:
+        doing = ""
+        if t.get("status") == "进行中" and t.get("current"):
+            doing = f"{t['current']} {t.get('phase', '')} {int((time.time() - t.get('round_started', time.time())) / 60)}分钟 第{t.get('rounds', 1)}轮"
+        print(f"{t.get('status', '待办'):<6} {t['role']:<4} {t['id']:<10} {(doing or t.get('note') or t['title'])[:70]}")
     left = {k: int((v - time.time()) / 60) for k, v in load(STATE, {}).get("cooldown", {}).items() if v > time.time()}
     if left:
         print("额度冷却（分钟）：", left)
@@ -687,7 +914,8 @@ def rounds(t, cfg=None, times=None):
             continue
         problem = logdir / f"{n}-问题.md"
         status = t.get("status", "待办")
-        state = "没过" if problem.exists() else {"完成": "通过", "进行中": "进行中", "等复核": "等复核",
+        said = problem.read_text("utf-8", "replace")[:6] if problem.exists() else ""
+        state = "额度" if said.startswith("额度耗尽") else "环境" if said.startswith("环境问题") else "没过" if problem.exists() else {"完成": "通过", "进行中": "进行中", "等复核": "等复核",
                                                   "等合并": "等合并"}.get(status, "中断") if n == last else "中断"
         usage = tokens_of(text)
         row = {"n": n, "model": head[1], "tool": head[0], "state": state, "time": time.strftime("%m-%d %H:%M", time.localtime(log.stat().st_mtime)),
@@ -715,7 +943,7 @@ def scoreboard():
     for t in queue()["tasks"]:
         for r in rounds(t, cfg, times):
             s = stats.setdefault(r["model"], [0, 0, 0.0])
-            s[0] += 1
+            s[0] += r["state"] not in NOT_COUNTED
             s[1] += r["state"] == "通过"
             s[2] += r["cost"] or 0
             if r.get("review_cost"):
@@ -762,7 +990,12 @@ def main():
     if a[0] == "next":
         return locked(cmd_next)
     if a[0] == "loop":
-        return locked(lambda: cmd_loop(int(a[1]) if len(a) > 1 else 3))
+        jobs = next((int(x) for x in a[1:] if x.isdigit()), 3)
+        return locked(lambda: cmd_loop(jobs, "--watch" in a))
+    if a[0] == "start":
+        return cmd_start(int(a[1]) if len(a) > 1 else 3)
+    if a[0] == "retry" and len(a) >= 2:
+        return cmd_retry(a[1], " ".join(a[2:]))
     if a[0] == "run" and len(a) == 2:
         return locked(lambda: cmd_run(a[1]))
     print(__doc__)

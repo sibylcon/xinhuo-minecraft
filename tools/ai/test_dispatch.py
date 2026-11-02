@@ -27,6 +27,10 @@ case "$1" in
   crash)   echo 工具坏了 >&2; exit 3;;
   silent)  echo 只说话不干活;;
   half)    echo 上一轮 > docs/b.md; echo 半成品 > docs/a.md; printf '卡住\n' > "$R/结果.md";;
+  needfix) echo 'session id: abc'; case "$PROMPT" in *只修下面*) [ "$RESUMED" = abc ] && echo 对 > docs/a.md;; *) echo 错 > docs/a.md;; esac; printf '完成\n' > "$R/结果.md";;
+  ask)     printf '需总监\n任务卡写错了\n' > "$R/结果.md";;
+  reset)   echo 半成品 > docs/a.md; echo "You've reached your 5-hour usage limit. Resets in 34m (4:13 PM)." >&2; exit 1;;
+  seen)    grep -q 半成品 docs/a.md && echo 接上了 > docs/a.md && printf '完成\n' > "$R/结果.md";;
   race)    echo 任务版 > docs/a.md; echo 主线抢先 > "$MAIN/docs/a.md"; printf '完成\n' > "$R/结果.md";;
 esac
 '''
@@ -330,6 +334,141 @@ def 沙箱只放行工作区():
     assert touch(d / "docs/外面.txt") != 0
     sb.write_text(m.sandbox_profile(tree, False))
     assert touch(tree / "no.txt") != 0
+
+
+def edit(d, **kw):
+    p = d / "tools/ai/queue.json"
+    q = json.loads(p.read_text("utf-8"))
+    q["tasks"][0].update(kw)
+    p.write_text(json.dumps(q, ensure_ascii=False))
+
+
+def module(d):
+    os.environ["AI_ROOT"] = str(d)
+    spec = importlib.util.spec_from_file_location("dispatch_x", d / "tools/ai/dispatch.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+@case
+def 校验没过同模型同会话续修():
+    d = setup(["fake:w.sh:needfix"], ["fake:w.sh:stuck"])
+    edit(d, verify=["grep -q 对 docs/a.md"])
+    t = go(d)
+    assert t["status"] == "完成" and t["rounds"] == 2, t
+    assert (d / "docs/a.md").read_text().strip() == "对"
+    clean(d)
+
+
+@case
+def 续修用完才升档():
+    d = setup(["fake:w.sh:good"], ["fake:w.sh:good"])
+    edit(d, verify=["false"])
+    t = go(d)
+    assert t["status"] == "已停止" and t["rounds"] == 6, t  # 两档各 1 次加 2 次续修
+    clean(d)
+
+
+@case
+def 需总监立即停不升档():
+    d = setup(["fake:w.sh:ask"], ["fake:w.sh:good"])
+    t = go(d)
+    assert t["status"] == "已停止" and t["rounds"] == 1 and "要总监定" in t["note"], t
+
+
+@case
+def 环境问题不耗轮不升档():
+    d = setup(["fake:w.sh:good"], ["fake:w.sh:good"])
+    edit(d, verify=["echo 'FileNotFoundError: x/temurin-21/java'; false"])
+    t = go(d)
+    assert t["status"] == "已停止" and t["rounds"] == 1 and "环境问题" in t["note"], t
+
+
+@case
+def 额度按报错时间冷却且半成品不丢():
+    d = setup(["fake:w.sh:reset"], ["fake:w.sh:seen"])
+    t = go(d)
+    assert t["status"] == "等额度" and t["base"] == "ai/T1-1", t
+    assert "半成品" in subprocess.run(["git", "show", "ai/T1-1:docs/a.md"], cwd=d, capture_output=True, text=True).stdout
+    left = json.loads((d / "work/ai-state.json").read_text("utf-8"))["cooldown"]["fake"] - time.time()
+    assert 2000 < left < 2300, left  # 共用池：34 分钟加 2 分钟余量，整个工具都等
+    (d / "work/ai-state.json").write_text("{}")
+    cfg = json.loads((d / "tools/ai/roles.json").read_text("utf-8"))
+    cfg["roles"]["低"]["chain"] = ["fake:w.sh:seen"]
+    (d / "tools/ai/roles.json").write_text(json.dumps(cfg, ensure_ascii=False))
+    t = go(d)
+    assert t["status"] == "完成" and (d / "docs/a.md").read_text().strip() == "接上了", t
+
+
+@case
+def 等额度到点自动继续():
+    d = setup(["fake:w.sh:good"], ["fake:w.sh:good"])
+    m = module(d)
+    m.set_cooldown("fake:w.sh:good", 0.05)
+    edit(d, status="等额度")
+    t = go(d, "loop", "1", "--watch")
+    assert t["status"] == "完成", t
+
+
+@case
+def 运行中手改定义不被覆盖():
+    d = setup(["fake:w.sh:good"], ["fake:w.sh:good"])
+    m = module(d)
+    q = m.queue()
+    q["tasks"][0]["status"] = "进行中"
+    edit(d, brief="新说明")
+    p = d / "tools/ai/queue.json"
+    disk = json.loads(p.read_text("utf-8"))
+    disk["tasks"].append({"id": "T9", "title": "新", "role": "低", "brief": "b", "write": []})
+    p.write_text(json.dumps(disk, ensure_ascii=False))
+    m.save_queue(q)
+    out = json.loads(p.read_text("utf-8"))["tasks"]
+    assert out[0]["brief"] == "新说明" and out[0]["status"] == "进行中" and out[1]["id"] == "T9", out
+
+
+@case
+def 放回队列带提示():
+    d = setup(["fake:w.sh:ask"], ["fake:w.sh:good"])
+    go(d)
+    r = setup(["fake:w.sh:good"], ["fake:w.sh:good"])
+    edit(r, status="已停止", note="x", first_done=True)
+    go(r, "retry", "T1", "看第三步")
+    t = go(r, "next")
+    assert t["status"] == "完成", t
+
+
+@case
+def 打断的补复核恢复为等复核():
+    d = setup(["fake:w.sh:good"], ["fake:w.sh:good"])
+    m = module(d)
+    q = m.queue()
+    q["tasks"][0].update(status="进行中", hold=True)
+    m.recover(q)
+    assert q["tasks"][0]["status"] == "等复核"
+
+
+@case
+def 结论取最后一次且容忍尾话():
+    m = module(setup(["fake:w.sh:good"], ["fake:w.sh:good"]))
+    assert m.verdict("结论：退回\n改好后\n**结论：通过**\n谢谢") == "通过"
+    assert m.verdict("还行") == ""
+
+
+@case
+def 失败要点不被警告挤掉():
+    m = module(setup(["fake:w.sh:good"], ["fake:w.sh:good"]))
+    text = "✗ run.五档门槛\n" + "[12] ain/WARN mixin 噪音\n" * 500 + "通过 30 项，失败 1 项\n"
+    got = m.digest(text)
+    assert "✗ run.五档门槛" in got and "噪音" not in got
+
+
+@case
+def 主程不走便宜梯队():
+    d = setup(["fake:w.sh:good"], ["fake:w.sh:good"])
+    m = module(d)
+    cfg = {"first": ["fake:w.sh:good"], "first_roles": ["文书"], "cheap_skip_after": 3, "roles": {"主程": {"chain": []}}}
+    assert m.ladder({"role": "主程", "id": "x"}, cfg) == []
 
 
 fails = 0
