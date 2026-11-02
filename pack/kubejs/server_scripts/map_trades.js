@@ -11,9 +11,3 @@ ItemEvents.entityInteracted(event => {
   if (!event.level.isClientSide()) liandongWanderingMaps(event.target);
 });
 
-// 制图师提供基础探路图；档位地图的结构定位由战利品表生成。
-VillagerTradesEvent.addTrades(event => {
-  event.addTrade('minecraft:cartographer', 3,
-    [Item.of('minecraft:emerald', 14), Item.of('minecraft:compass')],
-    Item.of('minecraft:map').withName('档2探路图'));
-});
