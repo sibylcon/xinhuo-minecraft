@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "apotheosis:tower_main",
+    "apotheosis:tower_leaf",
+    "apotheosis:tower_sand",
+    "apotheosis:tower_spruce",
+    "ars_additions:ruined_portal",
+    "ars_additions:ruined_portal_large"
+  ]
+}

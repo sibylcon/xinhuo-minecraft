@@ -10,11 +10,11 @@
           "functions": [
             {
               "function": "minecraft:exploration_map",
-              "destination": "liandong:tier_4",
+              "destination": "liandong:map_tier_4",
               "decoration": "minecraft:red_x",
               "zoom": 2,
-              "search_radius": 100,
-              "skip_existing_chunks": true
+              "search_radius": 16,
+              "skip_existing_chunks": false
             },
             {
               "function": "minecraft:set_name",

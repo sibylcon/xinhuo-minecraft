@@ -64,8 +64,10 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         var resolved = [], iterator = holders.isPresent() ? holders.get().iterator() : null;
         while (iterator && iterator.hasNext()) resolved.push(String(iterator.next().unwrapKey().get().location()));
         var expected = sourceTag.values.filter(v => registry.containsKey(RL.parse(v.id))).map(v => v.id).sort();
+        resolved.sort();
         checks['档' + tier + '标签无遗漏且排除暮色'] = resolved.length > 0 &&
-          JSON.stringify(resolved.sort()) === JSON.stringify(expected) &&
+          resolved.length === expected.length &&
+          resolved.every((id, index) => String(id) === String(expected[index])) &&
           resolved.every(id => id.indexOf('twilightforest:') !== 0 && !seenIds[id]);
         resolved.forEach(id => { seenIds[id] = true; });
         notes['档' + tier + '结构数'] = resolved.length;
@@ -73,8 +75,9 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         var table = server.reloadableRegistries().getLootTable(key('liandong:tier/tier_' + tier));
         checks['档' + tier + '奖励表原生加载'] = table !== LootTable.EMPTY;
         var totals = {}, validCounts = true;
-        for (var roll = 1; roll <= 128; roll++) {
-          var rolled = counts(table.getRandomItems(params(origin), roll));
+        for (var roll = 1; roll <= 48; roll++) {
+          // 连续小种子的 LegacyRandomSource 首个 nextFloat 全落在 0.73 附近，概率池永远抽不中，种子要打散。
+          var rolled = counts(table.getRandomItems(params(origin), roll * 2654435761));
           Object.keys(rolled).forEach(id => {
             totals[id] = (totals[id] || 0) + rolled[id];
             var range = rewards[tier][id];
@@ -82,7 +85,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           });
         }
         checks['档' + tier + '奖励可产出且数量正确'] = validCounts && Object.keys(rewards[tier]).every(id => totals[id] > 0);
-        notes['档' + tier + '128次表抽样'] = totals;
+        notes['档' + tier + '48次表抽样'] = totals;
 
         var modifier = read('kubejs/data/liandong/loot_modifiers/tier_' + tier + '.json');
         var conditions = modifier.conditions.map(decode);

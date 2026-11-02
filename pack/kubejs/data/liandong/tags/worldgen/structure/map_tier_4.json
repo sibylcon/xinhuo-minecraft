@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:ancient_city",
+    "cataclysm:ruined_citadel",
+    "cataclysm:soul_black_smith"
+  ]
+}

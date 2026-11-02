@@ -58,35 +58,44 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
             var prefix = 'liandong:journey/explore_tier_' + tier + '_' + mod;
             if (row.id !== prefix && row.id !== prefix + '_part_2') valid = false;
           });
-          return valid && JSON.stringify(adv.requirements) === JSON.stringify([names]) &&
+          var requirements = adv.requirements;
+          return valid && requirements != null && requirements.length === 1 &&
+            requirements[0].length === names.length &&
+            names.every((name, index) => String(requirements[0][index]) === String(name)) &&
             adv.display.title === row.name && adv.display.description.indexOf('+' + row.xp + ' 角色经验') >= 0 && !adv.rewards;
         });
       });
       notes['新增图鉴预算'] = {分档条数: counts, 总经验: xp};
       run('新增图鉴总经验1368且保留既有100条首达', function() {
-        return xp === 1368 && JSON.stringify(counts) === JSON.stringify([8, 12, 9, 4, 3]) &&
+        return xp === 1368 && counts.length === 5 &&
+          counts.every((count, index) => Number(count) === [8, 12, 9, 4, 3][index]) &&
           cfg.advancements.filter(r => r.source === 'exploration' && r.id.indexOf('liandong:journey/explore_tier_') !== 0).length === 100;
       });
       [2, 3, 4].forEach(function(tier) {
         run('档' + tier + '地图表与结构标签已加载', function() {
           var key = RK.create(Registries.LOOT_TABLE, RL.parse('liandong:tier/map_tier_' + tier));
-          var tag = TagKey.create(Registries.STRUCTURE, RL.parse('liandong:tier_' + tier));
+          var tag = TagKey.create(Registries.STRUCTURE, RL.parse('liandong:map_tier_' + tier));
           var members = registry.getTag(tag);
           return server.reloadableRegistries().get().registryOrThrow(Registries.LOOT_TABLE).getHolderOrThrow(key).value() != null &&
             members.isPresent() && members.get().size() > 0;
         });
       });
-      var generated = null, located = false;
+      var generated = null, maps = null, located = false;
       run('档2地图表实际生成一件地图', function() {
         generated = LDTierMaps.generate(world, Vec3.atCenterOf(world.getSharedSpawnPos()), 2);
         notes['地图表生成结果'] = generated.map(function(stack) {
           return {物品: String(stack.id), 数量: Number(stack.getCount()), 地图ID: String(stack.get(Components.MAP_ID)),
             标记: String(stack.get(Components.MAP_DECORATIONS))};
         });
-        if (generated.length !== 1 || generated[0].getCount() !== 1) {
+        // 全局战利品修改器可能附赠物品；地图自身仍须恰好一件。
+        maps = generated.filter(function(stack) {
+          var id = String(stack.id);
+          return id === 'minecraft:filled_map' || id === 'minecraft:map';
+        });
+        if (maps.length !== 1 || Number(maps[0].getCount()) !== 1) {
           throw Error('档2地图表应生成一件地图，实际结果见地图表生成结果');
         }
-        var stack = generated[0];
+        var stack = maps[0];
         located = LDTierMaps.located(stack);
         if (located) {
           var saved = world.getMapData(stack.get(Components.MAP_ID));
@@ -101,11 +110,11 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           return true;
         }
         if (String(stack.id) !== 'minecraft:map') throw Error('地图缺少地图ID或红X，且不是原生未定位时返回的普通地图');
-        notes['地图定位降级'] = '原生函数在半径100区块内未找到可用的未探索目标，返回普通地图；实际定位未验证。制图师不得出售它。';
+        notes['地图定位降级'] = '原生函数在当前配置搜索半径内未找到可用目标，返回普通地图；实际定位未验证。制图师不得出售它。';
         return true;
       });
       run('制图师档2交易只收定位图且同一村民只加一次', function() {
-        if (generated == null || generated.length !== 1) throw Error('未取得地图生成结果，先查看地图表检查');
+        if (maps == null || maps.length !== 1 || Number(maps[0].getCount()) !== 1) throw Error('未取得单件地图生成结果，先查看地图表检查');
         var Professions = Java.loadClass('net.minecraft.world.entity.npc.VillagerProfession');
         var Offers = Java.loadClass('net.minecraft.world.item.trading.MerchantOffers');
         var villager = world.createEntity('minecraft:villager');

@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:trial_chambers",
+    "mowziesmobs:monastery",
+    "mowziesmobs:wrought_chamber"
+  ]
+}
