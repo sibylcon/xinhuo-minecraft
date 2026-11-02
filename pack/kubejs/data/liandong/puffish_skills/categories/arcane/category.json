@@ -1,0 +1,15 @@
+{
+  "title": "奥术",
+  "description": "亲自施放铁魔法或新生魔艺法术、手工制作魔法物品就涨经验，最高20级。升级自动增强法术强度。",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "ars_nouveau:novice_spell_book"
+    }
+  },
+  "background": "minecraft:textures/block/stone.png",
+  "unlocked_by_default": true,
+  "starting_points": 0,
+  "spent_points_limit": 0,
+  "exclusive_root": false
+}

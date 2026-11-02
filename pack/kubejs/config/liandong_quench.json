@@ -1,0 +1,70 @@
+{
+  "_说明": "T6 淬炼。只被 server_scripts/45_quench.js 与 tools/scripts/datacheck.py 读。改数字不用改脚本。fee 是每冲一次先交的铜币（T9）。",
+  "enchant": {
+    "weapon": "liandong:quench_weapon",
+    "armor": "liandong:quench_armor"
+  },
+  "weapon_tag": "#minecraft:enchantable/weapon",
+  "armor_tag": "#minecraft:enchantable/armor",
+  "max_level": 10,
+  "broadcast_from": 7,
+  "steps": [
+    {
+      "material": "apotheosis:mysterious_scrap_metal",
+      "chance": 1.0,
+      "fee": 2
+    },
+    {
+      "material": "apotheosis:mysterious_scrap_metal",
+      "chance": 1.0,
+      "fee": 3
+    },
+    {
+      "material": "apotheosis:mysterious_scrap_metal",
+      "chance": 1.0,
+      "fee": 5
+    },
+    {
+      "material": "apotheosis:timeworn_fabric",
+      "chance": 0.8,
+      "fee": 8
+    },
+    {
+      "material": "apotheosis:timeworn_fabric",
+      "chance": 0.7,
+      "fee": 12
+    },
+    {
+      "material": "apotheosis:timeworn_fabric",
+      "chance": 0.6,
+      "fail_drop": 1,
+      "fee": 18
+    },
+    {
+      "material": "apotheosis:luminous_crystal_shard",
+      "chance": 0.5,
+      "fail_drop": 1,
+      "fee": 25
+    },
+    {
+      "material": "apotheosis:luminous_crystal_shard",
+      "chance": 0.4,
+      "fail_drop": 1,
+      "fee": 35
+    },
+    {
+      "material": "apotheosis:luminous_crystal_shard",
+      "chance": 0.35,
+      "fail_drop": 1,
+      "fail_wear": 0.25,
+      "fee": 50
+    },
+    {
+      "material": "apotheosis:arcane_sands",
+      "chance": 0.3,
+      "fail_drop": 1,
+      "fail_wear": 0.5,
+      "fee": 70
+    }
+  ]
+}

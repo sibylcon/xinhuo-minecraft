@@ -1,0 +1,30 @@
+{
+  "parent": "culturaldelights:main/vat",
+  "display": {
+    "icon": {
+      "id": "culturaldelights:cheese_wedge",
+      "count": 1
+    },
+    "title": "芝士之触",
+    "description": "吃下奶酪，短时间内清除你身上的大部分状态效果",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "cheesy": {
+      "trigger": "minecraft:effects_changed",
+      "conditions": {
+        "effects": {
+          "culturaldelights:cheesy": {}
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "cheesy"
+    ]
+  ]
+}

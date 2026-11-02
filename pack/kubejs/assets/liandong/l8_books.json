@@ -1,0 +1,33 @@
+{
+ "files": [
+  "apotheosis:patchouli_books/apoth_chronicle/zh_cn/entries/adventure/affix_loot/affixes.json",
+  "apotheosis:patchouli_books/apoth_chronicle/zh_cn/entries/adventure/affix_loot/wandering_trader.json",
+  "apotheosis:patchouli_books/apoth_chronicle/zh_cn/entries/adventure/attributes/overheal.json",
+  "apotheosis:patchouli_books/apoth_chronicle/zh_cn/entries/adventure/mobs/invaders.json",
+  "apotheosis:patchouli_books/apoth_chronicle/zh_cn/entries/adventure/world_tiers/select_screen.json",
+  "apotheosis:patchouli_books/apoth_chronicle/zh_cn/entries/enchanting/enchantments/earths_boon.json",
+  "apotheosis:patchouli_books/apoth_chronicle/zh_cn/entries/enchanting/table/enchantability.json",
+  "apotheosis:patchouli_books/apoth_chronicle/zh_cn/entries/spawner/runes.json",
+  "butchery:patchouli_books/butchers_guide/zh_cn/entries/blocks/blood_grate.json",
+  "butchery:patchouli_books/butchers_guide/zh_cn/entries/items/rag.json",
+  "butchery:patchouli_books/butchers_guide/zh_cn/entries/items/salt.json",
+  "butchery:patchouli_books/butchers_guide/zh_cn/entries/resources/wishbone.json",
+  "irons_spellbooks:patchouli_books/iss_guide_book/zh_cn/entries/progression/early_game.json",
+  "irons_spellbooks:patchouli_books/iss_guide_book/zh_cn/entries/schools.json",
+  "irons_spellbooks:patchouli_books/iss_guide_book/zh_cn/entries/spell_books/casting_implements.json",
+  "irons_spellbooks:patchouli_books/iss_guide_book/zh_cn/entries/spell_books/craftable_spell_books.json",
+  "productivebees:patchouli_books/guide/zh_cn/entries/bees/solitary/ashy_mining.json",
+  "productivebees:patchouli_books/guide/zh_cn/entries/bees/solitary/blue_banded.json",
+  "productivebees:patchouli_books/guide/zh_cn/entries/bees/solitary/chocolate_mining.json",
+  "productivebees:patchouli_books/guide/zh_cn/entries/bees/solitary/digger.json",
+  "productivebees:patchouli_books/guide/zh_cn/entries/bees/solitary/green_carpenter.json",
+  "productivebees:patchouli_books/guide/zh_cn/entries/bees/solitary/leafcutter.json",
+  "productivebees:patchouli_books/guide/zh_cn/entries/bees/solitary/mason.json",
+  "productivebees:patchouli_books/guide/zh_cn/entries/bees/solitary/neon_cuckoo.json",
+  "productivebees:patchouli_books/guide/zh_cn/entries/bees/solitary/nomad.json",
+  "productivebees:patchouli_books/guide/zh_cn/entries/bees/solitary/reed.json",
+  "productivebees:patchouli_books/guide/zh_cn/entries/bees/solitary/resin.json",
+  "productivebees:patchouli_books/guide/zh_cn/entries/bees/solitary/sweat.json",
+  "productivebees:patchouli_books/guide/zh_cn/entries/bees/solitary/yellow_black_carpenter.json"
+ ]
+}

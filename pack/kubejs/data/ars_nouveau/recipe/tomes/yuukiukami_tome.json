@@ -1,0 +1,38 @@
+{
+  "type": "ars_nouveau:caster_tome",
+  "color": {
+    "b": 105,
+    "g": 1,
+    "id": "ars_nouveau:constant",
+    "r": 48
+  },
+  "flavour_text": "YuukiUkami的早期作品之一，此法术反映出他对精准和掌控的追求。法术中灌注着其创造者的奥术工巧，能从地下深处拉来矿物，就好像矿物本身在争先恐后地加入巫师不断增长的遗产。",
+  "name": "Yuuki的矿物采集术",
+  "sound": {},
+  "spell": [
+    "ars_nouveau:glyph_projectile",
+    "ars_nouveau:glyph_break",
+    "ars_nouveau:glyph_amplify",
+    "ars_nouveau:glyph_extract",
+    "ars_nouveau:glyph_pickup"
+  ],
+  "spellData": {
+    "color": {
+      "b": 105,
+      "g": 1,
+      "id": "ars_nouveau:constant",
+      "r": 48
+    },
+    "name": "Yuuki的矿物采集术",
+    "particleTimeline": {},
+    "recipe": [
+      "ars_nouveau:glyph_projectile",
+      "ars_nouveau:glyph_break",
+      "ars_nouveau:glyph_amplify",
+      "ars_nouveau:glyph_extract",
+      "ars_nouveau:glyph_pickup"
+    ],
+    "sound": {}
+  },
+  "tome_type": "ars_nouveau:caster_tome"
+}

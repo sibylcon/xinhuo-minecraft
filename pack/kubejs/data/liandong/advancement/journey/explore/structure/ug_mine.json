@@ -1,0 +1,35 @@
+{
+  "parent": "liandong:journey/explore/structure/ug_camp",
+  "display": {
+    "icon": {
+      "id": "minecraft:map"
+    },
+    "title": "首达地下废弃矿井",
+    "description": "一次性 +38 角色经验 · 探索。到达任一所列结构变体即完成，不要求战斗通关。",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "visit_0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "undergarden:depleted_mine"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "visit_0"
+    ]
+  ]
+}

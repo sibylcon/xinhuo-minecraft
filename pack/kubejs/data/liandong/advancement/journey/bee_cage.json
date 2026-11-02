@@ -1,0 +1,29 @@
+{
+  "parent": "liandong:journey/centrifuge",
+  "display": {
+    "icon": {
+      "id": "productivebees:bee_cage"
+    },
+    "title": "获得捕蜂笼",
+    "description": "一次性 +45 角色经验 · 农业。原生进度记录完成；可从各方向自由推进。",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "obtained": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "productivebees:bee_cage"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "obtained"
+    ]
+  ]
+}

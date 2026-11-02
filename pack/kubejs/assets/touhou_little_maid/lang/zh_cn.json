@@ -1,0 +1,10 @@
+{
+  "attribute.touhou_little_maid.maid_crossbow_attack_speed": "女仆弩箭攻击速度",
+  "attribute.touhou_little_maid.maid_gun_attack_speed": "女仆枪械攻击速度",
+  "attribute.touhou_little_maid.maid_hunger": "女仆饥饿值",
+  "attribute.touhou_little_maid.maid_passive_use_shield_tick": "女仆被动持盾时长",
+  "attribute.touhou_little_maid.maid_pickup_range": "女仆拾取范围",
+  "attribute.touhou_little_maid.maid_shoot_cooldown": "女仆射击冷却",
+  "attribute.touhou_little_maid.maid_trident_cooldown": "女仆三叉戟冷却",
+  "attribute.touhou_little_maid.maid_use_item_speed": "女仆使用物品速度"
+}

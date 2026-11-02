@@ -1,0 +1,143 @@
+{
+  "type": "gateways:normal",
+  "size": "medium",
+  "color": "#4A1F8F",
+  "waves": [
+    {
+      "max_wave_time": 2400,
+      "setup_time": 100,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:enderman",
+          "count": 3
+        }
+      ],
+      "modifiers": [
+        {
+          "type": "gateways:attribute",
+          "attribute": "minecraft:generic.max_health",
+          "operation": "add_multiplied_total",
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "max_wave_time": 2400,
+      "setup_time": 100,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:enderman",
+          "count": 3
+        },
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:endermite",
+          "count": 6
+        }
+      ],
+      "modifiers": [
+        {
+          "type": "gateways:attribute",
+          "attribute": "minecraft:generic.max_health",
+          "operation": "add_multiplied_total",
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "max_wave_time": 2400,
+      "setup_time": 100,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:enderman",
+          "count": 4,
+          "modifiers": [
+            {
+              "type": "gateways:gear_set",
+              "gear_set": "apotheosis:frontier/iron"
+            },
+            {
+              "type": "apotheosis:affix",
+              "affix_chance": 1.0
+            }
+          ]
+        }
+      ],
+      "modifiers": [
+        {
+          "type": "gateways:attribute",
+          "attribute": "minecraft:generic.max_health",
+          "operation": "add_multiplied_total",
+          "value": 0.5
+        }
+      ]
+    },
+    {
+      "max_wave_time": 2400,
+      "setup_time": 100,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "mutantmonsters:mutant_enderman",
+          "count": 2
+        }
+      ],
+      "modifiers": [
+        {
+          "type": "gateways:attribute",
+          "attribute": "minecraft:generic.max_health",
+          "operation": "add_multiplied_total",
+          "value": 0.5
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "gateways:counted",
+      "count": 2,
+      "reward": {
+        "type": "apotheosis:affix_item",
+        "rarities": [
+          "apotheosis:rare",
+          "apotheosis:epic"
+        ]
+      }
+    },
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "apotheosis:timeworn_fabric",
+        "count": 4
+      }
+    },
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "apotheosis:sigil_of_socketing",
+        "count": 1
+      }
+    },
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "irons_spellbooks:arcane_essence",
+        "count": 8
+      }
+    },
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "minecraft:ender_eye",
+        "count": 4
+      }
+    }
+  ],
+  "rules": {
+    "lives": 3,
+    "requires_nearby_player": true
+  }
+}

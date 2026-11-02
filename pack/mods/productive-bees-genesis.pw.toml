@@ -1,0 +1,13 @@
+name = "Productive Bees Genesis"
+filename = "productivebeesgenesis-1.0.10.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "2b23f30f39ccf0c3d263bfdf8d5ebc12b7a7444d"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8998703
+project-id = 1655067

@@ -1,0 +1,45 @@
+{
+	consume_items: false
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "pioneer"
+	group: ""
+	id: "6200000000000001"
+	images: [ ]
+	order_index: 0
+	quest_links: [ ]
+	quests: [
+		{
+			can_repeat: false
+			id: "6200000000000002"
+			rewards: [{
+				id: "6200000000000004"
+				item: {
+					count: 1
+					id: "lightmanscurrency:coin_iron"
+				}
+				team_reward: false
+				type: "item"
+			}]
+			tasks: [{
+				consume_items: false
+				id: "6200000000000003"
+				item: { count: 1, id: "minecraft:clock" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			can_repeat: false
+			dependencies: ["6200000000000002"]
+			id: "6200000000000005"
+			tasks: [{
+				id: "6200000000000006"
+				type: "checkmark"
+			}]
+			x: 1.0d
+			y: 0.0d
+		}
+	]
+}

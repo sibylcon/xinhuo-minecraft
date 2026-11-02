@@ -1,0 +1,55 @@
+{
+  "_说明": "K3 服务器面板的数据。改这里不用改脚本。",
+  "recommendations": [
+    {
+      "name": "资源收集", "ids": ["cobblestone", "log", "wheat"],
+      "actions": {"cobblestone": "挖石头；石镐、放熔炉各计一次经验，进度页可查", "log": "砍原木；放木门、木桶各计一次经验，进度页可查", "wheat": "收成熟小麦；种下首株作物也计一次经验，进度页可查"},
+      "fallback_page": "skills", "fallback_icon": "minecraft:iron_pickaxe", "fallback_action": "查看采矿、工程与农耕技能"
+    },
+    {
+      "name": "科技制作", "ids": ["andesite_alloy"],
+      "actions": {"andesite_alloy": "先做水车、石磨；合金留够造机器，多余再交收藏"},
+      "fallback_page": "skills", "fallback_icon": "create:andesite_alloy", "fallback_action": "查看工程技能，继续搭产线"
+    },
+    {
+      "name": "魔法制作", "ids": ["source_gem"],
+      "actions": {"source_gem": "菜单→指南书领笔记，先做新手法术书；宝石多余再交"},
+      "fallback_page": "books", "fallback_icon": "ars_nouveau:worn_notebook", "fallback_action": "查看魔法指南，选择新生魔艺笔记"
+    }
+  ],
+  "stage_goals": [
+    {"level": 10, "name": "水轮", "action": "接水车与磨机；法术可选新手书", "preparation": "留好安山合金和铁；暮色探索前带食物、护甲"},
+    {"level": 30, "name": "入火", "action": "备火抗探下界；也可先找矿脉或养资源蜂", "preparation": "带食物、耐温补给与回程物资"}
+  ],
+  "dims": [
+    {"name": "下界", "advancement": "minecraft:story/enter_the_nether"},
+    {"name": "末地", "advancement": "minecraft:story/enter_the_end"},
+    {"name": "暮色森林", "advancement": "twilightforest:root"},
+    {"name": "地下花园", "advancement": "undergarden:undergarden/enter_undergarden"}
+  ],
+  "dim_names": {
+    "minecraft:overworld": "主世界", "minecraft:the_nether": "下界", "minecraft:the_end": "末地",
+    "twilightforest:twilight_forest": "暮色森林", "undergarden:undergarden": "地下花园"
+  },
+  "bosses": [
+    "minecraft:ender_dragon", "minecraft:wither", "minecraft:elder_guardian", "minecraft:warden",
+    "twilightforest:naga", "twilightforest:lich", "twilightforest:minoshroom", "twilightforest:hydra",
+    "twilightforest:knight_phantom", "twilightforest:ur_ghast", "twilightforest:alpha_yeti", "twilightforest:snow_queen",
+    "cataclysm:ender_guardian", "cataclysm:netherite_monstrosity", "cataclysm:ignis", "cataclysm:the_harbinger",
+    "cataclysm:the_leviathan", "cataclysm:ancient_remnant", "cataclysm:maledictus", "cataclysm:scylla",
+    "mowziesmobs:ferrous_wroughtnaut", "mowziesmobs:frostmaw", "mowziesmobs:umvuthi", "mowziesmobs:sculptor",
+    "undergarden:forgotten_guardian", "irons_spellbooks:dead_king", "irons_spellbooks:fire_boss"
+  ],
+  "gates": ["liandong:rot_1", "liandong:rot_2", "liandong:bone_1", "liandong:bone_2", "liandong:void_1", "liandong:void_2", "liandong:deep", "liandong:boss_ignis", "liandong:boss_monstrosity", "liandong:boss_harbinger", "liandong:boss_maledictus", "liandong:boss_remnant", "liandong:boss_frostmaw"],
+  "books": [
+    {"name": "神化编年史", "icon": "minecraft:enchanted_book", "patchouli": "apotheosis:apoth_chronicle"},
+    {"name": "铁魔法指南", "icon": "minecraft:amethyst_shard", "patchouli": "irons_spellbooks:iss_guide_book"},
+    {"name": "新生魔艺笔记", "icon": "ars_nouveau:worn_notebook", "give": "ars_nouveau:worn_notebook"},
+    {"name": "应用能源指南", "icon": "ae2:guide", "guideme": "ae2:guide"},
+    {"name": "交易指南", "icon": "minecraft:emerald", "patchouli": "lightmanscurrency:trader_guide"},
+    {"name": "屠宰指南", "icon": "minecraft:iron_axe", "patchouli": "butchery:butchers_guide"},
+    {"name": "资源蜜蜂指南", "icon": "minecraft:honeycomb", "patchouli": "productivebees:guide"},
+    {"name": "女仆手册", "icon": "minecraft:cake", "patchouli": "touhou_little_maid:memorizable_gensokyo"}
+  ],
+  "moon_default": "平常的夜"
+}

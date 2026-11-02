@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "radius": 48,
+  "cancel_spawn_types": ["NATURAL", "CHUNK_GENERATION", "PATROL", "REINFORCEMENT"],
+  "respawn_resistance_seconds": 10,
+  "respawn_resistance_amplifier": 4,
+  "respawn_message": "重生保护 10 秒。死时带的东西在遗体里，回去右键取回"
+}

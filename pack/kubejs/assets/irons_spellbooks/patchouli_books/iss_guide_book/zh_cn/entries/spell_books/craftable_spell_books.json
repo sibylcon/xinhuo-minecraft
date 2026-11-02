@@ -1,0 +1,54 @@
+{
+    "name": "基础法术书",
+    "icon": "irons_spellbooks:iron_spell_book",
+    "category": "irons_spellbooks:root",
+    "sortnum": 1,
+    "read_by_default": true,
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "title": "可制作的法术书",
+            "text": "法术书需要使用一些基础材料与奥术材料制作。更高级的法术书可以铭刻更多更高品质的法术卷轴。"
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "irons_spellbooks:copper_spell_book",
+            "recipe2": "irons_spellbooks:iron_spell_book"
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "irons_spellbooks:gold_spell_book",
+            "recipe2": "irons_spellbooks:diamond_spell_book"
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "irons_spellbooks:netherite_spell_book",
+            "recipe2": "irons_spellbooks:dragonskin_spell_book"
+        },
+        {
+            "type": "patchouli:text",
+            "title": "命名法术书",
+            "text": "命名法术书散落在世界的各个角落，常为找对地方的幸运冒险者提供额外加成。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "irons_spellbooks:rotten_spell_book",
+            "text": "这本书或许曾经更加强大，如今已腐朽得只剩三页。即便如此，它仍比主世界大多数法术书更强。可以在主世界各处同样腐朽的地方搜刮到。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "irons_spellbooks:villager_spell_book",
+            "text": "一本普通的书加上一点祝福，就成了引导神圣魔法的合适媒介。与村民打好关系，尤其是从高位唤魔者手中解救俘虏，终有一天会让你得到一本。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "irons_spellbooks:blaze_spell_book",
+            "text": "每只烈焰人都在不知不觉中藏着一本这样的书。诀窍是杀死它们，并祈祷书别化成灰烬。"
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "irons_spellbooks:druidic_spell_book",
+            "text": "破败法术书中仍残留着强大的魔力。只要用对补救之法，这本书便能重获祝福。"
+        }
+    ]
+}

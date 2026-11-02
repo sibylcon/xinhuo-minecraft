@@ -1,0 +1,4 @@
+# F16：保留电力养蜂与离心机，禁用绕过蜂种培育的万象创世蜜蜂。
+myriadCreationsEnabled = false
+# 保持模组基础平衡预设。
+balanceProfile = "BASIC"

@@ -1,0 +1,15 @@
+{
+  "title": "畜牧",
+  "description": "喂动物繁殖、驯服就涨经验，最高 20 级。升级奖励自动生效，联动菜单→我的档案查看。",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:lead"
+    }
+  },
+  "background": "minecraft:textures/block/stone.png",
+  "unlocked_by_default": true,
+  "starting_points": 0,
+  "spent_points_limit": 0,
+  "exclusive_root": false
+}

@@ -1,0 +1,48 @@
+{
+  "type": "ars_nouveau:caster_tome",
+  "color": {
+    "b": 1,
+    "g": 1,
+    "id": "ars_nouveau:constant",
+    "r": 1
+  },
+  "flavour_text": "众所周知，乌鸦喜欢收集闪亮的东西，即便是在最黑暗的地方也一样。",
+  "name": "Crow的贪婪凝视",
+  "sound": {},
+  "spell": [
+    "ars_nouveau:glyph_self",
+    "ars_nouveau:glyph_sense_magic",
+    "ars_nouveau:glyph_extend_time",
+    "ars_nouveau:glyph_light",
+    "ars_nouveau:glyph_extend_time",
+    "ars_nouveau:glyph_extend_time",
+    "ars_nouveau:glyph_extend_time",
+    "ars_nouveau:glyph_extend_time",
+    "ars_nouveau:glyph_extend_time",
+    "ars_nouveau:glyph_extend_time"
+  ],
+  "spellData": {
+    "color": {
+      "b": 1,
+      "g": 1,
+      "id": "ars_nouveau:constant",
+      "r": 1
+    },
+    "name": "Crow的贪婪凝视",
+    "particleTimeline": {},
+    "recipe": [
+      "ars_nouveau:glyph_self",
+      "ars_nouveau:glyph_sense_magic",
+      "ars_nouveau:glyph_extend_time",
+      "ars_nouveau:glyph_light",
+      "ars_nouveau:glyph_extend_time",
+      "ars_nouveau:glyph_extend_time",
+      "ars_nouveau:glyph_extend_time",
+      "ars_nouveau:glyph_extend_time",
+      "ars_nouveau:glyph_extend_time",
+      "ars_nouveau:glyph_extend_time"
+    ],
+    "sound": {}
+  },
+  "tome_type": "ars_nouveau:caster_tome"
+}

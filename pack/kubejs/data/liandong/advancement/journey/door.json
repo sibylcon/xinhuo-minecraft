@@ -1,0 +1,150 @@
+{
+  "parent": "liandong:journey/root_0",
+  "display": {
+    "icon": {
+      "id": "minecraft:oak_door"
+    },
+    "title": "放下木门",
+    "description": "一次性 +25 角色经验 · 工程。原生进度记录完成；可从各方向自由推进。",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "placed_0": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "minecraft:oak_door"
+          }
+        ]
+      }
+    },
+    "placed_1": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "minecraft:spruce_door"
+          }
+        ]
+      }
+    },
+    "placed_2": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "minecraft:birch_door"
+          }
+        ]
+      }
+    },
+    "placed_3": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "minecraft:jungle_door"
+          }
+        ]
+      }
+    },
+    "placed_4": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "minecraft:acacia_door"
+          }
+        ]
+      }
+    },
+    "placed_5": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "minecraft:dark_oak_door"
+          }
+        ]
+      }
+    },
+    "placed_6": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "minecraft:mangrove_door"
+          }
+        ]
+      }
+    },
+    "placed_7": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "minecraft:cherry_door"
+          }
+        ]
+      }
+    },
+    "placed_8": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "minecraft:bamboo_door"
+          }
+        ]
+      }
+    },
+    "placed_9": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "minecraft:crimson_door"
+          }
+        ]
+      }
+    },
+    "placed_10": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "minecraft:warped_door"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "placed_0",
+      "placed_1",
+      "placed_2",
+      "placed_3",
+      "placed_4",
+      "placed_5",
+      "placed_6",
+      "placed_7",
+      "placed_8",
+      "placed_9",
+      "placed_10"
+    ]
+  ]
+}

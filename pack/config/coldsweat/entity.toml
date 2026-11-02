@@ -1,0 +1,3 @@
+# 温带地表按原生实体气候配置免积累寒暑，其余地区保留完整温度采样。
+["Entity Temperature"]
+"Use Advanced Entity Climates" = true

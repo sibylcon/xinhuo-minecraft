@@ -1,0 +1,23 @@
+{
+  "criteria": {
+    "milestone": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_sword"
+    },
+    "title": {
+      "translate": "liandong.gates.deep_50.title"
+    },
+    "description": {
+      "translate": "liandong.gates.deep_50.desc"
+    },
+    "frame": "challenge",
+    "announce_to_chat": true,
+    "show_toast": true,
+    "hidden": false
+  },
+  "parent": "liandong:gates/deep_40"
+}

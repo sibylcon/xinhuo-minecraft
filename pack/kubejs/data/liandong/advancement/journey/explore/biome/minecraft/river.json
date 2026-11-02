@@ -1,0 +1,35 @@
+{
+  "parent": "liandong:journey/explore/biome/minecraft/taiga",
+  "display": {
+    "icon": {
+      "id": "minecraft:map"
+    },
+    "title": "首达河流",
+    "description": "一次性 +38 角色经验 · 探索。原生进度记录完成；可从各方向自由推进。",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "visit_0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "minecraft:river"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "visit_0"
+    ]
+  ]
+}

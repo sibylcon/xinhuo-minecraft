@@ -1,0 +1,46 @@
+{
+  "type": "ars_nouveau:caster_tome",
+  "color": {
+    "b": 1,
+    "g": 90,
+    "id": "ars_nouveau:constant",
+    "r": 225
+  },
+  "flavour_text": "冒险中使用的辅助法术。",
+  "name": "你受了伤，但其实没事",
+  "sound": {},
+  "spell": [
+    "ars_nouveau:glyph_self",
+    "ars_nouveau:glyph_conjure_water",
+    "ars_nouveau:glyph_heal",
+    "ars_nouveau:glyph_amplify",
+    "ars_nouveau:glyph_amplify",
+    "ars_nouveau:glyph_phantom_block",
+    "ars_nouveau:glyph_aoe",
+    "ars_nouveau:glyph_aoe",
+    "ars_nouveau:glyph_aoe"
+  ],
+  "spellData": {
+    "color": {
+      "b": 1,
+      "g": 90,
+      "id": "ars_nouveau:constant",
+      "r": 225
+    },
+    "name": "你受了伤，但其实没事",
+    "particleTimeline": {},
+    "recipe": [
+      "ars_nouveau:glyph_self",
+      "ars_nouveau:glyph_conjure_water",
+      "ars_nouveau:glyph_heal",
+      "ars_nouveau:glyph_amplify",
+      "ars_nouveau:glyph_amplify",
+      "ars_nouveau:glyph_phantom_block",
+      "ars_nouveau:glyph_aoe",
+      "ars_nouveau:glyph_aoe",
+      "ars_nouveau:glyph_aoe"
+    ],
+    "sound": {}
+  },
+  "tome_type": "ars_nouveau:caster_tome"
+}

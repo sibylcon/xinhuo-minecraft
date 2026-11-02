@@ -1,0 +1,15 @@
+{
+  "type": "createoreexcavation:drilling",
+  "drill": {
+    "tag": "createoreexcavation:drills"
+  },
+  "output": [
+    {
+      "id": "mekanism:raw_uranium"
+    }
+  ],
+  "priority": 0,
+  "stress": 512,
+  "ticks": 900,
+  "veinId": "createoreexcavation:ore_vein_type/uranium"
+}

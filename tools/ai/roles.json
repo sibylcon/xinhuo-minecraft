@@ -1,0 +1,26 @@
+{
+  "_说明": "角色固定，不做自动判难度。chain 从左到右试，额度耗尽换下一个；失败升到 next。格式 工具:模型:强度。",
+  "roles": {
+    "文书": {
+      "用途": "资料整理、汉化、文档同步、日志归类、只读巡查",
+      "chain": ["cmd:deepseek/deepseek-v4.1-flash:high", "codex:gpt-6-luna:medium", "cmd:z-ai/glm-5.3-flash:high"],
+      "next": "数据"
+    },
+    "数据": {
+      "用途": "配方、战利品、进度、标签、配置等纯数据卡",
+      "chain": ["codex:gpt-6.1-terra:medium", "cmd:zai-org/glm-5.3:high"],
+      "next": "主程"
+    },
+    "主程": {
+      "用途": "脚本逻辑、场景测试、疑难修复",
+      "chain": ["codex:gpt-6.1-sol:high", "cmd:moonshotai/kimi-k3.1-pro:high"],
+      "next": null
+    }
+  },
+  "review": {
+    "codex": "cmd:moonshotai/kimi-k3.1-pro:high",
+    "cmd": "codex:gpt-6.1-sol:high"
+  },
+  "cooldown_minutes": 60,
+  "timeout_minutes": 30
+}

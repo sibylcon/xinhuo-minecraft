@@ -1,0 +1,636 @@
+{
+  "recipes": {
+    "liandong:corn_oil": {
+      "type": "create:compacting",
+      "ingredients": [
+        {
+          "item": "culturaldelights:corn_kernels"
+        }
+      ],
+      "results": [
+        {
+          "id": "createdieselgenerators:plant_oil",
+          "amount": 100
+        }
+      ]
+    },
+    "liandong:tanned_leather": {
+      "type": "create:mixing",
+      "ingredients": [
+        {
+          "tag": "liandong:raw_hides"
+        },
+        {
+          "tag": "c:dusts/salt"
+        },
+        {
+          "type": "fluid_tag",
+          "fluid_tag": "c:water",
+          "amount": 250
+        }
+      ],
+      "results": [
+        {
+          "id": "minecraft:leather",
+          "count": 2
+        }
+      ],
+      "heat_requirement": "heated"
+    },
+    "liandong:sealed_component": {
+      "type": "create:compacting",
+      "ingredients": [
+        {
+          "item": "minecraft:leather"
+        },
+        {
+          "tag": "liandong:wax"
+        },
+        {
+          "tag": "c:plates/iron"
+        }
+      ],
+      "results": [
+        {
+          "id": "kubejs:sealed_component",
+          "count": 2
+        }
+      ]
+    },
+    "liandong:resonant_mechanism": {
+      "type": "create:mixing",
+      "ingredients": [
+        {
+          "item": "create:precision_mechanism"
+        },
+        {
+          "item": "create:precision_mechanism"
+        },
+        {
+          "tag": "liandong:boss_catalysts"
+        },
+        {
+          "item": "ars_nouveau:source_gem"
+        }
+      ],
+      "results": [
+        {
+          "id": "kubejs:resonant_mechanism",
+          "count": 2
+        }
+      ],
+      "heat_requirement": "heated"
+    },
+    "liandong:aircraft_engine": {
+      "type": "minecraft:crafting_shaped",
+      "pattern": [
+        " S ",
+        "PFP",
+        "CIC"
+      ],
+      "key": {
+        "S": {
+          "item": "create:shaft"
+        },
+        "P": {
+          "item": "create:precision_mechanism"
+        },
+        "F": {
+          "item": "minecraft:blast_furnace"
+        },
+        "C": {
+          "item": "kubejs:sealed_component"
+        },
+        "I": {
+          "item": "immersive_aircraft:boiler"
+        }
+      },
+      "result": {
+        "id": "immersive_aircraft:engine",
+        "count": 1
+      }
+    },
+    "liandong:ultimate_circuit": {
+      "type": "minecraft:crafting_shaped",
+      "pattern": [
+        "ACA",
+        " M "
+      ],
+      "key": {
+        "A": {
+          "tag": "mekanism:alloys/atomic"
+        },
+        "C": {
+          "tag": "c:circuits/elite"
+        },
+        "M": {
+          "item": "kubejs:resonant_mechanism"
+        }
+      },
+      "result": {
+        "id": "mekanism:ultimate_control_circuit",
+        "count": 1
+      }
+    },
+    "liandong:netherite_spell_book": {
+      "type": "minecraft:crafting_shaped",
+      "pattern": [
+        "SNS",
+        "BRB",
+        "TLT"
+      ],
+      "key": {
+        "S": {
+          "item": "kubejs:sealed_component"
+        },
+        "N": {
+          "tag": "c:ingots/netherite"
+        },
+        "B": {
+          "item": "irons_spellbooks:blood_vial"
+        },
+        "R": {
+          "item": "irons_spellbooks:ruined_book"
+        },
+        "T": {
+          "item": "irons_spellbooks:magic_cloth"
+        },
+        "L": {
+          "item": "irons_spellbooks:lightning_bottle"
+        }
+      },
+      "result": {
+        "id": "irons_spellbooks:netherite_spell_book",
+        "count": 1
+      }
+    },
+    "liandong:waxed_magic_cloth": {
+      "type": "create:mixing",
+      "ingredients": [
+        {
+          "item": "irons_spellbooks:arcane_essence"
+        },
+        {
+          "tag": "liandong:wax"
+        },
+        {
+          "item": "minecraft:leather"
+        }
+      ],
+      "results": [
+        {
+          "id": "irons_spellbooks:magic_cloth",
+          "count": 1
+        }
+      ],
+      "heat_requirement": "heated"
+    },
+    "liandong:fish_arcane_essence": {
+      "type": "create:mixing",
+      "ingredients": [
+        {
+          "tag": "liandong:arcane_fish"
+        },
+        {
+          "item": "minecraft:amethyst_shard"
+        },
+        {
+          "tag": "liandong:wax"
+        }
+      ],
+      "results": [
+        {
+          "id": "irons_spellbooks:arcane_essence",
+          "count": 4
+        }
+      ],
+      "heat_requirement": "heated"
+    },
+    "liandong:hogskin_from_butchery": {
+      "type": "minecraft:crafting_shapeless",
+      "ingredients": [
+        {
+          "item": "butchery:hoglin_skin"
+        },
+        {
+          "tag": "c:dusts/salt"
+        }
+      ],
+      "result": {
+        "id": "irons_spellbooks:hogskin",
+        "count": 1
+      }
+    },
+    "liandong:fish_water_essence": {
+      "type": "ars_nouveau:imbuement",
+      "input": {
+        "tag": "c:gems/source"
+      },
+      "output": {
+        "id": "ars_nouveau:water_essence",
+        "count": 1
+      },
+      "pedestalItems": [
+        {
+          "tag": "liandong:arcane_fish"
+        },
+        {
+          "tag": "liandong:wax"
+        },
+        {
+          "item": "minecraft:prismarine_shard"
+        }
+      ],
+      "source": 2000
+    },
+    "liandong:mechanized_burning_ashes": {
+      "type": "minecraft:crafting_shaped",
+      "pattern": [
+        " E ",
+        "PMP",
+        " E "
+      ],
+      "key": {
+        "E": {
+          "item": "cataclysm:dying_ember"
+        },
+        "P": {
+          "item": "create:precision_mechanism"
+        },
+        "M": {
+          "item": "kubejs:sealed_component"
+        }
+      },
+      "result": {
+        "id": "cataclysm:burning_ashes",
+        "count": 1
+      }
+    },
+    "culturaldelights:aging/chilling/bloody_mary": {
+      "type": "culturaldelights:aging",
+      "cooktime": 200,
+      "ingredients": [
+        {
+          "tag": "liandong:drinks/vodka"
+        },
+        {
+          "tag": "c:crops/tomato"
+        },
+        {
+          "item": "minecraft:ice"
+        },
+        {
+          "item": "minecraft:blaze_powder"
+        },
+        {
+          "item": "culturaldelights:vinegar"
+        },
+        {
+          "tag": "c:fruits/lemon"
+        }
+      ],
+      "temperature": "cold",
+      "container": {
+        "item": "brewinandchewin:tankard"
+      },
+      "result": {
+        "id": "brewinandchewin:bloody_mary",
+        "count": 1
+      }
+    },
+    "culturaldelights:aging/distilling/gin_from_vodka": {
+      "type": "culturaldelights:aging",
+      "cooktime": 200,
+      "ingredients": [
+        {
+          "tag": "liandong:drinks/vodka"
+        },
+        {
+          "item": "minecraft:sweet_berries"
+        }
+      ],
+      "temperature": "hot",
+      "container": {
+        "item": "minecraft:glass_bottle"
+      },
+      "result": {
+        "id": "culturaldelights:gin",
+        "count": 1
+      }
+    },
+    "culturaldelights:aging/distilling/lemon_liqueur_from_vodka": {
+      "type": "culturaldelights:aging",
+      "cooktime": 200,
+      "ingredients": [
+        {
+          "tag": "liandong:drinks/vodka"
+        },
+        {
+          "tag": "c:fruits/lemon"
+        }
+      ],
+      "temperature": "hot",
+      "container": {
+        "item": "minecraft:glass_bottle"
+      },
+      "result": {
+        "id": "culturaldelights:lemon_liqueur",
+        "count": 1
+      }
+    },
+    "culturaldelights:aging/distilling/vodka": {
+      "type": "culturaldelights:aging",
+      "cooktime": 200,
+      "ingredients": [
+        {
+          "tag": "c:buckets/water"
+        },
+        {
+          "tag": "c:crops/potato"
+        },
+        {
+          "item": "minecraft:sugar"
+        },
+        {
+          "item": "minecraft:brown_mushroom"
+        }
+      ],
+      "temperature": "hot",
+      "container": {
+        "item": "brewinandchewin:tankard"
+      },
+      "result": {
+        "id": "brewinandchewin:vodka",
+        "count": 1
+      }
+    },
+    "culturaldelights:aging/fermenting/beer": {
+      "type": "culturaldelights:aging",
+      "cooktime": 200,
+      "ingredients": [
+        {
+          "tag": "c:buckets/water"
+        },
+        {
+          "tag": "c:crops/wheat"
+        },
+        {
+          "tag": "c:crops/wheat"
+        },
+        {
+          "item": "minecraft:sugar"
+        },
+        {
+          "item": "minecraft:brown_mushroom"
+        }
+      ],
+      "container": {
+        "item": "brewinandchewin:tankard"
+      },
+      "result": {
+        "id": "brewinandchewin:beer",
+        "count": 1
+      }
+    },
+    "culturaldelights:aging/fermenting/mead": {
+      "type": "culturaldelights:aging",
+      "cooktime": 200,
+      "ingredients": [
+        {
+          "tag": "c:buckets/water"
+        },
+        {
+          "item": "minecraft:honey_bottle"
+        },
+        {
+          "item": "minecraft:brown_mushroom"
+        }
+      ],
+      "container": {
+        "item": "brewinandchewin:tankard"
+      },
+      "result": {
+        "id": "brewinandchewin:mead",
+        "count": 1
+      }
+    },
+    "brewinandchewin:pizza_from_dough": {
+      "type": "culturaldelights:baking",
+      "cooktime": 600,
+      "ingredients": [
+        {
+          "tag": "c:foods/dough/wheat"
+        },
+        {
+          "item": "farmersdelight:tomato_sauce"
+        },
+        {
+          "item": "farmersdelight:beef_patty"
+        },
+        {
+          "item": "minecraft:brown_mushroom"
+        },
+        {
+          "item": "brewinandchewin:flaxen_cheese_wedge"
+        }
+      ],
+      "result": {
+        "id": "brewinandchewin:pizza"
+      },
+      "neoforge:conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "brewinandchewin"
+        }
+      ]
+    },
+    "liandong:quench/fabric_mixing": {
+      "type": "create:mixing",
+      "ingredients": [
+        {
+          "item": "apotheosis:mysterious_scrap_metal"
+        },
+        {
+          "item": "apotheosis:mysterious_scrap_metal"
+        },
+        {
+          "item": "apotheosis:mysterious_scrap_metal"
+        },
+        {
+          "item": "apotheosis:mysterious_scrap_metal"
+        },
+        {
+          "tag": "minecraft:wool"
+        }
+      ],
+      "results": [
+        {
+          "id": "apotheosis:timeworn_fabric",
+          "count": 1
+        }
+      ],
+      "heat_requirement": "heated"
+    },
+    "liandong:quench/shard_mixing": {
+      "type": "create:mixing",
+      "ingredients": [
+        {
+          "item": "apotheosis:timeworn_fabric"
+        },
+        {
+          "item": "apotheosis:timeworn_fabric"
+        },
+        {
+          "item": "apotheosis:timeworn_fabric"
+        },
+        {
+          "item": "apotheosis:timeworn_fabric"
+        },
+        {
+          "item": "minecraft:amethyst_shard"
+        }
+      ],
+      "results": [
+        {
+          "id": "apotheosis:luminous_crystal_shard",
+          "count": 1
+        }
+      ],
+      "heat_requirement": "superheated"
+    },
+    "liandong:quench/sands_enriching": {
+      "type": "mekanism:enriching",
+      "input": {
+        "count": 4,
+        "item": "apotheosis:luminous_crystal_shard"
+      },
+      "output": {
+        "count": 1,
+        "id": "apotheosis:arcane_sands"
+      }
+    },
+    "liandong:mushroom_stew": {
+      "type": "minecraft:crafting_shapeless",
+      "category": "misc",
+      "ingredients": [
+        {
+          "item": "minecraft:brown_mushroom"
+        },
+        {
+          "item": "minecraft:red_mushroom"
+        },
+        {
+          "item": "minecraft:bowl"
+        }
+      ],
+      "result": {
+        "count": 1,
+        "id": "minecraft:mushroom_stew"
+      }
+    },
+    "liandong:beetroot_soup": {
+      "type": "minecraft:crafting_shapeless",
+      "category": "misc",
+      "ingredients": [
+        {
+          "item": "minecraft:beetroot"
+        },
+        {
+          "item": "minecraft:beetroot"
+        },
+        {
+          "item": "minecraft:beetroot"
+        },
+        {
+          "item": "minecraft:beetroot"
+        },
+        {
+          "item": "minecraft:beetroot"
+        },
+        {
+          "item": "minecraft:beetroot"
+        },
+        {
+          "item": "minecraft:bowl"
+        }
+      ],
+      "result": {
+        "count": 1,
+        "id": "minecraft:beetroot_soup"
+      }
+    },
+    "liandong:scrap/bones": {
+      "type": "create:milling",
+      "ingredients": [
+        {
+          "tag": "liandong:bone_scraps"
+        }
+      ],
+      "processing_time": 100,
+      "results": [
+        {
+          "count": 2,
+          "id": "minecraft:bone_meal"
+        },
+        {
+          "chance": 0.25,
+          "count": 2,
+          "id": "minecraft:bone_meal"
+        }
+      ]
+    },
+    "liandong:scrap/flesh": {
+      "type": "mekanism:crushing",
+      "input": {
+        "count": 1,
+        "tag": "liandong:flesh_scraps"
+      },
+      "output": {
+        "count": 4,
+        "id": "mekanism:bio_fuel"
+      }
+    },
+    "liandong:scrap/arcane": {
+      "type": "ars_nouveau:imbuement",
+      "input": {
+        "tag": "liandong:arcane_scraps"
+      },
+      "output": {
+        "count": 1,
+        "id": "ars_nouveau:source_gem"
+      },
+      "pedestalItems": [],
+      "source": 250
+    },
+    "liandong:scrap/hides": {
+      "type": "minecraft:crafting_shapeless",
+      "category": "misc",
+      "ingredients": [
+        {
+          "tag": "liandong:hide_scraps"
+        },
+        {
+          "tag": "liandong:hide_scraps"
+        }
+      ],
+      "result": {
+        "count": 1,
+        "id": "minecraft:leather"
+      }
+    }
+  },
+  "removed": [
+    "immersive_aircraft:engine",
+    "mekanism:control_circuit/ultimate",
+    "irons_spellbooks:netherite_spell_book",
+    "cataclysm:burning_ashes",
+    "culturaldelights:aging/chilling/bloody_mary",
+    "culturaldelights:aging/distilling/gin_from_vodka",
+    "culturaldelights:aging/distilling/lemon_liqueur_from_vodka",
+    "culturaldelights:aging/distilling/vodka",
+    "culturaldelights:aging/fermenting/beer",
+    "culturaldelights:aging/fermenting/mead",
+    "brewinandchewin:pizza_from_dough",
+    "mekanism:control_circuit/infused_ultimate"
+  ]
+}

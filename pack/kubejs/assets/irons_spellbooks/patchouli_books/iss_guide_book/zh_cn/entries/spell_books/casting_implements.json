@@ -1,0 +1,34 @@
+{
+    "name": "施法工具",
+    "icon": "irons_spellbooks:graybeard_staff",
+    "category": "irons_spellbooks:root",
+    "sortnum": 3,
+    "read_by_default": true,
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "title": "施法工具",
+            "text": "施法工具是可以右击（使用）来施放当前法术的物品。它们通常还带有被动加成，适合专职法师的玩法。"
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "irons_spellbooks:graybeard_staff",
+            "text": "只需一根简单的木棍，水晶球就能转起来了。"
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "irons_spellbooks:artificer_cane",
+            "text": "有时候，多一点格调就足以让你的施法更上一层楼。"
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "irons_spellbooks:ice_staff",
+            "text": "传闻一根神秘霜冻法杖的碎片散落在主世界各处。冰霜术士或许把揭示更多秘密的研究藏在了他的塔里。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "irons_spellbooks:blood_staff",
+            "text": "一柄召唤能力无可匹敌的远古权杖，只有从它的亡灵主人手中夺走才能得到。"
+        }
+    ]
+}

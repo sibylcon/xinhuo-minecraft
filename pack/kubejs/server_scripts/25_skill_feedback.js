@@ -1,0 +1,64 @@
+// 经验即时反馈与升级奖励提示。
+// 借鉴 Hypixel SkyBlock：经验显示进度，升级自动加属性和发铜币。
+// 不逐 tick：挖/砍/杀/合成后下一 tick 比对；其余来源（钓鱼、繁殖、驯服）靠每 40 tick 一次的兜底扫描。
+var LDSkillFeedback = (() => {
+  var Skills = Java.loadClass('net.puffish.skillsmod.api.SkillsAPI');
+  var RL = Java.loadClass('net.minecraft.resources.ResourceLocation');
+  var CATS = ['combat', 'mining', 'farming', 'fishing', 'husbandry', 'engineering', 'arcane'];
+  var NAMES = {combat: '战斗', mining: '采矿', farming: '农耕', fishing: '垂钓', husbandry: '畜牧', engineering: '工程', arcane: '奥术'};
+  var BAR = 10;
+  var seen = {}, last = {};
+
+  function cat(id) {
+    var opt = Skills.getCategory(RL.parse('liandong:' + id));
+    return opt.isPresent() ? opt.get() : null;
+  }
+  function bar(cur, need) {
+    var n = need > 0 ? Math.min(BAR, Math.floor(cur * BAR / need)) : BAR;
+    return Text.green('▮'.repeat(n)).append(Text.darkGray('▮'.repeat(BAR - n)));
+  }
+  function show(p, id, gained, c, xp, leveled, oldLevel) {
+    var lv = xp.getLevel(p), cur = xp.getCurrent(p), need = xp.getRequired(p, lv);
+    var line;
+    if (leveled) {
+      var reward = LDSkills.onLevel(p, id, oldLevel, lv);
+      line = Text.gold(NAMES[id] + ' 升到 ' + lv + ' 级！').bold(true)
+        .append(Text.gray(' ')).append(Text.green(reward));
+      p.tell(line);
+    } else {
+      line = Text.aqua('+' + gained + ' ' + NAMES[id]);
+      line = line.append(Text.gray('  ' + lv + '级 ')).append(bar(cur, need));
+      line = line.append(Text.gray(need > 0 ? ' ' + cur + '/' + need : ' 满级'));
+    }
+    last[String(p.uuid)] = line.getString();
+    p.setStatusMessage(line);
+    if (leveled) p.server.runCommandSilent('playsound minecraft:entity.player.levelup player ' + p.username + ' ' + p.x + ' ' + p.y + ' ' + p.z + ' 0.6 1.2');
+  }
+  function check(p) {
+    if (!p || !p.isPlayer()) return;
+    LDSkills.payPending(p);
+    var key = String(p.uuid), old = seen[key], now = {};
+    CATS.forEach(id => {
+      var c = cat(id);
+      var xp = c ? c.getExperience().orElse(null) : null;
+      if (!xp) return;
+      var total = xp.getTotal(p), lv = xp.getLevel(p);
+      now[id] = {total: total, level: lv};
+      if (old && old[id] && total > old[id].total) show(p, id, total - old[id].total, c, xp, lv > old[id].level, old[id].level);
+    });
+    seen[key] = now;
+  }
+  function later(p) {
+    if (p && p.isPlayer()) p.server.scheduleInTicks(1, () => check(p));
+  }
+  return {check: check, later: later, lastLine: p => last[String(p.uuid)] || '', forget: p => { delete seen[String(p.uuid)]; delete last[String(p.uuid)]; }};
+})();
+
+PlayerEvents.loggedIn(e => LDSkillFeedback.check(e.player));
+PlayerEvents.loggedOut(e => LDSkillFeedback.forget(e.player));
+BlockEvents.broken(e => LDSkillFeedback.later(e.player));
+EntityEvents.death(e => LDSkillFeedback.later(e.source.player));
+ItemEvents.crafted(e => LDSkillFeedback.later(e.player));
+ServerEvents.tick(e => {
+  if (e.server.tickCount % 40 === 0) e.server.players.forEach(p => LDSkillFeedback.check(p));
+});

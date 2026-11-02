@@ -1,0 +1,21 @@
+{
+  "attribute.name.lich.clone_count": "分身数量",
+  "attribute.name.lich.minion_count": "仆从数量",
+  "attribute.name.lich.shield_strength": "护盾强度上限",
+  "block.twilightforest.canopy_wall_hanging_sign": "冠层壁挂式悬挂告示牌",
+  "block.twilightforest.canopy_wall_sign": "冠层壁挂式告示牌",
+  "block.twilightforest.dark_wall_hanging_sign": "暗木壁挂式悬挂告示牌",
+  "block.twilightforest.dark_wall_sign": "暗木壁挂式告示牌",
+  "block.twilightforest.mangrove_wall_hanging_sign": "红树壁挂式悬挂告示牌",
+  "block.twilightforest.mangrove_wall_sign": "红树壁挂式告示牌",
+  "block.twilightforest.mining_wall_hanging_sign": "矿木壁挂式悬挂告示牌",
+  "block.twilightforest.mining_wall_sign": "矿木壁挂式告示牌",
+  "block.twilightforest.sorting_wall_hanging_sign": "分类木壁挂式悬挂告示牌",
+  "block.twilightforest.sorting_wall_sign": "分类木壁挂式告示牌",
+  "block.twilightforest.time_wall_hanging_sign": "时光木壁挂式悬挂告示牌",
+  "block.twilightforest.time_wall_sign": "时光木壁挂式告示牌",
+  "block.twilightforest.transformation_wall_hanging_sign": "变换木壁挂式悬挂告示牌",
+  "block.twilightforest.transformation_wall_sign": "变换木壁挂式告示牌",
+  "block.twilightforest.twilight_oak_wall_hanging_sign": "暮色橡壁挂式悬挂告示牌",
+  "block.twilightforest.twilight_oak_wall_sign": "暮色橡壁挂式告示牌"
+}

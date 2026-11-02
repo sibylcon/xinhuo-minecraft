@@ -1,0 +1,390 @@
+{
+  "version": 1,
+  "daily_copper": 120,
+  "daily_orders": 4,
+  "orders": {
+    "grain": {
+      "name": "粮仓补给",
+      "item": "minecraft:wheat",
+      "count": 32,
+      "pay": 20,
+      "skill": "farming",
+      "item_name": "小麦"
+    },
+    "vegetables": {
+      "name": "时蔬补给",
+      "item": "minecraft:carrot",
+      "count": 32,
+      "pay": 20,
+      "skill": "farming",
+      "item_name": "胡萝卜"
+    },
+    "fish": {
+      "name": "渔港鲜货",
+      "item": "minecraft:cod",
+      "count": 12,
+      "pay": 25,
+      "skill": "fishing",
+      "item_name": "鳕鱼"
+    },
+    "salmon": {
+      "name": "河鲜补给",
+      "item": "minecraft:salmon",
+      "count": 12,
+      "pay": 25,
+      "skill": "fishing",
+      "item_name": "鲑鱼"
+    },
+    "ranch": {
+      "name": "牧场皮革",
+      "item": "minecraft:leather",
+      "count": 8,
+      "pay": 25,
+      "skill": "husbandry",
+      "item_name": "皮革"
+    },
+    "wax": {
+      "name": "蜂场蜜脾",
+      "item": "minecraft:honeycomb",
+      "count": 16,
+      "pay": 25,
+      "skill": "husbandry",
+      "item_name": "蜜脾"
+    },
+    "mineral": {
+      "name": "矿场交货",
+      "item": "minecraft:raw_iron",
+      "count": 16,
+      "pay": 30,
+      "skill": "mining",
+      "item_name": "粗铁"
+    },
+    "engineering": {
+      "name": "齿轮加工",
+      "item": "create:large_cogwheel",
+      "count": 8,
+      "pay": 30,
+      "skill": "engineering",
+      "item_name": "大齿轮"
+    },
+    "adventure": {
+      "name": "公会清剿物资",
+      "item": "minecraft:bone",
+      "count": 32,
+      "pay": 25,
+      "skill": "combat",
+      "item_name": "骨头"
+    },
+    "arcana": {
+      "name": "魔源研究",
+      "item": "ars_nouveau:source_gem",
+      "count": 16,
+      "pay": 30,
+      "skill": "combat",
+      "item_name": "魔源宝石"
+    },
+    "building": {
+      "name": "建设石材",
+      "item": "minecraft:stone_bricks",
+      "count": 64,
+      "pay": 20,
+      "skill": "engineering",
+      "item_name": "石砖"
+    }
+  },
+  "goods": {
+    "fiery_blood": {
+      "name": "炽热之血",
+      "item": "twilightforest:fiery_blood",
+      "count": 1,
+      "cost": 240
+    },
+    "fiery_tears": {
+      "name": "炽热之泪",
+      "item": "twilightforest:fiery_tears",
+      "count": 1,
+      "cost": 240
+    },
+    "ignitium": {
+      "name": "焰魔锭",
+      "item": "cataclysm:ignitium_ingot",
+      "count": 1,
+      "cost": 600
+    }
+  },
+  "skill_names": {
+    "combat": "战斗",
+    "mining": "采矿",
+    "farming": "农耕",
+    "fishing": "垂钓",
+    "husbandry": "畜牧",
+    "engineering": "工程"
+  },
+  "system": {
+    "buy": {
+      "glass": {
+        "name": "玻璃",
+        "item": "minecraft:glass",
+        "count": 16,
+        "cost": 8
+      },
+      "log": {
+        "name": "橡木原木",
+        "item": "minecraft:oak_log",
+        "count": 16,
+        "cost": 12
+      },
+      "bricks": {
+        "name": "石砖",
+        "item": "minecraft:stone_bricks",
+        "count": 64,
+        "cost": 16
+      },
+      "wool": {
+        "name": "白色羊毛",
+        "item": "minecraft:white_wool",
+        "count": 16,
+        "cost": 12
+      },
+      "terracotta": {
+        "name": "陶瓦",
+        "item": "minecraft:terracotta",
+        "count": 16,
+        "cost": 12
+      },
+      "torch": {
+        "name": "火把",
+        "item": "minecraft:torch",
+        "count": 32,
+        "cost": 6
+      },
+      "seeds": {
+        "name": "小麦种子",
+        "item": "minecraft:wheat_seeds",
+        "count": 16,
+        "cost": 4
+      },
+      "sapling": {
+        "name": "橡树树苗",
+        "item": "minecraft:oak_sapling",
+        "count": 4,
+        "cost": 6
+      },
+      "bonemeal": {
+        "name": "骨粉",
+        "item": "minecraft:bone_meal",
+        "count": 16,
+        "cost": 8
+      },
+      "bread": {
+        "name": "面包",
+        "item": "minecraft:bread",
+        "count": 8,
+        "cost": 8
+      },
+      "arrow": {
+        "name": "箭",
+        "item": "minecraft:arrow",
+        "count": 32,
+        "cost": 12
+      },
+      "bucket": {
+        "name": "铁桶",
+        "item": "minecraft:bucket",
+        "count": 1,
+        "cost": 15
+      },
+      "lead": {
+        "name": "拴绳",
+        "item": "minecraft:lead",
+        "count": 1,
+        "cost": 10
+      },
+      "name_tag": {
+        "name": "命名牌",
+        "item": "minecraft:name_tag",
+        "count": 1,
+        "cost": 40
+      },
+      "saddle": {
+        "name": "鞍",
+        "item": "minecraft:saddle",
+        "count": 1,
+        "cost": 60
+      },
+      "xp": {
+        "name": "附魔之瓶",
+        "item": "minecraft:experience_bottle",
+        "count": 8,
+        "cost": 48
+      },
+      "return": {
+        "name": "回城卷轴",
+        "item": "waystones:return_scroll",
+        "count": 1,
+        "cost": 30
+      },
+      "backpack": {
+        "name": "背包",
+        "item": "sophisticatedbackpacks:backpack",
+        "count": 1,
+        "cost": 80
+      },
+      "pickup": {
+        "name": "拾取升级",
+        "item": "sophisticatedbackpacks:pickup_upgrade",
+        "count": 1,
+        "cost": 60
+      },
+      "waterskin": {
+        "name": "水袋",
+        "item": "cold_sweat:waterskin",
+        "count": 1,
+        "cost": 20
+      },
+      "map": {
+        "name": "空地图",
+        "item": "minecraft:map",
+        "count": 1,
+        "cost": 10
+      }
+    },
+    "sell": {
+      "flesh": {
+        "name": "腐肉",
+        "item": "minecraft:rotten_flesh",
+        "count": 32,
+        "pay": 2
+      },
+      "bone": {
+        "name": "骨头",
+        "item": "minecraft:bone",
+        "count": 16,
+        "pay": 2
+      },
+      "string": {
+        "name": "线",
+        "item": "minecraft:string",
+        "count": 16,
+        "pay": 3
+      },
+      "eye": {
+        "name": "蜘蛛眼",
+        "item": "minecraft:spider_eye",
+        "count": 16,
+        "pay": 3
+      },
+      "powder": {
+        "name": "火药",
+        "item": "minecraft:gunpowder",
+        "count": 16,
+        "pay": 5
+      },
+      "pearl": {
+        "name": "末影珍珠",
+        "item": "minecraft:ender_pearl",
+        "count": 4,
+        "pay": 8
+      },
+      "cobble": {
+        "name": "圆石",
+        "item": "minecraft:cobblestone",
+        "count": 64,
+        "pay": 1
+      },
+      "coal": {
+        "name": "煤炭",
+        "item": "minecraft:coal",
+        "count": 32,
+        "pay": 4
+      },
+      "redstone": {
+        "name": "红石粉",
+        "item": "minecraft:redstone",
+        "count": 32,
+        "pay": 4
+      },
+      "raw_iron": {
+        "name": "粗铁",
+        "item": "minecraft:raw_iron",
+        "count": 16,
+        "pay": 6
+      },
+      "wheat": {
+        "name": "小麦",
+        "item": "minecraft:wheat",
+        "count": 32,
+        "pay": 3
+      },
+      "leather": {
+        "name": "皮革",
+        "item": "minecraft:leather",
+        "count": 8,
+        "pay": 4
+      },
+      "alloy": {
+        "name": "安山合金",
+        "item": "create:andesite_alloy",
+        "count": 32,
+        "pay": 3
+      },
+      "brass": {
+        "name": "黄铜锭",
+        "item": "create:brass_ingot",
+        "count": 16,
+        "pay": 4
+      },
+      "zinc": {
+        "name": "锌锭",
+        "item": "create:zinc_ingot",
+        "count": 16,
+        "pay": 3
+      },
+      "osmium": {
+        "name": "锇锭",
+        "item": "mekanism:ingot_osmium",
+        "count": 16,
+        "pay": 5
+      },
+      "tin": {
+        "name": "锡锭",
+        "item": "mekanism:ingot_tin",
+        "count": 16,
+        "pay": 3
+      },
+      "steel": {
+        "name": "钢锭",
+        "item": "mekanism:ingot_steel",
+        "count": 8,
+        "pay": 6
+      },
+      "certus": {
+        "name": "赛特斯石英水晶",
+        "item": "ae2:certus_quartz_crystal",
+        "count": 16,
+        "pay": 4
+      },
+      "source": {
+        "name": "魔源宝石",
+        "item": "ars_nouveau:source_gem",
+        "count": 8,
+        "pay": 4
+      },
+      "rice": {
+        "name": "大米",
+        "item": "farmersdelight:rice",
+        "count": 32,
+        "pay": 3
+      },
+      "comb": {
+        "name": "蜜脾",
+        "item": "minecraft:honeycomb",
+        "count": 16,
+        "pay": 4
+      }
+    },
+    "market_k": 6,
+    "featured_mult": 1.5,
+    "featured_count": 3
+  }
+}

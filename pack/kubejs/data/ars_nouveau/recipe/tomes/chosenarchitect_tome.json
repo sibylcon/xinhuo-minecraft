@@ -1,0 +1,60 @@
+{
+  "type": "ars_nouveau:caster_tome",
+  "color": {
+    "b": 32,
+    "g": 114,
+    "id": "ars_nouveau:constant",
+    "r": 255
+  },
+  "flavour_text": "随着魔法一闪，世界扭曲了，此物飞到了彼处。",
+  "name": "Chosen的混沌转移",
+  "sound": {
+    "pitch": 2.0,
+    "sound": {
+      "id": "ars_nouveau:gaia_family"
+    },
+    "volume": 0.55
+  },
+  "spell": [
+    "ars_nouveau:glyph_projectile",
+    "ars_nouveau:glyph_accelerate",
+    "ars_nouveau:glyph_accelerate",
+    "ars_nouveau:glyph_accelerate",
+    "ars_nouveau:glyph_accelerate",
+    "ars_nouveau:glyph_accelerate",
+    "ars_nouveau:glyph_exchange",
+    "ars_nouveau:glyph_amplify",
+    "ars_nouveau:glyph_randomize",
+    "ars_nouveau:glyph_pickup"
+  ],
+  "spellData": {
+    "color": {
+      "b": 32,
+      "g": 114,
+      "id": "ars_nouveau:constant",
+      "r": 255
+    },
+    "name": "Chosen的混沌转移",
+    "particleTimeline": {},
+    "recipe": [
+      "ars_nouveau:glyph_projectile",
+      "ars_nouveau:glyph_accelerate",
+      "ars_nouveau:glyph_accelerate",
+      "ars_nouveau:glyph_accelerate",
+      "ars_nouveau:glyph_accelerate",
+      "ars_nouveau:glyph_accelerate",
+      "ars_nouveau:glyph_exchange",
+      "ars_nouveau:glyph_amplify",
+      "ars_nouveau:glyph_randomize",
+      "ars_nouveau:glyph_pickup"
+    ],
+    "sound": {
+      "pitch": 2.0,
+      "sound": {
+        "id": "ars_nouveau:gaia_family"
+      },
+      "volume": 0.55
+    }
+  },
+  "tome_type": "ars_nouveau:caster_tome"
+}

@@ -1,0 +1,17 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:compass"
+    },
+    "title": "入火与扩产",
+    "description": "做事与旅行都推进角色等级；各项目只计一次，不设等级门槛。模组已有目标见各自进度页。",
+    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "started": {
+      "trigger": "minecraft:inventory_changed"
+    }
+  }
+}

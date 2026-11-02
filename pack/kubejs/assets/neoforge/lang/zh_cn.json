@@ -1,0 +1,8 @@
+{
+  "neoforge.network.adhoc_channels.too_many": "注册的临时通道过多。",
+  "neoforge.network.packet_splitter.too_big": "收到的分包数据超过最大限制。",
+  "neoforge.configgui.maxAdhocChannelLimit": "临时通道数量上限",
+  "neoforge.configgui.maxAdhocChannelLimit.tooltip": "任一网络连接最多可注册的临时通道数量。",
+  "neoforge.configgui.splitPacketMaxSizeLimitMb": "分包最大大小（兆字节）",
+  "neoforge.configgui.splitPacketMaxSizeLimitMb.tooltip": "重组后数据包允许的最大大小，单位为兆字节；超出的数据包会导致客户端断开连接。"
+}

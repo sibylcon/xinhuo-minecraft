@@ -1,0 +1,35 @@
+{
+  "parent": "liandong:journey/explore/biome/terralith/lavender_forest",
+  "display": {
+    "icon": {
+      "id": "minecraft:map"
+    },
+    "title": "首达樱花山谷",
+    "description": "一次性 +38 角色经验 · 探索。原生进度记录完成；可从各方向自由推进。",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "visit_0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "biomes": "terralith:sakura_valley"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "visit_0"
+    ]
+  ]
+}

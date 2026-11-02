@@ -1,0 +1,149 @@
+{
+  "_说明": "Claude 卡片指定典型身板；词缀取jar区间中值，不表示玩家实际可同时获得所有词缀；假定四件盔甲同级淬炼、无食物治疗/格挡/闪避。",
+  "stages": [
+    {
+      "id": "S0",
+      "name": "开局",
+      "tier": "haven",
+      "weapon": {
+        "base": 5,
+        "speed": 1.6,
+        "sharpness": 0,
+        "quench": 0,
+        "affixes": []
+      },
+      "armor": {
+        "base": 7,
+        "toughness": 0,
+        "epf": 0,
+        "quench": 0,
+        "affixes": []
+      },
+      "rarity": null,
+      "combat_level": 0
+    },
+    {
+      "id": "S1",
+      "name": "第一段",
+      "tier": "haven",
+      "weapon": {
+        "base": 6,
+        "speed": 1.6,
+        "sharpness": 2,
+        "quench": 3,
+        "affixes": [
+          "violent"
+        ]
+      },
+      "armor": {
+        "base": 15,
+        "toughness": 0,
+        "epf": 4,
+        "quench": 3,
+        "affixes": [
+          "ironforged",
+          "ironforged"
+        ]
+      },
+      "rarity": "uncommon",
+      "combat_level": 5
+    },
+    {
+      "id": "S2",
+      "name": "远行",
+      "tier": "frontier",
+      "weapon": {
+        "base": 7,
+        "speed": 1.6,
+        "sharpness": 4,
+        "quench": 6,
+        "affixes": [
+          "violent",
+          "murderous",
+          "intricate"
+        ]
+      },
+      "armor": {
+        "base": 20,
+        "toughness": 8,
+        "epf": 8,
+        "quench": 6,
+        "affixes": [
+          "ironforged",
+          "ironforged",
+          "blessed"
+        ]
+      },
+      "rarity": "rare",
+      "combat_level": 10
+    },
+    {
+      "id": "S3",
+      "name": "后期",
+      "tier": "summit",
+      "weapon": {
+        "base": 8,
+        "speed": 1.6,
+        "sharpness": 5,
+        "quench": 8,
+        "affixes": [
+          "violent",
+          "murderous",
+          "intricate",
+          "lacerating",
+          "infernal"
+        ]
+      },
+      "armor": {
+        "base": 20,
+        "toughness": 12,
+        "epf": 12,
+        "quench": 8,
+        "affixes": [
+          "ironforged",
+          "ironforged",
+          "adamantine",
+          "blessed",
+          "steel_touched"
+        ]
+      },
+      "rarity": "epic",
+      "combat_level": 15
+    },
+    {
+      "id": "S4",
+      "name": "毕业",
+      "tier": "pinnacle",
+      "weapon": {
+        "base": 8,
+        "speed": 1.6,
+        "sharpness": 5,
+        "quench": 10,
+        "affixes": [
+          "violent",
+          "murderous",
+          "intricate",
+          "lacerating",
+          "infernal",
+          "graceful",
+          "giant_slaying"
+        ]
+      },
+      "armor": {
+        "base": 20,
+        "toughness": 12,
+        "epf": 16,
+        "quench": 10,
+        "affixes": [
+          "ironforged",
+          "ironforged",
+          "adamantine",
+          "blessed",
+          "steel_touched"
+        ]
+      },
+      "rarity": "mythic",
+      "combat_level": 20
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "level_limit": 20,
+  "experience_per_level": {
+    "type": "expression",
+    "data": {
+      "expression": "50 + 10 * level ^ 2"
+    }
+  },
+  "sources": [
+    {
+      "type": "puffish_skills:mine_block",
+      "data": {
+        "variables": {
+          "log": {
+            "operations": [
+              {
+                "type": "puffish_skills:get_mined_block_state"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "block": "#minecraft:logs"
+                }
+              }
+            ]
+          }
+        },
+        "experience": [
+          {
+            "condition": "log",
+            "expression": "2"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puffish_skills:craft_item",
+      "data": {
+        "variables": {
+          "machine": {
+            "operations": [
+              {
+                "type": "puffish_skills:get_crafted_item_stack"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "item": "#liandong:skill/engineering_machine"
+                }
+              }
+            ]
+          },
+          "part": {
+            "operations": [
+              {
+                "type": "puffish_skills:get_crafted_item_stack"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "item": "#liandong:skill/engineering_small"
+                }
+              }
+            ]
+          }
+        },
+        "experience": [
+          {
+            "condition": "machine",
+            "expression": "20"
+          },
+          {
+            "condition": "part",
+            "expression": "6"
+          }
+        ]
+      }
+    }
+  ],
+  "reset_on_death": false
+}

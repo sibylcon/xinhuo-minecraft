@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "coins_per_level": 2,
+  "order_xp_ratio": 0.25,
+  "order_xp_min": 50,
+  "cats": {
+    "combat": {
+      "name": "战斗",
+      "how": "打怪（首领给得多）",
+      "per_level": [
+        {
+          "attr": "minecraft:generic.attack_damage",
+          "op": "add_multiplied_base",
+          "amount": 0.01,
+          "label": "攻击伤害",
+          "pct": true
+        }
+      ],
+      "per_five": [
+        {
+          "attr": "apothic_attributes:crit_chance",
+          "op": "add_value",
+          "amount": 0.03,
+          "label": "暴击率",
+          "pct": true
+        }
+      ]
+    },
+    "mining": {
+      "name": "采矿",
+      "how": "挖石头和矿石（精准采集不算）",
+      "per_level": [
+        {
+          "attr": "apothic_attributes:mining_speed",
+          "op": "add_multiplied_base",
+          "amount": 0.02,
+          "label": "挖掘速度",
+          "pct": true
+        }
+      ],
+      "per_five": [
+        {
+          "attr": "minecraft:generic.armor",
+          "op": "add_value",
+          "amount": 1,
+          "label": "护甲"
+        }
+      ],
+      "bounty": {
+        "kind": "ores",
+        "chance": 0.03
+      }
+    },
+    "farming": {
+      "name": "农耕",
+      "how": "收熟了的庄稼",
+      "per_level": [
+        {
+          "attr": "minecraft:generic.max_health",
+          "op": "add_value",
+          "amount": 0.5,
+          "label": "生命"
+        }
+      ],
+      "per_five": [
+        {
+          "attr": "minecraft:player.block_interaction_range",
+          "op": "add_value",
+          "amount": 0.5,
+          "label": "方块距离"
+        }
+      ],
+      "bounty": {
+        "kind": "crops",
+        "chance": 0.04
+      }
+    },
+    "fishing": {
+      "name": "垂钓",
+      "how": "钓鱼",
+      "per_level": [
+        {
+          "attr": "minecraft:generic.luck",
+          "op": "add_value",
+          "amount": 0.1,
+          "label": "幸运"
+        }
+      ],
+      "per_five": [
+        {
+          "attr": "minecraft:generic.oxygen_bonus",
+          "op": "add_value",
+          "amount": 1,
+          "label": "水下憋气"
+        }
+      ]
+    },
+    "husbandry": {
+      "name": "畜牧",
+      "how": "喂动物繁殖、驯服",
+      "per_level": [
+        {
+          "attr": "minecraft:generic.movement_speed",
+          "op": "add_multiplied_base",
+          "amount": 0.005,
+          "label": "移动速度",
+          "pct": true
+        }
+      ],
+      "per_five": [
+        {
+          "attr": "minecraft:player.entity_interaction_range",
+          "op": "add_value",
+          "amount": 0.5,
+          "label": "够到生物的距离"
+        }
+      ]
+    },
+    "engineering": {
+      "name": "工程",
+      "how": "砍树、造机械动力零件和飞行器",
+      "per_level": [
+        {
+          "attr": "minecraft:player.block_interaction_range",
+          "op": "add_value",
+          "amount": 0.1,
+          "label": "方块距离"
+        }
+      ],
+      "per_five": [
+        {
+          "attr": "minecraft:player.mining_efficiency",
+          "op": "add_value",
+          "amount": 1,
+          "label": "挖掘效率"
+        }
+      ]
+    },
+    "arcane": {
+      "name": "奥术",
+      "how": "亲自施放法术；手工制作法术书、灌魔与仪式设备",
+      "per_level": [
+        {
+          "attr": "irons_spellbooks:spell_power",
+          "op": "add_multiplied_base",
+          "amount": 0.01,
+          "label": "法术强度",
+          "pct": true
+        }
+      ],
+      "per_five": []
+    }
+  },
+  "arcane_cast": {
+    "enabled": true,
+    "xp": 4,
+    "cooldown_ticks": 20
+  }
+}

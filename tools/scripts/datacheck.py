@@ -1,0 +1,1192 @@
+#!/usr/bin/env python3
+"""T5 离线数据检查（几秒，不起服）。只读 pack；结论写 tools/reports/t5/datacheck.json。
+
+六项：①自有 JSON/脚本字面 ID 都存在 ②每个材料锁有自然来源（打印「锁 → 来源」）
+③进度父子链完整 ④自有 zh_cn 语言键齐全 ⑤关键模组开关 ⑥数值总账（逐条核对已知偏差）。
+注册表来自 registry_static.py 的静态快照（jar 变了自动重扫），资源正文现读 jar，pack/kubejs/data 覆盖其上。
+动态拼接出的 ID 不查，只查字面量。
+"""
+import argparse
+import json
+import math
+from datetime import datetime
+from zoneinfo import ZoneInfo
+from pathlib import Path
+import re
+import sys
+import zipfile
+import registry_static
+import balance as balance_model
+import l10_language
+try:
+    import tomllib
+except ImportError:
+    from pip._vendor import tomli as tomllib
+
+# registry_static 不收 Apothic 语言键，10-29 Claude 从 jar zh_cn.json 核实。
+APOTHIC_ATTRS = {'apothic_attributes:crit_chance', 'apothic_attributes:mining_speed'}
+
+ROOT = Path(__file__).resolve().parents[2]
+ID = re.compile(r'^[a-z0-9_.-]+:[a-z0-9_./-]+$')
+TOKEN = re.compile(r'''["'](#?[a-z0-9_.-]+:[a-z0-9_./-]+)["']''')
+
+
+def read(path):
+    return json.loads(path.read_text())
+
+
+def strings(obj):
+    if isinstance(obj, str):
+        yield obj
+    elif isinstance(obj, dict):
+        for v in obj.values():
+            yield from strings(v)
+    elif isinstance(obj, list):
+        for v in obj:
+            yield from strings(v)
+
+
+def recipe_output(obj):
+    values = []
+    for key in ('result', 'results', 'output'):
+        value = obj.get(key, [])
+        for v in value if isinstance(value, list) else [value]:
+            if isinstance(v, str):
+                values.append(v)
+            elif isinstance(v, dict) and (v.get('chance', 1) or 0) > 0:
+                values.append(v.get('id', v.get('item', '')))
+    return [v for v in values if isinstance(v, str) and ID.fullmatch(v)]
+
+
+# 资源正文要用到的类型；其余类型只查 ID 是否存在。
+CONTENT_KINDS = ('recipe', 'loot_table', 'loot_modifiers', 'advancement', 'worldgen/structure',
+                 'worldgen/structure_set', 'worldgen/configured_feature', 'worldgen/placed_feature',
+                 'neoforge/biome_modifier')
+
+
+class Check:
+    def __init__(self, root, snapshot, contents=None):
+        self.root, self.pack, self.db = root, root / 'pack', snapshot
+        self.errors, self.warnings, self.checked, self.locks = [], [], set(), []
+        self.reg = {k: set(v) for k, v in snapshot['registries'].items()}
+        self.tags = {k: {a: set(b) for a, b in v.items()} for k, v in snapshot['tags'].items()}
+        if contents is None:
+            contents = registry_static.load_resources(CONTENT_KINDS)
+        # 内容类型只放解析得出的正文；其他类型只有 ID（值为 None）。
+        self.resources = {kind: dict.fromkeys(ids) for kind, ids in snapshot['resources'].items()
+                          if kind not in contents}
+        self.resources.update({kind: {k: v for k, v in rows.items() if isinstance(v, dict)}
+                               for kind, rows in contents.items()})
+        self.display_names = set()
+        for p in (self.pack / 'kubejs/startup_scripts').glob('*.js'):
+            for m in re.finditer(r"event\.create\(['\"]([^'\"]+)['\"]\)([^;]*)", p.read_text()):
+                ident = m[1] if ':' in m[1] else 'kubejs:' + m[1]
+                self.reg['items'].add(ident)
+                if '.displayName(' in m[2]:
+                    self.display_names.add(ident)
+        self.own = []
+        for p in sorted((self.pack / 'kubejs/data').rglob('*.json')):
+            rel = p.relative_to(self.pack / 'kubejs/data').parts
+            try:
+                obj = read(p)
+            except (ValueError, OSError) as exc:
+                self.fail(str(p), 'JSON 无法解析：' + str(exc)); continue
+            self.own.append((p, obj))
+            if len(rel) > 2:
+                if rel[1] == 'tags':
+                    kind = {'item': 'items', 'block': 'blocks', 'worldgen/structure': 'structures'}.get('/'.join(rel[2:-1]))
+                    # 支持多层标签路径。
+                    for folder, k in [('worldgen/structure', 'structures'), ('item', 'items'), ('block', 'blocks')]:
+                        tail = '/'.join(rel[2:])
+                        if tail.startswith(folder + '/'):
+                            name = rel[0] + ':' + tail[len(folder)+1:-5]
+                            old = set() if obj.get('replace') else self.tags.setdefault(k, {}).get(name, set())
+                            self.tags.setdefault(k, {})[name] = old | {v for v in obj.get('values', []) if isinstance(v, str)}
+                else:
+                    kind = '/'.join(rel[1:-1])
+                    # 资源类型可含子目录，取已知类型的最长前缀。
+                    full = '/'.join(rel[1:])
+                    for candidate in sorted(set(self.resources) | {'loot_modifiers'}, key=len, reverse=True):
+                        if full.startswith(candidate + '/'):
+                            ident = rel[0] + ':' + full[len(candidate)+1:-5]
+                            self.resources.setdefault(candidate, {})[ident] = obj
+                            break
+        self.catalog = read(self.pack / 'kubejs/config/liandong_recipes.json')
+        self.recipes = dict(self.resources.get('recipe', {}))
+        for ident in self.catalog['removed']:
+            self.recipes.pop(ident, None)
+        self.recipes.update(self.catalog['recipes'])
+        # F21 清退同行故事线：层映射已删；保留空表兼容后面的输出结构。
+        self.layers = []
+
+    def fail(self, where, text):
+        self.errors.append({'位置': str(where).replace(str(self.root) + '/', ''), '问题': text})
+
+    def ref(self, kind, ident, where):
+        if not isinstance(ident, str):
+            self.fail(where, f'{kind} 引用不是字符串'); return
+        self.checked.add((kind, ident))
+        if ident.startswith('#'):
+            members = self.tag_members(kind, ident[1:])
+            if not members:
+                self.fail(where, '标签不存在或没有有效成员：' + ident)
+        elif ident not in self.reg.get(kind, set()) and ident not in self.resources.get(kind, {}):
+            self.fail(where, f'{kind} 不存在：{ident}')
+
+    def tag_members(self, kind, name, seen=frozenset()):
+        if name in seen:
+            return set()
+        result = set()
+        for value in self.tags.get(kind, {}).get(name, set()):
+            if value.startswith('#'):
+                result |= self.tag_members(kind, value[1:], seen | {name})
+            elif value in self.reg.get(kind, set()):
+                result.add(value)
+        return result
+
+    # 配方里这些字段下的 id 不是物品（如 Ars 法术书的颜色、音效、法术符文）。
+    NOT_ITEM_KEYS = ('sound', 'particle', 'particles', 'spell', 'spellData', 'neoforge:conditions')
+
+    def validate_recipe(self, obj, where, top=True):
+        if isinstance(obj, list):
+            for v in obj: self.validate_recipe(v, where, False)
+        elif isinstance(obj, dict):
+            typ = obj.get('type', '')
+            if top and isinstance(typ, str) and ':' in typ:
+                self.ref('recipe_types', typ, where)
+            for key, val in obj.items():
+                if key in ('item', 'id') and isinstance(val, str) and ID.fullmatch(val):
+                    self.ref('fluids' if val in self.reg.get('fluids', set()) else 'items', val, where)
+                elif key == 'tag':
+                    self.ref('items', '#' + val, where)
+                elif key in ('fluid_tag', 'fluid'):
+                    self.ref('fluids', ('#' if key.endswith('tag') else '') + val, where)
+                elif key not in self.NOT_ITEM_KEYS and not key.lower().endswith('color'):
+                    self.validate_recipe(val, where, False)
+
+    def references(self):
+        for ident, obj in self.catalog['recipes'].items():
+            self.validate_recipe(obj, ident)
+        for layer in self.layers:
+            for key, kind in [('boss', 'entities'), ('boss_structure', 'structures'), ('pass_material', 'items'), ('station_reward', 'items')]:
+                if layer.get(key): self.ref(kind, layer[key], '层映射/' + key)
+            for key in ('station_cost', 'boss_drops'):
+                for ident in layer.get(key, {}): self.ref('items', ident, '层映射/' + key)
+            for ident in layer.get('loot_tables', []): self.ref('loot_table', ident, '层映射/loot_tables')
+        for p, obj in self.own:
+            rel = p.relative_to(self.pack / 'kubejs/data').as_posix()
+            if '/tags/item/' in rel or '/tags/worldgen/structure/' in rel:
+                kind = 'items' if '/tags/item/' in rel else 'structures'
+                for value in obj.get('values', []):
+                    if isinstance(value, str): self.ref(kind, value, p)
+                    elif value.get('required', True): self.ref(kind, value['id'], p)
+            elif '/recipe/' in rel:
+                self.validate_recipe(obj, p)
+            elif '/loot_table/' in rel or '/loot_modifiers/' in rel:
+                self.loot_refs(obj, p)
+        # 字面 ID 的补充扫描：只认注册对象或数据资源；注册声明、材质地址、配方标识不当成物品。
+        known = set().union(*self.reg.values(), *(set(v) for v in self.resources.values()), set(self.recipes))
+        known |= {k for table in self.tags.values() for k in table}
+        # 原版自定义统计（Stats.CUSTOM）不在注册表快照里；T11 收藏与统计脚本直接写这两个 ID。
+        known |= {'minecraft:fish_caught', 'minecraft:animals_bred'}
+        # playsound 使用声音事件 ID；从资源声明核对，不能把它们误当物品或写进白名单。
+        for _, inner, reader in registry_static.iter_files(('assets/',)):
+            parts = inner.split('/')
+            if len(parts) == 3 and parts[2] == 'sounds.json':
+                sounds = registry_static.parse_json(reader())
+                if isinstance(sounds, dict): known.update(parts[1] + ':' + key for key in sounds)
+        for path in (self.pack / 'kubejs/assets').glob('*/sounds.json'):
+            known.update(path.parent.name + ':' + key for key in read(path))
+        # 原版声音声明在客户端资产对象中，版本 jar 不包含 sounds.json。
+        asset_root = self.root / 'tools/client-test/assets'
+        for index in (asset_root / 'indexes').glob('*.json'):
+            sound_asset = read(index).get('objects', {}).get('minecraft/sounds.json')
+            if sound_asset:
+                digest = sound_asset['hash']
+                path = asset_root / 'objects' / digest[:2] / digest
+                if path.exists(): known.update('minecraft:' + key for key in read(path))
+        for p in (self.pack / 'kubejs').rglob('*.js'):
+            for m in TOKEN.finditer(p.read_text()):
+                ident = m[1].lstrip('#')
+                if ident in known:
+                    self.checked.add(('脚本字面', ident))
+                elif any(x in ident for x in (':item/', ':block/', ':textures/', ':tags/', ':loot_table/', ':loot_modifiers/', ':animations/', '.json', '.png')):
+                    continue
+                elif ident.endswith(('_', '/', '.')):
+                    continue  # 拼接前缀，按卡片不查动态 ID
+                elif ident.startswith(('liandong:', 'kubejs:')) and any(x in ident for x in ('currency', 'farm', 'economy', 'layer_', 'pages/')):
+                    self.warnings.append(f'{p.name}：生成资源标识 {ident}，需会话 B 落盘后校验')
+                else:
+                    self.fail(p, '未解析的脚本字面 ID：' + ident)
+
+    def loot_refs(self, obj, where):
+        if isinstance(obj, list):
+            for v in obj: self.loot_refs(v, where)
+        elif isinstance(obj, dict):
+            typ = obj.get('type')
+            if typ == 'minecraft:item': self.ref('items', obj.get('name'), where)
+            if typ == 'minecraft:loot_table' and not isinstance(obj.get('value'), dict):
+                self.ref('loot_table', obj.get('value', obj.get('name')), where)
+            for key, kind in [('loot_table_id', 'loot_table'), ('table', 'loot_table'), ('function', 'loot_functions'), ('condition', 'loot_conditions')]:
+                if key in obj: self.ref(kind, obj[key], where)
+            if obj.get('function') == 'minecraft:exploration_map':
+                self.ref('structures', '#' + obj.get('destination', ''), where)
+            for v in obj.values(): self.loot_refs(v, where)
+
+    def advances(self):
+        rows = self.resources.get('advancement', {})
+        own_ids = set()
+        for p, _ in self.own:
+            rel = p.relative_to(self.pack / 'kubejs/data').parts
+            if len(rel) > 2 and rel[1] == 'advancement':
+                own_ids.add(rel[0] + ':' + '/'.join(rel[2:])[:-5])
+        if not any(x.startswith('liandong:') for x in own_ids):
+            self.fail('自有进度', '没有落盘任何 liandong: 进度（讨伐门等）')
+        for ident in own_ids:
+            seen, current = set(), ident
+            while current in rows:
+                if current in seen:
+                    self.fail(ident, '进度父子链成环'); break
+                seen.add(current)
+                parent = rows[current].get('parent')
+                if not parent: break
+                if parent not in rows:
+                    self.fail(ident, '进度父节点不存在：' + parent); break
+                current = parent
+            obj = rows[ident]
+            if not obj.get('criteria'): self.fail(ident, '进度没有触发条件')
+            for criterion in obj.get('criteria', {}).values():
+                conditions = criterion.get('conditions', {})
+                for key in ('item', 'items'):
+                    vals = conditions.get(key, [])
+                    for val in vals if isinstance(vals, list) else [vals]:
+                        if isinstance(val, str): self.ref('items', val, ident)
+            icon = obj.get('display', {}).get('icon', {})
+            if icon: self.ref('items', icon.get('id', icon.get('item')), ident)
+
+    def language(self):
+        generated = l10_language.generated(self.root)
+        report = l10_language.audit(self.root, output=generated)
+        self.language_summary = {k: report[k] for k in ('上游语言键', '自有显示文字', '生成语言表')}
+        for error in report['错误']: self.fail('L10语言', error)
+        zh, translated = {}, []
+        assets = self.pack / 'kubejs/assets'
+        for p in assets.glob('*/lang/zh_cn.json'):
+            try: zh.update(read(p))
+            except ValueError as exc: self.fail(p, '语言 JSON 无法解析：' + str(exc))
+        # 最终资源生成表包含 lang_override；自有进度也会引用这些置顶中文键。
+        for ident, table in generated.items():
+            if ident.endswith(':lang/zh_cn.json'): zh.update(table)
+        for p in assets.glob('*/lang/en_us.json'):
+            local = p.with_name('zh_cn.json')
+            z = read(local) if local.exists() else {}
+            for key in read(p):
+                if not z.get(key): self.fail(local, '缺少中文语言键：' + key)
+        def walk(obj):
+            if isinstance(obj, dict):
+                if 'translate' in obj: translated.append(obj['translate'])
+                for v in obj.values(): walk(v)
+            elif isinstance(obj, list):
+                for v in obj: walk(v)
+        for _, obj in self.own: walk(obj)
+        for p in (self.pack / 'kubejs').rglob('*.js'):
+            translated.extend(re.findall(r'''Text\.translate(?:able)?\(['"]([^'"]+)''', p.read_text()))
+        for key in set(translated):
+            # 仅自有键；模组自带中文由 L8/D8 的全量语言检查负责。
+            if key.startswith(('liandong.', 'item.liandong.', 'item.kubejs.')) and not zh.get(key):
+                self.fail('语言', '缺少中文语言键：' + key)
+        for ident in registry_static.kubejs_items():
+            if ident.startswith(('liandong:', 'kubejs:')):
+                key = 'item.' + ident.replace(':', '.')
+                if ident not in self.display_names and not zh.get(key): self.fail('语言', '物品没有中文名称：' + ident)
+
+    def natural_ore(self, item):
+        # 矿石来源必须有 configured -> placed -> 群系注入的引用链；仅文件存在不算。
+        blocks = {item} if item in self.reg.get('blocks', set()) else set()
+        for name, table in self.resources.get('loot_table', {}).items():
+            if ':blocks/' in name and item in set(strings(table)):
+                blocks.add(name.replace(':blocks/', ':'))
+        configured = self.resources.get('worldgen/configured_feature', {})
+        placed = self.resources.get('worldgen/placed_feature', {})
+        modifiers = self.resources.get('neoforge/biome_modifier', {})
+        for cid, cfg in configured.items():
+            if cfg.get('type') not in ('minecraft:ore', 'minecraft:scattered_ore'): continue
+            if cfg.get('config', {}).get('size', 0) <= 0: continue
+            if not blocks.intersection(strings(cfg)): continue
+            for pid, pl in placed.items():
+                if pl.get('feature') != cid: continue
+                disabled = any(x.get('type') == 'minecraft:count' and x.get('count') == 0 for x in pl.get('placement', []))
+                if disabled: continue
+                for mid, mod in modifiers.items():
+                    if mod.get('type') == 'neoforge:add_features' and pid in set(strings(mod.get('features', []))):
+                        return ['矿物生成 ' + cid, '放置 ' + pid, '群系注入 ' + mid]
+        return None
+
+    @staticmethod
+    def possible(obj):
+        for c in obj.get('conditions', []):
+            if c.get('condition') == 'minecraft:random_chance' and c.get('chance', 1) <= 0:
+                return False
+        return True
+
+    def loot_contains(self, obj, item, seen=frozenset()):
+        if isinstance(obj, list):
+            return any(self.loot_contains(v, item, seen) for v in obj)
+        if not isinstance(obj, dict) or not self.possible(obj): return False
+        if isinstance(obj.get('rolls'), (int, float)) and obj['rolls'] <= 0: return False
+        if obj.get('weight', 1) <= 0: return False
+        if any(f.get('function') == 'minecraft:set_count' and isinstance(f.get('count'), (int, float)) and f['count'] <= 0 for f in obj.get('functions', [])):
+            return False
+        if obj.get('type') == 'minecraft:item' and obj.get('name') == item: return True
+        if obj.get('type') == 'minecraft:loot_table':
+            name = obj.get('value', obj.get('name'))
+            if isinstance(name, dict): return self.loot_contains(name, item, seen)  # 内联表
+            if name in seen: return False
+            return self.loot_contains(self.resources.get('loot_table', {}).get(name, {}), item, seen | {name})
+        return any(self.loot_contains(obj.get(k, []), item, seen) for k in ('pools', 'entries', 'children'))
+
+    def source(self, item, seen=frozenset()):
+        if item in seen: return None
+        seen = seen | {item}
+        ore = self.natural_ore(item)
+        if ore: return ore
+        for name, table in self.resources.get('loot_table', {}).items():
+            if not any(x in name for x in (':entities/', ':chests/')): continue
+            if self.loot_contains(table, item):
+                return ['自然战利品 ' + name]
+        for name, mod in self.resources.get('loot_modifiers', {}).items():
+            if mod.get('type') != 'neoforge:add_table': continue
+            def target_tables(conditions):
+                found = []
+                for condition in conditions:
+                    if condition.get('condition') == 'neoforge:loot_table_id':
+                        found.append(condition.get('loot_table_id'))
+                    elif condition.get('condition') == 'minecraft:any_of':
+                        found.extend(target_tables(condition.get('terms', [])))
+                return found
+            targets = target_tables(mod.get('conditions', []))
+            if not targets or any(t not in self.resources.get('loot_table', {}) for t in targets): continue
+            if not any(':entities/' in t or ':chests/' in t for t in targets): continue
+            table = self.resources.get('loot_table', {}).get(mod.get('table'), {})
+            if self.possible(mod) and self.loot_contains(table, item): return ['自然战利品 ' + ','.join(targets), '追加表 ' + mod['table']]
+        for rid, recipe in self.recipes.items():
+            if recipe.get('type') == 'apotheosis:salvaging' and isinstance(recipe.get('input'), dict) and recipe['input'].get('type') == 'apotheosis:affix':
+                if any(v.get('stack', {}).get('id') == item and v.get('max_count', 1) > 0
+                       for v in recipe.get('outputs', [])):
+                    return ['神化回收 ' + rid + '（词缀装备由神化自然掉落，成熟模组行为不验证）']
+            if item not in recipe_output(recipe): continue
+            # 本段材料的熔炼来源逐级追溯，避免循环配方被误当作自然来源。
+            if recipe.get('type') not in ('minecraft:smelting', 'minecraft:blasting'): continue
+            ingredient = recipe.get('ingredient', {})
+            alternatives = ingredient if isinstance(ingredient, list) else [ingredient]
+            for ing in alternatives:
+                vals = [ing['item']] if isinstance(ing, dict) and 'item' in ing else self.tag_members('items', ing.get('tag', '')) if isinstance(ing, dict) else []
+                for val in vals:
+                    path = self.source(val, seen)
+                    if path: return ['配方 ' + rid] + path
+        return None
+
+    def gates(self):
+        materials = set()
+        quench = read(self.pack / 'kubejs/config/liandong_quench.json')
+        materials.update(step['material'] for step in quench['steps'])
+        if len(quench['steps']) != quench['max_level']:
+            self.fail('淬炼', 'steps 长度不等于 max_level')
+        for item in materials: self.ref('items', item, '淬炼材料')
+        # 附魔标签必须按加载顺序合并（含 replace 与嵌套标签），不能只看最后一个 jar。
+        enchant_tags = {}
+        def merge_tag(ident, obj):
+            old = set() if obj.get('replace') else enchant_tags.get(ident, set())
+            enchant_tags[ident] = old | {v if isinstance(v, str) else v['id'] for v in obj.get('values', [])}
+        for _, inner, reader in registry_static.iter_files(('data/',)):
+            parts = inner.split('/')
+            if len(parts) > 4 and '/'.join(parts[2:4]) == 'tags/enchantment' and inner.endswith('.json'):
+                obj = registry_static.parse_json(reader())
+                if isinstance(obj, dict): merge_tag(parts[1] + ':' + '/'.join(parts[4:])[:-5], obj)
+        for path, obj in self.own:
+            parts = path.relative_to(self.pack / 'kubejs/data').parts
+            if len(parts) >= 4 and parts[1:3] == ('tags', 'enchantment'):
+                merge_tag(parts[0] + ':' + '/'.join(parts[3:])[:-5], obj)
+        def members(name, seen=frozenset()):
+            if name in seen: return set()
+            result = set()
+            for value in enchant_tags.get(name, set()):
+                result.update(members(value[1:], seen | {name}) if value.startswith('#') else {value})
+            return result
+        for ident in quench['enchant'].values():
+            ns, name = ident.split(':')
+            if not (self.pack / f'kubejs/data/{ns}/enchantment/{name}.json').exists():
+                self.fail('淬炼', '附魔 JSON 缺失：' + ident)
+            if ident not in members('create_enchantment_industry:printer/deny'):
+                self.fail('淬炼', '未禁止打印：' + ident)
+            for tag in ('in_enchanting_table', 'non_treasure', 'on_random_loot', 'tradeable', 'treasure'):
+                if ident in members('minecraft:' + tag): self.fail('淬炼', '附魔进入原版来源标签 ' + tag + '：' + ident)
+        for layer in self.layers:
+            if layer.get('pass_material'): materials.add(layer['pass_material'])
+            materials.update(layer.get('station_cost', {}))
+        for item in sorted(materials):
+            path = self.source(item)
+            self.locks.append({'材料': item, '来源': path})
+            if not path: self.fail('材料锁', '没有可追溯的自然数据来源：' + item)
+        # F21：旧铆钉整件清除；精密构件走原版路线，旧配方若回来会挡住原版路线。
+        if 'liandong:precision_mechanism' in self.catalog['recipes']:
+            self.fail('精密构件', '旧铆钉配方仍在，会挡住原版路线')
+        if 'create:sequenced_assembly/precision_mechanism' in self.catalog['removed']:
+            self.fail('精密构件', '原版路线仍被移除')
+        if 'liandong:cooking_pot' in self.catalog['recipes'] or 'farmersdelight:cooking_pot' in self.catalog['removed']:
+            self.fail('厨锅', '仍锁在锌之后，应恢复原配方')
+
+    def switches(self):
+        for p in (self.pack / 'config/coldsweat/data').rglob('*deep_cold*'):
+            if p.is_file(): self.fail(p, '仍启用深处寒冷；T5 定稿要求移除')
+        # 卡片步骤②的“深处寒冷为开”与定稿冲突，以替换表“删除深处寒冷”为准。
+        for name in ('mowziesmobs-common.toml', 'coldsweat/main.toml', 'coldsweat/world.toml'):
+            # pack 没覆盖的配置，以测试服生成的模组默认配置为准。
+            path = self.pack / 'config' / name
+            if not path.exists(): path = self.root / 'test-server/config' / name
+            raw = path.read_text() if path.exists() else None
+            if raw is None: self.fail(name, '没有配置证据'); continue
+            cfg = tomllib.loads(raw)
+            if name.startswith('mowzie'):
+                boss = cfg['mobs']['ferrous_wroughtnaut']
+                if not boss['biome_config'].get('biome_tags') and not boss['biome_config'].get('biome_whitelist'):
+                    self.fail(name, '铁甲战魂没有允许生成的群系')
+                gen = boss['generation_config']
+                if gen['height_max'] < gen['height_min']: self.fail(name, '铁甲战魂生成高度区间为空')
+                sets = self.resources.get('worldgen/structure_set', {})
+                if not any('mowziesmobs:wrought_chamber' in set(strings(v)) for v in sets.values()):
+                    self.fail(name, '石屋没有结构集引用')
+                biomes = self.resources.get('worldgen/structure', {}).get('mowziesmobs:wrought_chamber', {}).get('biomes', '')
+                if not self.tag_members('biomes', biomes.lstrip('#')):
+                    self.fail(name, '石屋群系标签没有成员，不会生成：' + biomes)
+            elif name.endswith('main.toml'):
+                disabled = cfg.get('Misc', {}).get('Disabled Temperature Modifiers', [])
+                if any('biome' in v for v in disabled): self.fail(name, '群系温度调节器被禁用')
+        scripts = self.pack / 'kubejs/server_scripts'
+        for name in ('41_station.js', '42_first_night.js', '44_black_pine.js'):
+            if (scripts / name).exists(): self.fail(name, '待归档的旧运行时脚本仍在包内')
+        for p in scripts.glob('*.js'):
+            if re.search(r'PlayerEvents\s*\.\s*tick\s*\(', p.read_text()): self.fail(p, '仍注册玩家逐 tick 回调')
+
+        # T7：月相概率、血月掉落记号和播报保持一致。
+        base = self.pack / 'kubejs/data'
+        events = base / 'enhancedcelestials/enhancedcelestials/lunar/event'
+        names = {'blood_moon', 'super_blood_moon', 'harvest_moon', 'super_harvest_moon',
+                 'blue_moon', 'super_blue_moon', 'super_moon'}
+        rows = {p.stem: read(p) for p in events.glob('*.json')}
+        if set(rows) != names: self.fail(events, '七个月相事件不齐或有额外事件')
+        for name, obj in rows.items():
+            chance = obj.get('dimension_chances', {}).get('minecraft:overworld', {}).get('chance')
+            if not isinstance(chance, (int, float)) or not 0 <= chance <= 0.3:
+                self.fail(events / (name + '.json'), '主世界月相概率缺失或超出 0～0.3')
+        marker = 'minecraft:fire_resistance'
+        marked = all(any(v.get('mob_effect', {}).get('effect') == marker
+                         for v in rows.get(n, {}).get('mob_settings', {}).get('mob_effects', []))
+                     for n in ('blood_moon', 'super_blood_moon'))
+        gear = read(base / 'liandong/loot_modifiers/blood_moon_gear.json')
+        effects = [v['predicate'].get('effects', {}) for v in gear.get('conditions', [])
+                   if v.get('condition') == 'minecraft:entity_properties' and v.get('entity') == 'this']
+        entries = read(base / 'neoforge/loot_modifiers/global_loot_modifiers.json')['entries']
+        if not marked or not any(marker in v for v in effects) or 'liandong:blood_moon_gear' not in entries:
+            self.fail(events, '血月记号与掉落条件不一致')
+        lang = read(self.pack / 'kubejs/assets/liandong/lang_override/zh_cn.json').get('enhancedcelestials', {})
+        # 只查播报有字、提示方式没被改回聊天栏；文字好不好由人判断，不写成规则。
+        for n in names:
+            if not lang.get('enhancedcelestials.notification.' + n + '.rise'):
+                self.fail('月相播报/' + n, '缺升起播报')
+            note = rows.get(n, {}).get('text_components', {})
+            if note.get('start_notification', {}).get('type') != 'HOT_BAR' or \
+               note.get('end_notification', {}).get('type') != 'NONE':
+                self.fail(events / (n + '.json'), '升起应为 HOT_BAR、落下应为 NONE')
+
+    # T8：当前 0.19.2 jar 核实的操作输入/输出类型；完整运行时解析仍由 K1 验证。
+    SKILL_SOURCES = {'mine_block', 'kill_entity', 'fish_item', 'craft_item', 'criterion'}
+    SKILL_OPERATIONS = {
+        'mine_block': {'puffish_skills:get_mined_block_state': 'block_state',
+                       'puffish_skills:get_tool_item_stack': 'item_stack'},
+        'kill_entity': {'puffish_skills:get_dropped_experience': 'number',
+                        'puffish_skills:get_killed_living_entity': 'living_entity'},
+        'craft_item': {'puffish_skills:get_crafted_item_stack': 'item_stack'},
+        'living_entity': {'minecraft:get_max_health': 'number'},
+        'block_state': {'puffish_skills:test': 'boolean'},
+        'item_stack': {'puffish_skills:test': 'boolean'},
+    }
+
+    def skill_operations(self, source, where):
+        kind = source.get('type', '').removeprefix('puffish_skills:')
+        data = source.get('data', {})
+        variables = data.get('variables', {})
+        for name, variable in variables.items():
+            prototype = kind
+            operations = variable.get('operations', [])
+            if not operations: self.fail(where, f'变量 {name} 缺少操作链')
+            for operation in operations:
+                ident = operation.get('type')
+                result = self.SKILL_OPERATIONS.get(prototype, {}).get(ident)
+                if result is None:
+                    self.fail(where, f'变量 {name}：{prototype} 不支持操作 {ident}')
+                    break
+                if ident == 'puffish_skills:test':
+                    fields = {'block', 'state'} if prototype == 'block_state' else {'item', 'nbt', 'components', 'predicates'}
+                    extra = set(operation.get('data', {})) - fields
+                    if extra: self.fail(where, f'变量 {name} 的条件字段未知：{sorted(extra)}')
+                prototype = result
+            else:
+                if prototype not in {'boolean', 'number'}:
+                    self.fail(where, f'变量 {name} 未转换为数字或布尔值：{prototype}')
+        expressions = data.get('experience')
+        if not isinstance(expressions, (str, list)):
+            self.fail(where, '经验缺少表达式'); return
+        for expression in strings(expressions):
+            unknown = set(re.findall(r'[A-Za-z_][A-Za-z_0-9]*', expression)) - set(variables) - {'min', 'max'}
+            if unknown: self.fail(where, '经验表达式引用未知变量/函数：' + '、'.join(sorted(unknown)))
+
+    def skills(self):
+        base = self.pack / 'kubejs/data/liandong/puffish_skills'
+        config_path = self.pack / 'kubejs/config/liandong_skills.json'
+        config = read(config_path)
+        cats = read(base / 'config.json')['categories']
+        self.skill_config(config, cats, config_path)
+        for tag in ('c:ores', 'minecraft:crops'):
+            self.ref('blocks', '#' + tag, config_path)
+        for cat in cats:
+            d = base / 'categories' / cat
+            exp_path = d / 'experience.json'
+            if not exp_path.exists(): self.fail(d, '缺 experience.json，技能不会因做事涨经验'); continue
+            exp, cj = read(exp_path), read(d / 'category.json')
+            defs, sk = read(d / 'definitions.json'), read(d / 'skills.json')
+            extra = set(exp) - {'level_limit', 'experience_per_level', 'sources', 'reset_on_death'}
+            if extra: self.fail(exp_path, '未知字段：' + '、'.join(sorted(extra)))
+            if exp.get('level_limit') != 20: self.fail(exp_path, '每系应为 20 级')
+            if exp.get('experience_per_level') != {'type': 'expression', 'data': {'expression': '50 + 10 * level ^ 2'}}:
+                self.fail(exp_path, '升级曲线与 T8 设计不符')
+            if exp.get('reset_on_death') is not False: self.fail(exp_path, '死亡不应清空技能经验')
+            if not exp.get('sources'): self.fail(exp_path, '没有经验来源')
+            for src in exp.get('sources', []):
+                kind = src.get('type', '').removeprefix('puffish_skills:')
+                if kind not in self.SKILL_SOURCES or src.get('type') != 'puffish_skills:' + kind:
+                    self.fail(exp_path, '未用过的来源类型：' + src.get('type', ''))
+                self.skill_operations(src, exp_path)
+                stack = [src.get('data', {})]
+                while stack:
+                    node = stack.pop()
+                    if isinstance(node, list): stack.extend(node); continue
+                    if not isinstance(node, dict): continue
+                    for key, kind2 in (('block', 'blocks'), ('item', 'items')):
+                        if isinstance(node.get(key), str): self.ref(kind2, node[key], exp_path)
+                    stack.extend(node.values())
+            if defs or sk: self.fail(d, '自然升级不应保留技能树节点')
+            if cj.get('starting_points') != 0 or cj.get('spent_points_limit') != 0:
+                self.fail(d, '起始点数与投入上限都必须为 0')
+            if cj.get('unlocked_by_default') is not True:
+                self.fail(d, '分类必须默认解锁，否则行为不发经验')
+            conn = read(d / 'connections.json')
+            if any(edges for group in conn.values() for edges in group.values()):
+                self.fail(d / 'connections.json', '空技能树不应保留连线')
+
+    def skill_config(self, config, cats, where):
+        if config.get('version') != 1: self.fail(where, '自然升级配置版本必须为 1')
+        rows = config.get('cats', {})
+        if set(rows) != set(cats): self.fail(where, '奖励分类与 Pufferfish 分类不一致')
+        for cat, row in rows.items():
+            for bonus in row.get('per_level', []) + row.get('per_five', []):
+                if bonus.get('attr') not in self.reg.get('attributes', set()) | APOTHIC_ATTRS:
+                    self.fail(where, cat + ' 属性不存在：' + str(bonus.get('attr')))
+                if bonus.get('op') not in {'add_value', 'add_multiplied_base', 'add_multiplied_total'}:
+                    self.fail(where, cat + ' 属性运算无效')
+                amount = bonus.get('amount')
+                if not isinstance(amount, (int, float)) or not amount > 0:
+                    self.fail(where, cat + ' 属性增量必须大于 0')
+            bounty = row.get('bounty')
+            if bounty is not None:
+                if bounty.get('kind') not in {'ores', 'crops'}: self.fail(where, cat + ' 丰收类型无效')
+                chance = bounty.get('chance')
+                if not isinstance(chance, (int, float)) or not 0 < chance * 20 <= 1:
+                    self.fail(where, cat + ' 满级丰收概率必须在 0 到 100% 之间')
+
+    def level(self):
+        """G4：逐项来源/方向/属性/迁移配置；预算可达由G3/G11核，不设虚构终点。"""
+        path = self.pack / 'kubejs/config/liandong_level.json'
+        cfg = read(path)
+        if cfg.get('schema') != 2:
+            return self.level_v1()
+        positive = lambda n: type(n) is int and n > 0
+        dirs = set(cfg.get('directions', {}))
+        if dirs != {'combat', 'magic', 'engineering', 'agriculture', 'exploration'}:
+            self.fail(path, '必须有五方向')
+        if cfg.get('xp_per_level') != 100 or cfg.get('max_level') is not None or cfg.get('direction_xp_per_level') != 200:
+            self.fail(path, '角色100/方向200经验一级且角色不封顶')
+        if cfg.get('stages') != [0, 10, 30, 60, 100, 150, 220, 300]:
+            self.fail(path, '阶段门槛与05不一致')
+        skills = read(self.pack / 'kubejs/config/liandong_skills.json')['cats']
+        cols = read(self.pack / 'kubejs/config/liandong_collections.json')['collections']
+        if set(cfg.get('skill_directions', {})) != set(skills):
+            self.fail(path, '技能方向映射缺项或多项')
+        if set(cfg.get('collection_directions', {})) != {c['id'] for c in cols}:
+            self.fail(path, '收藏方向必须对应已实现收藏，不得把计划收藏计入')
+        for key in ('skill_directions', 'collection_directions'):
+            if set(cfg.get(key, {}).values()) - dirs:
+                self.fail(path, key + '出现未知方向')
+        if cfg.get('sources', {}).get('skills', {}).get('per') != 30 or cfg.get('sources', {}).get('collections', {}).get('tiers') != [10, 14, 22, 34, 46]:
+            self.fail(path, '技能/收藏单价与G3不一致')
+        caps = {'skills': len(skills) * 20 * 30, 'collections': len(cols) * 126}
+        seen = set()
+        for source, registry in (('bosses', 'entities'), ('gates', 'advancement')):
+            caps[source] = 0
+            for r in cfg.get(source, []):
+                ident = r.get('id')
+                if ident in seen: self.fail(path, '重复来源ID：' + str(ident))
+                seen.add(ident)
+                if registry == 'entities': self.ref(registry, ident, path)
+                elif ident not in self.resources.get('advancement', {}): self.fail(path, '讨伐进度不存在：' + str(ident))
+                if r.get('direction') not in dirs or not positive(r.get('xp')): self.fail(path, '来源方向或经验无效：' + str(ident))
+                if source == 'bosses' and r.get('xp') != {1:40, 2:80, 3:120, 4:200, 5:400}.get(r.get('stage')):
+                    self.fail(path, '首杀单价与G3不一致：' + str(ident))
+                if source == 'gates':
+                    expected = 150 if '/clear_boss_' in str(ident) else 60 if '/deep_' in str(ident) else 100
+                    if r.get('xp') != expected: self.fail(path, '讨伐单价与G3不一致：' + str(ident))
+                caps[source] += r.get('xp', 0)
+        if caps['bosses'] != 4240 or len(cfg.get('bosses', [])) != 27: self.fail(path, '27种首领总价必须4240')
+        for ident, a in cfg.get('awards', {}).items():
+            if not ID.fullmatch(ident) or a.get('direction') not in dirs or not positive(a.get('xp')):
+                self.fail(path, '额外经验条目无效：' + str(ident))
+            if a.get('source') not in {'milestones','exploration','world_tiers','museum','commissions'}: self.fail(path, '额外经验来源无效：' + str(ident))
+            if (a.get('period') == 'week') != (a.get('source') == 'commissions') or a.get('period') not in {'once', 'week'}:
+                self.fail(path, '仅委托能周期给经验：' + str(ident))
+        journey_path = self.pack / cfg.get('journey', 'kubejs/config/liandong_journey.json')
+        journey = read(journey_path)
+        if journey.get('schema') != 1: self.fail(journey_path, '里程碑配置版本必须1')
+        counts, staged, locations = {}, {}, set()
+        caps.update(milestones=0, exploration=0)
+        for r in journey.get('advancements', []):
+            ident, source, stage = r.get('id'), r.get('source'), r.get('stage')
+            where = str(journey_path) + '/' + str(ident)
+            if not isinstance(ident, str) or not ID.fullmatch(ident) or ident in seen:
+                self.fail(where, '进度来源ID无效或重复'); continue
+            seen.add(ident)
+            if source not in ('milestones', 'exploration') or type(stage) is not int or stage not in (0, 1, 2):
+                self.fail(where, '首批仅里程碑/探索及建议阶0–2'); continue
+            expected = 38 if source == 'exploration' else (25, 35, 45)[stage]
+            if type(r.get('xp')) is not int or r['xp'] != expected or r.get('direction') not in dirs or not r.get('name'):
+                self.fail(where, '来源名称/单价/方向无效')
+            if source == 'exploration' and r.get('direction') != 'exploration': self.fail(where, '首达必须计探索方向')
+            counts[source, stage] = counts.get((source, stage), 0) + 1
+            staged[source, stage] = staged.get((source, stage), 0) + r.get('xp', 0)
+            caps[source] += r.get('xp', 0)
+            self.ref('advancement', ident, where)
+            adv = self.resources.get('advancement', {}).get(ident, {})
+            criteria = adv.get('criteria', {})
+            triggers = {c.get('trigger') for c in criteria.values()}
+            if not adv.get('display') or not criteria or 'minecraft:impossible' in triggers:
+                self.fail(where, '来源必须有可触发的显示进度')
+            if not ident.startswith('liandong:journey/'): continue
+            display = adv.get('display', {})
+            if display.get('title') != r['name'] or ('+' + str(r['xp']) + ' 角色经验') not in display.get('description', ''):
+                self.fail(where, '自有展示与来源名称/经验不一致')
+            if adv.get('rewards'): self.fail(where, '自有进度不得再发原版奖励或调用函数重复给分')
+            if adv.get('requirements') != [list(criteria)]: self.fail(where, '自有变体必须同一OR组，只完成一次')
+            for c in criteria.values():
+                trigger, cond = c.get('trigger'), c.get('conditions', {})
+                if trigger == 'minecraft:inventory_changed' and source == 'milestones':
+                    items = cond.get('items', [])
+                    if not items: self.fail(where, '获得物品判定缺目标')
+                    for item in items:
+                        vals = item.get('items', [])
+                        for val in vals if isinstance(vals, list) else [vals]: self.ref('items', val, where)
+                elif trigger == 'minecraft:placed_block' and source == 'milestones':
+                    predicates = cond.get('location', [])
+                    if not predicates: self.fail(where, '放置判定缺目标')
+                    for predicate in predicates:
+                        if predicate.get('condition') != 'minecraft:block_state_property': self.fail(where, '放置谓词类型不符')
+                        self.ref('blocks', predicate.get('block'), where)
+                elif trigger == 'minecraft:location' and source == 'exploration':
+                    players = cond.get('player', [])
+                    if not players: self.fail(where, '地点判定缺玩家位置')
+                    for player in players:
+                        loc = player.get('predicate', {}).get('location', {})
+                        if player.get('condition') != 'minecraft:entity_properties' or player.get('entity') != 'this' or len(loc) != 1 or not set(loc) <= {'biomes', 'structures'}:
+                            self.fail(where, '地点谓词格式不符'); continue
+                        kind, target = next(iter(loc.items()))
+                        self.ref('worldgen/biome' if kind == 'biomes' else 'worldgen/structure', target, where)
+                        if (kind, target) in locations: self.fail(where, '同一地点重复登记：' + str(target))
+                        locations.add((kind, target))
+                else: self.fail(where, '自有进度只允许对应来源的获得/放置/首达触发器')
+        for source, expected_counts in (('milestones', (30, 60, 70)), ('exploration', (20, 32, 48))):
+            if tuple(counts.get((source, s), 0) for s in range(3)) != expected_counts:
+                self.fail(journey_path, '首批分阶条数与G7a不一致：' + source)
+        if cfg.get('weekly_cap') != 150: self.fail(path, '委托每周上限必须150')
+        rewards = cfg.get('rewards', [])
+        if [r.get('level') for r in rewards] != list(range(10, 101, 10)): self.fail(path, '旧10–100领奖档必须保留')
+        repeat = cfg.get('repeat_reward', {})
+        if repeat.get('from') != 110 or repeat.get('every') != 10: self.fail(path, '110起每10级接续奖励')
+        for r in rewards + [repeat]:
+            if not r.get('items'): self.fail(path, '等级奖励为空')
+            for it in r.get('items', []):
+                self.ref('items', it.get('id'), path)
+                if not positive(it.get('count')): self.fail(path, '奖励数量必须为正整数')
+        for b in cfg.get('attributes', []):
+            self.ref('attributes', b.get('attr'), path)
+            if not positive(b.get('every')) or b.get('op') not in {'add_value','add_multiplied_base'} or not isinstance(b.get('amount'), (int,float)) or b['amount'] <= 0:
+                self.fail(path, '角色属性步长/运算无效')
+        migration = read(self.root / 'pack' / cfg['migration']['snapshot'])
+        if migration.get('version') != 2: self.fail(path, '迁移版本必须2')
+        for pid, row in migration.get('players', {}).items():
+            if not re.fullmatch(r'[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}', pid): self.fail(path, '迁移UUID无效')
+            if type(row.get('old_level')) is not int or row['old_level'] < 0: self.fail(path, '迁移旧等级无效')
+            if type(row.get('stage_floor')) is not int or not 0 <= row['stage_floor'] <= 7: self.fail(path, '阶段保留值无效')
+            if set(row.get('dir_floor', {})) != dirs or any(type(x) is not int or x < 0 for x in row.get('dir_floor', {}).values()): self.fail(path, '方向使用权保留值无效')
+        if not migration.get('ready'): self.warnings.append('G4迁移快照尚未就绪，禁止发布；静态检查不代表可迁移')
+        self.level_summary = {'配置版本': 2, '每级经验': 100, '终点': None, '当前实现来源满额': caps,
+                              '当前实现一次性经验': sum(caps.values()), '奖励档数': len(rewards),
+                              '周上限': 150, '迁移就绪': bool(migration.get('ready')),
+                              '首批进度': {source: [{'建议阶': s, '条数': counts.get((source, s), 0), '经验': staged.get((source, s), 0)} for s in range(3)] for source in ('milestones', 'exploration')},
+                              '说明': '已纳入G7a阶0–2里程碑/首达；未计后续图鉴/典藏/世界升档/计划收藏。不作耗时或发布可达证明'}
+
+    def level_v1(self):
+        """T14：奖励与来源完整、进度存在，现有系统总经验足以到达终点。"""
+        path = self.pack / 'kubejs/config/liandong_level.json'
+        cfg = read(path)
+        required = {'xp_per_level', 'max_level', 'sources', 'gate_advancements', 'rewards', 'broadcast_levels'}
+        if required - cfg.keys(): self.fail(path, '等级配置缺键：' + '、'.join(sorted(required - cfg.keys())))
+        positive = lambda n: type(n) is int and n > 0
+        for key in ('xp_per_level', 'max_level'):
+            if not positive(cfg.get(key)): self.fail(path, key + ' 必须是正整数')
+        sources = cfg.get('sources', {})
+        keys = ('skills', 'collections', 'bosses', 'gates')
+        if set(sources) != set(keys): self.fail(path, '来源必须是技能、收藏、首领、讨伐门四项')
+        for key in keys:
+            row = sources.get(key, {})
+            if not row.get('name') or not row.get('how') or not positive(row.get('per')):
+                self.fail(path, '来源缺中文名称、提示或正整数经验：' + key)
+        levels = []
+        for reward in cfg.get('rewards', []):
+            lv = reward.get('level')
+            if not positive(lv) or lv > cfg.get('max_level', 0) or (levels and lv <= levels[-1]):
+                self.fail(path, '奖励档位必须递增且处于1–max_level'); continue
+            levels.append(lv)
+            if not reward.get('items'): self.fail(path, '奖励档位没有物品：' + str(lv))
+            for item in reward.get('items', []):
+                self.ref('items', item.get('id'), path)
+                if not positive(item.get('count')): self.fail(path, '奖励数量必须是正整数')
+        if positive(cfg.get('max_level')) and levels != list(range(10, cfg['max_level'] + 1, 10)):
+            self.fail(path, '每10级必须有一档奖励')
+        gates = cfg.get('gate_advancements', [])
+        if not gates or len(gates) != len(set(gates)): self.fail(path, '门进度为空或重复')
+        for ident in gates:
+            if not isinstance(ident, str) or not ID.fullmatch(ident):
+                self.fail(path, '无效门进度ID：' + str(ident)); continue
+            namespace, tail = ident.split(':')
+            if not (self.pack / 'kubejs/data' / namespace / 'advancement' / (tail + '.json')).is_file():
+                self.warnings.append('T14 等待T16门进度落盘：' + ident)
+        for lv in cfg.get('broadcast_levels', []):
+            if not positive(lv) or lv > cfg.get('max_level', 0): self.fail(path, '播报档位越界')
+        skills = read(self.pack / 'kubejs/config/liandong_skills.json')
+        collections = read(self.pack / 'kubejs/config/liandong_collections.json')
+        menu = read(self.pack / 'kubejs/config/liandong_menu.json')
+        counts = {'skills': len(skills['cats']) * 20,
+                  'collections': sum(len(c['tiers']) for c in collections['collections']),
+                  'bosses': len(menu['bosses']), 'gates': len(gates)}
+        caps = {k: counts[k] * sources.get(k, {}).get('per', 0) for k in keys}
+        total = sum(caps.values())
+        needed = cfg.get('max_level', 0) * cfg.get('xp_per_level', 0)
+        if total < needed: self.fail(path, '满额经验不足以满级：%s < %s' % (total, needed))
+        self.level_summary = {'来源满额': caps, '满额经验': total, '终点所需': needed, '奖励档数': len(levels),
+                              '门进度数': len(gates)}
+
+    def collections(self):
+        """T11 收藏：方块/实体/物品引用、5 档门槛、上交物品不在商店可买清单、里程碑满点。"""
+        path = self.pack / 'kubejs/config/liandong_collections.json'
+        config = read(path)
+        skills = set(config.get('skill_names', {}))
+        if len(config.get('tier_names', [])) != 5:
+            self.fail(path, 'tier_names 必须是 5 档')
+        rows = config.get('collections', [])
+        ids = set()
+        for c in rows:
+            where = str(path) + '/' + str(c.get('id'))
+            if c.get('id') in ids: self.fail(where, '收藏 id 重复')
+            ids.add(c.get('id'))
+            if c.get('skill') not in skills: self.fail(where, '技能系不存在：' + str(c.get('skill')))
+            self.ref('items', c.get('icon'), where)
+            kind, targets = c.get('kind'), c.get('targets') or []
+            if not targets: self.fail(where, '没有 targets')
+            if kind in ('mined', 'harvest'):
+                for t in targets: self.ref('blocks', t, where)
+            elif kind == 'killed':
+                for t in targets: self.ref('entities', t, where)
+            elif kind == 'custom':
+                for t in targets:
+                    if t not in ('minecraft:fish_caught', 'minecraft:animals_bred'):
+                        self.fail(where, '自定义统计只允许 fish_caught/animals_bred：' + str(t))
+            elif kind == 'deposit':
+                for t in targets: self.ref('items', t, where)
+            else:
+                self.fail(where, '未知 kind：' + str(kind))
+            if kind == 'harvest' and type(c.get('age')) is not int:
+                self.fail(where, 'harvest 必须有整数 age（长熟的值）')
+            tiers = c.get('tiers') or []
+            if len(tiers) != 5:
+                self.fail(where, 'tiers 必须是 5 档')
+            elif any(type(v) is not int or v <= 0 for v in tiers) or any(tiers[i] >= tiers[i + 1] for i in range(4)):
+                self.fail(where, 'tiers 必须是 5 个严格递增的正整数')
+        rewards = config.get('tier_rewards') or []
+        if len(rewards) != 5: self.fail(path, 'tier_rewards 必须是 5 档')
+        for r in rewards:
+            if type(r.get('coins')) is not int or r['coins'] < 0: self.fail(path, 'tier_rewards.coins 必须是非负整数')
+            if type(r.get('xp')) is not int or r['xp'] < 0: self.fail(path, 'tier_rewards.xp 必须是非负整数')
+            for it in r.get('items') or []: self.ref('items', it.get('id'), path)
+        milestones = config.get('milestones') or []
+        points = [m.get('points') for m in milestones]
+        if not milestones: self.fail(path, '没有里程碑')
+        if any(type(v) is not int or v <= 0 for v in points):
+            self.fail(path, '里程碑点数必须是正整数')
+        elif any(points[i] >= points[i + 1] for i in range(len(points) - 1)):
+            self.fail(path, '里程碑点数必须严格递增')
+        if points and points[-1] != 5 * len(rows):
+            self.fail(path, '里程碑最大点数必须等于 5×收藏数：%s ≠ 5×%s' % (points[-1], len(rows)))
+        for m in milestones:
+            for it in m.get('items') or []: self.ref('items', it.get('id'), path)
+        econ = read(self.pack / 'kubejs/config/liandong_economy.json')
+        shops = {row.get('item') for row in (econ.get('system', {}).get('buy') or {}).values()}
+        shops |= {row.get('item') for row in (econ.get('goods') or {}).values()}
+        for c in rows:
+            if c.get('kind') != 'deposit': continue
+            for t in c.get('targets') or []:
+                if t in shops:
+                    self.fail(str(path) + '/' + str(c.get('id')), '上交物品不得出现在系统商店可买清单：' + str(t))
+        self.collections_summary = {'收藏': len(rows), '上交': sum(1 for c in rows if c.get('kind') == 'deposit'),
+                                    '满点': points[-1] if points else 0}
+
+    @staticmethod
+    def market_settings(system):
+        k, mult, count = (system.get(n) for n in ('market_k', 'featured_mult', 'featured_count'))
+        number = lambda v: type(v) in (int, float) and math.isfinite(v)
+        return (number(k) and k > 0 and number(mult) and 1 <= mult <= 2
+                and type(count) is int and count == 3 and len(system.get('sell') or {}) >= count)
+
+    @staticmethod
+    def market_featured(system, day):
+        # 与20_economy.js的LocalDate.toEpochDay一致，跨月跨年也逐日轮换。
+        value = (datetime.fromisoformat(day).date() - datetime(1970, 1, 1).date()).days
+        keys, result = sorted(system['sell']), []
+        start = value % len(keys)
+        for offset in (0, 7, 13)[:system['featured_count']]:
+            at = (start + offset) % len(keys)
+            while keys[at] in result:
+                at = (at + 1) % len(keys)
+            result.append(keys[at])
+        return result
+
+    @staticmethod
+    def market_limit(pay, mult, k):
+        # JS Math.round 对正数等于 floor(x + 0.5)，不可用 Python 的银行家舍入。
+        n = max(0, math.floor(2 * pay * mult * k - k) + 1)
+        if n > 1000000:
+            raise ValueError('收购软上限批数超过百万，请检查市场配置')
+        return n, sum(math.floor(pay * mult * k / (k + sold) + 0.5) for sold in range(n))
+
+    def economy_flow(self):
+        """T15：全服收购随价格衰减，订单仍按个人限额；展示当日与最贵三样的软上限。"""
+        self.flow_summary = {}
+        econ_path = self.pack / 'kubejs/config/liandong_economy.json'
+        quench_path = self.pack / 'kubejs/config/liandong_quench.json'
+        econ, quench = read(econ_path), read(quench_path)
+        collections = read(self.pack / 'kubejs/config/liandong_collections.json')
+        system = econ.get('system') or {}
+        sells, buys, orders = system.get('sell') or {}, system.get('buy') or {}, econ.get('orders') or {}
+        daily = econ.get('daily_copper')
+        cents = lambda value: type(value) is int and value > 0
+        if not cents(daily) or not self.market_settings(system):
+            self.fail(econ_path, '订单 daily_copper 或市场三项配置无效')
+            return
+        mult, k = system['featured_mult'], system['market_k']
+        order_unit = {o.get('item'): o['pay'] / o['count'] for o in orders.values()
+                      if cents(o.get('pay')) and cents(o.get('count'))}
+        for key, row in sells.items():
+            unit = order_unit.get(row.get('item'))
+            if unit is not None and cents(row.get('count')) and cents(row.get('pay')):
+                if max(row['pay'] * mult, math.floor(row['pay'] * mult + 0.5)) / row['count'] >= unit:
+                    self.fail(str(econ_path) + '/system.sell.' + key, '今日高价单价不低于订单单价：' + row['item'])
+        fees = [step.get('fee') for step in (quench.get('steps') or [])]
+        if len(fees) != quench.get('max_level'):
+            self.fail(quench_path, '手续费档数必须等于 max_level')
+        if any(not cents(f) for f in fees):
+            self.fail(quench_path, '每一档都要正整数 fee')
+        elif any(fees[i] >= fees[i + 1] for i in range(len(fees) - 1)):
+            self.fail(quench_path, 'fee 必须逐档递增')
+        if not all(cents(row.get('pay')) and cents(row.get('count')) for row in sells.values()):
+            self.fail(econ_path, '收购 pay/count 必须是正整数')
+            return
+        today = datetime.now(ZoneInfo('Asia/Shanghai')).date().isoformat()
+        featured = self.market_featured(system, today)
+        limits = {}
+        try:
+            for key, row in sells.items():
+                normal = self.market_limit(row['pay'], 1, k)
+                high = self.market_limit(row['pay'], mult, k)
+                limits[key] = {'normal': normal, 'high': high, 'today': high if key in featured else normal}
+        except ValueError as exc:
+            self.fail(econ_path, str(exc)); return
+        cap = sum(row['today'][1] for row in limits.values())
+        normal_cap = sum(row['normal'][1] for row in limits.values())
+        worst = normal_cap + sum(sorted((row['high'][1] - row['normal'][1] for row in limits.values()), reverse=True)[:system['featured_count']])
+        rewards = collections.get('tier_rewards') or []
+        kinds = collections.get('collections') or []
+        col_coins = sum(r.get('coins', 0) for r in rewards) * len(kinds)
+        fee_total = sum(f for f in fees if cents(f))
+        rows = [('淬炼满冲 +1→+' + str(quench.get('max_level')), fee_total)]
+        for key, label in (('reset_cost', '重置一项技能'), ('study_cost', '研习一点技能')):
+            if cents(econ.get(key)): rows.append((label, econ[key]))
+        for g in buys.values():
+            if cents(g.get('cost')): rows.append(('买 ' + g['name'] + ' ×' + str(g['count']), g['cost']))
+        lines = ['# 钱流水账（T15）', '',
+                 '由 `tools/scripts/datacheck.py` 按配置推算，不代表实测收入或好玩已验证。', '',
+                 '| 收入来源 | 铜 | 口径 |', '|---|---|---|',
+                 f'| 每人订单日限额 | {daily} | 个人；订单不受市场影响 |',
+                 f'| 当日收购软上限 | {cap} | 全服共用；22 样全部从卖量 0 售至拒收 |',
+                 f'| 任意三样高价的保守上界 | {worst} | 取涨幅最大的三样；不保证某日期恰好选中 |',
+                 f'| 一次性收藏铜币 | {col_coins} | {len(kinds)} 种 × {len(rewards)} 档 |', '',
+                 '全服收购不能算成每人固定日收入；已有卖量、材料获取、其他玩家竞争都会降低实际收入。', '',
+                 '| 去处 | 花费（铜） |', '|---|---|']
+        lines += [f'| {name} | {cost} |' for name, cost in rows]
+        lines += ['', '## 收购软上限', '',
+                  f'上海日期 {today}；K={k}，今日高价倍率 {mult}，共 {system["featured_count"]} 样。',
+                  '今日高价：' + '、'.join(sells[key]['name'] for key in featured) + '。',
+                  '每批成交前报价，按四舍五入计铜；每天卖量减半，价格按公式回升，超过软上限报价为 0 时拒收。', '',
+                  '| 物品 | 每批个数 | 普通日批数/铜 | 高价日批数/铜 | 当日批数/铜 |', '|---|---|---|---|---|']
+        for key, row in sells.items():
+            v = limits[key]
+            pair = lambda x: str(x[0]) + '/' + str(x[1])
+            lines.append('| ' + row['name'] + ' | ' + str(row['count']) + ' | ' + ' | '.join(pair(v[t]) for t in ('normal', 'high', 'today')) + ' |')
+        lines += [f'| 合计 | — | {normal_cap} 铜 | 不把全品同时高价相加 | {cap} 铜 |', '',
+                  '这是从空市场算的单日耗尽量，不能视为次日能再次全额获得；次日承接一半历史卖量。', '',
+                  '## 大额支出', '']
+        gate_dir = self.pack / 'kubejs/data/liandong/recipe/gateways'
+        gates = [gate_dir / 'deep.json'] + sorted(gate_dir.glob('boss_*.json'))
+        present = [p for p in gates if p.is_file()]
+        if not present:
+            lines.append('待 T16：深层钥匙预计 1 金币（100 铜），首领门钥匙预计 2 金币（200 铜）；源尚不存在，未计为已提供出口。')
+        else:
+            lines += ['| 钥匙 | 配方实际金币 | 铜 |', '|---|---|---|']
+            for path in present:
+                obj = read(path)
+                gold = sum(''.join(obj.get('pattern', [])).count(symbol) for symbol, ingredient in obj.get('key', {}).items()
+                           if ingredient.get('item') == 'lightmanscurrency:coin_gold')
+                lines.append(f'| {path.stem} | {gold} | {gold * 100} |')
+        if cap > 400:
+            lines += ['', f'预算提醒：K={k} 时当日空市场仍可收购 {cap} 铜，高于卡片 400 铜观察线；不把降到 K=6 写成已经收支平衡，K6 复核并结合遥测判断。']
+        out = self.root / 'tools/reports/economy/flow.md'
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text('\n'.join(lines) + '\n')
+        self.flow_summary = {'订单个人日限额': daily, '收购全服当日软上限': cap, '三样高价保守上界': worst,
+                             'market_k': k, '今日高价': featured, '收藏铜币': col_coins, '满冲手续费': fee_total}
+
+    def gateways(self):
+        """讨伐门：递归检查普通/无尽门引用、里程碑和钥匙配方。"""
+        gate_dir = self.pack / 'kubejs/data/liandong/gateways'
+        recipe_dir = self.pack / 'kubejs/data/liandong/recipe/gateways'
+        def nodes(obj):
+            yield obj
+            if isinstance(obj, dict):
+                for value in obj.values(): yield from nodes(value)
+            elif isinstance(obj, list):
+                for value in obj: yield from nodes(value)
+        gates = {}
+        for path in sorted(gate_dir.glob('*.json')):
+            ident = 'liandong:' + path.stem
+            gates[ident] = read(path)
+            for node in nodes(gates[ident]):
+                if not isinstance(node, dict): continue
+                if 'entity' in node: self.ref('entities', node['entity'], path)
+                if 'gear_set' in node: self.ref('gear_sets', node['gear_set'], path)
+                if node.get('type') == 'gateways:stack':
+                    self.ref('items', node.get('stack', {}).get('id'), path)
+                if node.get('type') == 'gateways:mob_effect':
+                    self.ref('effects', node.get('effect'), path)
+                if node.get('type') == 'gateways:command':
+                    match = re.fullmatch(r'advancement grant <summoner> only (\S+)', node.get('command', ''))
+                    if match: self.ref('advancement', match[1], path)
+            if gates[ident].get('type') == 'gateways:endless':
+                milestones = [m for m in gates[ident].get('modifiers', [])
+                              if m.get('application_mode', {}).get('type') == 'gateways:only_on_wave']
+                if not milestones:
+                    self.fail(path, '无尽门必须有 only_on_wave 里程碑')
+                for milestone in milestones:
+                    wave = milestone['application_mode'].get('wave')
+                    if not isinstance(wave, int) or isinstance(wave, bool) or not 1 <= wave <= 1024:
+                        self.fail(path, '里程碑波数必须为 1–1024 的整数')
+                    if not milestone.get('rewards'):
+                        self.fail(path, '里程碑必须有奖励')
+            lives = gates[ident].get('rules', {}).get('lives')
+            if not isinstance(lives, int) or lives <= 0:
+                self.fail(path, 'rules.lives 必须是正整数')
+        if not gates: self.fail(gate_dir, '没有门数据')
+        for path in sorted(recipe_dir.glob('*.json')):
+            obj = read(path)
+            gate = obj.get('result', {}).get('components', {}).get('gateways:gateway')
+            if gate not in gates: self.fail(path, '配方指向的门不存在：' + str(gate))
+            for key, value in obj.get('key', {}).items():
+                if isinstance(value, dict): self.ref('items', value.get('item'), path)
+
+    # K3 固定面板图标；动态列表的图标/书/首领等由 menu() 从配置另查。
+    MENU_ICONS = '''
+        minecraft:air minecraft:gray_stained_glass_pane minecraft:nether_star minecraft:player_head
+        minecraft:iron_sword minecraft:iron_pickaxe minecraft:wheat minecraft:fishing_rod
+        minecraft:lead minecraft:iron_axe minecraft:paper minecraft:barrier minecraft:arrow
+        minecraft:experience_bottle minecraft:wither_skeleton_skull minecraft:skeleton_skull
+        minecraft:emerald lightmanscurrency:terminal minecraft:gold_ingot minecraft:golden_helmet
+        minecraft:ender_pearl waystones:waystone minecraft:white_banner minecraft:filled_map
+        minecraft:smithing_table minecraft:book minecraft:ender_chest minecraft:crafting_table
+        minecraft:lava_bucket minecraft:clock minecraft:blaze_powder minecraft:white_bed
+        minecraft:red_bed minecraft:grass_block minecraft:compass minecraft:oak_door
+        minecraft:lime_wool minecraft:red_wool minecraft:oak_sapling minecraft:sunflower
+        minecraft:pumpkin minecraft:snowball
+        minecraft:item_frame minecraft:light_gray_stained_glass_pane
+        lightmanscurrency:coin_copper gateways:gate_pearl
+    '''.split()
+
+    def menu(self):
+        path = self.pack / 'kubejs/config/liandong_menu.json'
+        config = read(path)
+        for ident in self.MENU_ICONS:
+            self.ref('items', ident, '面板固定图标')
+        for ident in config['bosses']:
+            self.ref('entities', ident, path)
+        if len(config['bosses']) != len(set(config['bosses'])):
+            self.fail(path, '首领录有重复 ID')
+        gates = config.get('gates', [])
+        if not gates or len(gates) > 28 or len(gates) != len(set(gates)):
+            self.fail(path, '讨伐门须为 1–28 个不重复 ID')
+        for ident in gates:
+            if not isinstance(ident, str) or not ID.fullmatch(ident):
+                self.fail(path, '讨伐门 ID 格式错误：' + str(ident)); continue
+            ns, name = ident.split(':', 1)
+            gate = self.pack / f'kubejs/data/{ns}/gateways/{name}.json'
+            recipe = self.pack / f'kubejs/data/{ns}/recipe/gateways/{name}.json'
+            if ns != 'liandong':
+                self.fail(path, '菜单只支持 liandong 讨伐门配方：' + ident)
+            if not gate.is_file(): self.fail(path, '菜单引用的讨伐门不存在：' + ident)
+            if not recipe.is_file():
+                self.fail(path, '菜单引用的讨伐门缺钥匙配方：' + ident); continue
+            obj = read(recipe)
+            if obj.get('result', {}).get('components', {}).get('gateways:gateway') != ident:
+                self.fail(recipe, '钥匙配方与菜单讨伐门不一致：' + ident)
+        for row in config['dims']:
+            self.ref('advancement', row['advancement'], path)
+        books = set()
+        for jar in (self.root / 'test-server/mods').glob('*.jar'):
+            with zipfile.ZipFile(jar) as archive:
+                books.update(n for n in archive.namelist()
+                             if '/patchouli_books/' in n and n.endswith('/book.json'))
+        for row in config['books']:
+            self.ref('items', row['icon'], path)
+            if sum(bool(row.get(k)) for k in ('give', 'patchouli', 'guideme')) != 1:
+                self.fail(path, row.get('name', '指南书') + ' 必须恰有一种打开方式')
+            if row.get('give'):
+                self.ref('items', row['give'], path)
+            if row.get('patchouli'):
+                ident = row['patchouli']
+                if not ID.fullmatch(ident):
+                    self.fail(path, 'Patchouli 书 ID 格式错误：' + ident); continue
+                ns, name = ident.split(':', 1)
+                if f'data/{ns}/patchouli_books/{name}/book.json' not in books:
+                    self.fail(path, 'jar 中缺 Patchouli 书：' + ident)
+        self.menu_summary = {'首领': len(config['bosses']), '讨伐门': len(gates), '维度足迹': len(config['dims']),
+                             '指南书': len(config['books']), '固定图标': len(self.MENU_ICONS)}
+
+    def economy(self):
+        path = self.pack / 'kubejs/config/liandong_economy.json'
+        econ = read(path)
+        system = econ.get('system', {})
+
+        def positive(value):
+            return type(value) is int and value > 0
+
+        if not self.market_settings(system):
+            self.fail(path, '市场要求 market_k > 0、1 ≤ featured_mult ≤ 2、featured_count = 3（商品至少三样）')
+        for side, price in (('buy', 'cost'), ('sell', 'pay')):
+            rows = system.get(side)
+            if not isinstance(rows, dict) or not rows:
+                self.fail(path, 'system.' + side + ' 必须有商品'); continue
+            for key, row in rows.items():
+                where = str(path) + '/system.' + side + '.' + key
+                self.ref('items', row.get('item'), where)
+                for field in ('count', price):
+                    if not positive(row.get(field)):
+                        self.fail(where, field + ' 必须为正整数')
+        for b in system.get('buy', {}).values():
+            for s in system.get('sell', {}).values():
+                if b.get('item') != s.get('item'):
+                    continue
+                if all(positive(v) for v in (b.get('cost'), b.get('count'), s.get('pay'), s.get('count'))):
+                    if s['pay'] * system.get('featured_mult', 1) * b['count'] * 4 > b['cost'] * s['count']:
+                        self.fail(path, b['item'] + ' 今日高价收购价的四倍高于单个售价')
+        self.economy_summary = {'系统出售': len(system.get('buy', {})),
+                                '系统收购': len(system.get('sell', {})),
+                                '价格回升参数': system.get('market_k'), '今日高价数量': system.get('featured_count')}
+
+    def balance(self):
+        report = balance_model.evaluate(balance_model.Model(self.root))
+        known = balance_model.known_deviations(self.root)
+        actual = set(report['failures'])
+        for failure in sorted(actual - known):
+            self.fail('数值总账', '未记录偏差：' + failure)
+        for stale in sorted(known - actual):
+            self.fail('数值总账', '已知偏差与当前数值不一致：' + stale)
+        out = self.root / 'tools/reports/balance/report.json'
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
+        self.balance_summary = {'达标': report['passed'], '已知偏差': len(actual & known),
+                                '未记录偏差': len(actual - known), '过期记录': len(known - actual)}
+
+    def run(self):
+        missing = self.db.get('mods_mismatch', {}).get('pack有测试服缺')
+        if missing:
+            self.fail('注册表', 'pack 清单有、test-server/mods 缺的 jar（先补 jar 再跑）：' + '、'.join(missing))
+        for fn in (self.references, self.advances, self.language, self.gates, self.switches,
+                   self.skills, self.collections, self.level, self.economy_flow, self.gateways, self.menu, self.economy,
+                   self.balance): fn()
+        return {'通过': not self.errors, '引用数': len(self.checked), '材料锁': self.locks,
+                '语言检查': self.language_summary,
+                '数值总账': self.balance_summary,
+                '面板': self.menu_summary, '系统商店': self.economy_summary,
+                '收藏': self.collections_summary,
+                '联动等级': self.level_summary,
+                '钱流水账': self.flow_summary,
+                '错误': self.errors, '提示': sorted(set(self.warnings)),
+                '范围': 'T5 数据引用、材料自然来源、进度父链、自有语言键、关键开关与V1数值总账；K3 面板引用和系统商店价格；T9 钱流水账（收入上限／手续费递增／收购价不高于订单价）；不代表好玩或自然生成实测。',
+                '边界': ['脚本只检查完整字面 ID，不执行动态拼接或事件逻辑。',
+                         '材料来源解析熔炼链、矿物注入链、自然战利品；其他来源不推定通过。',
+                         '快照来自 jar 静态扫描，pack/kubejs/data 与配方清单覆盖其上；allow.txt 列出静态取不到的 ID。']}
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--root', type=Path, default=ROOT)
+    args = ap.parse_args()
+    try:
+        snapshot, rescanned = registry_static.load_snapshot()
+        if rescanned: print('jar 有变动，已重扫静态注册表')
+        report = Check(args.root, snapshot).run()
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        print('数据校验无法完成：' + str(exc)); return 2
+    out = args.root / 'tools/reports/t5/datacheck.json'
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
+    print(f"静态数据校验：{'通过' if report['通过'] else '未通过'}；引用 {report['引用数']} 项；问题 {len(report['错误'])} 项")
+    print('④ 汉化：%d个上游键 / %d条自有文字；资源生成脚本离线执行完成' % (report['语言检查']['上游语言键'], report['语言检查']['自有显示文字']))
+    counts = report['数值总账']
+    print(f"⑥ 数值总账：{counts['达标']} 项达标 / {counts['已知偏差']} 项已知偏差；未记录 {counts['未记录偏差']} 项、过期 {counts['过期记录']} 项")
+    flow = report['钱流水账']
+    if flow:
+        print('⑦ 钱流水账：订单每人日限额 %d 铜；收购全服当日软上限 %d 铜；淬炼满冲 %d 铜 → tools/reports/economy/flow.md'
+              % (flow['订单个人日限额'], flow['收购全服当日软上限'], flow['满冲手续费']))
+    for row in report['材料锁']:
+        print('  ' + row['材料'] + ' → ' + ' → '.join(row['来源'] or ['未找到自然来源']))
+    for err in report['错误'][:12]: print('  ✗ ' + err['位置'] + '：' + err['问题'])
+    print('完整结论：' + str(out.relative_to(args.root)))
+    return 0 if report['通过'] else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

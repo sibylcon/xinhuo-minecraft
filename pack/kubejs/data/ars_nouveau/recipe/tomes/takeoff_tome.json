@@ -1,0 +1,38 @@
+{
+  "type": "ars_nouveau:caster_tome",
+  "color": {
+    "b": 180,
+    "g": 25,
+    "id": "ars_nouveau:constant",
+    "r": 255
+  },
+  "flavour_text": "将施法者抛向空中，并给予持续一段时间的鞘翅滑翔能力！",
+  "name": "起飞！",
+  "sound": {},
+  "spell": [
+    "ars_nouveau:glyph_self",
+    "ars_nouveau:glyph_launch",
+    "ars_nouveau:glyph_launch",
+    "ars_nouveau:glyph_glide",
+    "ars_nouveau:glyph_duration_down"
+  ],
+  "spellData": {
+    "color": {
+      "b": 180,
+      "g": 25,
+      "id": "ars_nouveau:constant",
+      "r": 255
+    },
+    "name": "起飞！",
+    "particleTimeline": {},
+    "recipe": [
+      "ars_nouveau:glyph_self",
+      "ars_nouveau:glyph_launch",
+      "ars_nouveau:glyph_launch",
+      "ars_nouveau:glyph_glide",
+      "ars_nouveau:glyph_duration_down"
+    ],
+    "sound": {}
+  },
+  "tome_type": "ars_nouveau:caster_tome"
+}

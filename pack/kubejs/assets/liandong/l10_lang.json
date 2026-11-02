@@ -1,0 +1,16 @@
+{
+  "enhancedcelestials": {
+    "enhancedcelestials.commands.disabled": "这个世界已关闭月相事件。"
+  },
+  "puffish_skills": {
+    "command.puffish_skills.no_experience": "标识为 %s 的专精未启用经验",
+    "command.puffish_skills.category.open.success.single": "已为 %2$s 打开 %1$s 专精界面",
+    "command.puffish_skills.category.open.success.multiple": "已为 %2$s 名玩家打开 %1$s 专精界面"
+  },
+  "toughasnails": {
+    "item.minecraft.potion.effect.ice_resistance": "御寒药水",
+    "item.minecraft.lingering_potion.effect.ice_resistance": "滞留型御寒药水",
+    "item.minecraft.splash_potion.effect.ice_resistance": "喷溅型御寒药水",
+    "item.minecraft.tipped_arrow.effect.ice_resistance": "御寒之箭"
+  }
+}

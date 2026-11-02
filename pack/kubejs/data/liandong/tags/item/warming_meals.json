@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "#c:foods/soup",
+    {
+      "id": "#c:foods/stew",
+      "required": false
+    },
+    "minecraft:mushroom_stew",
+    "minecraft:rabbit_stew",
+    "minecraft:beetroot_soup",
+    {
+      "id": "brewinandchewin:creamy_onion_soup",
+      "required": false
+    },
+    {
+      "id": "oceansdelight:bowl_of_guardian_soup",
+      "required": false
+    }
+  ]
+}

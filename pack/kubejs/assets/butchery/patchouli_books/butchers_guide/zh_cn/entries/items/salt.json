@@ -1,0 +1,21 @@
+{
+    "name": "盐",
+    "icon": "butchery:salt",
+    "category": "butchery:resources",
+    "read_by_default": true,
+    "sortnum": 6,
+    "pages": [
+        {
+            "type": "patchouli:spotlight",
+            "item": "butchery:salt",
+            "link_recipe": true,
+            "title": "盐",
+            "text": "盐是把兽皮制成皮革必不可少的物品。获得盐的途径有好几种，最简单的是制作一个$(l:butchery:blocks/basin)盆$()。也可以去探索：盐会像黏土一样在水下形成圆盘状矿床。最后，海洋生物群系中还能找到盐晶簇地貌，那是大片盐矿床，常伴有盐尖刺。"
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "butchery:saltblockrecipe",
+            "text": "其他模组中带有 forge:salt 或 c:salt 标签的盐，同样可以用于屠宰模组的配方。"
+        }
+    ]
+}

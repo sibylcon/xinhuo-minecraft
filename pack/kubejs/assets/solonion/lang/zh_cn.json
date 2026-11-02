@@ -1,0 +1,12 @@
+{
+  "gui.solonion.food_book.active_detriments_header": "生效中的负面效果",
+  "gui.solonion.food_book.inactive_detriments_header": "未生效的负面效果",
+  "gui.solonion.inventory.button": "饮食",
+  "gui.solonion.inventory.tooltip": "SOL 饮食统计\n多样性：%s",
+  "config.solonion.add_multiplied_base": "乘算基础值",
+  "config.solonion.add_multiplied_total": "乘算总值",
+  "config.solonion.add_value": "加算",
+  "config.solonion.att": "属性",
+  "config.solonion.eff": "状态效果",
+  "config.solonion.trackedFoodDiversityDecay.comment": "吃其他食物时，某种物品贡献的多样性会下降。若禁用，则在该食物移出追踪列表前多样性都不会下降。"
+}

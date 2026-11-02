@@ -1,0 +1,39 @@
+{
+  "description": {
+    "translate": "enchantment.liandong.quench_weapon"
+  },
+  "supported_items": "#minecraft:enchantable/weapon",
+  "weight": 1,
+  "max_level": 10,
+  "min_cost": {
+    "base": 200,
+    "per_level_above_first": 0
+  },
+  "max_cost": {
+    "base": 200,
+    "per_level_above_first": 0
+  },
+  "anvil_cost": 8,
+  "slots": [
+    "mainhand"
+  ],
+  "effects": {
+    "minecraft:damage": [
+      {
+        "effect": {
+          "type": "minecraft:multiply",
+          "factor": {
+            "type": "minecraft:clamped",
+            "value": {
+              "type": "minecraft:linear",
+              "base": 1.03,
+              "per_level_above_first": 0.03
+            },
+            "min": 1.03,
+            "max": 1.30
+          }
+        }
+      }
+    ]
+  }
+}

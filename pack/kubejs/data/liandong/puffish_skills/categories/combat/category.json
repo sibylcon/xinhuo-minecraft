@@ -1,0 +1,15 @@
+{
+  "title": "战斗",
+  "description": "打怪（首领给得多）就涨经验，最高 20 级。升级奖励自动生效，联动菜单→我的档案查看。",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:iron_sword"
+    }
+  },
+  "background": "minecraft:textures/block/stone.png",
+  "unlocked_by_default": true,
+  "starting_points": 0,
+  "spent_points_limit": 0,
+  "exclusive_root": false
+}

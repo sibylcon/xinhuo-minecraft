@@ -1,0 +1,20 @@
+{
+  "values": [
+    "create:large_cogwheel",
+    "create:gearbox",
+    "create:clutch",
+    "create:gearshift",
+    "create:encased_chain_drive",
+    "create:hand_crank",
+    "create:depot",
+    "create:basin",
+    "create:andesite_funnel",
+    "create:chute",
+    "create:item_drain",
+    "create:spout",
+    "create:fluid_tank",
+    "create:mechanical_pump",
+    "create:cart_assembler",
+    "create:belt_connector"
+  ]
+}

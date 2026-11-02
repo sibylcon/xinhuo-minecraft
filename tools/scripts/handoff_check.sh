@@ -1,0 +1,69 @@
+#!/bin/bash
+# 接手体检（只读）：换模型后第一条命令，输出控制在约 40 行。
+# 用法：bash tools/scripts/handoff_check.sh [--remote]   # --remote 额外只读查看线上
+cd "$(dirname "$0")/../.." || exit 1
+REMOTE=0; [ "${1:-}" = "--remote" ] && REMOTE=1
+PAT='(^|[ /])(java|rsync) |packwiz|(^|[ /])ssh .*mc-node|deploy\.sh|build_release|verify_release|prepare_client_test'
+
+echo "== 接手体检 $(date '+%m-%d %H:%M')（STATUS 修改于 $(stat -f '%Sm' -t '%m-%d %H:%M' STATUS.md 2>/dev/null)）"
+grep -E '^- (更新|执行者|断点|待验收|下一步)：' STATUS.md | cut -c1-200
+
+if [ -f docs/任务/README.md ]; then
+  busy=$(grep -E '^\| *[A-Z][A-Za-z0-9]* *\|.*(🔄|🔍|❌)' docs/任务/README.md | awk -F'|' '{gsub(/ /,"",$2); printf "%s ", $2}')
+  echo "[任务板] 进行中/待验收/退回：${busy:-无}"
+fi
+
+PS_OK=1
+ps -axo pid= >/dev/null 2>&1 || PS_OK=0
+if [ "$PS_OK" = 0 ]; then
+  echo "[进程] 本环境禁止 ps，进程检查不可用；只按 STATUS「执行者」行判断占用"
+else
+  procs=$(ps -axo pid=,etime=,command= | grep -E "$PAT" | grep -vE 'grep|handoff_check|\[mux\]')
+  if [ -n "$procs" ]; then
+    echo "[进程] 有相关进程（可能另一个模型仍在运行）："
+    printf '%s\n' "$procs" | cut -c1-150 | head -6 | sed 's/^/  /'
+  else
+    echo "[进程] 无 java/打包/部署/远程进程"
+  fi
+fi
+
+pid=$(cat test-server/.server_pid 2>/dev/null)
+if [ -n "$pid" ] && [ "$PS_OK" = 0 ]; then
+  printf '[测试服] pid 文件存在（%s），但 ps 不可用，运行状态未知\n' "$pid"
+elif [ -n "$pid" ] && ps -p "$pid" -o command= 2>/dev/null | grep -q java; then
+  echo "[测试服] 运行中 pid $pid，勿并发使用"
+else
+  echo "[测试服] 未运行"
+fi
+props=$(grep -E '^(online-mode|server-ip)=' test-server/server.properties 2>/dev/null | tr '\n' ' ')
+extra=$(ls test-server/kubejs/server_scripts 2>/dev/null | grep -vxF -f <(ls pack/kubejs/server_scripts 2>/dev/null))
+echo "  配置：${props:-无}${extra:+ · 有 pack 之外的脚本：$(echo $extra)}"
+
+ver=$(sed -n 's/^version *= *"\(.*\)"/\1/p' pack/pack.toml | head -1)
+st=$(git status --porcelain 2>/dev/null)
+wt=$(git worktree list 2>/dev/null | grep -c 'work/wt/' || true)
+echo "[git] 版本 $ver · 分支 $(git branch --show-current) · 未提交 $(printf '%s' "$st" | grep -c .) · 任务工作区 $wt"
+
+latest=$(ls dist/liandong-*.mrpack 2>/dev/null | sed -E 's#.*/liandong-([0-9.]+)(-offline)?\.mrpack#\1#' | sort -u -t. -k1,1n -k2,2n -k3,3n | tail -1)
+rel=$(python3 -I -c "import json;print(json.load(open('dist/release.json'))['version'])" 2>/dev/null)
+echo "[dist] 最新产物 ${latest:-无} · release.json ${rel:-无}"
+
+list=$(find pack ops docs dist tools/scripts tools/reports ./*.md -newer STATUS.md -type f \
+  -not -path 'pack/.git/*' -not -name '.DS_Store' 2>/dev/null)
+n=$(printf '%s' "$list" | grep -c .)
+if [ "$n" -eq 0 ]; then
+  echo "[STATUS 之后的改动] 无"
+else
+  echo "[STATUS 之后的改动] $n 个文件，上一个模型可能没来得及更新 STATUS，先核实再继续："
+  printf '%s\n' "$list" | head -10 | sed 's/^/  /'
+  [ "$n" -gt 10 ] && echo "  …另有 $((n - 10)) 个"
+fi
+
+if [ "$REMOTE" = 1 ]; then
+  echo "[线上]（只读）"
+  ssh -o BatchMode=yes -o ConnectTimeout=8 mc-node '
+    mc status 2>&1 | sed -n "1,8p"
+    grep -E "^(online-mode|white-list|enforce-whitelist|motd)=" /opt/minecraft/server/server.properties | tr "\n" " "; echo
+    printf "release.json 版本 "; grep -o "\"version\": *\"[^\"]*\"" /opt/minecraft/server/release.json 2>/dev/null | head -1 | sed "s/.*: *\"//; s/\"//"
+  ' 2>&1 | cut -c1-150 | sed 's/^/  /'
+fi

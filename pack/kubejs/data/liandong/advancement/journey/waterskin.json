@@ -1,0 +1,29 @@
+{
+  "parent": "liandong:journey/backpack",
+  "display": {
+    "icon": {
+      "id": "cold_sweat:filled_waterskin"
+    },
+    "title": "获得装水的水袋",
+    "description": "一次性 +25 角色经验 · 农业。原生进度记录完成；可从各方向自由推进。",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "obtained": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "cold_sweat:filled_waterskin"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "obtained"
+    ]
+  ]
+}

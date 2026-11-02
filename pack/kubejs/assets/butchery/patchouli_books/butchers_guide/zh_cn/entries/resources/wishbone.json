@@ -1,0 +1,16 @@
+{
+    "name": "许愿骨",
+    "icon": "butchery:wishbone",
+    "category": "butchery:resources",
+    "read_by_default": true,
+    "sortnum": 2,
+    "pages": [
+        {
+            "type": "patchouli:spotlight",
+            "item": "butchery:wishbone",
+            "link_recipe": true,
+            "title": "许愿骨",
+            "text": "空手右击放干血的鸡尸体即可获得许愿骨。这是概率事件，你也可能得到一根断裂的许愿骨，它可以在绞肉机里磨成骨粉。如果成功得到许愿骨，就可以在酿造台里用下界之星为它注入魔力，这需要 3 根许愿骨和 1 颗下界之星。折断魔法许愿骨会触发随机事件，有好事，有大好事，也有坏事……非常坏的事。（千万别在你的基地里折断魔法许愿骨！）"
+        }
+    ]
+}

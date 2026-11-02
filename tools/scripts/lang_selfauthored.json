@@ -1,0 +1,24 @@
+{
+  "note": "上游 jar 完全没有该语言键（en_us/zh_cn 都缺），属我们自补；只允许在下列命名空间出现，值必须是中文。L9 10-27。",
+  "namespaces": {
+    "cataclysm": [
+      "attribute.cataclysm.charge_time",
+      "attribute.cataclysm.eat_speed"
+    ],
+    "twilightforest": [
+      "attribute.name.lich.clone_count",
+      "attribute.name.lich.minion_count",
+      "attribute.name.lich.shield_strength"
+    ],
+    "touhou_little_maid": [
+      "attribute.touhou_little_maid.maid_use_item_speed",
+      "attribute.touhou_little_maid.maid_crossbow_attack_speed",
+      "attribute.touhou_little_maid.maid_gun_attack_speed",
+      "attribute.touhou_little_maid.maid_shoot_cooldown",
+      "attribute.touhou_little_maid.maid_trident_cooldown",
+      "attribute.touhou_little_maid.maid_pickup_range",
+      "attribute.touhou_little_maid.maid_passive_use_shield_tick",
+      "attribute.touhou_little_maid.maid_hunger"
+    ]
+  }
+}

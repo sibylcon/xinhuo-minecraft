@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "gateways"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "liandong",
+  "key": {
+    "R": {
+      "item": "minecraft:rotten_flesh"
+    },
+    "A": {
+      "item": "irons_spellbooks:arcane_essence"
+    },
+    "T": {
+      "item": "mekanism:ingot_steel"
+    },
+    "O": {
+      "item": "mekanism:ingot_refined_obsidian"
+    }
+  },
+  "pattern": [
+    "RAR",
+    "TOT",
+    "RAR"
+  ],
+  "result": {
+    "components": {
+      "gateways:gateway": "liandong:rot_2"
+    },
+    "count": 1,
+    "id": "gateways:gate_pearl"
+  }
+}

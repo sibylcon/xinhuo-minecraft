@@ -1,0 +1,358 @@
+{
+  "crops": [
+    {
+      "name": "玉米",
+      "blocks": [
+        "culturaldelights:corn"
+      ],
+      "items": [
+        "culturaldelights:corn_kernels"
+      ],
+      "seasons": [
+        "summer",
+        "autumn"
+      ]
+    },
+    {
+      "name": "黄瓜",
+      "blocks": [
+        "culturaldelights:cucumbers"
+      ],
+      "items": [
+        "culturaldelights:cucumber_seeds"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ]
+    },
+    {
+      "name": "茄子与白茄子",
+      "blocks": [
+        "culturaldelights:eggplants"
+      ],
+      "items": [
+        "culturaldelights:eggplant_seeds"
+      ],
+      "seasons": [
+        "summer",
+        "autumn"
+      ]
+    },
+    {
+      "name": "牛油果树",
+      "blocks": [
+        "culturaldelights:avocado_sapling",
+        "culturaldelights:avocado_leaves",
+        "culturaldelights:fruiting_avocado_leaves"
+      ],
+      "items": [
+        "culturaldelights:avocado_sapling",
+        "culturaldelights:avocado_pit"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ]
+    },
+    {
+      "name": "普通红葡萄",
+      "blocks": [
+        "vinery:red_grape_bush"
+      ],
+      "items": [
+        "vinery:red_grape_seeds"
+      ],
+      "seasons": [
+        "summer",
+        "autumn"
+      ]
+    },
+    {
+      "name": "针叶林红葡萄",
+      "blocks": [
+        "vinery:taiga_grape_bush_red"
+      ],
+      "items": [
+        "vinery:taiga_grape_seeds_red"
+      ],
+      "seasons": [
+        "spring",
+        "autumn",
+        "winter"
+      ]
+    },
+    {
+      "name": "热带草原红葡萄",
+      "blocks": [
+        "vinery:savanna_grape_bush_red"
+      ],
+      "items": [
+        "vinery:savanna_grape_seeds_red"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ]
+    },
+    {
+      "name": "丛林红葡萄",
+      "blocks": [
+        "vinery:jungle_grape_bush_red"
+      ],
+      "items": [
+        "vinery:jungle_grape_seeds_red"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ]
+    },
+    {
+      "name": "普通白葡萄",
+      "blocks": [
+        "vinery:white_grape_bush"
+      ],
+      "items": [
+        "vinery:white_grape_seeds"
+      ],
+      "seasons": [
+        "summer",
+        "autumn"
+      ]
+    },
+    {
+      "name": "针叶林白葡萄",
+      "blocks": [
+        "vinery:taiga_grape_bush_white"
+      ],
+      "items": [
+        "vinery:taiga_grape_seeds_white"
+      ],
+      "seasons": [
+        "spring",
+        "autumn",
+        "winter"
+      ]
+    },
+    {
+      "name": "热带草原白葡萄",
+      "blocks": [
+        "vinery:savanna_grape_bush_white"
+      ],
+      "items": [
+        "vinery:savanna_grape_seeds_white"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ]
+    },
+    {
+      "name": "丛林白葡萄",
+      "blocks": [
+        "vinery:jungle_grape_bush_white"
+      ],
+      "items": [
+        "vinery:jungle_grape_seeds_white"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ]
+    },
+    {
+      "name": "茶树",
+      "blocks": [
+        "herbalbrews:tea_plant"
+      ],
+      "items": [
+        "herbalbrews:tea_blossom"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ]
+    },
+    {
+      "name": "咖啡",
+      "blocks": [
+        "herbalbrews:coffee_plant"
+      ],
+      "items": [
+        "herbalbrews:coffee_beans"
+      ],
+      "seasons": [
+        "summer",
+        "autumn"
+      ]
+    },
+    {
+      "name": "路易波士",
+      "blocks": [
+        "herbalbrews:rooibos_plant"
+      ],
+      "items": [
+        "herbalbrews:rooibos_leaf"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ]
+    },
+    {
+      "name": "马黛茶",
+      "blocks": [
+        "herbalbrews:yerba_mate_plant"
+      ],
+      "items": [
+        "herbalbrews:yerba_mate_leaf"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ]
+    },
+    {
+      "name": "魔源浆果与魔艺花",
+      "blocks": [
+        "ars_nouveau:sourceberry_bush",
+        "ars_nouveau:magebloom_crop"
+      ],
+      "items": [
+        "ars_nouveau:sourceberry_bush",
+        "ars_nouveau:magebloom_crop"
+      ],
+      "seasons": [
+        "year_round"
+      ]
+    },
+    {
+      "name": "地下花园作物",
+      "blocks": [
+        "undergarden:blisterberry_bush",
+        "undergarden:gloomgourd_stem",
+        "undergarden:gloomgourd_stem_attached"
+      ],
+      "items": [
+        "undergarden:blisterberry",
+        "undergarden:gloomgourd_seeds"
+      ],
+      "seasons": [
+        "year_round"
+      ]
+    },
+    {
+      "name": "暮色暮光浆果",
+      "blocks": [
+        "twilightforest:duskberry_bush"
+      ],
+      "items": [
+        "twilightforest:duskberry_bush",
+        "twilightforest:duskberry"
+      ],
+      "seasons": [
+        "year_round"
+      ]
+    },
+    {
+      "name": "暮色刺浆果",
+      "blocks": [
+        "twilightforest:stingberry_bush"
+      ],
+      "items": [
+        "twilightforest:stingberry_bush",
+        "twilightforest:stingberry"
+      ],
+      "seasons": [
+        "year_round"
+      ]
+    },
+    {
+      "name": "暮色覆盆浆果",
+      "blocks": [
+        "twilightforest:raspberry_bush"
+      ],
+      "items": [
+        "twilightforest:raspberry_bush",
+        "twilightforest:raspberry"
+      ],
+      "seasons": [
+        "year_round"
+      ]
+    },
+    {
+      "name": "暮色蓝浆果",
+      "blocks": [
+        "twilightforest:blueberry_bush"
+      ],
+      "items": [
+        "twilightforest:blueberry_bush",
+        "twilightforest:blueberry"
+      ],
+      "seasons": [
+        "year_round"
+      ]
+    },
+    {
+      "name": "暮色枯萎浆果",
+      "blocks": [
+        "twilightforest:blightberry_bush"
+      ],
+      "items": [
+        "twilightforest:blightberry_bush",
+        "twilightforest:blightberry"
+      ],
+      "seasons": [
+        "year_round"
+      ]
+    },
+    {
+      "name": "暮色马洛浆果",
+      "blocks": [
+        "twilightforest:maloberry_bush"
+      ],
+      "items": [
+        "twilightforest:maloberry_bush",
+        "twilightforest:maloberry"
+      ],
+      "seasons": [
+        "year_round"
+      ]
+    },
+    {
+      "name": "暮色黑浆果",
+      "blocks": [
+        "twilightforest:blackberry_bush"
+      ],
+      "items": [
+        "twilightforest:blackberry_bush",
+        "twilightforest:blackberry"
+      ],
+      "seasons": [
+        "year_round"
+      ]
+    },
+    {
+      "name": "暮色天空浆果",
+      "blocks": [
+        "twilightforest:skyberry_bush"
+      ],
+      "items": [
+        "twilightforest:skyberry_bush",
+        "twilightforest:skyberry"
+      ],
+      "seasons": [
+        "year_round"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+// T6 淬炼：主手武器或盔甲、副手淬炼料，蹲下右键锻造台。只在这里掷骰；数字在 kubejs/config/liandong_quench.json。
+// 不逐 tick。失败只掉级、扣耐久，不会碎（耐久最多扣到剩 1）。
+// T9：每冲一次先交手续费（steps[].fee）。钱不够就整个放弃：不扣料、不动装备、不改等级。
+var LDQuench = (() => {
+  var cfg = JsonIO.read('kubejs/config/liandong_quench.json');
+  var Registries = Java.loadClass('net.minecraft.core.registries.Registries');
+  var ResourceKey = Java.loadClass('net.minecraft.resources.ResourceKey');
+  var RL = Java.loadClass('net.minecraft.resources.ResourceLocation');
+  var EH = Java.loadClass('net.minecraft.world.item.enchantment.EnchantmentHelper');
+  var Mutable = Java.loadClass('net.minecraft.world.item.enchantment.ItemEnchantments$Mutable');
+  var weapons = Ingredient.of(cfg.weapon_tag), armors = Ingredient.of(cfg.armor_tag);
+
+  function holder(server, id) {
+    return server.registryAccess().registryOrThrow(Registries.ENCHANTMENT)
+      .getHolderOrThrow(ResourceKey.create(Registries.ENCHANTMENT, RL.parse(id)));
+  }
+  function enchantOf(stack) {
+    if (weapons.test(stack)) return cfg.enchant.weapon;
+    if (armors.test(stack)) return cfg.enchant.armor;
+    return null;
+  }
+  function level(server, stack) {
+    var id = enchantOf(stack);
+    return id ? stack.getEnchantments().getLevel(holder(server, id)) : -1;
+  }
+  function setLevel(server, stack, lv) {
+    var m = new Mutable(stack.getEnchantments());
+    m.set(holder(server, enchantOf(stack)), lv);
+    EH.setEnchantments(stack, m.toImmutable());
+  }
+  // roll 只给场景用来固定结果；平时不传。返回 {result, level, need}
+  function attempt(server, gear, mat, roll) {
+    if (!enchantOf(gear)) return {result: 'skip'};
+    var lv = level(server, gear);
+    if (lv >= cfg.max_level) return {result: 'max', level: lv};
+    var step = cfg.steps[lv];
+    if (mat.isEmpty() || String(mat.id) !== step.material) return {result: 'wrong', level: lv, need: step.material};
+    mat.shrink(1);
+    var r = (roll === undefined || roll === null) ? Math.random() : roll;
+    if (r < step.chance) { setLevel(server, gear, lv + 1); return {result: 'up', level: lv + 1}; }
+    var next = lv - (step.fail_drop || 0), result = next < lv ? 'down' : 'keep';
+    if (step.fail_wear && gear.isDamageableItem()) {
+      var max = gear.getMaxDamage();
+      gear.setDamageValue(Math.min(max - 1, gear.getDamageValue() + Math.floor(max * step.fail_wear)));
+      result = 'crack';
+    }
+    if (next !== lv) setLevel(server, gear, next);
+    return {result: result, level: next};
+  }
+  // T9：先扣手续费。返回 {fee, failed, msg}；材料不对或已满级不收钱，交回 attempt 自己报。
+  // 钱不够时 msg 是给玩家看的原话；调用方负责 tell 红字并放弃这次淬炼。
+  function charge(p) {
+    var lv = level(p.server, p.getMainHandItem());
+    if (lv < 0 || lv >= cfg.max_level) return {fee: 0};
+    var step = cfg.steps[lv], mat = p.getOffHandItem();
+    if (mat.isEmpty() || String(mat.id) !== step.material) return {fee: 0};
+    var a = LDShop.snapshot(p);
+    try {
+      LDShop.money(a, -step.fee);
+      LDShop.apply(p, a);
+    } catch (err) {
+      return {fee: 0, failed: true, msg: '淬炼 +' + (lv + 1) + ' 要 ' + step.fee + ' 铜：' + String(err && err.message ? err.message : err)};
+    }
+    return {fee: step.fee};
+  }
+  var words = {
+    up: n => '火星溅开，这一下吃住了。淬炼 +' + n,
+    keep: n => '铁没吃住火，料白费了。还是 +' + n,
+    down: n => '淬过了头，退回 +' + n,
+    crack: n => '崩了个口子，退回 +' + n + '。得修了',
+    max: n => '已经淬到头了'
+  };
+  // 返回提示原文（含手续费尾注），场景用它核文字是否说清。
+  function tellResult(p, gear, out, fee) {
+    var name = String(p.getGameProfile().getName());
+    var tail = fee ? '（手续费 ' + fee + ' 铜）' : '';
+    if (out.result === 'wrong') {
+      p.setStatusMessage(Text.red('这一回得用 ').append(Item.of(out.need).getHoverName()));
+      return '这一回得用 ' + Item.of(out.need).getHoverName().getString();
+    }
+    p.setStatusMessage((out.result === 'up' ? Text.gold(words.up(out.level)) : Text.gray(words[out.result](out.level)))
+      .append(Text.darkGray(tail)));
+    var sound = {up: 'minecraft:block.smithing_table.use', keep: 'minecraft:block.anvil.land', down: 'minecraft:block.anvil.land', crack: 'minecraft:entity.item.break', max: 'minecraft:block.anvil.land'}[out.result];
+    p.server.runCommandSilent('playsound ' + sound + ' block ' + name);
+    if (out.result === 'up' && out.level >= cfg.broadcast_from) {
+      p.server.tell(Text.gold(name + ' 把 ').append(gear.getHoverName()).append(Text.gold(' 淬到了 +' + out.level)));
+    }
+    return words[out.result](out.level) + tail;
+  }
+  return {attempt: attempt, level: level, charge: charge, tellResult: tellResult};
+})();
+
+BlockEvents.rightClicked('minecraft:smithing_table', e => {
+  if (String(e.hand) !== 'MAIN_HAND' || !e.player.isShiftKeyDown()) return;
+  var p = e.player;
+  try {
+    var pay = LDQuench.charge(p);
+    if (pay.failed) {
+      p.tell(Text.red(pay.msg));
+    } else {
+      // 收费重排过主背包，主手和副手都重新取，避免拿着过期物品栈掷骰。
+      var gear = p.getMainHandItem(), mat = p.getOffHandItem();
+      var out = LDQuench.attempt(p.server, gear, mat);
+      if (out.result === 'skip') return;
+      LDQuench.tellResult(p, gear, out, pay.fee);
+    }
+  } catch (err) {
+    console.error('[淬炼] ' + err);
+    return;
+  }
+  // cancel靠抛EventExit退出，必须在try/catch外，手续费不足也走到这里。
+  e.cancel();
+});

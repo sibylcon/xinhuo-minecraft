@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "butchery:cow_skin",
+    "butchery:pig_skin",
+    "butchery:sheep_skin",
+    "butchery:goat_skin",
+    "butchery:hoglin_skin"
+  ]
+}

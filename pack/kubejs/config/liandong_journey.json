@@ -1,0 +1,2086 @@
+{
+  "schema": 1,
+  "说明": "G7a阶0–2个人一次性来源；stage仅建议阶，不是解锁条件。原生进度是唯一完成凭证；不重复写award。",
+  "advancements": [
+    {
+      "id": "minecraft:story/upgrade_tools",
+      "name": "获得石镐",
+      "source": "milestones",
+      "stage": 0,
+      "xp": 25,
+      "direction": "engineering"
+    },
+    {
+      "id": "minecraft:story/smelt_iron",
+      "name": "获得铁锭",
+      "source": "milestones",
+      "stage": 0,
+      "xp": 25,
+      "direction": "engineering"
+    },
+    {
+      "id": "minecraft:story/iron_tools",
+      "name": "获得铁镐",
+      "source": "milestones",
+      "stage": 0,
+      "xp": 25,
+      "direction": "engineering"
+    },
+    {
+      "id": "minecraft:story/obtain_armor",
+      "name": "获得铁甲",
+      "source": "milestones",
+      "stage": 0,
+      "xp": 25,
+      "direction": "engineering"
+    },
+    {
+      "id": "minecraft:adventure/kill_a_mob",
+      "name": "击败一只怪物",
+      "source": "milestones",
+      "stage": 0,
+      "xp": 25,
+      "direction": "combat"
+    },
+    {
+      "id": "minecraft:story/deflect_arrow",
+      "name": "用盾牌挡住弹射物",
+      "source": "milestones",
+      "stage": 0,
+      "xp": 25,
+      "direction": "combat"
+    },
+    {
+      "id": "minecraft:husbandry/plant_seed",
+      "name": "种下第一株作物",
+      "source": "milestones",
+      "stage": 0,
+      "xp": 25,
+      "direction": "agriculture"
+    },
+    {
+      "id": "minecraft:husbandry/fishy_business",
+      "name": "钓起一条鱼",
+      "source": "milestones",
+      "stage": 0,
+      "xp": 25,
+      "direction": "agriculture"
+    },
+    {
+      "id": "minecraft:husbandry/tame_an_animal",
+      "name": "驯服一只动物",
+      "source": "milestones",
+      "stage": 0,
+      "xp": 25,
+      "direction": "agriculture"
+    },
+    {
+      "id": "minecraft:husbandry/breed_an_animal",
+      "name": "繁殖一对动物",
+      "source": "milestones",
+      "stage": 0,
+      "xp": 25,
+      "direction": "agriculture"
+    },
+    {
+      "id": "minecraft:husbandry/safely_harvest_honey",
+      "name": "安全采收蜂蜜",
+      "source": "milestones",
+      "stage": 0,
+      "xp": 25,
+      "direction": "agriculture"
+    },
+    {
+      "id": "minecraft:adventure/sleep_in_bed",
+      "name": "在床上入睡",
+      "source": "milestones",
+      "stage": 0,
+      "xp": 25,
+      "direction": "agriculture"
+    },
+    {
+      "id": "farmersdelight:main/craft_knife",
+      "name": "获得一把厨刀",
+      "source": "milestones",
+      "stage": 0,
+      "xp": 25,
+      "direction": "agriculture"
+    },
+    {
+      "id": "farmersdelight:main/place_campfire",
+      "name": "放下营火",
+      "source": "milestones",
+      "stage": 0,
+      "xp": 25,
+      "direction": "agriculture"
+    },
+    {
+      "id": "farmersdelight:main/place_cooking_pot",
+      "name": "放下厨锅",
+      "source": "milestones",
+      "stage": 0,
+      "xp": 25,
+      "direction": "agriculture"
+    },
+    {
+      "id": "farmersdelight:main/place_skillet",
+      "name": "放下煎锅",
+      "source": "milestones",
+      "stage": 0,
+      "xp": 25,
+      "direction": "agriculture"
+    },
+    {
+      "id": "farmersdelight:main/use_cutting_board",
+      "name": "使用砧板",
+      "source": "milestones",
+      "stage": 0,
+      "xp": 25,
+      "direction": "agriculture"
+    },
+    {
+      "id": "farmersdelight:main/use_skillet",
+      "name": "吃一份煎锅料理",
+      "source": "milestones",
+      "stage": 0,
+      "xp": 25,
+      "direction": "agriculture"
+    },
+    {
+      "id": "farmersdelight:main/harvest_straw",
+      "name": "获得稻草",
+      "source": "milestones",
+      "stage": 0,
+      "xp": 25,
+      "direction": "agriculture"
+    },
+    {
+      "id": "farmersdelight:main/get_fd_seed",
+      "name": "获得农夫作物种子",
+      "source": "milestones",
+      "stage": 0,
+      "xp": 25,
+      "direction": "agriculture"
+    },
+    {
+      "id": "farmersdelight:main/plant_rice",
+      "name": "种下水稻",
+      "source": "milestones",
+      "stage": 0,
+      "xp": 25,
+      "direction": "agriculture"
+    },
+    {
+      "id": "create:andesite_alloy",
+      "name": "获得安山合金",
+      "source": "milestones",
+      "stage": 0,
+      "xp": 25,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:water_wheel",
+      "name": "使用水车供能",
+      "source": "milestones",
+      "stage": 0,
+      "xp": 25,
+      "direction": "engineering"
+    },
+    {
+      "id": "cold_sweat:insulate_armor",
+      "name": "为衣物加装保温材料",
+      "source": "milestones",
+      "stage": 0,
+      "xp": 25,
+      "direction": "agriculture"
+    },
+    {
+      "id": "liandong:journey/door",
+      "name": "放下木门",
+      "source": "milestones",
+      "stage": 0,
+      "xp": 25,
+      "direction": "engineering"
+    },
+    {
+      "id": "liandong:journey/barrel",
+      "name": "放下木桶",
+      "source": "milestones",
+      "stage": 0,
+      "xp": 25,
+      "direction": "engineering"
+    },
+    {
+      "id": "liandong:journey/furnace",
+      "name": "放下熔炉",
+      "source": "milestones",
+      "stage": 0,
+      "xp": 25,
+      "direction": "engineering"
+    },
+    {
+      "id": "liandong:journey/backpack",
+      "name": "获得基础背包",
+      "source": "milestones",
+      "stage": 0,
+      "xp": 25,
+      "direction": "engineering"
+    },
+    {
+      "id": "liandong:journey/waterskin",
+      "name": "获得装水的水袋",
+      "source": "milestones",
+      "stage": 0,
+      "xp": 25,
+      "direction": "agriculture"
+    },
+    {
+      "id": "liandong:journey/bread",
+      "name": "获得面包",
+      "source": "milestones",
+      "stage": 0,
+      "xp": 25,
+      "direction": "agriculture"
+    },
+    {
+      "id": "create:andesite_casing",
+      "name": "制作安山机壳",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:hand_crank_000",
+      "name": "转动手摇曲柄直至耗尽饥饿值",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:millstone",
+      "name": "使用磨石",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:mechanical_press",
+      "name": "使用机械压力机",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:mechanical_mixer",
+      "name": "使用动力搅拌器",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:encased_fan",
+      "name": "使用鼓风机",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:fan_processing",
+      "name": "用气流加工物品",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:belt",
+      "name": "建设传送带",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:chute",
+      "name": "使用溜槽",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:funnel",
+      "name": "使用漏斗",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:saw_processing",
+      "name": "用锯加工材料",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:deployer",
+      "name": "使用机械手",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:mechanical_pump_0",
+      "name": "使用动力泵",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:glass_pipe",
+      "name": "制作透明流体管道",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:water_supply",
+      "name": "接入无限水源",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:spout",
+      "name": "使用注液器",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:drain",
+      "name": "使用分液池",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:windmill",
+      "name": "使用风车",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:stressometer",
+      "name": "查看应力网络",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:shifting_gears",
+      "name": "调整传动齿轮",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:super_glue",
+      "name": "用强力胶组装结构",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:copper_casing",
+      "name": "制作铜机壳",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:wrench_goggles",
+      "name": "获得扳手与工程师护目镜",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:rose_quartz",
+      "name": "获得玫瑰石英",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "engineering"
+    },
+    {
+      "id": "ars_nouveau:novice_spell_book",
+      "name": "获得新手法术书",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "magic"
+    },
+    {
+      "id": "ars_nouveau:imbuement_chamber",
+      "name": "获得灌注室",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "magic"
+    },
+    {
+      "id": "ars_nouveau:source_jar",
+      "name": "获得魔源罐",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "magic"
+    },
+    {
+      "id": "ars_nouveau:magebloom_crop",
+      "name": "获得魔艺花种子",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "magic"
+    },
+    {
+      "id": "ars_nouveau:ritual_brazier",
+      "name": "获得仪式火盆",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "magic"
+    },
+    {
+      "id": "ars_nouveau:enchanting_apparatus",
+      "name": "获得附魔装置",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "magic"
+    },
+    {
+      "id": "ars_nouveau:starby_charm",
+      "name": "获得星宝石兽护符",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "magic"
+    },
+    {
+      "id": "ars_nouveau:whirlisprig_charm",
+      "name": "获得旋风花护符",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "magic"
+    },
+    {
+      "id": "ars_nouveau:wixie_charm",
+      "name": "获得维克精护符",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "magic"
+    },
+    {
+      "id": "ars_nouveau:amethyst_golem_charm",
+      "name": "获得紫水晶魔像护符",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "magic"
+    },
+    {
+      "id": "ars_nouveau:potion_jar",
+      "name": "获得药水罐",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "magic"
+    },
+    {
+      "id": "ars_nouveau:potion_flask",
+      "name": "获得药水瓶",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "magic"
+    },
+    {
+      "id": "ars_nouveau:warp_scroll",
+      "name": "获得传送卷轴",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "magic"
+    },
+    {
+      "id": "ars_nouveau:familiar",
+      "name": "结契一位使魔",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "magic"
+    },
+    {
+      "id": "ars_nouveau:lesser_air_focus",
+      "name": "获得初级风之焦点",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "magic"
+    },
+    {
+      "id": "ars_nouveau:lesser_earth_focus",
+      "name": "获得初级地之焦点",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "magic"
+    },
+    {
+      "id": "ars_nouveau:lesser_fire_focus",
+      "name": "获得初级火之焦点",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "magic"
+    },
+    {
+      "id": "ars_nouveau:lesser_water_focus",
+      "name": "获得初级水之焦点",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "magic"
+    },
+    {
+      "id": "irons_spellbooks:irons_spellbooks/make_inscription_table",
+      "name": "获得誊写台",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "magic"
+    },
+    {
+      "id": "irons_spellbooks:irons_spellbooks/ink_root",
+      "name": "获得魔法墨水",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "magic"
+    },
+    {
+      "id": "irons_spellbooks:irons_spellbooks/spell_book_equip",
+      "name": "装备法术书",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "magic"
+    },
+    {
+      "id": "irons_spellbooks:irons_spellbooks/spell_book_iron",
+      "name": "获得铁质法术书",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "magic"
+    },
+    {
+      "id": "farmersdelight:main/place_organic_compost",
+      "name": "放下有机堆肥",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "agriculture"
+    },
+    {
+      "id": "farmersdelight:main/get_rich_soil",
+      "name": "获得沃土",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "agriculture"
+    },
+    {
+      "id": "farmersdelight:main/place_feast",
+      "name": "放下盛宴",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "agriculture"
+    },
+    {
+      "id": "farmersdelight:main/eat_nourishing_food",
+      "name": "获得滋养效果",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "agriculture"
+    },
+    {
+      "id": "herbalbrews:main/place_tea_kettle",
+      "name": "放下茶壶",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "agriculture"
+    },
+    {
+      "id": "herbalbrews:main/let_it_dry",
+      "name": "放下茶叶晾晒",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "agriculture"
+    },
+    {
+      "id": "herbalbrews:main/let_it_dry_2",
+      "name": "获得干红茶",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "agriculture"
+    },
+    {
+      "id": "herbalbrews:main/drink_coffee",
+      "name": "喝一杯咖啡",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "agriculture"
+    },
+    {
+      "id": "minecraft:story/lava_bucket",
+      "name": "取得熔岩桶",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "engineering"
+    },
+    {
+      "id": "minecraft:story/form_obsidian",
+      "name": "获得黑曜石",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "engineering"
+    },
+    {
+      "id": "minecraft:story/mine_diamond",
+      "name": "获得钻石",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "engineering"
+    },
+    {
+      "id": "minecraft:story/enchant_item",
+      "name": "给物品附魔",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "magic"
+    },
+    {
+      "id": "cold_sweat:use_hearth",
+      "name": "使用温控炉",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "agriculture"
+    },
+    {
+      "id": "brewinandchewin:main/brew_drink",
+      "name": "获得发酵饮品",
+      "source": "milestones",
+      "stage": 1,
+      "xp": 35,
+      "direction": "agriculture"
+    },
+    {
+      "id": "mekanism:metallurgic_infuser",
+      "name": "获得冶金灌注机",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "mekanism:infused_alloy",
+      "name": "获得灌注合金",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "mekanism:basic_control_circuit",
+      "name": "获得基础控制电路",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "mekanism:steel_ingot",
+      "name": "获得钢锭",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "mekanism:steel_casing",
+      "name": "获得钢制机壳",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "mekanism:enricher",
+      "name": "获得富集仓",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "mekanism:purification_chamber",
+      "name": "获得净化仓",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "mekanism:factory",
+      "name": "获得工厂",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "mekanism:energy_cube",
+      "name": "获得能量立方",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "mekanism:energy_transport",
+      "name": "获得通用线缆",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "mekanism:item_transport",
+      "name": "获得物流管道",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "mekanism:fluid_transport",
+      "name": "获得机械管道",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "mekanism:chemical_transport",
+      "name": "获得加压管道",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "mekanism:fluid_tank",
+      "name": "获得流体储罐",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "mekanism:chemical_tank",
+      "name": "获得化学品储罐",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "mekanism:configurator",
+      "name": "获得配置器",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "mekanism:pump",
+      "name": "获得电动泵",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "mekanism:sawmill",
+      "name": "获得精密锯木机",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "mekanism:logistical_sorter",
+      "name": "获得物流分拣机",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "mekanism:advanced_control_circuit",
+      "name": "获得高级控制电路",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "mekanism:reinforced_alloy",
+      "name": "获得强化合金",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "mekanism:installer",
+      "name": "获得工厂安装器",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "mekanism:infusing_efficiency",
+      "name": "提高灌注利用率",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "mekanism:alloy_upgrading",
+      "name": "升级传输网络",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "mekanism:personal_storage",
+      "name": "获得个人储物箱",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "mekanism:simple_mass_storage",
+      "name": "获得基础储物桶",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "mekanism:stone_generator",
+      "name": "获得造石升级",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "mekanism:robit",
+      "name": "激活机器小人",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:brass",
+      "name": "获得黄铜",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:brass_casing",
+      "name": "制作黄铜机壳",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:precision_mechanism",
+      "name": "获得精密构件",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:burner",
+      "name": "获得烈焰人燃烧室",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:mechanical_crafter",
+      "name": "使用动力合成器",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:crushing_wheel",
+      "name": "使用粉碎轮",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:mechanical_arm",
+      "name": "使用机械臂",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:speed_controller",
+      "name": "使用转速控制器",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:sturdy_sheet",
+      "name": "获得坚固板",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:steam_engine",
+      "name": "使用蒸汽机",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:track_0",
+      "name": "获得铁轨",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:train",
+      "name": "建造列车",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "create:portable_storage_interface",
+      "name": "使用移动式存储接口",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "ars_nouveau:apprentice_spell_book",
+      "name": "获得学徒法术书",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "magic"
+    },
+    {
+      "id": "ars_nouveau:alteration_table",
+      "name": "获得改造台",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "magic"
+    },
+    {
+      "id": "ars_nouveau:drygmy_charm",
+      "name": "获得德格米护符",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "magic"
+    },
+    {
+      "id": "ars_nouveau:basic_spell_turret",
+      "name": "获得基础法术炮台",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "magic"
+    },
+    {
+      "id": "ars_nouveau:spell_prism",
+      "name": "获得法术棱镜",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "magic"
+    },
+    {
+      "id": "ars_nouveau:potion_diffuser",
+      "name": "获得药水扩散器",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "magic"
+    },
+    {
+      "id": "ars_nouveau:potion_melder",
+      "name": "获得药水调配器",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "magic"
+    },
+    {
+      "id": "ars_nouveau:mob_jar",
+      "name": "获得生物罐",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "magic"
+    },
+    {
+      "id": "ars_nouveau:caster_bag",
+      "name": "获得施法者背包",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "magic"
+    },
+    {
+      "id": "ars_nouveau:curio_bag",
+      "name": "获得饰品包",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "magic"
+    },
+    {
+      "id": "apothic_enchanting:enchanter",
+      "name": "获得附魔台",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "magic"
+    },
+    {
+      "id": "apothic_enchanting:bookshelf",
+      "name": "获得书架",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "magic"
+    },
+    {
+      "id": "apothic_enchanting:30ench",
+      "name": "完成30级附魔",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "magic"
+    },
+    {
+      "id": "apothic_enchanting:seashelf",
+      "name": "获得海晶书架",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "magic"
+    },
+    {
+      "id": "apothic_enchanting:hellshelf",
+      "name": "获得地狱书架",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "magic"
+    },
+    {
+      "id": "apothic_enchanting:upgrade_seashelf",
+      "name": "升级海晶书架",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "magic"
+    },
+    {
+      "id": "apothic_enchanting:upgrade_hellshelf",
+      "name": "升级地狱书架",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "magic"
+    },
+    {
+      "id": "undergarden:undergarden/catalyst",
+      "name": "获得地下世界催化剂",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "undergarden:undergarden/mine_ore",
+      "name": "获得地下世界矿石",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "undergarden:undergarden/shard_torch",
+      "name": "获得碎片火把",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "undergarden:undergarden/slingshot",
+      "name": "获得弹弓",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "undergarden:undergarden/craft_infuser",
+      "name": "获得地下灌注器",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "engineering"
+    },
+    {
+      "id": "undergarden:undergarden/plant_gloomgourd",
+      "name": "种下幽暗葫芦",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "agriculture"
+    },
+    {
+      "id": "irons_spellbooks:irons_spellbooks/make_arcane_anvil",
+      "name": "获得奥术铁砧",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "magic"
+    },
+    {
+      "id": "irons_spellbooks:irons_spellbooks/make_scroll_forge",
+      "name": "获得卷轴锻造台",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "magic"
+    },
+    {
+      "id": "irons_spellbooks:irons_spellbooks/spell_book_gold",
+      "name": "获得金质法术书",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "magic"
+    },
+    {
+      "id": "irons_spellbooks:irons_spellbooks/spell_book_diamond",
+      "name": "获得钻石法术书",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "magic"
+    },
+    {
+      "id": "liandong:journey/centrifuge",
+      "name": "获得蜂巢离心机",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "agriculture"
+    },
+    {
+      "id": "liandong:journey/bee_cage",
+      "name": "获得捕蜂笼",
+      "source": "milestones",
+      "stage": 2,
+      "xp": 45,
+      "direction": "agriculture"
+    },
+    {
+      "id": "liandong:journey/explore/biome/minecraft/plains",
+      "name": "首达平原",
+      "source": "exploration",
+      "stage": 0,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/minecraft/forest",
+      "name": "首达森林",
+      "source": "exploration",
+      "stage": 0,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/minecraft/birch_forest",
+      "name": "首达桦木林",
+      "source": "exploration",
+      "stage": 0,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/minecraft/taiga",
+      "name": "首达针叶林",
+      "source": "exploration",
+      "stage": 0,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/minecraft/river",
+      "name": "首达河流",
+      "source": "exploration",
+      "stage": 0,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/minecraft/beach",
+      "name": "首达沙滩",
+      "source": "exploration",
+      "stage": 0,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/minecraft/meadow",
+      "name": "首达草甸",
+      "source": "exploration",
+      "stage": 0,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/minecraft/flower_forest",
+      "name": "首达繁花森林",
+      "source": "exploration",
+      "stage": 0,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/minecraft/sunflower_plains",
+      "name": "首达向日葵平原",
+      "source": "exploration",
+      "stage": 0,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/minecraft/desert",
+      "name": "首达沙漠",
+      "source": "exploration",
+      "stage": 0,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/minecraft/savanna",
+      "name": "首达热带草原",
+      "source": "exploration",
+      "stage": 0,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/minecraft/swamp",
+      "name": "首达沼泽",
+      "source": "exploration",
+      "stage": 0,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/minecraft/snowy_plains",
+      "name": "首达雪原",
+      "source": "exploration",
+      "stage": 0,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/minecraft/cherry_grove",
+      "name": "首达樱花林",
+      "source": "exploration",
+      "stage": 0,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/ruins",
+      "name": "首达小型废墟",
+      "source": "exploration",
+      "stage": 0,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/village",
+      "name": "首达村庄",
+      "source": "exploration",
+      "stage": 0,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/mineshaft",
+      "name": "首达矿井",
+      "source": "exploration",
+      "stage": 0,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/mage_tower",
+      "name": "首达法师塔或尖塔",
+      "source": "exploration",
+      "stage": 0,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/hut",
+      "name": "首达冰屋或女巫小屋",
+      "source": "exploration",
+      "stage": 0,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/cabin",
+      "name": "首达地下小屋",
+      "source": "exploration",
+      "stage": 0,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/minecraft/jungle",
+      "name": "首达丛林",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/minecraft/bamboo_jungle",
+      "name": "首达竹林",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/minecraft/mangrove_swamp",
+      "name": "首达红树林沼泽",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/minecraft/badlands",
+      "name": "首达恶地",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/minecraft/dark_forest",
+      "name": "首达黑森林",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/minecraft/lush_caves",
+      "name": "首达繁茂洞穴",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/minecraft/dripstone_caves",
+      "name": "首达溶洞",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/minecraft/old_growth_birch_forest",
+      "name": "首达原始桦木林",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/minecraft/old_growth_pine_taiga",
+      "name": "首达原始松木针叶林",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/minecraft/mushroom_fields",
+      "name": "首达蘑菇岛",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/minecraft/ice_spikes",
+      "name": "首达冰刺平原",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/minecraft/frozen_peaks",
+      "name": "首达冰封山峰",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/twilightforest/forest",
+      "name": "首达暮色森林",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/twilightforest/clearing",
+      "name": "首达暮色空地",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/twilightforest/oak_savannah",
+      "name": "首达暮色橡树草原",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/twilightforest/firefly_forest",
+      "name": "首达萤火虫森林",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/twilightforest/mushroom_forest",
+      "name": "首达暮色蘑菇森林",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/twilightforest/lake",
+      "name": "首达暮色湖泊",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/twilightforest/stream",
+      "name": "首达暮色溪流",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/shipwreck",
+      "name": "首达沉船",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/ocean_ruin",
+      "name": "首达海底废墟",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/portal",
+      "name": "首达主世界废弃传送门",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/desert_temple",
+      "name": "首达沙漠神殿",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/jungle_temple",
+      "name": "首达丛林神庙",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/outpost",
+      "name": "首达前哨站",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/small_dungeon",
+      "name": "首达小型地牢",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/archwood",
+      "name": "首达魔艺林野生巢穴",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/twilight_hill",
+      "name": "首达暮色小型空心山",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/hedge",
+      "name": "首达树篱迷宫",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/naga_courtyard",
+      "name": "首达娜迦庭院",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/quest_grove",
+      "name": "首达任务公羊树林",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/ars_nouveau/archwood_forest",
+      "name": "首达魔艺木森林",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/minecraft/nether_wastes",
+      "name": "首达下界荒地",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/minecraft/crimson_forest",
+      "name": "首达绯红森林",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/minecraft/warped_forest",
+      "name": "首达诡异森林",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/minecraft/soul_sand_valley",
+      "name": "首达灵魂沙峡谷",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/minecraft/basalt_deltas",
+      "name": "首达玄武岩三角洲",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/undergarden/smogstem_forest",
+      "name": "首达烟梗森林",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/undergarden/wigglewood_forest",
+      "name": "首达扭木森林",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/undergarden/forgotten_field",
+      "name": "首达遗忘旷野",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/undergarden/indigo_mushroom_bog",
+      "name": "首达靛蓝蘑菇沼泽",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/undergarden/frostfields",
+      "name": "首达霜原",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/undergarden/dense_forest",
+      "name": "首达地下密林",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/undergarden/ancient_sea",
+      "name": "首达远古海洋",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/undergarden/gronglegrowth",
+      "name": "首达格朗勒林",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/undergarden/puff_mushroom_forest",
+      "name": "首达蓬蘑菇林",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/undergarden/blood_mushroom_bog",
+      "name": "首达血蘑菇沼泽",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/terralith/amethyst_canyon",
+      "name": "首达紫水晶峡谷",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/terralith/amethyst_rainforest",
+      "name": "首达紫水晶雨林",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/terralith/ancient_sands",
+      "name": "首达远古沙原",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/terralith/desert_oasis",
+      "name": "首达沙漠绿洲",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/terralith/blooming_valley",
+      "name": "首达花繁山谷",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/terralith/lavender_forest",
+      "name": "首达薰衣草森林",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/terralith/sakura_valley",
+      "name": "首达樱花山谷",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/terralith/moonlight_grove",
+      "name": "首达月光林地",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/terralith/orchid_swamp",
+      "name": "首达兰花沼泽",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/terralith/volcanic_crater",
+      "name": "首达火山口",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/terralith/yellowstone",
+      "name": "首达黄石地貌",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/biome/terralith/yosemite_cliffs",
+      "name": "首达优胜美地峭壁",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/fortress",
+      "name": "首达下界要塞",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/bastion",
+      "name": "首达堡垒遗迹",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/ug_catacombs",
+      "name": "首达地下陵墓",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/ug_camp",
+      "name": "首达地居民营地",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/ug_mine",
+      "name": "首达地下废弃矿井",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/ug_vestige",
+      "name": "首达遗忘遗址",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/lich_tower",
+      "name": "首达巫妖塔",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/labyrinth",
+      "name": "首达暮色迷宫",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/medium_hill",
+      "name": "首达暮色中型空心山",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/large_hill",
+      "name": "首达暮色大型空心山",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/manor",
+      "name": "首达林地府邸",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/monument",
+      "name": "首达海底神殿",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/trial",
+      "name": "首达试炼密室",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/wrought",
+      "name": "首达钢铁战魂密室",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/frostmaw",
+      "name": "首达霜颚栖息地",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/grove",
+      "name": "首达乌姆塔纳树林",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/monastery",
+      "name": "首达莫氏寺院",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/pyromancer",
+      "name": "首达烈焰法师塔",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/mining_outpost",
+      "name": "首达地下采矿哨站",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/refinery",
+      "name": "首达废弃精炼厂",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore/structure/sunken_tower",
+      "name": "首达地下沉塔",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 38,
+      "direction": "exploration"
+    }
+  ]
+}

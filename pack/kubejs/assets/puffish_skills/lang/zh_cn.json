@@ -1,0 +1,10 @@
+{
+  "command.puffish_skills.level.add.success.multiple": "已增加 %s 级，类别 %s，共 %s 名玩家",
+  "command.puffish_skills.level.add.success.single": "已增加 %s 级，类别 %s，玩家 %s",
+  "command.puffish_skills.level.get.success": "%3$s 在类别 %2$s 中的等级为 %1$s",
+  "command.puffish_skills.level.set.success.multiple": "已将等级设为 %s，类别 %s，共 %s 名玩家",
+  "command.puffish_skills.level.set.success.single": "已将等级设为 %s，类别 %s，玩家 %s",
+  "command.puffish_skills.no_level": "类别 ID %s 未启用等级",
+  "text.puffish_skills.buy_point": "购买点数",
+  "tooltip.puffish_skills.cost": "消耗：%s"
+}

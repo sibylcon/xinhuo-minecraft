@@ -1,0 +1,38 @@
+{
+  "type": "ars_nouveau:caster_tome",
+  "color": {
+    "b": 1,
+    "g": 255,
+    "id": "ars_nouveau:constant",
+    "r": 1
+  },
+  "flavour_text": "想深入地下却没有火把时使用。",
+  "name": "紧急照明弹",
+  "sound": {},
+  "spell": [
+    "ars_nouveau:glyph_touch",
+    "ars_nouveau:glyph_light",
+    "ars_nouveau:glyph_extend_time",
+    "ars_nouveau:glyph_extend_time",
+    "ars_nouveau:glyph_extend_time"
+  ],
+  "spellData": {
+    "color": {
+      "b": 1,
+      "g": 255,
+      "id": "ars_nouveau:constant",
+      "r": 1
+    },
+    "name": "紧急照明弹",
+    "particleTimeline": {},
+    "recipe": [
+      "ars_nouveau:glyph_touch",
+      "ars_nouveau:glyph_light",
+      "ars_nouveau:glyph_extend_time",
+      "ars_nouveau:glyph_extend_time",
+      "ars_nouveau:glyph_extend_time"
+    ],
+    "sound": {}
+  },
+  "tome_type": "ars_nouveau:caster_tome"
+}

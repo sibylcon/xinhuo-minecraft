@@ -1,0 +1,9 @@
+{
+  "balm.configuration.exampleCategory": "示例分类",
+  "config.jade.plugin_balm.jade": "香膏库",
+  "disconnect.balm.mod_missing_on_client": "你没有安装%s。请安装%s的%s版本以进入此服务器。",
+  "disconnect.balm.mod_missing_on_server": "服务器未安装%s。请从你的游戏中移除该模组，或同样在服务器上安装它。",
+  "disconnect.balm.mod_version_mismatch": "%s版本不匹配。服务器需要%s版本，但你当前安装的是%s。请安装正确的版本。",
+  "tag.item.c.chests.chests": "木箱",
+  "tag.item.c.cooking_oil": "食用油"
+}

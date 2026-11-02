@@ -1,0 +1,223 @@
+// T11 收藏：41 种东西各一根 Ⅰ–Ⅴ 进度条，奖励与里程碑都在 kubejs/config/liandong_collections.json。
+// 挖/砍/杀读原版统计（开服以来的进度登录即补），作物只数长熟的，鱼与繁殖每 200 tick 兜底，
+// 机器产物在菜单「收藏 → 上交」整组交进来。触发后一律下一 tick 再查：统计在事件之后才加 1。
+var LDCollections = (() => {
+  var cfg = JSON.parse(String(JsonIO.readString('kubejs/config/liandong_collections.json')));
+  var Reg = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries');
+  var RL = Java.loadClass('net.minecraft.resources.ResourceLocation');
+  var API = Java.loadClass('net.puffish.skillsmod.api.SkillsAPI');
+  var pending = {}, customSeen = {}, warned = {};
+  var minedByBlock = {}, harvestByBlock = {}, killedBy = {}, depositByItem = {};
+  var maxPoints = 5 * cfg.collections.length;
+
+  cfg.collections.forEach(c => {
+    if (c.kind === 'mined') c.targets.forEach(t => { minedByBlock[t] = true; });
+    else if (c.kind === 'harvest') c.targets.forEach(t => { (harvestByBlock[t] = harvestByBlock[t] || []).push(c); });
+    else if (c.kind === 'killed') c.targets.forEach(t => { killedBy[t] = true; });
+    else if (c.kind === 'deposit') c.targets.forEach(t => { depositByItem[t] = c; });
+  });
+
+  function nameOf(p) { return String(p.getGameProfile().getName()); }
+  function pile(p, key) { return p.persistentData.getCompound(key); }
+  function bump(p, key, id, n) {
+    var t = pile(p, key);
+    t.putInt(String(id), t.getInt(String(id)) + Number(n));
+    p.persistentData.put(key, t);
+  }
+  function customValue(p, id) {
+    var s = p.getStats();
+    if (id === 'minecraft:fish_caught') return Number(s.getFishCaught());
+    if (id === 'minecraft:animals_bred') return Number(s.getAnimalsBred());
+    return 0;
+  }
+  function count(p, c) {
+    var n = 0;
+    if (c.kind === 'mined') {
+      c.targets.forEach(t => {
+        var b = Reg.BLOCK.get(RL.parse(t));
+        if (b) n += Number(p.getStats().getBlocksMined(b));
+      });
+    } else if (c.kind === 'killed') {
+      c.targets.forEach(t => {
+        var e = Reg.ENTITY_TYPE.get(RL.parse(t));
+        if (e) n += Number(p.getStats().getKilled(e));
+      });
+    } else if (c.kind === 'custom') {
+      c.targets.forEach(t => { n += customValue(p, t); });
+    } else if (c.kind === 'harvest') {
+      n = Number(pile(p, 'liandong_col_harvest').getInt(c.id));
+    } else if (c.kind === 'deposit') {
+      n = Number(pile(p, 'liandong_col_deposit').getInt(c.id));
+    }
+    return n;
+  }
+  function tier(c, n) {
+    var t = 0;
+    c.tiers.forEach(v => { if (n >= Number(v)) t++; });
+    return t;
+  }
+  function claimed(p, id) { return Number(pile(p, 'liandong_col_claimed').getInt(id)); }
+  function setClaimed(p, id, t) {
+    var x = pile(p, 'liandong_col_claimed');
+    x.putInt(id, Number(t));
+    p.persistentData.put('liandong_col_claimed', x);
+  }
+  function points(p) {
+    var x = pile(p, 'liandong_col_claimed'), n = 0;
+    cfg.collections.forEach(c => { n += Number(x.getInt(c.id)); });
+    return n;
+  }
+  function giveCoins(p, n) {
+    if (!n) return true;
+    var a = LDShop.snapshot(p);
+    try { LDShop.money(a, Number(n)); }
+    catch (err) {
+      if (String(err.message || err).indexOf('主背包空间不足') >= 0) return false;
+      throw err;
+    }
+    LDShop.apply(p, a);
+    return true;
+  }
+  function itemText(items) {
+    if (!items || !items.length) return Text.of('');
+    var out = Text.of(' · ');
+    items.forEach(function (it, i) {
+      if (i) out.append(Text.of('、'));
+      out.append(Item.of(it.id).getHoverName()).append(Text.of('×' + it.count));
+    });
+    return out;
+  }
+  function giveXp(p, skill, n) {
+    if (!n) return;
+    try {
+      var opt = API.getCategory(RL.parse('liandong:' + skill));
+      if (opt.isPresent()) opt.get().getExperience().get().addTotal(p, Number(n));
+    } catch (err) { console.warn('[收藏] 经验发放失败 ' + err); }
+    LDSkillFeedback.later(p);
+  }
+  function sound(p, volume) {
+    p.server.runCommandSilent('playsound minecraft:ui.toast.challenge_complete player ' +
+      nameOf(p) + ' ' + p.x + ' ' + p.y + ' ' + p.z + ' ' + volume + ' 1');
+  }
+  function warnFull(p) {
+    var key = String(p.uuid), now = Number(p.server.tickCount);
+    if (now - (warned[key] || -100000) < 1200) return;
+    warned[key] = now;
+    p.tell(Text.red('背包满了，腾出空位后会自动补发收藏奖励'));
+  }
+  function milestones(p) {
+    var pts = points(p), got = Number(p.persistentData.getInt('liandong_col_points_claimed'));
+    while (got < cfg.milestones.length && pts >= Number(cfg.milestones[got].points)) {
+      var m = cfg.milestones[got];
+      (m.items || []).forEach(it => p.give(Item.of(it.id, Number(it.count))));
+      got++;
+      p.persistentData.putInt('liandong_col_points_claimed', got);
+      p.tell(Text.gold('收藏点达到 ' + m.points + '！').bold(true).append(Text.gray(itemText(m.items))));
+      sound(p, 0.8);
+      if (m.broadcast) p.server.tell(Text.gold(nameOf(p) + ' 集齐了全部收藏'));
+    }
+  }
+  function check(p) {
+    if (!p || !p.isPlayer()) return;
+    var stopped = false;
+    for (var i = 0; i < cfg.collections.length && !stopped; i++) {
+      var c = cfg.collections[i];
+      var old = claimed(p, c.id), now = tier(c, count(p, c));
+      for (var t = old + 1; t <= now; t++) {
+        var r = cfg.tier_rewards[t - 1];
+        // 先发铜币：背包满就整档不发、不记已领，下次检查重试。
+        if (!giveCoins(p, r.coins)) { warnFull(p); stopped = true; break; }
+        (r.items || []).forEach(it => p.give(Item.of(it.id, Number(it.count))));
+        giveXp(p, c.skill, r.xp);
+        setClaimed(p, c.id, t);
+        if (typeof LDLevel !== 'undefined') LDLevel.refresh(p);
+        p.tell(Text.gold('收藏升级 ' + c.name + ' ' + cfg.tier_names[t - 1]).bold(true));
+        p.tell(Text.gray('+' + r.coins + ' 铜 · +' + r.xp + ' ' + cfg.skill_names[c.skill] + '经验').append(itemText(r.items)));
+        sound(p, 0.6);
+      }
+    }
+    if (!stopped) milestones(p);
+  }
+  function later(p) {
+    if (!p || !p.isPlayer()) return;
+    var key = String(p.uuid);
+    if (pending[key]) return;
+    pending[key] = true;
+    p.server.scheduleInTicks(1, () => { pending[key] = false; check(p); });
+  }
+  function deposit(p) {
+    var got = {}, parts = [];
+    for (var i = 0; i < 36; i++) {
+      var s = p.getInventory().getItem(i);
+      if (s.isEmpty()) continue;
+      var c = depositByItem[String(s.id)];
+      if (!c) continue;
+      var n = Number(s.getCount());
+      got[c.id] = (got[c.id] || 0) + n;
+      parts.push(c.name + '×' + n);
+      p.getInventory().setItem(i, Item.empty);
+    }
+    if (!parts.length) {
+      p.tell(Text.gray('背包里没有可上交的东西'));
+      return '背包里没有可上交的东西';
+    }
+    var tag = pile(p, 'liandong_col_deposit');
+    Object.keys(got).forEach(id => tag.putInt(id, tag.getInt(id) + got[id]));
+    p.persistentData.put('liandong_col_deposit', tag);
+    var msg = '上交：' + parts.join('、');
+    p.tell(Text.green(msg));
+    check(p);
+    return msg;
+  }
+  function info(p) {
+    return cfg.collections.map(c => {
+      var n = count(p, c), t = tier(c, n);
+      return {id: c.id, name: c.name, skill: c.skill, icon: c.icon, kind: c.kind,
+        count: n, tier: t, next: t < 5 ? Number(c.tiers[t]) : null, reward: t < 5 ? cfg.tier_rewards[t] : null};
+    });
+  }
+  // 破坏：作物自己数成熟株，矿物/原木/南瓜交给原版统计（下一 tick 才加 1）。
+  BlockEvents.broken(e => {
+    var p = e.player;
+    if (!p || !p.isPlayer() || !e.block) return;
+    var id = String(e.block.id), h = harvestByBlock[id];
+    if (h) {
+      var st = e.block.blockState, prop = st.getBlock().getStateDefinition().getProperty('age');
+      var age = prop ? Number(st.getValue(prop)) : -1;
+      if (age >= 0) h.forEach(c => { if (Number(c.age) === age) bump(p, 'liandong_col_harvest', c.id, 1); });
+      later(p);
+      return;
+    }
+    if (minedByBlock[id]) later(p);
+  });
+  EntityEvents.death(e => {
+    var p = e.source ? e.source.player : null;
+    if (!p || !p.isPlayer() || !e.entity) return;
+    var key = Reg.ENTITY_TYPE.getKey(e.entity.type);
+    if (key && killedBy[String(key)]) later(p);
+  });
+  PlayerEvents.loggedIn(e => later(e.player));
+  PlayerEvents.loggedOut(e => {
+    var key = String(e.player.uuid);
+    delete customSeen[key]; delete pending[key]; delete warned[key];
+  });
+  // 鱼与繁殖没有合适的方块事件：每 200 tick 只读这两个自定义统计，涨了才查。
+  ServerEvents.tick(e => {
+    if (e.server.tickCount % 200 !== 0) return;
+    e.server.players.forEach(p => {
+      if (!p) return;
+      var key = String(p.uuid);
+      var now = {fish: customValue(p, 'minecraft:fish_caught'), breed: customValue(p, 'minecraft:animals_bred')};
+      var old = customSeen[key];
+      customSeen[key] = now;
+      if (old && (now.fish > old.fish || now.breed > old.breed)) later(p);
+    });
+  });
+  return {
+    cfg: cfg, info: info, check: check, later: later, deposit: deposit, points: points,
+    maxPoints: maxPoints, milestones: () => cfg.milestones,
+    claimedMilestones: p => Number(p.persistentData.getInt('liandong_col_points_claimed')),
+    skillName: skill => cfg.skill_names[skill],
+    tierName: t => t > 0 ? cfg.tier_names[t - 1] : '未入门'
+  };
+})();

@@ -1,0 +1,100 @@
+{
+  "type": "gateways:normal",
+  "size": "small",
+  "color": "#6B8E23",
+  "waves": [
+    {
+      "max_wave_time": 2400,
+      "setup_time": 100,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:zombie",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "max_wave_time": 2400,
+      "setup_time": 100,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:zombie",
+          "count": 4
+        },
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:husk",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "max_wave_time": 2400,
+      "setup_time": 100,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:zombie",
+          "count": 5,
+          "modifiers": [
+            {
+              "type": "gateways:gear_set",
+              "gear_set": "apotheosis:frontier/iron"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "max_wave_time": 2400,
+      "setup_time": 100,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "mutantmonsters:mutant_zombie",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "gateways:counted",
+      "count": 2,
+      "reward": {
+        "type": "apotheosis:affix_item",
+        "rarities": [
+          "apotheosis:uncommon",
+          "apotheosis:rare"
+        ]
+      }
+    },
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "relics:relic_experience_bottle",
+        "count": 2
+      }
+    },
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "irons_spellbooks:arcane_essence",
+        "count": 4
+      }
+    },
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "apotheosis:gem_dust",
+        "count": 8
+      }
+    }
+  ],
+  "rules": {
+    "lives": 3,
+    "requires_nearby_player": true
+  }
+}

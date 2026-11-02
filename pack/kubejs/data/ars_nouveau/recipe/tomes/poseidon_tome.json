@@ -1,0 +1,56 @@
+{
+  "type": "ars_nouveau:caster_tome",
+  "color": {
+    "b": 255,
+    "g": 1,
+    "id": "ars_nouveau:constant",
+    "r": 1
+  },
+  "flavour_text": "朝水体发射可在水下制造出冰泡泡。",
+  "name": "波塞冬的避难所",
+  "sound": {
+    "sound": {
+      "id": "ars_nouveau:tempestry_family"
+    }
+  },
+  "spell": [
+    "ars_nouveau:glyph_projectile",
+    "ars_nouveau:glyph_sensitive",
+    "ars_nouveau:glyph_light",
+    "ars_nouveau:glyph_burst",
+    "ars_nouveau:glyph_aoe",
+    "ars_nouveau:glyph_aoe",
+    "ars_nouveau:glyph_sensitive",
+    "ars_nouveau:glyph_freeze",
+    "ars_nouveau:glyph_break",
+    "ars_nouveau:glyph_freeze"
+  ],
+  "spellData": {
+    "color": {
+      "b": 255,
+      "g": 1,
+      "id": "ars_nouveau:constant",
+      "r": 1
+    },
+    "name": "波塞冬的避难所",
+    "particleTimeline": {},
+    "recipe": [
+      "ars_nouveau:glyph_projectile",
+      "ars_nouveau:glyph_sensitive",
+      "ars_nouveau:glyph_light",
+      "ars_nouveau:glyph_burst",
+      "ars_nouveau:glyph_aoe",
+      "ars_nouveau:glyph_aoe",
+      "ars_nouveau:glyph_sensitive",
+      "ars_nouveau:glyph_freeze",
+      "ars_nouveau:glyph_break",
+      "ars_nouveau:glyph_freeze"
+    ],
+    "sound": {
+      "sound": {
+        "id": "ars_nouveau:tempestry_family"
+      }
+    }
+  },
+  "tome_type": "ars_nouveau:caster_tome"
+}

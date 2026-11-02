@@ -1,0 +1,135 @@
+{
+    "name": "刷怪笼符文",
+    "icon": "apotheosis:spawner_rune",
+    "category": "apotheosis:spawner/spawner",
+    "flag": "apotheosis:spawner",
+    "sortnum": 1,
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "读过$(l:apotheosis:spawner/stats)刷怪笼属性$()之后，你也许会想知道如何改变它们。$(p)这就要用到$(9)刷怪笼符文$()。手持符文右击$(9)刷怪笼$()即可应用。$(p)每种符文及其效果都可以在 JEI 中刷怪笼的“用途”里查看。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "apotheosis:spawner_chain",
+            "title": "刷怪笼锁链",
+            "text": "符文由$(9)刷怪笼锁链$()锻造而成，刷怪笼被爆炸摧毁时会掉落锁链。$(p)最初的爆炸会引发连锁反应。几秒后它会再次爆炸，地上会散落其中储存的生物和大量锁链。"
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "apotheosis:spawner_rune",
+            "title": "空白符文",
+            "text": "有了锁链后，第一件事就是合成一些空白的$(9)刷怪笼符文$()。"
+        },
+        {
+            "type": "patchouli:text",
+            "title": "升级符文",
+            "text": "核心升级符文共有四种，对应居所之上的每个世界层级。$(p)这些符文会修改核心属性：最小/最大生成延迟、生成数量、最大实体数与激活范围。"
+        },
+        {
+            "type": "patchouli:crafting",
+            "title": "拓荒者符文",
+            "recipe": "apotheosis:frontier_spawner_upgrade_rune",
+            "text": "每个层级的符文都以该层级的$(9)珍宝材料$()为核心合成。"
+        },
+        {
+            "type": "patchouli:crafting",
+            "title": "旅人符文",
+            "recipe": "apotheosis:ascent_spawner_upgrade_rune",
+            "text": "核心属性的提升幅度随符文层级增加。"
+        },
+        {
+            "type": "patchouli:crafting",
+            "title": "登山者符文",
+            "recipe": "apotheosis:summit_spawner_upgrade_rune",
+            "text": "更高级的符文需要$(9)灌注刷怪笼符文$()和更稀有的材料。"
+        },
+        {
+            "type": "patchouli:crafting",
+            "title": "雷霆符文",
+            "recipe": "apotheosis:pinnacle_spawner_upgrade_rune",
+            "text": "最后这枚符文会造出一台势不可挡的刷怪机器。"
+        },
+        {
+            "type": "patchouli:text",
+            "title": "属性符文",
+            "text": "要改变其他（非核心）属性，需要对应该属性的专用符文。每项属性各有一种符文，成本取决于效果强弱。"
+        },
+        {
+            "type": "patchouli:crafting",
+            "title": "生成范围",
+            "recipe": "apotheosis:spawn_range_spawner_rune",
+            "text": "这枚符文会改变刷怪笼的生成范围。"
+        },
+        {
+            "type": "patchouli:crafting",
+            "title": "控制",
+            "recipe": "apotheosis:redstone_control_spawner_rune",
+            "text": "这枚符文让刷怪笼受红石控制。没有红石信号时刷怪笼不会运作。"
+        },
+        {
+            "type": "patchouli:crafting",
+            "title": "永恒暮光",
+            "recipe": "apotheosis:ignore_light_spawner_rune",
+            "text": "这枚符文让生物生成过程无视光照等级。$(p)喜暗的生物可以在亮处生成，反之亦然。"
+        },
+        {
+            "type": "patchouli:crafting",
+            "title": "安静！",
+            "recipe": "apotheosis:silent_spawner_rune",
+            "text": "这枚符文让所有生成的生物不发出任何声音。$(p)没有受伤声，没有环境音，什么都没有。"
+        },
+        {
+            "type": "patchouli:crafting",
+            "title": "青春之泉",
+            "recipe": "apotheosis:youthful_spawner_rune",
+            "text": "这枚符文会让生成的生物变回幼年形态。$(p)前提是它们有幼年形态；没有的话就什么也不会发生。"
+        },
+        {
+            "type": "patchouli:crafting",
+            "title": "统统烧掉！",
+            "recipe": "apotheosis:burning_spawner_rune",
+            "text": "这枚符文会让生成的生物着火。$(p)显然，对免疫火焰的生物无效。"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "apotheosis:infused_spawner_rune",
+            "title": "灌注符文",
+            "text": "更强的符文需要$(9)灌注刷怪笼符文$()，它通过灌注附魔制作。"
+        },
+        {
+            "type": "patchouli:crafting",
+            "title": "脑力枯竭",
+            "recipe": "apotheosis:no_ai_spawner_rune",
+            "text": "这枚灌注符文让生成的生物没有实体 AI。$(p)与“真正的”无 AI 生物不同，它们仍然可以被推动。"
+        },
+        {
+            "type": "patchouli:crafting",
+            "title": "违背常理",
+            "recipe": "apotheosis:ignore_conditions_spawner_rune",
+            "text": "这枚灌注符文是$(9)永恒暮光符文$()的直接升级版。$(p)包括光照在内的所有生成条件都会被忽略，但仍需要空余空间。"
+        },
+        {
+            "type": "patchouli:crafting",
+            "title": "世间孤影",
+            "recipe": "apotheosis:ignore_players_spawner_rune",
+            "text": "这枚灌注符文让刷怪笼在附近没有玩家时也能运作。$(p)生物们也许会觉得寂寞。"
+        },
+        {
+            "type": "patchouli:crafting",
+            "title": "一次又一次",
+            "recipe": "apotheosis:echoing_spawner_rune",
+            "text": "这枚灌注符文赋予回响效果，使生成的生物额外掉落一份战利品。$(p)可以多次应用。"
+        },
+        {
+            "type": "patchouli:text",
+            "title": "反转符文",
+            "text": "应用符文时在副手拿着$(9)下界石英$()，即可反转其效果。$(p)石英不会被消耗。$(p)层级符文无法反转。"
+        },
+        {
+            "type": "patchouli:text",
+            "title": "注意事项",
+            "text": "属性符文遵守 JEI 中显示的上限，层级符文则直接设定数值。$(p)将鼠标悬停在刷怪笼物品上并按住 Shift 可查看其属性。"
+        }
+    ]
+}

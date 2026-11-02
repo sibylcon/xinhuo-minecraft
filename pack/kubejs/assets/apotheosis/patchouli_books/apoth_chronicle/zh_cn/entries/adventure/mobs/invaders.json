@@ -1,0 +1,33 @@
+{
+    "name": "神化入侵者",
+    "icon": "minecraft:beacon",
+    "category": "apotheosis:adventure/mobs",
+    "flag": "apotheosis:adventure",
+    "sortnum": 0,
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "text": "奇怪的声音、奇特的信息和从天而降的巨大光束……$(p)所有迹象都表明，神化入侵者正在入侵！"
+        },
+        {
+            "type": "patchouli:text",
+            "title": "生成机制",
+            "text": "入侵者会顶替一小部分自然生成的怪物。在主世界，它们出现在地表或你所在深度附近的地下；在下界可出现在任何地方；在末地只出现在外岛。$(p)它们绝不会在$(9)居所$()层级出现。"
+        },
+        {
+            "type": "patchouli:text",
+            "title": "生成机制",
+            "text": "它们到来时会伴随巨响、一条状态信息和一道信标光束。$(p)世界层级越高，入侵者越常见，各维度的出现率也不同。"
+        },
+        {
+            "type": "patchouli:text",
+            "title": "入侵者稀有度",
+            "text": "每个入侵者都有一个稀有度，这可以通过它们的名称和轮廓颜色来表示。$(p)稀有度越高的入侵者实力越强，掉落的战利品也越好。"
+        },
+        {
+            "type": "patchouli:text",
+            "title": "战利品",
+            "text": "入侵者必定会掉落一件$(l:apotheosis:adventure/mobs/invader_items)特殊词缀物品$()，且相比普通怪物可能拥有额外的战利品表。$(p)它们也更有可能掉落宝石。"
+        }
+    ]
+}

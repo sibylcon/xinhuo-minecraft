@@ -1,0 +1,11 @@
+{
+  "notice.click": "前往 MakeShip 网站",
+  "notice.link.check": "链接检查",
+  "notice.no.more": "不再显示通知",
+  "notice.no.more.text": "通知已关闭。可在配置中重新开启。",
+  "notice.open.browser": "前往 MakeShip 网站",
+  "notice.qna": "你对灾变模组中的伊格尼斯毛绒玩偶感兴趣吗？",
+  "notice.yes": "是",
+  "attribute.cataclysm.charge_time": "蓄力时间",
+  "attribute.cataclysm.eat_speed": "进食速度（灾变）"
+}

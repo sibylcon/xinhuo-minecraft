@@ -1,0 +1,10 @@
+{
+  "gamerule.chaoticSpringEvent": "持续混沌春季事件",
+  "gamerule.chaoticSpringEvent.description": "无论一年中的时间或日期如何，都会激活混沌春季事件。只要此游戏规则设为“真”，事件就会持续生效。",
+  "gamerule.chillingHorrorEvent": "持续寒意惊悚事件",
+  "gamerule.chillingHorrorEvent.description": "无论一年中的时间或日期如何，都会激活寒意惊悚事件。只要此游戏规则设为“真”，事件就会持续生效。",
+  "gamerule.halloweenEvent": "持续万圣节事件",
+  "gamerule.halloweenEvent.description": "无论一年中的时间或日期如何，都会激活万圣节事件。只要此游戏规则设为“真”，事件就会持续生效。",
+  "gamerule.seasonalEvents": "季节性事件",
+  "gamerule.seasonalEvents.description": "允许自动激活与特定日期和季节相关的事件。"
+}

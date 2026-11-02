@@ -1,0 +1,100 @@
+{
+  "_说明": "V1 静态计算输入；Boss 基础属性来自 jar，运行时加载留 K1 抽查。伤害桶参数从配置重读，背后命中率仅按0.5假设。",
+  "trash": [
+    {
+      "id": "minecraft:zombie",
+      "hp": 20,
+      "atk": 3,
+      "armor": 2,
+      "src": "原版基础值（卡片给定；普通难度）"
+    },
+    {
+      "id": "minecraft:skeleton",
+      "hp": 20,
+      "atk": 3,
+      "armor": 0,
+      "src": "原版基础值（卡片给定；普通难度）"
+    },
+    {
+      "id": "minecraft:vindicator",
+      "hp": 24,
+      "atk": 13,
+      "armor": 0,
+      "src": "原版基础值（卡片给定；普通难度）"
+    }
+  ],
+  "boss": [
+    {
+      "id": "mowziesmobs:ferrous_wroughtnaut",
+      "stage": "S1",
+      "hp": 40,
+      "atk": 30,
+      "armor": 0,
+      "back_only": true,
+      "src": "jar 属性构建（Claude 10-28 cfr 反编译）"
+    },
+    {
+      "id": "twilightforest:naga",
+      "stage": "S1",
+      "hp": 120,
+      "atk": 5,
+      "armor": 0,
+      "back_only": false,
+      "src": "jar 属性构建（Claude 10-28 cfr 反编译）"
+    },
+    {
+      "id": "twilightforest:lich",
+      "stage": "S2",
+      "hp": 100,
+      "atk": 3,
+      "armor": 0,
+      "back_only": false,
+      "src": "jar 属性构建（Claude 10-28 cfr 反编译）"
+    },
+    {
+      "id": "twilightforest:hydra",
+      "stage": "S3",
+      "hp": 360,
+      "atk": 12,
+      "armor": 0,
+      "back_only": false,
+      "src": "hp/armor 来自 jar；atk 推算（头部单独结算）"
+    },
+    {
+      "id": "cataclysm:ignis",
+      "stage": "S3",
+      "hp": 450,
+      "atk": 14,
+      "armor": 10,
+      "back_only": false,
+      "src": "jar 属性构建（Claude 10-28 cfr 反编译）"
+    },
+    {
+      "id": "cataclysm:netherite_monstrosity",
+      "stage": "S3",
+      "hp": 600,
+      "atk": 25,
+      "armor": 12,
+      "back_only": false,
+      "src": "jar 属性构建（Claude 10-28 cfr 反编译）"
+    },
+    {
+      "id": "cataclysm:ender_guardian",
+      "stage": "S4",
+      "hp": 333,
+      "atk": 16,
+      "armor": 20,
+      "back_only": false,
+      "src": "jar 属性构建（Claude 10-28 cfr 反编译）"
+    },
+    {
+      "id": "cataclysm:leviathan",
+      "stage": "S4",
+      "hp": 400,
+      "atk": 15,
+      "armor": 10,
+      "back_only": false,
+      "src": "jar 属性构建（Claude 10-28 cfr 反编译）"
+    }
+  ]
+}

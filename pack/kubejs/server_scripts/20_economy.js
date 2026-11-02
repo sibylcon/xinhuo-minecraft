@@ -1,0 +1,226 @@
+// 账房：单线程、先模拟完整背包、两槽代际日志、玩家存档提交标记。
+// 只处理主背包36格实体币；钱包/银行需先从LC取出。绝不以标签估价。
+var LDShop = (() => {
+  var NbtIo = Java.loadClass('net.minecraft.nbt.NbtIo');
+  var NbtSize = Java.loadClass('net.minecraft.nbt.NbtAccounter');
+  var LevelResource = Java.loadClass('net.minecraft.world.level.storage.LevelResource');
+  var Skills = Java.loadClass('net.puffish.skillsmod.api.SkillsAPI');
+  var RL = Java.loadClass('net.minecraft.resources.ResourceLocation');
+  var Stack = Java.loadClass('net.minecraft.world.item.ItemStack');
+  var Compound = Java.loadClass('net.minecraft.nbt.CompoundTag');
+  var cfg = JsonIO.read('kubejs/config/liandong_economy.json');
+  var cats = ['combat','mining','farming','fishing','husbandry','engineering'];
+  var coins = ['copper','iron','gold','emerald','diamond','netherite'].map(n=>'lightmanscurrency:coin_'+n);
+  var ledger, file, generation=0;
+  function copy(v) { return JSON.parse(JSON.stringify(v)); }
+  function day() { return String(Java.loadClass('java.time.LocalDate').now(Java.loadClass('java.time.ZoneId').of('Asia/Shanghai'))); }
+  var LocalDate = Java.loadClass('java.time.LocalDate');
+  function elapsed(from, to) { return from && to > from ? Number(LocalDate.parse(to).toEpochDay()) - Number(LocalDate.parse(from).toEpochDay()) : 0; }
+  // 面板和报价只用副本，不因打开菜单刷新、创建或保存账本。
+  function marketView(today) {
+    var m=copy(ledger && ledger.market || {day:'',s:{}}), date=String(today || day());
+    var d=elapsed(m.day,date);
+    if(d>0)Object.keys(m.s).forEach(k=>{m.s[k]*=Math.pow(0.5,d);if(m.s[k]<0.01)delete m.s[k];});
+    if(date>m.day)m.day=date;
+    return m;
+  }
+  function market(today) { ledger.market=marketView(today);return ledger.market; }
+  function featured(today) {
+    var keys=Object.keys(cfg.system.sell).sort(), result=[], date=String(today || day());
+    if(!keys.length)return result;
+    // 按上海日期的天数逐日轮换；日期字符串哈希在29→30等日期会模22碰撞。
+    var epoch=Number(LocalDate.parse(date).toEpochDay());
+    var start=((epoch%keys.length)+keys.length)%keys.length;
+    var offsets=[0,7,13], count=Math.min(cfg.system.featured_count,keys.length);
+    for(var i=0;i<count;i++) {
+      var at=(start+(i<offsets.length?offsets[i]:i))%keys.length;
+      while(result.indexOf(keys[at])>=0)at=(at+1)%keys.length;
+      result.push(keys[at]);
+    }
+    return result;
+  }
+  function price(key,today) {
+    var o=cfg.system.sell[key];if(!o)throw Error('未知收购物品');
+    var m=marketView(today), mult=featured(today).indexOf(key)>=0?cfg.system.featured_mult:1;
+    return Math.round(o.pay*mult*cfg.system.market_k/(cfg.system.market_k+(m.s[key]||0)));
+  }
+  // 恢复未提交的卖出时只扣回这一批；其他玩家已成交的卖量与跨日衰减必须保留。
+  function undoMarket(pending) {
+    if(!pending.marketSale || !ledger.market)return;
+    var sale=pending.marketSale, m=ledger.market;
+    var amount=Math.pow(0.5,elapsed(sale.day,m.day));
+    var left=Math.max(0,(m.s[sale.key]||0)-amount);
+    if(left<0.01)delete m.s[sale.key];else m.s[sale.key]=left;
+  }
+  // 两槽代际日志：写新槽且读回成功后才允许变更库存；部分写入保留上一代。
+  function readSlot(n) {
+    try {
+      var v=JsonIO.read(file+'.'+n+'.json');
+      if(!v||v.checksum!==JsonIO.getJsonHashString(v.payload))return null;
+      return {generation:v.generation,data:JSON.parse(v.payload)};
+    }catch(err){return null;}
+  }
+  function persist() {
+    var gen=generation+1,payload=JSON.stringify(ledger),slot=gen%2;
+    JsonIO.write(file+'.'+slot+'.json',{generation:gen,payload:payload,checksum:JsonIO.getJsonHashString(payload)});
+    var check=readSlot(slot);
+    if(!check||check.generation!==gen||JSON.stringify(check.data)!==payload)throw Error('公会账本写入核验失败');
+    generation=gen;
+  }
+  function load(server) {
+    file=String(server.getWorldPath(LevelResource.ROOT))+'/data/liandong_economy';
+    var a=readSlot(0),b=readSlot(1),v=!a?b:!b?a:a.generation>b.generation?a:b;
+    if(v){ledger=v.data;generation=v.generation;}
+    else {
+      if(JsonIO.read(file+'.initialized.json'))throw Error('公会账本损坏，已停用交易，请从备份恢复');
+      ledger={version:1,players:{},pending:{}};persist();JsonIO.write(file+'.initialized.json',{version:1});
+    }
+    if(ledger.version!==1)throw Error('公会账本版本不兼容');
+    var CoinVal=Java.loadClass('io.github.lightman314.lightmanscurrency.api.money.value.builtin.CoinValue');
+    coins.forEach((coin,i)=>{if(CoinVal.fromItemOrValue(Item.of(coin).getItem(),1,0).getCoreValue()!==Math.pow(10,i))throw Error('莱特曼货币币制已改变，请维护价格表后再交易');});
+  }
+  function category(cat) {
+    if (cats.indexOf(cat)<0) throw Error('未知技能系');
+    var opt=Skills.getCategory(RL.parse('liandong:'+cat));
+    if (!opt.isPresent()) throw Error('技能树未加载');
+    return opt.get();
+  }
+  function snapshot(p) {var a=[];for(var i=0;i<36;i++) a.push(p.getInventory().getItem(i).copy());return a;}
+  function apply(p,a) {for(var i=0;i<36;i++)p.getInventory().setItem(i,a[i].copy());p.getInventory().setChanged();}
+  function plain(s,id) {return !s.isEmpty() && Stack.isSameItemSameComponents(s,Item.of(id));}
+  function remove(a,id,n) {
+    var available=0;a.forEach(s=>{if(plain(s,id))available+=s.getCount();});
+    if(available<n)throw Error('物品不足：还差 '+(n-available)+' 个（改名、附魔过的不算）');
+    for(var i=0;i<36&&n>0;i++)if(plain(a[i],id)){var take=Math.min(n,a[i].getCount());a[i].shrink(take);n-=take;}
+  }
+  function add(a,id,n) {
+    for(var i=0;i<36&&n>0;i++)if(plain(a[i],id)){var take=Math.min(n,a[i].getMaxStackSize()-a[i].getCount());a[i].grow(take);n-=take;}
+    for(var i=0;i<36&&n>0;i++)if(a[i].isEmpty()){var take=Math.min(n,Item.of(id).getMaxStackSize());a[i]=Item.of(id,take);n-=take;}
+    if(n>0)throw Error('主背包空间不足，请先整理');
+  }
+  function balance(a) {var v=0;a.forEach(s=>{coins.forEach((id,i)=>{if(plain(s,id))v+=s.getCount()*Math.pow(10,i);});});return v;}
+  function money(a,delta) {
+    var v=balance(a)+delta;if(v<0)throw Error('实体币不足：还差 '+(-v)+' 铜，钱包/银行里的币要取出放到主背包');
+    a.forEach(s=>{coins.forEach(id=>{if(plain(s,id))s.setCount(0);});});
+    for(var i=coins.length-1;i>=0;i--){var n=Math.floor(v/Math.pow(10,i));if(n)add(a,coins[i],n);v-=n*Math.pow(10,i);}
+  }
+  function flushSkills(server,p) {
+    server.overworld().getDataStorage().save();
+    // NeoForge21.1.264 的 SavedData/玩家存档使用异步IO；必须等待真实写入完成。
+    Java.loadClass('net.neoforged.neoforge.common.IOUtilities').waitUntilIOWorkerComplete();
+    var expected=new Compound();Skills.exportPlayerData(p,expected);
+    var saved=NbtIo.readCompressed(String(server.getWorldPath(LevelResource.ROOT))+'/data/puffish_skills.dat',NbtSize.unlimitedHeap());
+    if(!saved.getCompound('data').getCompound('players').getCompound(String(p.uuid)).equals(expected))throw Error('技能存档写入核验失败，交易锁定等待恢复');
+  }
+  function recover(p) {
+    if(!ledger)load(p.server);
+    var id=String(p.uuid),pending=ledger.pending[id];if(!pending)return;
+    var hadMarket=!!ledger.market, marketBefore=copy(ledger.market||{day:'',s:{}}), playerBefore=ledger.players[id];
+    try {
+      if(String(p.getPersistentData().getString('liandong_shop_tx'))!==pending.tx){
+        // 技能写盘先完成；它失败时不能提前扣卖量，否则重试会重复扣除。
+        if(pending.beforeSkills){Skills.importPlayerData(p,Java.loadClass('net.minecraft.nbt.TagParser').parseTag(pending.beforeSkills));flushSkills(p.server,p);}
+        ledger.players[id]=pending.before;undoMarket(pending);
+      }
+      delete ledger.pending[id];persist();
+    }catch(err){
+      ledger.players[id]=playerBefore;ledger.pending[id]=pending;
+      if(hadMarket)ledger.market=marketBefore;else delete ledger.market;
+      throw err;
+    }
+    console.info('[公会] 恢复事务 '+pending.tx);
+  }
+  function transact(server,p,kind,key,date,saveAdapter) {
+    if(!ledger)load(server);
+    var id=String(p.uuid);if(ledger.pending[id])throw Error('有待恢复事务，请重新连接后再交易');
+    var before=copy(ledger.players[id]||{day:'',earned:0,orders:0,used:{},trained:{}});
+    var hadMarket=!!ledger.market, marketBefore=copy(ledger.market||{day:'',s:{}});
+    var next=copy(before), today=date||day();
+    // 时钟回拨不重复刷新；时间仅允许单调前进，睡觉/游戏时间不能刷新。
+    if(today>next.day){next.day=today;next.earned=0;next.orders=0;next.used={};next.trained={};}
+    var a=snapshot(p), original=snapshot(p);var cat=null, reward=null, o=null, got=0;
+    if(kind==='sell') {
+      o=cfg.orders[key];if(!o)throw Error('未知订单');
+      if(next.orders>=cfg.daily_orders||next.earned+o.pay>cfg.daily_copper||(next.used[key]||0)>=2)throw Error('今日订单额度已用完，明日可再来，也可自由发展其他玩法');
+      remove(a,o.item,o.count);money(a,o.pay);
+      next.orders++;next.earned+=o.pay;next.used[key]=(next.used[key]||0)+1;
+      cat=category(o.skill);
+      if(!next.trained[o.skill]){reward='practice';next.trained[o.skill]=true;}
+    } else if(kind==='buy') {
+      var g=cfg.goods[key];if(!g)throw Error('未知商品');money(a,-g.cost);add(a,g.item,g.count);
+    } else if(kind==='sysbuy') {
+      var g=cfg.system.buy[key];if(!g)throw Error('未知商品');money(a,-g.cost);add(a,g.item,g.count);
+    } else if(kind==='syssell') {
+      o=cfg.system.sell[key];if(!o)throw Error('未知收购物品');
+      got=price(key,today);
+      if(got<1)throw Error('最近收得太多了，过两天价钱会回来。');
+      remove(a,o.item,o.count);money(a,got);
+    } else throw Error('未知交易');
+    var oldSkills=new Compound();Skills.exportPlayerData(p,oldSkills);
+    var oldMarker=p.getPersistentData().getString('liandong_shop_tx');
+    var tx=String(Java.loadClass('java.util.UUID').randomUUID());
+    var gained=0, applied=false;
+    try {
+      ledger.players[id]=next;ledger.pending[id]={tx:tx,before:before,beforeSkills:String(oldSkills),kind:kind,key:key};
+      if(kind==='syssell') {
+        var m=market(today);m.s[key]=(m.s[key]||0)+1;
+        ledger.pending[id].marketSale={key:key,day:m.day};
+      }
+      persist();
+      applied=true;apply(p,a);
+      if(reward==='practice')gained=LDSkills.orderXp(p,o.skill);
+      p.getPersistentData().putString('liandong_shop_tx',tx);
+    } catch(e) {
+      if(applied){apply(p,original);Skills.importPlayerData(p,oldSkills);p.getPersistentData().putString('liandong_shop_tx',oldMarker);}
+      ledger.players[id]=before;
+      if(hadMarket)ledger.market=marketBefore;else delete ledger.market;
+      // 回滚本身写盘失败仍保留日志，禁止该玩家继续交易，重连按提交标记恢复。
+      var pending=ledger.pending[id];delete ledger.pending[id];
+      try{persist();}catch(rollbackError){delete pending.marketSale;ledger.pending[id]=pending;throw rollbackError;}
+      throw e;
+    }
+    // 技能与玩家库存分别落盘后才清理日志。崩溃时登录恢复识别是否已提交。
+    // Skills保存在独立SavedData；先落盘，再保存库存提交标记。
+    // 若库存未提交，重连以日志中的beforeSkills恢复，避免订单经验与技能存档脱节。
+    flushSkills(server,p);
+    if(saveAdapter)saveAdapter(p);else server.getPlayerList().saveAll();
+    Java.loadClass('net.neoforged.neoforge.common.IOUtilities').waitUntilIOWorkerComplete();
+    var saved=NbtIo.readCompressed(String(server.getWorldPath(LevelResource.PLAYER_DATA_DIR))+'/'+id+'.dat',NbtSize.unlimitedHeap());
+    if(String(saved).indexOf(tx)<0)throw Error('玩家存档未确认；已锁定交易，请联系维护者或重连恢复');
+    delete ledger.pending[id];persist();
+    if(kind==='syssell')return '成交，得 '+got+' 铜。现价 '+price(key,today)+' 铜。';
+    if(kind==='sysbuy')return '购买成功。';
+    return '成交'+(gained>0?'，'+cfg.skill_names[o.skill]+'经验 +'+gained:'')+'。今天 '+next.orders+'/'+cfg.daily_orders+' 单，收入 '+next.earned+'/'+cfg.daily_copper+' 铜。';
+  }
+  function textMenu(p) {
+    p.tell('§6【账房】§r 账房只认主背包里的钱和货。10 铜 = 1 铁币，10 铁 = 1 金币；零点换新，每天 4 单、120 铜，每种 2 单。');
+    Object.keys(cfg.orders).forEach(k=>{var o=cfg.orders[k];p.tell(Text.of('§a[交货] '+o.name+'：'+o.count+' × '+o.item_name+' → '+o.pay+'铜').clickRunCommand('/guild sell '+k));});
+    p.tell('§6只卖不买，点一下就到手：');
+    Object.keys(cfg.goods).forEach(k=>{var g=cfg.goods[k];p.tell(Text.of('§e[购买] '+g.name+' ×'+g.count+'：'+g.cost+'铜').clickRunCommand('/guild buy '+k));});
+    p.tell(Text.of('§b[我的档案]').clickRunCommand('/guild'));
+    p.tell('领地扩容走莱特曼原生命令 /lcclaims buy claim：每区块 2 金币，最多 64 块；/lcclaims info 查询。强加载买不到。/lcterminal 开交易终端，能建店、拍卖。');
+  }
+  function menu(p) {
+    try {
+      if (typeof LDGui !== 'undefined' && LDGui && LDGui.open) { LDGui.open(p); return; }
+    } catch (err) { console.error('[公会] 图形菜单打开失败，回退聊天菜单：'+err); }
+    textMenu(p);
+  }
+  return {load:load,recover:recover,transact:transact,menu:menu,textMenu:textMenu,today:day,category:category,cfg:cfg,cats:cats,snapshot:snapshot,apply:apply,balance:balance,money:money,price:price,featured:featured,getLedger:()=>ledger,persist:persist};
+})();
+ServerEvents.loaded(e=>{LDShop.load(e.server);console.info('[公会] 账本已加载；订单与六系技能接口就绪');});
+PlayerEvents.loggedIn(e=>{LDShop.recover(e.player);});
+ServerEvents.commandRegistry(e=>{
+ var C=e.commands;
+ var root=C.literal('guild').executes(c=>{LDShop.menu(c.source.getPlayerOrException());return 1;});
+ ['sell','buy'].forEach(kind=>{
+   var branch=C.literal(kind);var keys=kind==='sell'?Object.keys(LDShop.cfg.orders):Object.keys(LDShop.cfg.goods);
+   keys.forEach(key=>branch.then(C.literal(key).executes(c=>{
+     var p=c.source.getPlayerOrException();
+     try{p.tell(LDShop.transact(c.source.server,p,kind,key));return 1;}catch(err){p.tell('§c'+String(err.message||err));return 0;}
+   })));root.then(branch);
+ });
+ root.then(C.literal('skills').executes(c=>{LDGui.open(c.source.getPlayerOrException(),'profile');return 1;}));
+ e.register(root);
+ e.register(C.literal('menu').executes(c=>{LDShop.menu(c.source.getPlayerOrException());return 1;}));
+});

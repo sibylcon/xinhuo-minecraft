@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "naturalist:tooth",
+    "naturalist:antler",
+    "naturalist:snail_shell",
+    "born_in_chaos_v1:gnawed_bones",
+    "born_in_chaos_v1:spiny_shell",
+    "friendsandfoes:barnacle_tooth",
+    "friendsandfoes:crab_claw",
+    "tide:fish_bone",
+    "cataclysm:koboleton_bone"
+  ]
+}

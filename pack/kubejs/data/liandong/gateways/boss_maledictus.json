@@ -1,0 +1,46 @@
+{
+  "type": "gateways:normal",
+  "size": "large",
+  "color": "#6B9978",
+  "waves": [
+    {
+      "max_wave_time": 6000,
+      "setup_time": 200,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "cataclysm:maledictus",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "apotheosis:gem_dust",
+        "count": 8
+      }
+    },
+    {
+      "type": "gateways:experience",
+      "experience": 2000,
+      "orb_size": 100
+    }
+  ],
+  "rules": {
+    "lives": 1,
+    "requires_nearby_player": true,
+    "leash_range": 64,
+    "spacing": 48
+  },
+  "failures": [
+    {
+      "type": "gateways:mob_effect",
+      "effect": "minecraft:slowness",
+      "duration": 600,
+      "amplifier": 0
+    }
+  ]
+}

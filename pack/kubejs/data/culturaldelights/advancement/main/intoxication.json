@@ -1,0 +1,30 @@
+{
+  "parent": "culturaldelights:main/vat",
+  "display": {
+    "icon": {
+      "id": "culturaldelights:mead",
+      "count": 1
+    },
+    "title": "理性饮酒",
+    "description": "喝发酵饮品喝出醉意",
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "intoxication": {
+      "trigger": "minecraft:effects_changed",
+      "conditions": {
+        "effects": {
+          "culturaldelights:intoxication": {}
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "intoxication"
+    ]
+  ]
+}

@@ -1,0 +1,1441 @@
+{
+  "_说明": "T11 收藏（借 Hypixel SkyBlock Collections）。只被 server_scripts/26_collections.js、22_guild_ui.js 与 tools/scripts/datacheck.py 读。改数字不用改脚本。kind：mined=原版方块挖掘统计之和；killed=原版击杀统计之和；custom=原版自定义统计；harvest=只数长熟的作物（脚本自记，存 persistentData）。 deposit=上交：在联动菜单「收藏」页点「上交」，从主背包扣掉 targets 物品计数（科技/魔法模组产物走这条，机器自动化产出也能攒收藏，借 SkyBlock 小工产出进收藏）；deposit 物品不得出现在系统商店 buy 里。模组物品也在收藏里：锌/锇/铀/氟石/秘银/扼塞矿走 mined，娜迦/九头蛇/冰雪女王/焰魔/霜冻巨兽/突变僵尸走 killed，卷心菜/洋葱/稻米走 harvest，机器产物、番茄、潮汐鱼、蜂蜜桶走 deposit 上交。",
+  "skill_names": {
+    "combat": "战斗",
+    "mining": "采矿",
+    "farming": "农耕",
+    "fishing": "垂钓",
+    "husbandry": "畜牧",
+    "engineering": "工程"
+  },
+  "tier_names": [
+    "Ⅰ",
+    "Ⅱ",
+    "Ⅲ",
+    "Ⅳ",
+    "Ⅴ"
+  ],
+  "tier_rewards": [
+    {
+      "coins": 5,
+      "xp": 10,
+      "items": []
+    },
+    {
+      "coins": 15,
+      "xp": 30,
+      "items": []
+    },
+    {
+      "coins": 40,
+      "xp": 80,
+      "items": [
+        {
+          "id": "relics:relic_experience_bottle",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "coins": 100,
+      "xp": 200,
+      "items": [
+        {
+          "id": "apotheosis:timeworn_fabric",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "coins": 250,
+      "xp": 500,
+      "items": [
+        {
+          "id": "apotheosis:luminous_crystal_shard",
+          "count": 1
+        },
+        {
+          "id": "apotheosis:sigil_of_socketing",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "milestones": [
+    {
+      "points": 10,
+      "items": [
+        {
+          "id": "sophisticatedbackpacks:magnet_upgrade",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "points": 25,
+      "items": [
+        {
+          "id": "sophisticatedbackpacks:stack_upgrade_tier_1",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "points": 50,
+      "items": [
+        {
+          "id": "waystones:warp_stone",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "points": 80,
+      "items": [
+        {
+          "id": "apotheosis:sigil_of_socketing",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "points": 120,
+      "items": [
+        {
+          "id": "sophisticatedbackpacks:gold_backpack",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "points": 160,
+      "items": [
+        {
+          "id": "minecraft:totem_of_undying",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "points": 205,
+      "items": [
+        {
+          "id": "minecraft:enchanted_golden_apple",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "points": 250,
+      "items": [
+        {
+          "id": "apotheosis:sigil_of_socketing",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "points": 300,
+      "items": [
+        {
+          "id": "sophisticatedbackpacks:diamond_backpack",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "points": 355,
+      "items": [
+        {
+          "id": "cataclysm:ignitium_ingot",
+          "count": 1
+        },
+        {
+          "id": "ars_nouveau:wilden_tribute",
+          "count": 1
+        }
+      ],
+      "broadcast": true
+    }
+  ],
+  "collections": [
+    {
+      "id": "cobblestone",
+      "name": "石头",
+      "skill": "mining",
+      "icon": "minecraft:cobblestone",
+      "kind": "mined",
+      "targets": [
+        "minecraft:stone",
+        "minecraft:cobblestone",
+        "minecraft:deepslate",
+        "minecraft:cobbled_deepslate",
+        "minecraft:andesite",
+        "minecraft:diorite",
+        "minecraft:granite",
+        "minecraft:tuff"
+      ],
+      "tiers": [
+        100,
+        500,
+        2000,
+        6000,
+        15000
+      ]
+    },
+    {
+      "id": "coal",
+      "name": "煤",
+      "skill": "mining",
+      "icon": "minecraft:coal",
+      "kind": "mined",
+      "targets": [
+        "minecraft:coal_ore",
+        "minecraft:deepslate_coal_ore"
+      ],
+      "tiers": [
+        32,
+        128,
+        400,
+        1000,
+        2500
+      ]
+    },
+    {
+      "id": "iron",
+      "name": "铁",
+      "skill": "mining",
+      "icon": "minecraft:raw_iron",
+      "kind": "mined",
+      "targets": [
+        "minecraft:iron_ore",
+        "minecraft:deepslate_iron_ore"
+      ],
+      "tiers": [
+        32,
+        128,
+        400,
+        1000,
+        2500
+      ]
+    },
+    {
+      "id": "copper",
+      "name": "铜",
+      "skill": "mining",
+      "icon": "minecraft:raw_copper",
+      "kind": "mined",
+      "targets": [
+        "minecraft:copper_ore",
+        "minecraft:deepslate_copper_ore"
+      ],
+      "tiers": [
+        32,
+        128,
+        400,
+        1000,
+        2500
+      ]
+    },
+    {
+      "id": "gold",
+      "name": "金",
+      "skill": "mining",
+      "icon": "minecraft:raw_gold",
+      "kind": "mined",
+      "targets": [
+        "minecraft:gold_ore",
+        "minecraft:deepslate_gold_ore",
+        "minecraft:nether_gold_ore"
+      ],
+      "tiers": [
+        16,
+        64,
+        200,
+        500,
+        1200
+      ]
+    },
+    {
+      "id": "redstone",
+      "name": "红石",
+      "skill": "mining",
+      "icon": "minecraft:redstone",
+      "kind": "mined",
+      "targets": [
+        "minecraft:redstone_ore",
+        "minecraft:deepslate_redstone_ore"
+      ],
+      "tiers": [
+        16,
+        64,
+        200,
+        500,
+        1200
+      ]
+    },
+    {
+      "id": "lapis",
+      "name": "青金石",
+      "skill": "mining",
+      "icon": "minecraft:lapis_lazuli",
+      "kind": "mined",
+      "targets": [
+        "minecraft:lapis_ore",
+        "minecraft:deepslate_lapis_ore"
+      ],
+      "tiers": [
+        16,
+        64,
+        200,
+        500,
+        1200
+      ]
+    },
+    {
+      "id": "diamond",
+      "name": "钻石",
+      "skill": "mining",
+      "icon": "minecraft:diamond",
+      "kind": "mined",
+      "targets": [
+        "minecraft:diamond_ore",
+        "minecraft:deepslate_diamond_ore"
+      ],
+      "tiers": [
+        8,
+        32,
+        100,
+        250,
+        600
+      ]
+    },
+    {
+      "id": "quartz",
+      "name": "下界石英",
+      "skill": "mining",
+      "icon": "minecraft:quartz",
+      "kind": "mined",
+      "targets": [
+        "minecraft:nether_quartz_ore"
+      ],
+      "tiers": [
+        32,
+        128,
+        400,
+        1000,
+        2500
+      ]
+    },
+    {
+      "id": "obsidian",
+      "name": "黑曜石",
+      "skill": "mining",
+      "icon": "minecraft:obsidian",
+      "kind": "mined",
+      "targets": [
+        "minecraft:obsidian"
+      ],
+      "tiers": [
+        8,
+        32,
+        100,
+        250,
+        600
+      ]
+    },
+    {
+      "id": "debris",
+      "name": "远古残骸",
+      "skill": "mining",
+      "icon": "minecraft:ancient_debris",
+      "kind": "mined",
+      "targets": [
+        "minecraft:ancient_debris"
+      ],
+      "tiers": [
+        4,
+        16,
+        40,
+        100,
+        200
+      ]
+    },
+    {
+      "id": "log",
+      "name": "原木",
+      "skill": "engineering",
+      "icon": "minecraft:oak_log",
+      "kind": "mined",
+      "targets": [
+        "minecraft:oak_log",
+        "minecraft:spruce_log",
+        "minecraft:birch_log",
+        "minecraft:jungle_log",
+        "minecraft:acacia_log",
+        "minecraft:dark_oak_log",
+        "minecraft:mangrove_log",
+        "minecraft:cherry_log",
+        "minecraft:crimson_stem",
+        "minecraft:warped_stem"
+      ],
+      "tiers": [
+        50,
+        250,
+        1000,
+        3000,
+        8000
+      ]
+    },
+    {
+      "id": "wheat",
+      "name": "小麦",
+      "skill": "farming",
+      "icon": "minecraft:wheat",
+      "kind": "harvest",
+      "targets": [
+        "minecraft:wheat"
+      ],
+      "age": 7,
+      "tiers": [
+        50,
+        250,
+        1000,
+        3000,
+        8000
+      ]
+    },
+    {
+      "id": "carrot",
+      "name": "胡萝卜",
+      "skill": "farming",
+      "icon": "minecraft:carrot",
+      "kind": "harvest",
+      "targets": [
+        "minecraft:carrots"
+      ],
+      "age": 7,
+      "tiers": [
+        50,
+        250,
+        1000,
+        3000,
+        8000
+      ]
+    },
+    {
+      "id": "potato",
+      "name": "马铃薯",
+      "skill": "farming",
+      "icon": "minecraft:potato",
+      "kind": "harvest",
+      "targets": [
+        "minecraft:potatoes"
+      ],
+      "age": 7,
+      "tiers": [
+        50,
+        250,
+        1000,
+        3000,
+        8000
+      ]
+    },
+    {
+      "id": "beetroot",
+      "name": "甜菜根",
+      "skill": "farming",
+      "icon": "minecraft:beetroot",
+      "kind": "harvest",
+      "targets": [
+        "minecraft:beetroots"
+      ],
+      "age": 3,
+      "tiers": [
+        32,
+        128,
+        500,
+        1500,
+        4000
+      ]
+    },
+    {
+      "id": "nether_wart",
+      "name": "下界疣",
+      "skill": "farming",
+      "icon": "minecraft:nether_wart",
+      "kind": "harvest",
+      "targets": [
+        "minecraft:nether_wart"
+      ],
+      "age": 3,
+      "tiers": [
+        32,
+        128,
+        500,
+        1500,
+        4000
+      ]
+    },
+    {
+      "id": "cocoa",
+      "name": "可可豆",
+      "skill": "farming",
+      "icon": "minecraft:cocoa_beans",
+      "kind": "harvest",
+      "targets": [
+        "minecraft:cocoa"
+      ],
+      "age": 2,
+      "tiers": [
+        32,
+        128,
+        500,
+        1500,
+        4000
+      ]
+    },
+    {
+      "id": "pumpkin",
+      "name": "南瓜",
+      "skill": "farming",
+      "icon": "minecraft:pumpkin",
+      "kind": "mined",
+      "targets": [
+        "minecraft:pumpkin"
+      ],
+      "tiers": [
+        32,
+        128,
+        500,
+        1500,
+        4000
+      ]
+    },
+    {
+      "id": "melon",
+      "name": "西瓜",
+      "skill": "farming",
+      "icon": "minecraft:melon_slice",
+      "kind": "mined",
+      "targets": [
+        "minecraft:melon"
+      ],
+      "tiers": [
+        32,
+        128,
+        500,
+        1500,
+        4000
+      ]
+    },
+    {
+      "id": "sugar_cane",
+      "name": "甘蔗",
+      "skill": "farming",
+      "icon": "minecraft:sugar_cane",
+      "kind": "mined",
+      "targets": [
+        "minecraft:sugar_cane"
+      ],
+      "tiers": [
+        32,
+        128,
+        500,
+        1500,
+        4000
+      ]
+    },
+    {
+      "id": "zombie",
+      "name": "僵尸",
+      "skill": "combat",
+      "icon": "minecraft:rotten_flesh",
+      "kind": "killed",
+      "targets": [
+        "minecraft:zombie",
+        "minecraft:husk",
+        "minecraft:drowned",
+        "minecraft:zombie_villager"
+      ],
+      "tiers": [
+        25,
+        100,
+        400,
+        1000,
+        3000
+      ]
+    },
+    {
+      "id": "skeleton",
+      "name": "骷髅",
+      "skill": "combat",
+      "icon": "minecraft:bone",
+      "kind": "killed",
+      "targets": [
+        "minecraft:skeleton",
+        "minecraft:stray",
+        "minecraft:bogged"
+      ],
+      "tiers": [
+        25,
+        100,
+        400,
+        1000,
+        3000
+      ]
+    },
+    {
+      "id": "spider",
+      "name": "蜘蛛",
+      "skill": "combat",
+      "icon": "minecraft:string",
+      "kind": "killed",
+      "targets": [
+        "minecraft:spider",
+        "minecraft:cave_spider"
+      ],
+      "tiers": [
+        25,
+        100,
+        400,
+        1000,
+        3000
+      ]
+    },
+    {
+      "id": "creeper",
+      "name": "苦力怕",
+      "skill": "combat",
+      "icon": "minecraft:gunpowder",
+      "kind": "killed",
+      "targets": [
+        "minecraft:creeper"
+      ],
+      "tiers": [
+        25,
+        100,
+        400,
+        1000,
+        3000
+      ]
+    },
+    {
+      "id": "enderman",
+      "name": "末影人",
+      "skill": "combat",
+      "icon": "minecraft:ender_pearl",
+      "kind": "killed",
+      "targets": [
+        "minecraft:enderman"
+      ],
+      "tiers": [
+        10,
+        50,
+        150,
+        400,
+        1000
+      ]
+    },
+    {
+      "id": "slime",
+      "name": "史莱姆",
+      "skill": "combat",
+      "icon": "minecraft:slime_ball",
+      "kind": "killed",
+      "targets": [
+        "minecraft:slime",
+        "minecraft:magma_cube"
+      ],
+      "tiers": [
+        10,
+        50,
+        150,
+        400,
+        1000
+      ]
+    },
+    {
+      "id": "blaze",
+      "name": "烈焰人",
+      "skill": "combat",
+      "icon": "minecraft:blaze_rod",
+      "kind": "killed",
+      "targets": [
+        "minecraft:blaze"
+      ],
+      "tiers": [
+        10,
+        50,
+        150,
+        400,
+        1000
+      ]
+    },
+    {
+      "id": "wither_skeleton",
+      "name": "凋灵骷髅",
+      "skill": "combat",
+      "icon": "minecraft:wither_skeleton_skull",
+      "kind": "killed",
+      "targets": [
+        "minecraft:wither_skeleton"
+      ],
+      "tiers": [
+        10,
+        50,
+        150,
+        400,
+        1000
+      ]
+    },
+    {
+      "id": "fish",
+      "name": "鱼获",
+      "skill": "fishing",
+      "icon": "minecraft:cod",
+      "kind": "custom",
+      "targets": [
+        "minecraft:fish_caught"
+      ],
+      "tiers": [
+        10,
+        50,
+        200,
+        500,
+        1500
+      ]
+    },
+    {
+      "id": "breed",
+      "name": "繁殖",
+      "skill": "husbandry",
+      "icon": "minecraft:wheat_seeds",
+      "kind": "custom",
+      "targets": [
+        "minecraft:animals_bred"
+      ],
+      "tiers": [
+        10,
+        40,
+        150,
+        400,
+        1000
+      ]
+    },
+    {
+      "id": "andesite_alloy",
+      "name": "安山合金",
+      "skill": "engineering",
+      "icon": "create:andesite_alloy",
+      "kind": "deposit",
+      "targets": [
+        "create:andesite_alloy"
+      ],
+      "tiers": [
+        64,
+        256,
+        1000,
+        3000,
+        8000
+      ]
+    },
+    {
+      "id": "brass",
+      "name": "黄铜锭",
+      "skill": "engineering",
+      "icon": "create:brass_ingot",
+      "kind": "deposit",
+      "targets": [
+        "create:brass_ingot"
+      ],
+      "tiers": [
+        32,
+        128,
+        500,
+        1500,
+        4000
+      ]
+    },
+    {
+      "id": "precision",
+      "name": "精密构件",
+      "skill": "engineering",
+      "icon": "create:precision_mechanism",
+      "kind": "deposit",
+      "targets": [
+        "create:precision_mechanism"
+      ],
+      "tiers": [
+        4,
+        16,
+        64,
+        200,
+        500
+      ]
+    },
+    {
+      "id": "osmium",
+      "name": "锇锭",
+      "skill": "engineering",
+      "icon": "mekanism:ingot_osmium",
+      "kind": "deposit",
+      "targets": [
+        "mekanism:ingot_osmium"
+      ],
+      "tiers": [
+        32,
+        128,
+        500,
+        1500,
+        4000
+      ]
+    },
+    {
+      "id": "steel",
+      "name": "钢锭",
+      "skill": "engineering",
+      "icon": "mekanism:ingot_steel",
+      "kind": "deposit",
+      "targets": [
+        "mekanism:ingot_steel"
+      ],
+      "tiers": [
+        16,
+        64,
+        250,
+        800,
+        2000
+      ]
+    },
+    {
+      "id": "certus",
+      "name": "赛特斯石英",
+      "skill": "engineering",
+      "icon": "ae2:certus_quartz_crystal",
+      "kind": "deposit",
+      "targets": [
+        "ae2:certus_quartz_crystal"
+      ],
+      "tiers": [
+        32,
+        128,
+        500,
+        1500,
+        4000
+      ]
+    },
+    {
+      "id": "fluix",
+      "name": "福鲁伊克斯水晶",
+      "skill": "engineering",
+      "icon": "ae2:fluix_crystal",
+      "kind": "deposit",
+      "targets": [
+        "ae2:fluix_crystal"
+      ],
+      "tiers": [
+        16,
+        64,
+        250,
+        800,
+        2000
+      ]
+    },
+    {
+      "id": "source_gem",
+      "name": "魔源宝石",
+      "skill": "engineering",
+      "icon": "ars_nouveau:source_gem",
+      "kind": "deposit",
+      "targets": [
+        "ars_nouveau:source_gem"
+      ],
+      "tiers": [
+        16,
+        64,
+        250,
+        800,
+        2000
+      ]
+    },
+    {
+      "id": "arcane_essence",
+      "name": "奥术精华",
+      "skill": "combat",
+      "icon": "irons_spellbooks:arcane_essence",
+      "kind": "deposit",
+      "targets": [
+        "irons_spellbooks:arcane_essence"
+      ],
+      "tiers": [
+        8,
+        32,
+        128,
+        400,
+        1000
+      ]
+    },
+    {
+      "id": "honeycomb",
+      "name": "蜜脾",
+      "skill": "husbandry",
+      "icon": "minecraft:honeycomb",
+      "kind": "deposit",
+      "targets": [
+        "minecraft:honeycomb"
+      ],
+      "tiers": [
+        32,
+        128,
+        500,
+        1500,
+        4000
+      ]
+    },
+    {
+      "id": "zinc",
+      "name": "锌",
+      "skill": "mining",
+      "icon": "create:raw_zinc",
+      "kind": "mined",
+      "targets": [
+        "create:zinc_ore",
+        "create:deepslate_zinc_ore"
+      ],
+      "tiers": [
+        32,
+        128,
+        400,
+        1000,
+        2500
+      ]
+    },
+    {
+      "id": "osmium_ore",
+      "name": "锇矿",
+      "skill": "mining",
+      "icon": "mekanism:raw_osmium",
+      "kind": "mined",
+      "targets": [
+        "mekanism:osmium_ore",
+        "mekanism:deepslate_osmium_ore"
+      ],
+      "tiers": [
+        32,
+        128,
+        400,
+        1000,
+        2500
+      ]
+    },
+    {
+      "id": "uranium",
+      "name": "铀",
+      "skill": "mining",
+      "icon": "mekanism:raw_uranium",
+      "kind": "mined",
+      "targets": [
+        "mekanism:uranium_ore",
+        "mekanism:deepslate_uranium_ore"
+      ],
+      "tiers": [
+        16,
+        64,
+        200,
+        600,
+        1500
+      ]
+    },
+    {
+      "id": "fluorite",
+      "name": "氟石",
+      "skill": "mining",
+      "icon": "mekanism:fluorite_gem",
+      "kind": "mined",
+      "targets": [
+        "mekanism:fluorite_ore",
+        "mekanism:deepslate_fluorite_ore"
+      ],
+      "tiers": [
+        16,
+        64,
+        200,
+        600,
+        1500
+      ]
+    },
+    {
+      "id": "mithril",
+      "name": "秘银",
+      "skill": "mining",
+      "icon": "irons_spellbooks:raw_mithril",
+      "kind": "mined",
+      "targets": [
+        "irons_spellbooks:mithril_ore",
+        "irons_spellbooks:deepslate_mithril_ore"
+      ],
+      "tiers": [
+        16,
+        64,
+        200,
+        600,
+        1500
+      ]
+    },
+    {
+      "id": "cloggrum",
+      "name": "扼塞",
+      "skill": "mining",
+      "icon": "undergarden:raw_cloggrum",
+      "kind": "mined",
+      "targets": [
+        "undergarden:depthrock_cloggrum_ore",
+        "undergarden:shiverstone_cloggrum_ore"
+      ],
+      "tiers": [
+        16,
+        64,
+        200,
+        600,
+        1500
+      ]
+    },
+    {
+      "id": "electron_tube",
+      "name": "电子管",
+      "skill": "engineering",
+      "icon": "create:electron_tube",
+      "kind": "deposit",
+      "targets": [
+        "create:electron_tube"
+      ],
+      "tiers": [
+        16,
+        64,
+        250,
+        800,
+        2000
+      ]
+    },
+    {
+      "id": "sturdy_sheet",
+      "name": "坚固板",
+      "skill": "engineering",
+      "icon": "create:sturdy_sheet",
+      "kind": "deposit",
+      "targets": [
+        "create:sturdy_sheet"
+      ],
+      "tiers": [
+        8,
+        32,
+        128,
+        400,
+        1000
+      ]
+    },
+    {
+      "id": "reinforced_alloy",
+      "name": "强化合金",
+      "skill": "engineering",
+      "icon": "mekanism:alloy_reinforced",
+      "kind": "deposit",
+      "targets": [
+        "mekanism:alloy_reinforced"
+      ],
+      "tiers": [
+        8,
+        32,
+        128,
+        400,
+        1000
+      ]
+    },
+    {
+      "id": "logic_processor",
+      "name": "逻辑处理器",
+      "skill": "engineering",
+      "icon": "ae2:logic_processor",
+      "kind": "deposit",
+      "targets": [
+        "ae2:logic_processor"
+      ],
+      "tiers": [
+        4,
+        16,
+        64,
+        200,
+        500
+      ]
+    },
+    {
+      "id": "mech_arm",
+      "name": "动力臂",
+      "skill": "engineering",
+      "icon": "create:mechanical_arm",
+      "kind": "deposit",
+      "targets": [
+        "create:mechanical_arm"
+      ],
+      "tiers": [
+        2,
+        8,
+        24,
+        64,
+        160
+      ]
+    },
+    {
+      "id": "mithril_ingot",
+      "name": "秘银锭",
+      "skill": "engineering",
+      "icon": "irons_spellbooks:mithril_ingot",
+      "kind": "deposit",
+      "targets": [
+        "irons_spellbooks:mithril_ingot"
+      ],
+      "tiers": [
+        8,
+        32,
+        128,
+        400,
+        1000
+      ]
+    },
+    {
+      "id": "magebloom_fiber",
+      "name": "法师之花纤维",
+      "skill": "engineering",
+      "icon": "ars_nouveau:magebloom_fiber",
+      "kind": "deposit",
+      "targets": [
+        "ars_nouveau:magebloom_fiber"
+      ],
+      "tiers": [
+        16,
+        64,
+        250,
+        800,
+        2000
+      ]
+    },
+    {
+      "id": "wilden_horn",
+      "name": "荒野之角",
+      "skill": "combat",
+      "icon": "ars_nouveau:wilden_horn",
+      "kind": "deposit",
+      "targets": [
+        "ars_nouveau:wilden_horn"
+      ],
+      "tiers": [
+        4,
+        16,
+        64,
+        200,
+        500
+      ]
+    },
+    {
+      "id": "cabbage",
+      "name": "卷心菜",
+      "skill": "farming",
+      "icon": "farmersdelight:cabbage",
+      "kind": "harvest",
+      "targets": [
+        "farmersdelight:cabbages"
+      ],
+      "tiers": [
+        16,
+        64,
+        250,
+        800,
+        2000
+      ],
+      "age": 7
+    },
+    {
+      "id": "onion",
+      "name": "洋葱",
+      "skill": "farming",
+      "icon": "farmersdelight:onion",
+      "kind": "harvest",
+      "targets": [
+        "farmersdelight:onions"
+      ],
+      "tiers": [
+        16,
+        64,
+        250,
+        800,
+        2000
+      ],
+      "age": 7
+    },
+    {
+      "id": "rice",
+      "name": "稻米",
+      "skill": "farming",
+      "icon": "farmersdelight:rice",
+      "kind": "harvest",
+      "targets": [
+        "farmersdelight:rice"
+      ],
+      "tiers": [
+        32,
+        128,
+        500,
+        1500,
+        4000
+      ],
+      "age": 3
+    },
+    {
+      "id": "tomato",
+      "name": "番茄",
+      "skill": "farming",
+      "icon": "farmersdelight:tomato",
+      "kind": "deposit",
+      "targets": [
+        "farmersdelight:tomato"
+      ],
+      "tiers": [
+        16,
+        64,
+        250,
+        800,
+        2000
+      ]
+    },
+    {
+      "id": "naga",
+      "name": "娜迦",
+      "skill": "combat",
+      "icon": "twilightforest:naga_spawn_egg",
+      "kind": "killed",
+      "targets": [
+        "twilightforest:naga"
+      ],
+      "tiers": [
+        1,
+        2,
+        5,
+        10,
+        20
+      ]
+    },
+    {
+      "id": "hydra",
+      "name": "九头蛇",
+      "skill": "combat",
+      "icon": "twilightforest:hydra_spawn_egg",
+      "kind": "killed",
+      "targets": [
+        "twilightforest:hydra"
+      ],
+      "tiers": [
+        1,
+        2,
+        5,
+        10,
+        20
+      ]
+    },
+    {
+      "id": "snow_queen",
+      "name": "冰雪女王",
+      "skill": "combat",
+      "icon": "twilightforest:snow_queen_spawn_egg",
+      "kind": "killed",
+      "targets": [
+        "twilightforest:snow_queen"
+      ],
+      "tiers": [
+        1,
+        2,
+        5,
+        10,
+        20
+      ]
+    },
+    {
+      "id": "ignis",
+      "name": "焰魔",
+      "skill": "combat",
+      "icon": "cataclysm:ignis_spawn_egg",
+      "kind": "killed",
+      "targets": [
+        "cataclysm:ignis"
+      ],
+      "tiers": [
+        1,
+        2,
+        5,
+        10,
+        20
+      ]
+    },
+    {
+      "id": "frostmaw",
+      "name": "霜冻巨兽",
+      "skill": "combat",
+      "icon": "mowziesmobs:frostmaw_spawn_egg",
+      "kind": "killed",
+      "targets": [
+        "mowziesmobs:frostmaw"
+      ],
+      "tiers": [
+        1,
+        2,
+        5,
+        10,
+        20
+      ]
+    },
+    {
+      "id": "mutant_zombie",
+      "name": "突变僵尸",
+      "skill": "combat",
+      "icon": "mutantmonsters:mutant_zombie_spawn_egg",
+      "kind": "killed",
+      "targets": [
+        "mutantmonsters:mutant_zombie"
+      ],
+      "tiers": [
+        1,
+        2,
+        5,
+        10,
+        20
+      ]
+    },
+    {
+      "id": "bluegill",
+      "name": "蓝鳃太阳鱼",
+      "skill": "fishing",
+      "icon": "tide:bluegill",
+      "kind": "deposit",
+      "targets": [
+        "tide:bluegill"
+      ],
+      "tiers": [
+        8,
+        32,
+        128,
+        400,
+        1000
+      ]
+    },
+    {
+      "id": "carp",
+      "name": "鲤鱼",
+      "skill": "fishing",
+      "icon": "tide:carp",
+      "kind": "deposit",
+      "targets": [
+        "tide:carp"
+      ],
+      "tiers": [
+        8,
+        32,
+        128,
+        400,
+        1000
+      ]
+    },
+    {
+      "id": "catfish",
+      "name": "鲶鱼",
+      "skill": "fishing",
+      "icon": "tide:catfish",
+      "kind": "deposit",
+      "targets": [
+        "tide:catfish"
+      ],
+      "tiers": [
+        8,
+        32,
+        128,
+        400,
+        1000
+      ]
+    },
+    {
+      "id": "yellow_perch",
+      "name": "黄鲈",
+      "skill": "fishing",
+      "icon": "tide:yellow_perch",
+      "kind": "deposit",
+      "targets": [
+        "tide:yellow_perch"
+      ],
+      "tiers": [
+        8,
+        32,
+        128,
+        400,
+        1000
+      ]
+    },
+    {
+      "id": "honey_bucket",
+      "name": "蜂蜜桶",
+      "skill": "husbandry",
+      "icon": "productivebees:honey_bucket",
+      "kind": "deposit",
+      "targets": [
+        "productivebees:honey_bucket"
+      ],
+      "tiers": [
+        4,
+        16,
+        64,
+        200,
+        500
+      ]
+    },
+    {
+      "id": "monster_parts",
+      "name": "怪物素材",
+      "skill": "combat",
+      "icon": "naturalist:tooth",
+      "kind": "deposit",
+      "targets": [
+        "naturalist:tooth",
+        "naturalist:antler",
+        "naturalist:snail_shell",
+        "born_in_chaos_v1:gnawed_bones",
+        "born_in_chaos_v1:spiny_shell",
+        "friendsandfoes:barnacle_tooth",
+        "friendsandfoes:crab_claw",
+        "tide:fish_bone",
+        "cataclysm:koboleton_bone",
+        "naturalist:fat",
+        "born_in_chaos_v1:monster_flesh",
+        "born_in_chaos_v1:sea_terror_stomach",
+        "born_in_chaos_v1:phantom_powder",
+        "born_in_chaos_v1:spiritual_dust",
+        "born_in_chaos_v1:fire_dust",
+        "born_in_chaos_v1:permafrost_shard",
+        "born_in_chaos_v1:bloody_gadfly_eye",
+        "born_in_chaos_v1:sea_terror_eye",
+        "naturalist:scorpion_poison_gland",
+        "twilightforest:borer_essence",
+        "naturalist:fur",
+        "naturalist:hide",
+        "cold_sweat:goat_fur",
+        "born_in_chaos_v1:monster_skin",
+        "cataclysm:blood_clot",
+        "naturalist:queen_ant"
+      ],
+      "tiers": [
+        32,
+        128,
+        512,
+        2000,
+        6000
+      ]
+    }
+  ]
+}

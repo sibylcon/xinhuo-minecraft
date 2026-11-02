@@ -1,0 +1,120 @@
+{
+  "parent": "liandong:journey/explore/structure/mineshaft",
+  "display": {
+    "icon": {
+      "id": "minecraft:map"
+    },
+    "title": "首达法师塔或尖塔",
+    "description": "一次性 +38 角色经验 · 探索。到达任一所列结构变体即完成，不要求战斗通关。",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "visit_0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "terralith:mage_tower"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_1": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "terralith:mage_tower_autumn"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_2": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "terralith:mage_tower_spring"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_3": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "terralith:mage_tower_summer"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_4": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "terralith:mage_tower_winter"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_5": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "terralith:spire"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "visit_0",
+      "visit_1",
+      "visit_2",
+      "visit_3",
+      "visit_4",
+      "visit_5"
+    ]
+  ]
+}

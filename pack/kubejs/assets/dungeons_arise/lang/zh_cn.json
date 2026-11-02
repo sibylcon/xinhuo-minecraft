@@ -1,0 +1,16 @@
+{
+  "advancement.dungeons_arise.find_kisegi_sanctuary.desc": "找到基塞吉圣所",
+  "advancement.dungeons_arise.find_kisegi_sanctuary.title": "同情恶魔",
+  "advancement.dungeons_arise.find_mining_complex.desc": "找到采矿综合设施",
+  "advancement.dungeons_arise.find_mining_complex.title": "喂饱机器",
+  "enchantment.dungeons_arise.discharge": "放电",
+  "enchantment.dungeons_arise.discharge.desc": "攻击敌人会积蓄速度，但速度过高时会以剧烈爆炸的形式释放，同时伤害目标与攻击者。",
+  "enchantment.dungeons_arise.ensnaring": "诱捕",
+  "enchantment.dungeons_arise.ensnaring.desc": "攻击敌人时有几率施加更强的缓慢，并召唤尖牙攻击周围所有怪物。",
+  "enchantment.dungeons_arise.lolths_curse": "罗丝的诅咒",
+  "enchantment.dungeons_arise.lolths_curse.desc": "攻击敌人时有几率恢复生命值，但敌人身上可能钻出蜘蛛。伤害节肢动物会将伤害反弹给持有者。",
+  "enchantment.dungeons_arise.purification": "净化",
+  "enchantment.dungeons_arise.purification.desc": "有几率抵消所有受到的中毒与凋零效果，并释放一股能量冲击，伤害附近的敌人。",
+  "enchantment.dungeons_arise.voltaic_shot": "伏特射击",
+  "enchantment.dungeons_arise.voltaic_shot.desc": "为箭矢注入电能，使其直线飞行并在命中时爆炸。"
+}

@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""调度器离线测试：全部用 fake 引擎，不花任何额度。python3 tools/ai/test_dispatch.py"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+SRC = Path(__file__).with_name("dispatch.py")
+WORKER = r'''#!/bin/bash
+# 第一个参数是行为
+R=tools/reports/ai/T1; mkdir -p "$R"
+case "$PROMPT" in *任务\ T2*) R=tools/reports/ai/T2; mkdir -p "$R";; esac
+case "$1" in
+  good)    echo 新内容 > docs/a.md; printf '完成\n改了a\n' > "$R/结果.md";;
+  outside) echo 坏 > pack/x.txt; echo 新文件 > pack/new.txt; printf '完成\n' > "$R/结果.md";;
+  stuck)   echo 半成品 > docs/a.md; printf '卡住\n' > "$R/结果.md";;
+  limit)   echo 'usage limit reached' >&2; exit 1;;
+  pass)    echo '看过了'; echo '结论：通过';;
+  reject)  echo 'a.md 写错'; echo '结论：退回';;
+  mumble)  echo '我觉得还行';;
+  slow)    sleep 2; f=docs/a.md; case "$R" in *T2) f=docs/b.md;; esac; echo 并行 > $f; printf '完成\n' > "$R/结果.md";;
+  race)    echo 任务版 > docs/a.md; echo 主线抢先 > "$MAIN/docs/a.md"; printf '完成\n' > "$R/结果.md";;
+esac
+'''
+
+
+def setup(chain_a, chain_b, review="fake:w.sh:pass"):
+    d = Path(tempfile.mkdtemp())
+    for p in ("tools/ai", "docs", "pack", "work"):
+        (d / p).mkdir(parents=True)
+    shutil.copy(SRC, d / "tools/ai/dispatch.py")
+    (d / "w.sh").write_text(WORKER)
+    (d / "docs/a.md").write_text("原内容\n")
+    (d / "pack/x.txt").write_text("原包\n")
+    (d / "docs/b.md").write_text("原b\n")
+    (d / "STATUS.md").write_text("- 执行者：无\n")
+    (d / ".gitignore").write_text("/work\n/tools/reports\n/tools/ai/queue.json\n/tools/ai/运行状态.md\n/w.sh\n")
+    cfg = {"roles": {"低": {"chain": chain_a, "next": "高"}, "高": {"chain": chain_b, "next": None}},
+           "review": {"fake": review, "codex": review}, "cooldown_minutes": 60, "timeout_minutes": 1}
+    (d / "tools/ai/roles.json").write_text(json.dumps(cfg, ensure_ascii=False))
+    q = {"tasks": [{"id": "T1", "title": "测试", "role": "低", "brief": "改 a", "write": ["docs/a.md"]}]}
+    (d / "tools/ai/queue.json").write_text(json.dumps(q, ensure_ascii=False))
+    for c in (["init", "-qb", "main"], ["config", "user.name", "t"], ["config", "user.email", "t@t"], ["add", "-A"], ["commit", "-qm", "基线"]):
+        subprocess.run(["git", *c], cwd=d, check=True)
+    return d
+
+
+def go(d, *cmd):
+    env = {**os.environ, "AI_ROOT": str(d), "MAIN": str(d)}
+    subprocess.run([sys.executable, str(d / "tools/ai/dispatch.py"), *(cmd or ["next"])], env=env, capture_output=True, text=True, timeout=60)
+    return json.loads((d / "tools/ai/queue.json").read_text("utf-8"))["tasks"][0]
+
+
+CASES = []
+
+
+def case(fn):
+    CASES.append(fn)
+    return fn
+
+
+def clean(d):
+    assert "work/wt" not in subprocess.run(["git", "worktree", "list"], cwd=d, capture_output=True, text=True).stdout
+
+
+@case
+def 正常完成合并回主线():
+    d = setup(["fake:w.sh:good"], ["fake:w.sh:good"])
+    t = go(d)
+    assert t["status"] == "完成", t
+    assert (d / "docs/a.md").read_text().strip() == "新内容"
+    log = subprocess.run(["git", "log", "--oneline"], cwd=d, capture_output=True, text=True).stdout
+    assert "合并 T1" in log, log
+    clean(d)
+
+
+@case
+def 越权改动不进主线且分支留底():
+    d = setup(["fake:w.sh:outside"], ["fake:w.sh:outside"])
+    t = go(d)
+    assert t["status"] == "已停止", t
+    assert (d / "pack/x.txt").read_text().strip() == "原包"
+    assert not (d / "pack/new.txt").exists()
+    kept = subprocess.run(["git", "show", "ai/T1-1:pack/x.txt"], cwd=d, capture_output=True, text=True).stdout
+    assert kept.strip() == "坏", kept
+    clean(d)
+
+
+@case
+def 失败后升级到高档():
+    d = setup(["fake:w.sh:stuck"], ["fake:w.sh:good"])
+    t = go(d)
+    assert t["status"] == "完成" and (d / "docs/a.md").read_text().strip() == "新内容", t
+
+
+@case
+def 额度耗尽进入冷却():
+    d = setup(["fake:w.sh:limit"], ["fake:w.sh:good"])
+    t = go(d)
+    assert t["status"] == "等额度", t
+    state = json.loads((d / "work/ai-state.json").read_text("utf-8"))
+    assert "fake" in state["cooldown"]
+
+
+@case
+def 复核退回不进主线():
+    d = setup(["fake:w.sh:good"], ["fake:w.sh:good"], review="fake:w.sh:reject")
+    t = go(d)
+    assert t["status"] == "已停止", t
+    assert (d / "docs/a.md").read_text().strip() == "原内容"
+
+
+@case
+def 复核含糊时停下等人():
+    d = setup(["fake:w.sh:good"], ["fake:w.sh:good"], review="fake:w.sh:mumble")
+    t = go(d)
+    assert t["status"] == "等复核", t
+    assert (d / "docs/a.md").read_text().strip() == "原内容"
+
+
+@case
+def 有人占用时不跑():
+    d = setup(["fake:w.sh:good"], ["fake:w.sh:good"])
+    (d / "STATUS.md").write_text("- 执行者：Codex（G9）\n")
+    t = go(d)
+    assert t.get("status", "待办") == "待办", t
+
+
+@case
+def 主线未提交改动先存档再开工():
+    d = setup(["fake:w.sh:good"], ["fake:w.sh:good"])
+    (d / "docs/b.md").write_text("手改\n")
+    t = go(d)
+    assert t["status"] == "完成", t
+    assert (d / "docs/b.md").read_text().strip() == "手改"
+
+
+@case
+def 与主线冲突时不强合():
+    d = setup(["fake:w.sh:race"], ["fake:w.sh:race"])
+    t = go(d)
+    assert t["status"] == "等合并", t
+    assert (d / "docs/a.md").read_text().strip() == "主线抢先"
+    assert not (d / ".git/MERGE_HEAD").exists()
+
+
+@case
+def 不重叠的任务并行且全部合并():
+    d = setup(["fake:w.sh:slow"], ["fake:w.sh:slow"])
+    q = {"tasks": [{"id": "T1", "title": "甲", "role": "低", "brief": "a", "write": ["docs/a.md"]},
+                   {"id": "T2", "title": "乙", "role": "低", "brief": "b", "write": ["docs/b.md"]}]}
+    (d / "tools/ai/queue.json").write_text(json.dumps(q, ensure_ascii=False))
+    start = time.time()
+    go(d, "loop", "2")
+    spent = time.time() - start
+    tasks = json.loads((d / "tools/ai/queue.json").read_text("utf-8"))["tasks"]
+    assert [x["status"] for x in tasks] == ["完成", "完成"], tasks
+    assert (d / "docs/a.md").read_text().strip() == "并行" and (d / "docs/b.md").read_text().strip() == "并行"
+    assert spent < 7, spent  # 串行至少要 8 秒（各执行+复核）
+    clean(d)
+
+
+fails = 0
+for c in CASES:
+    try:
+        c()
+        print("通过", c.__name__)
+    except Exception as e:
+        fails += 1
+        print("失败", c.__name__, repr(e)[:300])
+sys.exit(1 if fails else 0)

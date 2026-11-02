@@ -1,0 +1,243 @@
+{
+  "version": 1,
+  "说明": "G4已拥有机器/装备的重造与使用权限设计下限，非最终锁表；同一ID取所有规则最高值，禁止直接置迁移ready。",
+  "items": [
+    {
+      "stage": 1,
+      "ids": [
+        "create:water_wheel",
+        "create:large_water_wheel",
+        "create:shaft",
+        "create:cogwheel",
+        "create:large_cogwheel",
+        "create:gearbox",
+        "create:mechanical_*",
+        "create:millstone",
+        "create:basin",
+        "create:depot",
+        "create:andesite_*funnel",
+        "create:chute",
+        "create:fluid_tank",
+        "createaddition:rolling_mill"
+      ],
+      "依据": "05§4.3/§5.1：Create动力和首条产线阶1；入口件虽Lv5提前，已有整条产线不退回手工"
+    },
+    {
+      "stage": 2,
+      "ids": [
+        "create:brass_*",
+        "create:blaze_burner",
+        "create:steam_engine",
+        "create:precision_mechanism",
+        "create:deployer",
+        "create:spout",
+        "createaddition:liquid_blaze_burner"
+      ],
+      "依据": "05§5.1：黄铜、精密构件与热源进阶阶2；覆盖重造前置"
+    },
+    {
+      "stage": 3,
+      "ids": [
+        "create:track*",
+        "create:train_controls",
+        "create:station",
+        "create:mechanical_crafter"
+      ],
+      "依据": "05§5.1：列车阶3；机械合成器兼作既有复杂配方重造入口，取保守上界阶3"
+    },
+    {
+      "stage": 2,
+      "ids": [
+        "mekanism:*factory",
+        "mekanism:*energy_cube",
+        "mekanism:*pipe",
+        "mekanism:*cable",
+        "mekanism:*transporter",
+        "mekanism:electrolytic_separator",
+        "mekanism:osmium_compressor",
+        "mekanism:purification_chamber",
+        "mekanism:metallurgic_infuser",
+        "mekanism:steel_casing",
+        "mekanism:configurator",
+        "mekanism:jetpack*",
+        "mekanism:free_runners*",
+        "mekanism:ingot_refined_obsidian",
+        "mekanismtools:refined_obsidian_*",
+        "mekanismgenerators:solar_generator",
+        "mekanismgenerators:wind_generator"
+      ],
+      "依据": "05§5.1：Mek基础、倍增前置与精炼黑曜石装备，已有设备取阶2，天然矿石不套此规则"
+    },
+    {
+      "stage": 4,
+      "ids": [
+        "mekanism:digital_miner",
+        "mekanism:*fission*",
+        "mekanism:radioactive_waste_barrel",
+        "mekanism:solar_neutron_activator",
+        "mekanismgenerators:*fission*"
+      ],
+      "依据": "05§5.1：数字矿机、裂变及重造前置阶4，覆盖模组内后段而非首见阶2"
+    },
+    {
+      "stage": 5,
+      "ids": [
+        "mekanism:*ultimate*",
+        "mekanism:*polonium*",
+        "mekanism:*plutonium*",
+        "mekanism:*pellet*",
+        "mekanism:*meka*",
+        "mekanism:*antimatter*",
+        "mekanismgenerators:*fusion*",
+        "mekanismgenerators:*laser*",
+        "mekanismgenerators:hohlraum"
+      ],
+      "依据": "05§5/§5.1：聚变、钋钚、终极电路、MekaSuit阶5；必须高于模组首见阶2"
+    },
+    {
+      "stage": 3,
+      "ids": [
+        "ae2:controller",
+        "ae2:drive",
+        "ae2:charger",
+        "ae2:inscriber",
+        "ae2:energy_acceptor",
+        "ae2:energy_cell",
+        "ae2:*terminal",
+        "ae2:*processor",
+        "ae2:*processor_press",
+        "ae2:silicon_press",
+        "ae2:item_storage_cell_*",
+        "ae2:fluid_storage_cell_*",
+        "ae2:cell_component_*",
+        "ae2:pattern_provider",
+        "ae2:molecular_assembler",
+        "ae2:*crafting_unit",
+        "ae2:crafting_accelerator",
+        "ae2:*crafting_storage",
+        "ae2:interface",
+        "ae2:import_bus",
+        "ae2:export_bus",
+        "ae2:storage_bus",
+        "ae2:quartz_fiber",
+        "ae2:*glass_cable",
+        "ae2:cable_bus",
+        "ae2:growth_accelerator",
+        "ae2:speed_card"
+      ],
+      "依据": "05§5/06阶3：ME网络、处理器与现有存储链；石英矿/陨石装饰不单独认作网络"
+    },
+    {
+      "stage": 4,
+      "ids": [
+        "ae2:*wireless*",
+        "ae2:*256k*",
+        "ae2:quantum_*"
+      ],
+      "依据": "05§5.2/06阶4：无线终端、256k与跨维度量子桥阶4，优先于AE2入口阶3"
+    },
+    {
+      "stage": 1,
+      "ids": [
+        "ars_nouveau:novice_spell_book",
+        "ars_nouveau:imbuement_chamber",
+        "ars_nouveau:source_jar",
+        "irons_spellbooks:copper_spell_book",
+        "irons_spellbooks:inscription_table"
+      ],
+      "依据": "05§5.1：新手书/铜书、魔源与书写台入口阶1"
+    },
+    {
+      "stage": 2,
+      "ids": [
+        "ars_nouveau:apprentice_spell_book",
+        "ars_nouveau:*sourcelink",
+        "irons_spellbooks:scroll_forge",
+        "irons_spellbooks:iron_spell_book",
+        "irons_spellbooks:gold_spell_book",
+        "productivebees:advanced_oak_beehive",
+        "productivebees:expansion_box"
+      ],
+      "依据": "05§5.1/06阶2：学徒书、收集器、卷轴锻造台与资源蜂入口阶2；基础野蜂/蜂笼不授阶2"
+    },
+    {
+      "stage": 3,
+      "ids": [
+        "ars_nouveau:enchanting_apparatus",
+        "ars_nouveau:arcane_core",
+        "irons_spellbooks:arcane_anvil",
+        "irons_spellbooks:upgrade_orb",
+        "irons_spellbooks:diamond_spell_book",
+        "irons_spellbooks:epic_ink"
+      ],
+      "依据": "05§5.1/06阶3：附魔装置、奥术铁砧进阶；史诗墨水按传奇前一档保守保留阶3"
+    },
+    {
+      "stage": 4,
+      "ids": [
+        "ars_nouveau:ritual_wilden_summon",
+        "irons_spellbooks:legendary_ink",
+        "irons_spellbooks:arcane_ingot",
+        "productivebees:dragon_egg_hive"
+      ],
+      "依据": "05§5.1：奇美拉召唤、传奇墨水、奥术锭与龙蜂阶4"
+    },
+    {
+      "stage": 5,
+      "ids": [
+        "ars_nouveau:archmage_spell_book",
+        "irons_spellbooks:netherite_spell_book",
+        "irons_spellbooks:dragonskin_spell_book"
+      ],
+      "依据": "05§5.1/§6：大法师/下界合金/龙皮书阶5、魔法使用等级25",
+      "directions": {
+        "magic": 25
+      }
+    },
+    {
+      "stage": 5,
+      "ids": [
+        "cataclysm:cursium_*",
+        "cataclysm:ignitium_*",
+        "cataclysm:monstrous_helm",
+        "cataclysm:the_incinerator",
+        "cataclysm:gauntlet_of_guard",
+        "cataclysm:gauntlet_of_bulwark",
+        "cataclysm:gauntlet_of_maelstrom"
+      ],
+      "依据": "05§5.1/§6：顶端装备阶5；战斗使用锁示例25，最终清单由G2复核",
+      "directions": {
+        "combat": 25
+      }
+    },
+    {
+      "stage": 3,
+      "ids": [
+        "minecraft:netherite_*",
+        "sophisticatedbackpacks:netherite_backpack"
+      ],
+      "依据": "05§5.1：下界合金装备、升级模板与需同级材料修造的背包阶3；原版基础工具不锁"
+    }
+  ],
+  "advancements": [
+    {
+      "id": "minecraft:story/enter_the_nether",
+      "stage": 2
+    },
+    {
+      "id": "minecraft:story/enter_the_end",
+      "stage": 4
+    },
+    {
+      "id": "twilightforest:twilight_portal",
+      "stage": 1
+    }
+  ],
+  "world_tiers": {
+    "haven": 0,
+    "frontier": 1,
+    "ascent": 3,
+    "summit": 4,
+    "pinnacle": 5
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    "ars_nouveau:magebloom_crop",
+    "ars_nouveau:sourceberry_bush",
+    "twilightforest:blackberry",
+    "twilightforest:blackberry_bush",
+    "twilightforest:blightberry",
+    "twilightforest:blightberry_bush",
+    "twilightforest:blueberry",
+    "twilightforest:blueberry_bush",
+    "twilightforest:duskberry",
+    "twilightforest:duskberry_bush",
+    "twilightforest:maloberry",
+    "twilightforest:maloberry_bush",
+    "twilightforest:raspberry",
+    "twilightforest:raspberry_bush",
+    "twilightforest:skyberry",
+    "twilightforest:skyberry_bush",
+    "twilightforest:stingberry",
+    "twilightforest:stingberry_bush",
+    "undergarden:blisterberry",
+    "undergarden:gloomgourd_seeds"
+  ]
+}

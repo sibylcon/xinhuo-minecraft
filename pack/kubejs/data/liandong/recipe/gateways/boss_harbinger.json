@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "gateways"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "liandong",
+  "pattern": [
+    "SOS",
+    "ACA",
+    "SOS"
+  ],
+  "key": {
+    "S": {
+      "item": "ars_nouveau:source_gem"
+    },
+    "O": {
+      "item": "mekanism:ingot_steel"
+    },
+    "A": {
+      "item": "lightmanscurrency:coin_gold"
+    },
+    "C": {
+      "item": "cataclysm:witherite_block"
+    }
+  },
+  "result": {
+    "id": "gateways:gate_pearl",
+    "count": 1,
+    "components": {
+      "gateways:gateway": "liandong:boss_harbinger"
+    }
+  }
+}

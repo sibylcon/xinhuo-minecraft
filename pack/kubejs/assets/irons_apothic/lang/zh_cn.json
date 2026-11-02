@@ -1,0 +1,10 @@
+{
+  "item.apotheosis.gem.irons_apothic:external/quaking_jasper": "震颤碧玉",
+  "affix.irons_apothic:elemental/school_geo/attribute": "元素",
+  "affix.irons_apothic:elemental/school_geo/attribute.suffix": "交汇",
+  "affix.irons_apothic:elemental/school_geo/geomancers": "地卜师",
+  "affix.irons_apothic:elemental/school_geo/geomancers.suffix": "唤地",
+  "affix.irons_apothic:elemental/school_geo/mana_cost": "化石",
+  "affix.irons_apothic:elemental/school_geo/mana_cost.suffix": "轻松整地",
+  "affix.irons_apothic:melee/spell/vein_ripper": "剖脏"
+}

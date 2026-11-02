@@ -1,0 +1,38 @@
+{
+  "type": "ars_nouveau:caster_tome",
+  "color": {
+    "b": 180,
+    "g": 25,
+    "id": "ars_nouveau:constant",
+    "r": 255
+  },
+  "flavour_text": "总有些时候你会要翻过那面墙。",
+  "name": "撑杆跳",
+  "sound": {},
+  "spell": [
+    "ars_nouveau:glyph_self",
+    "ars_nouveau:glyph_launch",
+    "ars_nouveau:glyph_delay",
+    "ars_nouveau:glyph_leap",
+    "ars_nouveau:glyph_slowfall"
+  ],
+  "spellData": {
+    "color": {
+      "b": 180,
+      "g": 25,
+      "id": "ars_nouveau:constant",
+      "r": 255
+    },
+    "name": "撑杆跳",
+    "particleTimeline": {},
+    "recipe": [
+      "ars_nouveau:glyph_self",
+      "ars_nouveau:glyph_launch",
+      "ars_nouveau:glyph_delay",
+      "ars_nouveau:glyph_leap",
+      "ars_nouveau:glyph_slowfall"
+    ],
+    "sound": {}
+  },
+  "tome_type": "ars_nouveau:caster_tome"
+}

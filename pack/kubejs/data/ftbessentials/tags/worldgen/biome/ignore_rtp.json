@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "terralith:volcanic_crater",
+    "terralith:volcanic_peaks",
+    "terralith:basalt_cliffs",
+    "minecraft:basalt_deltas"
+  ]
+}

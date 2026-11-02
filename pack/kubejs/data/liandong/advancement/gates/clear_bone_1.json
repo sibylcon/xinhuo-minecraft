@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "gateways"
+    }
+  ],
+  "criteria": {
+    "clear": {
+      "trigger": "gateways:finish_gateway",
+      "conditions": {
+        "gateway": "liandong:bone_1"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "gateways:gate_pearl",
+      "components": {
+        "gateways:gateway": "liandong:bone_1"
+      }
+    },
+    "title": {
+      "translate": "liandong.gates.clear_bone_1.title"
+    },
+    "description": {
+      "translate": "liandong.gates.clear_bone_1.desc"
+    },
+    "frame": "task",
+    "announce_to_chat": true,
+    "show_toast": true,
+    "hidden": false
+  },
+  "parent": "liandong:gates/clear_rot_1"
+}

@@ -1,0 +1,48 @@
+{
+  "type": "ars_nouveau:caster_tome",
+  "color": {
+    "b": 180,
+    "g": 25,
+    "id": "ars_nouveau:constant",
+    "r": 255
+  },
+  "flavour_text": "卷册大Fuzz师将混沌魔法流变成了现实。也许是在入侵星球吧。",
+  "name": "整蛊",
+  "sound": {},
+  "spell": [
+    "ars_nouveau:glyph_projectile",
+    "ars_nouveau:glyph_linger",
+    "ars_nouveau:glyph_launch",
+    "ars_nouveau:glyph_amplify",
+    "ars_nouveau:glyph_delay",
+    "ars_nouveau:glyph_duration_down",
+    "ars_nouveau:glyph_firework",
+    "ars_nouveau:glyph_amplify",
+    "ars_nouveau:glyph_summon_vex",
+    "ars_nouveau:glyph_wind_shear"
+  ],
+  "spellData": {
+    "color": {
+      "b": 180,
+      "g": 25,
+      "id": "ars_nouveau:constant",
+      "r": 255
+    },
+    "name": "整蛊",
+    "particleTimeline": {},
+    "recipe": [
+      "ars_nouveau:glyph_projectile",
+      "ars_nouveau:glyph_linger",
+      "ars_nouveau:glyph_launch",
+      "ars_nouveau:glyph_amplify",
+      "ars_nouveau:glyph_delay",
+      "ars_nouveau:glyph_duration_down",
+      "ars_nouveau:glyph_firework",
+      "ars_nouveau:glyph_amplify",
+      "ars_nouveau:glyph_summon_vex",
+      "ars_nouveau:glyph_wind_shear"
+    ],
+    "sound": {}
+  },
+  "tome_type": "ars_nouveau:caster_tome"
+}

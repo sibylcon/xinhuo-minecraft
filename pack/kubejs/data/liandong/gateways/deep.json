@@ -1,0 +1,413 @@
+{
+  "type": "gateways:endless",
+  "size": "large",
+  "color": "#8B0000",
+  "base_wave": {
+    "max_wave_time": 1600,
+    "setup_time": 100,
+    "entities": [
+      {
+        "type": "gateways:standard",
+        "entity": "minecraft:zombie",
+        "count": 2,
+        "modifiers": [
+          {
+            "type": "apotheosis:affix",
+            "affix_chance": 0.25
+          }
+        ]
+      },
+      {
+        "type": "gateways:standard",
+        "entity": "minecraft:skeleton",
+        "count": 2,
+        "modifiers": [
+          {
+            "type": "apotheosis:affix",
+            "affix_chance": 0.25
+          }
+        ]
+      },
+      {
+        "type": "gateways:standard",
+        "entity": "minecraft:enderman",
+        "count": 1,
+        "modifiers": [
+          {
+            "type": "apotheosis:affix",
+            "affix_chance": 0.25
+          }
+        ]
+      }
+    ],
+    "rewards": [
+      {
+        "type": "gateways:entity_loot",
+        "entity": "minecraft:zombie",
+        "rolls": 3
+      },
+      {
+        "type": "gateways:stack",
+        "stack": {
+          "id": "apotheosis:gem_dust",
+          "count": 2
+        }
+      }
+    ]
+  },
+  "modifiers": [
+    {
+      "application_mode": {
+        "type": "gateways:after_every_n_waves",
+        "waves": 2,
+        "max": 12
+      },
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:zombie",
+          "count": 1
+        }
+      ],
+      "max_wave_time": -40
+    },
+    {
+      "application_mode": {
+        "type": "gateways:after_every_n_waves",
+        "waves": 3,
+        "max": 8
+      },
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:skeleton",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "application_mode": {
+        "type": "gateways:after_every_n_waves",
+        "waves": 4,
+        "max": 6
+      },
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:enderman",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "application_mode": {
+        "type": "gateways:after_every_n_waves",
+        "waves": 3,
+        "max": 15
+      },
+      "modifiers": [
+        {
+          "type": "gateways:attribute",
+          "attribute": "minecraft:generic.max_health",
+          "operation": "add_multiplied_total",
+          "value": 0.15
+        },
+        {
+          "type": "gateways:attribute",
+          "attribute": "minecraft:generic.attack_damage",
+          "operation": "add_multiplied_total",
+          "value": 0.1
+        }
+      ]
+    },
+    {
+      "application_mode": {
+        "type": "gateways:after_every_n_waves",
+        "waves": 6,
+        "max": 5
+      },
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "mutantmonsters:mutant_zombie",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "application_mode": {
+        "type": "gateways:after_every_n_waves",
+        "waves": 12,
+        "max": 5
+      },
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "mutantmonsters:mutant_skeleton",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "application_mode": {
+        "type": "gateways:after_every_n_waves",
+        "waves": 18,
+        "max": 5
+      },
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "mutantmonsters:mutant_enderman",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "application_mode": {
+        "type": "gateways:only_on_wave",
+        "wave": 5
+      },
+      "rewards": [
+        {
+          "type": "gateways:counted",
+          "count": 1,
+          "reward": {
+            "type": "apotheosis:affix_item",
+            "rarities": [
+              "apotheosis:rare",
+              "apotheosis:epic"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "application_mode": {
+        "type": "gateways:only_on_wave",
+        "wave": 10
+      },
+      "rewards": [
+        {
+          "type": "gateways:counted",
+          "count": 1,
+          "reward": {
+            "type": "apotheosis:affix_item",
+            "rarities": [
+              "apotheosis:epic"
+            ]
+          }
+        },
+        {
+          "type": "gateways:stack",
+          "stack": {
+            "id": "apotheosis:sigil_of_socketing",
+            "count": 1
+          }
+        },
+        {
+          "type": "gateways:command",
+          "command": "advancement grant <summoner> only liandong:gates/deep_10",
+          "desc": "liandong.gates.deep_10.desc"
+        }
+      ]
+    },
+    {
+      "application_mode": {
+        "type": "gateways:only_on_wave",
+        "wave": 15
+      },
+      "rewards": [
+        {
+          "type": "gateways:counted",
+          "count": 1,
+          "reward": {
+            "type": "apotheosis:affix_item",
+            "rarities": [
+              "apotheosis:epic"
+            ]
+          }
+        },
+        {
+          "type": "gateways:stack",
+          "stack": {
+            "id": "relics:relic_experience_bottle",
+            "count": 3
+          }
+        }
+      ]
+    },
+    {
+      "application_mode": {
+        "type": "gateways:only_on_wave",
+        "wave": 20
+      },
+      "rewards": [
+        {
+          "type": "gateways:counted",
+          "count": 1,
+          "reward": {
+            "type": "apotheosis:affix_item",
+            "rarities": [
+              "apotheosis:mythic"
+            ]
+          }
+        },
+        {
+          "type": "gateways:counted",
+          "count": 2,
+          "reward": {
+            "type": "apotheosis:true_random_gem",
+            "purities": [
+              "flawless"
+            ]
+          }
+        },
+        {
+          "type": "gateways:command",
+          "command": "advancement grant <summoner> only liandong:gates/deep_20",
+          "desc": "liandong.gates.deep_20.desc"
+        }
+      ]
+    },
+    {
+      "application_mode": {
+        "type": "gateways:only_on_wave",
+        "wave": 30
+      },
+      "rewards": [
+        {
+          "type": "gateways:counted",
+          "count": 2,
+          "reward": {
+            "type": "apotheosis:affix_item",
+            "rarities": [
+              "apotheosis:mythic"
+            ]
+          }
+        },
+        {
+          "type": "gateways:counted",
+          "count": 2,
+          "reward": {
+            "type": "apotheosis:true_random_gem",
+            "purities": [
+              "perfect"
+            ]
+          }
+        },
+        {
+          "type": "gateways:command",
+          "command": "advancement grant <summoner> only liandong:gates/deep_30",
+          "desc": "liandong.gates.deep_30.desc"
+        },
+        {
+          "type": "gateways:command",
+          "command": "tellraw @a {\"text\":\"\",\"extra\":[{\"selector\":\"<summoner>\"},{\"text\":\" 在深层讨伐撑过了第 30 波。\",\"color\":\"gold\"}]}",
+          "desc": "liandong.gates.deep_30.broadcast"
+        }
+      ]
+    },
+    {
+      "application_mode": {
+        "type": "gateways:only_on_wave",
+        "wave": 40
+      },
+      "rewards": [
+        {
+          "type": "gateways:counted",
+          "count": 2,
+          "reward": {
+            "type": "apotheosis:affix_item",
+            "rarities": [
+              "apotheosis:mythic"
+            ]
+          }
+        },
+        {
+          "type": "gateways:counted",
+          "count": 2,
+          "reward": {
+            "type": "apotheosis:true_random_gem",
+            "purities": [
+              "perfect"
+            ]
+          }
+        },
+        {
+          "type": "gateways:command",
+          "command": "advancement grant <summoner> only liandong:gates/deep_40",
+          "desc": "liandong.gates.deep_40.desc"
+        },
+        {
+          "type": "gateways:command",
+          "command": "tellraw @a {\"text\":\"\",\"extra\":[{\"selector\":\"<summoner>\"},{\"text\":\" 在深层讨伐撑过了第 40 波。\",\"color\":\"gold\"}]}",
+          "desc": "liandong.gates.deep_40.broadcast"
+        }
+      ]
+    },
+    {
+      "application_mode": {
+        "type": "gateways:only_on_wave",
+        "wave": 50
+      },
+      "rewards": [
+        {
+          "type": "gateways:counted",
+          "count": 2,
+          "reward": {
+            "type": "apotheosis:affix_item",
+            "rarities": [
+              "apotheosis:mythic"
+            ]
+          }
+        },
+        {
+          "type": "gateways:counted",
+          "count": 2,
+          "reward": {
+            "type": "apotheosis:true_random_gem",
+            "purities": [
+              "perfect"
+            ]
+          }
+        },
+        {
+          "type": "gateways:command",
+          "command": "advancement grant <summoner> only liandong:gates/deep_50",
+          "desc": "liandong.gates.deep_50.desc"
+        },
+        {
+          "type": "gateways:command",
+          "command": "tellraw @a {\"text\":\"\",\"extra\":[{\"selector\":\"<summoner>\"},{\"text\":\" 在深层讨伐撑过了第 50 波。\",\"color\":\"gold\"}]}",
+          "desc": "liandong.gates.deep_50.broadcast"
+        }
+      ]
+    }
+  ],
+  "spawn_algorithm": "gateways:inward_spiral",
+  "boss_event": {
+    "fog": true,
+    "mode": "boss_bar"
+  },
+  "rules": {
+    "lives": 1,
+    "requires_nearby_player": true,
+    "leash_range": 48,
+    "spacing": 32,
+    "remove_mobs_on_failure": true
+  },
+  "failures": [
+    {
+      "type": "gateways:mob_effect",
+      "effect": "minecraft:weakness",
+      "duration": 1200,
+      "amplifier": 0
+    },
+    {
+      "type": "gateways:mob_effect",
+      "effect": "minecraft:slowness",
+      "duration": 600,
+      "amplifier": 0
+    }
+  ]
+}

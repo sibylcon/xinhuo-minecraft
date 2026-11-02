@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "culturaldelights:avocado_pit",
+    "culturaldelights:avocado_sapling",
+    "culturaldelights:cucumber_seeds",
+    "herbalbrews:rooibos_leaf",
+    "herbalbrews:tea_blossom",
+    "herbalbrews:yerba_mate_leaf",
+    "vinery:jungle_grape_seeds_red",
+    "vinery:jungle_grape_seeds_white",
+    "vinery:savanna_grape_seeds_red",
+    "vinery:savanna_grape_seeds_white",
+    "vinery:taiga_grape_seeds_red",
+    "vinery:taiga_grape_seeds_white"
+  ]
+}

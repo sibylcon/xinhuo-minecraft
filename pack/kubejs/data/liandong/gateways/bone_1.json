@@ -1,0 +1,111 @@
+{
+  "type": "gateways:normal",
+  "size": "small",
+  "color": "#E0E0D0",
+  "waves": [
+    {
+      "max_wave_time": 2400,
+      "setup_time": 100,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:skeleton",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "max_wave_time": 2400,
+      "setup_time": 100,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:skeleton",
+          "count": 4
+        },
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:stray",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "max_wave_time": 2400,
+      "setup_time": 100,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:bogged",
+          "count": 4,
+          "modifiers": [
+            {
+              "type": "gateways:gear_set",
+              "gear_set": "apotheosis:frontier/ranged/chain"
+            }
+          ]
+        },
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:skeleton",
+          "count": 3,
+          "modifiers": [
+            {
+              "type": "gateways:gear_set",
+              "gear_set": "apotheosis:frontier/ranged/chain"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "max_wave_time": 2400,
+      "setup_time": 100,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "mutantmonsters:mutant_skeleton",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "gateways:counted",
+      "count": 2,
+      "reward": {
+        "type": "apotheosis:affix_item",
+        "rarities": [
+          "apotheosis:uncommon",
+          "apotheosis:rare"
+        ]
+      }
+    },
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "relics:relic_experience_bottle",
+        "count": 2
+      }
+    },
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "irons_spellbooks:arcane_essence",
+        "count": 4
+      }
+    },
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "apotheosis:gem_dust",
+        "count": 8
+      }
+    }
+  ],
+  "rules": {
+    "lives": 3,
+    "requires_nearby_player": true
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "liandong:journey/barrel",
+  "display": {
+    "icon": {
+      "id": "minecraft:furnace"
+    },
+    "title": "放下熔炉",
+    "description": "一次性 +25 角色经验 · 工程。原生进度记录完成；可从各方向自由推进。",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "placed": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "minecraft:furnace"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "placed"
+    ]
+  ]
+}

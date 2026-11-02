@@ -1,0 +1,32 @@
+{
+  "parent": "culturaldelights:main/intoxication",
+  "display": {
+    "icon": {
+      "id": "culturaldelights:beer",
+      "count": 1
+    },
+    "title": "烂醉如泥",
+    "description": "醉意达到最高等级",
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "max_intoxication": {
+      "trigger": "minecraft:effects_changed",
+      "conditions": {
+        "effects": {
+          "culturaldelights:intoxication": {
+            "amplifier": 9
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "max_intoxication"
+    ]
+  ]
+}

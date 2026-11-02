@@ -1,0 +1,28 @@
+{
+  "type": "apotheosis:affix_loot",
+  "conditions": [
+    {
+      "condition": "minecraft:entity_properties",
+      "entity": "this",
+      "predicate": {
+        "type_specific": {
+          "type": "apotheosis:is_monster"
+        },
+        "effects": {
+          "minecraft:fire_resistance": {}
+        }
+      }
+    },
+    {
+      "condition": "apotheosis:killed_by_real_player"
+    }
+  ],
+  "entries": [
+    {
+      "chance": 0.05,
+      "pattern": {
+        "path_regex": "entities/.*"
+      }
+    }
+  ]
+}

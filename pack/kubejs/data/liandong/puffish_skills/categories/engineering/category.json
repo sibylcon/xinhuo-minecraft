@@ -1,0 +1,15 @@
+{
+  "title": "工程",
+  "description": "砍树、造机械动力零件和飞行器就涨经验，最高 20 级。升级奖励自动生效，联动菜单→我的档案查看。",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "create:cogwheel"
+    }
+  },
+  "background": "minecraft:textures/block/stone.png",
+  "unlocked_by_default": true,
+  "starting_points": 0,
+  "spent_points_limit": 0,
+  "exclusive_root": false
+}

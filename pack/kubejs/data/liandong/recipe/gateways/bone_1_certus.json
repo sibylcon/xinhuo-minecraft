@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "gateways"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "liandong",
+  "key": {
+    "B": {
+      "item": "minecraft:bone"
+    },
+    "C": {
+      "item": "ae2:certus_quartz_crystal"
+    },
+    "A": {
+      "item": "create:andesite_alloy"
+    },
+    "E": {
+      "item": "minecraft:ender_pearl"
+    }
+  },
+  "pattern": [
+    "BCB",
+    "AEA",
+    "BCB"
+  ],
+  "result": {
+    "components": {
+      "gateways:gateway": "liandong:bone_1"
+    },
+    "count": 1,
+    "id": "gateways:gate_pearl"
+  }
+}

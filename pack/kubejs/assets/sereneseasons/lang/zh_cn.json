@@ -1,0 +1,10 @@
+{
+  "desc.sereneseasons.early_dry": "早期旱季",
+  "desc.sereneseasons.early_wet": "早期雨季",
+  "desc.sereneseasons.late_dry": "后期旱季",
+  "desc.sereneseasons.late_wet": "后期雨季",
+  "desc.sereneseasons.mid_dry": "中期旱季",
+  "desc.sereneseasons.mid_wet": "中期雨季",
+  "desc.sereneseasons.tropical_day_counter": " (第 %s/%s 天)",
+  "gamerule.doSeasonCycle": "推进季节循环"
+}

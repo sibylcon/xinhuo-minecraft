@@ -1,0 +1,38 @@
+{
+  "type": "ars_nouveau:caster_tome",
+  "color": {
+    "b": 255,
+    "g": 25,
+    "id": "ars_nouveau:constant",
+    "r": 120
+  },
+  "flavour_text": "就和那人一样，就因为那一个特点！这条法术会把你传送到敌人脸上，准备好近身格斗吧！",
+  "name": "Rift的闪现突袭",
+  "sound": {},
+  "spell": [
+    "ars_nouveau:glyph_projectile",
+    "ars_nouveau:glyph_accelerate",
+    "ars_nouveau:glyph_accelerate",
+    "ars_nouveau:glyph_harm",
+    "ars_nouveau:glyph_blink"
+  ],
+  "spellData": {
+    "color": {
+      "b": 255,
+      "g": 25,
+      "id": "ars_nouveau:constant",
+      "r": 120
+    },
+    "name": "Rift的闪现突袭",
+    "particleTimeline": {},
+    "recipe": [
+      "ars_nouveau:glyph_projectile",
+      "ars_nouveau:glyph_accelerate",
+      "ars_nouveau:glyph_accelerate",
+      "ars_nouveau:glyph_harm",
+      "ars_nouveau:glyph_blink"
+    ],
+    "sound": {}
+  },
+  "tome_type": "ars_nouveau:caster_tome"
+}

@@ -1,0 +1,618 @@
+{
+  "schema": 2,
+  "xp_per_level": 100,
+  "max_level": null,
+  "conveniences": {
+    "homes": [
+      {
+        "level": 3,
+        "max": 2,
+        "rank": "liandong_home_2",
+        "power": 10
+      },
+      {
+        "level": 15,
+        "max": 3,
+        "rank": "liandong_home_3",
+        "power": 20
+      }
+    ]
+  },
+  "direction_xp_per_level": 200,
+  "directions": {
+    "combat": "战斗",
+    "magic": "魔法",
+    "engineering": "工程",
+    "agriculture": "农业",
+    "exploration": "探索"
+  },
+  "stages": [
+    0,
+    10,
+    30,
+    60,
+    100,
+    150,
+    220,
+    300
+  ],
+  "skill_directions": {
+    "combat": "combat",
+    "mining": "engineering",
+    "farming": "agriculture",
+    "fishing": "agriculture",
+    "husbandry": "agriculture",
+    "engineering": "engineering",
+    "arcane": "magic"
+  },
+  "sources": {
+    "skills": {
+      "name": "技能",
+      "per": 30,
+      "how": "七系技能每升一级"
+    },
+    "collections": {
+      "name": "收藏",
+      "tiers": [
+        10,
+        14,
+        22,
+        34,
+        46
+      ],
+      "how": "每种收藏各档只计一次"
+    },
+    "bosses": {
+      "name": "首领",
+      "how": "每种首领首次击败，按建议阶计价"
+    },
+    "gates": {
+      "name": "讨伐门",
+      "how": "每扇门首次通关，深层按里程碑"
+    },
+    "milestones": {
+      "name": "里程碑",
+      "how": "完成已开放的模组目标"
+    },
+    "exploration": {
+      "name": "探索",
+      "how": "首次到达已登记的地点"
+    },
+    "world_tiers": {
+      "name": "世界等级",
+      "how": "首次升到各世界等级"
+    },
+    "museum": {
+      "name": "典藏",
+      "how": "首次登记收藏品"
+    },
+    "commissions": {
+      "name": "委托",
+      "how": "每周最多150角色经验"
+    }
+  },
+  "collection_directions": {
+    "cobblestone": "engineering",
+    "coal": "engineering",
+    "iron": "engineering",
+    "copper": "engineering",
+    "gold": "engineering",
+    "redstone": "engineering",
+    "lapis": "engineering",
+    "diamond": "engineering",
+    "quartz": "engineering",
+    "obsidian": "engineering",
+    "debris": "engineering",
+    "log": "engineering",
+    "wheat": "agriculture",
+    "carrot": "agriculture",
+    "potato": "agriculture",
+    "beetroot": "agriculture",
+    "nether_wart": "agriculture",
+    "cocoa": "agriculture",
+    "pumpkin": "agriculture",
+    "melon": "agriculture",
+    "sugar_cane": "agriculture",
+    "zombie": "combat",
+    "skeleton": "combat",
+    "spider": "combat",
+    "creeper": "combat",
+    "enderman": "combat",
+    "slime": "combat",
+    "blaze": "combat",
+    "wither_skeleton": "combat",
+    "fish": "agriculture",
+    "breed": "agriculture",
+    "andesite_alloy": "engineering",
+    "brass": "engineering",
+    "precision": "engineering",
+    "osmium": "engineering",
+    "steel": "engineering",
+    "certus": "engineering",
+    "fluix": "engineering",
+    "source_gem": "magic",
+    "arcane_essence": "magic",
+    "honeycomb": "agriculture",
+    "zinc": "engineering",
+    "osmium_ore": "engineering",
+    "uranium": "engineering",
+    "fluorite": "engineering",
+    "mithril": "magic",
+    "cloggrum": "engineering",
+    "electron_tube": "engineering",
+    "sturdy_sheet": "engineering",
+    "reinforced_alloy": "engineering",
+    "logic_processor": "engineering",
+    "mech_arm": "engineering",
+    "mithril_ingot": "magic",
+    "magebloom_fiber": "magic",
+    "wilden_horn": "magic",
+    "cabbage": "agriculture",
+    "onion": "agriculture",
+    "rice": "agriculture",
+    "tomato": "agriculture",
+    "naga": "combat",
+    "hydra": "combat",
+    "snow_queen": "combat",
+    "ignis": "combat",
+    "frostmaw": "combat",
+    "mutant_zombie": "combat",
+    "bluegill": "agriculture",
+    "carp": "agriculture",
+    "catfish": "agriculture",
+    "yellow_perch": "agriculture",
+    "honey_bucket": "agriculture",
+    "monster_parts": "combat"
+  },
+  "bosses": [
+    {
+      "id": "twilightforest:naga",
+      "stage": 1,
+      "xp": 40,
+      "direction": "combat"
+    },
+    {
+      "id": "mowziesmobs:ferrous_wroughtnaut",
+      "stage": 1,
+      "xp": 40,
+      "direction": "combat"
+    },
+    {
+      "id": "twilightforest:lich",
+      "stage": 2,
+      "xp": 80,
+      "direction": "combat"
+    },
+    {
+      "id": "twilightforest:minoshroom",
+      "stage": 2,
+      "xp": 80,
+      "direction": "combat"
+    },
+    {
+      "id": "mowziesmobs:frostmaw",
+      "stage": 2,
+      "xp": 80,
+      "direction": "combat"
+    },
+    {
+      "id": "mowziesmobs:umvuthi",
+      "stage": 2,
+      "xp": 80,
+      "direction": "combat"
+    },
+    {
+      "id": "mowziesmobs:sculptor",
+      "stage": 2,
+      "xp": 80,
+      "direction": "combat"
+    },
+    {
+      "id": "minecraft:elder_guardian",
+      "stage": 2,
+      "xp": 80,
+      "direction": "combat"
+    },
+    {
+      "id": "twilightforest:hydra",
+      "stage": 3,
+      "xp": 120,
+      "direction": "combat"
+    },
+    {
+      "id": "twilightforest:knight_phantom",
+      "stage": 3,
+      "xp": 120,
+      "direction": "combat"
+    },
+    {
+      "id": "twilightforest:alpha_yeti",
+      "stage": 3,
+      "xp": 120,
+      "direction": "combat"
+    },
+    {
+      "id": "minecraft:wither",
+      "stage": 3,
+      "xp": 120,
+      "direction": "combat"
+    },
+    {
+      "id": "cataclysm:netherite_monstrosity",
+      "stage": 3,
+      "xp": 120,
+      "direction": "combat"
+    },
+    {
+      "id": "cataclysm:ignis",
+      "stage": 3,
+      "xp": 120,
+      "direction": "combat"
+    },
+    {
+      "id": "irons_spellbooks:dead_king",
+      "stage": 3,
+      "xp": 120,
+      "direction": "combat"
+    },
+    {
+      "id": "irons_spellbooks:fire_boss",
+      "stage": 3,
+      "xp": 120,
+      "direction": "combat"
+    },
+    {
+      "id": "undergarden:forgotten_guardian",
+      "stage": 3,
+      "xp": 120,
+      "direction": "combat"
+    },
+    {
+      "id": "cataclysm:ancient_remnant",
+      "stage": 4,
+      "xp": 200,
+      "direction": "combat"
+    },
+    {
+      "id": "cataclysm:maledictus",
+      "stage": 4,
+      "xp": 200,
+      "direction": "combat"
+    },
+    {
+      "id": "cataclysm:the_harbinger",
+      "stage": 4,
+      "xp": 200,
+      "direction": "combat"
+    },
+    {
+      "id": "minecraft:warden",
+      "stage": 4,
+      "xp": 200,
+      "direction": "combat"
+    },
+    {
+      "id": "twilightforest:snow_queen",
+      "stage": 4,
+      "xp": 200,
+      "direction": "combat"
+    },
+    {
+      "id": "twilightforest:ur_ghast",
+      "stage": 4,
+      "xp": 200,
+      "direction": "combat"
+    },
+    {
+      "id": "minecraft:ender_dragon",
+      "stage": 4,
+      "xp": 200,
+      "direction": "combat"
+    },
+    {
+      "id": "cataclysm:ender_guardian",
+      "stage": 5,
+      "xp": 400,
+      "direction": "combat"
+    },
+    {
+      "id": "cataclysm:the_leviathan",
+      "stage": 5,
+      "xp": 400,
+      "direction": "combat"
+    },
+    {
+      "id": "cataclysm:scylla",
+      "stage": 5,
+      "xp": 400,
+      "direction": "combat"
+    }
+  ],
+  "gates": [
+    {
+      "id": "liandong:gates/clear_rot_1",
+      "xp": 100,
+      "direction": "combat"
+    },
+    {
+      "id": "liandong:gates/clear_rot_2",
+      "xp": 100,
+      "direction": "combat"
+    },
+    {
+      "id": "liandong:gates/clear_bone_1",
+      "xp": 100,
+      "direction": "combat"
+    },
+    {
+      "id": "liandong:gates/clear_bone_2",
+      "xp": 100,
+      "direction": "combat"
+    },
+    {
+      "id": "liandong:gates/clear_void_1",
+      "xp": 100,
+      "direction": "combat"
+    },
+    {
+      "id": "liandong:gates/clear_void_2",
+      "xp": 100,
+      "direction": "combat"
+    },
+    {
+      "id": "liandong:gates/clear_boss_ignis",
+      "xp": 150,
+      "direction": "combat"
+    },
+    {
+      "id": "liandong:gates/clear_boss_monstrosity",
+      "xp": 150,
+      "direction": "combat"
+    },
+    {
+      "id": "liandong:gates/clear_boss_harbinger",
+      "xp": 150,
+      "direction": "combat"
+    },
+    {
+      "id": "liandong:gates/clear_boss_maledictus",
+      "xp": 150,
+      "direction": "combat"
+    },
+    {
+      "id": "liandong:gates/clear_boss_remnant",
+      "xp": 150,
+      "direction": "combat"
+    },
+    {
+      "id": "liandong:gates/clear_boss_frostmaw",
+      "xp": 150,
+      "direction": "combat"
+    },
+    {
+      "id": "liandong:gates/deep_10",
+      "xp": 60,
+      "direction": "combat"
+    },
+    {
+      "id": "liandong:gates/deep_20",
+      "xp": 60,
+      "direction": "combat"
+    },
+    {
+      "id": "liandong:gates/deep_30",
+      "xp": 60,
+      "direction": "combat"
+    },
+    {
+      "id": "liandong:gates/deep_40",
+      "xp": 60,
+      "direction": "combat"
+    },
+    {
+      "id": "liandong:gates/deep_50",
+      "xp": 60,
+      "direction": "combat"
+    }
+  ],
+  "awards": {},
+  "weekly_cap": 150,
+  "attributes": [
+    {
+      "attr": "minecraft:generic.max_health",
+      "every": 10,
+      "amount": 1,
+      "op": "add_value"
+    },
+    {
+      "attr": "minecraft:generic.attack_damage",
+      "every": 25,
+      "amount": 0.01,
+      "op": "add_multiplied_base"
+    },
+    {
+      "attr": "irons_spellbooks:spell_power",
+      "every": 25,
+      "amount": 0.01,
+      "op": "add_multiplied_base"
+    }
+  ],
+  "rewards": [
+    {
+      "level": 10,
+      "items": [
+        {
+          "id": "apotheosis:gem_dust",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "level": 20,
+      "items": [
+        {
+          "id": "apotheosis:sigil_of_socketing",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 30,
+      "items": [
+        {
+          "id": "relics:relic_experience_bottle",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "level": 40,
+      "items": [
+        {
+          "id": "sophisticatedbackpacks:diamond_backpack",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "level": 50,
+      "items": [
+        {
+          "id": "minecraft:totem_of_undying",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "level": 60,
+      "items": [
+        {
+          "id": "apotheosis:sigil_of_enhancement",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 70,
+      "items": [
+        {
+          "id": "minecraft:netherite_ingot",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 80,
+      "items": [
+        {
+          "id": "apotheosis:sigil_of_withdrawal",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 90,
+      "items": [
+        {
+          "id": "minecraft:enchanted_golden_apple",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "level": 100,
+      "items": [
+        {
+          "id": "minecraft:nether_star",
+          "count": 1
+        },
+        {
+          "id": "minecraft:dragon_head",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "repeat_reward": {
+    "from": 110,
+    "every": 10,
+    "items": [
+      {
+        "id": "apotheosis:gem_dust",
+        "count": 16
+      },
+      {
+        "id": "relics:relic_experience_bottle",
+        "count": 4
+      }
+    ]
+  },
+  "broadcast_levels": [
+    50,
+    100,
+    150,
+    220,
+    300
+  ],
+  "migration": {
+    "version": 2,
+    "snapshot": "kubejs/config/liandong_level_migration.json",
+    "legacy": {
+      "xp_per_level": 40,
+      "max_level": 100,
+      "skill_per": 10,
+      "collection_per": 8,
+      "boss_per": 40,
+      "gate_per": 30,
+      "bosses": [
+        "minecraft:ender_dragon",
+        "minecraft:wither",
+        "minecraft:elder_guardian",
+        "minecraft:warden",
+        "twilightforest:naga",
+        "twilightforest:lich",
+        "twilightforest:minoshroom",
+        "twilightforest:hydra",
+        "twilightforest:knight_phantom",
+        "twilightforest:ur_ghast",
+        "twilightforest:alpha_yeti",
+        "twilightforest:snow_queen",
+        "cataclysm:ender_guardian",
+        "cataclysm:netherite_monstrosity",
+        "cataclysm:ignis",
+        "cataclysm:the_harbinger",
+        "cataclysm:the_leviathan",
+        "cataclysm:ancient_remnant",
+        "cataclysm:maledictus",
+        "cataclysm:scylla",
+        "mowziesmobs:ferrous_wroughtnaut",
+        "mowziesmobs:frostmaw",
+        "mowziesmobs:umvuthi",
+        "mowziesmobs:sculptor",
+        "undergarden:forgotten_guardian",
+        "irons_spellbooks:dead_king",
+        "irons_spellbooks:fire_boss"
+      ],
+      "gates": [
+        "liandong:gates/clear_rot_1",
+        "liandong:gates/clear_rot_2",
+        "liandong:gates/clear_bone_1",
+        "liandong:gates/clear_bone_2",
+        "liandong:gates/clear_void_1",
+        "liandong:gates/clear_void_2",
+        "liandong:gates/clear_boss_ignis",
+        "liandong:gates/clear_boss_monstrosity",
+        "liandong:gates/clear_boss_harbinger",
+        "liandong:gates/clear_boss_maledictus",
+        "liandong:gates/clear_boss_remnant",
+        "liandong:gates/clear_boss_frostmaw",
+        "liandong:gates/deep_10",
+        "liandong:gates/deep_20",
+        "liandong:gates/deep_30",
+        "liandong:gates/deep_40",
+        "liandong:gates/deep_50"
+      ]
+    }
+  },
+  "journey": "kubejs/config/liandong_journey.json"
+}

@@ -1,0 +1,19 @@
+{
+  "block.herbalbrews.stove": "Tea Stove",
+  "block.farmersdelight.stove": "Cooking Stove",
+  "item.farmersdelight.apple_cider": "Hot Apple Juice",
+  "item.culturaldelights.wine": "Country Berry Wine",
+  "item.culturaldelights.apple_cider": "Country Apple Cider",
+  "block.vinery.apple_cider": "Aged Apple Cider",
+  "block.vinery.mead": "Aged Mead",
+  "item.culturaldelights.beer": "Legacy Country Beer",
+  "item.brewinandchewin.beer": "Beer",
+  "item.culturaldelights.mead": "Legacy Country Mead",
+  "item.brewinandchewin.mead": "Mead",
+  "item.culturaldelights.vodka": "Legacy Country Vodka",
+  "item.brewinandchewin.vodka": "Vodka",
+  "item.culturaldelights.bloody_mary": "Legacy Country Bloody Mary",
+  "item.brewinandchewin.bloody_mary": "Bloody Mary",
+  "enchantment.liandong.quench_weapon": "Tempered",
+  "enchantment.liandong.quench_armor": "Tempered"
+}

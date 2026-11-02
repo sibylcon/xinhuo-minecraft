@@ -1,0 +1,14 @@
+{
+  "betterdeserttemples.advancements.root.description": "沙漠深处的某个地方……",
+  "betterdeserttemples.advancements.root.title": "扬氏更好的沙漠神殿",
+  "betterdeserttemples.advancements.temple_clear.description": "击杀法老，解除神殿的诅咒",
+  "betterdeserttemples.advancements.temple_clear.title": "永恒长眠",
+  "betterdeserttemples.advancements.temple_entry.description": "发现一座更好的沙漠神殿",
+  "betterdeserttemples.advancements.temple_entry.title": "远古陵墓",
+  "text.autoconfig.betterdeserttemples-fabric-1_21.option.general.applyMiningFatigue": "施加挖掘疲劳",
+  "text.autoconfig.betterdeserttemples-fabric-1_21.option.general.applyMiningFatigue.@Tooltip[0]": "神殿尚未被清理时，",
+  "text.autoconfig.betterdeserttemples-fabric-1_21.option.general.applyMiningFatigue.@Tooltip[1]": "是否对神殿中的玩家施加挖掘疲劳。",
+  "text.autoconfig.betterdeserttemples-fabric-1_21.option.general.disableVanillaPyramids": "禁用原版沙漠神殿",
+  "text.autoconfig.betterdeserttemples-fabric-1_21.option.general.disableVanillaPyramids.@Tooltip": "是否禁用原版沙漠神殿。",
+  "text.autoconfig.betterdeserttemples-fabric-1_21.title": "扬氏更好的沙漠神殿"
+}

@@ -1,0 +1,17 @@
+{
+  "block.supplementaries.fire_pit": "火盆",
+  "block.supplementaries.pignata_anchor": "皮涅塔锚点",
+  "entity.supplementaries.pignata": "皮涅塔",
+  "item.supplementaries.pignata": "皮涅塔",
+  "message.supplementaries.pignata.full": "这个皮涅塔已经装满了。",
+  "subtitles.supplementaries.pignata.burst": "皮涅塔爆开",
+  "subtitles.supplementaries.pignata.hit": "皮涅塔被击打",
+  "supplementaries.configuration.blackboard.connected_gui": "连通界面",
+  "supplementaries.configuration.blackboard.connected_gui.description": "打开黑板界面时，同时显示最多3×3块相连的黑板，可一起在上面绘画",
+  "supplementaries.configuration.building.pignata": "皮纳塔",
+  "supplementaries.configuration.pignata": "皮纳塔",
+  "supplementaries.configuration.pignata.heal_interval": "治疗间隔",
+  "supplementaries.configuration.pignata.heal_interval.description": "皮纳塔恢复一颗心的伤害所需的刻数",
+  "supplementaries.configuration.rope.lead_knots": "拴绳结",
+  "supplementaries.configuration.rope.lead_knots.description": "拴绳可系在绳索上"
+}

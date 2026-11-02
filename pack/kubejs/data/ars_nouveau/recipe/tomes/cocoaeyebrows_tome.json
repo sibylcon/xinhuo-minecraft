@@ -1,0 +1,48 @@
+{
+  "type": "ars_nouveau:caster_tome",
+  "color": {
+    "b": 1,
+    "g": 128,
+    "id": "ars_nouveau:constant",
+    "r": 255
+  },
+  "flavour_text": "留下宝物不动。只将土层破开。",
+  "name": "Gobute的朴实掘隧",
+  "sound": {},
+  "spell": [
+    "ars_nouveau:glyph_touch",
+    "ars_nouveau:glyph_break",
+    "ars_nouveau:glyph_dampen",
+    "ars_nouveau:glyph_dampen",
+    "ars_nouveau:glyph_aoe",
+    "ars_nouveau:glyph_aoe",
+    "ars_nouveau:glyph_pierce",
+    "ars_nouveau:glyph_pierce",
+    "ars_nouveau:glyph_pierce",
+    "ars_nouveau:glyph_pierce"
+  ],
+  "spellData": {
+    "color": {
+      "b": 1,
+      "g": 128,
+      "id": "ars_nouveau:constant",
+      "r": 255
+    },
+    "name": "Gobute的朴实掘隧",
+    "particleTimeline": {},
+    "recipe": [
+      "ars_nouveau:glyph_touch",
+      "ars_nouveau:glyph_break",
+      "ars_nouveau:glyph_dampen",
+      "ars_nouveau:glyph_dampen",
+      "ars_nouveau:glyph_aoe",
+      "ars_nouveau:glyph_aoe",
+      "ars_nouveau:glyph_pierce",
+      "ars_nouveau:glyph_pierce",
+      "ars_nouveau:glyph_pierce",
+      "ars_nouveau:glyph_pierce"
+    ],
+    "sound": {}
+  },
+  "tome_type": "ars_nouveau:caster_tome"
+}

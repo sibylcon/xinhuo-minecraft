@@ -1,0 +1,9 @@
+{
+  "enabled": true,
+  "entity": "born_in_chaos_v1:nightmare_stalker",
+  "max_health": 50,
+  "attack_damage": 5,
+  "follow_range": 32,
+  "blocked_effects": ["minecraft:strength", "minecraft:resistance", "minecraft:regeneration"],
+  "leave_after_kill": true
+}

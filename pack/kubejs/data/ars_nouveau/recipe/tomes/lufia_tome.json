@@ -1,0 +1,58 @@
+{
+  "type": "ars_nouveau:caster_tome",
+  "color": {
+    "b": 1,
+    "g": 128,
+    "id": "ars_nouveau:constant",
+    "r": 255
+  },
+  "flavour_text": "敌人来杀你。用这个反杀它们。对目标脚底施放可埋葬它们。结果不保证稳定。",
+  "name": "Lufia的哐当术",
+  "sound": {
+    "pitch": 0.5,
+    "sound": {
+      "id": "ars_nouveau:tempestry_family"
+    }
+  },
+  "spell": [
+    "ars_nouveau:glyph_projectile",
+    "ars_nouveau:glyph_sensitive",
+    "ars_nouveau:glyph_pierce",
+    "ars_nouveau:glyph_pierce",
+    "ars_nouveau:glyph_pierce",
+    "ars_nouveau:glyph_intangible",
+    "ars_nouveau:glyph_aoe",
+    "ars_nouveau:glyph_aoe",
+    "ars_nouveau:glyph_aoe",
+    "ars_nouveau:glyph_aoe"
+  ],
+  "spellData": {
+    "color": {
+      "b": 1,
+      "g": 128,
+      "id": "ars_nouveau:constant",
+      "r": 255
+    },
+    "name": "Lufia的哐当术",
+    "particleTimeline": {},
+    "recipe": [
+      "ars_nouveau:glyph_projectile",
+      "ars_nouveau:glyph_sensitive",
+      "ars_nouveau:glyph_pierce",
+      "ars_nouveau:glyph_pierce",
+      "ars_nouveau:glyph_pierce",
+      "ars_nouveau:glyph_intangible",
+      "ars_nouveau:glyph_aoe",
+      "ars_nouveau:glyph_aoe",
+      "ars_nouveau:glyph_aoe",
+      "ars_nouveau:glyph_aoe"
+    ],
+    "sound": {
+      "pitch": 0.5,
+      "sound": {
+        "id": "ars_nouveau:tempestry_family"
+      }
+    }
+  },
+  "tome_type": "ars_nouveau:caster_tome"
+}

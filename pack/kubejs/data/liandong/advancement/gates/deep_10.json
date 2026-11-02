@@ -1,0 +1,23 @@
+{
+  "criteria": {
+    "milestone": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_sword"
+    },
+    "title": {
+      "translate": "liandong.gates.deep_10.title"
+    },
+    "description": {
+      "translate": "liandong.gates.deep_10.desc"
+    },
+    "frame": "task",
+    "announce_to_chat": true,
+    "show_toast": true,
+    "hidden": false
+  },
+  "parent": "liandong:gates/clear_rot_1"
+}

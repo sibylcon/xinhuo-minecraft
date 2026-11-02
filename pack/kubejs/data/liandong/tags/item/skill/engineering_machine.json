@@ -1,0 +1,30 @@
+{
+  "values": [
+    "create:mechanical_press",
+    "create:mechanical_mixer",
+    "create:encased_fan",
+    "create:mechanical_drill",
+    "create:mechanical_saw",
+    "create:deployer",
+    "create:mechanical_harvester",
+    "create:mechanical_plough",
+    "create:water_wheel",
+    "create:large_water_wheel",
+    "create:windmill_bearing",
+    "create:mechanical_bearing",
+    "create:millstone",
+    "create:crushing_wheel",
+    "create:mechanical_arm",
+    "create:brass_tunnel",
+    "create:steam_engine",
+    "create:mechanical_crafter",
+    "create:mechanical_piston",
+    "create:rope_pulley",
+    "immersive_aircraft:airship",
+    "immersive_aircraft:cargo_airship",
+    "immersive_aircraft:warship",
+    "immersive_aircraft:biplane",
+    "immersive_aircraft:gyrodyne",
+    "immersive_aircraft:quadrocopter"
+  ]
+}

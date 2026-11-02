@@ -1,0 +1,3 @@
+# 初始即可看到环境温度，便于玩家准备远行。
+["Item Functions"]
+"Require Thermometer" = false

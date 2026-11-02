@@ -1,0 +1,99 @@
+{
+  "_说明": "阶段5任务书数值与规则唯一源（P5 10-26 Claude，同日按 p5-review 修订）。verify_quests.py 只从这里读数字；推导与理由见 docs/任务/E-任务书总纲.md 第3、4节。改动须开卡写理由，执行章卡时不得自行放宽。生产模式全部严格；样板模式（--fixture）只放宽 fixture.relax 所列下限项。首版奖励只用确定值（无奖励表、无 random_bonus、奖励物品无 components）。required_*、forbidden ids 为 P5 预填，E2b 用注册表快照逐个核对。",
+  "quest_dir": "pack/config/ftbquests/quests",
+  "registry_snapshot": "tools/reports/stage5/registry-snapshot.json",
+  "report": "tools/reports/stage5/verify-quests.json",
+  "fixture": {
+    "_说明": "只给 tools/quests/template、tools/quests/probe 和验收负例副本用，须显式 --root。root 解析后在 pack/ 内、或与 --final 同用 → 退出 2。只放宽 relax 所列四项（各系点数由“恰好等于”改为“不超过”），上限、结构、重复、禁发、中文照常。报告单独写，不得作为章节、E10、E11、D6 的证据。",
+    "relax": ["chapter_quest_min", "chapter_skill_points_exact", "chapter_required_nodes", "final_all_chapters"],
+    "forbidden_root_prefixes": ["pack"],
+    "production_bans_ids_from": ["tools/quests/template", "tools/quests/probe"],
+    "report": "tools/reports/stage5/verify-quests-fixture.json",
+    "builtin_registry": "仅样板模式与 --self-test 可用 --registry builtin；生产模式必须用真实快照"
+  },
+  "file": {
+    "version": 13,
+    "fallback_locale": "zh_cn",
+    "drop_loot_crates": false,
+    "emergency_items": [],
+    "allowed_dirs": ["chapters", "lang"],
+    "allowed_lang_files": ["zh_cn.snbt"],
+    "empty_chapter_groups_file": "chapter_groups.snbt",
+    "order_index": "按 chapters 的 order 排序后，对当前存在的章节从0连续编号（FTB原生保存格式）",
+    "id_range": "0000000000000002..7FFFFFFFFFFFFFFF（Long.parseLong，不含保留0/1）"
+  },
+  "chapters": [
+    {"order": 0, "filename": "pioneer", "title": "拓荒", "card": "E3", "quests": [12, 18], "copper_max": 120,
+     "skill_points": {"farming": 1, "mining": 1},
+     "required_task_items": ["minecraft:clock", "lightmanscurrency:coin_copper"], "required_kill_entities": []},
+    {"order": 1, "filename": "farmstead", "title": "田园", "card": "E4", "quests": [15, 22], "copper_max": 150,
+     "skill_points": {"farming": 2},
+     "required_task_items": ["culturaldelights:corn_kernels"], "required_kill_entities": []},
+    {"order": 2, "filename": "ranch_harbor", "title": "牧场与渔港", "card": "E5", "quests": [15, 22], "copper_max": 150,
+     "skill_points": {"fishing": 2, "husbandry": 2},
+     "required_task_items": ["kubejs:sealed_component"], "required_kill_entities": []},
+    {"order": 3, "filename": "gears", "title": "齿轮时代", "card": "E6", "quests": [20, 28], "copper_max": 180,
+     "skill_points": {"engineering": 2, "mining": 1},
+     "required_task_items": ["create:andesite_alloy", "create:precision_mechanism", "immersive_aircraft:engine"], "required_kill_entities": []},
+    {"order": 4, "filename": "adventurers", "title": "冒险者公会", "card": "E7", "quests": [18, 26], "copper_max": 180,
+     "skill_points": {"combat": 2, "mining": 1},
+     "required_task_items": ["cataclysm:burning_ashes"], "required_kill_entities": ["twilightforest:naga"]},
+    {"order": 5, "filename": "arcana", "title": "奥术", "card": "E8", "quests": [15, 22], "copper_max": 180,
+     "skill_points": {"combat": 1, "fishing": 1},
+     "required_task_items": ["ars_nouveau:source_gem", "irons_spellbooks:netherite_spell_book", "kubejs:resonant_mechanism"], "required_kill_entities": []},
+    {"order": 6, "filename": "endgame", "title": "终局", "card": "E9", "quests": [15, 22], "copper_max": 240,
+     "skill_points": {"engineering": 1, "husbandry": 1},
+     "required_task_items": ["mekanism:ultimate_control_circuit"], "required_kill_entities": []},
+    {"order": 7, "filename": "weekly_bounty", "title": "每周悬赏", "card": "E10", "quests": [3, 5], "copper_max": 60,
+     "repeatable": true, "repeat_cooldown": 604800, "copper_max_is_weekly": true, "depends_only_on": ["pioneer"],
+     "skill_points": {},
+     "required_task_items": [], "required_kill_entities": []}
+  ],
+  "budget": {
+    "book_copper_max": 1200,
+    "quest_copper_max": 60,
+    "coins": {
+      "lightmanscurrency:coin_copper": 1,
+      "lightmanscurrency:coin_iron": 10,
+      "lightmanscurrency:coin_gold": 100
+    }
+  },
+  "skills": {
+    "categories": ["combat", "mining", "farming", "fishing", "husbandry", "engineering"],
+    "book_per_category": [2, 4],
+    "max_per_quest": 1,
+    "command_regex": "^puffish_skills points add @s liandong:(combat|mining|farming|fishing|husbandry|engineering) 1 liandong:quest$",
+    "permission_level": 2,
+    "silent": true
+  },
+  "rewards": {
+    "allowed_types": ["item", "command", "xp", "xp_levels"],
+    "reward_tables_allowed": false,
+    "item_random_bonus_max": 0,
+    "item_components_allowed": false,
+    "xp_levels_max": 5,
+    "xp_max": 300,
+    "team_reward": {"one_time": false, "repeatable": true},
+    "checkmark_only_quest_no_copper_or_points": true
+  },
+  "tasks": {
+    "allowed_types": ["item", "kill", "advancement", "dimension", "biome", "structure", "location", "observation", "checkmark", "fluid", "stat", "xp", "interaction"],
+    "item_count_max": 1024,
+    "consume_items": {"one_time": false, "repeatable": true}
+  },
+  "forbidden_reward_items": {
+    "from_economy_config": "pack/kubejs/config/liandong_economy.json",
+    "from_economy_fields": ["orders.*.item", "goods.*.item"],
+    "ids": [
+      "lightmanscurrency:coin_emerald", "lightmanscurrency:coin_diamond", "lightmanscurrency:coin_netherite",
+      "lightmanscurrency:coinmint",
+      "minecraft:command_block", "minecraft:chain_command_block", "minecraft:repeating_command_block", "minecraft:command_block_minecart",
+      "minecraft:structure_block", "minecraft:structure_void", "minecraft:jigsaw", "minecraft:barrier", "minecraft:debug_stick",
+      "minecraft:light", "minecraft:spawner", "minecraft:trial_spawner", "minecraft:vault", "minecraft:knowledge_book",
+      "minecraft:bedrock", "minecraft:end_portal_frame", "minecraft:reinforced_deepslate"
+    ],
+    "patterns": ["creative", "_spawn_egg$", "spawner", "debug", "^lightmanscurrency:coin(pile|block)_"],
+    "limited_in_book": {"kubejs:resonant_mechanism": 1}
+  },
+  "forbidden_text": ["test", "debug", "probe", "example", "todo", "fixme", "测试", "探针", "临时", "示例"]
+}

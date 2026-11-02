@@ -1,0 +1,273 @@
+{
+  "parent": "liandong:journey/explore/structure/village",
+  "display": {
+    "icon": {
+      "id": "minecraft:map"
+    },
+    "title": "首达矿井",
+    "description": "一次性 +38 角色经验 · 探索。到达任一所列结构变体即完成，不要求战斗通关。",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "visit_0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "minecraft:mineshaft"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_1": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "minecraft:mineshaft_mesa"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_2": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "bettermineshafts:mineshaft_oak"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_3": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "bettermineshafts:mineshaft_acacia"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_4": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "bettermineshafts:mineshaft_spruce"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_5": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "bettermineshafts:mineshaft_desert"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_6": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "bettermineshafts:mineshaft_dripstone"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_7": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "bettermineshafts:mineshaft_ice"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_8": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "bettermineshafts:mineshaft_jungle"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_9": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "bettermineshafts:mineshaft_lush"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_10": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "bettermineshafts:mineshaft_mesa"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_11": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "bettermineshafts:mineshaft_mushroom"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_12": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "bettermineshafts:mineshaft_overgrown"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_13": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "bettermineshafts:mineshaft_red_desert"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_14": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "bettermineshafts:mineshaft_spruce_snowy"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "visit_0",
+      "visit_1",
+      "visit_2",
+      "visit_3",
+      "visit_4",
+      "visit_5",
+      "visit_6",
+      "visit_7",
+      "visit_8",
+      "visit_9",
+      "visit_10",
+      "visit_11",
+      "visit_12",
+      "visit_13",
+      "visit_14"
+    ]
+  ]
+}

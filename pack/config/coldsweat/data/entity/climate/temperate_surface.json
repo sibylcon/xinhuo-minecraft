@@ -1,0 +1,32 @@
+{
+  "entity": {
+    "entities": [
+      "minecraft:player"
+    ],
+    "location": {
+      "dimension": "minecraft:overworld",
+      "biome": {
+        "require": [
+          "minecraft:plains",
+          "minecraft:sunflower_plains",
+          "minecraft:forest",
+          "minecraft:flower_forest",
+          "minecraft:birch_forest",
+          "minecraft:old_growth_birch_forest",
+          "minecraft:meadow",
+          "minecraft:cherry_grove",
+          "minecraft:dark_forest",
+          "minecraft:taiga",
+          "minecraft:old_growth_pine_taiga",
+          "minecraft:old_growth_spruce_taiga"
+        ]
+      },
+      "y": {
+        "min": 0
+      }
+    }
+  },
+  "min_temp_offset": 0,
+  "max_temp_offset": 0,
+  "rate": 0
+}

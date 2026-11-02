@@ -1,0 +1,126 @@
+// 自然升级：Pufferfish 负责经验，配置决定属性、铜币与本行丰收。
+var LDSkills = (() => {
+  var API = Java.loadClass('net.puffish.skillsmod.api.SkillsAPI');
+  var RL = Java.loadClass('net.minecraft.resources.ResourceLocation');
+  var Reg = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries');
+  var Modifier = Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier');
+  var Op = Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation');
+  var Collections = Java.loadClass('java.util.Collections');
+  var FakePlayer = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayer');
+  var cfg = JsonIO.read('kubejs/config/liandong_skills.json');
+  var CATS = ['combat', 'mining', 'farming', 'fishing', 'husbandry', 'engineering', 'arcane'];
+  function category(cat) { return API.getCategory(RL.parse('liandong:' + cat)).get(); }
+  function experience(cat) { return category(cat).getExperience().get(); }
+  function level(p, cat) { return experience(cat).getLevel(p); }
+  function info(p, cat) {
+    var xp = experience(cat), lv = xp.getLevel(p), c = cfg.cats[cat];
+    return {name: c.name, how: c.how, level: lv, cur: xp.getCurrent(p), need: xp.getRequired(p, lv), max: lv >= 20};
+  }
+  function bonus(cat, lv) {
+    var c = cfg.cats[cat], out = [];
+    c.per_level.forEach(b => out.push({label: b.label, value: b.amount * lv, pct: !!b.pct}));
+    c.per_five.forEach(b => out.push({label: b.label, value: b.amount * Math.floor(lv / 5), pct: !!b.pct}));
+    if (c.bounty) out.push({label: '丰收', value: c.bounty.chance * lv, pct: true});
+    return out;
+  }
+  function fmt(b) {
+    var n = Math.round(b.value * (b.pct ? 100 : 1) * 10) / 10;
+    return b.label + ' +' + n + (b.pct ? '%' : '');
+  }
+  function rewards(cat, oldLv, newLv) {
+    var before = bonus(cat, oldLv);
+    return bonus(cat, newLv).map((b, i) => ({label: b.label, value: b.value - before[i].value, pct: b.pct}))
+      .filter(b => b.value > 0).map(fmt);
+  }
+  function copper(oldLv, newLv) { return (newLv * (newLv + 1) - oldLv * (oldLv + 1)) / 2 * cfg.coins_per_level; }
+  function nextText(cat, lv) {
+    if (lv >= 20) return '已满级';
+    return rewards(cat, lv, lv + 1).concat(['+' + copper(lv, lv + 1) + ' 铜']).join(' · ');
+  }
+  function apply(p) {
+    CATS.forEach(cat => {
+      var lv = level(p, cat), c = cfg.cats[cat];
+      function write(rows, count, prefix) {
+        // JsonIO 列表的 Java forEach 只有值；先转原生数组，保证修饰 ID 索引稳定。
+        var indexed = [];
+        rows.forEach(b => indexed.push(b));
+        indexed.forEach((b, i) => {
+          var h = Reg.ATTRIBUTE.getHolder(RL.parse(b.attr));
+          if (!h.isPresent()) return;
+          var inst = p.getAttribute(h.get());
+          if (!inst) return;
+          var id = RL.parse('liandong:skill_' + cat + '_' + prefix + i), amount = b.amount * count;
+          if (amount === 0) inst['removeModifier(net.minecraft.resources.ResourceLocation)'](id);
+          else inst.addOrReplacePermanentModifier(new Modifier(id, amount,
+            b.op === 'add_value' ? Op.ADD_VALUE : b.op === 'add_multiplied_total' ? Op.ADD_MULTIPLIED_TOTAL : Op.ADD_MULTIPLIED_BASE));
+        });
+      }
+      write(c.per_level, lv, 'l');
+      write(c.per_five, Math.floor(lv / 5), 'f');
+    });
+    if (p.getHealth() > p.getMaxHealth()) p.setHealth(p.getMaxHealth());
+  }
+  // 背包满时记住待发铜币，整理后由现有反馈扫描重试，避免升级回调中断。
+  function payPending(p) {
+    var n = Number(p.persistentData.getLong('liandong_skill_copper'));
+    if (n <= 0) return true;
+    var a = LDShop.snapshot(p);
+    try { LDShop.money(a, n); }
+    catch (err) {
+      if (String(err.message || err).indexOf('主背包空间不足') >= 0) return false;
+      throw err;
+    }
+    LDShop.apply(p, a);
+    p.persistentData.putLong('liandong_skill_copper', 0);
+    return true;
+  }
+  function onLevel(p, cat, oldLv, newLv) {
+    apply(p);
+    var n = copper(oldLv, newLv);
+    p.persistentData.putLong('liandong_skill_copper', Number(p.persistentData.getLong('liandong_skill_copper')) + n);
+    var paid = payPending(p);
+    if (typeof LDLevel !== 'undefined') LDLevel.refresh(p);
+    return rewards(cat, oldLv, newLv).concat(['+' + n + ' 铜' + (paid ? '' : '（整理背包后发放）')]).join(' · ');
+  }
+  function migrate(p) {
+    if (p.persistentData.getBoolean('liandong_skills_v1')) return;
+    CATS.forEach(cat => {
+      var c = category(cat);
+      if (c.getSpentPoints(p) > 0) c.resetSkills(p);
+      c.setPointsSilently(p, RL.parse('liandong:practice'), 0);
+      c.setPointsSilently(p, RL.parse('liandong:study'), 0);
+    });
+    p.persistentData.putBoolean('liandong_skills_v1', true);
+  }
+  function orderXp(p, cat) {
+    var xp = experience(cat), lv = xp.getLevel(p);
+    if (lv >= 20) return 0;
+    var n = Math.max(cfg.order_xp_min, Math.floor(xp.getRequired(p, lv) * cfg.order_xp_ratio));
+    xp.addTotal(p, n);
+    return n;
+  }
+  function harvest(e) {
+    var p = e.player;
+    if (!p || p.isCreative() || p instanceof FakePlayer) return;
+    var cat = null;
+    if (e.block.hasTag('c:ores')) {
+      var keys = p.mainHandItem.getEnchantments().keySet().iterator();
+      while (keys.hasNext()) if (String(keys.next().getRegisteredName()) === 'minecraft:silk_touch') return;
+      cat = 'mining';
+    } else if (e.block.hasTag('minecraft:crops') || e.block.id === 'minecraft:nether_wart' || e.block.id === 'minecraft:cocoa') {
+      var st = e.block.blockState, prop = st.getBlock().getStateDefinition().getProperty('age');
+      if (!prop || Number(st.getValue(prop)) !== Number(Collections.max(prop.getPossibleValues()))) return;
+      cat = 'farming';
+    }
+    if (!cat || Math.random() >= cfg.cats[cat].bounty.chance * level(p, cat)) return;
+    e.block.getDrops(p, p.mainHandItem).forEach(stack => e.block.popItem(stack.copy()));
+    p.server.runCommandSilent('playsound minecraft:entity.experience_orb.pickup player ' + p.username + ' ' + p.x + ' ' + p.y + ' ' + p.z + ' 0.5 1.4');
+    p.setStatusMessage(Text.green('丰收！'));
+    console.info('[技能] 丰收 ' + cat);
+  }
+  return {cfg: cfg, CATS: CATS, experience: experience, level: level, info: info, bonus: bonus, fmt: fmt, nextText: nextText,
+    apply: apply, onLevel: onLevel, migrate: migrate, orderXp: orderXp, harvest: harvest, payPending: payPending};
+})();
+PlayerEvents.loggedIn(e => { LDSkills.migrate(e.player); LDSkills.apply(e.player); });
+PlayerEvents.respawned(e => LDSkills.apply(e.player));
+BlockEvents.broken(e => LDSkills.harvest(e));

@@ -1,0 +1,63 @@
+{
+  "version": 2,
+  "ready": false,
+  "说明": "已按05/06现存机器及顶端装备需求映射；未命中不按模组首见阶升级。G2/G5最终锁表、AE2组件原生抽查及发布停服快照未完成，禁止应用。",
+  "players": {
+    "6f4bb992-ccf1-4493-a220-91343ce39d6a": {
+      "old_level": 11,
+      "stage_floor": 4,
+      "dir_floor": {
+        "combat": 0,
+        "magic": 0,
+        "engineering": 0,
+        "agriculture": 0,
+        "exploration": 0
+      }
+    },
+    "885a9981-8d40-4273-ba0f-cf9da97fc54b": {
+      "old_level": 2,
+      "stage_floor": 0,
+      "dir_floor": {
+        "combat": 0,
+        "magic": 0,
+        "engineering": 0,
+        "agriculture": 0,
+        "exploration": 0
+      }
+    },
+    "981e103f-c063-4861-a3fa-9cd10a55b4a0": {
+      "old_level": 7,
+      "stage_floor": 0,
+      "dir_floor": {
+        "combat": 0,
+        "magic": 0,
+        "engineering": 0,
+        "agriculture": 0,
+        "exploration": 0
+      }
+    },
+    "bf8d35e7-7736-40cc-9a19-ce5987980bae": {
+      "old_level": 13,
+      "stage_floor": 4,
+      "dir_floor": {
+        "combat": 0,
+        "magic": 0,
+        "engineering": 0,
+        "agriculture": 0,
+        "exploration": 0
+      }
+    },
+    "c9f238d9-63ac-4125-9cf5-d2182d17c4cc": {
+      "old_level": 6,
+      "stage_floor": 0,
+      "dir_floor": {
+        "combat": 0,
+        "magic": 0,
+        "engineering": 0,
+        "agriculture": 0,
+        "exploration": 0
+      }
+    }
+  },
+  "scan_time": "2026-11-01T11:27:45.414606+08:00"
+}

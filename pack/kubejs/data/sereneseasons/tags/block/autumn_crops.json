@@ -1,0 +1,22 @@
+{
+  "replace": false,
+  "values": [
+    "culturaldelights:avocado_leaves",
+    "culturaldelights:avocado_sapling",
+    "culturaldelights:corn",
+    "culturaldelights:eggplants",
+    "culturaldelights:fruiting_avocado_leaves",
+    "herbalbrews:coffee_plant",
+    "herbalbrews:rooibos_plant",
+    "herbalbrews:tea_plant",
+    "herbalbrews:yerba_mate_plant",
+    "vinery:jungle_grape_bush_red",
+    "vinery:jungle_grape_bush_white",
+    "vinery:red_grape_bush",
+    "vinery:savanna_grape_bush_red",
+    "vinery:savanna_grape_bush_white",
+    "vinery:taiga_grape_bush_red",
+    "vinery:taiga_grape_bush_white",
+    "vinery:white_grape_bush"
+  ]
+}

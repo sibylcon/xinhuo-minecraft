@@ -1,0 +1,15 @@
+{
+  "effect.relics.immortality": "不朽",
+  "tooltip.relics.holy_locket.ability.ascension": "升华",
+  "tooltip.relics.holy_locket.ability.ascension.description": "击杀目标后，佩戴者获得可叠加的临时不朽效果，持续 %2$s 秒，最多叠加至 %1$s 秒。",
+  "tooltip.relics.holy_locket.ability.faith": "信仰",
+  "tooltip.relics.holy_locket.ability.faith.description": "具有 2 种可切换模式：神圣与亵渎。在红色的神圣模式下，从 %3$s 格半径内可见的实体身上偷取其治疗量的 %1$s%%，并转移给佩戴者。在蓝色的亵渎模式下，对同一半径内所有可见实体造成相当于佩戴者所受治疗量 %2$s%% 的伤害。",
+  "tooltip.relics.holy_locket.ability.penitence": "忏悔",
+  "tooltip.relics.holy_locket.ability.penitence.description": "点燃不死生物敌人 10 秒，并使其受到的伤害提高 %1$s%%。",
+  "tooltip.relics.holy_locket.leveling_source.ascension.description": "每次发动 %2$s 技能获得 +%1$s 经验值。",
+  "tooltip.relics.holy_locket.leveling_source.ascension.title": "升华",
+  "tooltip.relics.holy_locket.leveling_source.faith.description": "每次发动 %2$s 技能获得 +%1$s 经验值。",
+  "tooltip.relics.holy_locket.leveling_source.faith.title": "信仰",
+  "tooltip.relics.holy_locket.leveling_source.penitence.description": "对尚未着火的不死生物敌人每次发动 %2$s 技能，获得 +%1$s 经验值。",
+  "tooltip.relics.holy_locket.leveling_source.penitence.title": "忏悔"
+}
