@@ -2033,6 +2033,7 @@
     "liandong.gates.clear_boss_frostmaw.desc": "击败首领门·霜颚的全部敌人，领到通关奖励。"
   },
   "curios": {
-    "curios.identifier.epoch_relic": "纪元遗物"
+    "curios.identifier.epoch_relic": "纪元遗物",
+    "curios.modifiers.epoch_relic": "佩戴纪元遗物时："
   }
 }

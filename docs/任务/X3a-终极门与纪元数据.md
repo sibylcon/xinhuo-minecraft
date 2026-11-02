@@ -53,7 +53,7 @@
 - 两文件 python json 解析合法；`datacheck.py` 仍由调度器在主机跑；世界内门三连战、遗物装备效果未测（交发布卡冒烟）。
 
 ### 第 4 轮（11-02，Command Code，复核退回修复）
-- 复核发现 `zh_cn.json` 缺 `"curios.identifier.epoch_relic"`：已补 `"纪元遗物"`（追加在物品说明键后，未动既有键）。复核方已核过 Curios jar：遗物属性提示标题直接翻译该键，缺失显示原始键；本轮不再重复 jar 自查。
+- 复核发现缺少 Curios 键：已补 `"curios.identifier.epoch_relic": "纪元遗物"`，用于 Curios 界面的槽位名；Curios 遗物属性提示标题使用 `"curios.modifiers.epoch_relic"`，两者用途不同。本轮随后补齐属性提示标题翻译，避免显示原始键。
 - zh_cn.json python json 解析合法；仅改此一个文件。`datacheck.py` 由调度器在主机跑；世界内门三连战、遗物装备效果未测（交发布卡冒烟）。
 
 ### 第 5 轮（11-02，Codex，修复校验退回）
