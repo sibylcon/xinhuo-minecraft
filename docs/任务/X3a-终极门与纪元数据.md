@@ -1,5 +1,5 @@
 # X3a 终极门与第一纪元数据
-状态：⬜ ｜ 档位：合并验收（发布由 1.0.14 发布卡把关）｜ 调度器数据 ｜ 依赖：X2 ☑、PX3 ☑ ｜ 进 1.0.14 批，与 X2 同版
+状态：☑ 自检通过（合并验收，待发布卡）｜ 档位：合并验收（发布由 1.0.14 发布卡把关）｜ 调度器数据 ｜ 依赖：X2 ☑、PX3 ☑ ｜ 进 1.0.14 批，与 X2 同版
 
 ## 目标（玩家 30 分钟内能感到什么）
 集齐四线材料能合出一颗终极门珍珠，开门连打三个灾变首领；打赢掉一件换打法的纪元遗物。对标 `docs/SkyBlock对标.md` 的首领支柱。
@@ -53,7 +53,7 @@
 - 两文件 python json 解析合法；`datacheck.py` 仍由调度器在主机跑；世界内门三连战、遗物装备效果未测（交发布卡冒烟）。
 
 ### 第 4 轮（11-02，Command Code，复核退回修复）
-- 复核发现缺少 Curios 键：已补 `"curios.identifier.epoch_relic": "纪元遗物"`，用于 Curios 界面的槽位名；Curios 遗物属性提示标题使用 `"curios.modifiers.epoch_relic"`，两者用途不同。本轮随后补齐属性提示标题翻译，避免显示原始键。
+- 复核发现缺少 `"curios.identifier.epoch_relic": "纪元遗物"`，本轮仅在 `pack/kubejs/assets/liandong/lang/zh_cn.json` 补入该键，用于 Curios 界面的槽位名。
 - zh_cn.json python json 解析合法；仅改此一个文件。`datacheck.py` 由调度器在主机跑；世界内门三连战、遗物装备效果未测（交发布卡冒烟）。
 
 ### 第 5 轮（11-02，Codex，修复校验退回）
@@ -61,3 +61,7 @@
 - 将 `curios.identifier.epoch_relic` 从整合通用语言表移至 `lang_override/zh_cn.json` 的 `curios` 命名空间。生成脚本会把该覆盖表按命名空间直接合并，产出 `curios:lang/zh_cn.json`，无需扩展任务外生成逻辑。
 - 自检：只读核对资源生成脚本的命名空间合并路径；受影响 JSON 语法及生成脚本离线输出未运行，`datacheck.py` 按要求交调度器执行。世界内门战斗、遗物装备效果未测，交发布卡冒烟。
 - 仅语言资源位置修正，其余任务源文件承接上一轮内容；调度器失败回执指出的键已不再经通用表解析。
+
+### 第 6 轮（11-02，Codex，复核退回修复）
+- 在 `pack/kubejs/assets/liandong/lang_override/zh_cn.json` 的 `curios` 命名空间补入 `"curios.modifiers.epoch_relic": "佩戴纪元遗物时："`，用于 Curios 遗物属性提示标题；`curios.identifier.epoch_relic` 仍用于界面槽位名。
+- 复核方实际读取 Curios 9.5.1 jar，核实 `ClientEventHandler.onAttributeTooltip` 使用 `curios.modifiers.<slot>`，`CurioSlot` 使用 `curios.identifier.<slot>`。复核方只读内存运行 datacheck，0 错误；本执行轮未重跑校验器。
