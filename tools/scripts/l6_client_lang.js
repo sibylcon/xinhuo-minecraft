@@ -4,6 +4,8 @@ ClientEvents.tick(event => {
   if (l6Done || ++l6Ticks < 160) return;
   try {
     var Language = Java.loadClass('net.minecraft.locale.Language');
+    var Pattern = Java.loadClass('java.util.regex.Pattern');
+    var formatPattern = Pattern.compile('%(\\d+\\$)?[\\d.]*[df]');
     var ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation');
     var manifest = JsonIO.read('kubejs/l6-probe-manifest.json');
     var manager = event.client.getResourceManager();
@@ -27,8 +29,10 @@ ClientEvents.tick(event => {
       });
       var sources = {};
       namespaces.forEach(ns => sources[ns] = resourcesFor(ns));
-      var row = {key: String(item.key), expected: String(item.expected), actual: actual,
-        passed: actual === String(item.expected), kind: String(item.kind), sourcePackId: sources};
+      var rawExpected = String(item.expected);
+      var normalizedExpected = String(formatPattern.matcher(rawExpected).replaceAll('%$1s'));
+      var row = {key: String(item.key), rawExpected: rawExpected, normalizedExpected: normalizedExpected, actual: actual,
+        passed: actual === normalizedExpected, kind: String(item.kind), sourcePackId: sources};
       checks.push(row);
       if (!row.passed) failed.push(row.key);
     });

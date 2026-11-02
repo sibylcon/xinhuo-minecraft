@@ -4,6 +4,8 @@ import hashlib
 import json
 from pathlib import Path
 import random
+import re
+import sys
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -16,6 +18,51 @@ def read(path):
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def normalize(value):
+    # Java Pattern's default \d matches ASCII digits, not all Unicode digits.
+    return re.sub(r'%([0-9]+\$)?[0-9.]*[df]',
+                  lambda m: '%' + (m.group(1) or '') + 's', value)
+
+
+def supplement():
+    manifest = read(OUT / 'l6-probe-manifest.json')
+    path = OUT / 'l6-client-lang.json'
+    report = read(path)
+    assert report['language'] == 'zh_cn'
+    assert len(report['checks']) == len(manifest['checks']) == 136
+    assert [c['key'] for c in report['checks']] == [c['key'] for c in manifest['checks']]
+    rows = []
+    for result, planned in zip(report['checks'], manifest['checks']):
+        raw = planned['expected']
+        assert result['expected'] == raw
+        assert result['passed'] == (result['actual'] == raw)
+        assert all(result['sourcePackId'].values())
+        normalized = normalize(raw)
+        rows.append(dict(key=result['key'], rawExpected=raw, normalizedExpected=normalized,
+                         actual=result['actual'], passed=result['actual'] == normalized))
+    assert report['failed'] == [c['key'] for c in report['checks'] if not c['passed']]
+    assert len(report['failed']) == 1
+    assert normalize('普通中文') == '普通中文'
+    assert normalize('%d %f %1$d %2$8.2f') == '%s %s %1$s %2$s'
+    assert normalize('中文%d') != '中丈%s'
+    assert normalize('%1$d') != '%2$s'
+    assert normalize('%d') != '%f'
+    failed = [r['key'] for r in rows if not r['passed']]
+    output = dict(source=str(path.relative_to(ROOT)), source_sha256=digest(path),
+                  raw_passed=135, total=len(rows), normalized_passed=len(rows)-len(failed),
+                  normalized_failed=failed, checks=rows)
+    destination = ROOT / 'tools/reports/ai/F3/f3-补充报告.json'
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(json.dumps(output, ensure_ascii=False, indent=2) + '\n')
+    print(json.dumps({k: v for k, v in output.items() if k != 'checks'}, ensure_ascii=False, indent=2))
+    assert not failed
+
+
+if '--supplement' in sys.argv:
+    supplement()
+    sys.exit(0)
 
 
 manifest = read(OUT / 'l6-probe-manifest.json')
@@ -67,8 +114,13 @@ if report_path.exists():
     assert [c['key'] for c in report['checks']] == [c['key'] for c in manifest['checks']]
     assert report['language'] == 'zh_cn'
     for result, planned in zip(report['checks'], manifest['checks']):
-        assert result['expected'] == planned['expected']
-        assert result['passed'] == (result['actual'] == planned['expected'])
+        raw = result.get('rawExpected', result.get('expected'))
+        assert raw == planned['expected']
+        if 'normalizedExpected' in result:
+            assert result['normalizedExpected'] == normalize(raw)
+            assert result['passed'] == (result['actual'] == normalize(raw))
+        else:
+            assert result['passed'] == (result['actual'] == raw)
         assert all(result['sourcePackId'].values()), result['key']
     assert report['failed'] == [c['key'] for c in report['checks'] if not c['passed']]
     summary.update(graphical_report='present', failed=report['failed'])
