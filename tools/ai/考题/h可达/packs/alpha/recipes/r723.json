@@ -1,0 +1,31 @@
+{
+ "machine": "hand",
+ "inputs": [
+  {
+   "tag": "#g20",
+   "count": 1
+  },
+  {
+   "item": "m:i366",
+   "count": 3
+  },
+  {
+   "item": "m:i386",
+   "count": 3
+  }
+ ],
+ "outputs": [
+  {
+   "item": "m:i416",
+   "count": 2,
+   "chance": 0.25
+  }
+ ],
+ "energy": 0,
+ "catalysts": [
+  {
+   "item": "m:i306",
+   "count": 1
+  }
+ ]
+}

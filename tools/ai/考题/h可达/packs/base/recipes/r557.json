@@ -1,0 +1,28 @@
+{
+ "machine": "m:mach4",
+ "inputs": [
+  {
+   "item": "m:i288",
+   "count": 3
+  },
+  {
+   "item": "m:i298",
+   "count": 2
+  }
+ ],
+ "outputs": [
+  {
+   "item": "m:i329",
+   "count": 3,
+   "chance": 0.25
+  }
+ ],
+ "energy": 40,
+ "catalysts": [
+  {
+   "item": "m:i038",
+   "count": 1
+  }
+ ],
+ "min_stage": 0
+}

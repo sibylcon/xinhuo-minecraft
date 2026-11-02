@@ -1,0 +1,18 @@
+{
+ "machine": "m:mach5",
+ "inputs": [
+  {
+   "item": "m:i386",
+   "count": 2
+  }
+ ],
+ "outputs": [
+  {
+   "item": "m:i403",
+   "count": 3,
+   "chance": 0.25
+  }
+ ],
+ "energy": 40,
+ "min_stage": 0
+}

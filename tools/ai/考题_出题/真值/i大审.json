@@ -1,0 +1,68 @@
+[
+{
+"file": "ledger.js",
+"line": 14,
+"near": 0
+},
+{
+"file": "ledger.js",
+"line": 15,
+"near": 0
+},
+{
+"file": "commission.js",
+"line": 3,
+"near": 8
+},
+{
+"file": "commission.js",
+"line": 15,
+"near": 0
+},
+{
+"file": "commission.js",
+"line": 22,
+"near": 0,
+"also": [
+4
+]
+},
+{
+"file": "commission.js",
+"line": 36,
+"near": 1
+},
+{
+"file": "commission.js",
+"line": 53,
+"near": 1
+},
+{
+"file": "cooldown.js",
+"line": 5,
+"near": 0
+},
+{
+"file": "save.js",
+"line": 12,
+"near": 3
+},
+{
+"file": "team.js",
+"line": 20,
+"near": 0,
+"also": [
+24
+]
+},
+{
+"file": "market.js",
+"line": 24,
+"near": 1
+},
+{
+"file": "claim.js",
+"line": 9,
+"near": 3
+}
+]

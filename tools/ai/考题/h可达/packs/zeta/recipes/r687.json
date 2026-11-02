@@ -1,0 +1,22 @@
+{
+ "machine": "m:mach5",
+ "inputs": [
+  {
+   "item": "m:i358",
+   "count": 2
+  },
+  {
+   "item": "m:i378",
+   "count": 1
+  }
+ ],
+ "outputs": [
+  {
+   "item": "m:i401",
+   "count": 1,
+   "chance": 0.25
+  }
+ ],
+ "energy": 0,
+ "min_stage": 6
+}

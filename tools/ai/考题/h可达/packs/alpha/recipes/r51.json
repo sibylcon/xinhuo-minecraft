@@ -1,0 +1,28 @@
+{
+ "machine": "hand",
+ "inputs": [
+  {
+   "item": "m:i031",
+   "count": 4
+  },
+  {
+   "item": "m:i010",
+   "count": 4
+  }
+ ],
+ "outputs": [
+  {
+   "item": "m:i034",
+   "count": 2,
+   "chance": 1
+  }
+ ],
+ "energy": 40,
+ "min_stage": 0,
+ "catalysts": [
+  {
+   "item": "m:i027",
+   "count": 1
+  }
+ ]
+}

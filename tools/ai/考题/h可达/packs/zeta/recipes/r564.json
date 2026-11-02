@@ -1,0 +1,32 @@
+{
+ "machine": "m:mach1",
+ "inputs": [
+  {
+   "tag": "#g10",
+   "count": 1
+  },
+  {
+   "item": "m:i276",
+   "count": 3
+  },
+  {
+   "item": "m:i316",
+   "count": 2
+  }
+ ],
+ "outputs": [
+  {
+   "item": "m:i332",
+   "count": 3,
+   "chance": 1
+  }
+ ],
+ "energy": 10,
+ "min_stage": 5,
+ "catalysts": [
+  {
+   "item": "m:i339",
+   "count": 1
+  }
+ ]
+}

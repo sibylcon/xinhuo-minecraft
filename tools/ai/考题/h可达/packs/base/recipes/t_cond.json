@@ -1,0 +1,35 @@
+{
+ "machine": "hand",
+ "inputs": [
+  {
+   "item": "t:a1",
+   "count": 1
+  }
+ ],
+ "outputs": [
+  {
+   "item": "t:g2",
+   "count": 1,
+   "chance": 1
+  }
+ ],
+ "energy": 25,
+ "conditions": [
+  {
+   "type": "or",
+   "values": [
+    {
+     "type": "mod_loaded",
+     "mod": "nope"
+    },
+    {
+     "type": "not",
+     "value": {
+      "type": "mod_loaded",
+      "mod": "nope2"
+     }
+    }
+   ]
+  }
+ ]
+}

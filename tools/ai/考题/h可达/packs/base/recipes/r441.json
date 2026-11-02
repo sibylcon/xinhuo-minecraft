@@ -1,0 +1,31 @@
+{
+ "machine": "m:mach2",
+ "inputs": [
+  {
+   "item": "m:i219",
+   "count": 1
+  },
+  {
+   "item": "m:i221",
+   "count": 3
+  },
+  {
+   "item": "m:i229",
+   "count": 1
+  }
+ ],
+ "outputs": [
+  {
+   "item": "m:i268",
+   "count": 1,
+   "chance": 1
+  }
+ ],
+ "energy": 25,
+ "catalysts": [
+  {
+   "item": "m:i312",
+   "count": 1
+  }
+ ]
+}

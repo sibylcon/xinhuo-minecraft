@@ -552,6 +552,47 @@ def 主程不走便宜梯队():
     assert m.ladder({"role": "主程", "id": "x"}, cfg) == []
 
 
+@case
+def 每轮工作记录含执行和复核():
+    d = setup(["fake:w.sh:good"], ["fake:w.sh:good"])
+    go(d)
+    m = module(d)
+    rows = m.work_rows()
+    assert [(r["工作"], r["结果"]) for r in rows] == [("复核", "通过"), ("执行", "完成")], rows
+    clean(d)
+
+
+@case
+def 返工算执行败和复核漏放():
+    d = setup(["fake:w.sh:good"], ["fake:w.sh:good"])
+    go(d)
+    m = module(d)
+    assert m.cmd_defect("T1", "线上发现配方错") == 0
+    rows = m.evaluation()
+    done = next(r for r in rows if r["工种"] != "复核")
+    assert done["成"] == 0 and done["返工"] == 1, rows
+    check = next(r for r in rows if r["工种"] == "复核")
+    assert check["漏放"] == 1 and check["成"] == 0, rows
+    assert m.cmd_defect("没有这张", "x") == 2
+    clean(d)
+
+
+@case
+def 综合分考试只作起点():
+    d = setup(["fake:w.sh:good"], ["fake:w.sh:good"])
+    m = module(d)
+    assert m.blended(1.0, 0, 0) == 100 and m.blended(1.0, 0, 8) == 20 and m.blended(None, 3, 4) == 75
+    assert m.blended(None, 0, 0) is None
+    assert m.tier(90, 2) == "样本少" and m.tier(90, 3) == "主力" and m.tier(50, 3) == "少派"
+    m.MODEL_DOC.parent.mkdir(exist_ok=True)
+    m.MODEL_DOC.write_text("# 档案\n\n后文\n", "utf-8")
+    m.write_eval()
+    m.write_eval()
+    text = m.MODEL_DOC.read_text("utf-8")
+    assert text.count(m.EVAL_HEAD) == 1 and text.startswith("# 档案") and "后文" in text
+    clean(d)
+
+
 fails = 0
 for c in CASES:
     try:

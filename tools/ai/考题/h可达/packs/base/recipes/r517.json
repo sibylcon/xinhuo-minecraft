@@ -1,0 +1,25 @@
+{
+ "machine": "m:mach1",
+ "inputs": [
+  {
+   "tag": "#g13",
+   "count": 1
+  },
+  {
+   "item": "m:i300",
+   "count": 3
+  },
+  {
+   "item": "m:i254",
+   "count": 3
+  }
+ ],
+ "outputs": [
+  {
+   "item": "m:i309",
+   "count": 2,
+   "chance": 0.5
+  }
+ ],
+ "energy": 10
+}

@@ -8,7 +8,9 @@ python3 tools/ai/dispatch.py next            跑下一张可自动的任务
 python3 tools/ai/dispatch.py loop [并行数] [--watch]  前台连续跑；--watch 时没活也等到冷却结束再跑
 python3 tools/ai/dispatch.py run <id>        指定跑一张
 python3 tools/ai/dispatch.py learn           看学到了什么：各类卡各模型的战绩、不算模型账的原因；learn add 文字 记一条经验
-python3 tools/ai/dispatch.py judge <任务> <模型> <胜|败|不计> <原因>  Claude 改判战绩
+python3 tools/ai/dispatch.py judge <任务> <模型> <胜|败|不计|误退> <原因>  Claude 改判战绩；误退=复核员退回了没问题的改动
+python3 tools/ai/dispatch.py defect <任务> <原因>  合并后才发现这张卡有问题：执行模型记败，放行的复核员记漏放
+python3 tools/ai/dispatch.py eval            综合评判：考试＋实战，写进 docs/模型能力.md
 python3 tools/ai/dispatch.py retry <id> [提示]  把停下的任务放回队列，提示会交给执行模型；调度运行中也能用
 
 队列字段：verify 是完成后调度器在主机上跑的命令，起服场景写这里，执行模型不用自己跑；
@@ -247,7 +249,7 @@ def call(engine, prompt, tree, readonly, timeout, session=None):
         os.write(fd, sandbox_profile(tree, not readonly).encode())
         os.close(fd)
         args = ["sandbox-exec", "-f", sb, "node", CMD, "-p", prompt, "--model", model, "--effort", effort,
-                "--trust", "--skip-onboarding", "--no-auto-update", "--tools-all", "--max-turns", "80",
+                "--trust", "--skip-onboarding", "--no-auto-update", "--tools-all", "--max-turns", os.environ.get("CMD_MAX_TURNS", "80"),
                 "--output-format", "json", "--yolo"]  # -p 模式没有确认弹窗，不给会在第一个受限工具处提前收尾；写入范围由 sandbox-exec 限定
         env = clean_env()
     try:
@@ -428,10 +430,12 @@ def review(t, engine, tree, cfg, logdir, n, report):
     for rev in [revs] if isinstance(revs, str) else revs:
         if cooled(rev):
             continue
+        started = time.time()
         code, out, full = call(rev, review_prompt(t, diff, report), tree, True, cfg["timeout_minutes"] * 60)
         (logdir / f"{n}-复核.log").write_text(f"[{rev}]\n{full}", "utf-8")
         said = verdict(out)
         if said:
+            worked(t, rev, n, "复核", said, started, logdir / f"{n}-复核.log", cfg)
             return said == "通过", out
         if code and LIMIT_RE.search(full[-4000:]):
             hit_limit(rev, full, cfg)
@@ -671,8 +675,10 @@ def work_task(t, q):
                 t.update(current=engine.split(":")[1], phase="执行", round_started=time.time())
                 save_queue(q)
                 event(f"{t['id']} 第{n}轮开始：{engine.split(':')[1]}")
+                started = time.time()
                 kind, text = attempt(t, q, engine, n, feedback, cfg, logdir, ctx)
                 event(f"{t['id']} 第{n}轮结果：{KINDS.get(kind, kind)}")
+                worked(t, engine, n, "执行", KINDS.get(kind, kind), started, logdir / f"{n}-执行.log", cfg)
                 (logdir / f"{n}-问题.md").write_text(text, "utf-8") if kind != "done" and kind != "hold" else None
                 done = settle(t, q, kind, text)
                 if done is not None:
@@ -738,6 +744,22 @@ def tally(t, engine, rounds_used, result, cause, source="调度器", note=""):
     with MU:
         with open(AI / "战绩.jsonl", "a", encoding="utf-8") as f:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def worked(t, engine, n, job, result, started, log, cfg):
+    """每轮记一笔工作记录（报告目录不入库，这里长期留存）。tally 记一张卡的胜负，这里记这一轮花了多少。"""
+    model = engine.split(":")[1]
+    usage = tokens_of(log.read_text("utf-8", "replace")) if log.exists() else None
+    row = {"时间": now(), "任务": t["id"], "类型": card_kind(t), "工作": job, "模型": model, "轮": n, "结果": result,
+           "分钟": round((time.time() - started) / 60, 1), "用量": usage, "花费": cost_of(model, usage, cfg)}
+    with MU:
+        with open(AI / "工作记录.jsonl", "a", encoding="utf-8") as f:
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+
+
+def work_rows():
+    path = AI / "工作记录.jsonl"
+    return [json.loads(x) for x in path.read_text("utf-8").splitlines() if x.strip()] if path.exists() else []
 
 
 def ledger():
@@ -903,6 +925,7 @@ def cmd_loop(jobs, watch=False):
                 wake = wake or (next_wake(q) if watch else 0)
             if not running_:
                 if not wake:
+                    write_eval()
                     return 1 if failed else 0
                 time.sleep(min(30, max(1, wake - time.time())))
                 continue
@@ -1088,6 +1111,8 @@ def cmd_learn(a):
 
 def cmd_judge(tid, model, result, cause):
     """Claude 改判。自动归因可能判错，这里是最终说法。"""
+    if result == "误退":
+        return flag_review(tid, model, "退回", "误退", cause)
     last = next((r for r in reversed(ledger()) if r["任务"] == tid and model in r["模型"]), None)
     if not last or result not in ("胜", "败", "不计"):
         print("战绩里没有这一笔，或结果不是 胜/败/不计")
@@ -1095,6 +1120,152 @@ def cmd_judge(tid, model, result, cause):
     with open(AI / "战绩.jsonl", "a", encoding="utf-8") as f:
         f.write(json.dumps(dict(last, 时间=now(), 结果=result, 原因=cause, 来源="Claude", 说明="改判"), ensure_ascii=False) + "\n")
     print("已改判", tid, last["模型"], result, cause)
+    return 0
+
+
+def flag_review(tid, model, said, mark, cause):
+    """给复核员的某次结论盖章：放行后漏放，或退回了没问题的改动。"""
+    row = next((r for r in reversed(work_rows()) if r["工作"] == "复核" and r["任务"] == tid and r["结果"] == said and model in r["模型"]), None)
+    if not row:
+        print(f"工作记录里没有 {tid} 这次复核{said}")
+        return 2
+    with open(AI / "工作记录.jsonl", "a", encoding="utf-8") as f:
+        f.write(json.dumps(dict(row, 时间=now(), 工作="复核判定", 结果=mark, 用量=None, 花费=None, 分钟=0, 说明=cause), ensure_ascii=False) + "\n")
+    print("已记", tid, row["模型"], mark)
+    return 0
+
+
+def cmd_defect(tid, cause):
+    """合并后才发现问题，比复核更晚的证据：算到最后做成它的模型和放行它的复核员头上。卡片或夹具的问题不要用这条。"""
+    won = next((r for r in reversed(ledger()) if r["任务"] == tid and r["结果"] == "胜"), None)
+    if not won:
+        print("战绩里没有这张卡做成的记录")
+        return 2
+    cmd_judge(tid, won["模型"], "败", "返工：" + cause)
+    passed = next((r for r in reversed(work_rows()) if r["工作"] == "复核" and r["任务"] == tid and r["结果"] == "通过"), None)
+    return flag_review(tid, passed["模型"], "通过", "漏放", cause) if passed else 0
+
+
+EXAM_FILE = REPORTS / "考试/结果.jsonl"
+EXAM_TOPICS = {"文书": ("d汉化",), "数据": ("a数据", "f跨源", "l撞车"), "主程": ("c逻辑", "g重构", "h可达", "j撮合"),
+               "场景": ("c逻辑", "g重构", "h可达", "j撮合"), "复核": ("e复核", "i大审")}
+EXAM_WEIGHT = 2  # 考试抵两张真实卡：题是小夹具，只作起点，实战一多就被盖过
+MODEL_DOC = ROOT / "docs/模型能力.md"
+EVAL_HEAD, EVAL_TAIL = "<!-- 综合评判开始 -->", "<!-- 综合评判结束 -->"
+
+
+def exam_means():
+    """{(模型, 题): 均分}。作废的不算，没做完算 0 分，超时交不了卷也是能力。"""
+    rows = [json.loads(x) for x in EXAM_FILE.read_text("utf-8").splitlines() if x.strip()] if EXAM_FILE.exists() else []
+    seen = {}
+    for r in rows:
+        if not r.get("作废"):
+            seen.setdefault((r["模型"], r["题"]), []).append(r["分"] or 0)
+    return {k: sum(v) / len(v) for k, v in seen.items()}
+
+
+def exam_of(means, model, kind):
+    got = [means[(model, x)] for x in EXAM_TOPICS[kind] if (model, x) in means]
+    return sum(got) / len(got) if got else None
+
+
+def blended(exam, good, total):
+    """综合分：考试当作先验，实战逐张盖过它。"""
+    weight = EXAM_WEIGHT if exam is not None else 0
+    return round(100 * (good + (exam or 0) * weight) / (total + weight)) if total + weight else None
+
+
+def tier(score, total):
+    if not total:
+        return "未实战"
+    if total < 3:
+        return "样本少"
+    return "主力" if score >= 85 else "可用" if score >= 60 else "少派"
+
+
+def per_unit(rows, units):
+    """平均分钟。回填的老记录没有时长，不当 0 算。"""
+    known = [r for r in rows if r["分钟"] is not None]
+    return sum(r["分钟"] for r in known) / units if known and units else None
+
+
+def evaluation():
+    """算每个 工种×模型 的综合分。执行看卡，复核看每次结论。"""
+    means, rows, work, out = exam_means(), ledger(), work_rows(), []
+    for kind in sorted({r["类型"] for r in rows} | (set(EXAM_TOPICS) - {"复核"})):
+        models = {r["模型"] for r in rows if r["类型"] == kind} | {m for m, x in means if x in EXAM_TOPICS.get(kind, ())}
+        for model in models:
+            mine = [r for r in rows if r["类型"] == kind and r["模型"] == model and r["结果"] != "不计"]
+            good = sum(r["结果"] == "胜" for r in mine)
+            spent = [r for r in work if r["工作"] == "执行" and r["类型"] == kind and r["模型"] == model]
+            cards = {r["任务"] for r in spent} or {None}
+            exam = exam_of(means, model, kind) if kind in EXAM_TOPICS else None
+            out.append({"工种": kind, "模型": model, "考试": exam, "卡": len(mine), "成": good, "综合": blended(exam, good, len(mine)),
+                        "轮/卡": sum(1 for _ in spent) / len(cards) if spent else None,
+                        "分钟/卡": per_unit(spent, len({r["任务"] for r in spent if r["分钟"] is not None})),
+                        "花费": sum(r["花费"] or 0 for r in spent), "返工": sum(str(r["原因"]).startswith("返工") for r in mine)})
+    calls = [r for r in work if r["工作"] == "复核"]
+    marks = [r for r in work if r["工作"] == "复核判定"]
+    for model in {r["模型"] for r in calls} | {m for m, x in means if x in EXAM_TOPICS["复核"]}:
+        mine = [r for r in calls if r["模型"] == model]
+        missed = sum(r["模型"] == model and r["结果"] == "漏放" for r in marks)
+        wrong = sum(r["模型"] == model and r["结果"] == "误退" for r in marks)
+        exam = exam_of(means, model, "复核")
+        out.append({"工种": "复核", "模型": model, "考试": exam, "卡": len(mine), "成": len(mine) - missed - wrong,
+                    "综合": blended(exam, len(mine) - missed - wrong, len(mine)), "放行": sum(r["结果"] == "通过" for r in mine),
+                    "退回": sum(r["结果"] == "退回" for r in mine), "漏放": missed, "误退": wrong,
+                    "分钟/卡": per_unit(mine, sum(r["分钟"] is not None for r in mine)), "花费": sum(r["花费"] or 0 for r in mine)})
+    return sorted(out, key=lambda x: (x["工种"], not x["卡"], -(x["综合"] or 0)))
+
+
+def advice(rows, cfg):
+    """现行首选和评判第一不一样时提一句。只提建议，换序由 Claude 定，样本不够不提。"""
+    short = lambda e: e.split(":")[1]
+    current = {"文书": cfg.get("first", {}).get("文书"), "数据": cfg.get("first", {}).get("数据"),
+               "主程": cfg["roles"].get("主程", {}).get("chain"), "场景": cfg["roles"].get("主程", {}).get("chain")}
+    tips = []
+    for kind, chain in current.items():
+        ranked = [r for r in rows if r["工种"] == kind and r["卡"] >= 3]
+        now_first = next((r for r in rows if chain and r["工种"] == kind and r["模型"] == short(chain[0])), None)
+        if ranked and now_first and ranked[0]["模型"] != now_first["模型"] and ranked[0]["综合"] - now_first["综合"] >= 10:
+            tips.append(f"{kind}：现首选 {now_first['模型']} {now_first['综合']} 分，{ranked[0]['模型']} {ranked[0]['综合']} 分（{ranked[0]['卡']} 张）")
+    return tips
+
+
+def eval_text(rows, cfg):
+    num = lambda v, f="{:.1f}": f.format(v) if v is not None else "—"
+    lines = [EVAL_HEAD, f"## 综合评判（`dispatch.py eval` 自动生成，{now()}，勿手改）", "",
+             f"综合分＝（实战做成数＋考试分×{EXAM_WEIGHT}）÷（实战数＋{EXAM_WEIGHT}）×100，考试只抵两张卡。这是调度数据算的，不是用户评价。满 3 个样本才分主力（≥85）、可用（≥60）、少派；没接过实卡的只列考试分。复核的漏放只有 `defect` 记过才算，没人追查时分数偏高。", "",
+             "| 工种 | 模型 | 综合 | 评级 | 考试 | 实战 做成/张 | 平均轮 | 分钟/卡 | 花费 | 返工 |", "|---|---|---|---|---|---|---|---|---|---|"]
+    for r in rows:
+        if r["工种"] != "复核":
+            lines.append(f"| {r['工种']} | {r['模型']} | {r['综合'] if r['卡'] else '—'} | {tier(r['综合'], r['卡'])} | {num(r['考试'], '{:.2f}')} | {r['成']}/{r['卡']} | "
+                         f"{num(r['轮/卡'])} | {num(r['分钟/卡'])} | {'$%.2f' % r['花费'] if r['花费'] else '—'} | {r['返工'] or '—'} |")
+    lines += ["", "| 复核 模型 | 综合 | 评级 | 考试 | 次数 | 放行 | 退回 | 漏放 | 误退 | 分钟/次 | 花费 |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for r in rows:
+        if r["工种"] == "复核":
+            lines.append(f"| {r['模型']} | {r['综合'] if r['卡'] else '—'} | {tier(r['综合'], r['卡'])} | {num(r['考试'], '{:.2f}')} | {r['卡']} | {r['放行']} | {r['退回']} | "
+                         f"{r['漏放']} | {r['误退']} | {num(r['分钟/卡'])} | {'$%.2f' % r['花费'] if r['花费'] else '—'} |")
+    tips = advice(rows, cfg)
+    lines += ["", "**换序建议**：" + ("；".join(tips) if tips else "暂无（差距不到 10 分或样本不足）"), EVAL_TAIL]
+    return "\n".join(lines)
+
+
+def write_eval(cfg=None):
+    """重写 docs/模型能力.md 里的评判段，其余内容不动。"""
+    cfg = cfg or roles()
+    block = eval_text(evaluation(), cfg)
+    text = MODEL_DOC.read_text("utf-8") if MODEL_DOC.exists() else "# 模型能力档案\n"
+    if EVAL_HEAD in text and EVAL_TAIL in text:
+        text = text[:text.index(EVAL_HEAD)] + block + text[text.index(EVAL_TAIL) + len(EVAL_TAIL):]
+    else:
+        text = text.rstrip() + "\n\n" + block + "\n"
+    MODEL_DOC.write_text(text, "utf-8")
+    return block
+
+
+def cmd_eval():
+    print(write_eval())
     return 0
 
 
@@ -1138,6 +1309,10 @@ def main():
         return cmd_learn(a[1:])
     if a[0] == "judge" and len(a) == 5:
         return cmd_judge(*a[1:])
+    if a[0] == "defect" and len(a) >= 3:
+        return cmd_defect(a[1], " ".join(a[2:]))
+    if a[0] == "eval":
+        return cmd_eval()
     if a[0] == "next":
         return locked(cmd_next)
     if a[0] == "loop":

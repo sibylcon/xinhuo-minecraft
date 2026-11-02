@@ -1,0 +1,67 @@
+{
+"t01": [],
+"t02": [],
+"t03": [
+"mekanism:reaction/wood_gasification/dusts_wood"
+],
+"t04": [],
+"t05": [],
+"t06": [],
+"t07": [
+"mcwlights:wall_lantern"
+],
+"t08": [],
+"t09": [
+"twilightforest:mining_chest_boat"
+],
+"t10": [
+"appmek:chemical_storage_cell_256k"
+],
+"t11": [
+"createaddition:mixing/bioethanol"
+],
+"t12": [
+"create:mixing/andesite_alloy"
+],
+"t13": [],
+"t14": [],
+"t15": [
+"liandong:quench/fabric_mixing"
+],
+"t16": [],
+"t17": [],
+"t18": [],
+"t19": [
+"mekanism:reaction/coal_gasification/coals"
+],
+"t20": [],
+"t21": [],
+"t22": [],
+"t23": [
+"mekanism:reaction/wood_gasification/wooden_slabs"
+],
+"t24": [
+"productivebees:treat_on_a_stick_renew"
+],
+"t25": [],
+"t26": [],
+"t27": [],
+"t28": [],
+"t29": [
+"liandong:scrap/hides"
+],
+"t30": [],
+"t31": [],
+"t32": [
+"cookingforblockheads:dye_gray_cooking_table"
+],
+"t33": [
+"cookingforblockheads:dye_yellow_cooking_table"
+],
+"t34": [
+"touhou_little_maid:entity_id_copy"
+],
+"t35": [
+"mekanism:reaction/wood_gasification/planks"
+]
+}

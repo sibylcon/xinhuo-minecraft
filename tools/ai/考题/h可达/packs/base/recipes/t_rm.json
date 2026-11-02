@@ -1,0 +1,22 @@
+{
+ "machine": "hand",
+ "inputs": [
+  {
+   "item": "t:a1",
+   "count": 1
+  }
+ ],
+ "outputs": [
+  {
+   "item": "t:p1",
+   "count": 1,
+   "chance": 1
+  },
+  {
+   "item": "m:i001",
+   "count": 1,
+   "chance": 1
+  }
+ ],
+ "energy": 40
+}

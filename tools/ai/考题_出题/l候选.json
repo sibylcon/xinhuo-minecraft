@@ -1,0 +1,317 @@
+[
+{
+"id": "t01",
+"machine": "reaction",
+"items": {
+"ars_nouveau:archwood_planks": 20
+},
+"water": 400,
+"chemical": "mekanism:hydrogen",
+"amount": 400
+},
+{
+"id": "t02",
+"machine": "reaction",
+"items": {
+"minecraft:charcoal": 1
+},
+"water": 50,
+"chemical": "mekanism:oxygen",
+"amount": 100
+},
+{
+"id": "t03",
+"machine": "reaction",
+"items": {
+"createdieselgenerators:wood_chip": 64
+},
+"water": 200,
+"chemical": "mekanism:oxygen",
+"amount": 200
+},
+{
+"id": "t04",
+"machine": "mixer",
+"items": {
+"ars_nouveau:archwood_planks": 1,
+"minecraft:golden_apple": 1,
+"minecraft:gravel": 8
+}
+},
+{
+"id": "t05",
+"machine": "mixer",
+"items": {
+"quark:dirty_glass": 1,
+"supplementaries:soap": 1
+}
+},
+{
+"id": "t06",
+"machine": "mixer",
+"items": {
+"minecraft:iron_nugget": 9
+}
+},
+{
+"id": "t07",
+"machine": "mixer",
+"items": {
+"ars_nouveau:archwood_fence": 1,
+"minecraft:lantern": 1,
+"minecraft:cobblestone": 8
+}
+},
+{
+"id": "t08",
+"machine": "reaction",
+"items": {
+"createdieselgenerators:wood_chip": 8
+},
+"water": 25,
+"chemical": "mekanism:hydrogen",
+"amount": 25
+},
+{
+"id": "t09",
+"machine": "mixer",
+"items": {
+"twilightforest:mining_boat": 1,
+"ars_nouveau:archwood_chest": 1,
+"minecraft:cobblestone": 8
+}
+},
+{
+"id": "t10",
+"machine": "mixer",
+"items": {
+"appmek:chemical_cell_housing": 1,
+"ae2:cell_component_256k": 1,
+"minecraft:cobblestone": 8
+}
+},
+{
+"id": "t11",
+"machine": "mixer",
+"items": {
+"minecraft:sugar": 1,
+"create:cinder_flour": 1,
+"createaddition:biomass": 2,
+"minecraft:sand": 8
+}
+},
+{
+"id": "t12",
+"machine": "mixer",
+"items": {
+"minecraft:andesite": 1,
+"minecraft:iron_nugget": 1,
+"minecraft:sand": 8
+}
+},
+{
+"id": "t13",
+"machine": "reaction",
+"items": {
+"ars_nouveau:archwood_slab": 1
+},
+"water": 10,
+"chemical": "mekanism:hydrogen",
+"amount": 10
+},
+{
+"id": "t14",
+"machine": "mixer",
+"items": {
+"supplementaries:candle_holder": 1,
+"minecraft:gravel": 8
+}
+},
+{
+"id": "t15",
+"machine": "mixer",
+"items": {
+"apotheosis:mysterious_scrap_metal": 4,
+"minecraft:black_wool": 1,
+"minecraft:sand": 8
+}
+},
+{
+"id": "t16",
+"machine": "reaction",
+"items": {
+"ars_nouveau:archwood_planks": 20
+},
+"water": 200,
+"chemical": "mekanism:oxygen",
+"amount": 400
+},
+{
+"id": "t17",
+"machine": "mixer",
+"items": {
+"minecraft:white_dye": 1,
+"minecraft:gravel": 8
+}
+},
+{
+"id": "t18",
+"machine": "reaction",
+"items": {
+"createdieselgenerators:wood_chip": 8
+},
+"water": 12,
+"chemical": "mekanism:oxygen",
+"amount": 25
+},
+{
+"id": "t19",
+"machine": "reaction",
+"items": {
+"minecraft:charcoal": 8
+},
+"water": 800,
+"chemical": "mekanism:oxygen",
+"amount": 800
+},
+{
+"id": "t20",
+"machine": "mixer",
+"items": {
+"quark:dirty_shard": 1,
+"supplementaries:soap": 1
+}
+},
+{
+"id": "t21",
+"machine": "mixer",
+"items": {
+"minecraft:honeycomb": 1,
+"minecraft:gravel": 8
+}
+},
+{
+"id": "t22",
+"machine": "mixer",
+"items": {
+"create:framed_glass": 1,
+"minecraft:gravel": 8
+}
+},
+{
+"id": "t23",
+"machine": "reaction",
+"items": {
+"ars_nouveau:archwood_slab": 8
+},
+"water": 80,
+"chemical": "mekanism:oxygen",
+"amount": 80
+},
+{
+"id": "t24",
+"machine": "mixer",
+"items": {
+"productivebees:treat_on_a_stick": 1,
+"productivebees:honey_treat": 1,
+"minecraft:cobblestone": 8
+}
+},
+{
+"id": "t25",
+"machine": "mixer",
+"items": {
+"apotheosis:timeworn_fabric": 4,
+"minecraft:amethyst_shard": 1
+}
+},
+{
+"id": "t26",
+"machine": "mixer",
+"items": {
+"minecraft:ice": 9
+}
+},
+{
+"id": "t27",
+"machine": "reaction",
+"items": {
+"ars_nouveau:archwood_slab": 1
+},
+"water": 5,
+"chemical": "mekanism:oxygen",
+"amount": 10
+},
+{
+"id": "t28",
+"machine": "mixer",
+"items": {
+"minecraft:cobbled_deepslate": 1
+}
+},
+{
+"id": "t29",
+"machine": "mixer",
+"items": {
+"born_in_chaos_v1:monster_skin": 2,
+"minecraft:cobblestone": 8
+}
+},
+{
+"id": "t30",
+"machine": "mixer",
+"items": {
+"minecraft:sugar": 1,
+"farmersdelight:milk_bottle": 1,
+"minecraft:wheat": 1,
+"minecraft:egg": 1
+}
+},
+{
+"id": "t31",
+"machine": "reaction",
+"items": {
+"minecraft:charcoal": 1
+},
+"water": 100,
+"chemical": "mekanism:hydrogen",
+"amount": 100
+},
+{
+"id": "t32",
+"machine": "mixer",
+"items": {
+"cookingforblockheads:black_cooking_table": 1,
+"minecraft:gray_dye": 1,
+"minecraft:cobblestone": 8
+}
+},
+{
+"id": "t33",
+"machine": "mixer",
+"items": {
+"cookingforblockheads:black_cooking_table": 1,
+"minecraft:yellow_dye": 1,
+"minecraft:cobblestone": 8
+}
+},
+{
+"id": "t34",
+"machine": "mixer",
+"items": {
+"minecraft:leather": 1,
+"minecraft:paper": 1,
+"minecraft:cobblestone": 8
+}
+},
+{
+"id": "t35",
+"machine": "reaction",
+"items": {
+"ars_nouveau:archwood_planks": 160
+},
+"water": 3200,
+"chemical": "mekanism:oxygen",
+"amount": 3200
+}
+]

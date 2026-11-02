@@ -1,0 +1,9 @@
+{
+ "values": [
+  "t:d1",
+  {
+   "id": "m:ghost",
+   "required": false
+  }
+ ]
+}

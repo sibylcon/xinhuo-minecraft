@@ -1,0 +1,21 @@
+{
+ "machine": "m:mach2",
+ "inputs": [
+  {
+   "item": "m:i355",
+   "count": 1
+  },
+  {
+   "item": "m:i344",
+   "count": 4
+  }
+ ],
+ "outputs": [
+  {
+   "item": "m:i404",
+   "count": 1,
+   "chance": 1
+  }
+ ],
+ "energy": 25
+}

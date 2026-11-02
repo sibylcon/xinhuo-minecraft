@@ -1,0 +1,11 @@
+const { Exchange } = require("./exchange.js"), eq = require("assert").deepStrictEqual;
+const x = new Exchange({ accounts: { a: { coin: 1000, item: 10 }, b: { coin: 1000, item: 10 } }, ref: 10 });
+eq(x.submit({ id: 1, user: "a", side: "sell", price: 10, qty: 5 }), { status: "open", filled: 0 });
+eq(x.book(), { bids: [], asks: [[10, 5]] });
+eq(x.submit({ id: 2, user: "b", side: "buy", price: 11, qty: 3 }), { status: "done", filled: 3 });
+eq(x.account("b"), { coin: 970, item: 13, lockedCoin: 0, lockedItem: 0 });
+eq(x.account("a"), { coin: 1030, item: 5, lockedCoin: 0, lockedItem: 2 });
+eq(x.trades[0], { buy: "b", sell: "a", price: 10, qty: 3, buyId: 2, sellId: 1 });
+eq(x.cancel(1), true);
+eq(x.account("a").item, 7);
+console.log("通过");

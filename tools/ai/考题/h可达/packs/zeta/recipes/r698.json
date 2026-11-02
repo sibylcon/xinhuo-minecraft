@@ -1,0 +1,32 @@
+{
+ "machine": "m:mach5",
+ "inputs": [
+  {
+   "tag": "#g5",
+   "count": 2
+  },
+  {
+   "item": "m:i371",
+   "count": 1
+  },
+  {
+   "item": "m:i397",
+   "count": 3
+  }
+ ],
+ "outputs": [
+  {
+   "item": "m:i406",
+   "count": 3,
+   "chance": 0.5
+  }
+ ],
+ "energy": 0,
+ "min_stage": 5,
+ "catalysts": [
+  {
+   "item": "m:i061",
+   "count": 1
+  }
+ ]
+}

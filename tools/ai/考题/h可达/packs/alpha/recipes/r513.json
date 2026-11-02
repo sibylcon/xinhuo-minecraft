@@ -1,0 +1,22 @@
+{
+ "machine": "hand",
+ "inputs": [
+  {
+   "tag": "#g3",
+   "count": 1
+  },
+  {
+   "item": "m:i253",
+   "count": 3
+  }
+ ],
+ "outputs": [
+  {
+   "item": "m:i307",
+   "count": 2,
+   "chance": 1
+  }
+ ],
+ "energy": 0,
+ "min_stage": 5
+}

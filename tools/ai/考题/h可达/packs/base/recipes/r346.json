@@ -1,0 +1,18 @@
+{
+ "machine": "hand",
+ "inputs": [
+  {
+   "item": "m:i172",
+   "count": 1
+  }
+ ],
+ "outputs": [
+  {
+   "item": "m:i211",
+   "count": 1,
+   "chance": 0.5
+  }
+ ],
+ "energy": 10,
+ "min_stage": 3
+}

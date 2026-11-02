@@ -1,0 +1,25 @@
+{
+ "machine": "m:mach3",
+ "inputs": [
+  {
+   "item": "m:i231",
+   "count": 3
+  },
+  {
+   "item": "m:i232",
+   "count": 2
+  },
+  {
+   "item": "m:i266",
+   "count": 2
+  }
+ ],
+ "outputs": [
+  {
+   "item": "m:i268",
+   "count": 3,
+   "chance": 0.25
+  }
+ ],
+ "energy": 0
+}

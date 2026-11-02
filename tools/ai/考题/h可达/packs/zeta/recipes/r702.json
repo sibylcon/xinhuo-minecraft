@@ -1,0 +1,32 @@
+{
+ "machine": "m:mach3",
+ "inputs": [
+  {
+   "item": "m:i403",
+   "count": 3
+  },
+  {
+   "tag": "#g20",
+   "count": 2
+  },
+  {
+   "item": "m:i356",
+   "count": 2
+  }
+ ],
+ "outputs": [
+  {
+   "item": "m:i407",
+   "count": 3,
+   "chance": 1
+  }
+ ],
+ "energy": 0,
+ "min_stage": 6,
+ "catalysts": [
+  {
+   "item": "m:i048",
+   "count": 1
+  }
+ ]
+}

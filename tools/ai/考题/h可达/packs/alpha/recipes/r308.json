@@ -1,0 +1,22 @@
+{
+ "machine": "m:mach2",
+ "inputs": [
+  {
+   "tag": "#g9",
+   "count": 1
+  },
+  {
+   "tag": "#g9",
+   "count": 1
+  }
+ ],
+ "outputs": [
+  {
+   "item": "m:i188",
+   "count": 1,
+   "chance": 1
+  }
+ ],
+ "energy": 25,
+ "min_stage": 2
+}

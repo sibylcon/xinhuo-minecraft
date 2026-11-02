@@ -1,0 +1,31 @@
+{
+ "machine": "m:mach4",
+ "inputs": [
+  {
+   "item": "m:i264",
+   "count": 2
+  },
+  {
+   "tag": "#g4",
+   "count": 1
+  },
+  {
+   "item": "m:i264",
+   "count": 1
+  }
+ ],
+ "outputs": [
+  {
+   "item": "m:i293",
+   "count": 1,
+   "chance": 1
+  }
+ ],
+ "energy": 25,
+ "catalysts": [
+  {
+   "item": "m:i256",
+   "count": 1
+  }
+ ]
+}

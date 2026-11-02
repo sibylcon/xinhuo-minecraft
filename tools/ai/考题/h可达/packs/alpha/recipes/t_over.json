@@ -1,0 +1,23 @@
+{
+ "machine": "hand",
+ "inputs": [
+  {
+   "item": "t:a1",
+   "count": 1
+  }
+ ],
+ "outputs": [
+  {
+   "item": "t:b1",
+   "count": 1,
+   "chance": 1
+  }
+ ],
+ "energy": 40,
+ "conditions": [
+  {
+   "type": "mod_loaded",
+   "mod": "nope"
+  }
+ ]
+}

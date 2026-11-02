@@ -1,0 +1,23 @@
+{
+ "machine": "hand",
+ "inputs": [
+  {
+   "item": "m:i376",
+   "count": 4
+  }
+ ],
+ "outputs": [
+  {
+   "item": "m:i413",
+   "count": 2,
+   "chance": 1
+  }
+ ],
+ "energy": 25,
+ "catalysts": [
+  {
+   "item": "m:i396",
+   "count": 1
+  }
+ ]
+}

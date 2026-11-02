@@ -1,0 +1,28 @@
+{
+ "machine": "m:mach5",
+ "inputs": [
+  {
+   "item": "m:i386",
+   "count": 3
+  },
+  {
+   "item": "m:i367",
+   "count": 3
+  }
+ ],
+ "outputs": [
+  {
+   "item": "m:i396",
+   "count": 2,
+   "chance": 0.5
+  }
+ ],
+ "energy": 0,
+ "min_stage": 6,
+ "catalysts": [
+  {
+   "item": "m:i346",
+   "count": 1
+  }
+ ]
+}

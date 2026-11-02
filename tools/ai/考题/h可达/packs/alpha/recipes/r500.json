@@ -1,0 +1,22 @@
+{
+ "machine": "m:mach4",
+ "inputs": [
+  {
+   "item": "m:i287",
+   "count": 4
+  },
+  {
+   "tag": "#g10",
+   "count": 3
+  }
+ ],
+ "outputs": [
+  {
+   "item": "m:i301",
+   "count": 2,
+   "chance": 0.5
+  }
+ ],
+ "energy": 25,
+ "min_stage": 4
+}

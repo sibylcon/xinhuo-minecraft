@@ -1,0 +1,21 @@
+{
+ "machine": "hand",
+ "inputs": [
+  {
+   "tag": "#g0",
+   "count": 1
+  },
+  {
+   "item": "m:i024",
+   "count": 4
+  }
+ ],
+ "outputs": [
+  {
+   "item": "m:i026",
+   "count": 1,
+   "chance": 1
+  }
+ ],
+ "energy": 10
+}

@@ -23,11 +23,11 @@
   },
   "cheap_skip_after": 3,
   "probe_every": 5,
-  "judge": "codex:gpt-6-luna:medium",
+  "judge": "codex:gpt-6.1-terra:medium",
   "fix_rounds": 2,
   "review": {
-    "codex": ["cmd:z-ai/glm-5.3-flash:high", "cmd:deepseek/deepseek-v4.1-flash:high", "codex:gpt-6-luna:medium"],
-    "cmd": ["codex:gpt-6.1-sol:high", "codex:gpt-6.1-terra:medium", "codex:gpt-6-luna:medium"]
+    "codex": ["cmd:deepseek/deepseek-v4.1-flash:high", "cmd:z-ai/glm-5.3-flash:high", "codex:gpt-6-luna:medium"],
+    "cmd": ["codex:gpt-6.1-terra:medium", "codex:gpt-6.1-sol:high", "codex:gpt-6-luna:medium"]
   },
   "goat": {
     "_来源": "commandcode.ai 官方价格页与 GOAT 页，11-02 查；官方称额度可能调整。prices 为 [输入, 输出, 缓存读取, 月额度]，美元，DeepSeek 按错峰价",
