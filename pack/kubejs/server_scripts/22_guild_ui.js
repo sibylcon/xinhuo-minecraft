@@ -32,7 +32,9 @@ var LDGui = (() => {
     bosses: '首领录', gates: '讨伐门', books: '指南书', calendar: '日历', top: '排行榜',
     collections: '收藏', col_mining: '收藏 · 采矿', col_engineering: '收藏 · 工程',
     col_farming: '收藏 · 农耕', col_combat: '收藏 · 战斗', col_fishing: '收藏 · 垂钓',
-    col_husbandry: '收藏 · 畜牧', col_points: '收藏点'
+    col_husbandry: '收藏 · 畜牧', col_points: '收藏点', museum: '典藏',
+    museum_food: '典藏 · 料理', museum_fish: '典藏 · 鱼', museum_spell: '典藏 · 法术',
+    museum_relic: '典藏 · 遗物', museum_creature: '典藏 · 生物'
   };
   function gray(s) { return Text.gray(Text.of(String(s))); }
   function gold(s) { return Text.gold(Text.of(String(s))); }
@@ -383,6 +385,11 @@ var LDGui = (() => {
     }, [gray('暂时读不到')]);
     put(gui, 2, 1, Item.of('minecraft:item_frame'), gold('收藏'), cl.concat([yellow('点击打开')]),
       function () { safe('收藏检查', function () { LDCollections.check(p); }); go(gui, st, p, 'collections'); });
+    var museumRows = LDMuseum.status(p), museumCount = museumRows.reduce((n, r) => n + r.registered, 0);
+    nav(gui, st, p, 'museum', 6, 3, 'minecraft:glow_item_frame', '典藏',
+      [gray('已登记 ' + museumCount + '/' + museumRows.reduce((n, r) => n + r.total, 0)),
+        gray(LDMuseum.unlocked(p) ? '一键登记背包新品，物品保留' : '还差 ' + LDMuseum.levelsLeft(p) + ' 级解锁登记'),
+        gray('点击查看缺少的料理、鱼、法术、遗物和生物物品')]);
     closeButton(gui, p, 4, 5);
   }
   function profile(gui, st, p) {
@@ -874,6 +881,46 @@ var LDGui = (() => {
       put(gui, xy[0], xy[1], Item.of(icon), done ? green(Number(m.points) + ' 点') : gray(Number(m.points) + ' 点'), lines);
     });
   }
+  function museum(gui, st, p) {
+    var rows = LDMuseum.status(p);
+    rows.forEach(function (r, i) {
+      var c = LDMuseum.cfg.categories[i];
+      put(gui, 1 + i, 1, Item.of(c.items[0]), gold(r.name),
+        [gray('已登记 ' + r.registered + '/' + r.total), gray('还差 ' + r.missing.length + ' 种'), yellow('点击查看未登记物品')],
+        function () { st.museumOffset = 0; go(gui, st, p, 'museum_' + r.id); });
+    });
+    var unlocked = LDMuseum.unlocked(p);
+    put(gui, 4, 3, Item.of(unlocked ? 'minecraft:hopper' : 'minecraft:barrier'), gold('一键登记'),
+      [unlocked ? green('扫描主背包全部 36 格，物品保留') : red('还差 ' + LDMuseum.levelsLeft(p) + ' 级解锁登记'),
+        gray('每种物品首次登记获得角色经验')], unlocked ? function () {
+        act(gui, st, p, function () {
+          if (!LDMuseum.unlocked(p)) throw Error('还差 ' + LDMuseum.levelsLeft(p) + ' 级解锁登记');
+          var added = LDMuseum.register(p), xp = added.reduce((n, r) => n + r.xp, 0);
+          return added.length ? '新登记 ' + added.length + ' 种，获得 ' + xp + ' 角色经验；物品保留' : '背包里没有未登记的典藏物品';
+        });
+      } : null);
+  }
+  function museumMissing(gui, st, p, category) {
+    var row = LDMuseum.status(p).filter(r => r.id === category)[0];
+    if (!row) throw Error('未知典藏分类：' + category);
+    var size = 21, offset = Math.max(0, Math.min(Number(st.museumOffset) || 0,
+      Math.max(0, Math.floor((row.missing.length - 1) / size) * size)));
+    st.museumOffset = offset;
+    put(gui, 4, 0, Item.of('minecraft:paper'), gold('典藏 · ' + row.name),
+      [gray('已登记 ' + row.registered + '/' + row.total), gray('还差 ' + row.missing.length + ' 种')]);
+    row.missing.slice(offset, offset + size).forEach(function (id, i) {
+      var xy = grid(i);
+      put(gui, xy[0], xy[1], Item.of(id), itemName(id), [gray('未登记'), gray('带在主背包里，回典藏点一键登记'), green('登记后物品保留')]);
+    });
+    if (!row.missing.length) put(gui, 4, 2, Item.of('minecraft:emerald'), green('这一类已全部登记'), []);
+    put(gui, 4, 4, Item.of('minecraft:paper'), gold('未登记 ' + (Math.floor(offset / size) + 1) + '/' + Math.max(1, Math.ceil(row.missing.length / size)) + ' 页'), []);
+    if (offset > 0) put(gui, 1, 4, Item.of('minecraft:arrow'), gold('上一页'), [yellow('点击翻页')], function () {
+      st.museumOffset = offset - size; go(gui, st, p, st.page);
+    });
+    if (offset + size < row.missing.length) put(gui, 7, 4, Item.of('minecraft:arrow'), gold('下一页'), [yellow('点击翻页')], function () {
+      st.museumOffset = offset + size; go(gui, st, p, st.page);
+    });
+  }
   var PAGES = {main: main, profile: profile, skills: skills, orders: orders, shop: shop, shop_sell: shopSell, catalyst: catalyst, travel: travel,
     tools: tools, homes: homes, home_detail: homeDetail, home_confirm: homeConfirm,
     players: players, team: team, claim: claim, bosses: bosses, gates: gates, books: books, calendar: calendar, top: top,
@@ -883,7 +930,12 @@ var LDGui = (() => {
     col_combat: (g, s, p) => collection(g, s, p, 'combat'),
     col_fishing: (g, s, p) => collection(g, s, p, 'fishing'),
     col_husbandry: (g, s, p) => collection(g, s, p, 'husbandry'),
-    col_points: colPoints};
+    col_points: colPoints, museum: museum,
+    museum_food: (g, s, p) => museumMissing(g, s, p, 'food'),
+    museum_fish: (g, s, p) => museumMissing(g, s, p, 'fish'),
+    museum_spell: (g, s, p) => museumMissing(g, s, p, 'spell'),
+    museum_relic: (g, s, p) => museumMissing(g, s, p, 'relic'),
+    museum_creature: (g, s, p) => museumMissing(g, s, p, 'creature')};
   function backPage(page) {
     if (page === 'homes') return 'travel';
     if (page === 'home_detail') return 'homes';
@@ -891,6 +943,7 @@ var LDGui = (() => {
     if (page === 'catalyst') return 'shop';
     if (page === 'gates') return 'bosses';
     if (page.indexOf('col_') === 0) return 'collections';
+    if (page.indexOf('museum_') === 0) return 'museum';
     return 'main';
   }
   function render(gui, st, p) {

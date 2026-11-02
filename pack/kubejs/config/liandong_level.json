@@ -446,6 +446,1734 @@
       "direction": "engineering",
       "xp": 10,
       "period": "week"
+    },
+    "liandong:museum_food_1": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_2": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_3": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_4": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_5": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_6": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_7": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_8": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_9": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_10": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_11": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_12": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_13": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_14": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_15": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_16": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_17": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_18": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_19": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_20": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_21": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_22": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_23": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_24": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_25": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_26": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_27": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_28": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_29": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_30": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_31": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_32": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_33": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_34": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_35": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_36": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_37": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_38": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_39": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_40": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_41": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_42": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_43": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_44": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_45": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_46": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_47": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_48": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_49": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_50": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_51": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_52": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_53": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_54": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_55": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_56": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_57": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_58": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_59": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_food_60": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_1": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_2": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_3": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_4": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_5": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_6": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_7": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_8": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_9": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_10": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_11": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_12": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_13": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_14": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_15": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_16": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_17": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_18": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_19": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_20": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_21": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_22": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_23": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_24": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_25": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_26": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_27": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_28": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_29": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_30": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_31": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_32": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_33": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_34": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_35": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_36": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_37": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_38": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_39": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_40": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_41": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_42": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_43": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_44": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_45": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_46": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_47": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_48": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_49": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_50": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_51": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_52": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_53": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_54": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_55": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_56": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_57": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_58": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_59": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_60": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_61": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_62": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_63": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_64": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_65": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_66": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_67": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_68": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_69": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_70": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_71": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_72": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_73": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_74": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_75": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_76": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_77": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_78": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_79": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_fish_80": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_spell_1": {
+      "source": "museum",
+      "direction": "magic",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_spell_2": {
+      "source": "museum",
+      "direction": "magic",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_spell_3": {
+      "source": "museum",
+      "direction": "magic",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_spell_4": {
+      "source": "museum",
+      "direction": "magic",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_spell_5": {
+      "source": "museum",
+      "direction": "magic",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_spell_6": {
+      "source": "museum",
+      "direction": "magic",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_spell_7": {
+      "source": "museum",
+      "direction": "magic",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_spell_8": {
+      "source": "museum",
+      "direction": "magic",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_spell_9": {
+      "source": "museum",
+      "direction": "magic",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_spell_10": {
+      "source": "museum",
+      "direction": "magic",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_spell_11": {
+      "source": "museum",
+      "direction": "magic",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_spell_12": {
+      "source": "museum",
+      "direction": "magic",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_spell_13": {
+      "source": "museum",
+      "direction": "magic",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_spell_14": {
+      "source": "museum",
+      "direction": "magic",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_spell_15": {
+      "source": "museum",
+      "direction": "magic",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_spell_16": {
+      "source": "museum",
+      "direction": "magic",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_spell_17": {
+      "source": "museum",
+      "direction": "magic",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_spell_18": {
+      "source": "museum",
+      "direction": "magic",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_spell_19": {
+      "source": "museum",
+      "direction": "magic",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_spell_20": {
+      "source": "museum",
+      "direction": "magic",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_spell_21": {
+      "source": "museum",
+      "direction": "magic",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_spell_22": {
+      "source": "museum",
+      "direction": "magic",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_spell_23": {
+      "source": "museum",
+      "direction": "magic",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_spell_24": {
+      "source": "museum",
+      "direction": "magic",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_spell_25": {
+      "source": "museum",
+      "direction": "magic",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_spell_26": {
+      "source": "museum",
+      "direction": "magic",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_spell_27": {
+      "source": "museum",
+      "direction": "magic",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_spell_28": {
+      "source": "museum",
+      "direction": "magic",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_spell_29": {
+      "source": "museum",
+      "direction": "magic",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_spell_30": {
+      "source": "museum",
+      "direction": "magic",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_spell_31": {
+      "source": "museum",
+      "direction": "magic",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_spell_32": {
+      "source": "museum",
+      "direction": "magic",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_1": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_2": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_3": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_4": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_5": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_6": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_7": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_8": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_9": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_10": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_11": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_12": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_13": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_14": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_15": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_16": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_17": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_18": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_19": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_20": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_21": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_22": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_23": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_24": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_25": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_26": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_27": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_28": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_29": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_30": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_31": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_32": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_33": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_34": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_35": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_36": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_37": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_38": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_39": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_40": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_41": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_42": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_43": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_44": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_45": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_46": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_47": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_48": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_49": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_50": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_51": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_52": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_53": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_54": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_55": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_56": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_57": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_58": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_59": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_60": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_61": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_62": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_63": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_64": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_65": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_66": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_67": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_68": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_69": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_70": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_71": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_72": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_73": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_74": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_75": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_relic_76": {
+      "source": "museum",
+      "direction": "exploration",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_1": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_2": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_3": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_4": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_5": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_6": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_7": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_8": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_9": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_10": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_11": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_12": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_13": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_14": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_15": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_16": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_17": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_18": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_19": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_20": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_21": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_22": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_23": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_24": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_25": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_26": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_27": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_28": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_29": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_30": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_31": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_32": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_33": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_34": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_35": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_36": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_37": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_38": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_39": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
+    },
+    "liandong:museum_creature_40": {
+      "source": "museum",
+      "direction": "agriculture",
+      "xp": 13,
+      "period": "once"
     }
   },
   "weekly_cap": 150,
