@@ -21,7 +21,7 @@ var LDTierMaps = {
     var Empty = Java.loadClass('net.minecraft.world.level.storage.loot.LootTable').EMPTY;
     var key = RK.create(Registries.LOOT_TABLE, RL.parse('liandong:tier/map_tier_' + tier));
     var table = level.getServer().reloadableRegistries().getLootTable(key);
-    if (table.equals(Empty)) throw Error('探路图战利品表未加载：' + key.location());
+    if (table === Empty) throw Error('探路图战利品表未加载：' + key.location());
     var params = new Builder(level).withParameter(Params.ORIGIN, origin).create(Sets.CHEST);
     return table.getRandomItems(params);
   },

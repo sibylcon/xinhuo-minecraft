@@ -75,7 +75,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           var key = RK.create(Registries.LOOT_TABLE, RL.parse('liandong:tier/map_tier_' + tier));
           var tag = TagKey.create(Registries.STRUCTURE, RL.parse('liandong:tier_' + tier));
           var members = registry.getTag(tag);
-          return !server.reloadableRegistries().getLootTable(key).equals(LootTable.EMPTY) &&
+          return server.reloadableRegistries().getLootTable(key) !== LootTable.EMPTY &&
             members.isPresent() && members.get().size() > 0;
         });
       });
