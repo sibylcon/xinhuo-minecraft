@@ -1,0 +1,47 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "gateways"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "liandong",
+  "ingredients": [
+    {
+      "item": "kubejs:mark_bone"
+    },
+    {
+      "item": "kubejs:mark_bone"
+    },
+    {
+      "item": "kubejs:mark_bone"
+    },
+    {
+      "item": "kubejs:mark_bone"
+    },
+    {
+      "item": "kubejs:mark_bone"
+    },
+    {
+      "item": "kubejs:mark_bone"
+    },
+    {
+      "item": "minecraft:bread"
+    },
+    {
+      "item": "lightmanscurrency:coin_copper"
+    },
+    {
+      "item": "lightmanscurrency:coin_copper"
+    }
+  ],
+  "result": {
+    "components": {
+      "gateways:gateway": "liandong:bone_1"
+    },
+    "count": 1,
+    "id": "gateways:gate_pearl"
+  }
+}

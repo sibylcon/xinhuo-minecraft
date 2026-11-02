@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "liandong",
+  "ingredients": [
+    {
+      "item": "kubejs:token_void"
+    },
+    {
+      "item": "kubejs:token_void"
+    },
+    {
+      "item": "kubejs:token_void"
+    },
+    {
+      "item": "kubejs:token_void"
+    }
+  ],
+  "result": {
+    "id": "apotheosis:timeworn_fabric",
+    "count": 4
+  }
+}

@@ -725,8 +725,9 @@ var LDGui = (() => {
           var n = pattern.split(k).length - 1;
           return Text.gray(Text.of('').append(itemName(recipe.key[k].item)).append(Text.of(' ×' + n)));
         });
+        var hints = [].concat(['bone_1', 'rot_1', 'void_1'].indexOf(path) >= 0 ? [gray('也可用6个讨伐印记做钥匙，见JEI')] : [], path.indexOf('boss_') >= 0 ? [gray('2条命，附近所有玩家共用')] : []);
         put(gui, xy[0], xy[1], Item.of('gateways:gate_pearl[gateways:gateway="' + id + '"]'), null,
-          [gray('钥匙：')].concat(materials, [gray('在工作台做'), gray('拿门珍珠对空地上的方块右键开启讨伐')]));
+          [gray('钥匙：')].concat(materials, [gray('在工作台做'), gray('拿门珍珠对空地上的方块右键开启讨伐')], hints));
       });
     });
   }

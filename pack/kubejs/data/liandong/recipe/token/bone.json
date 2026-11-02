@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "apotheosis"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "liandong",
+  "ingredients": [
+    {
+      "item": "kubejs:token_bone"
+    },
+    {
+      "item": "kubejs:token_bone"
+    },
+    {
+      "item": "kubejs:token_bone"
+    },
+    {
+      "item": "kubejs:token_bone"
+    }
+  ],
+  "result": {
+    "id": "apotheosis:sigil_of_socketing",
+    "count": 1
+  }
+}

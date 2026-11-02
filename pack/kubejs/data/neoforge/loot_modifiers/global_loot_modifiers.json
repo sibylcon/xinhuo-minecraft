@@ -4,6 +4,9 @@
     "liandong:boss_loot",
     "liandong:layer_1_scrap",
     "liandong:mob_gear",
-    "liandong:blood_moon_gear"
+    "liandong:blood_moon_gear",
+    "liandong:mark_bone",
+    "liandong:mark_rot",
+    "liandong:mark_void"
   ]
 }

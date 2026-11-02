@@ -142,6 +142,13 @@
         "id": "irons_spellbooks:arcane_essence",
         "count": 8
       }
+    },
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "kubejs:token_bone",
+        "count": 2
+      }
     }
   ],
   "rules": {
