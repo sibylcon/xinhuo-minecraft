@@ -1032,7 +1032,7 @@ class Check:
     MENU_ICONS = '''
         minecraft:air minecraft:gray_stained_glass_pane minecraft:nether_star minecraft:player_head
         minecraft:iron_sword minecraft:iron_pickaxe minecraft:wheat minecraft:fishing_rod
-        minecraft:lead minecraft:iron_axe minecraft:paper minecraft:barrier minecraft:arrow
+        minecraft:lead minecraft:iron_axe minecraft:paper minecraft:barrier minecraft:arrow minecraft:writable_book
         minecraft:experience_bottle minecraft:wither_skeleton_skull minecraft:skeleton_skull
         minecraft:emerald lightmanscurrency:terminal minecraft:gold_ingot minecraft:golden_helmet
         minecraft:ender_pearl waystones:waystone minecraft:white_banner minecraft:filled_map
@@ -1091,6 +1091,13 @@ class Check:
                 ns, name = ident.split(':', 1)
                 if f'data/{ns}/patchouli_books/{name}/book.json' not in books:
                     self.fail(path, 'jar 中缺 Patchouli 书：' + ident)
+        log = config.get('changelog', [])
+        version = tomllib.loads((self.pack / 'pack.toml').read_text(encoding='utf-8'))['version']
+        if not log or log[0].get('version') != version:
+            self.fail(path, '更新记录首条须是当前版本 ' + version + '，发版时写给玩家看的内容')
+        for row in log:
+            if not row.get('title') or not row.get('lines') or not re.fullmatch(r'\d\d-\d\d', row.get('date', '')):
+                self.fail(path, '更新记录须有标题、内容和 MM-DD 日期：' + str(row.get('version')))
         self.menu_summary = {'首领': len(config['bosses']), '讨伐门': len(gates), '维度足迹': len(config['dims']),
                              '指南书': len(config['books']), '固定图标': len(self.MENU_ICONS)}
 

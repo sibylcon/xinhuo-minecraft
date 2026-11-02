@@ -111,11 +111,14 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         checks['技能六系图标与平均等级存在'] = xs.every(x => !item(g,x,3).isEmpty()) && name(g,4,3).indexOf('技能平均') >= 0;
         var mining = name(g,2,3) + '\n' + lore(g,2,3);
         checks['采矿6级显示12%与下级奖励'] = ['Lv.6','挖掘速度 +12%','下一级'].every(s => mining.indexOf(s) >= 0) && mining.indexOf('暂时读不到') < 0;
-        var pages = {skills:'技能',orders:'订单',shop:'系统商店 · 买',shop_sell:'系统商店 · 卖',catalyst:'首领催化物',travel:'传送',players:'在线玩家',team:'队伍',claim:'领地',bosses:'首领录',gates:'讨伐门',books:'指南书',calendar:'日历',top:'排行榜'};
+        var pages = {skills:'技能',orders:'订单',shop:'系统商店 · 买',shop_sell:'系统商店 · 卖',catalyst:'首领催化物',travel:'传送',players:'在线玩家',team:'队伍',claim:'领地',bosses:'首领录',gates:'讨伐门',books:'指南书',calendar:'日历',top:'排行榜',changelog:'更新记录'};
         var rendered = [];
         Object.keys(pages).forEach(page => { var a = open(p,page); rendered.push({page:page,title:name(a,4,0),ok:name(a,4,0) === pages[page]}); });
-        checks['14子页均能打开且非主页回退'] = rendered.length === 14 && rendered.every(r => r.ok);
+        checks['15子页均能打开且非主页回退'] = rendered.length === 15 && rendered.every(r => r.ok);
         notes['子页标题'] = rendered; notes['采矿技能'] = mining;
+        g = open(p,'changelog');
+        checks['更新记录最新在前且有内容'] = name(g,1,1).indexOf(cfg.changelog[0].version + ' ' + cfg.changelog[0].title) === 0 && lore(g,1,1).indexOf(cfg.changelog[0].lines[0].substring(0,10)) >= 0 && item(g,2,1).id === 'minecraft:book';
+        notes['更新记录'] = name(g,1,1) + '\n' + lore(g,1,1);
         g = open(p,'team'); checks['未组队文案正确'] = name(g,4,1) === '还没组队';
         g = open(p,'claim'); checks['无领地显示0块'] = name(g,4,1) === '已认领 0 块';
         g = open(p,'calendar');
