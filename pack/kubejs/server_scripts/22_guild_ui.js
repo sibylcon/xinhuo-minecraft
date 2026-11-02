@@ -213,12 +213,13 @@ var LDGui = (() => {
   function levelData(p) {
     var state = LDLevel.conveniences(p), next = LDLevel.nextConvenience(p), recommended = 0;
     LDLevel.cfg.stages.forEach(function (n, i) { if (state.level >= n) recommended = i; });
-    var lines = ['联动等级 ' + state.level + ' · 下一级还差 ' + LDLevel.toNext(p) + ' 经验',
-      '推荐阶段 ' + recommended + ' · 当前可保存 ' + state.homes + ' 个家'];
+    var names = LDLevel.cfg.stage_names;
+    var lines = ['火候 ' + state.level + ' · 下一级还差 ' + LDLevel.toNext(p) + ' 经验',
+      '当前阶段：' + names[recommended] + ' · 可保存 ' + state.homes + ' 个家'];
     if (next) lines.push('下一便利：Lv' + next.level + ' 可保存' + next.homes + '个家 · 还差 ' + next.xp + ' 经验');
     else lines.push('首批家数量便利已覆盖；后续等级继续给材料和属性');
     var floor = Number(p.persistentData.getInt('ld_stage_floor'));
-    if (floor > recommended) lines.push('老玩家保留使用权：阶段 ' + floor + '（不增加角色等级）');
+    if (floor > recommended) lines.push('老玩家保留使用权：' + names[floor] + '（不增加火候）');
     var goal = cfg.stage_goals[0];
     cfg.stage_goals.forEach(function (g) { if (state.level >= g.level) goal = g; });
     lines.push('Lv' + goal.level + ' 推荐目标 · ' + goal.name + '：' + goal.action);
@@ -781,7 +782,7 @@ var LDGui = (() => {
     }, null);
   }
   function top(gui, st, p) {
-    var rows = ranking(p), columns = [{key: 'level', name: '联动等级', x: 1}, {key: 'hours', name: '在线时长', x: 3},
+    var rows = ranking(p), columns = [{key: 'level', name: '火候', x: 1}, {key: 'hours', name: '在线时长', x: 3},
       {key: 'kills', name: '击杀', x: 5}, {key: 'deaths', name: '死亡', x: 7}];
     columns.forEach(function (c) {
       put(gui, c.x, 0, Item.of('minecraft:paper'), gold(c.name), []);

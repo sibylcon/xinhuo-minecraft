@@ -77,7 +77,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       if (!server.getScoreboard().getObjective('ld_level')) {
         var ObjectiveCriteria = Java.loadClass('net.minecraft.world.scores.criteria.ObjectiveCriteria');
         var RenderType = Java.loadClass('net.minecraft.world.scores.criteria.ObjectiveCriteria$RenderType');
-        server.getScoreboard().addObjective('ld_level', ObjectiveCriteria.DUMMY, Text.of('联动等级'), RenderType.INTEGER, false, null);
+        server.getScoreboard().addObjective('ld_level', ObjectiveCriteria.DUMMY, Text.of('火候'), RenderType.INTEGER, false, null);
       }
       LDLevel.setup(server);
 
@@ -159,7 +159,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
 
       run('档案差额与推荐数据', function() {
         var p = fresh('LDG5Profile', 250), g = openPage(p, 'profile'), profileText = lore(menuItem(g, 4, 1)).join('|');
-        checks['Lv2档案显示到Lv3还差50'] = profileText.indexOf('联动等级 2') >= 0 && profileText.indexOf('下一级还差 50') >= 0 && profileText.indexOf('Lv3 可保存2个家') >= 0;
+        checks['Lv2档案显示到Lv3还差50'] = profileText.indexOf('火候 2') >= 0 && profileText.indexOf('下一级还差 50') >= 0 && profileText.indexOf('Lv3 可保存2个家') >= 0;
         var rec = LDGui.recommendations(p);
         checks['档案有三条真实推荐'] = rec.length === 3 && rec.every(function(r) { return r.title && r.page && r.lines && r.lines.length >= 2; });
         checks['推荐含真实差额与角色经验'] = rec.every(function(r) { return r.full || (Number(r.next) > Number(r.count) && Number(r.missing) === Number(r.next) - Number(r.count) && Number(r.roleXp) > 0); });

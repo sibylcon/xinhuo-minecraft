@@ -117,12 +117,12 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           LDGui.open(p, 'profile'); var gui = p.containerMenu.data;
           var lines = lore(gui.getSlot(4, 1).getItem());
           checks['档案顶部有等级差额四来源及下档奖励'] =
-            lines[0].indexOf('联动等级 10 / 100 · 下一级还差 40') >= 0 &&
+            lines[0].indexOf('火候 10 / 100 · 下一级还差 40') >= 0 &&
             ['技能 400/1200', '收藏 0/1640', '首领 0/1080', '讨伐门 0/510', '下档奖励 20 级'].every(s => lines.some(line => line.indexOf(s) >= 0));
           notes['档案实际悬浮文字'] = lines;
           p.doCloseContainer(); LDGui.open(p, 'top'); gui = p.containerMenu.data;
-          checks['排行有联动等级且第五名未盖返回'] =
-            String(gui.getSlot(1, 0).getItem().getHoverName().getString()) === '联动等级' &&
+          checks['排行有火候且第五名未盖返回'] =
+            String(gui.getSlot(1, 0).getItem().getHoverName().getString()) === '火候' &&
             String(gui.getSlot(0, 5).getItem().getHoverName().getString()) === '返回';
           var names = [];
           for (var y = 1; y <= 5; y++) names.push(String(gui.getSlot(1, y).getItem().getHoverName().getString()));

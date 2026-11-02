@@ -1,7 +1,7 @@
 // PHASES: run
 // K3-B：原生玩家、真实箱子数据/点击与交易落盘；仅隔离临时世界。
 // T12：菜单重排、真实穿戴与快捷栏、传送合页、讨伐门。
-// T14 联动等级与四栏排行、T15 活市场、T16 十三门已同步；价格公式本身由 t15 覆盖。
+// T14 火候与四栏排行、T15 活市场、T16 十三门已同步；价格公式本身由 t15 覆盖。
 ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
   .then(e.commands.argument('phase', Java.loadClass('com.mojang.brigadier.arguments.StringArgumentType').word())
   .requires(s => s.hasPermission(2)).executes(ctx => {
@@ -92,7 +92,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         checks['主页没有钱包和装备强化及快速旅行'] = [1,2,3,4].every(y => [1,2,3,4,5,6,7].every(x => ['钱包','装备强化','快速旅行'].indexOf(name(g,x,y)) < 0));
         checks['内部空白且边框灰玻璃'] = item(g,1,3).isEmpty() && String(item(g,0,0).id) === 'minecraft:gray_stained_glass_pane';
         var profile = lore(g,4,0), calendar = lore(g,6,2);
-        checks['主页档案含联动等级体温饮食'] = ['联动等级','体温','饮食多样'].every(s => profile.indexOf(s) >= 0);
+        checks['主页档案含火候体温饮食'] = ['火候','体温','饮食多样'].every(s => profile.indexOf(s) >= 0);
         checks['主页外部模组数据可读'] = profile.indexOf('暂时读不到') < 0 && lore(g,1,2).indexOf('暂时读不到') < 0 && lore(g,3,2).indexOf('暂时读不到') < 0 && lore(g,4,2).indexOf('暂时读不到') < 0;
         checks['主页日历含季节中文与今晚'] = /[早仲晚][春夏秋冬]/.test(calendar) && calendar.indexOf('今晚') >= 0;
         checks['开菜单保留全部背包'] = invText(p) === before;
@@ -122,7 +122,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         checks['日历七天名字与今晚说明'] = [1,2,3,4,5,6,7].every(x => /^第 \d+ 天$/.test(name(g,x,1)) && lore(g,x,1).indexOf('今晚') >= 0);
         checks['季节数据可读'] = /[早仲晚][春夏秋冬]/.test(name(g,4,3));
         g = open(p,'top');
-        checks['排行榜四栏标题齐全'] = [[1,'联动等级'],[3,'在线时长'],[5,'击杀'],[7,'死亡']].every(c => name(g,c[0],0) === c[1]);
+        checks['排行榜四栏标题齐全'] = [[1,'火候'],[3,'在线时长'],[5,'击杀'],[7,'死亡']].every(c => name(g,c[0],0) === c[1]);
         checks['排行榜至少显示自己'] = [1,3,5,7].some(x => [1,2,3,4,5].some(y => name(g,x,y).indexOf('LDK3') >= 0));
       });
       run('档案读取实际穿戴和快捷栏', function() {

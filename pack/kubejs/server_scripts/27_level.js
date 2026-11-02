@@ -128,7 +128,8 @@ var LDLevel = (() => {
     if (p.getHealth() > p.getMaxHealth()) p.setHealth(p.getMaxHealth());
   }
   function setup(server) {
-    if (!server.getScoreboard().getObjective('ld_level')) server.runCommandSilent('scoreboard objectives add ld_level dummy "联动等级"');
+    if (!server.getScoreboard().getObjective('ld_level')) server.runCommandSilent('scoreboard objectives add ld_level dummy "火候"');
+    server.runCommandSilent('scoreboard objectives modify ld_level displayname "火候"');
     server.runCommandSilent('scoreboard objectives setdisplay list ld_level');
     server.runCommandSilent('scoreboard objectives setdisplay below_name ld_level');
   }
@@ -208,7 +209,7 @@ var LDLevel = (() => {
     function give(n, items) {
       items.forEach(it => p.give(Item.of(it.id, it.count)));
       p.persistentData.putInt('liandong_level_claimed', n); claimed = n;
-      p.tell(Text.gold('联动等级 ' + n + ' 级奖励已发放，背包满时请捡起脚下物品'));
+      p.tell(Text.gold('火候 ' + n + ' 级奖励已发放，背包满时请捡起脚下物品'));
     }
     cfg.rewards.forEach(r => { if (r.level > claimed && r.level <= lv) give(r.level, r.items); });
     var r = cfg.repeat_reward;
@@ -225,10 +226,10 @@ var LDLevel = (() => {
     apply(p); reward(p, lv); refreshConveniences(p);
     if (old !== null && lv > old) {
       server.scheduleInTicks(1, () => {
-        p.setStatusMessage(Text.gold('联动等级 ' + old + ' → ' + lv));
+        p.setStatusMessage(Text.gold('火候 ' + old + ' → ' + lv));
         server.runCommandSilent('playsound minecraft:ui.toast.challenge_complete player ' + name + ' ' + p.x + ' ' + p.y + ' ' + p.z + ' 0.8 1');
       });
-      cfg.broadcast_levels.forEach(n => { if (old < n && lv >= n) server.tell(Text.gold(name + ' 的联动等级到了 ' + n + '。')); });
+      cfg.broadcast_levels.forEach(n => { if (old < n && lv >= n) server.tell(Text.gold(name + ' 的火候到了 ' + n + ' 级。')); });
     }
     return {old: old, level: lv};
   }

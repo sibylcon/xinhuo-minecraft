@@ -26,6 +26,7 @@
     "agriculture": "农业",
     "exploration": "探索"
   },
+  "stage_names": ["安身", "水轮", "入火", "深层", "远征", "燎原", "不灭", "薪传"],
   "stages": [
     0,
     10,
