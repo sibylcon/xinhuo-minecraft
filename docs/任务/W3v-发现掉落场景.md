@@ -1,5 +1,5 @@
 # W3v 发现掉落场景
-状态：☑ 静态自检通过（运行待调度器） ｜ 档位：合并验收（进 1.0.15 批，发布卡把关）｜ 调度器主程 ｜ 依赖：W3a
+状态：🔄 需总监（g7b 回归触发地图定位超时，处理超出写入范围） ｜ 档位：合并验收（进 1.0.15 批，发布卡把关）｜ 调度器主程 ｜ 依赖：W3a
 
 ## 目标
 证明 W3a 的数据真能掉、掉的东西真能用。这是 W3a 的验证，玩家感知见 W3a。
@@ -44,3 +44,9 @@
 - 已通过部分有首轮「对」级证据；整卡仍待调度器重跑 `w3a`、`g7b`。首轮记录 32 种 ERROR/异常签名，缺基线差集，是否新增未验证；不处理范围外模组错误。本轮不起服、不提交，不改 STATUS 或任务板。
 
 ## 验收记录
+
+11-02 23:02，Codex 第二轮校验异常核实：
+- 用户提供 `g7b` 失败；`/Users/tirn/Documents/minecraft/tools/reports/ai/W3v/2-校验.log` 只记录控制台 `Server PTY closed` 及 `Unclean stop: 1`，没有场景断言失败明细。
+- 对应原始服务端证据 `tools/reports/scenario/g7b-1102-2259.log:1120`：23:01:07 单 tick 耗时 60.11 秒，Watchdog 强制停服。崩溃栈包含 `ExplorationMapFunction.run → ServerLevel.findNearestMapStructure → ChunkGenerator.findNearestMapStructure`，以及结构模板加载、DataFixer 转换与 Lithostitched 结构生成。可确定停服发生在滚表触发地图定位期间；具体地图/结构及修法未验证。
+- 归类「需总监」：涉及范围外 `tools/scenarios/g7b.js` 的回归场景或测试环境；本轮没有证据要求修改 W3a 掉落数据。由 Claude 安排范围外处理并在主机复跑 g7b。未改已通过部分、脚本、数据、公用夹具、STATUS 或任务板，未起服、未提交。
+- 本轮仅更新任务卡与结果报告，`git -c core.fsmonitor=false diff --check` 通过。g7b 回归未通过；本次未取得新的 w3a 结果，不据此推定其已通过。
