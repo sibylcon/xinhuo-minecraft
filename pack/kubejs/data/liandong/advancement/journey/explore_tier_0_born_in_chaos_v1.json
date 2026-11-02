@@ -1,0 +1,188 @@
+{
+  "parent": "liandong:journey/root_0",
+  "display": {
+    "icon": {
+      "id": "minecraft:filled_map"
+    },
+    "title": "档0探访：混沌生灵",
+    "description": "首次进入任一档0的混沌生灵结构，+38 角色经验；本组只计一次。",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "visit_0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "born_in_chaos_v1:grave_2003wise"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_1": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "born_in_chaos_v1:grave_2_dling"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_2": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "born_in_chaos_v1:grave_d_4rk_devil_x"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_3": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "born_in_chaos_v1:grave_darktitan"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_4": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "born_in_chaos_v1:grave_derivas"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_5": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "born_in_chaos_v1:grave_euthymia"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_6": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "born_in_chaos_v1:grave_feral"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_7": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "born_in_chaos_v1:grave_fubuki_banzai"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_8": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "born_in_chaos_v1:grave_memesus"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_9": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "born_in_chaos_v1:grave_mike_and_rory"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "visit_0",
+      "visit_1",
+      "visit_2",
+      "visit_3",
+      "visit_4",
+      "visit_5",
+      "visit_6",
+      "visit_7",
+      "visit_8",
+      "visit_9"
+    ]
+  ]
+}

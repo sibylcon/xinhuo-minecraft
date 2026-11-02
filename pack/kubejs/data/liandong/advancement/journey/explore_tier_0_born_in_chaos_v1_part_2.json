@@ -1,0 +1,188 @@
+{
+  "parent": "liandong:journey/root_0",
+  "display": {
+    "icon": {
+      "id": "minecraft:filled_map"
+    },
+    "title": "档0探访：混沌生灵（二）",
+    "description": "首次进入任一档0的混沌生灵结构，+38 角色经验；本分组只计一次。",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "visit_10": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "born_in_chaos_v1:grave_nino_4416"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_11": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "born_in_chaos_v1:grave_orion"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_12": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "born_in_chaos_v1:grave_petasi"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_13": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "born_in_chaos_v1:grave_plug"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_14": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "born_in_chaos_v1:grave_rotborne"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_15": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "born_in_chaos_v1:grave_somfunambulist"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_16": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "born_in_chaos_v1:grave_tem_187"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_17": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "born_in_chaos_v1:grave_the_gentleman_frog"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_18": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "born_in_chaos_v1:gravecarrionexe"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_19": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "born_in_chaos_v1:infernal_pumpkin"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "visit_10",
+      "visit_11",
+      "visit_12",
+      "visit_13",
+      "visit_14",
+      "visit_15",
+      "visit_16",
+      "visit_17",
+      "visit_18",
+      "visit_19"
+    ]
+  ]
+}

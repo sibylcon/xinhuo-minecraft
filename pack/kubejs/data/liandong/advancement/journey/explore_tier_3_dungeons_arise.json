@@ -1,0 +1,307 @@
+{
+  "parent": "liandong:journey/root_2",
+  "display": {
+    "icon": {
+      "id": "minecraft:filled_map"
+    },
+    "title": "档3探访：地牢崛起",
+    "description": "首次进入任一档3的地牢崛起结构，+38 角色经验；本组只计一次。",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "visit_0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:abandoned_temple"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_1": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:aviary"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_2": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:bandit_towers"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_3": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:bandit_village"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_4": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:bathhouse"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_5": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:ceryneian_hind"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_6": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:coliseum"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_7": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:foundry"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_8": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:giant_mushroom"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_9": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:greenwood_pub"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_10": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:heavenly_challenger"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_11": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:heavenly_conqueror"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_12": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:heavenly_rider"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_13": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:illager_corsair"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_14": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:illager_fort"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_15": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:illager_galley"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_16": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:illager_windmill"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "visit_0",
+      "visit_1",
+      "visit_2",
+      "visit_3",
+      "visit_4",
+      "visit_5",
+      "visit_6",
+      "visit_7",
+      "visit_8",
+      "visit_9",
+      "visit_10",
+      "visit_11",
+      "visit_12",
+      "visit_13",
+      "visit_14",
+      "visit_15",
+      "visit_16"
+    ]
+  ]
+}

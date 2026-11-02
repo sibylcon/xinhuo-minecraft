@@ -1,0 +1,324 @@
+{
+  "parent": "liandong:journey/root_2",
+  "display": {
+    "icon": {
+      "id": "minecraft:filled_map"
+    },
+    "title": "档3探访：地牢崛起（二）",
+    "description": "首次进入任一档3的地牢崛起结构，+38 角色经验；本分组只计一次。",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "visit_17": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:infested_temple"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_18": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:jungle_tree_house"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_19": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:keep_kayra"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_20": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:kisegi_sanctuary"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_21": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:lighthouse"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_22": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:mechanical_nest"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_23": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:mining_complex"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_24": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:mining_system"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_25": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:monastery"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_26": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:mushroom_mines"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_27": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:mushroom_village"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_28": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:plague_asylum"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_29": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:scorched_mines"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_30": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:shiraz_palace"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_31": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:small_blimp"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_32": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:thornborn_towers"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_33": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:typhon"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_34": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "dungeons_arise:undead_pirate_ship"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "visit_17",
+      "visit_18",
+      "visit_19",
+      "visit_20",
+      "visit_21",
+      "visit_22",
+      "visit_23",
+      "visit_24",
+      "visit_25",
+      "visit_26",
+      "visit_27",
+      "visit_28",
+      "visit_29",
+      "visit_30",
+      "visit_31",
+      "visit_32",
+      "visit_33",
+      "visit_34"
+    ]
+  ]
+}

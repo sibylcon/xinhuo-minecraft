@@ -1,0 +1,86 @@
+{
+  "parent": "liandong:journey/root_1",
+  "display": {
+    "icon": {
+      "id": "minecraft:filled_map"
+    },
+    "title": "档1探访：混沌生灵（二）",
+    "description": "首次进入任一档1的混沌生灵结构，+38 角色经验；本分组只计一次。",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "visit_4": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "born_in_chaos_v1:firewell"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_5": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "born_in_chaos_v1:mound_of_hounds"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_6": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "born_in_chaos_v1:observation_tower_forest"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_7": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "born_in_chaos_v1:observation_tower_plains"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "visit_4",
+      "visit_5",
+      "visit_6",
+      "visit_7"
+    ]
+  ]
+}
