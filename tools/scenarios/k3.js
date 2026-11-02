@@ -82,13 +82,16 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         p.getInventory().setItem(5, Item.of('lightmanscurrency:coin_copper', 20));
         LDGui.giveMenu(p);
         var before = invText(p), g = open(p, 'main');
-        var expected = [[4,0,'player_head'],[1,1,'iron_sword'],[2,1,'item_frame'],[3,1,'wither_skeleton_skull'],[5,1,'wheat'],[6,1,'emerald'],[7,1,'lightmanscurrency:terminal'],[1,2,'ender_pearl'],[2,2,'player_head'],[3,2,'white_banner'],[4,2,'filled_map'],[5,2,'golden_helmet'],[6,2,'clock'],[7,2,'book'],[3,3,'ender_chest'],[4,3,'crafting_table'],[5,3,'lava_bucket'],[4,5,'barrier']];
+        var expected = [[4,0,'player_head'],[1,1,'iron_sword'],[2,1,'item_frame'],[3,1,'wither_skeleton_skull'],[5,1,'wheat'],[6,1,'emerald'],[7,1,'lightmanscurrency:terminal'],[1,2,'ender_pearl'],[2,2,'player_head'],[3,2,'white_banner'],[4,2,'filled_map'],[5,2,'golden_helmet'],[6,2,'clock'],[7,2,'book'],[3,3,'ender_chest'],[4,3,'crafting_table'],[5,3,'lava_bucket'],[7,3,'writable_book'],[4,5,'barrier']];
         var rows = expected.map(r => ({x:r[0],y:r[1],expected:r[2].indexOf(':') >= 0 ? r[2] : 'minecraft:'+r[2],id:String(item(g,r[0],r[1]).id),name:name(g,r[0],r[1])}));
         var visible = 0;
         for (var y = 0; y < 6; y++) for (var x = 0; x < 9; x++) {
           if (!item(g,x,y).isEmpty() && String(item(g,x,y).id) !== 'minecraft:gray_stained_glass_pane') visible++;
         }
-        checks['主页17个功能加关闭且图标全部一致'] = rows.every(r => r.id === r.expected) && visible === 18;
+        var log = lore(g,7,3);
+        checks['更新记录一格显示最新版且不超20行'] = name(g,7,3) === '更新记录' && log.indexOf(cfg.changelog[0].version + ' ' + cfg.changelog[0].title) === 0 && log.split('\n').length <= 20;
+        notes['更新记录'] = log;
+        checks['主页18个功能加关闭且图标全部一致'] = rows.every(r => r.id === r.expected) && visible === 19;
         checks['主页没有钱包和装备强化及快速旅行'] = [1,2,3,4].every(y => [1,2,3,4,5,6,7].every(x => ['钱包','装备强化','快速旅行'].indexOf(name(g,x,y)) < 0));
         checks['内部空白且边框灰玻璃'] = item(g,1,3).isEmpty() && String(item(g,0,0).id) === 'minecraft:gray_stained_glass_pane';
         var profile = lore(g,4,0), calendar = lore(g,6,2);
@@ -111,14 +114,11 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         checks['技能六系图标与平均等级存在'] = xs.every(x => !item(g,x,3).isEmpty()) && name(g,4,3).indexOf('技能平均') >= 0;
         var mining = name(g,2,3) + '\n' + lore(g,2,3);
         checks['采矿6级显示12%与下级奖励'] = ['Lv.6','挖掘速度 +12%','下一级'].every(s => mining.indexOf(s) >= 0) && mining.indexOf('暂时读不到') < 0;
-        var pages = {skills:'技能',orders:'订单',shop:'系统商店 · 买',shop_sell:'系统商店 · 卖',catalyst:'首领催化物',travel:'传送',players:'在线玩家',team:'队伍',claim:'领地',bosses:'首领录',gates:'讨伐门',books:'指南书',calendar:'日历',top:'排行榜',changelog:'更新记录'};
+        var pages = {skills:'技能',orders:'订单',shop:'系统商店 · 买',shop_sell:'系统商店 · 卖',catalyst:'首领催化物',travel:'传送',players:'在线玩家',team:'队伍',claim:'领地',bosses:'首领录',gates:'讨伐门',books:'指南书',calendar:'日历',top:'排行榜'};
         var rendered = [];
         Object.keys(pages).forEach(page => { var a = open(p,page); rendered.push({page:page,title:name(a,4,0),ok:name(a,4,0) === pages[page]}); });
-        checks['15子页均能打开且非主页回退'] = rendered.length === 15 && rendered.every(r => r.ok);
+        checks['14子页均能打开且非主页回退'] = rendered.length === 14 && rendered.every(r => r.ok);
         notes['子页标题'] = rendered; notes['采矿技能'] = mining;
-        g = open(p,'changelog');
-        checks['更新记录最新在前且有内容'] = name(g,1,1).indexOf(cfg.changelog[0].version + ' ' + cfg.changelog[0].title) === 0 && lore(g,1,1).indexOf(cfg.changelog[0].lines[0].substring(0,10)) >= 0 && item(g,2,1).id === 'minecraft:book';
-        notes['更新记录'] = name(g,1,1) + '\n' + lore(g,1,1);
         g = open(p,'team'); checks['未组队文案正确'] = name(g,4,1) === '还没组队';
         g = open(p,'claim'); checks['无领地显示0块'] = name(g,4,1) === '已认领 0 块';
         g = open(p,'calendar');

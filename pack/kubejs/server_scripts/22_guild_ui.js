@@ -29,7 +29,7 @@ var LDGui = (() => {
     main: '联动菜单', profile: '我的档案', skills: '技能', orders: '订单', shop: '系统商店 · 买', shop_sell: '系统商店 · 卖', catalyst: '首领催化物',
     travel: '传送', homes: '我的家', home_detail: '家与远行点', home_confirm: '确认覆盖', tools: '随身工具',
     players: '在线玩家', team: '队伍', claim: '领地',
-    bosses: '首领录', gates: '讨伐门', books: '指南书', calendar: '日历', top: '排行榜', changelog: '更新记录',
+    bosses: '首领录', gates: '讨伐门', books: '指南书', calendar: '日历', top: '排行榜',
     collections: '收藏', col_mining: '收藏 · 采矿', col_engineering: '收藏 · 工程',
     col_farming: '收藏 · 农耕', col_combat: '收藏 · 战斗', col_fishing: '收藏 · 垂钓',
     col_husbandry: '收藏 · 畜牧', col_points: '收藏点'
@@ -336,6 +336,17 @@ var LDGui = (() => {
   function dimName(key) { var id = String(key); return cfg.dim_names[id] || id; }
   function grid(i) { return [1 + i % 7, 1 + Math.floor(i / 7)]; }
 
+  // 一格显示：最新在前，放不下的旧版本不显示，提示框别超出屏幕。
+  function changelogLines() {
+    var out = [];
+    cfg.changelog.some(function (c) {
+      var lines = [yellow(c.version + ' ' + c.title + ' · ' + c.date)];
+      c.lines.forEach(function (s) { lines = lines.concat(wrap('· ' + s, 24).map(gray)); });
+      if (out.length && out.length + lines.length > 20) return true;
+      out = out.concat(lines);
+    });
+    return out;
+  }
   function main(gui, st, p) {
     var r = rec(p), rows = skillsData(p), bosses = bossRows(p), ws = waystones(p), t = teamData(p);
     nav(gui, st, p, 'profile', 4, 0, head(nameOf(p)), '我的档案', profileLines(p, rows).concat([yellow('点击看经验来源与三条下一步')]));
@@ -357,8 +368,7 @@ var LDGui = (() => {
     nav(gui, st, p, 'team', 3, 2, 'minecraft:white_banner', '队伍', [gray(teamLine(t))]);
     nav(gui, st, p, 'claim', 4, 2, 'minecraft:filled_map', '领地', [gray('已认领 ' + claimed(p) + ' 块')]);
     nav(gui, st, p, 'books', 7, 2, 'minecraft:book', '指南书', [gray(cfg.books.length + ' 本')]);
-    nav(gui, st, p, 'changelog', 7, 3, 'minecraft:writable_book', '更新记录',
-      [gray('最新 ' + cfg.changelog[0].version + ' · ' + cfg.changelog[0].title)]);
+    put(gui, 7, 3, Item.of('minecraft:writable_book'), gold('更新记录'), changelogLines());
     commandButton(gui, st, p, 3, 3, 'minecraft:ender_chest', '末影箱', 'enderchest');
     nav(gui, st, p, 'tools', 4, 3, 'minecraft:crafting_table', '随身工具', [gray('工作台 · 切石机 · 铁砧 · 锻造台'), gray('无需等级，点开选择工具')]);
     commandButton(gui, st, p, 5, 3, 'minecraft:lava_bucket', '垃圾桶', 'trashcan', [gray('扔进去就没了')]);
@@ -706,14 +716,6 @@ var LDGui = (() => {
     nav(gui, st, p, 'gates', 7, 5, cfg.gates.length ? Item.of('gateways:gate_pearl[gateways:gateway="' + cfg.gates[0] + '"]') : Item.of('gateways:gate_pearl'),
       '讨伐门', [gray('拿门珍珠对空地右键，打完几波拿装备')]);
   }
-  // 最新在前；页内放满 28 格，更早的版本自然不再显示。
-  function changelog(gui, st, p) {
-    cfg.changelog.slice(0, 28).forEach(function (c, i) {
-      var xy = grid(i), lines = [gray(c.date)];
-      c.lines.forEach(function (s) { lines = lines.concat(wrap('· ' + s, 24).map(gray)); });
-      put(gui, xy[0], xy[1], Item.of(i ? 'minecraft:book' : 'minecraft:writable_book'), gold(c.version + ' ' + c.title), lines);
-    });
-  }
   function gates(gui, st, p) {
     cfg.gates.forEach(function (id, i) {
       safe('讨伐门 ' + id, function () {
@@ -871,7 +873,7 @@ var LDGui = (() => {
   }
   var PAGES = {main: main, profile: profile, skills: skills, orders: orders, shop: shop, shop_sell: shopSell, catalyst: catalyst, travel: travel,
     tools: tools, homes: homes, home_detail: homeDetail, home_confirm: homeConfirm,
-    players: players, team: team, claim: claim, bosses: bosses, gates: gates, books: books, calendar: calendar, top: top, changelog: changelog,
+    players: players, team: team, claim: claim, bosses: bosses, gates: gates, books: books, calendar: calendar, top: top,
     collections: collections, col_mining: (g, s, p) => collection(g, s, p, 'mining'),
     col_engineering: (g, s, p) => collection(g, s, p, 'engineering'),
     col_farming: (g, s, p) => collection(g, s, p, 'farming'),
