@@ -18,7 +18,6 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       var RK = Java.loadClass('net.minecraft.resources.ResourceKey');
       var Registries = Java.loadClass('net.minecraft.core.registries.Registries');
       var TagKey = Java.loadClass('net.minecraft.tags.TagKey');
-      var LootTable = Java.loadClass('net.minecraft.world.level.storage.loot.LootTable');
       var Items = Java.loadClass('net.minecraft.world.item.Items');
       var Components = Java.loadClass('net.minecraft.core.component.DataComponents');
       var MapItem = Java.loadClass('net.minecraft.world.item.MapItem');
@@ -75,19 +74,25 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           var key = RK.create(Registries.LOOT_TABLE, RL.parse('liandong:tier/map_tier_' + tier));
           var tag = TagKey.create(Registries.STRUCTURE, RL.parse('liandong:tier_' + tier));
           var members = registry.getTag(tag);
-          return server.reloadableRegistries().getLootTable(key) !== LootTable.EMPTY &&
+          return server.reloadableRegistries().get().registryOrThrow(Registries.LOOT_TABLE).getHolder(key).isPresent() &&
             members.isPresent() && members.get().size() > 0;
         });
       });
       var generated = null, located = false;
       run('档2地图表实际生成一件地图', function() {
         generated = LDTierMaps.generate(world, Vec3.atCenterOf(world.getSharedSpawnPos()), 2);
-        if (generated.size() !== 1) return false;
-        var stack = generated.get(0);
+        notes['地图表生成结果'] = generated.map(function(stack) {
+          return {物品: String(stack.id), 数量: Number(stack.getCount()), 地图ID: String(stack.get(Components.MAP_ID)),
+            标记: String(stack.get(Components.MAP_DECORATIONS))};
+        });
+        if (generated.length !== 1 || generated[0].getCount() !== 1) {
+          throw Error('档2地图表应生成一件地图，实际结果见地图表生成结果');
+        }
+        var stack = generated[0];
         located = LDTierMaps.located(stack);
         if (located) {
           var saved = MapItem.getSavedData(stack, world);
-          if (saved == null) return false;
+          if (saved == null) throw Error('已填充地图没有存档数据');
           notes['地图定位'] = '已由原生地图表生成，有地图ID、存档数据和红X目标。';
           var it = stack.get(Components.MAP_DECORATIONS).decorations().values().iterator(), marks = [];
           while (it.hasNext()) {
@@ -97,12 +102,12 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           notes['地图目标'] = marks;
           return true;
         }
-        if (!stack.is(Items.MAP)) return false;
+        if (!stack.is(Items.MAP)) throw Error('地图缺少地图ID或红X，且不是原生未定位时返回的普通地图');
         notes['地图定位降级'] = '原生函数在半径100区块内未找到可用的未探索目标，返回普通地图；实际定位未验证。制图师不得出售它。';
         return true;
       });
       run('制图师档2交易只收定位图且同一村民只加一次', function() {
-        if (generated == null || generated.size() !== 1) return false;
+        if (generated == null || generated.length !== 1) throw Error('未取得地图生成结果，先查看地图表检查');
         var Professions = Java.loadClass('net.minecraft.world.entity.npc.VillagerProfession');
         var Offers = Java.loadClass('net.minecraft.world.item.trading.MerchantOffers');
         var villager = world.createEntity('minecraft:villager');
@@ -112,11 +117,13 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         if (LDTierMaps.addCartographer(villager) || villager.getOffers().size() !== 0) return false;
         villager.setVillagerData(villager.getVillagerData().setLevel(3));
         var original = LDTierMaps.generate;
-        var plain = Java.loadClass('java.util.Collections').singletonList(Item.of('minecraft:map'));
+        var plain = [Item.of('minecraft:map')];
         var usePlain = true;
         // 复用刚从真实表生成的物品，避免为交易校验再次执行结构搜索。
         LDTierMaps.generate = function(level, origin, tier) {
-          if (tier !== 2 || !level.equals(world)) throw Error('交易地图来源或档位错误');
+          if (tier !== 2 || String(level.dimension().location()) !== String(world.dimension().location())) {
+            throw Error('交易地图来源或档位错误');
+          }
           return usePlain ? plain : generated;
         };
         try {

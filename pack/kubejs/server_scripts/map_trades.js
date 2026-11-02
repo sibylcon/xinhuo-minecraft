@@ -18,12 +18,16 @@ var LDTierMaps = {
     var Builder = Java.loadClass('net.minecraft.world.level.storage.loot.LootParams$Builder');
     var Params = Java.loadClass('net.minecraft.world.level.storage.loot.parameters.LootContextParams');
     var Sets = Java.loadClass('net.minecraft.world.level.storage.loot.parameters.LootContextParamSets');
-    var Empty = Java.loadClass('net.minecraft.world.level.storage.loot.LootTable').EMPTY;
     var key = RK.create(Registries.LOOT_TABLE, RL.parse('liandong:tier/map_tier_' + tier));
-    var table = level.getServer().reloadableRegistries().getLootTable(key);
-    if (table === Empty) throw Error('探路图战利品表未加载：' + key.location());
+    // 从注册表取真实条目；getLootTable 的缺省 EMPTY 不能靠 Rhino 包装对象的 === 判断。
+    var registry = level.getServer().reloadableRegistries().get().registryOrThrow(Registries.LOOT_TABLE);
+    var table = registry.getHolderOrThrow(key).value();
     var params = new Builder(level).withParameter(Params.ORIGIN, origin).create(Sets.CHEST);
-    return table.getRandomItems(params);
+    // 商店只取本表的地图，不执行全局掉落修饰器（箱子仍沿用正常掉落流程）。
+    // Raw 仍完整执行 exploration_map / set_name；仅绕过表外的额外掉落修改。
+    var maps = [];
+    table.getRandomItemsRaw(params, stack => maps.push(stack));
+    return maps;
   },
   located: function(stack) {
     var Items = Java.loadClass('net.minecraft.world.item.Items');
@@ -33,7 +37,7 @@ var LDTierMaps = {
     var marks = stack.get(Components.MAP_DECORATIONS);
     if (marks == null) return false;
     var it = marks.decorations().values().iterator();
-    while (it.hasNext()) if (it.next().type().equals(RedX)) return true;
+    while (it.hasNext()) if (it.next().type().is(RedX)) return true;
     return false;
   },
   addCartographer: function(target) {
@@ -43,8 +47,8 @@ var LDTierMaps = {
     if (!data.getProfession().equals(Professions.CARTOGRAPHER) || data.getLevel() < 3 || target.isBaby()) return false;
     var maps = LDTierMaps.generate(target.level, target.position(), 2);
     var map = null;
-    for (var i = 0; i < maps.size(); i++) {
-      if (LDTierMaps.located(maps.get(i))) { map = maps.get(i); break; }
+    for (var i = 0; i < maps.length; i++) {
+      if (LDTierMaps.located(maps[i])) { map = maps[i]; break; }
     }
     if (map == null) return false;
     var Cost = Java.loadClass('net.minecraft.world.item.trading.ItemCost');
