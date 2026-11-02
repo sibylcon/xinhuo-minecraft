@@ -92,7 +92,8 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         var log = lore(g,7,3);
         checks['更新记录一格显示最新版且不超20行'] = name(g,7,3) === '更新记录' && log.indexOf(cfg.changelog[0].version + ' ' + cfg.changelog[0].title) === 0 && log.split('\n').length <= 20;
         notes['更新记录'] = log;
-        checks['主页18个功能加关闭且图标全部一致'] = rows.every(r => r.id === r.expected) && visible === 19;
+        notes['主页可见格数'] = visible;
+        checks['主页18个功能加纪元典藏更新记录和关闭且图标全部一致'] = rows.every(r => r.id === r.expected) && visible === 21;
         checks['主页没有钱包和装备强化及快速旅行'] = [1,2,3,4].every(y => [1,2,3,4,5,6,7].every(x => ['钱包','装备强化','快速旅行'].indexOf(name(g,x,y)) < 0));
         checks['内部空白且边框灰玻璃'] = item(g,1,3).isEmpty() && String(item(g,0,0).id) === 'minecraft:gray_stained_glass_pane';
         var profile = lore(g,4,0), calendar = lore(g,6,2);
@@ -211,7 +212,9 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         var g=open(p,'bosses');
         checks['首领录27格存在'] = cfg.bosses.every((b,i)=>!item(g,1+i%7,1+Math.floor(i/7)).isEmpty());
         checks['击败首领后图标与次数更新'] = String(item(g,1,1).id)==='minecraft:wither_skeleton_skull' && lore(g,1,1)==='击败 1 次';
-        checks['未打首领保持灰色骷髅'] = String(item(g,2,1).id)==='minecraft:skeleton_skull' && lore(g,2,1)==='还没打过';
+        var unseenLore = lore(g,2,1);
+        checks['未打首领显示问号骷髅与建议等级'] = String(item(g,2,1).id)==='minecraft:skeleton_skull' && name(g,2,1)==='？？？' &&
+          (unseenLore.indexOf('建议 Lv') === 0 || unseenLore === '还没打过');
         checks['首领录有讨伐门入口'] = name(g,7,5) === '讨伐门';
         click(p,7,5,false);
         checks['点击首领录打开讨伐门子页'] = name(g,4,0) === '讨伐门';

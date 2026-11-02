@@ -8,6 +8,13 @@ var LDGui = (() => {
   // 原生 JSON 数组保留 forEach/map 的索引；Java List.forEach 只传元素。
   var cfg = JSON.parse(String(JsonIO.readString('kubejs/config/liandong_menu.json')));
   var quench = JsonIO.read('kubejs/config/liandong_quench.json');
+  // 首领建议等级只在模块加载时读盘，打开首领录时直接查映射。
+  var bossLevels = {};
+  var levelCfg = JsonIO.read('kubejs/config/liandong_level.json');
+  levelCfg.bosses.forEach(function (boss) {
+    var level = levelCfg.stages[Number(boss.stage)];
+    if (level !== null && level !== undefined) bossLevels[String(boss.id)] = Number(level);
+  });
   var last = {};
   var FILLER = Item.of('minecraft:gray_stained_glass_pane').withCustomName(Text.of(' '));
   var CAT_ICON = {
@@ -735,8 +742,11 @@ var LDGui = (() => {
   function bosses(gui, st, p) {
     bossRows(p).forEach(function (b, i) {
       var xy = grid(i), name = Text.translate('entity.' + b.id.replace(':', '.'));
+      var known = b.count > 0 || b.count === null, level = bossLevels[b.id];
+      var hint = b.count === null ? '暂时读不到' : b.count > 0 ? '击败 ' + b.count + ' 次' :
+        level !== undefined ? '建议 Lv' + level + ' 起' : '还没打过';
       put(gui, xy[0], xy[1], Item.of(b.count > 0 ? 'minecraft:wither_skeleton_skull' : 'minecraft:skeleton_skull'),
-        b.count > 0 ? Text.green(name) : Text.gray(name), [gray(b.count === null ? '暂时读不到' : b.count > 0 ? '击败 ' + b.count + ' 次' : '还没打过')]);
+        b.count > 0 ? Text.green(name) : known ? Text.gray(name) : Text.gray('？？？'), [gray(hint)]);
     });
     nav(gui, st, p, 'gates', 7, 5, cfg.gates.length ? Item.of('gateways:gate_pearl[gateways:gateway="' + cfg.gates[0] + '"]') : Item.of('gateways:gate_pearl'),
       '讨伐门', [gray('拿门珍珠对空地右键，打完几波拿装备')]);
