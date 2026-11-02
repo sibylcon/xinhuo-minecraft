@@ -582,7 +582,7 @@ hash = "8e22508ad5f57b4ccf3b550724ba9c3a0b27a5b21228d69214d060ece7c1097f"
 
 [[files]]
 file = "kubejs/config/liandong_menu.json"
-hash = "059f5418640440b2271fca60778cdc229dd0610e23d222317eabfab50093342d"
+hash = "a29c301986ce230158631d08b4d2a197e393bd69f1eb5695e326b393cb74d5f0"
 
 [[files]]
 file = "kubejs/config/liandong_quench.json"
@@ -1530,35 +1530,35 @@ hash = "96689a7c6ea6caa5b721d6b656b943042ebd9b9e13e8a37fd3e4a671b0ce6daa"
 
 [[files]]
 file = "kubejs/data/liandong/gateways/bone_1.json"
-hash = "8dc1ef03f5a8a0e549487972764cad8aabb964beb1781334d8387111b1b0d762"
+hash = "91969f168bac89eb91028e60ad1cc523a48dd0338f65555cfb6782dfa73975af"
 
 [[files]]
 file = "kubejs/data/liandong/gateways/bone_2.json"
-hash = "bb87506ac1920f21d1ec90661a1a76d851827d4682429ed48fc711a53c07ecaf"
+hash = "0b1890fce9bbe74f032c321198b3c42b5e44d400fed606fdce62c20f161b1cc9"
 
 [[files]]
 file = "kubejs/data/liandong/gateways/boss_frostmaw.json"
-hash = "edc68e88c9d53fddfe218ae410ee8c6b84dcdff1e14c5344d9c05916d023d82f"
+hash = "928852c41ca87219d55e4ae9cdb879fa5bfd9481dcbb73d8167473c2c3d14571"
 
 [[files]]
 file = "kubejs/data/liandong/gateways/boss_harbinger.json"
-hash = "f5f07e15ac1a943c123ebf6cf68149c90b1f4a97057ace25bce8dbb7427b0a53"
+hash = "1bf29d13b7abf74dc2fd39b9b92f844fae4da649f58927dc0d780b6eaa0eea70"
 
 [[files]]
 file = "kubejs/data/liandong/gateways/boss_ignis.json"
-hash = "2f181993e2dccf629f67bfb8072ff148dcdf89ebe8047ab03d9813211fb23c07"
+hash = "efecd65e1184eeb761cf3074ba2d3b19ecbcb83ed8d0a478515be3b31a550138"
 
 [[files]]
 file = "kubejs/data/liandong/gateways/boss_maledictus.json"
-hash = "39bd09139526972803c7e281c47a17fdb8bf77fd02e0837bf7b5c9a55e085bfa"
+hash = "73f4942f8380ffa4cbbfb683f9457a5e23d5665d836f2a61fbb8f750b73b952e"
 
 [[files]]
 file = "kubejs/data/liandong/gateways/boss_monstrosity.json"
-hash = "7c5243bfd41b99451f23a31a3f0646fb184359e11efed52fe8a8520ce671f2be"
+hash = "564bc7fb09a618e19bae8031a13d73b8d1d06ff8c7c3f4bc95494dc858f45b1d"
 
 [[files]]
 file = "kubejs/data/liandong/gateways/boss_remnant.json"
-hash = "a234d2e9be64b0c8f658f7774a3c8c7e3644d6e5bf84add58eb26045c39bdecb"
+hash = "be8adf671de5eacf4dca1fe269b03a9606d7a30dfc7a117c400d7ca64e2e77f4"
 
 [[files]]
 file = "kubejs/data/liandong/gateways/deep.json"
@@ -1566,19 +1566,19 @@ hash = "66b2253b594ccb3df35f45097cca65f45530b61b843dd3121f53538b22b599ff"
 
 [[files]]
 file = "kubejs/data/liandong/gateways/rot_1.json"
-hash = "3fd1668a82a87f028d7eb42bbb5649af78929bb862e89ac7399f13ecf2bba19b"
+hash = "af779c47081dcbb83988b6a98d5b8e5903113e2593ee36d81437d57a060cbe33"
 
 [[files]]
 file = "kubejs/data/liandong/gateways/rot_2.json"
-hash = "10fc729061b6fd3bcdd5e4f7265cbb5b5fc05c7e500b19a2e94198c6d76522b6"
+hash = "7f5296b569c2bb555ae606f0b5fcf38d60b925dd18b7f0191c5236326ce9bc5a"
 
 [[files]]
 file = "kubejs/data/liandong/gateways/void_1.json"
-hash = "9de1533fb213e6d6ea8b17451ba226595a1724516e215503a33524d22a36818e"
+hash = "ebb806feb36be268e306d8be6582856050d0aef9f53ae5377fb41ed8f21239c4"
 
 [[files]]
 file = "kubejs/data/liandong/gateways/void_2.json"
-hash = "9879e6f09bf841392fa8bb52eff61935725d6edc878ffc3ae85040eb9759821e"
+hash = "741dd870560715c11763a46ef8cf49f76aed3f02e873b078f21c196c4b429aab"
 
 [[files]]
 file = "kubejs/data/liandong/loot_modifiers/blood_moon_gear.json"
@@ -1593,12 +1593,36 @@ file = "kubejs/data/liandong/loot_modifiers/layer_1_scrap.json"
 hash = "82cfc54d0d57c470368956a865dd0f25b9fa0f7d8f8272381ea05131e79bde99"
 
 [[files]]
+file = "kubejs/data/liandong/loot_modifiers/mark_bone.json"
+hash = "22c134867a537ee2562dcb7b170216ef4ec9bac535003b94555cea640930aa82"
+
+[[files]]
+file = "kubejs/data/liandong/loot_modifiers/mark_rot.json"
+hash = "86b1c375654bf8d2338489d60e5e5587418445977ba2ca979919263bcdf6b4a7"
+
+[[files]]
+file = "kubejs/data/liandong/loot_modifiers/mark_void.json"
+hash = "39b7b4df6a6472003212eedb9266d26df86a20b4017207f090278e5ebaaf86f9"
+
+[[files]]
 file = "kubejs/data/liandong/loot_modifiers/mob_gear.json"
 hash = "272b72d7ff5986bef45a47899da303a9514b3a284ab809367bb1698714c54d83"
 
 [[files]]
 file = "kubejs/data/liandong/loot_table/boss/ferrous_wroughtnaut.json"
 hash = "f807d9608dac551eb284ff3e9900ddd5d8407411cd3b3f6dcf9c3a1199557dd2"
+
+[[files]]
+file = "kubejs/data/liandong/loot_table/marks/bone.json"
+hash = "6e5b429763778a5ed6870e7d71d33c64a598f3b009df910b98c0a82428d0f969"
+
+[[files]]
+file = "kubejs/data/liandong/loot_table/marks/rot.json"
+hash = "29df285fd6751cd313822a829c9019141458dea84b6342e4519f8c60c872c393"
+
+[[files]]
+file = "kubejs/data/liandong/loot_table/marks/void.json"
+hash = "acdcf159e0510df5bbdb33bde6bf64d8a74db1f6cee96bcdb49a863ce3abd3ed"
 
 [[files]]
 file = "kubejs/data/liandong/loot_table/quench/layer_1_chest.json"
@@ -1757,6 +1781,10 @@ file = "kubejs/data/liandong/recipe/gateways/bone_1_certus.json"
 hash = "67415573126569c4623f240c2217ba3341b5b16a8ff0c733d62eb059946feeaf"
 
 [[files]]
+file = "kubejs/data/liandong/recipe/gateways/bone_1_mark.json"
+hash = "7496c626a42cb0f10ce8164fd5eabb0ea60aba00ee4a0f1313fb875595d48ba0"
+
+[[files]]
 file = "kubejs/data/liandong/recipe/gateways/bone_2.json"
 hash = "89c5911e79e93bd4dffdc8199d883c3dc2a0d6b75f4fcf18ce862bd9168661f7"
 
@@ -1793,6 +1821,10 @@ file = "kubejs/data/liandong/recipe/gateways/rot_1.json"
 hash = "e12a11884104e1c6edeecc7fc1d8470066816a53a2232e11e437578cea222d47"
 
 [[files]]
+file = "kubejs/data/liandong/recipe/gateways/rot_1_mark.json"
+hash = "97ef77d2972c819161e90f8b6590ac9061914fd32bd264771fd23f1d77c22e65"
+
+[[files]]
 file = "kubejs/data/liandong/recipe/gateways/rot_2.json"
 hash = "72f4a86cbc94645c2fa060a860e6c97c68b4dd213231d0a168db1d2eeec6531c"
 
@@ -1801,8 +1833,28 @@ file = "kubejs/data/liandong/recipe/gateways/void_1.json"
 hash = "c015e2456859ad16e4ff4285bbce2563446f3c6b57620dd204ca9339f7d0d09e"
 
 [[files]]
+file = "kubejs/data/liandong/recipe/gateways/void_1_mark.json"
+hash = "42fb24aa76b6c462b2cdbe47f69320007d4eecfc8d296c366c16561b99b72ca9"
+
+[[files]]
 file = "kubejs/data/liandong/recipe/gateways/void_2.json"
 hash = "943fc9ffa642df21bd113d301347b7b2d30c2bb97eb2a10f65bfdf45258d273c"
+
+[[files]]
+file = "kubejs/data/liandong/recipe/token/bone.json"
+hash = "08dbb19f18ccc41f24a295b7e7080737f92ea4063ac61a6d18f0022421af7cb3"
+
+[[files]]
+file = "kubejs/data/liandong/recipe/token/rot.json"
+hash = "deb64385b661c525fc254631af5b6f93041dd53f97caced20484c63f749e3ea9"
+
+[[files]]
+file = "kubejs/data/liandong/recipe/token/void.json"
+hash = "925addafa2827f59169e636dcddaa875c65754a4173456f0f6e172a0eec80a44"
+
+[[files]]
+file = "kubejs/data/liandong/tags/entity_type/void_family.json"
+hash = "06968d8cdd8406c92ba9f818a5707a40bb49521e2da0bc85b47b192baa9604d5"
 
 [[files]]
 file = "kubejs/data/liandong/tags/item/arcane_fish.json"
@@ -1886,7 +1938,7 @@ hash = "1ddd8157cb1f20692d34916cf04c24fafb323cf0006ef33dc1ba391801a7103b"
 
 [[files]]
 file = "kubejs/data/neoforge/loot_modifiers/global_loot_modifiers.json"
-hash = "4721a32f2b237b31bb282e5736b101839bbb1abd34c17efc5901f16b8b00c7b0"
+hash = "636f3d84e52cba9d965728b56d6cfe7dc4a3c905e116cff5c012ca0700425d9a"
 
 [[files]]
 file = "kubejs/data/nova_structures/loot_table/special_items/curse_linger.json"
@@ -1970,7 +2022,7 @@ hash = "aa5a2b727e60c64964f2c79543a825ed34d61d9528566df74929ed7f7ee146fb"
 
 [[files]]
 file = "kubejs/server_scripts/22_guild_ui.js"
-hash = "fa718c8b6306391d47e635785b57659f5983644844f3e4d0a20976cc5a1f2d42"
+hash = "cf2b6f95ebdce7a6fe0bc603f073c67f5cb9c70bafbff571735a4657fc5e42f6"
 
 [[files]]
 file = "kubejs/server_scripts/24_skills.js"
@@ -2034,7 +2086,7 @@ hash = "8d234a8f79532c2576b94fd0b64d60962a7ff7bfd3a3fa14dd5ac8c933fae01c"
 
 [[files]]
 file = "kubejs/startup_scripts/00_components.js"
-hash = "1a333832c1dc13090023b70e96db081873e505e6e12102b6e77144e3f68ac153"
+hash = "a8de8fd9535351ce99695bab5d0512c32f3da6012379332bb24a5209b124574a"
 
 [[files]]
 file = "mods/ae2.pw.toml"

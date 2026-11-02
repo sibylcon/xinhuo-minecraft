@@ -116,4 +116,4 @@
 | 文书 | 资料、汉化、文档、日志归类、只读巡查 | DeepSeek V4.1 Flash → gpt-6-luna → GLM-5.3 Flash |
 | 复核 | 只读核对，必须和执行者不同厂商 | Codex 做的给 Kimi K3.1 Pro；Command Code 做的给 gpt-6.1-sol |
 
-失败或复核退回自动升一档，主程也失败就停下等 Claude。Claude 写卡后把任务加进 `tools/ai/queue.json`（id、title、role、brief、card、write 写入范围、after 依赖），用 `python3 tools/ai/dispatch.py loop 3` 派活，`status` 看进度，失败分支留在 `ai/<id>-<轮次>`。发布、mc update、动世界或玩家数据一律不进队列。复核是模型互审，不替代第 7 节「独立验收」档的卡由 Claude 把关。
+工具报错换同级下一个模型；卡住、校验失败、复核退回升一档并在上一轮分支上接着做，主程也失败就停下等 Claude。Claude 写卡后把任务加进 `tools/ai/queue.json`（id、title、role、brief、card、write 写入范围、after 依赖；要起服的场景写进 `verify`，由调度器在主机上排队跑，不留给执行模型；要联网的加 `net: true`，只派 Command Code），用 `python3 tools/ai/dispatch.py loop 3` 派活，`status` 看进度和各模型战绩，失败分支留在 `ai/<id>-<轮次>`。改了调度器或换模型先跑 `doctor`（执行模型真写文件）。发布、mc update、动世界或玩家数据一律不进队列。复核是模型互审，不替代第 7 节「独立验收」档的卡由 Claude 把关。

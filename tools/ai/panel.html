@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>调度面板</title>
+<style>
+:root{--bg:#f6f6f3;--card:#fff;--ink:#22221f;--dim:#73736c;--line:#e3e3dc;--ok:#2c7a4b;--run:#1f6fb2;--warn:#a86a00;--bad:#b3362b}
+@media (prefers-color-scheme:dark){:root{--bg:#191917;--card:#232320;--ink:#ecece6;--dim:#9b9b92;--line:#34342f;--ok:#58b57d;--run:#62a9e6;--warn:#dba43f;--bad:#e8776b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,"PingFang SC",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:16px}
+#hero{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--dim);border-radius:8px;padding:14px 16px;margin-bottom:12px}
+#hero.run{border-left-color:var(--run)}#hero.warn{border-left-color:var(--warn)}#hero.bad{border-left-color:var(--bad)}
+#hero b{font-size:20px;display:block}#hero span{color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:12px;overflow-x:auto}
+h2{font-size:13px;color:var(--dim);margin:0 0 8px;font-weight:600}
+table{width:100%;border-collapse:collapse}td,th{padding:5px 8px 5px 0;text-align:left;border-top:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:500;border-top:0;white-space:nowrap}
+.tag{white-space:nowrap;font-weight:600}.ok{color:var(--ok)}.run{color:var(--run)}.warn{color:var(--warn)}.bad{color:var(--bad)}.dim{color:var(--dim)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}ul{list-style:none;margin:0;padding:0;font-size:13px}li{padding:2px 0}
+footer{color:var(--dim);font-size:12px}
+</style></head><body><main>
+<div id="hero"><b>读取中…</b><span></span></div>
+<section><h2>现在正在干活</h2><div id="now"></div></section>
+<section><h2>任务</h2><div id="tasks"></div></section>
+<div class="grid">
+<section><h2>模型战绩与体检</h2><div id="board"></div></section>
+<section><h2>最近发生</h2><ul id="events"></ul></section>
+</div>
+<footer id="foot"></footer>
+</main><script>
+const $=id=>document.getElementById(id);
+function table(heads,rows){ // 单元格一律走 textContent，日志内容不当 HTML
+  const t=document.createElement('table'),h=t.insertRow();
+  heads.forEach(x=>{const c=document.createElement('th');c.textContent=x;h.appendChild(c)});
+  rows.forEach(r=>{const tr=t.insertRow();r.forEach(c=>{const td=tr.insertCell();
+    if(c&&typeof c==='object'){td.textContent=c.t;td.className=c.c||''}else td.textContent=c??''})});
+  return t}
+const COLOR={'完成':'ok','进行中':'run','待办':'dim','等额度':'warn','等复核':'warn','等合并':'bad','已停止':'bad','等Claude':'dim'};
+const mins=s=>s==null?'':(s<60?s+' 秒':Math.floor(s/60)+' 分 '+(s%60)+' 秒');
+function render(s){
+  const active=s.tasks.filter(t=>t.status==='进行中'),ready=s.tasks.filter(t=>t.ready),
+    stuck=s.tasks.filter(t=>['已停止','等合并','等复核'].includes(t.status)),waitq=s.tasks.filter(t=>t.status==='等额度'),
+    claude=s.tasks.filter(t=>t.status==='等Claude').length;
+  const running=s.sched.length>0,hero=$('hero');let title,sub,cls='';
+  if(running){title='调度器运行中';cls='run';sub=s.sched.map(x=>x.what+'，已运行 '+x.etime).join('；')}
+  else if(stuck.length){title='调度器没在跑，有任务卡住';cls='bad';sub=stuck.map(t=>t.id).join('、')+' 等 Claude 处理'}
+  else if(ready.length){title='调度器没在跑，还有活没派';cls='warn';sub=ready.map(t=>t.id).join('、')+' 可以开跑，在 Claude 窗口说「继续」'}
+  else if(waitq.length){title='调度器没在跑，任务等额度';cls='warn';sub=waitq.map(t=>t.id).join('、')}
+  else{title='调度器空闲，队列没有可跑的任务';sub=claude?claude+' 张等 Claude 写卡':'全部做完了'}
+  hero.className=cls;hero.children[0].textContent=title;hero.children[1].textContent=sub;
+  const now=$('now');now.replaceChildren();
+  if(active.length)now.append(table(['任务','阶段','模型','第几轮','本轮用时'],active.map(t=>[t.id+' '+(t.title||''),t.phase||'排队',t.current||'',t.rounds||'',mins(t.seconds)])));
+  else{const p=document.createElement('div');p.className='dim';p.textContent=s.models.length?'':'没有模型在运行';now.append(p)}
+  if(s.models.length){const p=document.createElement('div');p.className='dim';p.textContent='模型进程：'+s.models.map(m=>m.model+'（'+m.etime+'）').join('、');now.append(p)}
+  if(s.trees.length){const p=document.createElement('div');p.className='dim';p.textContent='工作区：'+s.trees.map(x=>x.name+' 已改 '+x.changed+' 个文件').join('、');now.append(p)}
+  const order={'进行中':0,'等合并':1,'已停止':2,'等复核':3,'等额度':4,'待办':5,'等Claude':6,'完成':7};
+  const list=[...s.tasks].sort((a,b)=>(order[a.status||'待办']??9)-(order[b.status||'待办']??9));
+  $('tasks').replaceChildren(table(['状态','任务','角色','轮数','说明'],list.map(t=>{const st=t.status||'待办';
+    return[{t:st,c:'tag '+(COLOR[st]||'')},t.id+' '+(t.title||''),t.role,t.rounds||'',t.note||'']})));
+  const hp={};Object.entries(s.health).forEach(([k,v])=>{const [kind,e]=k.split(' ');const m=e.split(':')[1];(hp[m]=hp[m]||{})[kind]=v});
+  const cell=h=>!h?{t:'未测',c:'dim'}:{t:h.ok?'通过 '+h.time:'失败 '+h.time,c:h.ok?'ok':'bad'};
+  const b=$('board');b.replaceChildren(table(['模型','执行/成功','写入体检','复核体检'],s.board.map(x=>[x.model,{t:x.runs+' / '+x.wins,c:'num'+(x.runs?'':' dim')},cell(hp[x.model]?.['执行']),cell(hp[x.model]?.['复核'])])));
+  if(Object.keys(s.cooldown).length){const p=document.createElement('div');p.className='warn';p.textContent='额度冷却：'+Object.entries(s.cooldown).map(([k,v])=>k+' 还剩 '+v+' 分钟').join('、');b.append(p)}
+  $('events').replaceChildren(...(s.events.length?s.events:['还没有记录']).map(x=>{const l=document.createElement('li');l.textContent=x;return l}));
+  $('foot').textContent='每 3 秒刷新，最后更新 '+s.time;
+}
+async function tick(){try{render(await (await fetch('/api')).json())}
+  catch(e){$('hero').className='bad';$('hero').children[0].textContent='面板读不到数据';$('hero').children[1].textContent=String(e)}}
+tick();setInterval(tick,3000);
+</script></body></html>

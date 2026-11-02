@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """调度器离线测试：全部用 fake 引擎，不花任何额度。python3 tools/ai/test_dispatch.py"""
+import importlib.util
 import json
 import os
 import shutil
@@ -23,6 +24,9 @@ case "$1" in
   reject)  echo 'a.md 写错'; echo '结论：退回';;
   mumble)  echo '我觉得还行';;
   slow)    sleep 2; f=docs/a.md; case "$R" in *T2) f=docs/b.md;; esac; echo 并行 > $f; printf '完成\n' > "$R/结果.md";;
+  crash)   echo 工具坏了 >&2; exit 3;;
+  silent)  echo 只说话不干活;;
+  half)    echo 上一轮 > docs/b.md; echo 半成品 > docs/a.md; printf '卡住\n' > "$R/结果.md";;
   race)    echo 任务版 > docs/a.md; echo 主线抢先 > "$MAIN/docs/a.md"; printf '完成\n' > "$R/结果.md";;
 esac
 '''
@@ -104,6 +108,7 @@ def 额度耗尽进入冷却():
     assert t["status"] == "等额度", t
     state = json.loads((d / "work/ai-state.json").read_text("utf-8"))
     assert "fake" in state["cooldown"]
+    assert go(d, "loop", "1")["status"] == "等额度"  # 超时说明在空转
 
 
 @case
@@ -162,6 +167,112 @@ def 不重叠的任务并行且全部合并():
     assert (d / "docs/a.md").read_text().strip() == "并行" and (d / "docs/b.md").read_text().strip() == "并行"
     assert spent < 7, spent  # 串行至少要 8 秒（各执行+复核）
     clean(d)
+
+
+@case
+def 工具报错先换同级不升档():
+    for bad in ("crash", "silent"):
+        d = setup([f"fake:w.sh:{bad}", "fake:w.sh:good"], ["fake:w.sh:stuck"])
+        t = go(d)
+        assert t["status"] == "完成" and t["rounds"] == 2, t
+
+
+@case
+def 升档后接着上一轮成果做():
+    d = setup(["fake:w.sh:half"], ["fake:w.sh:good"])
+    q = json.loads((d / "tools/ai/queue.json").read_text("utf-8"))
+    q["tasks"][0]["write"] = ["docs/a.md", "docs/b.md"]
+    (d / "tools/ai/queue.json").write_text(json.dumps(q, ensure_ascii=False))
+    t = go(d)
+    assert t["status"] == "完成", t
+    assert (d / "docs/b.md").read_text().strip() == "上一轮", "上一轮成果丢了"
+    assert (d / "docs/a.md").read_text().strip() == "新内容"
+    left = subprocess.run(["git", "branch"], cwd=d, capture_output=True, text=True).stdout
+    assert "ai/T1" not in left, left
+
+
+@case
+def 等复核的任务补复核不重做():
+    d = setup(["fake:w.sh:good"], ["fake:w.sh:stuck"], review="fake:w.sh:mumble")
+    t = go(d)
+    assert t["status"] == "等复核" and t["hold"], t
+    cfg = json.loads((d / "tools/ai/roles.json").read_text("utf-8"))
+    cfg["review"]["fake"] = ["fake:w.sh:mumble", "fake:w.sh:pass"]
+    (d / "tools/ai/roles.json").write_text(json.dumps(cfg, ensure_ascii=False))
+    t = go(d)
+    assert t["status"] == "完成" and t["rounds"] == 1, t
+    assert (d / "docs/a.md").read_text().strip() == "新内容"
+    clean(d)
+
+
+@case
+def 一张失败不拦别张且不空转():
+    d = setup(["fake:w.sh:good"], ["fake:w.sh:good"])
+    cfg = json.loads((d / "tools/ai/roles.json").read_text("utf-8"))
+    cfg["roles"]["坏"] = {"chain": ["fake:w.sh:stuck"], "next": None}
+    (d / "tools/ai/roles.json").write_text(json.dumps(cfg, ensure_ascii=False))
+    q = {"tasks": [{"id": "T9", "title": "甲", "role": "坏", "brief": "a", "write": ["docs/b.md"]},
+                   {"id": "T1", "title": "乙", "role": "低", "brief": "b", "write": ["docs/a.md"]}]}
+    (d / "tools/ai/queue.json").write_text(json.dumps(q, ensure_ascii=False))
+    go(d, "loop", "1")
+    tasks = json.loads((d / "tools/ai/queue.json").read_text("utf-8"))["tasks"]
+    assert tasks[0]["status"] == "已停止", tasks
+    assert (d / "docs/a.md").read_text().strip() == "新内容", tasks
+
+
+@case
+def 被打断的任务重新排队():
+    d = setup(["fake:w.sh:good"], ["fake:w.sh:good"])
+    q = json.loads((d / "tools/ai/queue.json").read_text("utf-8"))
+    q["tasks"][0]["status"] = "进行中"
+    (d / "tools/ai/queue.json").write_text(json.dumps(q, ensure_ascii=False))
+    assert go(d)["status"] == "完成"
+
+
+@case
+def 联网任务不派给Codex():
+    d = setup(["codex:不存在:low", "fake:w.sh:good"], ["fake:w.sh:good"])
+    q = json.loads((d / "tools/ai/queue.json").read_text("utf-8"))
+    q["tasks"][0]["net"] = True
+    (d / "tools/ai/queue.json").write_text(json.dumps(q, ensure_ascii=False))
+    t = go(d)
+    assert t["status"] == "完成" and t["rounds"] == 1, t
+
+
+def module(d):
+    os.environ["AI_ROOT"] = str(d)
+    spec = importlib.util.spec_from_file_location("dispatch_t", d / "tools/ai/dispatch.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+@case
+def 只有写任务才给写权限():
+    d = setup(["fake:w.sh:good"], ["fake:w.sh:good"])
+    m = module(d)
+    seen = []
+    m.subprocess = type("S", (), {"run": lambda args, **k: seen.append(args) or type("R", (), {"returncode": 0, "stdout": "", "stderr": ""})(),
+                                  "TimeoutExpired": subprocess.TimeoutExpired, "DEVNULL": subprocess.DEVNULL})
+    m.call("cmd:x:high", "p", d, False, 5)
+    m.call("cmd:x:high", "p", d, True, 5)
+    assert "--yolo" in seen[0] and "--yolo" not in seen[1], seen
+
+
+@case
+def 沙箱只放行工作区():
+    d = Path(os.path.realpath(setup(["fake:w.sh:good"], ["fake:w.sh:good"])))
+    m = module(d)
+    tree = d / "work/wt/x"
+    tree.mkdir(parents=True)
+    sb = d.parent / f"{d.name}.sb"
+    sb.write_text(m.sandbox_profile(tree, True))
+    def touch(p):
+        return subprocess.run(["sandbox-exec", "-f", str(sb), "touch", str(p)], capture_output=True).returncode
+    assert touch(tree / "ok.txt") == 0
+    assert touch(d / "docs/外面.txt") != 0
+    sb.write_text(m.sandbox_profile(tree, False))
+    assert touch(tree / "no.txt") != 0
 
 
 fails = 0

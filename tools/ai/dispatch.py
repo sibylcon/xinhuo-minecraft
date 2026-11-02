@@ -2,11 +2,15 @@
 """多模型调度器：每张任务一个 git worktree 和分支，换厂商复核，通过才合并回 main。
 
 python3 tools/ai/dispatch.py status          看队列
-python3 tools/ai/dispatch.py doctor          逐个模型试通
+python3 tools/ai/dispatch.py doctor          逐个模型试通：执行模型真写文件，复核模型只读
 python3 tools/ai/dispatch.py next            跑下一张可自动的任务
-python3 tools/ai/dispatch.py loop [并行数]   连续跑到队列空，写入范围重叠的任务不同时跑
+python3 tools/ai/dispatch.py loop [并行数]   连续跑到没有可跑的任务，写入范围重叠的不同时跑，一张失败不拦别张
 python3 tools/ai/dispatch.py run <id>        指定跑一张
 
+队列字段：verify 是完成后调度器在主机上跑的命令，起服场景写这里，执行模型不用自己跑；
+net: true 只派给 Command Code（它的沙箱挡 ssh 和密钥，Codex 沙箱断网）。
+工具报错或没写结果换同级下一个模型；卡住、校验失败、复核退回升一档，并在上一轮分支上接着做。
+loop 运行时不要手改 queue.json，结束时会被覆盖。
 失败的分支保留在 ai/<id>-<次数>，main 不受影响。
 发布、改线上、动世界和玩家数据不进队列，由 Claude 与人工流程处理。
 """
@@ -20,6 +24,7 @@ import sys
 import tempfile
 import threading
 import time
+from contextlib import nullcontext
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
 
@@ -30,16 +35,26 @@ TREES = ROOT / "work/wt"
 STATE = ROOT / "work/ai-state.json"
 LOCK = ROOT / "work/ai.lock"
 BOARD = AI / "运行状态.md"
+EVENTS = ROOT / "work/ai-events.log"  # 面板读的流水
+HEALTH = ROOT / "work/ai-doctor.json"
 SHARED = ["test-server", "tools/client-test", "tools/verify-data", "tools/reports/registry", "tools/reports/lang"]  # 校验要读的大目录，不进 git，只读链接
 LIMIT_RE = re.compile(r"rate.?limit|usage limit|quota|429|too many requests|credit|额度|limit reached|hit your", re.I)
 CMD = "/Applications/Command Code.app/Contents/Resources/app/node_modules/command-code/dist/index.mjs"
 CODEX = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
 HOME = str(Path.home())
 MU = threading.RLock()  # 队列文件、状态文件、main 分支都只许一个线程碰
+SERVER = threading.Lock()  # 测试服只有一个，场景排队跑
 
 
 def now():
     return time.strftime("%m-%d %H:%M")
+
+
+def event(text):
+    with MU:
+        EVENTS.parent.mkdir(parents=True, exist_ok=True)
+        with open(EVENTS, "a", encoding="utf-8") as f:
+            f.write(f"{now()} {text}\n")
 
 
 def load(path, default):
@@ -86,15 +101,16 @@ def checkpoint():
             git("commit", "-qm", f"调度器存档 {now()}")
 
 
-def open_tree(tag):
+def open_tree(tag, base="main", save=True):
     with MU:
-        checkpoint()
+        if save:
+            checkpoint()
         path = TREES / tag
         if path.exists():
             git("worktree", "remove", "--force", str(path))
         git("worktree", "prune")
         git("branch", "-D", f"ai/{tag}", check=False)
-        git("worktree", "add", "-q", "-b", f"ai/{tag}", str(path), "main")
+        git("worktree", "add", "-q", "-b", f"ai/{tag}", str(path), base)
     for rel in SHARED:
         src = ROOT / rel
         if src.exists():
@@ -109,12 +125,12 @@ def close_tree(path):
 
 
 def commit_tree(path, msg):
-    """提交工作区内全部改动，返回改动路径。"""
+    """提交工作区内全部改动，返回本分支相对 main 的全部改动路径（含前几轮）。"""
     git("add", "-A", cwd=path)
-    paths = [p.strip('"') for p in git("diff", "--cached", "--name-only", "HEAD", cwd=path).split("\n") if p]
-    if paths:
+    if git("diff", "--cached", "--name-only", "HEAD", cwd=path).strip():
         git("commit", "-qm", msg, cwd=path)
-    return paths
+    out = git("-c", "core.quotepath=off", "diff", "--name-only", "main...HEAD", cwd=path)
+    return [p.strip('"') for p in out.split("\n") if p]
 
 
 def merge(branch, msg):
@@ -167,12 +183,13 @@ def call(engine, prompt, tree, readonly, timeout):
         os.write(fd, sandbox_profile(tree, not readonly).encode())
         os.close(fd)
         args = ["sandbox-exec", "-f", sb, "node", CMD, "-p", prompt, "--model", model, "--effort", effort,
-                "--trust", "--skip-onboarding", "--no-auto-update", "--permission-mode", "yolo",
-                "--tools-all", "--max-turns", "80"]
+                "--trust", "--skip-onboarding", "--no-auto-update", "--tools-all", "--max-turns", "80"]
+        if not readonly:  # -p 模式没有确认弹窗，不给就只能读；写入范围由 sandbox-exec 限在工作区
+            args.append("--yolo")
         env = clean_env()
     try:
         r = subprocess.run(args, cwd=tree, env=env, stdin=subprocess.DEVNULL, capture_output=True,
-                           text=True, timeout=timeout)
+                           text=True, errors="replace", timeout=timeout)
         return r.returncode, r.stdout, r.stdout + "\n" + r.stderr
     except subprocess.TimeoutExpired as e:
         text = e.stdout.decode(errors="ignore") if isinstance(e.stdout, bytes) else (e.stdout or "")
@@ -186,7 +203,12 @@ def worker_prompt(t, feedback):
     brief = t["brief"]
     if t.get("card"):
         brief += f"\n任务卡：{t['card']}（只读这张卡的「需读」所列内容）。"
-    fix = f"\n\n上一轮被退回，必须先解决：\n{feedback[-3000:]}" if feedback else ""
+    fix = f"\n\n上一轮没过，工作区里是它留下的内容，接着做，必须先解决：\n{feedback[-3000:]}" if feedback else ""
+    extra = ""
+    if t.get("verify"):
+        extra += f"\n- 你完成后调度器会在主机上跑：{'；'.join(t['verify'])}。你不用也不能自己跑，不要因为跑不了它写「卡住」；失败会带着输出退回给你。"
+    if t.get("net"):
+        extra += "\n- 本任务可以联网只读查公开资料。"
     return f"""你是《薪火》Minecraft 整合包项目的执行者，只做下面这一件事。当前目录是这张任务专用的 git 工作区。
 
 任务 {t['id']}：{t['title']}
@@ -196,7 +218,7 @@ def worker_prompt(t, feedback):
 - 用中文。只能改这些路径：{', '.join(t.get('write', [])) or '（不改项目文件）'}。
 - 不跑 git 提交，不连服务器，不起测试服，不运行 packwiz update --all，不重跑一次性生成器。
 - 不确定的写「未验证」，不编造。任务外的问题只记录，不顺手改。
-- 不更新 STATUS.md 和任务板，调度器和总监负责。
+- 不更新 STATUS.md 和任务板，调度器和总监负责。{extra}
 - 完成后写 tools/reports/ai/{t['id']}/结果.md：第一行只写「完成」或「卡住」，后面写做了什么、改了哪些文件、怎么验证的、还缺什么。"""
 
 
@@ -221,7 +243,11 @@ def verify(t, paths, tree):
     if any(p.startswith("pack/") for p in paths):
         cmds.append("python3 tools/scripts/datacheck.py")
     for c in cmds:
-        r = subprocess.run(c, shell=True, cwd=tree, capture_output=True, text=True, timeout=600)
+        with SERVER if "scenario.py" in c else nullcontext():
+            try:
+                r = subprocess.run(c, shell=True, cwd=tree, capture_output=True, text=True, errors="replace", timeout=1800)
+            except subprocess.TimeoutExpired:
+                return f"校验超时：{c}"
         if r.returncode:
             return f"校验失败：{c}\n{(r.stdout + r.stderr)[-1500:]}"
     return ""
@@ -240,28 +266,35 @@ def set_cooldown(engine, minutes):
 
 
 def review(t, engine, tree, cfg, logdir, n, report):
-    rev = cfg["review"].get(engine.split(":")[0], cfg["review"]["codex"])
-    if cooled(rev):
-        return None, f"复核方 {rev.split(':')[0]} 额度冷却中"
-    diff = git("show", "--format=", "HEAD", cwd=tree)
-    code, out, full = call(rev, review_prompt(t, diff, report), tree, True, cfg["timeout_minutes"] * 60)
-    (logdir / f"{n}-复核.log").write_text(full, "utf-8")
-    if code and LIMIT_RE.search(full[-4000:]):
-        set_cooldown(rev, cfg["cooldown_minutes"])
-        return None, "复核方额度耗尽"
-    lines = [x.strip() for x in out.strip().splitlines() if x.strip()]
-    last = lines[-1] if lines else ""
-    if "结论：通过" in last:
-        return True, out
-    if "结论：退回" in last:
-        return False, out
-    return None, f"复核没有给出明确结论（退出码{code}）"
+    revs = cfg["review"].get(engine.split(":")[0], cfg["review"]["codex"])
+    diff = git("diff", "main...HEAD", cwd=tree)
+    note = "复核方额度冷却中"
+    for rev in [revs] if isinstance(revs, str) else revs:
+        if cooled(rev):
+            continue
+        code, out, full = call(rev, review_prompt(t, diff, report), tree, True, cfg["timeout_minutes"] * 60)
+        (logdir / f"{n}-复核.log").write_text(f"[{rev}]\n{full}", "utf-8")
+        if code and LIMIT_RE.search(full[-4000:]):
+            set_cooldown(rev, cfg["cooldown_minutes"])
+            note = "复核方额度耗尽"
+            continue
+        lines = [x.strip() for x in out.strip().splitlines() if x.strip()]
+        last = lines[-1] if lines else ""
+        if "结论：通过" in last:
+            return True, out
+        if "结论：退回" in last:
+            return False, out
+        note = f"复核没有给出明确结论（退出码{code}）"
+    return None, note
 
 
-def attempt(t, engine, n, feedback, cfg, logdir):
-    """跑一轮。返回 (结果, 文字)：done/limit/retry/hold/merge。"""
+def attempt(t, q, engine, n, feedback, cfg, logdir):
+    """跑一轮。返回 (结果, 文字)：done/limit/tool/retry/hold/merge。"""
     tag = f"{t['id']}-{n}"
-    tree = open_tree(tag)
+    base = t.get("base", "main")
+    if not git("rev-parse", "--verify", "-q", base, check=False).strip():
+        base = "main"
+    tree = open_tree(tag, base)
     keep = False
     try:
         code, _, full = call(engine, worker_prompt(t, feedback), tree, False, cfg["timeout_minutes"] * 60)
@@ -270,17 +303,20 @@ def attempt(t, engine, n, feedback, cfg, logdir):
         report = result.read_text("utf-8") if result.exists() else ""
         if result.parent.exists():  # 报告目录不进 git，工作区删除前带回主目录
             shutil.copytree(result.parent, logdir / f"第{n}轮", dirs_exist_ok=True)
-        if code and LIMIT_RE.search(full[-4000:]):
+        if (code or not report.strip()) and LIMIT_RE.search(full[-4000:]):
             set_cooldown(engine, cfg["cooldown_minutes"])
-            return "limit", ""
+            return "limit", "额度耗尽"
         paths = commit_tree(tree, f"{t['id']}：{t['title']}（第{n}轮，{engine.split(':')[1]}）")
         keep = bool(paths)
         bad = [p for p in paths if not allowed(p, t.get("write", []))]
         head = report.splitlines()[0].strip() if report.strip() else ""
-        if code:
-            return "retry", f"退出码 {code}：{full[-1200:]}"
         if bad:
+            t.pop("base", None)  # 越权的内容不带进下一轮
             return "retry", "越权改动：" + "、".join(bad[:10])
+        if paths:
+            t["base"] = f"ai/{tag}"
+        if code or not report.strip():
+            return "tool", f"退出码 {code}，未写结果.md：{full[-1200:]}"
         if head != "完成":
             return "retry", f"结果.md 第一行是「{head or '空'}」：{report[:1200] or '未写结果.md'}"
         problem = verify(t, paths, tree)
@@ -288,6 +324,8 @@ def attempt(t, engine, n, feedback, cfg, logdir):
             return "retry", problem
         t.update(engine=engine, changed=paths, branch=f"ai/{tag}")
         if t.get("review", True) and paths:
+            t["phase"] = "复核"
+            save_queue(q)
             ok, text = review(t, engine, tree, cfg, logdir, n, report)
             if ok is None:
                 return "hold", text
@@ -306,6 +344,51 @@ def attempt(t, engine, n, feedback, cfg, logdir):
                 git("branch", "-D", f"ai/{tag}", check=False)
 
 
+KINDS = {"done": "完成", "limit": "额度耗尽，换模型", "tool": "工具失败，换同级", "retry": "没过，升一档",
+         "hold": "等复核", "merge": "合并冲突，等 Claude"}
+
+
+def recheck(t, cfg, logdir):
+    """等复核的任务不重做，只重新复核并合并。"""
+    tag = f"{t['id']}-复核"
+    tree = open_tree(tag, t["branch"])
+    try:
+        path = logdir / f"第{t['rounds']}轮/结果.md"
+        report = path.read_text("utf-8") if path.exists() else ""
+        ok, text = review(t, t["engine"], tree, cfg, logdir, t["rounds"], report)
+    finally:
+        close_tree(tree)
+        with MU:
+            git("branch", "-D", f"ai/{tag}", check=False)
+    if ok is None:
+        return "hold", text
+    if not ok:
+        t["base"] = t["branch"]
+        return "retry", "复核退回：\n" + text
+    err = merge(t["branch"], f"合并 {t['id']}：{t['title']}")
+    return ("merge", err) if err else ("done", f"{t['engine'].split(':')[1]} 完成，复核补过")
+
+
+def settle(t, q, kind, text):
+    """done/hold/merge 收尾，返回 True/False；其余返回 None 表示继续。"""
+    if kind in ("done", "hold", "merge"):
+        t.pop("current", None)
+        t.pop("phase", None)
+    if kind == "done":
+        t.pop("base", None)
+        t.update(status="完成", note=text, finished=now())
+        with MU:
+            for i in range(1, t["rounds"] + 1):  # -d 只删已合并的，越权留底的不动
+                git("branch", "-d", f"ai/{t['id']}-{i}", check=False)
+        save_queue(q)
+        return True
+    if kind in ("hold", "merge"):
+        t.update(status="等复核" if kind == "hold" else "等合并", note=text.replace("\n", " ")[:80], hold=kind == "hold")
+        save_queue(q)
+        return False
+    return None
+
+
 def run_task(t, q):
     cfg = roles()
     if t["role"] not in cfg["roles"]:
@@ -314,36 +397,48 @@ def run_task(t, q):
         return False
     logdir = REPORTS / t["id"]
     logdir.mkdir(parents=True, exist_ok=True)
+    held = t.pop("hold", False)
     t.update(status="进行中", started=now())
     save_queue(q)
     role, feedback, n = t["role"], "", t.get("rounds", 0)
+    if held:
+        kind, feedback = recheck(t, cfg, logdir)
+        done = settle(t, q, kind, feedback)
+        if done is not None:
+            return done
     while role:
         spec = cfg["roles"][role]
         moved = False
         for engine in spec["chain"]:
-            if cooled(engine):
+            if cooled(engine) or (t.get("net") and engine.startswith("codex:")):
                 continue
             n += 1
             t["rounds"] = n
-            kind, text = attempt(t, engine, n, feedback, cfg, logdir)
+            t.update(current=engine.split(":")[1], phase="执行", round_started=time.time())
+            save_queue(q)
+            event(f"{t['id']} 第{n}轮开始：{engine.split(':')[1]}")
+            kind, text = attempt(t, q, engine, n, feedback, cfg, logdir)
+            event(f"{t['id']} 第{n}轮结果：{KINDS.get(kind, kind)}")
+            done = settle(t, q, kind, text)
+            if done is not None:
+                return done
+            (logdir / f"{n}-问题.md").write_text(text, "utf-8")
             if kind == "limit":
                 continue
-            if kind == "done":
-                t.update(status="完成", note=text, finished=now())
-                save_queue(q)
-                return True
-            if kind in ("hold", "merge"):
-                t.update(status="等复核" if kind == "hold" else "等合并", note=text.replace("\n", " ")[:80])
-                save_queue(q)
-                return False
-            feedback, moved = text, True
-            (logdir / f"{n}-问题.md").write_text(text, "utf-8")
-            break  # 非额度问题不换同级，直接升级
+            feedback = text
+            if kind == "tool":  # 工具坏了换同级，不算这一档做不了
+                continue
+            moved = True
+            break  # 做不下去才升级
         if not moved and not feedback:
+            t.pop("current", None)
             t.update(status="等额度", note=f"{role}额度已用完，冷却后自动重试")
             save_queue(q)
             return False
         role = spec["next"]
+    t.pop("current", None)
+    t.pop("phase", None)
+    event(f"{t['id']} 已停止，等 Claude 处理")
     t.update(status="已停止", note=(feedback.replace("\n", " ")[:80] or "已无可用模型"))
     save_queue(q)
     return False
@@ -371,7 +466,15 @@ def busy():
 
 def ready(t, q):
     done = {x["id"] for x in q["tasks"] if x.get("status") == "完成"}
-    return t.get("status", "待办") in ("待办", "等额度") and t.get("auto", True) and set(t.get("after", [])) <= done
+    waiting = t.get("status", "待办") in ("待办", "等额度") or (t.get("status") == "等复核" and t.get("hold"))
+    return waiting and t.get("auto", True) and set(t.get("after", [])) <= done
+
+
+def recover(q):
+    """拿到运行锁时还写着进行中的，是上次被打断留下的，放回队列。"""
+    for t in q["tasks"]:
+        if t.get("status") == "进行中":
+            t.update(status="待办", note="上次运行被打断，重新排队")
 
 
 def overlap(a, b):
@@ -388,6 +491,7 @@ def cmd_next():
         print("STATUS 显示有人在做，本次不跑：", who[:60])
         return 2
     q = queue()
+    recover(q)
     for t in q["tasks"]:
         if ready(t, q):
             print("开始", t["id"], t["title"], flush=True)
@@ -404,16 +508,18 @@ def cmd_loop(jobs):
         print("STATUS 显示有人在做，本次不跑：", who[:60])
         return 2
     q = queue()
-    running, failed = {}, False
+    recover(q)
+    running, tried, failed = {}, set(), False
     with ThreadPoolExecutor(jobs) as pool:
         while True:
             with MU:
                 for t in q["tasks"]:
-                    if len(running) >= jobs or failed:
+                    if len(running) >= jobs:
                         break
-                    if not ready(t, q) or any(overlap(t, x) for x in running.values()):
+                    if t["id"] in tried or not ready(t, q) or any(overlap(t, x) for x in running.values()):
                         continue
                     print("开始", t["id"], t["title"], flush=True)
+                    tried.add(t["id"])
                     t["status"] = "进行中"
                     running[pool.submit(run_task, t, q)] = t
             if not running:
@@ -421,13 +527,21 @@ def cmd_loop(jobs):
             finished, _ = wait(running, return_when=FIRST_COMPLETED)
             for f in finished:
                 t = running.pop(f)
-                failed = failed or not f.result()
+                try:
+                    failed = not f.result() or failed
+                except Exception as e:
+                    failed = True
+                    t.update(status="已停止", note=f"调度器出错：{e}"[:80])
+                    save_queue(q)
                 report(t)
 
 
 def cmd_run(tid):
     q = queue()
-    t = next(x for x in q["tasks"] if x["id"] == tid)
+    t = next((x for x in q["tasks"] if x["id"] == tid), None)
+    if not t:
+        print("队列里没有", tid)
+        return 2
     t["status"] = "待办"
     ok = run_task(t, q)
     report(t)
@@ -440,20 +554,50 @@ def cmd_status():
     left = {k: int((v - time.time()) / 60) for k, v in load(STATE, {}).get("cooldown", {}).items() if v > time.time()}
     if left:
         print("额度冷却（分钟）：", left)
+    print("\n模型 执行轮数/成功：")
+    for model, (runs, wins) in scoreboard().items():
+        print(f"  {model:<36} {runs}/{wins}")
     return 0
+
+
+def scoreboard():
+    cfg = roles()
+    stats = {e.split(":")[1]: [0, 0] for r in cfg.get("roles", {}).values() for e in r["chain"]}
+    for log in REPORTS.glob("*/*-执行.log"):
+        with open(log, encoding="utf-8", errors="replace") as f:
+            head = f.readline().strip().strip("[]").split(":")
+        if len(head) < 2:
+            continue
+        s = stats.setdefault(head[1], [0, 0])
+        s[0] += 1
+        s[1] += not log.with_name(log.name.replace("执行.log", "问题.md")).exists()
+    return stats
 
 
 def cmd_doctor():
     cfg = roles()
-    engines = {e for r in cfg["roles"].values() for e in r["chain"]} | set(cfg["review"].values())
-    tree = open_tree("doctor")
+    workers = {e for r in cfg["roles"].values() for e in r["chain"]}
+    reviewers = {e for v in cfg["review"].values() for e in ([v] if isinstance(v, str) else v)}
+    tree = open_tree("doctor", save=False)
+    probe = tree / "doctor-check.txt"
     bad = 0
     try:
-        for e in sorted(engines):
-            code, out, full = call(e, "只回复：收到", tree, True, 180)
-            ok = code == 0 and "收到" in out
-            bad += not ok
-            print("通过" if ok else "失败", e, "" if ok else full[-160:].replace("\n", " "), flush=True)
+        for kind, group in (("执行", workers), ("复核", reviewers)):
+            for e in sorted(group):
+                probe.unlink(missing_ok=True)
+                if kind == "执行":
+                    code, out, full = call(e, f"在当前目录创建文件 {probe.name}，内容只有两个字：收到。不做别的。", tree, False, 300)
+                    ok = code == 0 and probe.exists() and "收到" in probe.read_text("utf-8", "replace")
+                else:
+                    code, out, full = call(e, "只回复：收到", tree, True, 180)
+                    ok = code == 0 and "收到" in out
+                bad += not ok
+                detail = "" if ok else full[-160:].replace("\n", " ")
+                print("通过" if ok else "失败", kind, e, detail, flush=True)
+                with MU:
+                    health = load(HEALTH, {})
+                    health[f"{kind} {e}"] = {"ok": ok, "time": now(), "detail": detail}
+                    save(HEALTH, health)
     finally:
         close_tree(tree)
         git("branch", "-D", "ai/doctor", check=False)

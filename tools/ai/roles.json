@@ -18,8 +18,8 @@
     }
   },
   "review": {
-    "codex": "cmd:moonshotai/kimi-k3.1-pro:high",
-    "cmd": "codex:gpt-6.1-sol:high"
+    "codex": ["cmd:moonshotai/kimi-k3.1-pro:high", "cmd:zai-org/glm-5.3:high"],
+    "cmd": ["codex:gpt-6.1-sol:high", "codex:gpt-6.1-terra:medium"]
   },
   "cooldown_minutes": 60,
   "timeout_minutes": 30
