@@ -1,0 +1,12 @@
+{
+ "item.liandong.tinder": "Tinder",
+ "block.liandong.heartfire_furnace": "Heartfire Furnace",
+ "tip.furnace.open": "§6The Heartfire Furnace§r awakens at Lv %s",
+ "tip.commission.done": "%1$s finished the Commission for %2$s coins",
+ "tip.commission.fail": "§cCommission failed:§r %s",
+ "tip.create.link": "Feed it with a Create mixer",
+ "tip.id": "liandong:tinder",
+ "tip.progress": "Progress: %s%%",
+ "tip.team": "%1$s invited %2$s to the team",
+ "tip.fuel": "Burns for %s seconds"
+}
