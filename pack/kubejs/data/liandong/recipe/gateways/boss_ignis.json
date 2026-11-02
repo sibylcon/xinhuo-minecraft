@@ -11,7 +11,7 @@
   "pattern": [
     "SOS",
     "ACA",
-    "SOS"
+    "FOF"
   ],
   "key": {
     "S": {
@@ -25,6 +25,9 @@
     },
     "C": {
       "item": "cataclysm:ignitium_ingot"
+    },
+    "F": {
+      "item": "farmersdelight:steak_and_potatoes"
     }
   },
   "result": {

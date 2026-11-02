@@ -617,6 +617,168 @@
         "count": 1,
         "id": "minecraft:leather"
       }
+    },
+    "liandong:arcane_ingot": {
+      "type": "minecraft:crafting_shaped",
+      "pattern": [
+        "DDD",
+        "DWD",
+        "DDD"
+      ],
+      "key": {
+        "D": {
+          "item": "irons_spellbooks:arcane_essence"
+        },
+        "W": {
+          "item": "mekanism:ingot_steel"
+        }
+      },
+      "result": {
+        "id": "irons_spellbooks:arcane_ingot",
+        "count": 1
+      }
+    },
+    "liandong:brew_epic_ink": {
+      "type": "irons_spellbooks:alchemist_cauldron_brew",
+      "base_fluid": {
+        "amount": 1000,
+        "id": "irons_spellbooks:rare_ink"
+      },
+      "input": {
+        "item": "create:brass_ingot"
+      },
+      "results": [
+        {
+          "amount": 250,
+          "id": "irons_spellbooks:epic_ink"
+        }
+      ]
+    },
+    "liandong:brew_legendary_ink": {
+      "type": "irons_spellbooks:alchemist_cauldron_brew",
+      "base_fluid": {
+        "amount": 1000,
+        "id": "irons_spellbooks:epic_ink"
+      },
+      "input": {
+        "item": "mekanism:alloy_reinforced"
+      },
+      "results": [
+        {
+          "amount": 250,
+          "id": "irons_spellbooks:legendary_ink"
+        }
+      ]
+    },
+    "liandong:archmage_book_upgrade": {
+      "type": "ars_nouveau:book_upgrade",
+      "category": "misc",
+      "ingredients": [
+        {
+          "item": "ars_nouveau:apprentice_spell_book"
+        },
+        {
+          "tag": "c:ender_pearls"
+        },
+        {
+          "tag": "c:ender_pearls"
+        },
+        {
+          "tag": "c:ender_pearls"
+        },
+        {
+          "item": "create:precision_mechanism"
+        },
+        {
+          "item": "create:precision_mechanism"
+        },
+        {
+          "item": "minecraft:totem_of_undying"
+        },
+        {
+          "item": "minecraft:nether_star"
+        },
+        {
+          "item": "ars_nouveau:wilden_tribute"
+        }
+      ],
+      "result": {
+        "count": 1,
+        "id": "ars_nouveau:archmage_spell_book"
+      }
+    },
+    "liandong:cell_component_256k": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "key": {
+        "a": {
+          "tag": "c:dusts/sky_stone"
+        },
+        "b": {
+          "item": "ae2:calculation_processor"
+        },
+        "c": {
+          "item": "ae2:cell_component_64k"
+        },
+        "d": {
+          "tag": "liandong:boss_catalysts"
+        }
+      },
+      "pattern": [
+        "aba",
+        "cdc",
+        "aca"
+      ],
+      "result": {
+        "count": 1,
+        "id": "ae2:cell_component_256k"
+      }
+    },
+    "liandong:ignitium_template": {
+      "type": "minecraft:crafting_shaped",
+      "pattern": [
+        "N#N",
+        "#O#",
+        "N#N"
+      ],
+      "key": {
+        "#": {
+          "item": "minecraft:blaze_powder"
+        },
+        "N": {
+          "item": "irons_spellbooks:arcane_ingot"
+        },
+        "O": {
+          "item": "minecraft:netherite_upgrade_smithing_template"
+        }
+      },
+      "result": {
+        "id": "cataclysm:ignitium_upgrade_smithing_template",
+        "count": 1
+      }
+    },
+    "liandong:cursium_template": {
+      "type": "minecraft:crafting_shaped",
+      "pattern": [
+        "###",
+        "NON",
+        "###"
+      ],
+      "key": {
+        "#": {
+          "item": "create:brass_ingot"
+        },
+        "N": {
+          "item": "cataclysm:black_steel_ingot"
+        },
+        "O": {
+          "item": "minecraft:netherite_upgrade_smithing_template"
+        }
+      },
+      "result": {
+        "id": "cataclysm:cursium_upgrade_smithing_template",
+        "count": 1
+      }
     }
   },
   "removed": [
@@ -631,6 +793,13 @@
     "culturaldelights:aging/fermenting/beer",
     "culturaldelights:aging/fermenting/mead",
     "brewinandchewin:pizza_from_dough",
-    "mekanism:control_circuit/infused_ultimate"
+    "mekanism:control_circuit/infused_ultimate",
+    "irons_spellbooks:arcane_ingot",
+    "irons_spellbooks:alchemist_cauldron/brew_epic_ink",
+    "irons_spellbooks:alchemist_cauldron/brew_legendary_ink",
+    "ars_nouveau:archmage_book_upgrade",
+    "ae2:network/cells/item_storage_components_cell_256k_part",
+    "cataclysm:ignitium_upgrade_smithing_template",
+    "cataclysm:cursium_upgrade_smithing_template"
   ]
 }

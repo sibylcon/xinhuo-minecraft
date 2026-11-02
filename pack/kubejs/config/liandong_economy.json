@@ -173,6 +173,24 @@
       "skill": "combat",
       "item_name": "宝石粉",
       "min_level": 20
+    },
+    "arcane_ingot": {
+      "name": "奥术锭订单",
+      "item": "irons_spellbooks:arcane_ingot",
+      "count": 4,
+      "pay": 60,
+      "skill": "combat",
+      "item_name": "奥术锭",
+      "min_level": 30
+    },
+    "reinforced": {
+      "name": "强化合金订单",
+      "item": "mekanism:alloy_reinforced",
+      "count": 8,
+      "pay": 55,
+      "skill": "engineering",
+      "item_name": "强化合金",
+      "min_level": 30
     }
   },
   "goods": {
