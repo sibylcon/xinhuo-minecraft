@@ -18,7 +18,6 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       var RK = Java.loadClass('net.minecraft.resources.ResourceKey');
       var Registries = Java.loadClass('net.minecraft.core.registries.Registries');
       var TagKey = Java.loadClass('net.minecraft.tags.TagKey');
-      var Items = Java.loadClass('net.minecraft.world.item.Items');
       var Components = Java.loadClass('net.minecraft.core.component.DataComponents');
       var MapItem = Java.loadClass('net.minecraft.world.item.MapItem');
       var Vec3 = Java.loadClass('net.minecraft.world.phys.Vec3');
@@ -74,7 +73,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           var key = RK.create(Registries.LOOT_TABLE, RL.parse('liandong:tier/map_tier_' + tier));
           var tag = TagKey.create(Registries.STRUCTURE, RL.parse('liandong:tier_' + tier));
           var members = registry.getTag(tag);
-          return server.reloadableRegistries().get().registryOrThrow(Registries.LOOT_TABLE).getHolder(key).isPresent() &&
+          return server.reloadableRegistries().get().registryOrThrow(Registries.LOOT_TABLE).getHolderOrThrow(key).value() != null &&
             members.isPresent() && members.get().size() > 0;
         });
       });
@@ -102,7 +101,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           notes['地图目标'] = marks;
           return true;
         }
-        if (!stack.is(Items.MAP)) throw Error('地图缺少地图ID或红X，且不是原生未定位时返回的普通地图');
+        if (String(stack.id) !== 'minecraft:map') throw Error('地图缺少地图ID或红X，且不是原生未定位时返回的普通地图');
         notes['地图定位降级'] = '原生函数在半径100区块内未找到可用的未探索目标，返回普通地图；实际定位未验证。制图师不得出售它。';
         return true;
       });
@@ -121,7 +120,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         var usePlain = true;
         // 复用刚从真实表生成的物品，避免为交易校验再次执行结构搜索。
         LDTierMaps.generate = function(level, origin, tier) {
-          if (tier !== 2 || String(level.dimension().location()) !== String(world.dimension().location())) {
+          if (tier !== 2 || String(level.dimension) !== String(world.dimension)) {
             throw Error('交易地图来源或档位错误');
           }
           return usePlain ? plain : generated;
@@ -137,8 +136,8 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           }
           if (!added || villager.getOffers().size() !== 1) return false;
           var offer = villager.getOffers().get(0);
-          var valid = offer.getBaseCostA().is(Items.EMERALD) && offer.getBaseCostA().getCount() === 14 &&
-            offer.getCostB().is(Items.COMPASS) && offer.getCostB().getCount() === 1 && LDTierMaps.located(offer.getResult());
+          var valid = String(offer.getBaseCostA().id) === 'minecraft:emerald' && offer.getBaseCostA().getCount() === 14 &&
+            String(offer.getCostB().id) === 'minecraft:compass' && offer.getCostB().getCount() === 1 && LDTierMaps.located(offer.getResult());
           return valid && !LDTierMaps.addCartographer(villager) && villager.getOffers().size() === 1;
         } finally { LDTierMaps.generate = original; }
       });

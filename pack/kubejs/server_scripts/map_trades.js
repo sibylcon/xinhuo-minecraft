@@ -30,14 +30,12 @@ var LDTierMaps = {
     return maps;
   },
   located: function(stack) {
-    var Items = Java.loadClass('net.minecraft.world.item.Items');
     var Components = Java.loadClass('net.minecraft.core.component.DataComponents');
-    var RedX = Java.loadClass('net.minecraft.world.level.saveddata.maps.MapDecorationTypes').RED_X;
-    if (!stack.is(Items.FILLED_MAP) || stack.get(Components.MAP_ID) == null) return false;
+    if (String(stack.id) !== 'minecraft:filled_map' || stack.get(Components.MAP_ID) == null) return false;
     var marks = stack.get(Components.MAP_DECORATIONS);
     if (marks == null) return false;
     var it = marks.decorations().values().iterator();
-    while (it.hasNext()) if (it.next().type().is(RedX)) return true;
+    while (it.hasNext()) if (String(it.next().type().getRegisteredName()) === 'minecraft:red_x') return true;
     return false;
   },
   addCartographer: function(target) {
