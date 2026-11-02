@@ -218,7 +218,20 @@
         {
           "type": "minecraft:item",
           "name": "create:mechanical_press",
-          "weight": 6
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_lore",
+              "mode": "append",
+              "lore": [
+                {
+                  "text": "放到东西上方，接上动力，它就往下压。",
+                  "color": "gray",
+                  "italic": false
+                }
+              ]
+            }
+          ]
         },
         {
           "type": "minecraft:item",
