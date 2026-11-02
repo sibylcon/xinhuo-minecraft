@@ -15,6 +15,25 @@ var LDShop = (() => {
   function copy(v) { return JSON.parse(JSON.stringify(v)); }
   function day() { return String(Java.loadClass('java.time.LocalDate').now(Java.loadClass('java.time.ZoneId').of('Asia/Shanghai'))); }
   var LocalDate = Java.loadClass('java.time.LocalDate');
+  // X1：按上海日期、玩家和等级纯计算，不写账本。可传日期供隔离场景复用。
+  function hash(s) {
+    var h=0x811c9dc5;
+    for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h+=(h<<1)+(h<<4)+(h<<7)+(h<<8)+(h<<24);h|=0;}
+    return h>>>0;
+  }
+  function todayOrders(p,date) {
+    var lv=LDLevel.level(p), id=String(p.uuid), d=String(date||day());
+    var keys=Object.keys(cfg.orders).filter(k=>(cfg.orders[k].min_level||0)<=lv);
+    function ranked(seed) {return (a,b)=>{var diff=hash(seed+a)-hash(seed+b);return diff||a.localeCompare(b);};}
+    keys.sort(ranked(id+'/'));
+    if(keys.length<=cfg.daily_orders)return keys;
+    // 今天必含轮值项、排除明天的轮值项：同等级相邻两天一定换单，其余随机排。
+    var epoch=Number(LocalDate.parse(d).toEpochDay()), at=((epoch%keys.length)+keys.length)%keys.length;
+    var anchor=keys[at], tomorrow=keys[(at+1)%keys.length];
+    return [anchor].concat(keys.filter(k=>k!==anchor&&k!==tomorrow).sort(ranked(d+'/'+id+'/')).slice(0,cfg.daily_orders-1));
+  }
+  // 五个奖励键沿用技能名，方向在等级配置中映射；垂钓共用农耕奖励，仍按委托键去重。
+  function commissionId(o) {return 'commission_'+(o.skill==='fishing'?'farming':o.skill);}
   function elapsed(from, to) { return from && to > from ? Number(LocalDate.parse(to).toEpochDay()) - Number(LocalDate.parse(from).toEpochDay()) : 0; }
   // 面板和报价只用副本，不因打开菜单刷新、创建或保存账本。
   function marketView(today) {
@@ -141,7 +160,8 @@ var LDShop = (() => {
     var a=snapshot(p), original=snapshot(p);var cat=null, reward=null, o=null, got=0;
     if(kind==='sell') {
       o=cfg.orders[key];if(!o)throw Error('未知订单');
-      if(next.orders>=cfg.daily_orders||next.earned+o.pay>cfg.daily_copper||(next.used[key]||0)>=2)throw Error('今日订单额度已用完，明日可再来，也可自由发展其他玩法');
+      if(todayOrders(p,today).indexOf(key)<0)throw Error('这单今天没有');
+      if(next.orders>=cfg.daily_orders||next.earned+o.pay>cfg.daily_copper||(next.used[key]||0)>=1)throw Error('今日委托额度已用完，明日可再来，也可自由发展其他玩法');
       remove(a,o.item,o.count);money(a,o.pay);
       next.orders++;next.earned+=o.pay;next.used[key]=(next.used[key]||0)+1;
       cat=category(o.skill);
@@ -157,7 +177,7 @@ var LDShop = (() => {
       remove(a,o.item,o.count);money(a,got);
     } else throw Error('未知交易');
     var oldSkills=new Compound();Skills.exportPlayerData(p,oldSkills);
-    var oldMarker=p.getPersistentData().getString('liandong_shop_tx');
+    var oldData=p.getPersistentData().copy();
     var tx=String(Java.loadClass('java.util.UUID').randomUUID());
     var gained=0, applied=false;
     try {
@@ -169,9 +189,14 @@ var LDShop = (() => {
       persist();
       applied=true;apply(p,a);
       if(reward==='practice')gained=LDSkills.orderXp(p,o.skill);
+      if(kind==='sell')LDLevel.award(p,commissionId(o),today+key);
       p.getPersistentData().putString('liandong_shop_tx',tx);
     } catch(e) {
-      if(applied){apply(p,original);Skills.importPlayerData(p,oldSkills);p.getPersistentData().putString('liandong_shop_tx',oldMarker);}
+      if(applied){
+        apply(p,original);Skills.importPlayerData(p,oldSkills);
+        var data=p.getPersistentData(), keys=[];data.getAllKeys().forEach(k=>keys.push(String(k)));
+        keys.forEach(k=>data.remove(k));data.merge(oldData);
+      }
       ledger.players[id]=before;
       if(hadMarket)ledger.market=marketBefore;else delete ledger.market;
       // 回滚本身写盘失败仍保留日志，禁止该玩家继续交易，重连按提交标记恢复。
@@ -193,8 +218,8 @@ var LDShop = (() => {
     return '成交'+(gained>0?'，'+cfg.skill_names[o.skill]+'经验 +'+gained:'')+'。今天 '+next.orders+'/'+cfg.daily_orders+' 单，收入 '+next.earned+'/'+cfg.daily_copper+' 铜。';
   }
   function textMenu(p) {
-    p.tell('§6【账房】§r 账房只认主背包里的钱和货。10 铜 = 1 铁币，10 铁 = 1 金币；零点换新，每天 4 单、120 铜，每种 2 单。');
-    Object.keys(cfg.orders).forEach(k=>{var o=cfg.orders[k];p.tell(Text.of('§a[交货] '+o.name+'：'+o.count+' × '+o.item_name+' → '+o.pay+'铜').clickRunCommand('/guild sell '+k));});
+    p.tell('§6【账房】§r 账房只认主背包里的钱和货。10 铜 = 1 铁币，10 铁 = 1 金币；北京时间零点换新，每天 '+cfg.daily_orders+' 张委托、最多 '+cfg.daily_copper+' 铜，每张限交一次。');
+    todayOrders(p).forEach(k=>{var o=cfg.orders[k];p.tell(Text.of('§a[交货] '+o.name+'：'+o.count+' × '+o.item_name+' → '+o.pay+'铜').clickRunCommand('/guild sell '+k));});
     p.tell('§6只卖不买，点一下就到手：');
     Object.keys(cfg.goods).forEach(k=>{var g=cfg.goods[k];p.tell(Text.of('§e[购买] '+g.name+' ×'+g.count+'：'+g.cost+'铜').clickRunCommand('/guild buy '+k));});
     p.tell(Text.of('§b[我的档案]').clickRunCommand('/guild'));
@@ -206,7 +231,7 @@ var LDShop = (() => {
     } catch (err) { console.error('[公会] 图形菜单打开失败，回退聊天菜单：'+err); }
     textMenu(p);
   }
-  return {load:load,recover:recover,transact:transact,menu:menu,textMenu:textMenu,today:day,category:category,cfg:cfg,cats:cats,snapshot:snapshot,apply:apply,balance:balance,money:money,price:price,featured:featured,getLedger:()=>ledger,persist:persist};
+  return {load:load,recover:recover,transact:transact,menu:menu,textMenu:textMenu,today:day,todayOrders:todayOrders,category:category,cfg:cfg,cats:cats,snapshot:snapshot,apply:apply,balance:balance,money:money,price:price,featured:featured,getLedger:()=>ledger,persist:persist};
 })();
 ServerEvents.loaded(e=>{LDShop.load(e.server);console.info('[公会] 账本已加载；订单与六系技能接口就绪');});
 PlayerEvents.loggedIn(e=>{LDShop.recover(e.player);});

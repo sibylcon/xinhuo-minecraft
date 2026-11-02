@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "daily_copper": 120,
+  "daily_copper": 200,
   "daily_orders": 4,
   "orders": {
     "grain": {
@@ -9,7 +9,8 @@
       "count": 32,
       "pay": 20,
       "skill": "farming",
-      "item_name": "小麦"
+      "item_name": "小麦",
+      "min_level": 0
     },
     "vegetables": {
       "name": "时蔬补给",
@@ -17,7 +18,8 @@
       "count": 32,
       "pay": 20,
       "skill": "farming",
-      "item_name": "胡萝卜"
+      "item_name": "胡萝卜",
+      "min_level": 0
     },
     "fish": {
       "name": "渔港鲜货",
@@ -25,7 +27,8 @@
       "count": 12,
       "pay": 25,
       "skill": "fishing",
-      "item_name": "鳕鱼"
+      "item_name": "鳕鱼",
+      "min_level": 0
     },
     "salmon": {
       "name": "河鲜补给",
@@ -33,7 +36,8 @@
       "count": 12,
       "pay": 25,
       "skill": "fishing",
-      "item_name": "鲑鱼"
+      "item_name": "鲑鱼",
+      "min_level": 0
     },
     "ranch": {
       "name": "牧场皮革",
@@ -41,7 +45,8 @@
       "count": 8,
       "pay": 25,
       "skill": "husbandry",
-      "item_name": "皮革"
+      "item_name": "皮革",
+      "min_level": 0
     },
     "wax": {
       "name": "蜂场蜜脾",
@@ -49,7 +54,8 @@
       "count": 16,
       "pay": 25,
       "skill": "husbandry",
-      "item_name": "蜜脾"
+      "item_name": "蜜脾",
+      "min_level": 0
     },
     "mineral": {
       "name": "矿场交货",
@@ -57,7 +63,8 @@
       "count": 16,
       "pay": 30,
       "skill": "mining",
-      "item_name": "粗铁"
+      "item_name": "粗铁",
+      "min_level": 0
     },
     "engineering": {
       "name": "齿轮加工",
@@ -65,7 +72,8 @@
       "count": 8,
       "pay": 30,
       "skill": "engineering",
-      "item_name": "大齿轮"
+      "item_name": "大齿轮",
+      "min_level": 0
     },
     "adventure": {
       "name": "公会清剿物资",
@@ -73,7 +81,8 @@
       "count": 32,
       "pay": 25,
       "skill": "combat",
-      "item_name": "骨头"
+      "item_name": "骨头",
+      "min_level": 0
     },
     "arcana": {
       "name": "魔源研究",
@@ -81,7 +90,8 @@
       "count": 16,
       "pay": 30,
       "skill": "combat",
-      "item_name": "魔源宝石"
+      "item_name": "魔源宝石",
+      "min_level": 0
     },
     "building": {
       "name": "建设石材",
@@ -89,7 +99,80 @@
       "count": 64,
       "pay": 20,
       "skill": "engineering",
-      "item_name": "石砖"
+      "item_name": "石砖",
+      "min_level": 0
+    },
+    "brass": {
+      "name": "黄铜备货",
+      "item": "create:brass_ingot",
+      "count": 16,
+      "pay": 40,
+      "skill": "engineering",
+      "item_name": "黄铜锭",
+      "min_level": 5
+    },
+    "steel": {
+      "name": "钢料急单",
+      "item": "mekanism:ingot_steel",
+      "count": 16,
+      "pay": 45,
+      "skill": "engineering",
+      "item_name": "钢锭",
+      "min_level": 10
+    },
+    "mechanism": {
+      "name": "精密件",
+      "item": "create:precision_mechanism",
+      "count": 2,
+      "pay": 50,
+      "skill": "engineering",
+      "item_name": "精密构件",
+      "min_level": 20
+    },
+    "essence": {
+      "name": "奥术精华",
+      "item": "irons_spellbooks:arcane_essence",
+      "count": 16,
+      "pay": 40,
+      "skill": "combat",
+      "item_name": "奥术精华",
+      "min_level": 10
+    },
+    "cloth": {
+      "name": "魔法布",
+      "item": "irons_spellbooks:magic_cloth",
+      "count": 4,
+      "pay": 50,
+      "skill": "combat",
+      "item_name": "魔法布",
+      "min_level": 20
+    },
+    "stew": {
+      "name": "热汤",
+      "item": "farmersdelight:beef_stew",
+      "count": 8,
+      "pay": 35,
+      "skill": "farming",
+      "item_name": "牛肉炖菜",
+      "min_level": 5
+    },
+    "breakfast": {
+      "name": "培根蛋",
+      "item": "farmersdelight:bacon_and_eggs",
+      "count": 12,
+      "pay": 35,
+      "skill": "husbandry",
+      "item_name": "培根和鸡蛋",
+      "min_level": 5
+    },
+    "gem_dust": {
+      "name": "宝石粉",
+      "item": "apotheosis:gem_dust",
+      "count": 8,
+      "pay": 50,
+      "skill": "combat",
+      "item_name": "宝石粉",
+      "min_level": 20
     }
   },
   "goods": {
