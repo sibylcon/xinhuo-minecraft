@@ -45,3 +45,9 @@
 - 全部 7 个 JSON 经 python json 解析合法；`00_components.js` 注册行风格与现有条目一致；lang 仅追加一行未覆盖既有键。
 - `datacheck.py` 由调度器在主机统一跑（本环境不跑）；世界内门三连战、遗物装备效果未测（交发布卡冒烟）。
 - 验收：★ 静态自检通过（待 datacheck 佐证）；配方产物指向 `liandong:epoch_1` 且该门文件存在；三波实体与预研 ID 一致；配置与配方四料一致（科技 2/魔法 2/烹饪 2/战斗 1，合计 7 件）。
+
+### 第 3 轮（11-02，Command Code，复核退回修复）
+- 复核两项玩家可见问题均已修复：
+  1. `zh_cn.json` 补 `"liandong.epoch_1": "初纪·终极门"`。用 javap 证实（GatewaysToEternity 5.1.0 `GatePearlItem.getName`）：珍珠名 = `Component.translatable("gateways.gate_pearl", 门ID.replace(':','.'))`，实参是可翻译组件，故键名确为 `liandong.epoch_1`。
+  2. `epoch_1.json` 遗物奖励 stack 的 `components` 内加 `minecraft:lore`，值为 `{"translate":"item.kubejs.epoch_relic_1.desc","italic":false}`，说明文字有显示入口（1.21.1 原版 lore 组件编码为文本组件列表）。
+- 两文件 python json 解析合法；`datacheck.py` 仍由调度器在主机跑；世界内门三连战、遗物装备效果未测（交发布卡冒烟）。
