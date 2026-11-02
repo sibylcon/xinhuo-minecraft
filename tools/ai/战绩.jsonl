@@ -16,3 +16,4 @@
 {"时间": "11-02 18:00", "任务": "X3a", "类型": "数据", "模型": "gpt-6-luna", "轮数": 3, "结果": "胜", "原因": "通过", "来源": "Claude回填", "说明": "据问题文件粗分"}
 {"时间": "11-02 18:00", "任务": "X3b", "类型": "场景", "模型": "gpt-6.1-sol", "轮数": 4, "结果": "胜", "原因": "通过", "来源": "Claude回填", "说明": "据问题文件粗分"}
 {"时间": "11-02 19:08", "任务": "PG10", "类型": "数据", "模型": "deepseek/deepseek-v4.1-flash", "轮数": 1, "结果": "败", "原因": "模型", "来源": "调度器", "说明": "on turns (80). The response may be incomplete. Retry with --max-turns 160 to extend the budget.  [用量] {\"inputTokens\": 5549111, \"outputTokens\": 31335, \"cacheReadTokens\": 5313024, \"cacheWriteTokens\": 0}"}
+{"时间": "11-02 19:12", "任务": "PG10", "类型": "数据", "模型": "z-ai/glm-5.3-flash", "轮数": 1, "结果": "败", "原因": "模型", "来源": "调度器", "说明": "on turns (80). The response may be incomplete. Retry with --max-turns 160 to extend the budget.  [用量] {\"inputTokens\": 4423271, \"outputTokens\": 16751, \"cacheReadTokens\": 4339712, \"cacheWriteTokens\": 0}"}
