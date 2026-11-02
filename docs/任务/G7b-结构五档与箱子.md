@@ -50,3 +50,10 @@
 - 已写 `tools/scenarios/g7b.js`（未运行）：通过 `server.reloadableRegistries` 取五档表、128 次抽样检查产物/数量；原生注册表解析标签并排除暮色，原生 codec 解析条件，区分箱子/实体/方块/暮色/子表。限定半径寻找 3 档结构片段内坐标，放真实箱子解包，并用同坐标真实箱子表抽样覆盖全局注入、唯一档位与旧注入避让；找不到合适坐标只降级该箱子项为「静」，解析或掉落失败不降级。临时箱子在 finally 还原，不改生产脚本。
 - 本轮实际自检：Python AST 解析、`node --check tools/scenarios/g7b.js`、`git diff --check` 均通过；新增 JSON 可解析；分档 ID 无重复且与五档标签逐项相符；五份 537 项箱子白名单均无重复/暮色/非箱子路径，全局每档恰好注册一次。证据级别仅「静」。未执行 `structure_tiers.py`、`datacheck.py`、`scenario.py g7b`，未连服务器、未起服、未提交，未改 STATUS 和任务板。
 - 留给调度器：按用户指定运行上述三个命令；运行证据、真实箱子注入、Lootr 图形体验、长期收益和好玩均未验证。发布卡复核上述奖励替代后再决定合并，本卡未标已验收。
+
+### 11-02 场景报错续修（静态自检通过，待主机运行）
+- 本轮输入为 Claude 主机反馈：`tools/scenarios/g7b.js` 抛 `TypeError: read is not a function`。前两轮场景因调度器缺 Java 未真正运行，不计为场景通过证据。
+- 源码中第一次 `read(...)` 在 `try` 块内的 `function read` 声明之前；结合主机报错，判断为运行引擎未在此处按预期提升块内函数声明。本轮改为先执行 `var read = function(path) { ... };`，再读取全局修改器，消除对该提升行为的依赖。修复运行效果未验证。
+- 仅修改场景的读取函数初始化顺序；既有结构分档、tier 标签、loot 数据、抽样次数和验收断言均未改。未修改 STATUS 和任务板，未提交、未联网、未起服、未重跑生成器。
+- 实际验证：`node --check tools/scenarios/g7b.js`、`git diff --check` 均退出 0。证据仅「静」，不能据此宣称服务端场景全过。
+- 按本轮用户指令，未运行 `python3 tools/scripts/structure_tiers.py`、`python3 tools/scripts/datacheck.py`、`python3 tools/scripts/scenario.py g7b`；三项由调度器在主机执行。五档表运行解析、真实箱子注入及本次修复后的完整场景结果仍为「未验证」，保留待验证状态。

@@ -28,9 +28,10 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       var spawn = level.getSharedSpawnPos(), origin = new Vec(spawn.x + 0.5, spawn.y, spawn.z + 0.5);
       level.getChunk(spawn.x >> 4, spawn.z >> 4);
       var nativeConditions = [], tags = [], seenIds = {};
+      // Rhino 不保证提升 try 块内的函数声明；首次读取前显式初始化。
+      var read = function(path) { return JSON.parse(String(JsonIO.readString(path))); };
       var globalList = read('kubejs/data/neoforge/loot_modifiers/global_loot_modifiers.json').entries;
 
-      function read(path) { return JSON.parse(String(JsonIO.readString(path))); }
       function key(id) { return RK.create(Registries.LOOT_TABLE, RL.parse(id)); }
       function params(at) { return new Params(level).withParameter(LCP.ORIGIN, at).create(LCS.CHEST); }
       function context(id, at) {
