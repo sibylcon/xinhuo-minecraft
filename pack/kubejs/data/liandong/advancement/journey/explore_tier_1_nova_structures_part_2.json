@@ -1,0 +1,426 @@
+{
+  "parent": "liandong:journey/root_1",
+  "display": {
+    "icon": {
+      "id": "minecraft:filled_map"
+    },
+    "title": "档1探访：新生遗迹（二）",
+    "description": "首次进入任一档1的新生遗迹结构，+38 角色经验；本分组只计一次。",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "visit_23": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "nova_structures:remnant_medium_remnant_2"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_24": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "nova_structures:remnant_miner_hut"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_25": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "nova_structures:remnant_ruin_farmer"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_26": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "nova_structures:shrine_combat_tier_1"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_27": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "nova_structures:shrine_combat_tier_2"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_28": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "nova_structures:shrine_tower"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_29": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "nova_structures:skeleton_camp_crimson"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_30": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "nova_structures:skeleton_camp_soul"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_31": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "nova_structures:skeleton_camp_warped"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_32": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "nova_structures:skeleton_camp_waste"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_33": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "nova_structures:tavern_acacia"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_34": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "nova_structures:tavern_birch"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_35": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "nova_structures:tavern_cherry"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_36": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "nova_structures:tavern_dark_oak"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_37": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "nova_structures:tavern_desert"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_38": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "nova_structures:tavern_jungle"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_39": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "nova_structures:tavern_mangrove"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_40": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "nova_structures:tavern_oak"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_41": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "nova_structures:tavern_snowy"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_42": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "nova_structures:tavern_spruce"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_43": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "nova_structures:tavern_swamp"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_45": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "nova_structures:village_birch"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_46": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "nova_structures:village_jungle"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_47": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "nova_structures:village_swamp"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "visit_23",
+      "visit_24",
+      "visit_25",
+      "visit_26",
+      "visit_27",
+      "visit_28",
+      "visit_29",
+      "visit_30",
+      "visit_31",
+      "visit_32",
+      "visit_33",
+      "visit_34",
+      "visit_35",
+      "visit_36",
+      "visit_37",
+      "visit_38",
+      "visit_39",
+      "visit_40",
+      "visit_41",
+      "visit_42",
+      "visit_43",
+      "visit_45",
+      "visit_46",
+      "visit_47"
+    ]
+  ]
+}

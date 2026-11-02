@@ -1,0 +1,154 @@
+{
+  "parent": "liandong:journey/root_2",
+  "display": {
+    "icon": {
+      "id": "minecraft:filled_map"
+    },
+    "title": "档4探访：灾变（二）",
+    "description": "首次进入任一档4的灾变结构，+38 角色经验；本分组只计一次。",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "visit_7": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "cataclysm:cursed_pyramid"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_8": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "cataclysm:desert_occupied_village"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_9": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "cataclysm:desert_site"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_10": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "cataclysm:desert_temple"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_11": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "cataclysm:frosted_prison"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_12": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "cataclysm:ruined_citadel"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_13": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "cataclysm:soul_black_smith"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_14": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "cataclysm:sunken_city"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "visit_7",
+      "visit_8",
+      "visit_9",
+      "visit_10",
+      "visit_11",
+      "visit_12",
+      "visit_13",
+      "visit_14"
+    ]
+  ]
+}

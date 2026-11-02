@@ -1,16 +1,16 @@
 {
-  "parent": "liandong:journey/root_2",
+  "parent": "liandong:journey/root_1",
   "display": {
     "icon": {
       "id": "minecraft:filled_map"
     },
-    "title": "档3探访：原版遗迹",
-    "description": "首次进入任一档3的原版遗迹结构，+70 角色经验；本组只计一次。",
+    "title": "档1探访：混沌生灵（二）",
+    "description": "首次进入任一档1的混沌生灵结构，+38 角色经验；本分组只计一次。",
     "show_toast": true,
     "announce_to_chat": false
   },
   "criteria": {
-    "visit_0": {
+    "visit_4": {
       "trigger": "minecraft:location",
       "conditions": {
         "player": [
@@ -19,14 +19,14 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "structures": "minecraft:bastion_remnant"
+                "structures": "born_in_chaos_v1:firewell"
               }
             }
           }
         ]
       }
     },
-    "visit_1": {
+    "visit_5": {
       "trigger": "minecraft:location",
       "conditions": {
         "player": [
@@ -35,14 +35,14 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "structures": "minecraft:fortress"
+                "structures": "born_in_chaos_v1:mound_of_hounds"
               }
             }
           }
         ]
       }
     },
-    "visit_2": {
+    "visit_6": {
       "trigger": "minecraft:location",
       "conditions": {
         "player": [
@@ -51,14 +51,14 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "structures": "minecraft:mansion"
+                "structures": "born_in_chaos_v1:observation_tower_forest"
               }
             }
           }
         ]
       }
     },
-    "visit_3": {
+    "visit_7": {
       "trigger": "minecraft:location",
       "conditions": {
         "player": [
@@ -67,7 +67,7 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "structures": "minecraft:trial_chambers"
+                "structures": "born_in_chaos_v1:observation_tower_plains"
               }
             }
           }
@@ -77,10 +77,10 @@
   },
   "requirements": [
     [
-      "visit_0",
-      "visit_1",
-      "visit_2",
-      "visit_3"
+      "visit_4",
+      "visit_5",
+      "visit_6",
+      "visit_7"
     ]
   ]
 }

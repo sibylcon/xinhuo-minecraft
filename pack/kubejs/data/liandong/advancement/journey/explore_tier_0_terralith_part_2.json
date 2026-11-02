@@ -1,16 +1,16 @@
 {
-  "parent": "liandong:journey/root_2",
+  "parent": "liandong:journey/root_0",
   "display": {
     "icon": {
       "id": "minecraft:filled_map"
     },
-    "title": "档3探访：莫氏生物",
-    "description": "首次进入任一档3的莫氏生物结构，+70 角色经验；本组只计一次。",
+    "title": "档0探访：大地新生（二）",
+    "description": "首次进入任一档0的大地新生结构，+38 角色经验；本分组只计一次。",
     "show_toast": true,
     "announce_to_chat": false
   },
   "criteria": {
-    "visit_0": {
+    "visit_19": {
       "trigger": "minecraft:location",
       "conditions": {
         "player": [
@@ -19,14 +19,14 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "structures": "mowziesmobs:frostmaw_spawn"
+                "structures": "terralith:underground/giant_bee_hive"
               }
             }
           }
         ]
       }
     },
-    "visit_1": {
+    "visit_24": {
       "trigger": "minecraft:location",
       "conditions": {
         "player": [
@@ -35,14 +35,14 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "structures": "mowziesmobs:monastery"
+                "structures": "terralith:underground/witch_hut"
               }
             }
           }
         ]
       }
     },
-    "visit_2": {
+    "visit_26": {
       "trigger": "minecraft:location",
       "conditions": {
         "player": [
@@ -51,23 +51,7 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "structures": "mowziesmobs:umvuthana_grove"
-              }
-            }
-          }
-        ]
-      }
-    },
-    "visit_3": {
-      "trigger": "minecraft:location",
-      "conditions": {
-        "player": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "location": {
-                "structures": "mowziesmobs:wrought_chamber"
+                "structures": "terralith:valley_lodge"
               }
             }
           }
@@ -77,10 +61,9 @@
   },
   "requirements": [
     [
-      "visit_0",
-      "visit_1",
-      "visit_2",
-      "visit_3"
+      "visit_19",
+      "visit_24",
+      "visit_26"
     ]
   ]
 }

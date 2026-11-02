@@ -26,7 +26,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       var registry = server.registryAccess().registryOrThrow(Registries.STRUCTURE);
       var cfg = JSON.parse(String(JsonIO.readString('kubejs/config/liandong_journey.json')));
       var rows = cfg.advancements.filter(r => r.id.indexOf('liandong:journey/explore_tier_') === 0);
-      var expected = [25, 35, 50, 70, 100], counts = [0, 0, 0, 0, 0], xp = 0;
+      var counts = [0, 0, 0, 0, 0], xp = 0;
       run('新增结构模组与档位分组为36条且不超过40', function() {
         return rows.length === 36 && rows.length <= 40;
       });
@@ -39,10 +39,12 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         run(row.name + '：条件ID与分档经验', function() {
           var adv = JSON.parse(String(JsonIO.readString('kubejs/data/liandong/advancement/' + row.id.split(':')[1] + '.json')));
           var names = Object.keys(adv.criteria), valid = names.length > 0;
-          if (row.stage < 0 || row.stage > 4) return false;
-          counts[row.stage]++; xp += row.xp;
-          valid = valid && row.source === 'exploration' && row.direction === 'exploration' && row.xp === expected[row.stage];
-          var tag = TagKey.create(Registries.STRUCTURE, RL.parse('liandong:tier_' + row.stage));
+          var match = /^liandong:journey\/explore_tier_([0-4])_/.exec(row.id);
+          if (!match) return false;
+          var tier = Number(match[1]);
+          counts[tier]++; xp += row.xp;
+          valid = valid && row.stage === Math.min(tier, 2) && row.source === 'exploration' && row.direction === 'exploration' && row.xp === 38;
+          var tag = TagKey.create(Registries.STRUCTURE, RL.parse('liandong:tier_' + tier));
           var members = registry.getTag(tag);
           if (!members.isPresent() || members.get().size() === 0) return false;
           names.forEach(function(name) {
@@ -56,15 +58,16 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
             var holder = registry.getHolderOrThrow(RK.create(Registries.STRUCTURE, RL.parse(id)));
             if (!members.get().contains(holder)) valid = false;
             var mod = id.split(':')[0];
-            if (row.id !== 'liandong:journey/explore_tier_' + row.stage + '_' + mod) valid = false;
+            var prefix = 'liandong:journey/explore_tier_' + tier + '_' + mod;
+            if (row.id !== prefix && row.id !== prefix + '_part_2') valid = false;
           });
           return valid && JSON.stringify(adv.requirements) === JSON.stringify([names]) &&
             adv.display.title === row.name && adv.display.description.indexOf('+' + row.xp + ' 角色经验') >= 0 && !adv.rewards;
         });
       });
       notes['新增图鉴预算'] = {分档条数: counts, 总经验: xp};
-      run('新增图鉴总经验1730且保留既有100条首达', function() {
-        return xp === 1730 && JSON.stringify(counts) === JSON.stringify([5, 11, 12, 6, 2]) &&
+      run('新增图鉴总经验1368且保留既有100条首达', function() {
+        return xp === 1368 && JSON.stringify(counts) === JSON.stringify([8, 12, 9, 4, 3]) &&
           cfg.advancements.filter(r => r.source === 'exploration' && r.id.indexOf('liandong:journey/explore_tier_') !== 0).length === 100;
       });
       [2, 3, 4].forEach(function(tier) {
