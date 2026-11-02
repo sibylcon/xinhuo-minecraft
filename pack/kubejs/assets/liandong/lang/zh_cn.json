@@ -297,5 +297,8 @@
  "liandong.void_1": "末影讨伐 Ⅰ",
  "liandong.void_2": "末影讨伐 Ⅱ",
  "liandong.epoch_1": "初纪·终极门",
- "item.kubejs.epoch_relic_1.desc": "改打法：更脆，也更狠。一次只生效一件。"
+ "item.kubejs.epoch_relic_1.desc": "改打法：更脆，也更狠。一次只生效一件。",
+ "item.kubejs.tinder": "火种",
+ "block.kubejs.hearth": "心火炉",
+ "item.kubejs.tinder.desc": "把多余的东西炼成它，投进炉子"
 }

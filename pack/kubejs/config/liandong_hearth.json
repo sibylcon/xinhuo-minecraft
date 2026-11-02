@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "min_level": 60,
+  "cost_cap": 400,
+  "half_levels": 20,
+  "branches": {
+    "war": {
+      "name": "战", "label": "攻击伤害", "icon": "minecraft:iron_sword",
+      "attr": "minecraft:generic.attack_damage", "cap": 0.20, "op": "add_multiplied_base",
+      "nodes": [
+        {"level": 5, "attr": "minecraft:generic.armor", "amount": 2, "op": "add_value", "label": "护甲 +2"},
+        {"level": 10, "attr": "minecraft:generic.max_health", "amount": 2, "op": "add_value", "label": "生命上限 +2"},
+        {"level": 20, "attr": "apothic_attributes:crit_chance", "amount": 0.03, "op": "add_value", "label": "暴击率 +3%"}
+      ]
+    },
+    "magic": {
+      "name": "魔", "label": "法术强度", "icon": "ars_nouveau:source_gem",
+      "attr": "irons_spellbooks:spell_power", "cap": 0.20, "op": "add_multiplied_base",
+      "nodes": [
+        {"level": 5, "attr": "minecraft:generic.max_health", "amount": 2, "op": "add_value", "label": "生命上限 +2"},
+        {"level": 10, "attr": "minecraft:generic.luck", "amount": 1, "op": "add_value", "label": "幸运 +1"},
+        {"level": 20, "attr": "irons_spellbooks:spell_power", "amount": 0.03, "op": "add_value", "label": "法术强度固定 +0.03"}
+      ]
+    },
+    "tech": {
+      "name": "工", "label": "采掘速度", "icon": "create:brass_casing",
+      "attr": "apothic_attributes:mining_speed", "cap": 0.30, "op": "add_multiplied_base",
+      "nodes": [
+        {"level": 5, "attr": "minecraft:player.block_interaction_range", "amount": 0.5, "op": "add_value", "label": "方块交互距离 +0.5"},
+        {"level": 10, "attr": "minecraft:player.entity_interaction_range", "amount": 0.5, "op": "add_value", "label": "实体交互距离 +0.5"},
+        {"level": 20, "attr": "minecraft:player.mining_efficiency", "amount": 3, "op": "add_value", "label": "采掘效率 +3"}
+      ]
+    },
+    "farm": {
+      "name": "农", "label": "生命上限", "icon": "minecraft:wheat",
+      "attr": "minecraft:generic.max_health", "cap": 0.15, "op": "add_multiplied_base",
+      "nodes": [
+        {"level": 5, "attr": "minecraft:generic.luck", "amount": 1, "op": "add_value", "label": "幸运 +1"},
+        {"level": 10, "attr": "minecraft:generic.luck", "amount": 1, "op": "add_value", "label": "幸运再 +1"},
+        {"level": 20, "attr": "minecraft:generic.luck", "amount": 2, "op": "add_value", "label": "幸运再 +2"}
+      ]
+    },
+    "explore": {
+      "name": "探", "label": "移动速度", "icon": "minecraft:compass",
+      "attr": "minecraft:generic.movement_speed", "cap": 0.15, "op": "add_multiplied_base",
+      "nodes": [
+        {"level": 5, "attr": "minecraft:generic.oxygen_bonus", "amount": 1, "op": "add_value", "label": "水下呼吸加成 +1"},
+        {"level": 10, "attr": "minecraft:player.block_interaction_range", "amount": 0.5, "op": "add_value", "label": "方块交互距离 +0.5"},
+        {"level": 20, "attr": "minecraft:generic.luck", "amount": 1, "op": "add_value", "label": "幸运 +1"}
+      ]
+    }
+  }
+}
