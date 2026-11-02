@@ -325,5 +325,115 @@
         "naturalist:bee"
       ]
     }
-  ]
+  ],
+  "bag": {
+    "items": [
+      "relics:reflection_necklace",
+      "relics:magma_walker",
+      "relics:aqua_walker",
+      "relics:midnight_robe",
+      "relics:drowned_belt",
+      "relics:jellyfish_necklace",
+      "relics:hunter_belt",
+      "relics:rage_glove",
+      "relics:ice_skates",
+      "relics:bastion_ring",
+      "relics:chorus_inhibitor",
+      "relics:holy_locket",
+      "relics:enders_hand",
+      "relics:elytra_booster",
+      "relics:ice_breaker",
+      "relics:spore_sack",
+      "relics:shadow_glaive",
+      "relics:roller_skates",
+      "relics:leather_belt",
+      "relics:wool_mitten",
+      "relics:amphibian_boot",
+      "relics:leafy_ring",
+      "relics:phantom_boot",
+      "relics:springy_boot",
+      "artifacts:plastic_drinking_hat",
+      "artifacts:novelty_drinking_hat",
+      "artifacts:snorkel",
+      "artifacts:night_vision_goggles",
+      "artifacts:villager_hat",
+      "artifacts:superstitious_hat",
+      "artifacts:cowboy_hat",
+      "artifacts:anglers_hat",
+      "artifacts:lucky_scarf",
+      "artifacts:scarf_of_invisibility",
+      "artifacts:cross_necklace",
+      "artifacts:panic_necklace",
+      "artifacts:shock_pendant",
+      "artifacts:flame_pendant",
+      "artifacts:thorn_pendant",
+      "artifacts:charm_of_sinking",
+      "artifacts:charm_of_shrinking",
+      "artifacts:cloud_in_a_bottle",
+      "artifacts:obsidian_skull",
+      "artifacts:antidote_vessel",
+      "artifacts:universal_attractor",
+      "artifacts:crystal_heart",
+      "artifacts:helium_flamingo",
+      "artifacts:chorus_totem",
+      "artifacts:warp_drive",
+      "artifacts:digging_claws",
+      "artifacts:feral_claws",
+      "artifacts:power_glove",
+      "artifacts:fire_gauntlet",
+      "artifacts:pocket_piston",
+      "artifacts:vampiric_glove",
+      "artifacts:golden_hook",
+      "artifacts:onion_ring",
+      "artifacts:pickaxe_heater",
+      "artifacts:withered_bracelet",
+      "artifacts:aqua_dashers",
+      "artifacts:bunny_hoppers",
+      "artifacts:kitty_slippers",
+      "artifacts:running_shoes",
+      "artifacts:snowshoes",
+      "artifacts:steadfast_spikes",
+      "artifacts:flippers",
+      "artifacts:rooted_boots",
+      "artifacts:strider_shoes",
+      "artifacts:whoopee_cushion",
+      "ars_nouveau:belt_of_levitation",
+      "ars_nouveau:ring_of_lesser_discount",
+      "ars_nouveau:ring_of_greater_discount",
+      "ars_nouveau:belt_of_unstable_gifts",
+      "ars_nouveau:amulet_of_mana_boost",
+      "ars_nouveau:amulet_of_mana_regen",
+      "ars_nouveau:summon_focus",
+      "ars_nouveau:shapers_focus",
+      "ars_nouveau:alchemists_crown",
+      "ars_nouveau:jump_ring"
+    ],
+    "tiers": [
+      {
+        "count": 5,
+        "attr": "minecraft:generic.max_health",
+        "add": 2
+      },
+      {
+        "count": 10,
+        "attr": "minecraft:generic.attack_damage",
+        "add": 1
+      },
+      {
+        "count": 20,
+        "attr": "minecraft:generic.max_health",
+        "add": 4
+      },
+      {
+        "count": 35,
+        "attr": "minecraft:generic.armor",
+        "add": 2
+      },
+      {
+        "count": 50,
+        "attr": "minecraft:generic.max_health",
+        "add": 4
+      }
+    ]
+  }
 }
