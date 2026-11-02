@@ -79,7 +79,20 @@
         {
           "type": "minecraft:item",
           "name": "create:mechanical_press",
-          "weight": 10
+          "weight": 10,
+          "functions": [
+            {
+              "function": "minecraft:set_lore",
+              "mode": "append",
+              "lore": [
+                {
+                  "text": "放到东西上方，接上动力，它就往下压。",
+                  "color": "gray",
+                  "italic": false
+                }
+              ]
+            }
+          ]
         },
         {
           "type": "minecraft:item",
@@ -124,7 +137,20 @@
         {
           "type": "minecraft:item",
           "name": "mekanismgenerators:heat_generator",
-          "weight": 6
+          "weight": 6,
+          "functions": [
+            {
+              "function": "minecraft:set_lore",
+              "mode": "append",
+              "lore": [
+                {
+                  "text": "塞煤就发电，接上导线才送得出去。",
+                  "color": "gray",
+                  "italic": false
+                }
+              ]
+            }
+          ]
         },
         {
           "type": "minecraft:item",

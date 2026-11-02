@@ -482,6 +482,24 @@
         "item": "minecraft:honeycomb",
         "count": 16,
         "pay": 4
+      },
+      "gem_dust": {
+        "name": "宝石粉",
+        "item": "apotheosis:gem_dust",
+        "count": 8,
+        "pay": 5
+      },
+      "circuit": {
+        "name": "基础控制电路",
+        "item": "mekanism:basic_control_circuit",
+        "count": 8,
+        "pay": 5
+      },
+      "casing": {
+        "name": "钢质机壳",
+        "item": "mekanism:steel_casing",
+        "count": 4,
+        "pay": 6
       }
     },
     "market_k": 6,

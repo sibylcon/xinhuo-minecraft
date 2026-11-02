@@ -59,7 +59,9 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         'create:hand_crank': '右键按住摇，先用它试转。',
         'irons_spellbooks:scroll': '右键念出来。念完就没了。',
         'productivebees:bee_cage': '右键蜜蜂装进去，换地方放出来。',
-        'gateways:gate_pearl': '找块空地对着方块右键，打完几波拿装备。带够吃的。'
+        'gateways:gate_pearl': '找块空地对着方块右键，打完几波拿装备。带够吃的。',
+        'create:mechanical_press': '放到东西上方，接上动力，它就往下压。',
+        'mekanismgenerators:heat_generator': '塞煤就发电，接上导线才送得出去。'
       };
       var gateIds = ['liandong:bone_1', 'liandong:rot_1', 'liandong:void_1'];
       var sp = level.getSharedSpawnPos(), x = Number(sp.x) + 320, y = 220, z = Number(sp.z) + 320;

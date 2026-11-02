@@ -29,5 +29,11 @@
 `liandong_economy.json` 有 `casing` 键，`w3a.js` 有 `heat_generator` 的 lore。
 
 ## 执行记录
+- `liandong_economy.json` `system.sell` 末尾加 3 条：`gem_dust` 8粉5币、`circuit` 8电路5币、`casing` 4机壳6币；订单 `gem_dust`（min_level 20）未动。收购页 22→25 项。
+- `discover/chest_1.json`、`chest_2.json` 的 `create:mechanical_press` 加 `set_lore`「放到东西上方，接上动力，它就往下压。」（照抄水车写法，gray、italic false、append）。
+- `chest_2.json` 的 `mekanismgenerators:heat_generator` 加 `set_lore`「塞煤就发电，接上导线才送得出去。」
+- `tools/scenarios/w3a.js` `loreText` 登记压机与热力发电机两条原文（该脚本要求未登记物品 lore 为空，不登记会失败）。
+- `python3 tools/scripts/datacheck.py` 通过：0 问题（完整结论 tools/reports/t5/datacheck.json）。
+- 主机场景 `w3a`/`k3`/`t9`、收购页 25 项显示：未验证（由调度器在主机跑）。
 
 ## 验收记录
