@@ -54,3 +54,9 @@
 
 - 按退回说明，只修场景门槛比较：`tiers.map(t => t.count)`、`t.add` 改为 `Number(...)`，`t.attr` 改为 `String(...)` 后比较，消除 KubeJS JSON 读回类型差异导致的假失败。
 - 未改配置和包内脚本；未运行场景或 `datacheck.py`，按约由调度器验证。修法当前未验证。
+
+### 11-02 15:53 本次接续核对（Codex）
+
+- 接手时工作区无未提交改动，`tools/scenarios/g8b.js` 的目标断言已经使用 `Number(t.count)`、`Number(t.add)` 和 `String(t.attr)`；所需修法已在当前源中，本次保留原样，未重复修改场景或触碰 pack。
+- 静态自检：`node --check tools/scenarios/g8b.js`、`git diff --check` 均通过。此结果只说明语法与差异格式正常，不代表 KubeJS 场景通过。
+- 用户提供的上一轮证据为场景通过 30 项、失败 1 项；本次未运行 `datacheck.py` 或 `scenario.py g8b`，类型转换能否消除唯一失败仍未验证，交调度器运行。未连接服务器、未起测试服、未提交 git，STATUS 和任务板未改。
