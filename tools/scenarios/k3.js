@@ -92,7 +92,8 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         var log = lore(g,7,3);
         checks['更新记录一格显示最新版且不超20行'] = name(g,7,3) === '更新记录' && log.indexOf(cfg.changelog[0].version + ' ' + cfg.changelog[0].title) === 0 && log.split('\n').length <= 20;
         notes['更新记录'] = log;
-        checks['主页18个功能加更新记录和关闭且图标全部一致'] = rows.every(r => r.id === r.expected) && visible === 20;
+        notes['主页可见格数'] = visible;
+        checks['主页18个功能加纪元典藏更新记录和关闭且图标全部一致'] = rows.every(r => r.id === r.expected) && visible === 21;
         checks['主页没有钱包和装备强化及快速旅行'] = [1,2,3,4].every(y => [1,2,3,4,5,6,7].every(x => ['钱包','装备强化','快速旅行'].indexOf(name(g,x,y)) < 0));
         checks['内部空白且边框灰玻璃'] = item(g,1,3).isEmpty() && String(item(g,0,0).id) === 'minecraft:gray_stained_glass_pane';
         var profile = lore(g,4,0), calendar = lore(g,6,2);
