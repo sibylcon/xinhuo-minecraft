@@ -23,14 +23,14 @@ var LDSpawnSafety = (() => {
 
   function died(p) {
     if (!cfg.enabled) return;
-    var key = String(p.getUUID()), now = Date.now(), prev = chains[key];
+    var key = String(p.uuid), now = Date.now(), prev = chains[key];
     var n = prev && now - prev.at <= Number(cfg.chain_window_seconds) * 1000 ? prev.n : 0;
     chains[key] = {n: n + 1, at: now};
   }
 
   function respawned(p) {
     if (!cfg.enabled) return;
-    var chain = chains[String(p.getUUID())];
+    var chain = chains[String(p.uuid)];
     var extended = chain && chain.n >= Number(cfg.chain_start);
     var seconds = extended ? cfg.chain_resistance_seconds : cfg.respawn_resistance_seconds;
     var message = extended ? String(cfg.chain_message).replace(/%n/g, String(chain.n)) : cfg.respawn_message;

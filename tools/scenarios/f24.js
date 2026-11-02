@@ -8,7 +8,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
     var MobEffects = Java.loadClass('net.minecraft.world.effect.MobEffects');
     var cfg = LDSpawnSafety.cfg, keys = [], enabled = cfg.enabled;
     function remember(p) {
-      var key = String(p.getUUID());
+      var key = String(p.uuid);
       keys.push(key);
       return key;
     }
@@ -17,7 +17,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       var message = '';
       p.removeAllEffects();
       LDSpawnSafety.respawned({
-        getUUID: function () { return p.getUUID(); },
+        uuid: p.uuid,
         addEffect: function (effect) { return p.addEffect(effect); },
         setStatusMessage: function (text) { message = String(text.getString()); }
       });
