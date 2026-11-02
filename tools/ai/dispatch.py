@@ -148,6 +148,10 @@ def open_tree(tag, base="main", save=True):
         git("worktree", "prune")
         git("branch", "-D", f"ai/{tag}", check=False)
         git("worktree", "add", "-q", "-b", f"ai/{tag}", str(path), base)
+        if base != "main":  # 续修也要用最新的校验脚本和别的卡的内容；有冲突留给合并时报
+            r = subprocess.run(["git", "merge", "-q", "--no-edit", "main"], cwd=path, capture_output=True, text=True)
+            if r.returncode:
+                git("merge", "--abort", cwd=path, check=False)
     for rel in SHARED:
         src = ROOT / rel
         if src.exists():
