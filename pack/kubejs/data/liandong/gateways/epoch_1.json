@@ -45,10 +45,7 @@
         "count": 1,
         "components": {
           "minecraft:lore": [
-            {
-              "translate": "item.kubejs.epoch_relic_1.desc",
-              "italic": false
-            }
+            "{\"translate\":\"item.kubejs.epoch_relic_1.desc\",\"italic\":false}"
           ],
           "curios:attribute_modifiers": {
             "modifiers": [

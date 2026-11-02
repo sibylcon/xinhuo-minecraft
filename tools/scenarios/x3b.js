@@ -1,5 +1,6 @@
 // PHASES: run
-// 未运行：交调度器执行。原生进度触发＋服务器 NBT 文件存读；菜单使用真实槽位，跳过网络开屏。
+// 原检查 23/23 通过：x3b-1102-1746.json。本轮补来源门注册与奖励检查，需重新校验。
+// 原生进度触发＋服务器 NBT 文件存读；菜单使用真实槽位，跳过网络开屏。不模拟击败整座门。
 ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
   .then(e.commands.argument('phase', Java.loadClass('com.mojang.brigadier.arguments.StringArgumentType').word())
   .requires(s => s.hasPermission(2)).executes(ctx => {
@@ -14,6 +15,17 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       var Click = Java.loadClass('net.minecraft.world.inventory.ClickType');
       var Components = Java.loadClass('net.minecraft.core.component.DataComponents');
       var Hand = Java.loadClass('net.minecraft.world.InteractionHand');
+      var Gateways = Java.loadClass('dev.shadowsoffire.gateways.gate.GatewayRegistry');
+      var StackReward = Java.loadClass('dev.shadowsoffire.gateways.gate.Reward$StackReward');
+      var gate = Gateways.INSTANCE.getValue(RL.parse(LDEpoch.cfg.gate));
+      checks['纪元遗物来源门已加载'] = gate != null;
+      if (!gate) throw Error('纪元遗物来源门未加载：' + LDEpoch.cfg.gate);
+      var relicReward = null;
+      gate.rewards().forEach(function (reward) {
+        if (reward instanceof StackReward && String(reward.stack().id) === LDEpoch.cfg.relic) relicReward = reward.stack();
+      });
+      checks['来源门已解析遗物奖励'] = relicReward != null && !relicReward.isEmpty();
+      if (!checks['来源门已解析遗物奖励']) throw Error('纪元门缺少遗物奖励：' + LDEpoch.cfg.relic);
       var fresh = function (name) {
         var p = LDTest.player(server, name);
         players.push(p);
@@ -26,9 +38,9 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         return lines;
       };
       var award = function (p) {
-        var relic = Item.of(LDEpoch.cfg.relic);
+        var relic = relicReward.copy();
         p.getInventory().setItem(10, relic);
-        // 原生 inventory_changed 判断与 award 路径；不直接调用生产登记函数或伪造事件。
+        // 使用已注册门解析出的奖励栈，走原生进度判断；这里只核登记，不模拟整场战斗。
         Triggers.INVENTORY_CHANGED.trigger(p, p.getInventory(), relic);
       };
       data.put('ld_epoch', new NBT());
@@ -106,6 +118,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         board[9] === '10. ' + all[9].name + ' · ' + all[9].date;
       notes['存读范围'] = '原生压缩 NBT 文件往返；整服停服重启未测';
       notes['界面范围'] = '生产菜单渲染及真实槽位点击回调；图形客户端观感端未测';
+      notes['来源范围'] = '运行时门注册及遗物奖励解析；用该奖励栈触发原生进度，不模拟开门和战斗通关';
       checks['场景执行完成'] = true;
     } catch (err) { error = String(err); }
     finally {
