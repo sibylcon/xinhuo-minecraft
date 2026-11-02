@@ -10,14 +10,6 @@
         },
         {
           "condition": "neoforge:loot_table_id",
-          "loot_table_id": "apotheosis:chests/spawner_brutal"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "apotheosis:chests/spawner_swarm"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
           "loot_table_id": "apotheosis:chests/tome_tower"
         },
         {
@@ -79,126 +71,6 @@
         {
           "condition": "neoforge:loot_table_id",
           "loot_table_id": "artifacts:chests/campsite_chest"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "artifacts:inject/chests/abandoned_mineshaft"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "artifacts:inject/chests/ancient_city"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "artifacts:inject/chests/ancient_city_ice_box"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "artifacts:inject/chests/bastion_hoglin_stable"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "artifacts:inject/chests/bastion_treasure"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "artifacts:inject/chests/buried_treasure"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "artifacts:inject/chests/desert_pyramid"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "artifacts:inject/chests/end_city_treasure"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "artifacts:inject/chests/igloo_chest"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "artifacts:inject/chests/jungle_temple"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "artifacts:inject/chests/nether_bridge"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "artifacts:inject/chests/pillager_outpost"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "artifacts:inject/chests/ruined_portal"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "artifacts:inject/chests/shipwreck_treasure"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "artifacts:inject/chests/simple_dungeon"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "artifacts:inject/chests/spawn_bonus_chest"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "artifacts:inject/chests/stronghold_corridor"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "artifacts:inject/chests/underwater_ruin_big"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "artifacts:inject/chests/village/village_armorer"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "artifacts:inject/chests/village/village_butcher"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "artifacts:inject/chests/village/village_desert_house"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "artifacts:inject/chests/village/village_plains_house"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "artifacts:inject/chests/village/village_savanna_house"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "artifacts:inject/chests/village/village_snowy_house"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "artifacts:inject/chests/village/village_taiga_house"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "artifacts:inject/chests/village/village_tannery"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "artifacts:inject/chests/village/village_temple"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "artifacts:inject/chests/village/village_toolsmith"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "artifacts:inject/chests/village/village_weaponsmith"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "artifacts:inject/chests/woodland_mansion"
         },
         {
           "condition": "neoforge:loot_table_id",
@@ -2059,42 +1931,6 @@
         {
           "condition": "neoforge:loot_table_id",
           "loot_table_id": "nova_structures:chests/witch_villa/slime_room"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "sophisticatedbackpacks:inject/chests/abandoned_mineshaft"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "sophisticatedbackpacks:inject/chests/bastion_treasure"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "sophisticatedbackpacks:inject/chests/desert_pyramid"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "sophisticatedbackpacks:inject/chests/end_city_treasure"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "sophisticatedbackpacks:inject/chests/nether_bridge"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "sophisticatedbackpacks:inject/chests/shipwreck_treasure"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "sophisticatedbackpacks:inject/chests/simple_dungeon"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "sophisticatedbackpacks:inject/chests/spawn_bonus_chest"
-        },
-        {
-          "condition": "neoforge:loot_table_id",
-          "loot_table_id": "sophisticatedbackpacks:inject/chests/woodland_mansion"
         },
         {
           "condition": "neoforge:loot_table_id",

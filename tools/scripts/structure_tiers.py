@@ -31,8 +31,11 @@ def outside_tiers(tiers):
 
 
 def is_chest(namespace, path):
-    # 兼容 betterdungeons:skeleton_dungeon/chests/common，不匹配 chests_fake。
-    return namespace != 'twilightforest' and 'chests' in path.split('/')[:-1]
+    # 兼容嵌套 chests 路径；排除注入表及 RogueSpawner 方块掉落表。
+    parts = path.split('/')
+    return (namespace != 'twilightforest' and parts[0] != 'inject'
+            and not (namespace == 'apotheosis' and path.startswith('chests/spawner_'))
+            and 'chests' in parts[:-1])
 
 
 def read_json(path):

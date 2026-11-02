@@ -1,5 +1,5 @@
 # G7b 结构五档与箱子分档
-状态：🔄 实现完成，待调度器验证 ｜ 档位：合并验收 ｜ 调度器数据 ｜ 依赖：无 ｜ 进 1.0.14 批
+状态：☑ 自检通过（数据静态自检通过，箱子静，待发布卡冒烟） ｜ 档位：合并验收 ｜ 调度器数据 ｜ 依赖：无 ｜ 进 1.0.14 批
 
 ## 目标（玩家 30 分钟内能感到什么）
 路边小屋开出基础料，闯大牢能开出明显更好的东西；越危险的地方回报越高。
@@ -18,10 +18,10 @@
 3. 脚本生成 `pack/kubejs/data/liandong/tags/worldgen/structure/tier_0..4.json`，`replace:false`，每条 `{"id":…,"required":false}`，排除暮色。
 4. 新建 `loot_table/tier/tier_0..4.json` 与 `loot_modifiers/tier_0..4.json`（`neoforge:add_table`，条件为 `minecraft:location_check` + `predicate.structures:"#liandong:tier_N"` + 只对 `chests/` 路径），并注册到 `global_loot_modifiers.json`。内容：tier_0 现有 `layer_1_scrap` 所用地图碎片；tier_1 接现有层页表；tier_2 `irons_spellbooks:arcane_essence` 4–8、`apotheosis:gem_dust` 4–8（各 50%）；tier_3 `irons_spellbooks:magic_cloth` 1–2、`create:precision_mechanism` 1（各 40%）；tier_4 `minecraft:netherite_upgrade_smithing_template` 1（30%）、`mekanism:alloy_reinforced` 2–4（50%）。
 5. 原 `layer_1_scrap` 与 `layer_1_pages` 的按表 ID 注入保留到确认无重复：若同箱双发，移除旧 modifier 中与 tier 重叠的表 ID，记录差异。
-6. 写 `tools/scenarios/g7b.js`：用 `server.reloadableRegistries` 确认 5 个表可解析、标签条目解析不报错；在 `tier_3` 内结构的一个坐标放箱子走一次 loot 上下文（放不到就降级为只核表与条件，记「静」）。
+6. 写 `tools/scenarios/g7b.js`：保留五档奖励表、结构标签与修改器检查。11-02 Claude 按 AGENTS 第 7 节 1a 决定：移除世界内定位、放箱、解包及对应动态断言，箱子效果记「静」，交 1.0.14 发布卡冒烟，不再改夹具。
 
 ## 验收
-★ `structure_tiers.py` 无缺漏、`datacheck.py` 全过；★ `scenario.py g7b` 全过；★ 暮色未进标签、无 ID 改动。好玩未验证。
+★ 数据由调度器在主机运行 `structure_tiers.py` 核无缺漏、`datacheck.py` 核引用；★ 世界内箱子效果按 11-02 的 1a 决定记「静」，交 1.0.14 发布卡冒烟；★ 暮色未进标签、无 ID 改动。本轮未运行 `scenario.py g7b`，剩余原生标签/表/条件检查的运行效果未验证，不声称场景全过。好玩未验证。
 
 ## 边界
 不改结构生成、不动暮色进度、不改 Lootr；只写列出的文件。
@@ -31,7 +31,17 @@
 
 ## 执行记录
 
+### 11-02 退回复修与 1a 降级落实
+- 依据：Claude 已决定场景 4 轮均卡在脚本运行环境，按 AGENTS 第 7 节 1a 降级。本轮已删除真实结构定位、放箱、解包、同坐标档位/旧注入避让/追加数量检查及相应夹具清理；不再让该段夹具失败阻塞本卡。世界内箱子效果记「静」，实际开箱追加、最高档命中与旧注入不重复交 **1.0.14 发布卡冒烟**，当前均未验证。
+- `structure_tiers.py` 的 `is_chest` 新增两类排除：路径首段为 `inject` 的注入表，以及 `apotheosis:chests/spawner_*` 的 RogueSpawner 方块掉落表。继续保留嵌套 `chests` 路径、`irons_spellbooks:chests/citadel/spawner_reward` 与 `irons_spellbooks:chests/ice_spider_den/spawner_reward` 这类真箱子表。
+- 五份 `tier_0..4` 修改器白名单均从 537 项修正为 **496 项**：只删除 2 个 Apotheosis 刷怪笼表、30 个 Artifacts 注入表和 9 个 Sophisticated Backpacks 注入表；顺序、其他条件、奖励表引用不变。旧记录中「已排除实体/方块表」的结论不完整，本轮补上上述排除。tier 标签、分档 TSV、奖励表内容、旧修改器及全局注册均未改。
+- 场景保留标签/奖励表/修改器检查，增加 `apotheosis:chests/spawner_brutal` 与 `artifacts:inject/chests/abandoned_mineshaft` 两个拒绝反例；剩余辅助函数仍为首次使用前赋值的 `var xxx = function(...) {...};`。
+- 实际静态自检通过：`node --check tools/scenarios/g7b.js`、Python AST 语法解析、`git diff --check`；对照 HEAD 核实五份修改器仅删除指定的 41 项，496 项白名单各自无重复且五档一致，暮色未混入，正常箱子与两条铁魔法 `spawner_reward` 保留；确认动态箱子夹具及其断言已移除。证据仅「静」。
+- 本轮按用户指令未运行 `structure_tiers.py`、`datacheck.py`、`scenario.py g7b`，未重跑生成器、未连服务器、未起服、未提交，未改 STATUS 和任务板。数据由调度器在主机运行前两项把关，修改后的正式脚本结果尚未取得；不能把语法自检或上一轮复核结果当作本轮场景通过。Lootr 图形体验、长期收益和好玩仍未验证。
+
 ## 验收记录
+
+以下为历轮记录，涉及待主机运行或动态箱子验证的旧安排，以本卡上方「退回复修与 1a 降级落实」为准。
 
 ### 11-02 执行记录（未完成）
 - 已从模组与原版 jar 清点 327 个不同结构 ID，写入分档表；按名称判断的危险度均为暂定。暮色 21 个记录为 2 档并排除标签。其余五档依次 99、93、46、51、17 个。脚本负责检查缺漏、重复、无效档位并生成标签；按要求未运行该脚本。
