@@ -890,13 +890,23 @@ var LDGui = (() => {
         function () { st.museumOffset = 0; go(gui, st, p, 'museum_' + r.id); });
     });
     var unlocked = LDMuseum.unlocked(p);
+    var bag = LDMuseum.bagStatus(p);
+    put(gui, 6, 3, Item.of('minecraft:bundle'), gold('饰品袋 · 已收 ' + bag.count + ' 件'),
+      [gray('不同饰品 ' + bag.count + '/' + bag.total), green('累计：' + bag.bonus),
+        bag.next ? yellow('下一档还差 ' + bag.next.remaining + ' 件：' + bag.next.text) : green('全部属性档位已解锁'),
+        gray('点左侧一键登记，登记后无需随身携带'),
+        unlocked ? gray('同种只算一件，物品保留') : red('还差 ' + LDMuseum.levelsLeft(p) + ' 级解锁登记')]);
     put(gui, 4, 3, Item.of(unlocked ? 'minecraft:hopper' : 'minecraft:barrier'), gold('一键登记'),
-      [unlocked ? green('扫描主背包全部 36 格，物品保留') : red('还差 ' + LDMuseum.levelsLeft(p) + ' 级解锁登记'),
-        gray('每种物品首次登记获得角色经验')], unlocked ? function () {
+      [unlocked ? green('扫描' + LDMuseum.scanText() + '，物品保留') : red('还差 ' + LDMuseum.levelsLeft(p) + ' 级解锁登记'),
+        gray('典藏首次登记给经验，不同饰品累计给属性')], unlocked ? function () {
         act(gui, st, p, function () {
           if (!LDMuseum.unlocked(p)) throw Error('还差 ' + LDMuseum.levelsLeft(p) + ' 级解锁登记');
+          var before = LDMuseum.bagStatus(p).count;
           var added = LDMuseum.register(p), xp = added.reduce((n, r) => n + r.xp, 0);
-          return added.length ? '新登记 ' + added.length + ' 种，获得 ' + xp + ' 角色经验；物品保留' : '背包里没有未登记的典藏物品';
+          var bagAdded = LDMuseum.bagStatus(p).count - before, messages = [];
+          if (added.length) messages.push('新登记 ' + added.length + ' 种，获得 ' + xp + ' 角色经验');
+          if (bagAdded) messages.push('饰品袋新收录 ' + bagAdded + ' 件，累计 ' + LDMuseum.bagStatus(p).count + ' 件');
+          return messages.length ? messages.join('；') + '；物品保留' : '扫描范围：' + LDMuseum.scanText() + '；没有未登记的典藏或饰品';
         });
       } : null);
   }
