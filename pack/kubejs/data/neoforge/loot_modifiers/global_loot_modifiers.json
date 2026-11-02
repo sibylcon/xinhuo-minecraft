@@ -7,6 +7,11 @@
     "liandong:blood_moon_gear",
     "liandong:mark_bone",
     "liandong:mark_rot",
-    "liandong:mark_void"
+    "liandong:mark_void",
+    "liandong:tier_0",
+    "liandong:tier_1",
+    "liandong:tier_2",
+    "liandong:tier_3",
+    "liandong:tier_4"
   ]
 }
