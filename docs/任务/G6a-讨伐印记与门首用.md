@@ -1,6 +1,6 @@
 # G6a 讨伐印记与门首用
 
-状态：⬜待办｜档位：合并验收（随下一张发布卡）｜写卡：Claude 11-02｜执行：数据角色｜依赖：K15 ✅不阻塞写源，发布须在K15独立验收后
+状态：☑自检通过（静；场景未运行）｜档位：合并验收（随下一张发布卡）｜写卡：Claude 11-02｜执行：Codex（数据角色）｜依赖：K15 ✅不阻塞写源，发布须在K15独立验收后
 
 ## 为什么收窄
 线上只读（11-02 12:56，`world/stats`＋`advancements`）：5名玩家累计约53小时、杀怪1316，**门珍珠合成/拾取/使用全为0，门通关进度0**。遥测规则「没人用的先改，不再往上加」，所以05 §8.2 的六族五档暂缓，本卡只做循环的前半段，让已有三族门被用起来。其余族/档等遥测出现首批开门后再写。
@@ -19,6 +19,8 @@ SkyBlock对标：`docs/SkyBlock对标.md` 第2节第2、6条；05 §8.2 Slayer �
 
 ## 需读
 本卡；`pack/kubejs/startup_scripts/00_components.js`；`pack/kubejs/data/neoforge/loot_modifiers/global_loot_modifiers.json`；`pack/kubejs/data/liandong/loot_modifiers/layer_1_scrap.json`（格式）；`pack/kubejs/data/liandong/gateways/`；`pack/kubejs/server_scripts/22_guild_ui.js` 的 `function gates`。
+
+本轮补齐缺失所需的最小依赖：`recipe/gateways/{bone_1,bone_1_certus,rot_1,void_1}.json`（原配方组件与条件）；`tools/scenarios/_lib.js`、`g1craft.js`、`g4read.js`（夹具与场景输出格式）；`tools/scripts/{scenario,datacheck,registry_static,l10_language}.py` 中接口与副作用相关段落；相关 jar 的标签、配方、类签名与现有静态快照（只读核对）。只读这些依赖是为补齐上轮退回项，不扩展游戏改动范围。
 
 ## 步骤
 以下 JSON 字段均**未运行**，失败一次就按 jar/原版格式自查，不当指令。
@@ -47,4 +49,18 @@ SkyBlock对标：`docs/SkyBlock对标.md` 第2节第2、6条；05 §8.2 Slayer �
 
 ## 执行记录
 
+### 11-02 13:19 · 退回项修复与静态自检
+
+- 接手事实：本工作区 `git status --short` 为空，上轮报告所述实现未保留；本轮重新完成步骤1–7，并补齐此前缺失的三条印记门配方和 `tools/scenarios/g6a.js`。未动 STATUS、任务板、版本或线上。
+- 实现：同一 registry 注册三族印记与稀有令牌，复用六张已核实存在的原版材质；三族追加掉落须玩家击杀并匹配实体标签，骸骨/腐朽概率0.25、虚空0.5，每次成功追加1枚；虚空标签含 enderman/endermite/shulker。全局列表保留原4项并追加3项。
+- 三条替代配方均为9格无序合成：6枚同族印记＋1份对应料理/魔源宝石＋2铜币；结果及 `gateways:gateway` 组件、加载条件逐项比对原配方一致。全部旧配方原样保留。六普通门仅在原 rewards 末尾追加1/2枚对应令牌；六首领门仅改 `rules.lives` 为2。4枚令牌分别兑换插槽符印×1、遗物经验瓶×4、旧布料×4。
+- 菜单只增改两行逻辑：3扇初阶门追加印记提示，6扇首领门追加共用两条命提示，均在原说明末尾；无新增格子、无每tick逻辑。
+- 场景脚本已写，**未运行**：`LDTest.player` 核6物品、6配方及结果组件、修改器列表/资源；对 skeleton、zombie、shulker 用玩家伤害真实致死，最多2轮、每轮16杀，另核非玩家击杀不掉印记；清理本场景生成实体。两轮无命中记失败，不自动当通过。静态读 jar 发现 `NeoForgeEventHandler.getLootModifierManager()` 为包私有，故脚本不用该接口，改用公开资源接口和真实掉落路径证明加载。
+- 静态校验：通过 datacheck 原入口完整检查，引用1162项、问题0项。使用一次性进程包装 `runpy` 执行，强制读取有效快照而不重扫，所有报告写入重定向到 `/private/tmp/g6a-datacheck-ot5ferz1/`，并用写入审计拒绝其他写入；未修改检查器。其自带的客户端资源脚本仅在隔离VM内求值、结果留内存，未执行一次性落盘生成器。结论文件：该临时目录下 `t5/datacheck.json`。
+- 额外自检：JSON字段/配方格数与数量/掉率条件/奖励追加逐项断言通过；与 HEAD 语义比对确认原配方和 rewards 全保留、首领门无其他改动；材质路径对证原版 jar。`node --check` 检查三个变更JS均通过，`git diff --check` 通过；提取生产 `gates()` 离线求值13扇门，核3＋6扇门末尾提示正确，其余4扇无多余提示。这些均只记「静」，不是端测。
+- 未运行 `scenario.py g6a`（用户明确禁止起测试服），未连服务器、未跑 packwiz、fullaudit 或 git 提交。运行时加载、真实掉落、工作台兑换、门通关奖励、JEI/界面实际呈现均**未验证**；好玩**未验证**，仍须发布后看门珍珠使用遥测。允许起服的发布卡补场景及统一冒烟；本卡不标独立验收通过。
+- 流程取舍：针对上轮因缺少原配方/夹具而停手的问题，只补列最小只读依赖并完成实现；不新增工具或扩展任务，不让资料缺项再次阻挡可静态完成的工作。最终摘要：`tools/reports/ai/G6a/结果.md`。
+
 ## 验收记录
+
+执行者自检达到「静」。待批次发布卡合并复核；「对」「端」「人」「久」未测，不代替总监验收。

@@ -134,6 +134,13 @@
         "id": "minecraft:ender_eye",
         "count": 4
       }
+    },
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "kubejs:token_void",
+        "count": 2
+      }
     }
   ],
   "rules": {

@@ -102,6 +102,13 @@
         "id": "minecraft:ender_pearl",
         "count": 8
       }
+    },
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "kubejs:token_void",
+        "count": 1
+      }
     }
   ],
   "rules": {

@@ -102,6 +102,13 @@
         "id": "apotheosis:gem_dust",
         "count": 8
       }
+    },
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "kubejs:token_bone",
+        "count": 1
+      }
     }
   ],
   "rules": {

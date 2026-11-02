@@ -30,7 +30,7 @@
     }
   ],
   "rules": {
-    "lives": 1,
+    "lives": 2,
     "requires_nearby_player": true,
     "leash_range": 64,
     "spacing": 48
