@@ -8,9 +8,6 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
     var players = [], temp = null;
     try {
       var NBT = Java.loadClass('net.minecraft.nbt.CompoundTag');
-      var NbtIo = Java.loadClass('net.minecraft.nbt.NbtIo');
-      var Accounter = Java.loadClass('net.minecraft.nbt.NbtAccounter');
-      var File = Java.loadClass('java.io.File');
       var RL = Java.loadClass('net.minecraft.resources.ResourceLocation');
       var Triggers = Java.loadClass('net.minecraft.advancements.CriteriaTriggers');
       var Chest = Java.loadClass('dev.latvian.mods.kubejs.gui.chest.ChestMenuData');
@@ -97,10 +94,10 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       checks['不同玩家按获得顺序追加'] = all.length === 12 && all[1].name === 'LDX3bOwner1' && all[11].name === 'LDX3bOwner11';
       var expected = JSON.stringify(all);
       // 对服务器这份实际 ld_epoch 子树做压缩 NBT 文件存读，再交回 owners 读取；不碰其他持久数据。
-      temp = new File('kubejs/exported/x3b-epoch.nbt').toPath();
-      NbtIo.writeCompressed(data.getCompound('ld_epoch'), temp);
+      temp = 'kubejs/exported/x3b-epoch.nbt';
+      NBTIO.write(temp, data.getCompound('ld_epoch'));
       data.remove('ld_epoch');
-      data.put('ld_epoch', NbtIo.readCompressed(temp, Accounter.unlimitedHeap()));
+      data.put('ld_epoch', NBTIO.read(temp));
       checks['服务器名单NBT文件存读后保留顺序姓名日期'] = JSON.stringify(LDEpoch.owners()) === expected;
       st.page = 'epoch';
       LDGui.render(gui, st, p);
@@ -115,7 +112,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       players.forEach(function (p) { try { p.getAdvancements().stopListening(); } catch (err) { notes['进度监听清理'] = String(err); } });
       if (had) data.put('ld_epoch', saved); else data.remove('ld_epoch');
       if (temp) {
-        try { Java.loadClass('java.nio.file.Files').deleteIfExists(temp); }
+        try { NBTIO.write(temp, null); }
         catch (err) { notes['临时文件清理'] = String(err); }
       }
       var left = LDTest.cleanup(server);

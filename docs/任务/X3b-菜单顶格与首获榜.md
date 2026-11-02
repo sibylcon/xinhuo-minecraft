@@ -41,3 +41,8 @@
 - 静态自检通过：三个 JS 文件 `node --check`；遗物 JSON 解析并断言触发器、目标物品、隐藏/提示/广播及无奖励；`git diff --check`。用本地 jar 的 `javap` 核对进度事件、`AdvancementNode.id` 扩展、原生物品进度触发、NBT 存读和菜单槽位接口；未使用卡外修法。
 - 验证等级：仅静态语法、JSON 和接口签名核对；`datacheck.py` 与 `scenario.py x3b` 按本次指令均未运行，交调度器主机执行，运行时行为尚未验证。NBT 文件往返场景未运行，整服停服重启未测；图形界面观感端未测；好不好玩未验证。
 - 未连接服务器、未起测试服、未提交 git、未运行 packwiz 或一次性生成器；未改 STATUS、任务板、账本和技能数据。
+
+### 11-02 校验返修一（Codex）
+- 调度器返回：场景在加载 `java.io.File` 时被类过滤器拦截，0 项通过；本轮只修此夹具接口问题，不改玩法与菜单。
+- 按本地 jar 自查：`BuiltinKubeJSPlugin` 注册内置 `NBTIO` 及字符串到 `Path` 的类型转换；`NBTIOWrapper.read(path)` 读取压缩 NBT，`write(path, tag)` 写入压缩 NBT，`write(path, null)` 删除文件。场景改用这些内置接口，不再加载 `java.io.File`、`java.nio.file.Files` 或自行创建路径对象，保留原有 NBT 文件存读检查及清理。
+- 自检：`node --check tools/scenarios/x3b.js`、`git diff --check` 通过；仅核对 jar 签名与字节码，替换后的场景**未运行**，待调度器重新校验，未宣称已修到运行通过。
