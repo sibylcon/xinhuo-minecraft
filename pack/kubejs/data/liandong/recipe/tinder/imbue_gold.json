@@ -2,6 +2,6 @@
   "type": "ars_nouveau:imbuement",
   "input": {"tag": "c:ingots/gold"},
   "output": {"count": 1, "id": "kubejs:tinder"},
-  "pedestalItems": [],
+  "pedestalItems": [{"item": "minecraft:torch"}],
   "source": 500
 }
