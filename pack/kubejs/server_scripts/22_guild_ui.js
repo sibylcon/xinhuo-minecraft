@@ -34,7 +34,7 @@ var LDGui = (() => {
     col_farming: '收藏 · 农耕', col_combat: '收藏 · 战斗', col_fishing: '收藏 · 垂钓',
     col_husbandry: '收藏 · 畜牧', col_points: '收藏点', museum: '典藏',
     museum_food: '典藏 · 料理', museum_fish: '典藏 · 鱼', museum_spell: '典藏 · 法术',
-    museum_relic: '典藏 · 遗物', museum_creature: '典藏 · 生物'
+    museum_relic: '典藏 · 遗物', museum_creature: '典藏 · 生物', epoch: '纪元 · 终极门'
   };
   function gray(s) { return Text.gray(Text.of(String(s))); }
   function gold(s) { return Text.gold(Text.of(String(s))); }
@@ -352,6 +352,9 @@ var LDGui = (() => {
   function main(gui, st, p) {
     var r = rec(p), rows = skillsData(p), bosses = bossRows(p), ws = waystones(p), t = teamData(p);
     nav(gui, st, p, 'profile', 4, 0, head(nameOf(p)), '我的档案', profileLines(p, rows).concat([yellow('点击看经验来源与三条下一步')]));
+    var ep = LDEpoch.progress(p);
+    nav(gui, st, p, 'epoch', 4, 1, LDEpoch.cfg.relic, LDEpoch.cfg.name + '·终极门',
+      [gray('已备 ' + ep.ready + '/' + ep.total + ' 样'), gray('查看四料缺口与首获名单')]);
     nav(gui, st, p, 'skills', 1, 1, 'minecraft:iron_sword', '技能', rows.map(function (r, i) {
       return gray(r ? r.name + ' Lv.' + r.level : LDSkills.cfg.cats[CAT_ORDER[i]].name + ' 暂时读不到');
     }));
@@ -391,6 +394,19 @@ var LDGui = (() => {
         gray(LDMuseum.unlocked(p) ? '一键登记背包新品，物品保留' : '还差 ' + LDMuseum.levelsLeft(p) + ' 级解锁登记'),
         gray('点击查看缺少的料理、鱼、法术、遗物和生物物品')]);
     closeButton(gui, p, 4, 5);
+  }
+  function epoch(gui, st, p) {
+    var ep = LDEpoch.progress(p), owners = LDEpoch.owners(p.server);
+    put(gui, 4, 1, Item.of(LDEpoch.cfg.relic), gold(LDEpoch.cfg.name + '·终极门'),
+      [gray('已备 ' + ep.ready + '/' + ep.total + ' 样'), gray('材料按背包现有数量统计')]);
+    ep.materials.forEach(function (r, i) {
+      var line = Text.of(r.line + ' ').append(itemName(r.id)).append(Text.of(' ' + r.held + '/' + r.need));
+      put(gui, 1 + i * 2, 2, Item.of(r.id), null,
+        [r.enough ? Text.green(line) : Text.gray(line), r.enough ? green('材料已备齐') : gray('还差 ' + (r.need - r.held))]);
+    });
+    var lines = owners.slice(0, 10).map(function (r, i) { return gray((i + 1) + '. ' + r.name + ' · ' + r.date); });
+    put(gui, 4, 4, Item.of('minecraft:gold_ingot'), gold('首获榜 · 前十位'),
+      lines.length ? lines : [gray('还没有人获得这件遗物')]);
   }
   function profile(gui, st, p) {
     var rows = skillsData(p);
@@ -931,7 +947,7 @@ var LDGui = (() => {
       st.museumOffset = offset + size; go(gui, st, p, st.page);
     });
   }
-  var PAGES = {main: main, profile: profile, skills: skills, orders: orders, shop: shop, shop_sell: shopSell, catalyst: catalyst, travel: travel,
+  var PAGES = {main: main, epoch: epoch, profile: profile, skills: skills, orders: orders, shop: shop, shop_sell: shopSell, catalyst: catalyst, travel: travel,
     tools: tools, homes: homes, home_detail: homeDetail, home_confirm: homeConfirm,
     players: players, team: team, claim: claim, bosses: bosses, gates: gates, books: books, calendar: calendar, top: top,
     collections: collections, col_mining: (g, s, p) => collection(g, s, p, 'mining'),
@@ -1024,7 +1040,7 @@ var LDGui = (() => {
     if (p.getInventory().getItem(8).isEmpty()) p.getInventory().setStackInSlot(8, menu);
     else p.give(menu);
   }
-  return {open: open, giveMenu: giveMenu, isMenu: isMenu, commands: commands, commandSource: commandSource,
+  return {open: open, render: render, giveMenu: giveMenu, isMenu: isMenu, commands: commands, commandSource: commandSource,
     levelData: levelData, recommendations: recommendations, homeData: homeData, validHomeName: validHomeName,
     prepareHomeSave: prepareHomeSave, saveHome: saveHome};
 })();

@@ -1,0 +1,17 @@
+{
+  "display": {
+    "icon": {"id": "kubejs:epoch_relic_1"},
+    "title": "初纪遗物",
+    "description": "首次获得初纪遗物",
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": true
+  },
+  "criteria": {
+    "relic": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {"items": [{"items": "kubejs:epoch_relic_1"}]}
+    }
+  }
+}
