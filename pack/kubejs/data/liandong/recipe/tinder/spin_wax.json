@@ -1,0 +1,7 @@
+{
+  "type": "productivebees:centrifuge",
+  "ingredient": {"item": "productivebees:wax"},
+  "outputs": [
+    {"item": {"item": "kubejs:tinder"}, "chance": 0.25}
+  ]
+}

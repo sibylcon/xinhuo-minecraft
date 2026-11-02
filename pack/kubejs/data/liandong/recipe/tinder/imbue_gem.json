@@ -1,0 +1,7 @@
+{
+  "type": "ars_nouveau:imbuement",
+  "input": {"item": "ars_nouveau:source_gem"},
+  "output": {"count": 1, "id": "kubejs:tinder"},
+  "pedestalItems": [{"item": "minecraft:torch"}],
+  "source": 500
+}
