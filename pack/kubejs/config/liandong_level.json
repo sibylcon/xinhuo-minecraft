@@ -417,31 +417,31 @@
     }
   ],
   "awards": {
-    "commission_engineering": {
+    "liandong:commission_engineering": {
       "source": "commissions",
       "direction": "engineering",
       "xp": 10,
       "period": "week"
     },
-    "commission_combat": {
+    "liandong:commission_combat": {
       "source": "commissions",
       "direction": "combat",
       "xp": 10,
       "period": "week"
     },
-    "commission_farming": {
+    "liandong:commission_farming": {
       "source": "commissions",
       "direction": "agriculture",
       "xp": 10,
       "period": "week"
     },
-    "commission_husbandry": {
+    "liandong:commission_husbandry": {
       "source": "commissions",
       "direction": "agriculture",
       "xp": 10,
       "period": "week"
     },
-    "commission_mining": {
+    "liandong:commission_mining": {
       "source": "commissions",
       "direction": "engineering",
       "xp": 10,

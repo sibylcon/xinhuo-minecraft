@@ -42,7 +42,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       var t = p.persistentData.getCompound('ld_level_weekly_totals');
       return Object.keys(LDLevel.cfg.directions).reduce((n, d) => n + Number(t.getLong(d)), 0);
     };
-    var awardId = key => 'commission_' + (cfg.orders[key].skill === 'fishing' ? 'farming' : cfg.orders[key].skill);
+    var awardId = key => 'liandong:commission_' + (cfg.orders[key].skill === 'fishing' ? 'farming' : cfg.orders[key].skill);
     var run = function(name, fn) {
       console.info('[场景X1] 开始 ' + name);
       try { fn(); } catch (err) { checks[name] = false; notes[name + '异常'] = String(err); }

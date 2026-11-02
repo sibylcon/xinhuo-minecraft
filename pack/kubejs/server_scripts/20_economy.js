@@ -33,7 +33,7 @@ var LDShop = (() => {
     return [anchor].concat(keys.filter(k=>k!==anchor&&k!==tomorrow).sort(ranked(d+'/'+id+'/')).slice(0,cfg.daily_orders-1));
   }
   // 五个奖励键沿用技能名，方向在等级配置中映射；垂钓共用农耕奖励，仍按委托键去重。
-  function commissionId(o) {return 'commission_'+(o.skill==='fishing'?'farming':o.skill);}
+  function commissionId(o) {return 'liandong:commission_'+(o.skill==='fishing'?'farming':o.skill);}
   function elapsed(from, to) { return from && to > from ? Number(LocalDate.parse(to).toEpochDay()) - Number(LocalDate.parse(from).toEpochDay()) : 0; }
   // 面板和报价只用副本，不因打开菜单刷新、创建或保存账本。
   function marketView(today) {
