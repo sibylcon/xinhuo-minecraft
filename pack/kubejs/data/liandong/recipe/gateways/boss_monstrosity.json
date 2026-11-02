@@ -11,7 +11,7 @@
   "pattern": [
     "SOS",
     "ACA",
-    "SOS"
+    "FOF"
   ],
   "key": {
     "S": {
@@ -25,6 +25,9 @@
     },
     "C": {
       "item": "cataclysm:lava_power_cell"
+    },
+    "F": {
+      "item": "farmersdelight:pasta_with_meatballs"
     }
   },
   "result": {
