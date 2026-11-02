@@ -76,5 +76,14 @@ lore 函数（**未运行**）：`{"function":"minecraft:set_lore","mode":"appen
 `ls pack/kubejs/data/liandong/loot_table/discover/` 与 `grep -c discover_ pack/kubejs/data/neoforge/loot_modifiers/global_loot_modifiers.json`（应 4）。
 
 ## 执行记录
+11-02 W3a 执行（沙箱，不起服）：
+- 新建 `loot_table/discover/` 7 张表：ore/log/crop/mob 用 `minecraft:generic`，chest_0/1/2 用 `minecraft:chest`，均 `rolls:1`、单池、条目按卡上权重与数量。
+- 新建 4 个修改器 `discover_{ore,log,crop,mob}.json`，均 `neoforge:add_table`：ore 表 22 个 `neoforge:loot_table_id`（原版 8 矿 ×2＋下界 2＋锌 2＋锇 2）、chance 0.03、玩家条件、inverted+match_tool 排精准采集（内容照抄原版 jar `data/minecraft/loot_table/blocks/coal_ore.json` 实测）；log 8 原木、chance 0.01、玩家条件；crop 4 作物 any_of，各 all_of＝loot_table_id＋block_state_property（age 7/7/7/3）、chance 0.02、玩家条件；mob＝killed_by_player＋chance 0.04＋type_specific `apotheosis:is_monster`（同包 mob_gear.json 已有写法）。
+- `global_loot_modifiers.json` 末尾追加 4 条，各一次。
+- tier_0/1/2 末尾各加一个池（random_chance 0.5 → `liandong:discover/chest_N`），原池未动。
+- relics 语言文件加 `tooltip.relics.researching.info`，保留 `%1$s`。
+- 卡上两处「未运行」已按 jar 自查证实：门珍珠 `set_components` 组件写法与 `recipe/gateways/{bone,rot,void}_1.json` 配方一致（组件键、三个 gateway 值逐一核对）；`set_lore` 格式与包内 dungeons_arise 战利品表一致；`irons_spellbooks:randomize_spell` 的 ID 与 `quality:{min,max}` 字段从模组 jar `data/irons_spellbooks/loot_table/chests/additional_ancient_city_loot.json` 实测确认。
+- 物品 ID 用 `tools/reports/registry/snapshot.json`（11-02 静态注册表导出）核对，28 个全部存在；矿石/原木方块 ID 同样核对无缺。
+- 验证：所有改动文件过 `python3 -m json.tool` 全过；自检脚本核★1（7 表＋4 修改器＋3 池＋全局各一次）、★2（novice_spell_book 仅 chest_2、门珍珠不进 chest_0）、★3（lore 仅在标★条目、材料无 lore）0 错误。`datacheck.py` 未跑（按分工由调度器在主机跑）。
 
 ## 验收记录
