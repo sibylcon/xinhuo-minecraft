@@ -41,46 +41,12 @@
           }
         ]
       }
-    },
-    "visit_6": {
-      "trigger": "minecraft:location",
-      "conditions": {
-        "player": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "location": {
-                "structures": "irons_spellbooks:mangrove_hut"
-              }
-            }
-          }
-        ]
-      }
-    },
-    "visit_7": {
-      "trigger": "minecraft:location",
-      "conditions": {
-        "player": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "location": {
-                "structures": "irons_spellbooks:mountain_tower"
-              }
-            }
-          }
-        ]
-      }
     }
   },
   "requirements": [
     [
       "visit_4",
-      "visit_5",
-      "visit_6",
-      "visit_7"
+      "visit_5"
     ]
   ]
 }

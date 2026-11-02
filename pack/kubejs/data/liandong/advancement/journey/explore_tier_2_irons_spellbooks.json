@@ -26,22 +26,6 @@
         ]
       }
     },
-    "visit_1": {
-      "trigger": "minecraft:location",
-      "conditions": {
-        "player": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "location": {
-                "structures": "irons_spellbooks:catacombs"
-              }
-            }
-          }
-        ]
-      }
-    },
     "visit_2": {
       "trigger": "minecraft:location",
       "conditions": {
@@ -57,30 +41,12 @@
           }
         ]
       }
-    },
-    "visit_3": {
-      "trigger": "minecraft:location",
-      "conditions": {
-        "player": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "location": {
-                "structures": "irons_spellbooks:evoker_fort"
-              }
-            }
-          }
-        ]
-      }
     }
   },
   "requirements": [
     [
       "visit_0",
-      "visit_1",
-      "visit_2",
-      "visit_3"
+      "visit_2"
     ]
   ]
 }

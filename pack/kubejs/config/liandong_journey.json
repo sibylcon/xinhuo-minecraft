@@ -2251,16 +2251,16 @@
       "direction": "exploration"
     },
     {
-      "id": "liandong:journey/explore_tier_2_ars_additions",
-      "name": "档2探访：魔艺增补",
+      "id": "liandong:journey/explore_tier_2_apotheosis_part_2",
+      "name": "档2探访：神化（二）",
       "source": "exploration",
       "stage": 2,
       "xp": 38,
       "direction": "exploration"
     },
     {
-      "id": "liandong:journey/explore_tier_2_ars_elemental",
-      "name": "档2探访：元素魔艺",
+      "id": "liandong:journey/explore_tier_2_ars_additions",
+      "name": "档2探访：魔艺增补",
       "source": "exploration",
       "stage": 2,
       "xp": 38,
