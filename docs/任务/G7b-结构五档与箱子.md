@@ -57,3 +57,10 @@
 - 仅修改场景的读取函数初始化顺序；既有结构分档、tier 标签、loot 数据、抽样次数和验收断言均未改。未修改 STATUS 和任务板，未提交、未联网、未起服、未重跑生成器。
 - 实际验证：`node --check tools/scenarios/g7b.js`、`git diff --check` 均退出 0。证据仅「静」，不能据此宣称服务端场景全过。
 - 按本轮用户指令，未运行 `python3 tools/scripts/structure_tiers.py`、`python3 tools/scripts/datacheck.py`、`python3 tools/scripts/scenario.py g7b`；三项由调度器在主机执行。五档表运行解析、真实箱子注入及本次修复后的完整场景结果仍为「未验证」，保留待验证状态。
+
+### 11-02 第4轮续修（函数声明已修，待主机运行）
+- 本轮输入为 Claude 主机反馈：`TypeError: key is not a function`；Claude 已定位为 Rhino 不提升 `try` 块内函数声明，与上一轮 `read` 同因。该反馈不作为场景通过证据。
+- 已将 `try` 块内剩余全部 6 个函数声明 `key`、`params`、`context`、`decode`、`accepts`、`counts` 改成 `var xxx = function(...) { ... };`，均在首次调用或传作回调前初始化；`params` 先于 `context`、`context` 先于 `accepts`。上一轮的 `read` 保持显式初始化，文件中不再有具名函数声明。
+- 本轮只改上述声明形式和对应结束分号，未改函数体、场景断言或抽样次数；tier 标签、loot 数据和分档脚本均未改。未修改 STATUS 和任务板，未联网、未起服、未提交、未重跑生成器。
+- 实际自检：`node --check tools/scenarios/g7b.js`、`git diff --check` 均退出 0；检索全部 `function` 并复核差异，现有 7 个辅助函数均为先赋值后使用。证据仅「静」，Rhino 运行效果及完整场景全过仍为「未验证」。
+- 按用户指令未运行 `structure_tiers.py`、`datacheck.py`、`scenario.py g7b`，交调度器在主机验证。尚无修复后的运行输出，未臆测新失败或删减检查项；若主机后续反馈仍为夹具问题，按本轮指令与 AGENTS 第 7 节 1a 将对应项记录为「静」并移出场景，数据侧由前两项检查兜底，不再修夹具。

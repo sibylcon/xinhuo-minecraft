@@ -32,28 +32,28 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       var read = function(path) { return JSON.parse(String(JsonIO.readString(path))); };
       var globalList = read('kubejs/data/neoforge/loot_modifiers/global_loot_modifiers.json').entries;
 
-      function key(id) { return RK.create(Registries.LOOT_TABLE, RL.parse(id)); }
-      function params(at) { return new Params(level).withParameter(LCP.ORIGIN, at).create(LCS.CHEST); }
-      function context(id, at) {
+      var key = function(id) { return RK.create(Registries.LOOT_TABLE, RL.parse(id)); };
+      var params = function(at) { return new Params(level).withParameter(LCP.ORIGIN, at).create(LCS.CHEST); };
+      var context = function(id, at) {
         return new Context(params(at)).withQueriedLootTableId(RL.parse(id)).create(Optional.empty());
-      }
-      function decode(value) {
+      };
+      var decode = function(value) {
         var result = Condition.DIRECT_CODEC.parse(ops, Parser.parseString(JSON.stringify(value)));
         if (!result.result().isPresent()) throw Error('原生条件解析失败：' + result.error());
         return result.result().get();
-      }
-      function accepts(conditions, id, at) {
+      };
+      var accepts = function(conditions, id, at) {
         var lootContext = context(id, at);
         return conditions.every(c => c.test(lootContext));
-      }
-      function counts(list) {
+      };
+      var counts = function(list) {
         var out = {}, it = list.iterator();
         while (it.hasNext()) {
           var stack = it.next(), id = String(stack.id);
           out[id] = (out[id] || 0) + Number(stack.getCount());
         }
         return out;
-      }
+      };
       var rewards = [
         {'apotheosis:mysterious_scrap_metal': [1, 3]},
         {'minecraft:enchanted_book': [1, 1]},
