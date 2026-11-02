@@ -1,16 +1,16 @@
 {
-  "parent": "liandong:journey/root_2",
+  "parent": "liandong:journey/root_1",
   "display": {
     "icon": {
-      "id": "minecraft:map"
+      "id": "minecraft:filled_map"
     },
-    "title": "探访档4险地",
-    "description": "首次进入档4结构范围，获得一次性探索经验。",
+    "title": "档1探访：屠宰工艺",
+    "description": "首次进入任一档1的屠宰工艺结构，+35 角色经验；本组只计一次。",
     "show_toast": true,
     "announce_to_chat": false
   },
   "criteria": {
-    "visit": {
+    "visit_0": {
       "trigger": "minecraft:location",
       "conditions": {
         "player": [
@@ -19,12 +19,17 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "structures": "#liandong:tier_4"
+                "structures": "butchery:vindicator_butchers_house"
               }
             }
           }
         ]
       }
     }
-  }
+  },
+  "requirements": [
+    [
+      "visit_0"
+    ]
+  ]
 }

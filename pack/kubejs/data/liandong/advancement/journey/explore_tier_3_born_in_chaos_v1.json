@@ -1,0 +1,69 @@
+{
+  "parent": "liandong:journey/root_2",
+  "display": {
+    "icon": {
+      "id": "minecraft:filled_map"
+    },
+    "title": "档3探访：混沌生灵",
+    "description": "首次进入任一档3的混沌生灵结构，+70 角色经验；本组只计一次。",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "visit_0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "born_in_chaos_v1:dark_tower_forest"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_1": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "born_in_chaos_v1:dark_tower_plain"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_2": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "born_in_chaos_v1:dark_tower_taiga"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "visit_0",
+      "visit_1",
+      "visit_2"
+    ]
+  ]
+}

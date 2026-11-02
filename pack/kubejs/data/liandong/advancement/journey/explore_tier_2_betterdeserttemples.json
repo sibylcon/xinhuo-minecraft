@@ -2,15 +2,15 @@
   "parent": "liandong:journey/root_2",
   "display": {
     "icon": {
-      "id": "minecraft:map"
+      "id": "minecraft:filled_map"
     },
-    "title": "探访档1险地",
-    "description": "首次进入档1结构范围，获得一次性探索经验。",
+    "title": "档2探访：更好的沙漠神殿",
+    "description": "首次进入任一档2的更好的沙漠神殿结构，+50 角色经验；本组只计一次。",
     "show_toast": true,
     "announce_to_chat": false
   },
   "criteria": {
-    "visit": {
+    "visit_0": {
       "trigger": "minecraft:location",
       "conditions": {
         "player": [
@@ -19,12 +19,17 @@
             "entity": "this",
             "predicate": {
               "location": {
-                "structures": "#liandong:tier_1"
+                "structures": "betterdeserttemples:desert_temple"
               }
             }
           }
         ]
       }
     }
-  }
+  },
+  "requirements": [
+    [
+      "visit_0"
+    ]
+  ]
 }

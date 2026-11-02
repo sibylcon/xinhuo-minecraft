@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "说明": "G7a阶0–2个人一次性来源；stage仅建议阶，不是解锁条件。原生进度是唯一完成凭证；不重复写award。",
+  "说明": "G7a阶0–2个人一次性来源；G7c补充档0–4结构图鉴。stage仅建议阶，不是解锁条件。原生进度是唯一完成凭证；不重复写award。",
   "advancements": [
     {
       "id": "minecraft:story/upgrade_tools",
@@ -2083,40 +2083,288 @@
       "direction": "exploration"
     },
     {
-      "id": "liandong:journey/explore_tier_0",
-      "name": "探访档0险地",
+      "id": "liandong:journey/explore_tier_0_born_in_chaos_v1",
+      "name": "档0探访：混沌生灵",
       "source": "exploration",
       "stage": 0,
       "xp": 25,
       "direction": "exploration"
     },
     {
-      "id": "liandong:journey/explore_tier_1",
-      "name": "探访档1险地",
+      "id": "liandong:journey/explore_tier_0_minecraft",
+      "name": "档0探访：原版遗迹",
+      "source": "exploration",
+      "stage": 0,
+      "xp": 25,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_0_nova_structures",
+      "name": "档0探访：新生遗迹",
+      "source": "exploration",
+      "stage": 0,
+      "xp": 25,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_0_supplementaries",
+      "name": "档0探访：锦致装饰",
+      "source": "exploration",
+      "stage": 0,
+      "xp": 25,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_0_terralith",
+      "name": "档0探访：大地新生",
+      "source": "exploration",
+      "stage": 0,
+      "xp": 25,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_1_ae2",
+      "name": "档1探访：应用能源",
       "source": "exploration",
       "stage": 1,
       "xp": 35,
       "direction": "exploration"
     },
     {
-      "id": "liandong:journey/explore_tier_2",
-      "name": "探访档2险地",
+      "id": "liandong:journey/explore_tier_1_betterdungeons",
+      "name": "档1探访：更好的地牢",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 35,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_1_bettermineshafts",
+      "name": "档1探访：更好的矿井",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 35,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_1_betterwitchhuts",
+      "name": "档1探访：更好的女巫小屋",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 35,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_1_born_in_chaos_v1",
+      "name": "档1探访：混沌生灵",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 35,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_1_butchery",
+      "name": "档1探访：屠宰工艺",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 35,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_1_dungeons_arise",
+      "name": "档1探访：地牢崛起",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 35,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_1_friendsandfoes",
+      "name": "档1探访：亦敌亦友",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 35,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_1_minecraft",
+      "name": "档1探访：原版遗迹",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 35,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_1_nova_structures",
+      "name": "档1探访：新生遗迹",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 35,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_1_supplementaries",
+      "name": "档1探访：锦致装饰",
+      "source": "exploration",
+      "stage": 1,
+      "xp": 35,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_2_apotheosis",
+      "name": "档2探访：神化",
       "source": "exploration",
       "stage": 2,
       "xp": 50,
       "direction": "exploration"
     },
     {
-      "id": "liandong:journey/explore_tier_3",
-      "name": "探访档3险地",
+      "id": "liandong:journey/explore_tier_2_ars_additions",
+      "name": "档2探访：魔艺增补",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 50,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_2_ars_elemental",
+      "name": "档2探访：元素魔艺",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 50,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_2_ars_nouveau",
+      "name": "档2探访：新生魔艺",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 50,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_2_betterdeserttemples",
+      "name": "档2探访：更好的沙漠神殿",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 50,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_2_betterjungletemples",
+      "name": "档2探访：更好的丛林神庙",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 50,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_2_betteroceanmonuments",
+      "name": "档2探访：更好的海底神殿",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 50,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_2_betterstrongholds",
+      "name": "档2探访：更好的要塞",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 50,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_2_irons_spellbooks",
+      "name": "档2探访：铁魔法",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 50,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_2_minecraft",
+      "name": "档2探访：原版遗迹",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 50,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_2_nova_structures",
+      "name": "档2探访：新生遗迹",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 50,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_2_undergarden",
+      "name": "档2探访：幽暗花园",
+      "source": "exploration",
+      "stage": 2,
+      "xp": 50,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_3_betterfortresses",
+      "name": "档3探访：更好的下界要塞",
       "source": "exploration",
       "stage": 3,
       "xp": 70,
       "direction": "exploration"
     },
     {
-      "id": "liandong:journey/explore_tier_4",
-      "name": "探访档4险地",
+      "id": "liandong:journey/explore_tier_3_born_in_chaos_v1",
+      "name": "档3探访：混沌生灵",
+      "source": "exploration",
+      "stage": 3,
+      "xp": 70,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_3_dungeons_arise",
+      "name": "档3探访：地牢崛起",
+      "source": "exploration",
+      "stage": 3,
+      "xp": 70,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_3_minecraft",
+      "name": "档3探访：原版遗迹",
+      "source": "exploration",
+      "stage": 3,
+      "xp": 70,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_3_mowziesmobs",
+      "name": "档3探访：莫氏生物",
+      "source": "exploration",
+      "stage": 3,
+      "xp": 70,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_3_nova_structures",
+      "name": "档3探访：新生遗迹",
+      "source": "exploration",
+      "stage": 3,
+      "xp": 70,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_4_cataclysm",
+      "name": "档4探访：灾变",
+      "source": "exploration",
+      "stage": 4,
+      "xp": 100,
+      "direction": "exploration"
+    },
+    {
+      "id": "liandong:journey/explore_tier_4_minecraft",
+      "name": "档4探访：原版遗迹",
       "source": "exploration",
       "stage": 4,
       "xp": 100,

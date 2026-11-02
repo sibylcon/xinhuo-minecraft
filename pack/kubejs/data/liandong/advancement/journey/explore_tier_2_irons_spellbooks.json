@@ -1,0 +1,171 @@
+{
+  "parent": "liandong:journey/root_2",
+  "display": {
+    "icon": {
+      "id": "minecraft:filled_map"
+    },
+    "title": "档2探访：铁魔法",
+    "description": "首次进入任一档2的铁魔法结构，+50 角色经验；本组只计一次。",
+    "show_toast": true,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "visit_0": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "irons_spellbooks:ancient_battleground"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_1": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "irons_spellbooks:catacombs"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_2": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "irons_spellbooks:citadel"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_3": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "irons_spellbooks:evoker_fort"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_4": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "irons_spellbooks:ice_spider_den"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_5": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "irons_spellbooks:impaled_icebreaker"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_6": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "irons_spellbooks:mangrove_hut"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_7": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "irons_spellbooks:mountain_tower"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "visit_8": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "location": {
+                "structures": "irons_spellbooks:pyromancer_tower"
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "visit_0",
+      "visit_1",
+      "visit_2",
+      "visit_3",
+      "visit_4",
+      "visit_5",
+      "visit_6",
+      "visit_7",
+      "visit_8"
+    ]
+  ]
+}

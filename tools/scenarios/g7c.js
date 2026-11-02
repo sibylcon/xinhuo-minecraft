@@ -1,30 +1,139 @@
 // PHASES: run
-// G7c：由调度器调用原生场景。仅做地图战利品表解析、进度加载及结构条件 ID 解析。
+// G7c：原生加载、条件 ID 解析和一次真实地图生成；不代替玩家完成探索进度。
 ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
   .then(e.commands.argument('phase', Java.loadClass('com.mojang.brigadier.arguments.StringArgumentType').word())
   .requires(s => s.hasPermission(2)).executes(ctx => {
-    var server = ctx.source.server, checks = {}, notes = {}, error = '';
+    var server = ctx.source.server, world = server.overworld();
+    var checks = {}, notes = {}, error = '';
+    function output() {
+      JsonIO.write('kubejs/exported/scenario.json', {checks: checks, notes: notes, error: error});
+    }
+    function run(label, fn) {
+      try { checks[label] = fn() === true; }
+      catch (err) { checks[label] = false; notes[label + '异常'] = String(err); }
+      output();
+    }
     try {
       var RL = Java.loadClass('net.minecraft.resources.ResourceLocation');
       var RK = Java.loadClass('net.minecraft.resources.ResourceKey');
       var Registries = Java.loadClass('net.minecraft.core.registries.Registries');
       var TagKey = Java.loadClass('net.minecraft.tags.TagKey');
       var LootTable = Java.loadClass('net.minecraft.world.level.storage.loot.LootTable');
+      var Items = Java.loadClass('net.minecraft.world.item.Items');
+      var Components = Java.loadClass('net.minecraft.core.component.DataComponents');
+      var MapItem = Java.loadClass('net.minecraft.world.item.MapItem');
+      var Vec3 = Java.loadClass('net.minecraft.world.phys.Vec3');
       var registry = server.registryAccess().registryOrThrow(Registries.STRUCTURE);
-      for (var tier = 0; tier < 5; tier++) {
-        var id = 'liandong:journey/explore_tier_' + tier;
-        checks['档' + tier + '进度已加载'] = server.getAdvancements().get(RL.parse(id)) != null;
-        var tag = TagKey.create(Registries.STRUCTURE, RL.parse('liandong:tier_' + tier));
-        checks['档' + tier + '结构条件标签已解析'] = registry.getTag(tag).isPresent();
-      }
-      for (var tier = 2; tier < 5; tier++) {
-        var key = RK.create(Registries.LOOT_TABLE, RL.parse('liandong:tier/map_tier_' + tier));
-        var table = server.reloadableRegistries().getLootTable(key);
-        checks['档' + tier + '地图表已加载'] = table !== LootTable.EMPTY;
-      }
-      notes['地图定位'] = '地图表由原生探索地图函数按档位标签定位；地图实体生成与实际结构可定位性未验证。';
-      notes['范围'] = '场景未生成随机结构地图；仅核对表和进度加载、结构标签解析。';
+      var cfg = JSON.parse(String(JsonIO.readString('kubejs/config/liandong_journey.json')));
+      var rows = cfg.advancements.filter(r => r.id.indexOf('liandong:journey/explore_tier_') === 0);
+      var expected = [25, 35, 50, 70, 100], counts = [0, 0, 0, 0, 0], xp = 0;
+      run('新增结构模组与档位分组为36条且不超过40', function() {
+        return rows.length === 36 && rows.length <= 40;
+      });
+      run('旅程登记的进度全部加载', function() {
+        var missing = cfg.advancements.filter(r => server.getAdvancements().get(RL.parse(r.id)) == null);
+        notes['未加载进度'] = missing.map(r => r.id);
+        return missing.length === 0;
+      });
+      rows.forEach(function(row) {
+        run(row.name + '：条件ID与分档经验', function() {
+          var adv = JSON.parse(String(JsonIO.readString('kubejs/data/liandong/advancement/' + row.id.split(':')[1] + '.json')));
+          var names = Object.keys(adv.criteria), valid = names.length > 0;
+          if (row.stage < 0 || row.stage > 4) return false;
+          counts[row.stage]++; xp += row.xp;
+          valid = valid && row.source === 'exploration' && row.direction === 'exploration' && row.xp === expected[row.stage];
+          var tag = TagKey.create(Registries.STRUCTURE, RL.parse('liandong:tier_' + row.stage));
+          var members = registry.getTag(tag);
+          if (!members.isPresent() || members.get().size() === 0) return false;
+          names.forEach(function(name) {
+            var criterion = adv.criteria[name];
+            if (criterion.trigger !== 'minecraft:location') { valid = false; return; }
+            var predicates = criterion.conditions.player;
+            if (!predicates || predicates.length !== 1) { valid = false; return; }
+            var predicate = predicates[0];
+            var id = predicate.predicate.location.structures;
+            if (typeof id !== 'string' || id.charAt(0) === '#' || !registry.containsKey(RL.parse(id))) { valid = false; return; }
+            var holder = registry.getHolderOrThrow(RK.create(Registries.STRUCTURE, RL.parse(id)));
+            if (!members.get().contains(holder)) valid = false;
+            var mod = id.split(':')[0];
+            if (row.id !== 'liandong:journey/explore_tier_' + row.stage + '_' + mod) valid = false;
+          });
+          return valid && JSON.stringify(adv.requirements) === JSON.stringify([names]) &&
+            adv.display.title === row.name && adv.display.description.indexOf('+' + row.xp + ' 角色经验') >= 0 && !adv.rewards;
+        });
+      });
+      notes['新增图鉴预算'] = {分档条数: counts, 总经验: xp};
+      run('新增图鉴总经验1730且保留既有100条首达', function() {
+        return xp === 1730 && JSON.stringify(counts) === JSON.stringify([5, 11, 12, 6, 2]) &&
+          cfg.advancements.filter(r => r.source === 'exploration' && r.id.indexOf('liandong:journey/explore_tier_') !== 0).length === 100;
+      });
+      [2, 3, 4].forEach(function(tier) {
+        run('档' + tier + '地图表与结构标签已加载', function() {
+          var key = RK.create(Registries.LOOT_TABLE, RL.parse('liandong:tier/map_tier_' + tier));
+          var tag = TagKey.create(Registries.STRUCTURE, RL.parse('liandong:tier_' + tier));
+          var members = registry.getTag(tag);
+          return !server.reloadableRegistries().getLootTable(key).equals(LootTable.EMPTY) &&
+            members.isPresent() && members.get().size() > 0;
+        });
+      });
+      var generated = null, located = false;
+      run('档2地图表实际生成一件地图', function() {
+        generated = LDTierMaps.generate(world, Vec3.atCenterOf(world.getSharedSpawnPos()), 2);
+        if (generated.size() !== 1) return false;
+        var stack = generated.get(0);
+        located = LDTierMaps.located(stack);
+        if (located) {
+          var saved = MapItem.getSavedData(stack, world);
+          if (saved == null) return false;
+          notes['地图定位'] = '已由原生地图表生成，有地图ID、存档数据和红X目标。';
+          var it = stack.get(Components.MAP_DECORATIONS).decorations().values().iterator(), marks = [];
+          while (it.hasNext()) {
+            var mark = it.next();
+            marks.push({x: mark.x(), z: mark.z(), 类型: String(mark.type())});
+          }
+          notes['地图目标'] = marks;
+          return true;
+        }
+        if (!stack.is(Items.MAP)) return false;
+        notes['地图定位降级'] = '原生函数在半径100区块内未找到可用的未探索目标，返回普通地图；实际定位未验证。制图师不得出售它。';
+        return true;
+      });
+      run('制图师档2交易只收定位图且同一村民只加一次', function() {
+        if (generated == null || generated.size() !== 1) return false;
+        var Professions = Java.loadClass('net.minecraft.world.entity.npc.VillagerProfession');
+        var Offers = Java.loadClass('net.minecraft.world.item.trading.MerchantOffers');
+        var villager = world.createEntity('minecraft:villager');
+        villager.setPos(Vec3.atCenterOf(world.getSharedSpawnPos()));
+        villager.setVillagerData(villager.getVillagerData().setProfession(Professions.CARTOGRAPHER).setLevel(2));
+        villager.setOffers(new Offers());
+        if (LDTierMaps.addCartographer(villager) || villager.getOffers().size() !== 0) return false;
+        villager.setVillagerData(villager.getVillagerData().setLevel(3));
+        var original = LDTierMaps.generate;
+        var plain = Java.loadClass('java.util.Collections').singletonList(Item.of('minecraft:map'));
+        var usePlain = true;
+        // 复用刚从真实表生成的物品，避免为交易校验再次执行结构搜索。
+        LDTierMaps.generate = function(level, origin, tier) {
+          if (tier !== 2 || !level.equals(world)) throw Error('交易地图来源或档位错误');
+          return usePlain ? plain : generated;
+        };
+        try {
+          if (LDTierMaps.addCartographer(villager) || villager.getOffers().size() !== 0 ||
+              villager.tags.contains('liandong_tier_2_map')) return false;
+          usePlain = false;
+          var added = LDTierMaps.addCartographer(villager);
+          if (!located) {
+            notes['真实定位图交易'] = '未验证；已核原生普通地图不会上架，不写成功标记。';
+            return !added && villager.getOffers().size() === 0 && !villager.tags.contains('liandong_tier_2_map');
+          }
+          if (!added || villager.getOffers().size() !== 1) return false;
+          var offer = villager.getOffers().get(0);
+          var valid = offer.getBaseCostA().is(Items.EMERALD) && offer.getBaseCostA().getCount() === 14 &&
+            offer.getCostB().is(Items.COMPASS) && offer.getCostB().getCount() === 1 && LDTierMaps.located(offer.getResult());
+          return valid && !LDTierMaps.addCartographer(villager) && villager.getOffers().size() === 1;
+        } finally { LDTierMaps.generate = original; }
+      });
+      notes['范围'] = '只核原生加载与条件ID，不授予进度、不模拟到达判定；档3/4实图生成、图形显示和好玩未验证。';
     } catch (err) { error = String(err); }
-    JsonIO.write('kubejs/exported/scenario.json', {checks: checks, notes: notes, error: error});
+    output();
     return 1;
   }))));
