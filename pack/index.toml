@@ -2168,7 +2168,7 @@ metafile = true
 
 [[files]]
 file = "mods/cold-sweat.pw.toml"
-hash = "bd6a02eb59cf80b4211704447b6f93bf2070c901cfb1b2929f2fb9a5722f1d59"
+hash = "9e1ebf962e6178fc60a416fd43d8b8dc5368fecf0127d93c73346fd73d0919a7"
 metafile = true
 
 [[files]]
@@ -2298,7 +2298,7 @@ metafile = true
 
 [[files]]
 file = "mods/friends-and-foes-forge.pw.toml"
-hash = "96c28351a679d5d770f5adfdc9999329938a9d1b8f7c0e4fb410505f42eebc6e"
+hash = "dd747d8f87a5cbff501a4c59f5ac06faec2cc03c416cbff5dc3b920157552dc0"
 metafile = true
 
 [[files]]
@@ -2663,7 +2663,7 @@ metafile = true
 
 [[files]]
 file = "mods/sophisticated-backpacks.pw.toml"
-hash = "058ae43d677dfee4df7968c7f53a71f4bb563ae484f6a5ab245cfb541c428a79"
+hash = "9a86c1c3deb9d3cdc4610d0adaa8d2e57fb1def2770a4a9bbdabf006291080a0"
 metafile = true
 
 [[files]]
