@@ -12,6 +12,10 @@
     "liandong:tier_1",
     "liandong:tier_2",
     "liandong:tier_3",
-    "liandong:tier_4"
+    "liandong:tier_4",
+    "liandong:discover_ore",
+    "liandong:discover_log",
+    "liandong:discover_crop",
+    "liandong:discover_mob"
   ]
 }

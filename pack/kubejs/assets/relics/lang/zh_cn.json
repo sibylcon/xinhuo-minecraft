@@ -11,5 +11,6 @@
   "tooltip.relics.holy_locket.leveling_source.faith.description": "每次发动 %2$s 技能获得 +%1$s 经验值。",
   "tooltip.relics.holy_locket.leveling_source.faith.title": "信仰",
   "tooltip.relics.holy_locket.leveling_source.penitence.description": "对尚未着火的不死生物敌人每次发动 %2$s 技能，获得 +%1$s 经验值。",
-  "tooltip.relics.holy_locket.leveling_source.penitence.title": "忏悔"
+  "tooltip.relics.holy_locket.leveling_source.penitence.title": "忏悔",
+  "tooltip.relics.researching.info": "没研究的能力不生效。按住 [%1$s] 研究"
 }
