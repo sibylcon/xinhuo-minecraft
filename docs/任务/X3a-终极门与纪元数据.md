@@ -35,3 +35,13 @@
 `git log --grep='X3a'` 与文件是否存在。
 
 ## 执行记录
+### 第 2 轮（11-02，Command Code）
+- 上一轮（deepseek）已写出全部 8 个文件并提交 fe2e53e，但会话在写 `tools/reports/ai/X3a/结果.md` 前到达轮次上限（退出码 8）。本轮逐文件核对内容均符合卡面，未再改动源文件。
+- 「未运行」项 jar 自查（javap，JDK 在 tools/temurin-21）：
+  - Curios 9.5.1 `CurioAttributeModifiers` 编码：顶层 `modifiers`（列表）+ `show_in_tooltip`（可选，默认 true）；Entry 字段 `type`+`slot`，修饰符本体走原版编码，字段为 `id`/`amount`/`operation`——与 `epoch_1.json` 奖励组件写法一致（对照证据：twilightforest `data/twilightforest/twilight/travellers_modifiers/swift_swim.json` 实际同构写法）。
+  - `irons_spellbooks:spell_power` 属性存在（jar `AttributeRegistry.class` 字符串 `&attribute.irons_spellbooks.spell_power`）。
+  - CuriosSlotManager 字节码确认 slots JSON 读取 `size` 字段，`size:1` 有效。
+  - Gateways `Reward$StackReward` 直接持有原版 `ItemStack`，原版编码支持 `components` 字段，奖励带组件写法有效。
+- 全部 7 个 JSON 经 python json 解析合法；`00_components.js` 注册行风格与现有条目一致；lang 仅追加一行未覆盖既有键。
+- `datacheck.py` 由调度器在主机统一跑（本环境不跑）；世界内门三连战、遗物装备效果未测（交发布卡冒烟）。
+- 验收：★ 静态自检通过（待 datacheck 佐证）；配方产物指向 `liandong:epoch_1` 且该门文件存在；三波实体与预研 ID 一致；配置与配方四料一致（科技 2/魔法 2/烹饪 2/战斗 1，合计 7 件）。
