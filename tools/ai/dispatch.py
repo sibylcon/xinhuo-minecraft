@@ -14,6 +14,7 @@ import fcntl
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -29,7 +30,7 @@ TREES = ROOT / "work/wt"
 STATE = ROOT / "work/ai-state.json"
 LOCK = ROOT / "work/ai.lock"
 BOARD = AI / "运行状态.md"
-SHARED = ["test-server", "tools/client-test", "tools/verify-data"]  # 校验要读的大目录，不进 git，只读链接
+SHARED = ["test-server", "tools/client-test", "tools/verify-data", "tools/reports/registry", "tools/reports/lang"]  # 校验要读的大目录，不进 git，只读链接
 LIMIT_RE = re.compile(r"rate.?limit|usage limit|quota|429|too many requests|credit|额度|limit reached|hit your", re.I)
 CMD = "/Applications/Command Code.app/Contents/Resources/app/node_modules/command-code/dist/index.mjs"
 CODEX = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
@@ -267,8 +268,8 @@ def attempt(t, engine, n, feedback, cfg, logdir):
         (logdir / f"{n}-执行.log").write_text(f"[{engine}]\n{full}", "utf-8")
         result = tree / "tools/reports/ai" / t["id"] / "结果.md"
         report = result.read_text("utf-8") if result.exists() else ""
-        if report:
-            (logdir / f"{n}-结果.md").write_text(report, "utf-8")
+        if result.parent.exists():  # 报告目录不进 git，工作区删除前带回主目录
+            shutil.copytree(result.parent, logdir / f"第{n}轮", dirs_exist_ok=True)
         if code and LIMIT_RE.search(full[-4000:]):
             set_cooldown(engine, cfg["cooldown_minutes"])
             return "limit", ""
