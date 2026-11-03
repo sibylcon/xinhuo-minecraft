@@ -47,6 +47,9 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           server.runCommandSilent('execute in liandong:hub run forceload add ' + n.x + ' ' + n.z);
         });
         var s0 = LDHub.cfg.spawn;
+        // 出生点区块也强制加载：冷启动卡顿时 mock 刚传送、区块未就绪，TNT 会被静默吞掉（11-04 H3 第1轮）。
+        server.runCommandSilent('execute in liandong:hub run forceload add ' + s0.x + ' ' + s0.z);
+        server.runCommandSilent('execute in liandong:hub run forceload add 0 173');
         H2.ground = String(hub.getBlock(s0.x, s0.y - 1, s0.z).id);
         // TNT 放在出生点旁 2 格：若主城保护没生效会直接炸到脚下地面，check 阶段拿 H2.ground 对出来。
         server.runCommandSilent('execute in liandong:hub run summon minecraft:tnt 0.0 76.0 173.0 {fuse:1s}');
