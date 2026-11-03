@@ -2,7 +2,7 @@
 
 > 规则 AGENTS.md；任务板 docs/任务/README.md。
 
-- 更新：11-03 23:58 H2b 第3轮停「需总监」（datacheck 不认 command NPC）；Claude 在 main 改 datacheck 支持 page/command 二选一（main 校验 0 问题），H2b 判不计并 retry，调度器重启续做 H2b→H3。
+- 更新：11-03 23:55 H2b 第3轮停「需总监」（datacheck 不认 command NPC）；Claude 在 main 改 datacheck 支持 page/command 二选一（main 校验 0 问题），H2b 判不计并 retry，调度器重启续做 H2b→H3。
 - 阶段：线上/current 1.0.15；世界/玩家/账本/技能保留。
 - 执行者：调度器（H2b 主程执行中→H3 数据light）。写入原则：主程卡一律排队等派，只有挡住发版的卡 Claude 才亲自顶上。
 - 断点：无（11-03 23:37 H2 已完成并写记录）。
