@@ -186,7 +186,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         click(p, 7, 5);
         checks['能切回买页'] = name(p.containerMenu.data, 4, 0) === '系统商店 · 买';
         var m = open(p, 'main');
-        checks['主页商店格写今日高价'] = high.every(n => lore(m, 6, 1).indexOf(n) >= 0);
+        checks['主页商店格写今日高价'] = high.every(n => lore(m, 3, 3).indexOf(n) >= 0);
         p.doCloseContainer();
       });
 
