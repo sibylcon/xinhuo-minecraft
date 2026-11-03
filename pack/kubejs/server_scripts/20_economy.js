@@ -157,7 +157,7 @@ var LDShop = (() => {
     var next=copy(before), today=date||day();
     // 时钟回拨不重复刷新；时间仅允许单调前进，睡觉/游戏时间不能刷新。
     if(today>next.day){next.day=today;next.earned=0;next.orders=0;next.used={};next.trained={};}
-    var a=snapshot(p), original=snapshot(p);var cat=null, reward=null, o=null, got=0;
+    var a=snapshot(p), original=snapshot(p);var cat=null, reward=null, o=null, g=null, got=0;
     if(kind==='sell') {
       o=cfg.orders[key];if(!o)throw Error('未知订单');
       if(todayOrders(p,today).indexOf(key)<0)throw Error('这单今天没有');
@@ -167,9 +167,9 @@ var LDShop = (() => {
       cat=category(o.skill);
       if(!next.trained[o.skill]){reward='practice';next.trained[o.skill]=true;}
     } else if(kind==='buy') {
-      var g=cfg.goods[key];if(!g)throw Error('未知商品');money(a,-g.cost);add(a,g.item,g.count);
+      g=cfg.goods[key];if(!g)throw Error('未知商品');money(a,-g.cost);add(a,g.item,g.count);
     } else if(kind==='sysbuy') {
-      var g=cfg.system.buy[key];if(!g)throw Error('未知商品');money(a,-g.cost);add(a,g.item,g.count);
+      g=cfg.system.buy[key];if(!g)throw Error('未知商品');money(a,-g.cost);add(a,g.item,g.count);
     } else if(kind==='syssell') {
       o=cfg.system.sell[key];if(!o)throw Error('未知收购物品');
       got=price(key,today);
