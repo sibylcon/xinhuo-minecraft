@@ -2,13 +2,13 @@
 
 > 规则 AGENTS.md；任务板 docs/任务/README.md。
 
-- 更新：11-03 17:20 Claude 改主城方案：用户自备地图《璃花镜3》放进新虚空维度 liandong:hub；H1 作废，H4a/H4b 已入队。
+- 更新：11-03 Claude 主城维度导入升级完成（H4a/H4b☑）。
 - 阶段：线上/current 1.0.15；世界/玩家/账本/技能保留。
-- 执行者：Claude（11-03 17:55 接 H4a 代复核✅、H4b；Codex 全账号额度到 11-07）。
-- 断点：H4b-步骤1 跑 hub_import 生成 ops/hub/lihuajing3/import（核：import/region 有 .mca）；之后起测试服跑场景 H4b（核：pgrep unix_args、tools/reports/scenario/H4b-*.json）。无。主城预览已停（11-03 用户嫌本机同时跑服务端和客户端太卡）；贴地版世界留在 work/hubview/hub-view6，以后预览不在本机同开两端。测试客户端旧 mods 在 work/client-mods-bak-11031411。
+- 执行者：无（11-03 18:23 Claude 做完 H4a 代复核☑、H4b☑；Codex 全账号额度到 11-07）。
+- 断点：无。主城维度已升级到 ops/hub/lihuajing3/dimension-1.21.1（6 个 region），六个落脚点见 H4b 卡记录。主城预览已停（11-03 用户嫌本机同时跑服务端和客户端太卡）；贴地版世界留在 work/hubview/hub-view6，以后预览不在本机同开两端。测试客户端旧 mods 在 work/client-mods-bak-11031411。
 - 待验收：K10★5/F10一周（11-07 00:47）、F9一周（11-06 19:06）。团队floor等oldoldoldyinbi/tersnake上线顺手核，不对就补数据，不回滚。O9✅有缺口，在线TPS/无人生成3次Full GC留O7/O6。
 - 11-03 用户原话：16:30「你添加一个虚空世界 专门放主城」；17:10「用这个存档做主场 新建虚空世界 你进行规划」。方案见 docs/改造/09；存档在 ops/hub/lihuajing3/（不进库）。
-- 下一步：引导菜单（docs/改造/08，Y0–Y5→K19发1.0.16）＋主城（09：H4a→H4b 已入队；H2 等 H4b、Y4 后写；H3、K20 发1.0.17）。O6最早11-04；F26一周看lag.log。五件源器/纪元薪火/全服纪元缓做。
+- 下一步：引导菜单（docs/改造/08，Y0–Y5→K19发1.0.16）＋主城（09：H4a/H4b☑；H2 等 Y4 后写；H3、K20 发1.0.17）。O6最早11-04；F26一周看lag.log。五件源器/纪元薪火/全服纪元缓做。
 - 设计：无新增硬锁；最快总用时未验证，不许诺60分钟Lv6（细节见G系列卡）。
 - 发布后看：印记拾取数（为0当缺陷查）、门珍珠/终极门/心火炉使用数、火种产出、委托完成数、典藏登记、探路图使用（一周为0的下版改或砍）、水车接石磨是否卡人。
 - 调度：规则见AGENTS第8节；`dispatch.py start`常驻、`retry`放回、`learn`看战绩，复核/judge顺序见docs/模型能力.md。
