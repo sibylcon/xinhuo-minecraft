@@ -213,6 +213,7 @@ var LDShop = (() => {
     var saved=NbtIo.readCompressed(String(server.getWorldPath(LevelResource.PLAYER_DATA_DIR))+'/'+id+'.dat',NbtSize.unlimitedHeap());
     if(String(saved).indexOf(tx)<0)throw Error('玩家存档未确认；已锁定交易，请联系维护者或重连恢复');
     delete ledger.pending[id];persist();
+    console.info('[ldtel] trade '+String(p.getGameProfile().getName())+' '+kind+' '+key+' '+(kind==='syssell'?got:(kind==='sell'?o.pay:-g.cost)));
     if(kind==='syssell')return '成交，得 '+got+' 铜。现价 '+price(key,today)+' 铜。';
     if(kind==='sysbuy')return '购买成功。';
     return '成交'+(gained>0?'，'+cfg.skill_names[o.skill]+'经验 +'+gained:'')+'。今天 '+next.orders+'/'+cfg.daily_orders+' 单，收入 '+next.earned+'/'+cfg.daily_copper+' 铜。';
