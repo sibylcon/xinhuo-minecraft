@@ -65,4 +65,9 @@
 - 本轮实际运行：五个 JS 文件的 `node --check` 全通过；Python 解析配置并核对 6 个 NPC（5 page、1 command）、拍卖师首选坐标、market 命令模板、看板坐标/刷新周期/榜单名额、等级登记调用与夹具创建方式，全通过；`git -c core.fsmonitor=false diff --check` 通过；`rg -n 'EVENT_BUS|ChunkEvent' pack/kubejs` 无匹配；主城脚本与 h2b 无 `ServerEvents.tick` 注册。
 - 结论：完成，当前证据为「静」。遵照用户约束，未运行 datacheck、h2b 或 h2，未起测试服、未连接服务器、未提交；拍卖师站点、Rhino 运行、实体文字与 H2 回归未验证，交调度器执行指定 verify。本轮仅补执行记录与结果文件，未更新 STATUS 或任务板。
 
+### 11-03 23:58 Codex（站点失败续修）
+- 根据调度器证据 `/Users/tirn/Documents/minecraft/tools/reports/ai/H2b/4-场景.json`，h2b 已通过 15 项，仅拍卖师站点失败。候选点 `(94,117,17)`、`(92,117,19)` 脚下均非实心；按卡顺序的首个合格点是 `(90,117,17)`，实测 `solid=true`、脚和头均为 `minecraft:air`。
+- 仅将 `liandong_hub.json` 拍卖师 x 从 94 改为 90，y/z 和 command 保持不变；不改场景断言或已通过的脚本逻辑。场景已有配置取坐标与候选点采样，无需修改。
+- 本轮静态核对：JSON 可解析，新站点逐字段匹配上述场景中首个合格候选点；对比本轮基线确认配置仅这一处坐标变化；`git -c core.fsmonitor=false diff --check` 通过。候选点地形已有「对」级证据，但改位后的 NPC 生成、交互及完整 h2b/h2 回归仍未验证，交调度器执行；本轮未起服、未运行场景或 datacheck、未提交。报告内其余 ERROR/异常签名不属本次指定修复，未处理。
+
 ## 验收记录
