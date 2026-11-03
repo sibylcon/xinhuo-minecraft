@@ -83,32 +83,35 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         p.getInventory().setItem(5, Item.of('lightmanscurrency:coin_copper', 20));
         LDGui.giveMenu(p);
         var before = invText(p), g = open(p, 'main');
-        var expected = [[4,0,'player_head'],[1,1,'iron_sword'],[2,1,'item_frame'],[3,1,'wither_skeleton_skull'],[5,1,'wheat'],[6,1,'emerald'],[7,1,'lightmanscurrency:terminal'],[1,2,'ender_pearl'],[2,2,'player_head'],[3,2,'white_banner'],[4,2,'filled_map'],[5,2,'golden_helmet'],[6,2,'clock'],[7,2,'book'],[3,3,'ender_chest'],[4,3,'crafting_table'],[5,3,'lava_bucket'],[7,3,'writable_book'],[4,5,'barrier']];
+        var expected = [[4,0,'player_head'],[0,1,'lime_stained_glass_pane'],[2,1,'compass'],[3,1,'iron_sword'],[4,1,'item_frame'],[5,1,'wither_skeleton_skull'],[6,1,'kubejs:hearth'],[0,2,'light_blue_stained_glass_pane'],[2,2,'ender_chest'],[3,2,'crafting_table'],[4,2,'ender_pearl'],[5,2,'lava_bucket'],[0,3,'yellow_stained_glass_pane'],[2,3,'wheat'],[3,3,'emerald'],[4,3,'lightmanscurrency:terminal'],[0,4,'pink_stained_glass_pane'],[2,4,'white_banner'],[3,4,'book'],[4,4,'writable_book'],[4,5,'barrier']];
         var rows = expected.map(r => ({x:r[0],y:r[1],expected:r[2].indexOf(':') >= 0 ? r[2] : 'minecraft:'+r[2],id:String(item(g,r[0],r[1]).id),name:name(g,r[0],r[1])}));
         var visible = 0;
         for (var y = 0; y < 6; y++) for (var x = 0; x < 9; x++) {
           if (!item(g,x,y).isEmpty() && String(item(g,x,y).id) !== 'minecraft:gray_stained_glass_pane') visible++;
         }
-        var log = lore(g,7,3);
-        checks['更新记录一格显示最新版且不超20行'] = name(g,7,3) === '更新记录' && log.indexOf(cfg.changelog[0].version + ' ' + cfg.changelog[0].title) === 0 && log.split('\n').length <= 20;
+        var log = lore(g,4,4);
+        checks['更新记录一格显示最新版且不超20行'] = name(g,4,4) === '更新记录' && log.indexOf(cfg.changelog[0].version + ' ' + cfg.changelog[0].title) === 0 && log.split('\n').length <= 20;
         notes['更新记录'] = log;
         notes['主页可见格数'] = visible;
-        checks['主页18个功能加纪元典藏更新记录和关闭且图标全部一致'] = rows.every(r => r.id === r.expected) && visible === 21;
+        checks['主页15个功能加档案关闭和4行名且21格图标全部一致'] = rows.every(r => r.id === r.expected) && visible === 21;
         checks['主页没有钱包和装备强化及快速旅行'] = [1,2,3,4].every(y => [1,2,3,4,5,6,7].every(x => ['钱包','装备强化','快速旅行'].indexOf(name(g,x,y)) < 0));
-        checks['内部空白且边框灰玻璃'] = item(g,1,3).isEmpty() && String(item(g,0,0).id) === 'minecraft:gray_stained_glass_pane';
-        var profile = lore(g,4,0), calendar = lore(g,6,2);
+        checks['内部空白且边框灰玻璃'] = item(g,1,1).isEmpty() && String(item(g,0,0).id) === 'minecraft:gray_stained_glass_pane';
+        var profile = lore(g,4,0);
         checks['主页档案含火候体温饮食'] = ['火候','体温','饮食多样'].every(s => profile.indexOf(s) >= 0);
-        checks['主页外部模组数据可读'] = profile.indexOf('暂时读不到') < 0 && lore(g,1,2).indexOf('暂时读不到') < 0 && lore(g,3,2).indexOf('暂时读不到') < 0 && lore(g,4,2).indexOf('暂时读不到') < 0;
-        checks['主页日历含季节中文与今晚'] = /[早仲晚][春夏秋冬]/.test(calendar) && calendar.indexOf('今晚') >= 0;
+        checks['主页外部模组数据可读'] = profile.indexOf('暂时读不到') < 0 && lore(g,4,2).indexOf('暂时读不到') < 0 && lore(g,2,4).indexOf('暂时读不到') < 0;
         checks['开菜单保留全部背包'] = invText(p) === before;
         click(p,4,0,false);
         checks['真实点击打开档案'] = name(g,4,0) === '我的档案' && lore(g,4,1).indexOf('足迹') >= 0 && name(g,4,4) === '怎么强化';
         checks['档案足迹四维度可读'] = ['下界','末地','暮色森林','地下花园'].every(s => lore(g,4,1).indexOf(s) >= 0) && lore(g,4,1).indexOf('暂时读不到') < 0;
-        click(p,0,5,false); click(p,1,1,false);
+        click(p,0,5,false); click(p,3,1,false);
         checks['主页技能入口独立打开技能页'] = name(g,4,0) === '技能' && name(g,4,2).indexOf('技能平均') >= 0 && name(g,4,4) !== '怎么强化';
         p.doCloseContainer();
         checks['关闭菜单保留背包'] = invText(p) === before;
-        notes['主页'] = rows; notes['主页档案'] = profile; notes['主页日历'] = calendar;
+        notes['主页'] = rows; notes['主页档案'] = profile;
+        var challengePage = open(p,'challenge'), calendar = lore(challengePage,6,2);
+        checks['挑战页日历含季节中文与今晚'] = /[早仲晚][春夏秋冬]/.test(calendar) && calendar.indexOf('今晚') >= 0;
+        notes['挑战页日历'] = calendar;
+        p.doCloseContainer();
       });
       run('技能与子页', function() {
         API.getCategory(RL.parse('liandong:mining')).get().getExperience().get().setLevel(p,6); LDSkills.apply(p);
@@ -117,10 +120,10 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           String(item(g,7,3).id) === 'ars_nouveau:novice_spell_book' && name(g,4,2).indexOf('技能平均') >= 0;
         var mining = name(g,2,3) + '\n' + lore(g,2,3);
         checks['采矿6级显示12%与下级奖励'] = ['Lv.6','挖掘速度 +12%','下一级'].every(s => mining.indexOf(s) >= 0) && mining.indexOf('暂时读不到') < 0;
-        var pages = {skills:'技能',orders:'委托',shop:'系统商店 · 买',shop_sell:'系统商店 · 卖',catalyst:'首领催化物',travel:'传送',players:'在线玩家',team:'队伍',claim:'领地',bosses:'首领录',gates:'讨伐门',books:'指南书',calendar:'日历',top:'排行榜'};
+        var pages = {skills:'技能',orders:'委托',shop:'系统商店 · 买',shop_sell:'系统商店 · 卖',catalyst:'首领催化物',travel:'传送',players:'在线玩家',team:'队伍',claim:'领地',bosses:'首领录',gates:'讨伐门',books:'指南书',calendar:'日历',top:'排行榜',atlas:'图鉴',challenge:'挑战',social:'伙伴与领地'};
         var rendered = [];
         Object.keys(pages).forEach(page => { var a = open(p,page); rendered.push({page:page,title:name(a,4,0),ok:name(a,4,0) === pages[page]}); });
-        checks['14子页均能打开且非主页回退'] = rendered.length === 14 && rendered.every(r => r.ok);
+        checks['17子页均能打开且非主页回退'] = rendered.length === 17 && rendered.every(r => r.ok);
         notes['子页标题'] = rendered; notes['采矿技能'] = mining;
         g = open(p,'team'); checks['未组队文案正确'] = name(g,4,1) === '还没组队';
         g = open(p,'claim'); checks['无领地显示0块'] = name(g,4,1) === '已认领 0 块';
@@ -130,6 +133,34 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         g = open(p,'top');
         checks['排行榜四栏标题齐全'] = [[1,'火候'],[3,'在线时长'],[5,'击杀'],[7,'死亡']].every(c => name(g,c[0],0) === c[1]);
         checks['排行榜至少显示自己'] = [1,3,5,7].some(x => [1,2,3,4,5].some(y => name(g,x,y).indexOf('LDK3') >= 0));
+      });
+      run('首页工作台左右键', function() {
+        var g = open(p,'main');
+        p.containerMenu.clicked(2 * 9 + 3, 1, Click.PICKUP, p);
+        checks['首页右键打开随身工具页'] = name(g,4,0) === '随身工具';
+        click(p,0,5,false);
+        checks['随身工具返回主页'] = name(g,4,0) === '我的档案';
+        p.doCloseContainer();
+      });
+      run('分区入口与返回', function() {
+        var g = open(p,'atlas'); click(p,2,2,false);
+        checks['图鉴点击收藏打开收藏页'] = name(g,4,0) === '收藏';
+        click(p,0,5,false);
+        checks['收藏返回图鉴'] = name(g,4,0) === '图鉴';
+        g = open(p,'challenge'); click(p,3,2,false);
+        checks['挑战点击讨伐门打开讨伐门页'] = name(g,4,0) === '讨伐门';
+        var routes = {museum:'图鉴',bosses:'挑战',epoch:'挑战',calendar:'挑战',players:'伙伴与领地',team:'伙伴与领地',claim:'伙伴与领地',top:'伙伴与领地'};
+        Object.keys(routes).forEach(function(page) {
+          g = open(p,page); click(p,0,5,false);
+          checks[page + '返回所属分区'] = name(g,4,0) === routes[page];
+        });
+        [['atlas',4,1,'图鉴'],['challenge',5,1,'挑战'],['social',2,4,'伙伴与领地'],['hearth',6,1,'心火炉']].forEach(function(r) {
+          g = open(p,'main'); click(p,r[1],r[2],false);
+          checks['首页点击打开' + r[3]] = name(g,4,0) === r[3];
+          click(p,0,5,false);
+          checks[r[3] + '返回主页'] = name(g,4,0) === '我的档案';
+        });
+        p.doCloseContainer();
       });
       run('档案读取实际穿戴和快捷栏', function() {
         var q = fresh('LDK3Gear'), ES = Java.loadClass('net.minecraft.world.entity.EquipmentSlot');

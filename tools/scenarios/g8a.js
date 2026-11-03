@@ -82,8 +82,10 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         checks['阶不足直接登记零新增零经验不写凭证'] = LDMuseum.register(p).length === 0 && LDLevel.xp(p) === xp &&
           String(p.persistentData.getCompound('ld_level_awards')) === awards && unchanged(p, before);
         var g = open(p, 'main');
-        checks['主页入口显示差一级且保留原末影箱'] = name(g, 6, 3) === '典藏' && lore(g, 6, 3).indexOf('还差 1 级') >= 0 && name(g, 3, 3) === '末影箱';
-        click(p, 6, 3);
+        var enderChest = name(g, 2, 2) === '末影箱';
+        g = open(p, 'atlas');
+        checks['图鉴入口显示差一级且主页保留末影箱'] = name(g, 6, 2) === '典藏' && lore(g, 6, 2).indexOf('还差 1 级') >= 0 && enderChest;
+        click(p, 6, 2);
         checks['低阶可查看典藏而登记按钮锁定'] = name(g, 4, 0) === '典藏' && String(item(g, 4, 3).id) === 'minecraft:barrier';
         click(p, 4, 3);
         checks['点击锁定按钮不发经验不扣物'] = LDLevel.xp(p) === xp && unchanged(p, before);

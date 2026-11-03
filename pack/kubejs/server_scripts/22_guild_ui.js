@@ -34,7 +34,7 @@ var LDGui = (() => {
   };
   var ELEVATED = {crafting: true, stonecutter: true, anvil: true, smithing: true};
   var TITLES = {
-    main: '联动菜单', profile: '我的档案', skills: '技能', orders: '委托', shop: '系统商店 · 买', shop_sell: '系统商店 · 卖', catalyst: '首领催化物',
+    main: '联动菜单', atlas: '图鉴', challenge: '挑战', social: '伙伴与领地', profile: '我的档案', skills: '技能', orders: '委托', shop: '系统商店 · 买', shop_sell: '系统商店 · 卖', catalyst: '首领催化物',
     travel: '传送', homes: '我的家', home_detail: '家与远行点', home_confirm: '确认覆盖', tools: '随身工具',
     players: '在线玩家', team: '队伍', claim: '领地',
     bosses: '首领录', gates: '讨伐门', books: '指南书', calendar: '日历', top: '排行榜',
@@ -362,48 +362,85 @@ var LDGui = (() => {
   function main(gui, st, p) {
     var r = rec(p), rows = skillsData(p), bosses = bossRows(p), ws = waystones(p), t = teamData(p);
     nav(gui, st, p, 'profile', 4, 0, head(nameOf(p)), '我的档案', profileLines(p, rows).concat([yellow('点击看经验来源与三条下一步')]));
-    var ep = LDEpoch.progress(p);
-    nav(gui, st, p, 'epoch', 4, 1, LDEpoch.cfg.relic, LDEpoch.cfg.name + '·终极门',
-      [gray('已备 ' + ep.ready + '/' + ep.total + ' 样'), gray('查看四料缺口与首获名单')]);
-    nav(gui, st, p, 'skills', 1, 1, 'minecraft:iron_sword', '技能', rows.map(function (r, i) {
+    put(gui, 0, 1, Item.of('minecraft:lime_stained_glass_pane'), gold('成长'), []);
+    var next = recommendations(p)[0];
+    nav(gui, st, p, 'profile', 2, 1, 'minecraft:compass', '下一步', [gray(next.title), gray('点开看三条')]);
+    nav(gui, st, p, 'skills', 3, 1, 'minecraft:iron_sword', '技能', rows.map(function (r, i) {
       return gray(r ? r.name + ' Lv.' + r.level : LDSkills.cfg.cats[CAT_ORDER[i]].name + ' 暂时读不到');
     }));
-    nav(gui, st, p, 'bosses', 3, 1, 'minecraft:wither_skeleton_skull', '首领录',
-      [gray(bosses.some(function (b) { return b.count === null; }) ? '暂时读不到' :
-        '已击败 ' + bosses.filter(function (b) { return b.count > 0; }).length + '/' + cfg.bosses.length)]);
-    nav(gui, st, p, 'orders', 5, 1, 'minecraft:wheat', '委托', [gray('今日 ' + r.orders + '/' + LDShop.cfg.daily_orders + ' 单')]);
-    nav(gui, st, p, 'shop', 6, 1, 'minecraft:emerald', '系统商店',
-      [gray('买基础材料 · 卖杂物'), gray(featuredLine())]);
-    commandButton(gui, st, p, 7, 1, 'lightmanscurrency:terminal', '玩家市场', 'market',
-      [gray('玩家开的店和拍卖行，只有玩家在卖'), gray('自己合成联网交易机开店，或在拍卖行挂单')]);
-    nav(gui, st, p, 'top', 5, 2, 'minecraft:golden_helmet', '排行榜', [gray('在线时长 / 击杀 / 死亡')]);
-    nav(gui, st, p, 'travel', 1, 2, 'minecraft:ender_pearl', '传送',
+    var museumRows = LDMuseum.status(p), museumCount = museumRows.reduce((n, r) => n + r.registered, 0);
+    nav(gui, st, p, 'atlas', 4, 1, 'minecraft:item_frame', '图鉴',
+      [gray('收藏点 ' + LDCollections.points(p) + '/' + LDCollections.maxPoints),
+        gray('典藏已登记 ' + museumCount + '/' + museumRows.reduce((n, r) => n + r.total, 0))]);
+    var ep = LDEpoch.progress(p);
+    nav(gui, st, p, 'challenge', 5, 1, 'minecraft:wither_skeleton_skull', '挑战',
+      [gray(bosses.some(function (b) { return b.count === null; }) ? '首领暂时读不到' :
+        '首领已击败 ' + bosses.filter(function (b) { return b.count > 0; }).length + '/' + cfg.bosses.length),
+        gray('终极门已备 ' + ep.ready + '/' + ep.total + ' 样'), Text.gray(Text.of('今晚 ').append(currentMoon(p)))]);
+    var min = Number(LDHearth.cfg.min_level), missing = Math.max(0, min - Number(LDLevel.level(p)));
+    nav(gui, st, p, 'hearth', 6, 1, 'kubejs:hearth', '心火炉',
+      [gray(missing > 0 ? '火候 ' + min + ' 开炉，还差 ' + missing + ' 级' : '背包火种 ' + LDHearth.tinder(p))]);
+
+    put(gui, 0, 2, Item.of('minecraft:light_blue_stained_glass_pane'), gold('随身'), []);
+    commandButton(gui, st, p, 2, 2, 'minecraft:ender_chest', '末影箱', 'enderchest');
+    put(gui, 3, 2, Item.of('minecraft:crafting_table'), gold('随身工作台'),
+      [gray('左键：工作台'), gray('右键：切石机 · 铁砧 · 锻造台')],
+      function () { safe('随身工作台', function () { close(p); run(p, 'crafting'); }); },
+      function () { go(gui, st, p, 'tools'); });
+    nav(gui, st, p, 'travel', 4, 2, 'minecraft:ender_pearl', '传送',
       [gray('家 · 出生点 · 上一个位置 · 远行'), gray(ws ? '已点亮 ' + ws.length + ' 座传送石碑' : '暂时读不到')]);
-    nav(gui, st, p, 'players', 2, 2, head(nameOf(p)), '在线玩家', [gray('在线 ' + p.server.getPlayerList().getPlayerCount() + ' 人')]);
-    nav(gui, st, p, 'team', 3, 2, 'minecraft:white_banner', '队伍', [gray(teamLine(t))]);
-    nav(gui, st, p, 'claim', 4, 2, 'minecraft:filled_map', '领地', [gray('已认领 ' + claimed(p) + ' 块')]);
-    nav(gui, st, p, 'books', 7, 2, 'minecraft:book', '指南书', [gray(cfg.books.length + ' 本')]);
-    put(gui, 7, 3, Item.of('minecraft:writable_book'), gold('更新记录'), changelogLines());
-    commandButton(gui, st, p, 3, 3, 'minecraft:ender_chest', '末影箱', 'enderchest');
-    nav(gui, st, p, 'tools', 4, 3, 'minecraft:crafting_table', '随身工具', [gray('工作台 · 切石机 · 铁砧 · 锻造台'), gray('无需等级，点开选择工具')]);
-    commandButton(gui, st, p, 5, 3, 'minecraft:lava_bucket', '垃圾桶', 'trashcan', [gray('扔进去就没了')]);
-    var day = dayIndex(p), season = seasonData(p), tick = Number(p.server.overworld().getDayTime()) % 24000;
-    nav(gui, st, p, 'calendar', 6, 2, 'minecraft:clock', '日历',
-      [gray('第 ' + (day + 1) + ' 天 · ' + season.name + ' · ' + (tick < 13000 || tick >= 23000 ? '白天' : '夜晚')), Text.gray(Text.of('今晚 ').append(currentMoon(p)))]);
+    commandButton(gui, st, p, 5, 2, 'minecraft:lava_bucket', '垃圾桶', 'trashcan', [gray('扔进去就没了')]);
+
+    put(gui, 0, 3, Item.of('minecraft:yellow_stained_glass_pane'), gold('交易'), []);
+    nav(gui, st, p, 'orders', 2, 3, 'minecraft:wheat', '委托', [gray('今日 ' + r.orders + '/' + LDShop.cfg.daily_orders + ' 单')]);
+    nav(gui, st, p, 'shop', 3, 3, 'minecraft:emerald', '系统商店',
+      [gray('买基础材料 · 卖杂物'), gray(featuredLine())]);
+    commandButton(gui, st, p, 4, 3, 'lightmanscurrency:terminal', '玩家市场', 'market',
+      [gray('玩家开的店和拍卖行，只有玩家在卖'), gray('自己合成联网交易机开店，或在拍卖行挂单')]);
+
+    put(gui, 0, 4, Item.of('minecraft:pink_stained_glass_pane'), gold('伙伴与指南'), []);
+    nav(gui, st, p, 'social', 2, 4, 'minecraft:white_banner', '伙伴与领地',
+      [gray('在线 ' + p.server.getPlayerList().getPlayerCount() + ' 人'), gray(teamLine(t)), gray('已认领 ' + claimed(p) + ' 块')]);
+    nav(gui, st, p, 'books', 3, 4, 'minecraft:book', '指南书', [gray(cfg.books.length + ' 本')]);
+    put(gui, 4, 4, Item.of('minecraft:writable_book'), gold('更新记录'), changelogLines());
+    closeButton(gui, p, 4, 5);
+  }
+  function atlas(gui, st, p) {
     var cl = safe('收藏概览', function () {
       var pts = LDCollections.points(p), ms = LDCollections.milestones(), next = null;
       for (var i = 0; i < ms.length; i++) if (pts < Number(ms[i].points)) { next = Number(ms[i].points); break; }
-      return [gray('收藏点 ' + pts + '/' + LDCollections.maxPoints + ' · ' + (next ? '下个奖励在 ' + next + ' 点' : '里程碑已全领')),
+      return [gray('上交物品换收藏点，交了就没了'),
+        gray('收藏点 ' + pts + '/' + LDCollections.maxPoints + ' · ' + (next ? '下个奖励在 ' + next + ' 点' : '里程碑已全领')),
         gray('模组矿石、Boss、作物、机器产物都算')];
-    }, [gray('暂时读不到')]);
-    put(gui, 2, 1, Item.of('minecraft:item_frame'), gold('收藏'), cl.concat([yellow('点击打开')]),
+    }, [gray('上交物品换收藏点，交了就没了'), gray('暂时读不到')]);
+    put(gui, 2, 2, Item.of('minecraft:item_frame'), gold('收藏'), cl.concat([yellow('点击打开')]),
       function () { safe('收藏检查', function () { LDCollections.check(p); }); go(gui, st, p, 'collections'); });
     var museumRows = LDMuseum.status(p), museumCount = museumRows.reduce((n, r) => n + r.registered, 0);
-    nav(gui, st, p, 'museum', 6, 3, 'minecraft:glow_item_frame', '典藏',
-      [gray('已登记 ' + museumCount + '/' + museumRows.reduce((n, r) => n + r.total, 0)),
+    nav(gui, st, p, 'museum', 6, 2, 'minecraft:glow_item_frame', '典藏',
+      [gray('登记一下就行，物品留在你手里'),
+        gray('已登记 ' + museumCount + '/' + museumRows.reduce((n, r) => n + r.total, 0)),
         gray(LDMuseum.unlocked(p) ? '一键登记背包新品，物品保留' : '还差 ' + LDMuseum.levelsLeft(p) + ' 级解锁登记'),
         gray('点击查看缺少的料理、鱼、法术、遗物和生物物品')]);
-    closeButton(gui, p, 4, 5);
+  }
+  function challenge(gui, st, p) {
+    var bosses = bossRows(p), ep = LDEpoch.progress(p);
+    nav(gui, st, p, 'bosses', 2, 2, 'minecraft:wither_skeleton_skull', '首领录',
+      [gray(bosses.some(function (b) { return b.count === null; }) ? '暂时读不到' :
+        '已击败 ' + bosses.filter(function (b) { return b.count > 0; }).length + '/' + cfg.bosses.length)]);
+    nav(gui, st, p, 'gates', 3, 2, cfg.gates.length ? Item.of('gateways:gate_pearl[gateways:gateway="' + cfg.gates[0] + '"]') : Item.of('gateways:gate_pearl'),
+      '讨伐门', [gray('拿门珍珠对空地右键，打完几波拿装备')]);
+    nav(gui, st, p, 'epoch', 5, 2, LDEpoch.cfg.relic, LDEpoch.cfg.name + '·终极门',
+      [gray('已备 ' + ep.ready + '/' + ep.total + ' 样'), gray('查看四料缺口与首获名单')]);
+    var day = dayIndex(p), season = seasonData(p), tick = Number(p.server.overworld().getDayTime()) % 24000;
+    nav(gui, st, p, 'calendar', 6, 2, 'minecraft:clock', '日历',
+      [gray('第 ' + (day + 1) + ' 天 · ' + season.name + ' · ' + (tick < 13000 || tick >= 23000 ? '白天' : '夜晚')), Text.gray(Text.of('今晚 ').append(currentMoon(p)))]);
+  }
+  function social(gui, st, p) {
+    var t = teamData(p);
+    nav(gui, st, p, 'players', 2, 2, head(nameOf(p)), '在线玩家', [gray('在线 ' + p.server.getPlayerList().getPlayerCount() + ' 人')]);
+    nav(gui, st, p, 'team', 3, 2, 'minecraft:white_banner', '队伍', [gray(teamLine(t))]);
+    nav(gui, st, p, 'claim', 5, 2, 'minecraft:filled_map', '领地', [gray('已认领 ' + claimed(p) + ' 块')]);
+    nav(gui, st, p, 'top', 6, 2, 'minecraft:golden_helmet', '排行榜', [gray('在线时长 / 击杀 / 死亡')]);
   }
   function epoch(gui, st, p) {
     var ep = LDEpoch.progress(p), owners = LDEpoch.owners(p.server);
@@ -986,7 +1023,7 @@ var LDGui = (() => {
     put(gui, 4, 3, Item.of('kubejs:tinder'), gold('背包火种：' + LDHearth.tinder(p)),
       [gray('只统计主背包与快捷栏'), gray('每次点击只投一级；五个方向自由投入')]);
   }
-  var PAGES = {main: main, epoch: epoch, hearth: hearth, profile: profile, skills: skills, orders: orders, shop: shop, shop_sell: shopSell, catalyst: catalyst, travel: travel,
+  var PAGES = {main: main, atlas: atlas, challenge: challenge, social: social, epoch: epoch, hearth: hearth, profile: profile, skills: skills, orders: orders, shop: shop, shop_sell: shopSell, catalyst: catalyst, travel: travel,
     tools: tools, homes: homes, home_detail: homeDetail, home_confirm: homeConfirm,
     players: players, team: team, claim: claim, bosses: bosses, gates: gates, books: books, calendar: calendar, top: top,
     collections: collections, col_mining: (g, s, p) => collection(g, s, p, 'mining'),
@@ -1007,6 +1044,9 @@ var LDGui = (() => {
     if (page === 'home_confirm') return 'home_detail';
     if (page === 'catalyst') return 'shop';
     if (page === 'gates') return 'bosses';
+    if (page === 'collections' || page === 'museum') return 'atlas';
+    if (page === 'bosses' || page === 'epoch' || page === 'calendar') return 'challenge';
+    if (page === 'players' || page === 'team' || page === 'claim' || page === 'top') return 'social';
     if (page.indexOf('col_') === 0) return 'collections';
     if (page.indexOf('museum_') === 0) return 'museum';
     return 'main';

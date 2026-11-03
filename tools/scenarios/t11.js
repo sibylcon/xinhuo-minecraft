@@ -242,9 +242,9 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         var g3 = open(p, 'col_points');
         checks['收藏点页七档'] = [1, 2, 3, 4, 5, 6, 7].every(x => !item(g3, x, 1).isEmpty());
         checks['收藏点页10档'] = !item(g3, 3, 2).isEmpty() && item(g3, 4, 2).isEmpty();
-        var g4 = open(p, 'main');
-        checks['主页收藏入口在2,1'] = String(item(g4, 2, 1).id) === 'minecraft:item_frame' && lore(g4, 2, 1).indexOf('收藏点') >= 0;
-        notes['主页收藏'] = lore(g4, 2, 1);
+        var g4 = open(p, 'atlas');
+        checks['图鉴收藏入口在2,2'] = String(item(g4, 2, 2).id) === 'minecraft:item_frame' && lore(g4, 2, 2).indexOf('收藏点') >= 0;
+        notes['图鉴收藏'] = lore(g4, 2, 2);
         p.doCloseContainer();
       });
 
