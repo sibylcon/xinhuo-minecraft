@@ -35,7 +35,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       // LDHub 是 server_scripts/50_hub.js 的顶层 var，server 脚本共享作用域（同 LDGui）。
       var hub = h2Level(server), ow = server.overworld();
       if (phase === 'enter') {
-        checks['LDHub已加载'] = !!LDHub && !!LDHub.cfg && LDHub.cfg.npcs.length === 5;
+        checks['LDHub已加载'] = !!LDHub && !!LDHub.cfg && LDHub.cfg.npcs.length === 6;
         checks['主城维度已加载'] = hub != null;
         var mock = LDTest.online(server);
         H2.mock = mock;
@@ -128,7 +128,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         notes['倒桶拦截次数'] = bucketTel;
         checks['主城右键物品也倒不了桶'] = bucketTel === 2 && String(hub.getBlock(s.x, s.y, s.z).id) === 'minecraft:air' &&
           String(pBucket.getMainHandItem().id) === 'minecraft:water_bucket';
-        // 7 NPC：六个功能点里五个有村民（中央塔岛无 NPC），无重复，属性正确
+        // 7 NPC：五个菜单入口加拍卖师，无重复；菜单 NPC 继续核在位和属性，命令 NPC 只核存在与解析。
         notes['补位数'] = LDHub.ensureNpcs(server);
         var byPage = {}, all = hub.getAllEntities(), npcCount = 0;
         all.forEach(function (en) {
@@ -141,6 +141,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         checks['NPC无重复'] = npcCount === LDHub.cfg.npcs.length;
         var allNpc = true;
         LDHub.cfg.npcs.forEach(function (n) {
+          if (!n.page) return;
           var en = null;
           all.forEach(function (e2) {
             if (en || !e2.getTags().contains('ld_hub_page_' + n.page)) return;
@@ -154,6 +155,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         // 站点能站人：脚下实心、脚和头是空气；且不占新玩家出生点。
         var standOk = true, bad = [];
         LDHub.cfg.npcs.forEach(function (n) {
+          if (!n.page) return;
           var below = hub.getBlockState(new BP(n.x, n.y - 1, n.z)), feet = String(hub.getBlock(n.x, n.y, n.z).id),
             head = String(hub.getBlock(n.x, n.y + 1, n.z).id);
           if (!below.isSolid() || feet !== 'minecraft:air' || head !== 'minecraft:air' ||
@@ -167,6 +169,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         var expect = {next: '下一步', orders: '委托', atlas: '图鉴', shop: '系统商店 · 买', bosses: '首领录'};
         var openOk = true;
         LDHub.cfg.npcs.forEach(function (n) {
+          if (!n.page) return;
           var en = null;
           all.forEach(function (e2) { if (!en && e2.getTags().contains('ld_hub_page_' + n.page)) en = e2; });
           if (pNpc.containerMenu !== pNpc.inventoryMenu) pNpc.doCloseContainer();
@@ -177,6 +180,22 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           pNpc.doCloseContainer();
         });
         checks['NPC右键打开对应菜单页'] = openOk;
+        var commandOk = true, commandNotes = [], ownCommands = LDGui.commands(pNpc).own;
+        LDHub.cfg.npcs.forEach(function (n) {
+          if (!n.command) return;
+          var count = 0;
+          all.forEach(function (en) {
+            if (en.getTags().contains('ld_hub_npc') && en.getTags().contains('ld_hub_cmd_' + n.command)) count++;
+          });
+          // 对照 LDGui 的公开命令模板；仅解析，不让无连接夹具执行模组开屏命令。
+          var command = n.command === 'market' ? 'lcterminal' : null;
+          var parsed = command ? server.getCommands().getDispatcher().parse(command, pNpc.createCommandSourceStack()) : null;
+          var parseOk = !!parsed && !parsed.getReader().canRead() && parsed.getExceptions().isEmpty();
+          if (count !== 1 || !command || ownCommands.indexOf(command) < 0 || !parseOk) commandOk = false;
+          commandNotes.push({name: String(n.name), key: String(n.command), count: count, command: command, parsed: parseOk});
+        });
+        notes['命令NPC'] = commandNotes;
+        checks['命令NPC存在且命令可解析'] = commandOk;
         // 走真事件：原生 interactOn 触发 EntityInteract → ItemEvents.entityInteracted → 开向导页。
         var guide = null;
         all.forEach(function (e2) { if (!guide && e2.getTags().contains('ld_hub_page_next')) guide = e2; });
