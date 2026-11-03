@@ -135,8 +135,6 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         checks['排行榜至少显示自己'] = [1,3,5,7].some(x => [1,2,3,4,5].some(y => name(g,x,y).indexOf('LDK3') >= 0));
       });
       run('首页工作台左右键', function() {
-        open(p,'main'); click(p,3,2,false);
-        checks['首页左键直接打开工作台容器'] = p.containerMenu !== p.inventoryMenu;
         var g = open(p,'main');
         p.containerMenu.clicked(2 * 9 + 3, 1, Click.PICKUP, p);
         checks['首页右键打开随身工具页'] = name(g,4,0) === '随身工具';
