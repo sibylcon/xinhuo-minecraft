@@ -1,0 +1,157 @@
+{
+  "schema": 1,
+  "说明": "首次提示；每条只弹一次",
+  "cooldown_seconds": 60,
+  "hints": [
+    {
+      "id": "hint_tinder",
+      "trigger": { "item": "kubejs:tinder" },
+      "title": "火种",
+      "lines": ["灌注室放金锭，奥术基座放火把", "加压反应室转圆石，都能炼火种"]
+    },
+    {
+      "id": "hint_hearth",
+      "trigger": { "item": "kubejs:hearth" },
+      "title": "心火炉",
+      "lines": ["放下右键，投火种加属性", "火候60才开炉，现在先攒火种"]
+    },
+    {
+      "id": "hint_mark_bone",
+      "trigger": { "item": "kubejs:mark_bone" },
+      "title": "骸骨印记",
+      "lines": ["亲手杀骷髅才会掉，留好", "凑6个加面包和铜币做门珍珠"]
+    },
+    {
+      "id": "hint_mark_rot",
+      "trigger": { "item": "kubejs:mark_rot" },
+      "title": "腐朽印记",
+      "lines": ["亲手杀僵尸才会掉，留好", "凑6个加烤土豆和铜币做门"]
+    },
+    {
+      "id": "hint_mark_void",
+      "trigger": { "item": "kubejs:mark_void" },
+      "title": "虚空印记",
+      "lines": ["虚空一族的怪亲手杀才掉", "凑6个加魔源宝石和铜币做门"]
+    },
+    {
+      "id": "hint_gate_pearl",
+      "trigger": { "item": "gateways:gate_pearl" },
+      "title": "讨伐门",
+      "lines": ["对空地上的方块右键开门", "打完几波拿装备，先看讨伐门页"]
+    },
+    {
+      "id": "hint_token_bone",
+      "trigger": { "item": "kubejs:token_bone" },
+      "title": "讨伐令",
+      "lines": ["初阶门打完给的奖励", "4块骸骨令合成镶孔符石"]
+    },
+    {
+      "id": "hint_token_rot",
+      "trigger": { "item": "kubejs:token_rot" },
+      "title": "讨伐令",
+      "lines": ["初阶门打完给的奖励", "4块腐朽令换4瓶遗物经验"]
+    },
+    {
+      "id": "hint_token_void",
+      "trigger": { "item": "kubejs:token_void" },
+      "title": "讨伐令",
+      "lines": ["初阶门打完给的奖励", "4块虚空令换4块陈旧布匹"]
+    },
+    {
+      "id": "hint_relic",
+      "trigger": { "item": "kubejs:epoch_relic_1" },
+      "title": "初纪遗物",
+      "lines": ["终极门三首领掉，一次一件", "打开饰品栏装进纪元遗物槽"]
+    },
+    {
+      "id": "hint_epoch_tech",
+      "trigger": { "item": "create:precision_mechanism" },
+      "title": "精密构件",
+      "lines": ["终极门科技料，要2个", "JEI 搜精密构件，看机械手序列装配"]
+    },
+    {
+      "id": "hint_epoch_magic",
+      "trigger": { "item": "irons_spellbooks:arcane_ingot" },
+      "title": "奥术锭",
+      "lines": ["终极门魔法料，要2个", "8奥术源质加钢锭，工作台合"]
+    },
+    {
+      "id": "hint_epoch_cook",
+      "trigger": { "item": "farmersdelight:steak_and_potatoes" },
+      "title": "牛排配马铃薯",
+      "lines": ["终极门烹饪料，要2份", "烤土豆牛排洋葱米饭加碗，台子合"]
+    },
+    {
+      "id": "hint_epoch_combat",
+      "trigger": { "item": "cataclysm:ignitium_ingot" },
+      "title": "腾炎锭",
+      "lines": ["终极门战斗料，要1个", "做炽燃余烬召焰魔，打死掉"]
+    },
+    {
+      "id": "hint_lv60_museum",
+      "trigger": { "level": 60 },
+      "title": "典藏开了",
+      "lines": ["带着要收的东西打开菜单", "典藏页点「一键登记」，物品不消耗"]
+    },
+    {
+      "id": "hint_museum_food",
+      "trigger": { "item": "farmersdelight:fried_egg" },
+      "title": "煎蛋能进典藏",
+      "lines": ["煎蛋能登记进典藏，先别急着吃", "火候60后打开菜单典藏页登记"]
+    },
+    {
+      "id": "hint_lv60_hearth",
+      "trigger": { "level": 60 },
+      "title": "能开炉了",
+      "lines": ["火候60了，合成心火炉", "提前攒火种，JEI搜配方"]
+    },
+    {
+      "id": "hint_nether",
+      "trigger": { "advancement": "minecraft:story/enter_the_nether" },
+      "title": "到下界了",
+      "lines": ["下界焰魔掉腾炎锭", "带足火抗、食物和回程物资"]
+    },
+    {
+      "id": "hint_twilight",
+      "trigger": { "advancement": "twilightforest:root" },
+      "title": "暮色森林",
+      "lines": ["走进暮色传送门，林子很深", "先找娜迦庭院，打赢娜迦"]
+    },
+    {
+      "id": "hint_end",
+      "trigger": { "advancement": "minecraft:story/enter_the_end" },
+      "title": "到末地了",
+      "lines": ["先拆黑曜石柱上的水晶", "深层门珍珠要末影之眼"]
+    },
+    {
+      "id": "hint_lv10",
+      "trigger": { "level": 10 },
+      "title": "水轮",
+      "lines": ["该接水车和磨机了", "安山合金和铁留够再做"]
+    },
+    {
+      "id": "hint_lv30",
+      "trigger": { "level": 30 },
+      "title": "入火",
+      "lines": ["可以备火抗探下界了", "资源蜂和黄铜也都开了"]
+    },
+    {
+      "id": "hint_map",
+      "trigger": { "item": "minecraft:filled_map" },
+      "title": "地图",
+      "lines": ["空白地图右键画出周围地形", "带红X的是探路图，跟着红X走"]
+    },
+    {
+      "id": "hint_order",
+      "trigger": { "level": 3 },
+      "title": "委托",
+      "lines": ["每天4单委托，做完拿铜币", "菜单委托页看今天收什么"]
+    },
+    {
+      "id": "hint_order_wheat",
+      "trigger": { "item": "minecraft:wheat" },
+      "title": "小麦能交委托",
+      "lines": ["菜单委托页看今天收什么", "凑够委托写的数量再交货"]
+    }
+  ]
+}
