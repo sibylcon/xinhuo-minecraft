@@ -6,7 +6,7 @@ var LDHub = (() => {
       var BucketItem = Java.loadClass('net.minecraft.world.item.BucketItem');
   var FTBPos = Java.loadClass('dev.ftb.mods.ftbessentials.util.TeleportPos');
   var HUB = 'liandong:hub', MARK = 'ld_hub_seen', PREV = 'ld_hub_prev',
-    TAG = 'ld_hub_npc', PAGE_TAG = 'ld_hub_page_';
+    TAG = 'ld_hub_npc', PAGE_TAG = 'ld_hub_page_', CMD_TAG = 'ld_hub_cmd_', BOARD_TAG = 'ld_hub_board';
   var telLog = [], lastEnsure = 0;
 
   function nameOf(p) { return String(p.getGameProfile().getName()); }
@@ -51,7 +51,7 @@ var LDHub = (() => {
       recordPrev(p);
       tel('first_join', nameOf(p));
       p.server.scheduleInTicks(1, function () {
-        try { goSpawn(p); ensureSoon(p.server); }
+        try { goSpawn(p); ensureSoon(p.server); refreshBoard(p.server); }
         catch (err) { console.warn('[主城] 首次进城失败 ' + err); }
       });
     } catch (err) { console.warn('[主城] 登录检查失败 ' + err); }
@@ -65,6 +65,7 @@ var LDHub = (() => {
     goSpawn(p);
     ensureSoon(p.server);
     tel('to_hub', nameOf(p), from ? from.dim : '?');
+    refreshBoard(p.server);
     return '欢迎来到主城';
   }
   // 回野外选目标：进城前的位置 > 床 > 世界出生点。
@@ -109,8 +110,11 @@ var LDHub = (() => {
 
   function npcAt(lv, npc) {
     var found = null;
+    var featureTag = npc.command ? CMD_TAG + npc.command : PAGE_TAG + npc.page;
     lv.getAllEntities().forEach(function (en) {
       if (found || !en.getTags().contains(TAG)) return;
+      // 商人和拍卖师只隔两格，不能把附近的另一种 NPC 当作自己。
+      if (!en.getTags().contains(featureTag)) return;
       var dx = en.getX() - npc.x, dy = en.getY() - npc.y, dz = en.getZ() - npc.z;
       if (dx * dx + dy * dy + dz * dz < 24 * 24) found = en;
     });
@@ -119,9 +123,10 @@ var LDHub = (() => {
   // 用原版 summon＋NBT 生成：Rhino 认不出 Entity.moveTo 5 参重载和 setYRot（场景 h2 23:04、23:24 实证），
   // 走命令就不用猜反射签名。
   function spawnNpc(lv, npc) {
+    var featureTag = npc.command ? CMD_TAG + npc.command : PAGE_TAG + npc.page;
     var nbt = '{NoAI:1b,Invulnerable:1b,Silent:1b,PersistenceRequired:1b,CustomNameVisible:1b,' +
       "CustomName:'" + JSON.stringify({text: String(npc.name)}) + "'" +
-      ',Tags:["' + TAG + '","' + PAGE_TAG + npc.page + '"],Rotation:[' + Number(npc.yaw || 0) + 'f,0f]}';
+      ',Tags:["' + TAG + '","' + featureTag + '"],Rotation:[' + Number(npc.yaw || 0) + 'f,0f]}';
     lv.server.runCommandSilent('execute in ' + HUB + ' run summon minecraft:villager ' +
       (npc.x + 0.5) + ' ' + npc.y + ' ' + (npc.z + 0.5) + ' ' + nbt);
     tel('npc_add', String(npc.name), npc.x + ',' + npc.y + ',' + npc.z);
@@ -159,14 +164,69 @@ var LDHub = (() => {
     }
     return page;
   }
+  function npcCommand(target) {
+    var tags = target.getTags().toArray(), cmd = null;
+    for (var i = 0; i < tags.length; i++) {
+      var s = String(tags[i]);
+      if (s.indexOf(CMD_TAG) === 0) cmd = s.substring(CMD_TAG.length);
+    }
+    return cmd;
+  }
   function npcInteract(p, target) {
     if (!isHub(p)) return null;
     var page = npcPage(target);
-    if (!page) return null;
+    if (!page) {
+      var cmd = npcCommand(target);
+      if (!cmd) return null;
+      try { LDGui.run(p, cmd); }
+      catch (err) { console.warn('[主城] NPC 执行命令失败 ' + err); return null; }
+      tel('npc', nameOf(p), 'cmd:' + cmd);
+      return 'cmd:' + cmd;
+    }
     try { LDGui.open(p, page); }
     catch (err) { console.warn('[主城] NPC 打开菜单失败 ' + err); return null; }
     tel('npc', nameOf(p), page);
     return page;
+  }
+  function noteLevel(p) {
+    var data = p.server.persistentData, levels = data.getCompound('ld_hub_levels');
+    levels.putInt(nameOf(p), Number(LDLevel.level(p)));
+    data.put('ld_hub_levels', levels);
+  }
+  function boardLines(server) {
+    var levels = server.persistentData.getCompound('ld_hub_levels'), rows = [];
+    var keys = levels.getAllKeys().toArray();
+    for (var i = 0; i < keys.length; i++) {
+      var name = String(keys[i]);
+      rows.push({name: name, level: Number(levels.getInt(name))});
+    }
+    rows.sort(function (a, b) {
+      return b.level - a.level || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+    });
+    var lines = ['§6等级榜'];
+    rows.slice(0, cfg.board.top).forEach(function (r, i) {
+      lines.push('§f' + (i + 1) + '. ' + r.name + ' §7Lv' + r.level);
+    });
+    lines.push('', '§6纪元遗物首获');
+    var owners = LDEpoch.owners(server).slice(0, 3);
+    if (!owners.length) lines.push('§7还没有人拿到');
+    else owners.forEach(function (r) { lines.push(String(r.name) + ' · ' + String(r.date)); });
+    return lines;
+  }
+  function refreshBoard(server) {
+    var lv = level(server), b = cfg.board;
+    if (!lv || !lv.getChunkSource().hasChunk(Math.floor(b.x) >> 4, Math.floor(b.z) >> 4)) return false;
+    var found = false;
+    lv.getAllEntities().forEach(function (en) {
+      if (String(en.type) === 'minecraft:text_display' && en.getTags().contains(BOARD_TAG)) found = true;
+    });
+    if (!found) server.runCommandSilent('execute in ' + HUB + ' run summon minecraft:text_display ' +
+      b.x + ' ' + b.y + ' ' + b.z + ' {Tags:["' + BOARD_TAG + '"],billboard:"center",line_width:200,text:\'""\'}');
+    // JSON 作为 SNBT 单引号字符串传递，需要再转义反斜线与单引号。
+    var text = JSON.stringify({text: boardLines(server).join('\n')}).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    server.runCommandSilent('execute in ' + HUB + ' run data modify entity @e[type=minecraft:text_display,tag=' +
+      BOARD_TAG + ',limit=1] text set value \'' + text + '\'');
+    return true;
   }
   // KubeJS ItemEvents.entityInteracted：返回 true 由 tryCancel 取消原交互（先开页、后取消）。
   function onNpcClick(e) {
@@ -210,7 +270,8 @@ var LDHub = (() => {
 
   return {cfg: cfg, telLog: telLog, level: level, isHub: isHub, isAdmin: isAdmin, isNew: isNew,
     onLogin: onLogin, toHub: toHub, fromHub: fromHub, backTarget: backTarget, prevOf: prevOf,
-    catchVoid: catchVoid, ensureNpcs: ensureNpcs, npcPage: npcPage, npcInteract: npcInteract,
+    catchVoid: catchVoid, ensureNpcs: ensureNpcs, npcPage: npcPage, npcCommand: npcCommand, npcInteract: npcInteract,
+    noteLevel: noteLevel, boardLines: boardLines, refreshBoard: refreshBoard,
     onHurt: onHurt, onBreak: onBreak, onPlace: onPlace, onBucket: onBucket, onBoom: onBoom,
     onNpcClick: onNpcClick};
 })();
@@ -221,7 +282,13 @@ function tryCancel(e, fn) {
   try { cancel = fn(e); } catch (err) { console.warn('[主城] 事件处理失败 ' + err); }
   if (cancel) e.cancel();
 }
-PlayerEvents.loggedIn(e => { try { LDHub.onLogin(e.player); } catch (err) { console.warn('[主城] 登录检查失败 ' + err); } });
+PlayerEvents.loggedIn(e => { try { LDHub.noteLevel(e.player); LDHub.onLogin(e.player); } catch (err) { console.warn('[主城] 登录检查失败 ' + err); } });
+ServerEvents.loaded(e => {
+  var server = e.server;
+  server.scheduleRepeatingInTicks(LDHub.cfg.board.refresh_ticks, function () {
+    try { LDHub.refreshBoard(server); } catch (err) { console.warn('[主城] 看板刷新失败 ' + err); }
+  });
+});
 EntityEvents.beforeHurt('minecraft:player', e => tryCancel(e, LDHub.onHurt));
 BlockEvents.broken(e => tryCancel(e, LDHub.onBreak));
 BlockEvents.placed(e => tryCancel(e, LDHub.onPlace));

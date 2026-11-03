@@ -6,6 +6,8 @@
     {"name": "委托人", "page": "orders", "x": 0, "y": 126, "z": -73},
     {"name": "馆长", "page": "atlas", "x": -96, "y": 92, "z": -22},
     {"name": "商人", "page": "shop", "x": 92, "y": 117, "z": 17},
+    {"name": "拍卖师", "command": "market", "x": 94, "y": 117, "z": 17},
     {"name": "讨伐官", "page": "bosses", "x": -58, "y": 115, "z": -152}
-  ]
+  ],
+  "board": {"x": 2.5, "y": 103, "z": -0.5, "refresh_ticks": 6000, "top": 5}
 }

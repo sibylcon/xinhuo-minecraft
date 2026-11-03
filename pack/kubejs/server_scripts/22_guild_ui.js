@@ -1257,7 +1257,7 @@ var LDGui = (() => {
     if (p.getInventory().getItem(8).isEmpty()) p.getInventory().setStackInSlot(8, menu);
     else p.give(menu);
   }
-  return {open: open, render: render, giveMenu: giveMenu, isMenu: isMenu, commands: commands, commandSource: commandSource,
+  return {open: open, render: render, giveMenu: giveMenu, isMenu: isMenu, commands: commands, commandSource: commandSource, run: run,
     levelData: levelData, recommendations: recommendations, nextSteps: nextSteps, homeData: homeData, validHomeName: validHomeName,
     prepareHomeSave: prepareHomeSave, saveHome: saveHome};
 })();

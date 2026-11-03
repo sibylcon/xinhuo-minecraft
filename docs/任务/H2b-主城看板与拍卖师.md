@@ -1,5 +1,5 @@
 # H2b 主城看板与拍卖师
-状态：⬜ ｜ 档位：合并验收（进 1.0.16 批，K19 开头复核）｜ 主程 ｜ 依赖：H2
+状态：🔄 实现已写，静态自检通过，运行验收待调度器；h2 旧断言需总监处理 ｜ 档位：合并验收（进 1.0.16 批，K19 开头复核）｜ 主程 ｜ 依赖：H2
 
 ## 目标（玩家 30 分钟内能感到什么）
 走到中央塔岛就能抬头看到全服谁等级最高、谁先拿到纪元遗物；东岛除了系统商店，旁边还有拍卖师，右键直接进玩家市场。规划 `docs/改造/09-驿站主城规划.md` 第 4 节「中央塔岛」「东岛」两行。
@@ -44,5 +44,13 @@
 `grep -n "noteLevel\|refreshBoard\|ld_hub_cmd_" pack/kubejs/server_scripts/50_hub.js`；`ls -t tools/reports/scenario/h2b-*.json | head -1`。
 
 ## 执行记录
+
+### 11-03 Codex（H2b 专用工作区）
+- 步骤 1–3 已实现：`LDGui` 只新增 `run` 导出；配置新增拍卖师 `(94,117,17)` 与塔岛看板；NPC 命令标签和右键分流走 `LDGui.run(p, 'market')`，记录 `npc <玩家名> cmd:market`。NPC 邻近查找同时匹配功能标签，避免两格旁的商人挡住拍卖师生成。
+- `noteLevel` 用服务器 `ld_hub_levels` CompoundTag 存姓名与整型等级，登录与升级时调用。`boardLines` 按等级降序取配置前五名（同级按姓名稳定排序），并显示纪元首获前三人或空榜提示。`refreshBoard` 仅在塔岛区块已加载时查找/生成 `text_display`，用经过 SNBT 转义的 JSON 写入换行文本；进城、首次登录进城后及每 6000 tick 调用。定时器只在 `ServerEvents.loaded` 登记，没有新增每 tick 处理或裸挂总线。
+- 步骤 4 已新写 `tools/scenarios/h2b.js`，阶段 `enter,wait:8,check`。两个等级夹具直接生在主城，用 `setPos` 定位，每条阶段命令结束前移除；临时隔离并最终恢复原等级榜。断言覆盖等级 12/30 留档、排序、纪元文案、拍卖师唯一性/站点/标签/命令遥测、商人与拍卖师共存、看板实体文字及重复刷新。若初次区块未就绪，40 tick 后补位和刷新。备选站点按卡顺序写入场景 notes，实际地形未验证，暂保留首选点。
+- 静态自检（已运行）：四个改动 JS 文件均通过 `node --check`；Python 解析配置并逐字段断言六个 NPC、拍卖师坐标/命令、看板配置及每级经验 100；`git diff --check` 通过；`rg -n 'EVENT_BUS|ChunkEvent' pack/kubejs` 无匹配。用现有 KubeJS jar 的 `javap` 确认 `MinecraftEnvironmentKJS` 提供两参 `scheduleRepeatingInTicks(TickDuration, Callback)`。这些仅为「静」证据，不代表 Rhino 或服务端运行通过。
+- 步骤 4–5 的运行验收未运行：遵照本次任务约束，未运行 datacheck、h2b/h2 场景，未起测试服或连线上。由调度器执行任务指定三条命令；拍卖师站点、市场命令实际执行、实体文字、原 H2 回归均未验证。
+- **需总监（范围外夹具不兼容）**：只读核对 `tools/scenarios/h2.js`，第 38 行把 `cfg.npcs.length` 写死为 5；第 144–152 行的在位检查及第 169–180 行的交互检查均遍历全部 NPC 并假定 `n.page` 存在。H2b 按卡新增第六个、只有 `command` 的拍卖师，必然与这些旧断言冲突。该文件不在允许写入范围，未修改，也未给拍卖师伪造 page 标签。请总监调整 H2 夹具为按 `page`/`command` 分流并允许六个 NPC，或另开授权修复卡；不能把旧夹具冲突当作生产回归。上述调整只是静态建议，**未运行**。
 
 ## 验收记录
