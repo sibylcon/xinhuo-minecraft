@@ -81,7 +81,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         p.persistentData.putLong('ld_legacy_xp', 20 * LDLevel.cfg.xp_per_level);
         var seen = {}, valid = true;
         for (var d = 0; d < 60; d++) LDShop.todayOrders(p, String(days.plusDays(d))).forEach(k => { seen[k] = true; valid = valid && cfg.orders[k].min_level <= 20; });
-        checks['二十级可以抽到全部高档单'] = LDLevel.level(p) === 20 && valid && Object.keys(cfg.orders).filter(k => cfg.orders[k].min_level >= 20).every(k => seen[k]);
+        checks['二十级可以抽到全部高档单'] = LDLevel.level(p) === 20 && valid && Object.keys(cfg.orders).filter(k => cfg.orders[k].min_level === 20).every(k => seen[k]);
         notes['每日抽取'] = {today: stable, level20Seen: Object.keys(seen), testedDate: date};
       });
       run('交货与失败保护', function() {
