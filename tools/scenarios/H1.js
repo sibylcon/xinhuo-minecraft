@@ -1,4 +1,4 @@
-// PHASES: run,wait:30,check
+// PHASES: run,wait:120,check
 // 真正的两段等待由服务端各数 100 tick；墙钟等待仅给异步阶段留出运行时间。
 // 只操作 scenario.py 的临时世界；不用假玩家、java.io.File 或文本序列化比较。
 var LDH1 = {checks: {}, notes: {}, error: '', done: false, active: false, origin: null, source: null,
