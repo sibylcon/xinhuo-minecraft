@@ -2,7 +2,7 @@
 // 真正的两段等待由服务端各数 100 tick；墙钟等待仅给异步阶段留出运行时间。
 // 只操作 scenario.py 的临时世界；不用假玩家、java.io.File 或文本序列化比较。
 var LDH1 = {checks: {}, notes: {}, error: '', done: false, active: false, origin: null, source: null,
-  commandErrors: [], harmless: 0, currentFunction: ''};
+  commandErrors: [], harmless: 0, treeSkipped: 0, currentFunction: ''};
 
 function h1Command(server, name) {
   var p = LDH1.origin;
@@ -38,16 +38,16 @@ function h1Inspect(server) {
   function occupied(id) {
     return id !== 'minecraft:air' && id !== 'minecraft:cave_air' && id !== 'minecraft:void_air';
   }
-  var plaza = block(85, -1, 93);
+  var plaza = block(65, -1, 63);
   LDH1.notes['广场中心方块'] = plaza;
   LDH1.checks['广场中心非空气'] = occupied(plaza);
   var buildings = [
-    {name: '委托所', x: 73, z: 30, w: 23, d: 23},
-    {name: '中央广场商铺', x: 63, z: 69, w: 44, d: 50},
-    {name: '典藏馆', x: 20, z: 64, w: 27, d: 27},
-    {name: '东站', x: 128, z: 60, w: 27, d: 35},
-    {name: '集市大楼', x: 128, z: 104, w: 25, d: 21},
-    {name: '讨伐场', x: 39, z: 134, w: 92, d: 92}
+    {name: '委托所', x: 53, z: 6, w: 23, d: 23},
+    {name: '中央广场商铺', x: 43, z: 39, w: 44, d: 50},
+    {name: '典藏馆', x: 6, z: 34, w: 27, d: 27},
+    {name: '东站', x: 97, z: 26, w: 27, d: 35},
+    {name: '集市大楼', x: 97, z: 72, w: 25, d: 21},
+    {name: '讨伐场', x: 19, z: 99, w: 92, d: 92}
   ];
   buildings.forEach(function (b) {
     var x = b.x + Math.floor(b.w/2), z = b.z + Math.floor(b.d/2), found = [];
@@ -65,16 +65,55 @@ function h1Inspect(server) {
     LDH1.checks[b.name + '中心y0至y0加10有建筑'] = found.length > 0;
     LDH1.notes[b.name + '中心'] = {x: x, z: z, 命中: found};
   });
-  var arena = block(85, -1, 180);
+  var arena = block(65, -1, 145);
   LDH1.notes['讨伐门位中心方块'] = arena;
-  LDH1.notes['斗兽场中心屋顶y0加34'] = block(85, 34, 180);
+  LDH1.notes['斗兽场中心屋顶y0加34'] = block(65, 34, 145);
   LDH1.checks['斗兽场中央为平滑石'] = arena === 'minecraft:smooth_stone';
-  var box = new Box(p.x, p.y-5, p.z, p.x+170, p.y+46, p.z+232);
+  var box = new Box(p.x, p.y-5, p.z, p.x+130, p.y+46, p.z+197);
   var villagers = Number(world.getEntitiesOfClass(Villager, box).size());
   var bats = Number(world.getEntitiesOfClass(Bat, box).size());
   LDH1.notes['城内实体'] = {村民: villagers, 蝙蝠: bats};
   LDH1.checks['城内村民为零'] = villagers === 0;
   LDH1.checks['城内蝙蝠为零'] = bats === 0;
+  // 11-03 改为无外墙、外沿坡接野外、东南农田。
+  var edge = [block(0, 2, 30), block(30, 2, 0), block(129, 2, 30), block(30, 2, 196)];
+  LDH1.notes['原城墙位置y0加2'] = edge;
+  LDH1.checks['无外城墙'] = edge.every(function (id) { return id !== 'minecraft:stone_bricks'; });
+  var crop = block(114, 0, 100);
+  LDH1.notes['农田作物'] = crop;
+  LDH1.checks['东南农田有作物'] = crop === 'minecraft:wheat';
+  // 防刷怪：按原版条件（脚下方块允许僵尸生成、所在格无碰撞无液体）找方块光为 0 的点。
+  var LightLayer = Java.loadClass('net.minecraft.world.level.LightLayer');
+  var HM = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types');
+  var EntityType = Java.loadClass('net.minecraft.world.entity.EntityType');
+  function dark(x, y, z) {
+    var pos = new BP(x, y, z), below = pos.below();
+    var cur = world.getBlockState(pos);
+    if (!cur.getCollisionShape(world, pos).isEmpty() || !cur.getFluidState().isEmpty()) return false;
+    if (!world.getBlockState(pos.above()).getCollisionShape(world, pos.above()).isEmpty()) return false;
+    if (!world.getBlockState(below).isValidSpawn(world, below, EntityType.ZOMBIE)) return false;
+    return Number(world.getBrightness(LightLayer.BLOCK, pos)) === 0;
+  }
+  var surface = [], inside = [];
+  for (var sx = -12; sx <= 141; sx++) {
+    for (var sz = -12; sz <= 208; sz++) {
+      // 与 hub_city.py 同口径：离城矩形欧氏距离向上取整不超过 12 格才算主城范围。
+      var ex = Math.max(0, -sx, sx-129), ez = Math.max(0, -sz, sz-196);
+      if (Math.ceil(Math.sqrt(ex*ex + ez*ez)) > 12) continue;
+      var top = Number(world.getHeight(HM.MOTION_BLOCKING_NO_LEAVES, p.x+sx, p.z+sz));
+      if (dark(p.x+sx, top, p.z+sz)) surface.push([sx, top-p.y, sz]);
+    }
+  }
+  buildings.forEach(function (b) {
+    for (var bx = b.x; bx < b.x+b.w; bx++)
+      for (var bz = b.z; bz < b.z+b.d; bz++)
+        for (var by = -6; by <= 40; by++)
+          if (dark(p.x+bx, p.y+by, p.z+bz)) inside.push([b.name, bx, by, bz]);
+  });
+  LDH1.notes['地表暗处可刷怪点'] = {数量: surface.length, 例: surface.slice(0, 8)};
+  LDH1.notes['建筑内暗处可刷怪点'] = {数量: inside.length, 例: inside.slice(0, 8)};
+  LDH1.checks['主城范围地表无暗处可刷怪点'] = surface.length === 0;
+  LDH1.checks['建筑内无暗处可刷怪点'] = inside.length === 0;
   LDH1.notes['建城后TPS'] = h1Tps(server);
 }
 
@@ -106,6 +145,11 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
             var key = '';
             try { key = String(component.getContents().getKey()); } catch (ignored) {}
             // 清空已有空气、同一方块重复覆盖会返回“没有改变”，属于幂等操作。
+            // 树种不下（被建筑或别的树挡住）就跳过，单独计数，不算报错。
+            if (key === 'commands.place.feature.failed') {
+              LDH1.treeSkipped++;
+              return;
+            }
             if (key === 'commands.fill.failed' || key === 'commands.setblock.failed') {
               LDH1.harmless++;
               return;
@@ -163,6 +207,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
     LDH1.checks['hub命令无执行报错'] = LDH1.commandErrors.length === 0;
     LDH1.notes['hub命令报错'] = LDH1.commandErrors;
     LDH1.notes['无须改变的填充设块次数'] = LDH1.harmless;
+    LDH1.notes['种不下跳过的树'] = LDH1.treeSkipped;
     JsonIO.write('kubejs/exported/scenario.json', {checks: LDH1.checks, notes: LDH1.notes, error: LDH1.error});
     return 1;
   }))));

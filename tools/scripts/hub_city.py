@@ -10,13 +10,37 @@ from dataclasses import dataclass
 import gzip
 import io
 import json
+import math
+import random
 from pathlib import Path
 import re
 import shutil
 import struct
 import zlib
 
-WIDTH, DEPTH, LIMIT = 170, 232, 32768
+WIDTH, DEPTH, LIMIT = 130, 197, 32768
+# 11-03 用户说「建筑之间太空旷」：城收紧到建筑外 6 格，空地用集市、行道树、花圃、池塘填。
+PLAZA = (36, 32, 93, 95)      # 中央广场 x0, z0, x1, z1
+ROAD_X = (61, 68)             # 南北大道
+ROAD_Z = (62, 69)             # 东西大道
+MARKET = (2, 73, 34, 97)      # 西集市：广场西侧、大道以南
+POND = (16, 10, 28, 19)       # 西北角池塘
+FARM = (112, 96, 127, 192)    # 东南农田：大道以南、斗兽场以东
+# 11-03 用户说「不要外墙，跟服务器的世界融合，主城范围禁止出现怪物，模仿 SkyBlock 主城」：
+# 学 SkyBlock Hub 的神——服务都在中心小镇步行可达，外围按活动分区（农田、池塘、树林、集市），
+# 大道修出城外接进野外；城界不设墙，外沿 MARGIN 格按 1:1 坡度削高填低接到原地形。
+MARGIN, ROAD_OUT, LIGHT_STEP = 12, 28, 6
+# 怪物只在方块光为 0 处生成：主城范围（城内＋外沿坡）铺隐形光源方块，不写每 tick 脚本。
+LIGHT = 'minecraft:light[level=15]'
+EMIT = {'lantern': 15, 'torch': 14, 'wall_torch': 14, 'glowstone': 15, 'sea_lantern': 15,
+        'shroomlight': 15, 'jack_o_lantern': 15, 'end_rod': 14, 'lava': 15, 'beacon': 15,
+        'soul_lantern': 10, 'soul_torch': 10, 'soul_wall_torch': 10, 'ochre_froglight': 15,
+        'verdant_froglight': 15, 'pearlescent_froglight': 15}
+NO_SPAWN = ('glass', 'pane', 'leaves', 'fence', '_wall', 'bars', 'torch', 'lantern', 'button',
+            'pressure_plate', 'sign', 'banner', 'rail', 'bed', 'chain', 'ladder', 'door')
+TREES = ('oak', 'birch', 'fancy_oak', 'oak', 'birch')
+FLOWERS = ('poppy', 'dandelion', 'cornflower', 'allium', 'oxeye_daisy', 'azure_bluet', 'red_tulip')
+AWNINGS = ('red', 'yellow', 'blue', 'lime', 'orange', 'purple')
 AIR = {'minecraft:air', 'minecraft:cave_air', 'minecraft:void_air',
        'minecraft:structure_void'}
 
@@ -193,7 +217,7 @@ def load_building(src, row):
 
 def arena_interior(building):
     """地面层上一层中心空格的封闭连通域（地面层本身是场地地板）；若通往建筑外，不猜测边界。"""
-    cx, cz = 85 - building['x'], 180 - building['z']
+    cx, cz = building['width'] // 2, building['depth'] // 2
     w, d, y = building['width'], building['depth'], building['floor'] + 1
     blocks = building['blocks']
     def empty(x, z):
@@ -210,6 +234,41 @@ def arena_interior(building):
                 seen.add(p)
                 queue.append(p)
     return {(x + building['x'], z + building['z']) for x, z in seen}
+
+
+def interior_lights(building):
+    """按模板体素保守估算室内方块光：只让光穿过空气，见到亮度 0 的可站立点就在其头顶补一个光源。"""
+    size, blocks = building['data']['size'], building['blocks']
+    def air(p):
+        return all(0 <= a < b for a, b in zip(p, size)) and blocks.get(p, 'minecraft:air') in AIR
+    level = {}
+    def spread(start, power):
+        queue = deque([(start, power)])
+        while queue:
+            pos, lv = queue.popleft()
+            if level.get(pos, 0) >= lv:
+                continue
+            level[pos] = lv
+            if lv > 1:
+                x, y, z = pos
+                for q in ((x+1, y, z), (x-1, y, z), (x, y+1, z), (x, y-1, z), (x, y, z+1), (x, y, z-1)):
+                    if air(q) and level.get(q, 0) < lv-1:
+                        queue.append((q, lv-1))
+    for (x, y, z), block in sorted(blocks.items()):
+        power = EMIT.get(block.split(':')[-1])
+        if power:
+            level[(x, y, z)] = 0
+            spread((x, y, z), power)
+    # 模板不一定逐格记录空气，从每个实心方块往上找两格空气。
+    spots = sorted((x, y+1, z) for (x, y, z), block in blocks.items()
+                   if block not in AIR and not any(k in block for k in NO_SPAWN)
+                   and air((x, y+1, z)) and air((x, y+2, z)))
+    lights = []
+    for x, y, z in spots:
+        if level.get((x, y, z), 0) == 0:
+            lights.append((x, y+1, z))
+            spread((x, y+1, z), 15)
+    return lights
 
 
 def relative(n):
@@ -268,36 +327,46 @@ class City:
 
 def build_city(buildings, preview=False):
     city = City(preview)
+    W, D = WIDTH - 1, DEPTH - 1
+    foot = [(b['x'], b['z'], b['x']+b['width']-1, b['z']+b['depth']-1) for b in buildings]
+
+    def inside(box, x, z, m=0):
+        return box[0]-m <= x <= box[2]+m and box[1]-m <= z <= box[3]+m
+
+    def in_building(x, z, m=0):
+        return inside(PLAZA, x, z, m) or any(inside(f, x, z, m) for f in foot)
+
+    def free(x, z, m=0):
+        on_road = ROAD_X[0]-1-m <= x <= ROAD_X[1]+1+m or ROAD_Z[0]-1-m <= z <= ROAD_Z[1]+1+m
+        return (1+m <= x <= W-1-m and 1+m <= z <= D-1-m and not on_road and not in_building(x, z, m)
+                and not inside(MARKET, x, z, m) and not inside(POND, x, z, m) and not inside(FARM, x, z, m))
+
     for x in range(0, WIDTH, 16):
         for z in range(0, DEPTH, 16):
-            city.fill((x, 0, z), (min(x+15, WIDTH-1), 40, min(z+15, DEPTH-1)), 'minecraft:air')
-    city.fill((0, -4, 0), (169, -2, 231), 'minecraft:stone')
-    city.fill((0, -1, 0), (169, -1, 231), 'minecraft:stone_bricks')
-    city.fill((0, -1, 0), (169, -1, 231), 'minecraft:grass_block')
-    city.fill((56, -1, 62), (113, -1, 125), 'minecraft:polished_andesite')
-    for x in (80, 89):
-        city.fill((x, -1, 0), (x, -1, 231), 'minecraft:mossy_stone_bricks')
-    for z in (91, 100):
-        city.fill((0, -1, z), (169, -1, z), 'minecraft:mossy_stone_bricks')
-    city.fill((81, -1, 0), (88, -1, 231), 'minecraft:stone_bricks')
-    city.fill((0, -1, 92), (169, -1, 99), 'minecraft:stone_bricks')
-    for z in (0, 231):
-        city.fill((0, 0, z), (169, 4, z), 'minecraft:stone_bricks')
-        for x in range(0, WIDTH, 2):
-            city.block(x, 5, z, 'minecraft:stone_brick_wall')
-        city.fill((81, 0, z), (88, 5, z), 'minecraft:air')
-        for x in (80, 89):
-            city.lamp(x, z, 'minecraft:spruce_log', 7)
-    for x in (0, 169):
-        city.fill((x, 0, 0), (x, 4, 231), 'minecraft:stone_bricks')
-        for z in range(0, DEPTH, 2):
-            city.block(x, 5, z, 'minecraft:stone_brick_wall')
-        city.fill((x, 0, 92), (x, 5, 99), 'minecraft:air')
-        for z in (91, 100):
-            city.lamp(x, z, 'minecraft:spruce_log', 7)
-    lamps = {(x, z) for x in (80, 89) for z in range(12, 231, 12) if not 91 <= z <= 100}
-    lamps |= {(x, z) for z in (91, 100) for x in range(12, 169, 12) if not 80 <= x <= 89}
-    lamps |= {(56, 62), (113, 62), (56, 125), (113, 125)}
+            city.fill((x, 0, z), (min(x+15, W), 40, min(z+15, D)), 'minecraft:air')
+    city.fill((0, -4, 0), (W, -2, D), 'minecraft:stone')
+    # 城下浅层洞穴填实，免得地下暗处刷怪再钻上来。
+    city.fill((0, -10, 0), (W, -5, D), 'minecraft:stone replace minecraft:air')
+    city.fill((0, -1, 0), (W, -1, D), 'minecraft:grass_block')
+    city.fill((PLAZA[0], -1, PLAZA[1]), (PLAZA[2], -1, PLAZA[3]), 'minecraft:polished_andesite')
+    for x in (ROAD_X[0]-1, ROAD_X[1]+1):
+        city.fill((x, -1, 0), (x, -1, D), 'minecraft:mossy_stone_bricks')
+    for z in (ROAD_Z[0]-1, ROAD_Z[1]+1):
+        city.fill((0, -1, z), (W, -1, z), 'minecraft:mossy_stone_bricks')
+    city.fill((ROAD_X[0], -1, 0), (ROAD_X[1], -1, D), 'minecraft:stone_bricks')
+    city.fill((0, -1, ROAD_Z[0]), (W, -1, ROAD_Z[1]), 'minecraft:stone_bricks')
+    # 四个城口各立一对高灯柱代替城门，路面接着往城外延伸。
+    for z in (0, D):
+        for x in (ROAD_X[0]-1, ROAD_X[1]+1):
+            city.lamp(x, z, 'minecraft:spruce_log', 5)
+    for x in (0, W):
+        for z in (ROAD_Z[0]-1, ROAD_Z[1]+1):
+            city.lamp(x, z, 'minecraft:spruce_log', 5)
+    # 路灯立在大道两侧青苔边上；建筑占地内不立，免得灯柱留在屋里或斗兽场内场。
+    lamps = {(x, z) for x in (ROAD_X[0]-1, ROAD_X[1]+1) for z in range(12, D, 12)}
+    lamps |= {(x, z) for z in (ROAD_Z[0]-1, ROAD_Z[1]+1) for x in range(12, W, 12)}
+    lamps = {(x, z) for x, z in lamps if not in_building(x, z)}
+    lamps |= {(PLAZA[0], PLAZA[1]), (PLAZA[2], PLAZA[1]), (PLAZA[0], PLAZA[3]), (PLAZA[2], PLAZA[3])}
     for x, z in sorted(lamps):
         city.lamp(x, z)
     for b in buildings:
@@ -307,6 +376,7 @@ def build_city(buildings, preview=False):
             if block != 'minecraft:structure_void':
                 city.paint(x+b['x'], y+b['y'], z+b['z'], block)
     arena = next(b for b in buildings if b['name'] == 'arenaxwtj')
+    ax, az = arena['x'] + arena['width'] // 2, arena['z'] + arena['depth'] // 2
     interior = arena_interior(arena)
     # 连通域逐行铺沙，保留圆形边界；不把矩形四角铺进看台。
     for z in sorted({p[1] for p in interior}):
@@ -318,22 +388,126 @@ def build_city(buildings, preview=False):
             else:
                 city.fill((start, -1, z), (end, -1, z), 'minecraft:sand')
                 start = end = x
-    city.fill((75, -1, 170), (94, -1, 189), 'minecraft:smooth_stone')
+    city.fill((ax-10, -1, az-10), (ax+9, -1, az+9), 'minecraft:smooth_stone')
+    city.lights = 0
+    for b in buildings:
+        for x, y, z in interior_lights(b):
+            city.lights += 1
+            city.block(x+b['x'], y+b['y'], z+b['z'], LIGHT + ' keep')
     if interior:
         # 选封闭内场各象限的最外侧格；保证柱子落在沙地而非看台。
         for sx, sz in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
-            candidates = [(x, z) for x, z in interior if sx*(x-85) > 0 and sz*(z-180) > 0
-                          and not (75 <= x <= 94 and 170 <= z <= 189)]
+            candidates = [(x, z) for x, z in interior if sx*(x-ax) > 0 and sz*(z-az) > 0
+                          and not (ax-10 <= x <= ax+9 and az-10 <= z <= az+9)]
             if not candidates:
                 raise ValueError('内场不足以布置四角灯柱')
-            x, z = max(candidates, key=lambda p: (min(abs(p[0]-85), abs(p[1]-180)),
-                                                  abs(p[0]-85)+abs(p[1]-180), p))
+            x, z = max(candidates, key=lambda p: (min(abs(p[0]-ax), abs(p[1]-az)),
+                                                  abs(p[0]-ax)+abs(p[1]-az), p))
             city.lamp(x, z, 'minecraft:spruce_log', 4)
+
+    # 西集市：两排彩色遮阳摊位，柜台上摆货。
+    for i, (x, z) in enumerate((x, z) for z in (75, 87) for x in (3, 13, 23)):
+        color = AWNINGS[i % len(AWNINGS)]
+        for px, pz in ((x, z), (x+5, z), (x, z+4), (x+5, z+4)):
+            city.fill((px, 0, pz), (px, 2, pz), 'minecraft:spruce_fence')
+        for dx in range(6):
+            wool = color if dx % 2 == 0 else 'white'
+            city.fill((x+dx, 3, z), (x+dx, 3, z+4), f'minecraft:{wool}_wool')
+        city.fill((x+1, 0, z+1), (x+4, 0, z+1), 'minecraft:barrel')
+        for dx, item in ((1, 'melon'), (2, 'hay_block'), (4, 'pumpkin')):
+            city.block(x+dx, 1, z+1, f'minecraft:{item}')
+        city.block(x+3, 1, z+1, 'minecraft:lantern')
+    city.fill((MARKET[0], -1, MARKET[1]), (MARKET[2], -1, MARKET[3]), 'minecraft:coarse_dirt')
+    for z in (74, 80, 86, 92):
+        city.fill((MARKET[0], -1, z), (MARKET[2], -1, z), 'minecraft:dirt_path')
+
+    # 西北角池塘：两格深水，沙岸，岸边睡莲。
+    x0, z0, x1, z1 = POND
+    city.fill((x0, -1, z0), (x1, -1, z1), 'minecraft:sand')
+    city.fill((x0+1, -2, z0+1), (x1-1, -1, z1-1), 'minecraft:water')
+    city.block(x0+3, 0, z0+2, 'minecraft:lily_pad')
+    city.block(x1-3, 0, z1-2, 'minecraft:lily_pad')
+
+    # 东南农田：4 格耕地夹 1 格水渠，成熟作物可直接收；每 23 格留一条横向田埂。
+    x0, z0, x1, z1 = FARM
+    city.fill((x0, -1, z0), (x1, -1, z1), 'minecraft:farmland[moisture=7]')
+    crops = ('wheat[age=7]', 'carrots[age=7]', 'potatoes[age=7]', 'beetroots[age=3]')
+    for i, z in enumerate(range(z0, z1+1, 24)):
+        city.fill((x0, 0, z), (x1, 0, min(z+22, z1)), 'minecraft:' + crops[i % len(crops)])
+        if z+23 <= z1:
+            city.fill((x0, -1, z+23), (x1, -1, z+23), 'minecraft:dirt_path')
+            city.fill((x0, 0, z+23), (x1, 0, z+23), 'minecraft:air')
+    for x in (x0+5, x0+10):
+        city.fill((x, -1, z0), (x, -1, z1), 'minecraft:water')
+        city.fill((x, 0, z0), (x, 0, z1), 'minecraft:air')
+    city.block(x1, 0, z0, 'minecraft:composter')
+    city.block(x1, 0, z0+1, 'minecraft:hay_block')
+
+    # 其余空地：抖动网格上种树或铺花圃，固定种子保证每次生成一样的布局。
+    rng = random.Random(1103)
+    trees = []
+    for x in range(4, W-2, 7):
+        for z in range(4, D-2, 7):
+            tx, tz = x + rng.randint(-1, 1), z + rng.randint(-1, 1)
+            if not free(tx, tz, 2):
+                continue
+            if rng.random() < 0.35:
+                for dx in (-1, 0, 1):
+                    for dz in (-1, 0, 1):
+                        city.block(tx+dx, 0, tz+dz, 'minecraft:' + rng.choice(FLOWERS))
+            else:
+                trees.append((tx, tz, rng.choice(TREES)))
+    # 大道两侧行道树，和路灯错开 6 格。
+    for t in range(6, max(W, D), 12):
+        for x, z in ((ROAD_X[0]-4, t), (ROAD_X[1]+4, t), (t, ROAD_Z[0]-4), (t, ROAD_Z[1]+4)):
+            if 1 <= x < W and 1 <= z < D and not in_building(x, z, 2) and not inside(MARKET, x, z, 1) \
+                    and not inside(POND, x, z, 1) and not inside(FARM, x, z, 1):
+                trees.append((x, z, 'oak'))
+    for x, z, kind in sorted(set(trees)):
+        city.commands.append(f'place feature minecraft:{kind} {coords((x, 0, z))}')
+        if city.columns is not None:
+            city.fill((x-2, 3, z-2), (x+2, 5, z+2), 'minecraft:oak_leaves')
+    # 外沿坡：离城 d 格处只留 y0-1-d..y0-1+d 的原地形，高的削、低的填，接回野外。
+    for x in range(-MARGIN, W+MARGIN+1):
+        runs, last = [], None
+        for z in range(-MARGIN, D+MARGIN+2):
+            dx, dz = max(0, -x, x-W), max(0, -z, z-D)
+            d = math.ceil(math.hypot(dx, dz))
+            d = d if 1 <= d <= MARGIN and z <= D+MARGIN else None
+            if last and last[0] == d and d is not None:
+                last[2] = z
+            else:
+                if last and last[0] is not None:
+                    runs.append(last)
+                last = [d, z, z]
+        for d, za, zb in runs:
+            city.fill((x, d, za), (x, 60, zb), 'minecraft:air')
+            city.fill((x, d-1, za), (x, d-1, zb), 'minecraft:grass_block replace minecraft:dirt')
+            city.fill((x, -d-6, za), (x, -d-2, zb), 'minecraft:dirt replace minecraft:air')
+            city.fill((x, -d-1, za), (x, -d-1, zb), 'minecraft:grass_block replace minecraft:air')
+    # 四条大道顺着地形修成土路伸进野外，只铺在草方块上。
+    over = 'positioned over motion_blocking_no_leaves'
+    path = 'fill ~ ~-1 ~ ~ ~-1 ~ minecraft:dirt_path replace minecraft:grass_block'
+    for t in range(1, ROAD_OUT+1):
+        for x in range(ROAD_X[0]-1, ROAD_X[1]+2):
+            for z in (-t, D+t):
+                city.commands.append(f'execute positioned {coords((x, 0, z))} {over} run {path}')
+        for z in range(ROAD_Z[0]-1, ROAD_Z[1]+2):
+            for x in (-t, W+t):
+                city.commands.append(f'execute positioned {coords((x, 0, z))} {over} run {path}')
+    # 屋顶和地表每 LIGHT_STEP 格一个隐形光源；该格被花草占了就放高一格。
+    for x in range(-MARGIN, W+MARGIN+1, LIGHT_STEP):
+        for z in range(-MARGIN, D+MARGIN+1, LIGHT_STEP):
+            at = f'execute positioned {coords((x, 0, z))} {over}'
+            city.commands.append(f'{at} run setblock ~ ~ ~ {LIGHT} keep')
+            city.commands.append(f'{at} unless block ~ ~ ~ minecraft:light run setblock ~ ~1 ~ {LIGHT} keep')
+            city.lights += 1
     # 选择器 x/y/z 不接受 ~；省略位置参数则沿用相对定位后的命令源。
-    for entity in ('villager', 'bat'):
-        city.commands.append('execute positioned ~ ~-5 ~ run execute if entity '
-                             f'@e[type=minecraft:{entity},dx=169,dy=50,dz=231] run kill '
-                             f'@e[type=minecraft:{entity},dx=169,dy=50,dz=231]')
+    reach = f'dx={W+2*MARGIN},dy=70,dz={D+2*MARGIN}'
+    for entity in ('villager', 'bat', 'zombie', 'skeleton', 'creeper', 'spider', 'enderman', 'witch'):
+        city.commands.append(f'execute positioned ~{-MARGIN} ~-15 ~{-MARGIN} run execute if entity '
+                             f'@e[type=minecraft:{entity},{reach}] run kill @e[type=minecraft:{entity},{reach}]')
+    city.trees = len(set(trees))
     return city, interior
 
 
@@ -388,10 +562,11 @@ def main():
         ap.error('--src 与 --out 必须是互不包含的目录')
     buildings = [load_building(src, row) for row in placements(src.parent / '放置清单.md')]
     city, interior = build_city(buildings, bool(args.png))
+    W, D = WIDTH - 1, DEPTH - 1
     functions = {
-        'load': ['forceload add ~ ~ ~169 ~231'],
+        'load': [f'forceload add ~{-ROAD_OUT} ~{-ROAD_OUT} ~{W+ROAD_OUT} ~{D+ROAD_OUT}'],
         'build': city.commands,
-        'unload': ['forceload remove ~ ~ ~169 ~231'],
+        'unload': [f'forceload remove ~{-ROAD_OUT} ~{-ROAD_OUT} ~{W+ROAD_OUT} ~{D+ROAD_OUT}'],
     }
     function_dir, structure_dir = out / 'data/hub/function', out / 'data/hub/structure'
     function_dir.mkdir(parents=True, exist_ok=True)
@@ -405,6 +580,7 @@ def main():
         (function_dir / (name + '.mcfunction')).write_text('\n'.join(commands) + '\n')
         print(f'函数 hub:{name}：{len(commands)} 条命令')
     print(f'fill 自查：最大 {city.max_fill} 格，上限 {LIMIT}，通过')
+    print(f'树 {city.trees} 棵（place feature，种不下会跳过）；隐形光源 {city.lights} 个（室内补光＋地表网格）')
     if interior:
         print(f'斗兽场内场：x {min(x for x, z in interior)}..{max(x for x, z in interior)}，'
               f'z {min(z for x, z in interior)}..{max(z for x, z in interior)}，共 {len(interior)} 格（逐行铺沙）')
@@ -412,7 +588,7 @@ def main():
         print('斗兽场内场：未验证（地面层未找到封闭空区），仅铺中央 20×20')
     if args.png:
         write_png(args.png, city.columns)
-        print(f'俯视图：{args.png}（170×232；静态方块颜色示意，游戏内朝向和观感未验证）')
+        print(f'俯视图：{args.png}（{WIDTH}×{DEPTH}；静态方块颜色示意，游戏内朝向和观感未验证）')
 
 
 if __name__ == '__main__':
