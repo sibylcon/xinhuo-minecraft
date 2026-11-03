@@ -898,7 +898,8 @@ def next_wake(q):
 
 
 def cmd_loop(jobs, watch=False):
-    who = busy()
+    born = Path(__file__).stat().st_mtime
+    who = "" if os.environ.pop("AI_RELOADED", "") else busy()
     if who:
         print("STATUS 显示有人在做，本次不跑：", who[:60])
         return 2
@@ -907,6 +908,11 @@ def cmd_loop(jobs, watch=False):
     running_, tried, failed, wake = {}, set(), False, 0
     with ThreadPoolExecutor(jobs) as pool:
         while True:
+            if not running_ and Path(__file__).stat().st_mtime > born:  # 改了调度器不用手动重启：手上没活时换成新代码再跑
+                print("dispatch.py 已更新，重载", flush=True)
+                save_queue(q)
+                os.environ["AI_RELOADED"] = "1"
+                os.execv(sys.executable, [sys.executable, str(Path(__file__).resolve()), "loop", str(jobs)] + (["--watch"] if watch else []))
             with MU:
                 refresh(q)
                 if wake and time.time() >= wake:
