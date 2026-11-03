@@ -1,0 +1,231 @@
+// H2 主城脚本：liandong:hub 的进出、掉落接住、保护、功能点 NPC 与遥测。
+// 数据在 kubejs/config/liandong_hub.json，设计见 docs/改造/09-驿站主城规划.md 第4节。
+var LDHub = (() => {
+  var cfg = JSON.parse(String(JsonIO.readString('kubejs/config/liandong_hub.json')));
+  var DamageTypes = Java.loadClass('net.minecraft.world.damagesource.DamageTypes');
+      var BucketItem = Java.loadClass('net.minecraft.world.item.BucketItem');
+  var FTBPos = Java.loadClass('dev.ftb.mods.ftbessentials.util.TeleportPos');
+  var HUB = 'liandong:hub', MARK = 'ld_hub_seen', PREV = 'ld_hub_prev',
+    TAG = 'ld_hub_npc', PAGE_TAG = 'ld_hub_page_';
+  var telLog = [], lastEnsure = 0;
+
+  function nameOf(p) { return String(p.getGameProfile().getName()); }
+  function tel(event, name, detail) {
+    var line = event + ' ' + name + (detail ? ' ' + detail : '');
+    telLog.push(line);
+    if (telLog.length > 200) telLog.shift();
+    console.info('[ldtel] hub ' + line);
+  }
+  function level(server) {
+    var found = null;
+    server.getAllLevels().forEach(function (l) { if (String(l.dimension) === HUB) found = l; });
+    return found;
+  }
+  function isHub(p) { return String(p.serverLevel().dimension) === HUB; }
+  // 管理员＝权限等级 2 及以上（原版 hasPermissions 是 protected，走命令源判断）。
+  function isAdmin(p) { return p.createCommandSourceStack().hasPermission(2); }
+  // 第一次上线＝本服在线时长还是 0；老玩家和已到过主城的人都不强拉。
+  function isNew(p) { return Number(p.getStats().getPlayTime()) <= 0; }
+  function teleport(p, lv, x, y, z, yaw, pitch) {
+    p['teleportTo(net.minecraft.server.level.ServerLevel,double,double,double,float,float)'](
+      lv, x, y, z, yaw || 0, pitch || 0);
+  }
+  function recordPrev(p) { p.persistentData.put(PREV, new FTBPos(p).write()); }
+  function prevOf(p) {
+    var t = p.persistentData.getCompound(PREV);
+    if (!t.contains('dim')) return null;
+    return {dim: String(t.getString('dim')), x: Number(t.getInt('x')), y: Number(t.getInt('y')),
+      z: Number(t.getInt('z')), xRot: Number(t.getFloat('xRot')), yRot: Number(t.getFloat('yRot'))};
+  }
+  function goSpawn(p) {
+    var lv = level(p.server);
+    if (!lv) throw Error('主城维度暂时加载不了');
+    var s = cfg.spawn;
+    teleport(p, lv, s.x + 0.5, s.y, s.z + 0.5, s.yaw || 0, 0);
+  }
+
+  function onLogin(p) {
+    try {
+      if (p.persistentData.getBoolean(MARK) || !isNew(p)) return;
+      p.persistentData.putBoolean(MARK, true);
+      recordPrev(p);
+      tel('first_join', nameOf(p));
+      p.server.scheduleInTicks(1, function () {
+        try { goSpawn(p); ensureSoon(p.server); }
+        catch (err) { console.warn('[主城] 首次进城失败 ' + err); }
+      });
+    } catch (err) { console.warn('[主城] 登录检查失败 ' + err); }
+  }
+  function toHub(p) {
+    if (isHub(p)) return '你已经在主城';
+    var lv = level(p.server);
+    if (!lv) return '主城维度暂时加载不了';
+    recordPrev(p);
+    var from = prevOf(p);
+    goSpawn(p);
+    ensureSoon(p.server);
+    tel('to_hub', nameOf(p), from ? from.dim : '?');
+    return '欢迎来到主城';
+  }
+  // 回野外选目标：进城前的位置 > 床 > 世界出生点。
+  function backTarget(p) {
+    var prev = prevOf(p);
+    if (prev) return {kind: 'prev', dim: prev.dim, x: prev.x, y: prev.y, z: prev.z,
+      yaw: prev.yRot, pitch: prev.xRot};
+    var bp = p.getRespawnPosition();  // 1.21.1 直接给坐标，没设过床为 null
+    if (bp) {
+      return {kind: 'bed', dim: String(p.getRespawnDimension().location()),
+        x: bp.getX(), y: bp.getY(), z: bp.getZ(), yaw: p.getRespawnAngle(), pitch: 0};
+    }
+    var sp = p.server.overworld().getSharedSpawnPos();
+    return {kind: 'spawn', dim: 'minecraft:overworld',
+      x: sp.getX(), y: sp.getY(), z: sp.getZ(), yaw: 0, pitch: 0};
+  }
+  function findLevel(server, dim) {
+    var found = null;
+    server.getAllLevels().forEach(function (l) { if (String(l.dimension) === dim) found = l; });
+    return found;
+  }
+  function fromHub(p) {
+    if (!isHub(p)) return '你不在主城';
+    var t = backTarget(p), lv = findLevel(p.server, t.dim);
+    if (!lv) return t.dim + ' 暂时过不去';
+    teleport(p, lv, t.x + 0.5, t.y, t.z + 0.5, t.yaw, t.pitch);
+    tel('from_hub', nameOf(p), t.dim);
+    return t.kind === 'prev' ? '回到进城前的地方' : t.kind === 'bed' ? '回到你的重生点' : '回到世界出生点';
+  }
+  function catchVoid(p) {
+    try { goSpawn(p); tel('catch', nameOf(p)); }
+    catch (err) { console.warn('[主城] 接住失败 ' + err); }
+  }
+  // 返回 true 表示要取消；e.cancel() 靠抛 EventExit 退出处理器，只能由注册处的 try 外调用。
+  function onHurt(e) {
+    var p = e.getEntity();
+    if (String(p.serverLevel().dimension) !== HUB) return false;
+    if (!e.getSource().is(DamageTypes.FELL_OUT_OF_WORLD)) return false;
+    catchVoid(p);
+    return true;
+  }
+
+  function npcAt(lv, npc) {
+    var found = null;
+    lv.getAllEntities().forEach(function (en) {
+      if (found || !en.getTags().contains(TAG)) return;
+      var dx = en.getX() - npc.x, dy = en.getY() - npc.y, dz = en.getZ() - npc.z;
+      if (dx * dx + dy * dy + dz * dz < 24 * 24) found = en;
+    });
+    return found;
+  }
+  // 用原版 summon＋NBT 生成：Rhino 认不出 Entity.moveTo 5 参重载和 setYRot（场景 h2 23:04、23:24 实证），
+  // 走命令就不用猜反射签名。
+  function spawnNpc(lv, npc) {
+    var nbt = '{NoAI:1b,Invulnerable:1b,Silent:1b,PersistenceRequired:1b,CustomNameVisible:1b,' +
+      "CustomName:'" + JSON.stringify({text: String(npc.name)}) + "'" +
+      ',Tags:["' + TAG + '","' + PAGE_TAG + npc.page + '"],Rotation:[' + Number(npc.yaw || 0) + 'f,0f]}';
+    lv.server.runCommandSilent('execute in ' + HUB + ' run summon minecraft:villager ' +
+      (npc.x + 0.5) + ' ' + npc.y + ' ' + (npc.z + 0.5) + ' ' + nbt);
+    tel('npc_add', String(npc.name), npc.x + ',' + npc.y + ',' + npc.z);
+  }
+  // 每个 NPC 只生成一次（记在服务器数据里）：区块里的实体是另行异步读入的，只靠「附近找不到」判断会重复生成。
+  // 要重放某个 NPC，管理员删掉它后清 ld_hub_npc_<名字> 标记即可。
+  function ensureNpcs(server) {
+    var lv = level(server), added = 0, data = server.persistentData;
+    if (!lv) return 0;
+    cfg.npcs.forEach(function (npc) {
+      var key = 'ld_hub_npc_' + npc.name;
+      if (data.getBoolean(key)) return;
+      if (!lv.getChunkSource().hasChunk(npc.x >> 4, npc.z >> 4)) return;
+      if (!npcAt(lv, npc)) { spawnNpc(lv, npc); added++; }
+      data.putBoolean(key, true);
+    });
+    return added;
+  }
+  // 玩家进主城后分几档补位；其余靠区块加载事件，不逐 tick 轮询。
+  function ensureSoon(server) {
+    var now = Date.now();
+    if (now - lastEnsure < 4000) return;
+    lastEnsure = now;
+    [20, 100, 300].forEach(function (t) {
+      server.scheduleInTicks(t, function () {
+        try { ensureNpcs(server); } catch (err) { console.warn('[主城] NPC 补位失败 ' + err); }
+      });
+    });
+  }
+  function npcPage(target) {
+    var tags = target.getTags().toArray(), page = null;
+    for (var i = 0; i < tags.length; i++) {
+      var s = String(tags[i]);
+      if (s.indexOf(PAGE_TAG) === 0) page = s.substring(PAGE_TAG.length);
+    }
+    return page;
+  }
+  function npcInteract(p, target) {
+    if (!isHub(p)) return null;
+    var page = npcPage(target);
+    if (!page) return null;
+    try { LDGui.open(p, page); }
+    catch (err) { console.warn('[主城] NPC 打开菜单失败 ' + err); return null; }
+    tel('npc', nameOf(p), page);
+    return page;
+  }
+  // KubeJS ItemEvents.entityInteracted：返回 true 由 tryCancel 取消原交互（先开页、后取消）。
+  function onNpcClick(e) {
+    if (String(e.level.dimension) !== HUB) return false;
+    if (String(e.hand) !== 'MAIN_HAND') return false;
+    var t = e.target;
+    if (!t.getTags().contains(TAG)) return false;
+    npcInteract(e.player, t);
+    return true;
+  }
+  function onBreak(e) {
+    if (String(e.getLevel().dimension) !== HUB) return false;
+    var p = e.getEntity();
+    if (isAdmin(p)) return false;
+    tel('protect', nameOf(p), 'break');
+    return true;
+  }
+  function onPlace(e) {
+    if (String(e.getLevel().dimension) !== HUB) return false;
+    var en = e.getEntity();
+    if (!en || !en.isPlayer() || isAdmin(en)) return false;
+    tel('protect', nameOf(en), 'place');
+    return true;
+  }
+  // 只拦能倒出方块的桶（原版 BucketItem 家族，含水/岩浆/雪桶和生物桶）；奶桶可以照常喝。
+  // 右键方块和右键物品两条路都拦：真客户端对着方块倒桶时 useItemOn 返回 PASS，随后走 bucket.use()。
+  function onBucket(e) {
+    if (String(e.level.dimension) !== HUB) return false;
+    var p = e.player;
+    if (!p || isAdmin(p)) return false;
+    if (!(e.item.getItem() instanceof BucketItem)) return false;
+    tel('protect', nameOf(p), 'bucket');
+    return true;
+  }
+  function onBoom(e) {
+    var who = '?';
+    try { var ex = e.getExploder(); if (ex && ex.isPlayer()) who = nameOf(ex); } catch (err) {}
+    tel('protect', who, 'explosion');
+    return true;
+  }
+
+  return {cfg: cfg, telLog: telLog, level: level, isHub: isHub, isAdmin: isAdmin, isNew: isNew,
+    onLogin: onLogin, toHub: toHub, fromHub: fromHub, backTarget: backTarget, prevOf: prevOf,
+    catchVoid: catchVoid, ensureNpcs: ensureNpcs, npcPage: npcPage, npcInteract: npcInteract,
+    onHurt: onHurt, onBreak: onBreak, onPlace: onPlace, onBucket: onBucket, onBoom: onBoom,
+    onNpcClick: onNpcClick};
+})();
+// KubeJS 7 的 e.cancel() 靠抛 EventExit 退出处理器（EventHandlerContainer 捕获后转取消结果），
+// 所以取消判断放 try 里，e.cancel() 必须留在 try 外，否则被下面的 catch 吞掉、保护失效。
+function tryCancel(e, fn) {
+  var cancel = false;
+  try { cancel = fn(e); } catch (err) { console.warn('[主城] 事件处理失败 ' + err); }
+  if (cancel) e.cancel();
+}
+PlayerEvents.loggedIn(e => { try { LDHub.onLogin(e.player); } catch (err) { console.warn('[主城] 登录检查失败 ' + err); } });
+EntityEvents.beforeHurt('minecraft:player', e => tryCancel(e, LDHub.onHurt));
+BlockEvents.broken(e => tryCancel(e, LDHub.onBreak));
+BlockEvents.placed(e => tryCancel(e, LDHub.onPlace));
+LevelEvents.beforeExplosion('liandong:hub', e => tryCancel(e, LDHub.onBoom));
+BlockEvents.rightClicked(e => tryCancel(e, LDHub.onBucket));
+ItemEvents.rightClicked(e => tryCancel(e, LDHub.onBucket));
+ItemEvents.entityInteracted(e => tryCancel(e, LDHub.onNpcClick));

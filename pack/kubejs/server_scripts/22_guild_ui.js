@@ -34,7 +34,7 @@ var LDGui = (() => {
   };
   var ELEVATED = {crafting: true, stonecutter: true, anvil: true, smithing: true};
   var TITLES = {
-    main: '联动菜单', atlas: '图鉴', challenge: '挑战', social: '伙伴与领地', profile: '我的档案', skills: '技能', orders: '委托', shop: '系统商店 · 买', shop_sell: '系统商店 · 卖', catalyst: '首领催化物',
+    main: '联动菜单', atlas: '图鉴', challenge: '挑战', social: '伙伴与领地', next: '下一步', profile: '我的档案', skills: '技能', orders: '委托', shop: '系统商店 · 买', shop_sell: '系统商店 · 卖', catalyst: '首领催化物',
     travel: '传送', homes: '我的家', home_detail: '家与远行点', home_confirm: '确认覆盖', tools: '随身工具',
     players: '在线玩家', team: '队伍', claim: '领地',
     bosses: '首领录', gates: '讨伐门', books: '指南书', hints: '提示记录', calendar: '日历', top: '排行榜',
@@ -261,6 +261,65 @@ var LDGui = (() => {
         full: false, count: Number(best.count), next: Number(best.next), missing: missing, roleXp: roleXp, lines: lines};
     });
   }
+  function inventoryCount(p, id) {
+    var n = 0, inv = p.getInventory();
+    for (var i = 0; i < 36; i++) {
+      var s = inv.getItem(i);
+      if (!s.isEmpty() && String(s.id) === String(id)) n += Number(s.getCount());
+    }
+    return n;
+  }
+  // 背包能立刻办到的条目优先，其次才是该档的常驻目标，避免两条常驻条目长期占满。
+  function configSteps(p, lv) {
+    var rows = [];
+    (cfg.next_steps || []).forEach(function (r, i) {
+      if (lv < Number(r.min_level) || lv > Number(r.max_level)) return;
+      if (r.item && inventoryCount(p, r.item) < Number(r.count || 1)) return;
+      if (r.under && inventoryCount(p, r.item) >= Number(r.under)) return;
+      if (r.lack && inventoryCount(p, r.lack) > 0) return;
+      if (r.coins && coins(p) < Number(r.coins)) return;
+      rows.push({row: r, index: i, conditional: !!(r.item || r.lack || r.coins)});
+    });
+    rows.sort(function (a, b) {
+      if (a.conditional !== b.conditional) return a.conditional ? -1 : 1;
+      var pa = a.row.priority == null ? 50 : Number(a.row.priority);
+      var pb = b.row.priority == null ? 50 : Number(b.row.priority);
+      if (pa !== pb) return pa - pb;
+      return a.index - b.index;
+    });
+    return rows.map(function (x) {
+      return {id: x.row.id, title: x.row.text, icon: x.row.icon, page: x.row.page, lines: []};
+    });
+  }
+  var STEP_FALLBACK = [
+    {id: 'more_books', title: '去指南书挑一本先读', icon: 'minecraft:book', page: 'books', lines: []},
+    {id: 'more_skills', title: '技能页看怎么继续涨', icon: 'minecraft:iron_sword', page: 'skills', lines: []},
+    {id: 'more_top', title: '排行榜找个追赶目标', icon: 'minecraft:golden_helmet', page: 'top', lines: []}
+  ];
+  function collectionStep(p) {
+    try {
+      var rows = recommendations(p).filter(function (r) { return !r.full; });
+      rows.sort(function (a, b) { return Number(a.missing) - Number(b.missing); });
+      var pick = rows[0];
+      if (pick) return {id: 'collection:' + pick.id, title: pick.title, icon: pick.icon,
+        page: pick.page || 'collections', lines: pick.lines.slice(0, 4)};
+      return {id: 'collection_full', title: '收藏满档，去图鉴看典藏', icon: 'minecraft:nether_star',
+        page: 'atlas', lines: [gray('推荐收藏都已满档'), gray('点开图鉴看典藏和收藏点')]};
+    } catch (err) {
+      console.warn('[菜单] 下一步收藏 ' + err);
+      return {id: 'collection_unread', title: '去图鉴看看收藏进度', icon: 'minecraft:item_frame',
+        page: 'collections', lines: [gray('收藏数据暂时读不到')]};
+    }
+  }
+  function nextSteps(p) {
+    var lv = 1, out = [], rows = [];
+    try { lv = Number(LDLevel.level(p)); } catch (err) { console.warn('[菜单] 读取火候 ' + err); }
+    try { rows = configSteps(p, lv); } catch (err) { console.warn('[菜单] 下一步内容表 ' + err); }
+    rows.slice(0, 2).forEach(function (r) { out.push(r); });
+    out.push(collectionStep(p));
+    for (var i = 0; out.length < 3 && i < STEP_FALLBACK.length; i++) out.push(STEP_FALLBACK[i]);
+    return out.slice(0, 3);
+  }
   function footprints(p) {
     return '足迹 ' + cfg.dims.map(function (d) {
       return safe('足迹 ' + d.name, function () {
@@ -361,10 +420,11 @@ var LDGui = (() => {
   }
   function main(gui, st, p) {
     var r = rec(p), rows = skillsData(p), bosses = bossRows(p), ws = waystones(p), t = teamData(p);
-    nav(gui, st, p, 'profile', 4, 0, head(nameOf(p)), '我的档案', profileLines(p, rows).concat([yellow('点击看经验来源与三条下一步')]));
+    nav(gui, st, p, 'profile', 4, 0, head(nameOf(p)), '我的档案', profileLines(p, rows).concat([yellow('点击看经验来源与装备')]));
     put(gui, 0, 1, Item.of('minecraft:lime_stained_glass_pane'), gold('成长'), []);
-    var next = recommendations(p)[0];
-    nav(gui, st, p, 'profile', 2, 1, 'minecraft:compass', '下一步', [gray(next.title), gray('点开看三条')]);
+    var steps = safe('下一步', function () { return nextSteps(p); }, []);
+    nav(gui, st, p, 'next', 2, 1, 'minecraft:compass', '下一步',
+      [gray(steps.length ? steps[0].title : '点开看看最近能做什么'), gray('点开看三条')]);
     nav(gui, st, p, 'skills', 3, 1, 'minecraft:iron_sword', '技能', rows.map(function (r, i) {
       return gray(r ? r.name + ' Lv.' + r.level : LDSkills.cfg.cats[CAT_ORDER[i]].name + ' 暂时读不到');
     }));
@@ -454,6 +514,12 @@ var LDGui = (() => {
     var lines = owners.slice(0, 10).map(function (r, i) { return gray((i + 1) + '. ' + r.name + ' · ' + r.date); });
     put(gui, 4, 4, Item.of('minecraft:gold_ingot'), gold('首获榜 · 前十位'),
       lines.length ? lines : [gray('还没有人获得这件遗物')]);
+    put(gui, 7, 4, Item.of(LDEpoch.cfg.relic), gold('遗物怎么用'),
+      [gray('打完终极门三首领掉' + LDEpoch.cfg.name + '遗物'),
+       gray('打开背包的饰品栏，放进「纪元遗物」槽'),
+       gray('一次只生效一件：更脆，也更狠')]);
+    put(gui, 1, 3, Item.of('kubejs:resonant_mechanism'), gold('共鸣构件怎么用'),
+      [gray('不在上面四料里，别混在一起'), gray('拿去合 Mek 终极电路'), gray('攒够2块再动')]);
   }
   function profile(gui, st, p) {
     var rows = skillsData(p);
@@ -462,11 +528,6 @@ var LDGui = (() => {
     var reward = next ? Text.gray(Text.of('下档奖励 ' + next.level + ' 级：')).append(Text.gray(itemsText(next.items))) : gray('等级奖励已全部解锁');
     put(gui, 4, 1, head(nameOf(p)), gold(nameOf(p)), profileLines(p, rows).concat(LDLevel.parts(p).map(s =>
       gray(s.name + ' ' + s.got + (s.max === null ? '（每周最多150）' : '/' + s.max) + ' · ' + s.how)), [reward, gray(footprints(p))]));
-    var recommended = safe('三条下一步', function () { return recommendations(p); }, null);
-    if (recommended) recommended.forEach(function (r, i) {
-      nav(gui, st, p, r.page, 2 + i * 2, 2, r.icon, r.title, r.lines.map(gray));
-    });
-    else nav(gui, st, p, 'collections', 4, 2, 'minecraft:item_frame', '下一步暂时读不到', [gray('点击查看收藏现有进度')]);
     [['HEAD', '头盔'], ['CHEST', '胸甲'], ['LEGS', '护腿'], ['FEET', '靴子']].forEach(function (a, i) {
       safe('装备 ' + a[0], function () {
         var s = p.getItemBySlot(ES[a[0]]);
@@ -483,6 +544,19 @@ var LDGui = (() => {
     ws.forEach(function (s, i) { put(gui, 5 + i, 3, s, null, gearLines(p, s)); });
     put(gui, 4, 4, Item.of('minecraft:smithing_table'), gold('怎么强化'),
       [gray('主手拿装备、副手拿淬炼料'), gray('蹲下右键锻造台'), gray('材料和每次手续费见上方装备'), gray('失败可能掉级、扣耐久，不会碎')]);
+  }
+  function next(gui, st, p) {
+    var rows = safe('下一步', function () { return nextSteps(p); }, []);
+    console.info('[ldtel] next ' + nameOf(p) + ' ' + rows.map(function (r) { return r.id; }).join(','));
+    if (!rows.length) {
+      put(gui, 4, 2, Item.of('minecraft:compass'), gold('暂时没有推荐'), [gray('背包和等级还没给出建议')]);
+      return;
+    }
+    rows.slice(0, 3).forEach(function (r, i) {
+      var x = 2 + i * 2;
+      if (r.page) nav(gui, st, p, r.page, x, 2, r.icon, r.title, r.lines || []);
+      else put(gui, x, 2, Item.of(r.icon), gold(r.title), r.lines || []);
+    });
   }
   function skills(gui, st, p) {
     var rows = skillsData(p);
@@ -578,6 +652,20 @@ var LDGui = (() => {
     commandButton(gui, st, p, 4, 1, 'minecraft:grass_block', '出生点', 'spawn');
     commandButton(gui, st, p, 5, 1, 'minecraft:ender_pearl', '回到上一个位置', 'back', [gray('死亡或传送后，可以从这里回去')]);
     commandButton(gui, st, p, 6, 1, 'minecraft:compass', '随机远行', 'rtp');
+    // 主城格：城里给「回野外」，城外给「回主城」；动作在 LDHub，这里只转调。
+    safe('主城格', function () {
+      var inHub = String(p.serverLevel().dimension) === 'liandong:hub';
+      put(gui, 7, 1, Item.of(inHub ? 'minecraft:oak_door' : 'minecraft:lodestone'), gold(inHub ? '回野外' : '回主城'),
+        inHub ? [gray('回到进城前的位置'), gray('没有记录就回床或世界出生点'), yellow('点击执行')] :
+          [gray('去云上的主城：出生点、商店、委托、讨伐门'), gray('回程用主城里的回野外'), yellow('点击执行')],
+        function () {
+          var ok = true, msg;
+          try { close(p); msg = String(inHub ? LDHub.fromHub(p) : LDHub.toHub(p)); }
+          catch (err) { ok = false; msg = String(err && err.message ? err.message : err); console.warn('[菜单] 回主城 ' + msg); }
+          setLast(p, ok, msg);
+          safe('主城提示', function () { p.setStatusMessage(ok ? green(msg) : red(msg)); });
+        });
+    });
     var ws = waystones(p);
     if (!ws || !ws.length) {
       put(gui, 4, 3, Item.of('minecraft:paper'), gold(ws ? '还没有点亮的传送石碑' : '暂时读不到'),
@@ -791,6 +879,19 @@ var LDGui = (() => {
     nav(gui, st, p, 'gates', 7, 5, cfg.gates.length ? Item.of('gateways:gate_pearl[gateways:gateway="' + cfg.gates[0] + '"]') : Item.of('gateways:gate_pearl'),
       '讨伐门', [gray('拿门珍珠对空地右键，打完几波拿装备')]);
   }
+  // 讨伐令兑换直接读配方文件，避免菜单文案和配方各写一份。
+  var TOKEN_RECIPES = ['bone', 'rot', 'void'];
+  function tokenRows() {
+    var rows = [];
+    TOKEN_RECIPES.forEach(function (name) {
+      try {
+        var recipe = JSON.parse(String(JsonIO.readString('kubejs/data/liandong/recipe/token/' + name + '.json')));
+        rows.push({id: recipe.ingredients[0].item, result: recipe.result.id,
+          count: Number(recipe.result.count || 1), need: recipe.ingredients.length});
+      } catch (err) { console.warn('[菜单] 讨伐令兑换 ' + err); }
+    });
+    return rows;
+  }
   function gates(gui, st, p) {
     cfg.gates.forEach(function (id, i) {
       safe('讨伐门 ' + id, function () {
@@ -805,6 +906,18 @@ var LDGui = (() => {
           [gray('钥匙：')].concat(materials, [gray('在工作台做'), gray('拿门珍珠对空地上的方块右键开启讨伐')], hints));
       });
     });
+    var tokens = tokenRows();
+    if (tokens.length) {
+      put(gui, 1, 3, Item.of('minecraft:paper'), gold('讨伐令兑换'),
+        [gray('初阶门打完掉的令'), gray('4块放工作台一起合'), gray('不用摆形状')]);
+      tokens.forEach(function (r, i) {
+        put(gui, 2 + i, 3, Item.of(r.id), null, [
+          Text.gray(Text.of('').append(itemName(r.result)).append(Text.of(' ×' + r.count))),
+          Text.gray(Text.of('工作台：').append(itemName(r.id)).append(Text.of(' ×' + r.need + ' 合一件'))),
+          gray('背包里有 ' + inventoryCount(p, r.id) + ' 块')
+        ]);
+      });
+    }
   }
   function books(gui, st, p) {
     cfg.books.forEach(function (b, i) {
@@ -1045,7 +1158,7 @@ var LDGui = (() => {
     put(gui, 4, 3, Item.of('kubejs:tinder'), gold('背包火种：' + LDHearth.tinder(p)),
       [gray('只统计主背包与快捷栏'), gray('每次点击只投一级；五个方向自由投入')]);
   }
-  var PAGES = {main: main, atlas: atlas, challenge: challenge, social: social, epoch: epoch, hearth: hearth, profile: profile, skills: skills, orders: orders, shop: shop, shop_sell: shopSell, catalyst: catalyst, travel: travel,
+  var PAGES = {main: main, atlas: atlas, challenge: challenge, social: social, next: next, epoch: epoch, hearth: hearth, profile: profile, skills: skills, orders: orders, shop: shop, shop_sell: shopSell, catalyst: catalyst, travel: travel,
     tools: tools, homes: homes, home_detail: homeDetail, home_confirm: homeConfirm,
     players: players, team: team, claim: claim, bosses: bosses, gates: gates, books: books, hints: hints, calendar: calendar, top: top,
     collections: collections, col_mining: (g, s, p) => collection(g, s, p, 'mining'),
@@ -1145,7 +1258,7 @@ var LDGui = (() => {
     else p.give(menu);
   }
   return {open: open, render: render, giveMenu: giveMenu, isMenu: isMenu, commands: commands, commandSource: commandSource,
-    levelData: levelData, recommendations: recommendations, homeData: homeData, validHomeName: validHomeName,
+    levelData: levelData, recommendations: recommendations, nextSteps: nextSteps, homeData: homeData, validHomeName: validHomeName,
     prepareHomeSave: prepareHomeSave, saveHome: saveHome};
 })();
 

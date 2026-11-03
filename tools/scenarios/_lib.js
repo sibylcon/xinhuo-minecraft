@@ -1,7 +1,7 @@
 // 场景公用夹具：scenario.py 每次自动复制成 server_scripts/98_scenario_lib.js，场景里直接用 LDTest。
 // 代码原样取自 k4 会话 D（k4-1029-0954 29/29），自测 tools/scenarios/lib.js（lib-1029-1004 6/6）。新坑先改这里，不在各场景各写一套。
-//   LDTest.player(server, name)  原生 ServerPlayer＋借 FakePlayer 空连接：技能经验、真实挖掘、属性、NBT 存读。
-//                                 不收聊天、不能开界面/发网络包、不能死亡重生。
+//   LDTest.player(server, name[, profile, level])  原生 ServerPlayer＋借 FakePlayer 空连接：技能经验、真实挖掘、属性、NBT 存读。
+//                                 不收聊天、不能发网络包、不能死亡重生、不能跨维度传送（要在别的维度就传 level）。
 //   LDTest.online(server)         原版 GameTest 工厂的完整内存连接玩家（名字固定 test-mock-player，已在玩家列表）：
 //                                 原生死亡/重生。execute as 它开模组界面不生效（lib-1029-1003），界面类按钮只核命令解析。
 //                                 isCreative() 恒为 true，setGameMode 改不了；被测逻辑有创造放行时要先关放行（G1 验收）。
@@ -14,8 +14,9 @@ var LDTest = (() => {
   var CI = Java.loadClass('net.minecraft.server.level.ClientInformation');
   var onlines = [], channels = [];
 
-  function player(server, name, profile) {
-    var world = server.overworld();
+  // level 可选：直接生在该维度（不入维度、不 tick）。无连接玩家跨维度 teleportTo 会让模组发包空指针（h2-1103-2319）。
+  function player(server, name, profile, level) {
+    var world = level || server.overworld();
     var conn = FP.get(world, new GP(UUID.randomUUID(), 'LDTestConnection'));
     var p = new SP(server, world, profile || new GP(UUID.randomUUID(), name), CI.createDefault());
     p.connection = conn.connection;

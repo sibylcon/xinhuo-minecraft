@@ -1087,6 +1087,39 @@ class Check:
         if len(lines) != 1 or 'liandong:hub' not in lines[0]:
             self.fail('主城维度', 'ftbessentials.snbt 的 rtp dimension_blacklist 须含 liandong:hub')
 
+    def hub_script(self):
+        path = self.pack / 'kubejs/config/liandong_hub.json'
+        cfg = read(path)
+        ui = (self.pack / 'kubejs/server_scripts/22_guild_ui.js').read_text(encoding='utf-8')
+        m = re.search(r'var TITLES = \{(.*?)\};', ui, re.S)
+        if not m:
+            self.fail(path, '22_guild_ui.js 里找不到 TITLES，菜单页 ID 无法核对'); return
+        pages = set(re.findall(r"([a-z_0-9]+):\s*'", m.group(1)))
+        spawn = cfg.get('spawn') or {}
+        if not all(isinstance(spawn.get(k), int) for k in ('x', 'y', 'z')):
+            self.fail(path, 'spawn 须有整数 x/y/z'); return
+        if not -64 <= spawn['y'] <= 320 or abs(spawn['x']) > 512 or abs(spawn['z']) > 512:
+            self.fail(path, 'spawn 坐标超出主城范围')
+        npcs = cfg.get('npcs')
+        if not isinstance(npcs, list) or not npcs:
+            self.fail(path, 'npcs 须是非空数组'); return
+        seen = set()
+        for npc in npcs:
+            name = npc.get('name') if isinstance(npc, dict) else None
+            if not isinstance(name, str) or not name:
+                self.fail(path, 'NPC 缺名字'); continue
+            if name in seen:
+                self.fail(path, f'NPC 名字重复：{name}')
+            seen.add(name)
+            for key in ('page', 'x', 'y', 'z'):
+                if key not in npc:
+                    self.fail(path, f'NPC {name} 缺 {key}')
+            if npc.get('page') not in pages:
+                self.fail(path, f"NPC {name} 的 page 不在菜单 TITLES 里：{npc.get('page')}")
+            if all(isinstance(npc.get(k), int) for k in ('x', 'y', 'z')):
+                if not -64 <= npc['y'] <= 320 or abs(npc['x']) > 512 or abs(npc['z']) > 512:
+                    self.fail(path, f'NPC {name} 坐标超出主城范围')
+
     def menu(self):
         path = self.pack / 'kubejs/config/liandong_menu.json'
         config = read(path)
@@ -1140,8 +1173,64 @@ class Check:
         for row in log:
             if not row.get('title') or not row.get('lines') or not re.fullmatch(r'\d\d-\d\d', row.get('date', '')):
                 self.fail(path, '更新记录须有标题、内容和 MM-DD 日期：' + str(row.get('version')))
+        steps = config.get('next_steps', [])
+        ui = (self.pack / 'kubejs/server_scripts/22_guild_ui.js').read_text(encoding='utf-8')
+        block = ui.split('var PAGES = {', 1)[1].split('};', 1)[0] if 'var PAGES = {' in ui else ''
+        pages = set(re.findall(r'([A-Za-z_]\w*)\s*:', block))
+        if not pages:
+            self.fail('菜单页面表', '22_guild_ui.js 中找不到 PAGES')
+        if not isinstance(steps, list):
+            self.fail(path, '下一步内容表 next_steps 须是数组')
+            steps = []
+        if not steps:
+            self.fail(path, '下一步内容表 next_steps 不能为空')
+        seen = set()
+        for row in steps:
+            if not isinstance(row, dict):
+                self.fail(path, '下一步条目须是对象'); continue
+            ident = row.get('id')
+            if not isinstance(ident, str) or not ident:
+                self.fail(path, '下一步条目缺 id'); continue
+            if ident in seen:
+                self.fail(path, '下一步 id 重复：' + ident)
+            seen.add(ident)
+            lo, hi = row.get('min_level'), row.get('max_level')
+            if type(lo) is not int or type(hi) is not int or lo > hi:
+                self.fail(path, '下一步等级范围无效：' + ident)
+            text = row.get('text')
+            if not isinstance(text, str) or not text or len(text) > 24:
+                self.fail(path, '下一步文字须为 1–24 字：' + ident)
+            page = row.get('page')
+            if not isinstance(page, str) or page not in pages:
+                self.fail(path, '下一步条目必须给出可点页面且页在 PAGES：' + ident)
+            priority = row.get('priority')
+            if priority is not None and (type(priority) is not int or priority < 0 or priority > 99):
+                self.fail(path, '下一步优先级须为 0–99 的整数：' + ident)
+            self.ref('items', row.get('icon'), path)
+            if row.get('item') is not None:
+                self.ref('items', row.get('item'), path)
+                if type(row.get('count')) is not int or row.get('count') <= 0:
+                    self.fail(path, '下一步物品数量须为正整数：' + ident)
+            if row.get('lack') is not None:
+                self.ref('items', row.get('lack'), path)
+            for key in ('coins', 'under'):
+                if row.get(key) is not None and (type(row.get(key)) is not int or row.get(key) <= 0):
+                    self.fail(path, f'下一步 {key} 须为正整数：' + ident)
+            if row.get('under') is not None and row.get('item') is None:
+                self.fail(path, '下一步 under 须配 item：' + ident)
+        stages = read(self.pack / 'kubejs/config/liandong_level.json').get('stages', [])
+        for lv in stages[:6]:
+            hits = [r for r in steps if isinstance(r, dict)
+                    and type(r.get('min_level')) is int and type(r.get('max_level')) is int
+                    and r['min_level'] <= lv <= r['max_level']]
+            if len(hits) < 3:
+                self.fail(path, f'下一步 {lv} 级档只有 {len(hits)} 条（至少 3 条）')
+            # 背包为空时也要凑得出两条，第三条由收藏推荐补位。
+            plain = [r for r in hits if not r.get('item') and not r.get('lack') and not r.get('coins')]
+            if len(plain) < 2:
+                self.fail(path, f'下一步 {lv} 级档背包为空时只有 {len(plain)} 条常驻建议（至少 2 条）')
         self.menu_summary = {'首领': len(config['bosses']), '讨伐门': len(gates), '维度足迹': len(config['dims']),
-                             '指南书': len(config['books']), '固定图标': len(self.MENU_ICONS)}
+                             '指南书': len(config['books']), '固定图标': len(self.MENU_ICONS), '下一步': len(steps)}
 
     def hints(self):
         path = self.pack / 'kubejs/config/liandong_hints.json'
@@ -1248,7 +1337,7 @@ class Check:
             self.fail('注册表', 'pack 清单有、test-server/mods 缺的 jar（先补 jar 再跑）：' + '、'.join(missing))
         for fn in (self.references, self.advances, self.language, self.gates, self.switches,
                    self.skills, self.collections, self.level, self.economy_flow, self.gateways,
-                   self.hub_dimension, self.menu, self.hints, self.economy,
+                   self.hub_dimension, self.hub_script, self.menu, self.hints, self.economy,
                    self.balance): fn()
         return {'通过': not self.errors, '引用数': len(self.checked), '材料锁': self.locks,
                 '语言检查': self.language_summary,
