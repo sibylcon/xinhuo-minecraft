@@ -225,6 +225,7 @@ var LDLevel = (() => {
     board.getOrCreatePlayerScore(Holder.forNameOnly(name), obj).set(lv);
     apply(p); reward(p, lv); refreshConveniences(p);
     if (old !== null && lv > old) {
+      if (typeof LDHints !== 'undefined') LDHints.onLevel(p, old, lv);
       server.scheduleInTicks(1, () => {
         p.setStatusMessage(Text.gold('火候 ' + old + ' → ' + lv));
         server.runCommandSilent('playsound minecraft:ui.toast.challenge_complete player ' + name + ' ' + p.x + ' ' + p.y + ' ' + p.z + ' 0.8 1');
