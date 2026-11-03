@@ -1,5 +1,5 @@
 # H2b 主城看板与拍卖师
-状态：🔄 实现已写，静态自检通过，运行验收待调度器；h2 旧断言需总监处理 ｜ 档位：合并验收（进 1.0.16 批，K19 开头复核）｜ 主程 ｜ 依赖：H2
+状态：🔄 实现已写，静态自检通过，运行验收待调度器 ｜ 档位：合并验收（进 1.0.16 批，K19 开头复核）｜ 主程 ｜ 依赖：H2
 
 ## 目标（玩家 30 分钟内能感到什么）
 走到中央塔岛就能抬头看到全服谁等级最高、谁先拿到纪元遗物；东岛除了系统商店，旁边还有拍卖师，右键直接进玩家市场。规划 `docs/改造/09-驿站主城规划.md` 第 4 节「中央塔岛」「东岛」两行。
@@ -38,7 +38,7 @@
 ★datacheck 0；★`python3 tools/scripts/scenario.py h2b --dim ops/hub/lihuajing3/dimension-1.21.1` 全过；★h2 全过；★`grep -n "EVENT_BUS\|ChunkEvent" pack/kubejs` 为空。
 
 ## 边界
-只改：`50_hub.js`、`liandong_hub.json`、`22_guild_ui.js`（导出一行）、`27_level.js`（一行）、`tools/scenarios/h2b.js`、本卡。不裸挂 NeoForge 总线（踩坑 11-03 H2），不每 tick 跑脚本。
+只改：`50_hub.js`、`liandong_hub.json`、`22_guild_ui.js`（导出一行）、`27_level.js`（一行）、`tools/scenarios/h2b.js`、本卡。11-03 总监补充授权 `tools/scenarios/h2.js` 按 page/command 分流，其余断言不改；`tools/reports/ai/H2b/结果.md` 可写。不裸挂 NeoForge 总线（踩坑 11-03 H2），不每 tick 跑脚本。
 
 ## 断点核实
 `grep -n "noteLevel\|refreshBoard\|ld_hub_cmd_" pack/kubejs/server_scripts/50_hub.js`；`ls -t tools/reports/scenario/h2b-*.json | head -1`。
@@ -51,6 +51,12 @@
 - 步骤 4 已新写 `tools/scenarios/h2b.js`，阶段 `enter,wait:8,check`。两个等级夹具直接生在主城，用 `setPos` 定位，每条阶段命令结束前移除；临时隔离并最终恢复原等级榜。断言覆盖等级 12/30 留档、排序、纪元文案、拍卖师唯一性/站点/标签/命令遥测、商人与拍卖师共存、看板实体文字及重复刷新。若初次区块未就绪，40 tick 后补位和刷新。备选站点按卡顺序写入场景 notes，实际地形未验证，暂保留首选点。
 - 静态自检（已运行）：四个改动 JS 文件均通过 `node --check`；Python 解析配置并逐字段断言六个 NPC、拍卖师坐标/命令、看板配置及每级经验 100；`git diff --check` 通过；`rg -n 'EVENT_BUS|ChunkEvent' pack/kubejs` 无匹配。用现有 KubeJS jar 的 `javap` 确认 `MinecraftEnvironmentKJS` 提供两参 `scheduleRepeatingInTicks(TickDuration, Callback)`。这些仅为「静」证据，不代表 Rhino 或服务端运行通过。
 - 步骤 4–5 的运行验收未运行：遵照本次任务约束，未运行 datacheck、h2b/h2 场景，未起测试服或连线上。由调度器执行任务指定三条命令；拍卖师站点、市场命令实际执行、实体文字、原 H2 回归均未验证。
-- **需总监（范围外夹具不兼容）**：只读核对 `tools/scenarios/h2.js`，第 38 行把 `cfg.npcs.length` 写死为 5；第 144–152 行的在位检查及第 169–180 行的交互检查均遍历全部 NPC 并假定 `n.page` 存在。H2b 按卡新增第六个、只有 `command` 的拍卖师，必然与这些旧断言冲突。该文件不在允许写入范围，未修改，也未给拍卖师伪造 page 标签。请总监调整 H2 夹具为按 `page`/`command` 分流并允许六个 NPC，或另开授权修复卡；不能把旧夹具冲突当作生产回归。上述调整只是静态建议，**未运行**。
+- **上一轮范围问题（本轮已按补充授权处理）**：`tools/scenarios/h2.js` 原先把 NPC 数写死为 5，并假定每个 NPC 都有 `page`。上一轮未越界修改；总监本轮已授权修复，处理见下一条记录。
+
+### 11-03 23:47 Codex（H2b-2 续做）
+- 保留并核对 `ai/H2b-1` 已有步骤 1–4 实现：拍卖师走 `LDGui.run`，登录/升级登记 `noteLevel`，看板用 `scheduleRepeatingInTicks` 定时刷新，`h2b.js` 的无连接夹具直接在主城维度创建并 `setPos`，每阶段结束移除。没有改动这些已有源文件。
+- 按总监补充修改 `tools/scenarios/h2.js`：NPC 数改为 6；仅配置有 `page` 的 NPC 参与原在位/属性、站点和菜单交互检查；配置有 `command` 的 NPC 检查功能标签唯一存在，并对照 `LDGui.commands(pNpc).own` 核 `market → lcterminal`，用玩家命令源解析且确认没有未消费输入和解析异常，不执行开屏命令。原有保护、传送、真事件和遥测等断言均保留。
+- 已运行静态自检：`node --check` 检查 `50_hub.js`、`22_guild_ui.js`、`27_level.js`、`h2b.js`、`h2.js` 全通过；Python 解析并逐字段核配置（6 个 NPC，其中 5 个 page、1 个 market command；拍卖师首选坐标；看板 6000 tick、前 5 名）；`git -c core.fsmonitor=false diff --check` 通过；`rg -n 'EVENT_BUS|ChunkEvent' pack/kubejs` 无匹配，主城脚本和 h2b 场景无 `ServerEvents.tick`。
+- 结论：实现完成，证据达到「静」。遵照执行约束，datacheck、h2b/h2 场景均未运行，交调度器执行指定 verify；站点地形、Rhino 命令解析、实体文本与全链路回归仍为「未验证」。若首选站点不合格，按 h2b notes 的候选点顺序选首个合格点后写回配置。本轮未连接服务器、未起测试服、未提交、未更新 STATUS 或任务板。
 
 ## 验收记录
