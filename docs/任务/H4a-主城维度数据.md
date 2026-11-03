@@ -1,5 +1,5 @@
 # H4a 主城维度数据：`liandong:hub` 虚空维度
-状态：⬜ 11-03 Claude 写卡 ｜ 档位：合并验收（进 1.0.17 批，K20 开头复核）｜ 调度器数据 ｜ 依赖：无
+状态：☑ 11-03 Claude代复核 ｜ 原：⬜ 11-03 Claude 写卡 ｜ 档位：合并验收（进 1.0.17 批，K20 开头复核）｜ 调度器数据 ｜ 依赖：无
 
 ## 目标（玩家 30 分钟内能感到什么）
 本卡本身玩家看不到：只建一个空的虚空维度，给 H4b 把《璃花镜3》仙岛城搬进去。做完后这个维度永远正午、不下雨、不刷任何生物、没有地形。规划见 `docs/改造/09-驿站主城规划.md` 第 3 节。
@@ -59,3 +59,14 @@
 - `ls pack/kubejs/data/liandong/{dimension,dimension_type,worldgen/biome}/hub.json` 三个都在 = 步骤 1–3 已做；`grep -n 'liandong:hub' pack/config/ftbessentials.snbt` = 步骤 4；`grep -n hub_dimension tools/scripts/datacheck.py` = 步骤 5。
 
 ## 记录
+
+### 执行（11-03 17:19，z-ai/glm-5.3-flash，分支 ai/H4a-1）
+按卡写好三个 json、rtp 黑名单、`hub_dimension()`；把 snbt 键匹配收紧为行首正则（注释里也有 `dimension_blacklist` 子串）。详见 `tools/reports/ai/H4a/第1轮/结果.md`。
+
+### 复核与收下（11-03 17:55，Claude 代复核）
+Codex 全账号额度到 11-07，复核链（terra→sol→luna）全停，由 Claude 代复核：
+1. ✅ 三个 json 与卡步骤 1–3 一致（逐字段比对）。
+2. ✅ 主线应用补丁后 `datacheck.py`：通过、问题 0 项；内存负例（群系 spawners 填一只僵尸）报「主城群系不得刷任何生物」，正例 0 项。
+3. ✅ snbt 只有一行 `dimension_blacklist: ["minecraft:the_end", "liandong:hub"]`。
+4. 维度实际加载交 H4b 场景。
+补丁用 `git diff main...ai/H4a-1 | git apply` 取回主线（主线这几处在分叉后未改）。档位合并验收：☑，K20 开头统一复核。

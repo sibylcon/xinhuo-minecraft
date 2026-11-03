@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """服务端场景测试：一条命令起测试服、跑 tools/scenarios/<名>.js、收结果、停服、还原。
 
-用法：python3 tools/scripts/scenario.py t1 [--world t1-new-20261027] [--datapack DIR]
+用法：python3 tools/scripts/scenario.py t1 [--world t1-new-20261027] [--datapack DIR] [--dim DIR --keep-dim OUT]
+- --dim 把一个维度文件夹放进临时世界的 dimensions/liandong/hub/；--keep-dim 停服后把它拷出到 ops/hub/ 下（H4b 交升级好的主城）。
 - 世界每次从 --world 复制一份到 test-server/scenario-tmp，跑完删掉，原档不动。
 - server.properties 临时改成离线、spawn-protection=0（与线上 ops 模板一致），结束必还原。
 - 先把 pack/kubejs 的 server_scripts / startup_scripts / config / data / assets 精确同步到测试服，结束还原，测的就是 pack 源。
@@ -34,6 +35,7 @@ PROBE = SCRIPTS / '99_scenario.js'
 LIB = ROOT / 'tools/scenarios/_lib.js'  # 公用夹具 LDTest，见文件头
 RESULT = SERVER / 'kubejs/exported/scenario.json'
 OUT = ROOT / 'tools/reports/scenario'
+HUB_DIM = Path('dimensions/liandong/hub')
 OVERRIDES = {'level-name': TMP_WORLD, 'online-mode': 'false', 'spawn-protection': '0'}
 
 
@@ -84,7 +86,15 @@ def main():
     ap.add_argument('--world', default='t1-new-20261027')
     ap.add_argument('--keep-world', help='停服后留一份场景世界供文字端测；目标必须不存在')
     ap.add_argument('--datapack', type=Path, help='开服前复制到临时世界的数据包目录')
+    ap.add_argument('--dim', type=Path, help='开服前复制到临时世界 dimensions/liandong/hub/ 的维度文件夹')
+    ap.add_argument('--keep-dim', type=Path, help='停服后把临时世界的主城维度拷到这里（只许在 ops/hub/ 下）')
     args = ap.parse_args()
+    dim = args.dim.resolve() if args.dim else None
+    if dim and not (dim / 'region').is_dir():
+        ap.error('--dim 必须是含 region/ 的维度文件夹')
+    keep_dim = args.keep_dim.resolve() if args.keep_dim else None
+    if keep_dim and (ROOT / 'ops/hub') not in keep_dim.parents:
+        ap.error('--keep-dim 只允许在 ops/hub/ 下')
     datapack = args.datapack.resolve() if args.datapack else None
     if datapack and (not datapack.is_dir() or not (datapack / 'pack.mcmeta').is_file()):
         ap.error('--datapack 必须是含 pack.mcmeta 的数据包目录')
@@ -108,7 +118,7 @@ def main():
     stamp = datetime.datetime.now().strftime('%m%d-%H%M')
     seed_trial.OUT = OUT
     original = PROPS.read_bytes()
-    results, tps, console, boot = {}, None, None, None
+    results, tps, hub_tps, console, boot = {}, None, None, None, None
     backup = tempfile.TemporaryDirectory(prefix='ld-scenario-')
     for sub in SYNC_DIRS:
         shutil.copytree(SERVER / 'kubejs' / sub, Path(backup.name) / sub)
@@ -123,6 +133,8 @@ def main():
             elif target.exists() or target.is_symlink():
                 target.unlink()
             shutil.copytree(datapack, target)
+        if dim:
+            shutil.copytree(dim, SERVER / TMP_WORLD / HUB_DIM)
         PROPS.write_text(patch_props(original.decode()))
         shutil.copy2(scen, PROBE)
         if LIB.exists():
@@ -134,6 +146,11 @@ def main():
             expected = {mob['id']: model.mob_config(mob)[0] for mob in model.mobs['boss']}
             (SERVER / 'kubejs/exported').mkdir(exist_ok=True)
             (SERVER / 'kubejs/exported/k1-expected.json').write_text(json.dumps(expected))
+        if args.name == 'H4b':
+            if not dim or not (dim.parent / 'samples.json').is_file():
+                sys.exit('H4b 要 --dim，且其同级有 samples.json（hub_import.py 生成）')
+            (SERVER / 'kubejs/exported').mkdir(exist_ok=True)
+            shutil.copy2(dim.parent / 'samples.json', SERVER / 'kubejs/exported/h4b-samples.json')
         RESULT.unlink(missing_ok=True)
         t0 = time.monotonic()
         console = seed_trial.Console(stamp, log_prefix=args.name)
@@ -160,6 +177,8 @@ def main():
         out = console.command('neoforge tps', timeout=60)
         m = re.search(r'Overall: ([\d.]+) TPS', out)
         tps = float(m.group(1)) if m else None
+        m = re.search(r'liandong:hub.*?([\d.]+) TPS', out)
+        hub_tps = float(m.group(1)) if m else None
     finally:
         if console:
             try:
@@ -172,6 +191,9 @@ def main():
             shutil.rmtree(dst, ignore_errors=True)
             shutil.copytree(Path(backup.name) / sub, dst)
         backup.cleanup()
+        if keep_dim and (SERVER / TMP_WORLD / HUB_DIM).is_dir():
+            shutil.rmtree(keep_dim, ignore_errors=True)
+            shutil.copytree(SERVER / TMP_WORLD / HUB_DIM, keep_dim)
         if kept_world and (SERVER / TMP_WORLD).exists():
             shutil.copytree(SERVER / TMP_WORLD, kept_world, ignore=shutil.ignore_patterns('session.lock'))
         shutil.rmtree(SERVER / TMP_WORLD, ignore_errors=True)
@@ -185,6 +207,15 @@ def main():
         results['主城函数日志'] = {
             'checks': {'hub函数无加载或执行报错': not hits},
             'notes': {'命中日志': hits[:10]}, 'error': ''}
+    if args.name == 'H4b':
+        lines = re.sub(r'\x1b\[[0-9;]*[A-Za-z]', '', log).splitlines()
+        hits = [line for line in lines if ('liandong:hub' in line or 'DataFixer' in line or 'liandong/hub' in line)
+                and '/ERROR]' in line]
+        results['主城日志'] = {
+            'checks': {'Chunky载完主城': any('Task finished for liandong:hub' in line for line in lines),
+                       '主城无升级报错': not hits,
+                       '主城TPS至少19.5': hub_tps is not None and hub_tps >= 19.5},
+            'notes': {'主城TPS': hub_tps, **({'命中日志': hits[:10]} if hits else {})}, 'error': ''}
     if args.name == 'k1':
         lines = re.sub(r'\x1b\[[0-9;]*[A-Za-z]', '', log).splitlines()
         patterns = {
@@ -201,6 +232,7 @@ def main():
     report = {'scenario': args.name, 'world': args.world, 'time': stamp, 'boot_seconds': boot,
               'kept_world': str(kept_world) if kept_world else None,
               'datapack': str(datapack) if datapack else None,
+              'dim': str(dim) if dim else None, 'kept_dim': str(keep_dim) if keep_dim else None,
               'synced_from_pack': synced, 'phases': results, 'overworld_tps': tps, 'error_signatures': sigs}
     (OUT / f'{args.name}-{stamp}.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
 
