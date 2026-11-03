@@ -291,7 +291,7 @@ def worker_prompt(t, feedback, resumed=False):
 {brief}{fix}
 
 硬规则：
-- 用中文。只能改这些路径：{', '.join(t.get('write', [])) or '（不改项目文件）'}。
+- 用中文。只能改这些路径：{', '.join(t.get('write', [])) or '（不改项目文件）'}；另外 tools/reports/ai/{t['id']}/结果.md 永远允许写，不算越界。
 - 不跑 git 提交，不连服务器，不起测试服，不运行 packwiz update --all，不重跑一次性生成器。
 - 不确定的写「未验证」，不编造。任务外的问题只记录，不顺手改。
 - 不更新 STATUS.md 和任务板，调度器和总监负责。{extra}

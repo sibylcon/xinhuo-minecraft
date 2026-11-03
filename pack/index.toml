@@ -590,7 +590,7 @@ hash = "8e22508ad5f57b4ccf3b550724ba9c3a0b27a5b21228d69214d060ece7c1097f"
 
 [[files]]
 file = "kubejs/config/liandong_menu.json"
-hash = "6b201ff393b647b4ce09384588a9e8d793c6f5b6b8b1d99105a2bdc8334ec4aa"
+hash = "ee3cb627a0b65ab21c80a0aff0368d0dec18700101a7790c4e609913842b639c"
 
 [[files]]
 file = "kubejs/config/liandong_museum.json"
@@ -1886,15 +1886,15 @@ hash = "dc99e0153c5603d07c61529a328a7f3cd3e308e8b5a50a966f4a5e965d2447a5"
 
 [[files]]
 file = "kubejs/data/liandong/loot_table/tier/tier_1.json"
-hash = "2d19dc7323a4ffc5a3b0cf721f702f5d106700b52d5a11708b9b3f6b91136530"
+hash = "88d0660617149e17f70ac7420f7d1b48454102d5a4ccfe6db958a0f15e54f624"
 
 [[files]]
 file = "kubejs/data/liandong/loot_table/tier/tier_2.json"
-hash = "ffdae3bd401237b6c31d5fcdead93bcf484f09d6baa6c895b824a9c94dae001e"
+hash = "626d4fdf31e852020352113ba28692234c68bed7070c590f66a98c55e18f5600"
 
 [[files]]
 file = "kubejs/data/liandong/loot_table/tier/tier_3.json"
-hash = "0d2e06c95978534ab053970c6ca5351c9d8b722c3efcd5419a39ec06b33e9eca"
+hash = "91e75ab83e786068308e2364e467363f2800b91d4a55f9ef54b019697a010fa9"
 
 [[files]]
 file = "kubejs/data/liandong/loot_table/tier/tier_4.json"
@@ -2287,6 +2287,14 @@ hash = "1ddd8157cb1f20692d34916cf04c24fafb323cf0006ef33dc1ba391801a7103b"
 [[files]]
 file = "kubejs/data/neoforge/loot_modifiers/global_loot_modifiers.json"
 hash = "162c6cba8a4127b9a4ceb3c156bdbdb1440e8086962feb7953e67cace9b5dd9d"
+
+[[files]]
+file = "kubejs/data/nova_structures/loot_table/chests/end_lighthouse/vault_lighthouse.json"
+hash = "7eea350f8f2049857de778c734d594b4f0e2ce2fdfa725bc18ae694281db086b"
+
+[[files]]
+file = "kubejs/data/nova_structures/loot_table/chests/piglin_outstation/vault_piglin_outstation.json"
+hash = "6a1dfd9fc43d4ba51567fe04a6b24356b94d98ba61f00ba606f12bf825516cc2"
 
 [[files]]
 file = "kubejs/data/nova_structures/loot_table/special_items/curse_linger.json"
