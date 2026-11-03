@@ -37,7 +37,7 @@ var LDGui = (() => {
     main: '联动菜单', atlas: '图鉴', challenge: '挑战', social: '伙伴与领地', profile: '我的档案', skills: '技能', orders: '委托', shop: '系统商店 · 买', shop_sell: '系统商店 · 卖', catalyst: '首领催化物',
     travel: '传送', homes: '我的家', home_detail: '家与远行点', home_confirm: '确认覆盖', tools: '随身工具',
     players: '在线玩家', team: '队伍', claim: '领地',
-    bosses: '首领录', gates: '讨伐门', books: '指南书', calendar: '日历', top: '排行榜',
+    bosses: '首领录', gates: '讨伐门', books: '指南书', hints: '提示记录', calendar: '日历', top: '排行榜',
     collections: '收藏', col_mining: '收藏 · 采矿', col_engineering: '收藏 · 工程',
     col_farming: '收藏 · 农耕', col_combat: '收藏 · 战斗', col_fishing: '收藏 · 垂钓',
     col_husbandry: '收藏 · 畜牧', col_points: '收藏点', museum: '典藏',
@@ -819,6 +819,28 @@ var LDGui = (() => {
         else safe(b.name, function () { close(p); runElevated(p, bookCommand(p, b)); });
       });
     });
+    nav(gui, st, p, 'hints', 4, 4, 'minecraft:paper', '提示记录',
+      [gray('已收到 ' + LDHints.shown(p).length + ' 条')]);
+  }
+  function hints(gui, st, p) {
+    var byId = {};
+    LDHints.cfg.hints.forEach(hint => { byId[hint.id] = hint; });
+    var rows = LDHints.shown(p).filter(id => !!byId[id]).map(id => byId[id]);
+    var size = 21, offset = Math.max(0, Math.min(Number(st.hintsOffset) || 0,
+      Math.max(0, Math.floor((rows.length - 1) / size) * size)));
+    st.hintsOffset = offset;
+    rows.slice(offset, offset + size).forEach(function (hint, i) {
+      var xy = grid(i);
+      put(gui, xy[0], xy[1], Item.of('minecraft:paper'), gold(hint.title), hint.lines.map(gray));
+    });
+    if (!rows.length) put(gui, 4, 2, Item.of('minecraft:paper'), gold('还没收到提示'), []);
+    put(gui, 4, 4, Item.of('minecraft:paper'), gold('提示 ' + (Math.floor(offset / size) + 1) + '/' + Math.max(1, Math.ceil(rows.length / size)) + ' 页'), []);
+    if (offset > 0) put(gui, 1, 4, Item.of('minecraft:arrow'), gold('上一页'), [yellow('点击翻页')], function () {
+      st.hintsOffset = offset - size; go(gui, st, p, 'hints');
+    });
+    if (offset + size < rows.length) put(gui, 7, 4, Item.of('minecraft:arrow'), gold('下一页'), [yellow('点击翻页')], function () {
+      st.hintsOffset = offset + size; go(gui, st, p, 'hints');
+    });
   }
   function calendar(gui, st, p) {
     var day = dayIndex(p), season = seasonData(p);
@@ -1025,7 +1047,7 @@ var LDGui = (() => {
   }
   var PAGES = {main: main, atlas: atlas, challenge: challenge, social: social, epoch: epoch, hearth: hearth, profile: profile, skills: skills, orders: orders, shop: shop, shop_sell: shopSell, catalyst: catalyst, travel: travel,
     tools: tools, homes: homes, home_detail: homeDetail, home_confirm: homeConfirm,
-    players: players, team: team, claim: claim, bosses: bosses, gates: gates, books: books, calendar: calendar, top: top,
+    players: players, team: team, claim: claim, bosses: bosses, gates: gates, books: books, hints: hints, calendar: calendar, top: top,
     collections: collections, col_mining: (g, s, p) => collection(g, s, p, 'mining'),
     col_engineering: (g, s, p) => collection(g, s, p, 'engineering'),
     col_farming: (g, s, p) => collection(g, s, p, 'farming'),
@@ -1039,6 +1061,7 @@ var LDGui = (() => {
     museum_relic: (g, s, p) => museumMissing(g, s, p, 'relic'),
     museum_creature: (g, s, p) => museumMissing(g, s, p, 'creature')};
   function backPage(page) {
+    if (page === 'hints') return 'books';
     if (page === 'homes') return 'travel';
     if (page === 'home_detail') return 'homes';
     if (page === 'home_confirm') return 'home_detail';
