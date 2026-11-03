@@ -50,7 +50,7 @@ RESET_RE = re.compile(r"(?:resets?|try again) in (?:(\d+)\s*h\w*\s*)?(\d+)\s*m",
 SESSION_RE = re.compile(r"^session id: (\S+)", re.M)  # Codex 的会话 ID，续修靠它
 ENV_RE = re.compile(r"FileNotFoundError.*(temurin|/java)|No space left|Address already in use|没有世界 ")  # 这类失败与模型的改动无关
 SERVER_BUSY = "已有测试服在跑"
-JOB_FIELDS = ("title", "role", "card", "brief", "after", "write", "verify", "net", "review", "auto", "hard", "hint")  # Claude 写的任务定义，其余字段由调度器维护
+JOB_FIELDS = ("title", "role", "card", "brief", "after", "write", "verify", "net", "review", "auto", "hard", "light", "hint")  # Claude 写的任务定义，其余字段由调度器维护
 STOPPED = ("已停止", "等合并")
 CMD = "/Applications/Command Code.app/Contents/Resources/app/node_modules/command-code/dist/index.mjs"
 CODEX = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
@@ -249,7 +249,7 @@ def call(engine, prompt, tree, readonly, timeout, session=None):
         os.write(fd, sandbox_profile(tree, not readonly).encode())
         os.close(fd)
         args = ["sandbox-exec", "-f", sb, "node", CMD, "-p", prompt, "--model", model, "--effort", effort,
-                "--trust", "--skip-onboarding", "--no-auto-update", "--tools-all", "--max-turns", os.environ.get("CMD_MAX_TURNS", "80"),
+                "--trust", "--skip-onboarding", "--no-auto-update", "--tools-all", "--max-turns", os.environ.get("CMD_MAX_TURNS", "160"),
                 "--output-format", "json", "--yolo"]  # -p 模式没有确认弹窗，不给会在第一个受限工具处提前收尾；写入范围由 sandbox-exec 限定
         env = clean_env()
     try:
@@ -700,8 +700,8 @@ def work_task(t, q):
             if kind == "limit":  # 额度没了换同级，不算这一档做不了
                 continue
             if kind == "tool":
-                turns = "maximum conversation turns" in text  # 回合用完还没写出东西是它的账，工具坏了不是
-                tally(t, engine, used, "败" if turns else "不计", "模型" if turns else "工具", note=text[-200:])
+                turns = "maximum conversation turns" in text  # 回合上限是我们设的预算，用完说明卡大或上限小，不算它能力不行（11-03 PG10 冤枉过 DeepSeek）
+                tally(t, engine, used, "不计", "回合上限" if turns else "工具", note=text[-200:])
                 continue
             cause, why = attribute(t, text, cfg)
             tally(t, engine, used, "败" if cause == "模型" else "不计", cause, "归因", why)
@@ -733,8 +733,9 @@ NOT_COUNTED = ("中断", "额度", "环境")  # 这几种不是模型能力问�
 
 
 def card_kind(t):
-    """同一模型做场景和做纯数据能力差很多，分开记。"""
-    return "场景" if any("scenario.py" in c for c in t.get("verify", [])) else t["role"]
+    """同一模型做场景和做纯数据能力差很多，分开记；小卡（light）单独记，难卡上的败绩不连累它接小活。"""
+    kind = "场景" if any("scenario.py" in c for c in t.get("verify", [])) else t["role"]
+    return kind + "·小" if t.get("light") else kind
 
 
 def tally(t, engine, rounds_used, result, cause, source="调度器", note=""):
@@ -897,7 +898,8 @@ def next_wake(q):
 
 
 def cmd_loop(jobs, watch=False):
-    who = busy()
+    born = Path(__file__).stat().st_mtime
+    who = "" if os.environ.pop("AI_RELOADED", "") else busy()
     if who:
         print("STATUS 显示有人在做，本次不跑：", who[:60])
         return 2
@@ -906,6 +908,11 @@ def cmd_loop(jobs, watch=False):
     running_, tried, failed, wake = {}, set(), False, 0
     with ThreadPoolExecutor(jobs) as pool:
         while True:
+            if not running_ and Path(__file__).stat().st_mtime > born:  # 改了调度器不用手动重启：手上没活时换成新代码再跑
+                print("dispatch.py 已更新，重载", flush=True)
+                save_queue(q)
+                os.environ["AI_RELOADED"] = "1"
+                os.execv(sys.executable, [sys.executable, str(Path(__file__).resolve()), "loop", str(jobs)] + (["--watch"] if watch else []))
             with MU:
                 refresh(q)
                 if wake and time.time() >= wake:
