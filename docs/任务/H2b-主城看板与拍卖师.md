@@ -59,4 +59,10 @@
 - 已运行静态自检：`node --check` 检查 `50_hub.js`、`22_guild_ui.js`、`27_level.js`、`h2b.js`、`h2.js` 全通过；Python 解析并逐字段核配置（6 个 NPC，其中 5 个 page、1 个 market command；拍卖师首选坐标；看板 6000 tick、前 5 名）；`git -c core.fsmonitor=false diff --check` 通过；`rg -n 'EVENT_BUS|ChunkEvent' pack/kubejs` 无匹配，主城脚本和 h2b 场景无 `ServerEvents.tick`。
 - 结论：实现完成，证据达到「静」。遵照执行约束，datacheck、h2b/h2 场景均未运行，交调度器执行指定 verify；站点地形、Rhino 命令解析、实体文本与全链路回归仍为「未验证」。若首选站点不合格，按 h2b notes 的候选点顺序选首个合格点后写回配置。本轮未连接服务器、未起测试服、未提交、未更新 STATUS 或任务板。
 
+### 11-03 23:55 Codex（H2b-4 续做）
+- 已逐项核对步骤 1–4 的现有实现，本轮无需再改游戏源或场景：`LDGui.run` 已导出，`COMMANDS.market` 为 `lcterminal`；拍卖师仅配置 `command: market`，标签、交互和遥测均走命令分支；等级在登录与升级时登记；看板包含等级排序和纪元首获，区块未加载时跳过，用 `scheduleRepeatingInTicks(6000, ...)` 刷新；h2b 无连接玩家以主城 level 参数直接创建并 `setPos`，h2 已按 page/command 分流。
+- 上轮 datacheck 的两项失败均为旧校验规则强制要求拍卖师有 `page`。按总监补充，main 已支持以 `COMMANDS` 内的 command 代替 page；本轮保留正确的命令配置，不添加无用 page、不改校验器。main 修复后的完整 datacheck 结果仍为「未验证」，交调度器合并后执行。
+- 本轮实际运行：五个 JS 文件的 `node --check` 全通过；Python 解析配置并核对 6 个 NPC（5 page、1 command）、拍卖师首选坐标、market 命令模板、看板坐标/刷新周期/榜单名额、等级登记调用与夹具创建方式，全通过；`git -c core.fsmonitor=false diff --check` 通过；`rg -n 'EVENT_BUS|ChunkEvent' pack/kubejs` 无匹配；主城脚本与 h2b 无 `ServerEvents.tick` 注册。
+- 结论：完成，当前证据为「静」。遵照用户约束，未运行 datacheck、h2b 或 h2，未起测试服、未连接服务器、未提交；拍卖师站点、Rhino 运行、实体文字与 H2 回归未验证，交调度器执行指定 verify。本轮仅补执行记录与结果文件，未更新 STATUS 或任务板。
+
 ## 验收记录
