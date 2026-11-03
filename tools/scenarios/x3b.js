@@ -63,15 +63,15 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       p.setItemInHand(Hand.OFF_HAND, Item.of(keys[1].id, Number(keys[1].count)));
       checks['副手材料不计入'] = JSON.stringify(LDEpoch.progress(p)) === beforeMenu;
 
-      var slots = new Chest(p, Text.of('纪元场景'), 6), st = {page: 'main'};
+      var slots = new Chest(p, Text.of('纪元场景'), 6), st = {page: 'challenge'};
       // 运行同一套生产 render、导航回调和真实 ChestMenuSlot；sync 留空以免假连接发送界面包。
       var gui = {slot: function (x, y, fn) { fn(slots.getSlot(x, y)); }, sync: function () {}};
       LDGui.render(gui, st, p);
-      var entry = slots.getSlot(4, 1).getItem();
+      var entry = slots.getSlot(5, 2).getItem();
       checks['菜单顶格图标名称正确'] = String(entry.id) === LDEpoch.cfg.relic &&
         String(entry.getHoverName().getString()) === '初纪·终极门';
       checks['菜单说明显示1/4'] = lore(entry).indexOf('已备 1/4 样') >= 0;
-      slots.handleClick(13, Click.PICKUP, 0);
+      slots.handleClick(23, Click.PICKUP, 0);
       checks['菜单入口可进入详情'] = st.page === 'epoch';
       var emptyBoard = lore(slots.getSlot(4, 4).getItem());
       checks['空榜说明明确'] = emptyBoard.indexOf('还没有人获得这件遗物') >= 0;
@@ -85,11 +85,11 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       checks['详情列出四方向材料与持有需要量'] = materialLines;
       checks['备齐材料标绿'] = greenEnough;
       slots.handleClick(45, Click.PICKUP, 0);
-      checks['详情返回主菜单'] = st.page === 'main';
+      checks['详情返回主菜单'] = st.page === 'challenge';
       keys.forEach(function (key, i) { inv.setItem(9 + i, Item.of(key.id, Number(key.count))); });
       checks['四料备齐变为4/4'] = LDEpoch.progress(p).ready === 4;
       LDGui.render(gui, st, p);
-      checks['菜单说明同步显示4/4'] = lore(slots.getSlot(4, 1).getItem()).indexOf('已备 4/4 样') >= 0;
+      checks['菜单说明同步显示4/4'] = lore(slots.getSlot(5, 2).getItem()).indexOf('已备 4/4 样') >= 0;
 
       checks['仅有材料不会入榜'] = LDEpoch.owners().length === 0;
       award(p);
