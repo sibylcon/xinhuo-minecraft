@@ -521,6 +521,8 @@ def attempt(t, q, engine, n, feedback, cfg, logdir, ctx):
                     return "ask", "复核：" + text[-1000:]
                 ctx["live"] = True
                 return "fix", "复核退回：\n" + text
+        if paths and t.get("trial"):  # 试做只留分支给总监比，不并进 main
+            return "done", f"{engine.split(':')[1]} 试做通过，分支 ai/{tag} 未合并"
         if paths:
             why, text = sync_main(t, tree, paths)
             if why:
@@ -652,15 +654,18 @@ def work_task(t, q):
         if done is not None:
             return done
     # 便宜模型逐级试：做成就省钱，失败带着反馈升到下一级，都不行再走原角色链。
-    cheap = [] if held or t.get("first_done") else ladder(t, cfg)
+    only = t.get("only")  # 试做：指定模型各做各的，失败不升档，看它本来的水平
+    cheap = [] if held or t.get("first_done") else (list(only) if only else ladder(t, cfg))
     tried = set(cheap)
-    cheap = spread(t, cheap)
+    cheap = cheap if only else spread(t, cheap)
     if cheap:
         t["first_done"] = True
         role = "首发"
     while role:
         if role == "首发" and not cheap:
-            role = t["role"]
+            role = None if only else t["role"]
+            if not role:
+                break
         spec = {"chain": [cheap.pop(0)], "next": "首发"} if role == "首发" else cfg["roles"][role]
         moved = False
         for engine in spec["chain"]:
@@ -861,6 +866,8 @@ def recover(q):
 
 
 def overlap(a, b):
+    if a.get("trial") or b.get("trial"):  # 试做不合并，碰不到别人
+        return False
     return any(allowed(x, [y]) or allowed(y, [x]) for x in a.get("write", []) for y in b.get("write", []))
 
 

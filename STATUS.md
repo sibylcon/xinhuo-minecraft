@@ -2,9 +2,9 @@
 
 > 规则 AGENTS.md；任务板 docs/任务/README.md。
 
-- 更新：11-03 20:27 Claude修调度器（回合160不记账、light小卡、自动重载、改判冤枉账、拆Y3a/Y5a）；未跑doctor，只改记账。
+- 更新：11-03 21:02 Claude开「全放开」试做：两个Flash各做一遍Y5、H2，只给目标，指定模型不升档、不合并（queue 字段 only/trial）。
 - 阶段：线上/current 1.0.15；世界/玩家/账本/技能保留。
-- 执行者：调度器（Y4、Y3a→Y3→Y5a→Y5）；work/ai-reload.log守候换新代码。
+- 执行者：调度器（试Y5-GLM/DS、试H2-GLM/DS，结果只留分支 ai/试*，由Claude比后决定收哪份）。
 - 断点：无。主城维度在 ops/hub/lihuajing3/dimension-1.21.1，落脚点见 H4b 卡；预览不在本机同开两端（贴地版 work/hubview/hub-view6，旧客户端 mods 在 work/client-mods-bak-11031411）。
 - 待验收：K10★5/F10一周（11-07 00:47）、F9一周（11-06 19:06）。团队floor等oldoldoldyinbi/tersnake上线顺手核，不对就补数据，不回滚。O9✅有缺口，在线TPS/无人生成3次Full GC留O7/O6。
 - 11-03 用户原话：16:30「你添加一个虚空世界 专门放主城」；17:10「用这个存档做主场 新建虚空世界 你进行规划」。方案见 docs/改造/09；存档在 ops/hub/lihuajing3/（不进库）。
