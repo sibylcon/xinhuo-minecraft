@@ -1095,6 +1095,8 @@ class Check:
         if not m:
             self.fail(path, '22_guild_ui.js 里找不到 TITLES，菜单页 ID 无法核对'); return
         pages = set(re.findall(r"([a-z_0-9]+):\s*'", m.group(1)))
+        c = re.search(r'var COMMANDS = \{(.*?)\};', ui, re.S)
+        commands = set(re.findall(r"([A-Za-z_0-9]+):\s*'", c.group(1))) if c else set()
         spawn = cfg.get('spawn') or {}
         if not all(isinstance(spawn.get(k), int) for k in ('x', 'y', 'z')):
             self.fail(path, 'spawn 须有整数 x/y/z'); return
@@ -1111,11 +1113,16 @@ class Check:
             if name in seen:
                 self.fail(path, f'NPC 名字重复：{name}')
             seen.add(name)
-            for key in ('page', 'x', 'y', 'z'):
+            for key in ('x', 'y', 'z'):
                 if key not in npc:
                     self.fail(path, f'NPC {name} 缺 {key}')
-            if npc.get('page') not in pages:
-                self.fail(path, f"NPC {name} 的 page 不在菜单 TITLES 里：{npc.get('page')}")
+            # 每个 NPC 二选一：page 打开菜单页，command 走 LDGui 命令键（如拍卖师 market）
+            if ('page' in npc) == ('command' in npc):
+                self.fail(path, f'NPC {name} 须且只须有 page 或 command 之一')
+            elif 'page' in npc and npc['page'] not in pages:
+                self.fail(path, f"NPC {name} 的 page 不在菜单 TITLES 里：{npc['page']}")
+            elif 'command' in npc and npc['command'] not in commands:
+                self.fail(path, f"NPC {name} 的 command 不在菜单 COMMANDS 里：{npc['command']}")
             if all(isinstance(npc.get(k), int) for k in ('x', 'y', 'z')):
                 if not -64 <= npc['y'] <= 320 or abs(npc['x']) > 512 or abs(npc['z']) > 512:
                     self.fail(path, f'NPC {name} 坐标超出主城范围')
