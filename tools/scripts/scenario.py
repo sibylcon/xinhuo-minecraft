@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """服务端场景测试：一条命令起测试服、跑 tools/scenarios/<名>.js、收结果、停服、还原。
 
-用法：python3 tools/scripts/scenario.py t1 [--world t1-new-20261027]
+用法：python3 tools/scripts/scenario.py t1 [--world t1-new-20261027] [--datapack DIR]
 - 世界每次从 --world 复制一份到 test-server/scenario-tmp，跑完删掉，原档不动。
 - server.properties 临时改成离线、spawn-protection=0（与线上 ops 模板一致），结束必还原。
 - 先把 pack/kubejs 的 server_scripts / startup_scripts / config / data / assets 精确同步到测试服，结束还原，测的就是 pack 源。
@@ -83,7 +83,11 @@ def main():
     ap.add_argument('name')
     ap.add_argument('--world', default='t1-new-20261027')
     ap.add_argument('--keep-world', help='停服后留一份场景世界供文字端测；目标必须不存在')
+    ap.add_argument('--datapack', type=Path, help='开服前复制到临时世界的数据包目录')
     args = ap.parse_args()
+    datapack = args.datapack.resolve() if args.datapack else None
+    if datapack and (not datapack.is_dir() or not (datapack / 'pack.mcmeta').is_file()):
+        ap.error('--datapack 必须是含 pack.mcmeta 的数据包目录')
     scen = ROOT / 'tools/scenarios' / f'{args.name}.js'
     if not scen.exists():
         sys.exit(f'没有场景 {scen}')
@@ -112,6 +116,13 @@ def main():
         synced = sync_pack()
         shutil.rmtree(SERVER / TMP_WORLD, ignore_errors=True)
         shutil.copytree(src_world, SERVER / TMP_WORLD, ignore=shutil.ignore_patterns('session.lock'))
+        if datapack:
+            target = SERVER / TMP_WORLD / 'datapacks' / datapack.name
+            if target.is_dir() and not target.is_symlink():
+                shutil.rmtree(target)
+            elif target.exists() or target.is_symlink():
+                target.unlink()
+            shutil.copytree(datapack, target)
         PROPS.write_text(patch_props(original.decode()))
         shutil.copy2(scen, PROBE)
         if LIB.exists():
@@ -167,6 +178,13 @@ def main():
 
     log = (OUT / f'{args.name}-{stamp}.log').read_text(errors='replace')
     sigs = error_signatures(log)
+    if args.name == 'H1':
+        lines = re.sub(r'\x1b\[[0-9;]*[A-Za-z]', '', log).splitlines()
+        hits = [line for line in lines if re.search(r'\bhub[:/]|\bH1\b', line, re.I)
+                and re.search(r'unknown|failed|could not|exception|error|invalid|incorrect|incomplete', line, re.I)]
+        results['主城函数日志'] = {
+            'checks': {'hub函数无加载或执行报错': not hits},
+            'notes': {'命中日志': hits[:10]}, 'error': ''}
     if args.name == 'k1':
         lines = re.sub(r'\x1b\[[0-9;]*[A-Za-z]', '', log).splitlines()
         patterns = {
@@ -182,6 +200,7 @@ def main():
             'notes': {name: hits[:5] for name, hits in matched.items() if hits}, 'error': ''}
     report = {'scenario': args.name, 'world': args.world, 'time': stamp, 'boot_seconds': boot,
               'kept_world': str(kept_world) if kept_world else None,
+              'datapack': str(datapack) if datapack else None,
               'synced_from_pack': synced, 'phases': results, 'overworld_tps': tps, 'error_signatures': sigs}
     (OUT / f'{args.name}-{stamp}.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
 
