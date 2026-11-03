@@ -42,6 +42,7 @@ var LDHub = (() => {
     if (!lv) throw Error('主城维度暂时加载不了');
     var s = cfg.spawn;
     teleport(p, lv, s.x + 0.5, s.y, s.z + 0.5, s.yaw || 0, 0);
+    if (typeof LDHints !== 'undefined') LDHints.cfg.hints.filter(h => h.trigger.hub).forEach(h => LDHints.fire(p, h));
   }
 
   function onLogin(p) {

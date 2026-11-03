@@ -1252,8 +1252,8 @@ class Check:
         if not isinstance(hints, list) or not hints:
             self.fail(path, 'hints 必须是非空列表'); return
         self.hints_summary['条数'] = len(hints)
-        if len(hints) > 25:
-            self.fail(path, '首次提示不能超过25条：当前' + str(len(hints)))
+        if len(hints) > 26:
+            self.fail(path, '首次提示不能超过26条：当前' + str(len(hints)))
         # 角色等级不封顶（max_level 为 null），只核正整数；以后若封顶再核上限。
         max_level = read(self.pack / 'kubejs/config/liandong_level.json').get('max_level')
         seen = set()
@@ -1278,7 +1278,7 @@ class Check:
                     self.fail(where, '正文超过22字：' + text)
             trigger = row.get('trigger')
             if not isinstance(trigger, dict) or len(trigger) != 1:
-                self.fail(where, 'trigger 必须是 item/advancement/level 之一'); continue
+                self.fail(where, 'trigger 必须是 item/advancement/level/hub 之一'); continue
             (kind, value), = trigger.items()
             if kind == 'item':
                 self.ref('items', value, where)
@@ -1290,8 +1290,10 @@ class Check:
                 if not isinstance(value, int) or isinstance(value, bool) or value < 1 \
                         or (isinstance(max_level, int) and value > max_level):
                     self.fail(where, 'level 须在 1..' + str(max_level) + '：' + str(value))
+            elif kind == 'hub':
+                if value is not True: self.fail(where, 'hub 只能是 true')
             else:
-                self.fail(where, 'trigger 必须是 item/advancement/level 之一：' + str(kind))
+                self.fail(where, 'trigger 必须是 item/advancement/level/hub 之一：' + str(kind))
 
     def economy(self):
         path = self.pack / 'kubejs/config/liandong_economy.json'
