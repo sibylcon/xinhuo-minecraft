@@ -16,6 +16,7 @@ var LDGui = (() => {
     if (level !== null && level !== undefined) bossLevels[String(boss.id)] = Number(level);
   });
   var last = {};
+  var who = '';
   var FILLER = Item.of('minecraft:gray_stained_glass_pane').withCustomName(Text.of(' '));
   var CAT_ICON = {
     combat: 'minecraft:iron_sword', mining: 'minecraft:iron_pickaxe', farming: 'minecraft:wheat',
@@ -86,23 +87,25 @@ var LDGui = (() => {
       });
     }
   }
-  // 所有可点击槽位在进入回调时统一记点击，纯数据格不写点击说明。
-  function clicked(name, fn) {
-    return function (e) { console.info('[菜单] ' + name.getString()); fn(e); };
+  // 所有可点击槽位在进入回调时统一记录玩家名与点击名称。
+  function clicked(name, fn, owner) {
+    return function (e) { console.info('[ldtel] click ' + (owner || '?') + ' ' + name.getString()); fn(e); };
   }
   function put(gui, x, y, stack, name, lines, onLeft, onRight, onShift) {
+    var owner = who;
     gui.slot(x, y, function (s) {
       s.resetClickHandlers();
       var it = stack.copy();
       if (name) it = it.withCustomName(name);
       if (lines && lines.length) it = it.withLore(lines);
       s.setItem(it);
-      if (onLeft) s.setLeftClicked(clicked(name, onLeft));
-      if (onRight) s.setRightClicked(clicked(name, onRight));
-      if (onShift) s.setShiftLeftClicked(clicked(name, onShift));
+      if (onLeft) s.setLeftClicked(clicked(name, onLeft, owner));
+      if (onRight) s.setRightClicked(clicked(name, onRight, owner));
+      if (onShift) s.setShiftLeftClicked(clicked(name, onShift, owner));
     });
   }
   function go(gui, st, p, page) {
+    console.info('[ldtel] menu ' + nameOf(p) + ' ' + page);
     st.page = page; render(gui, st, p);
     safe('刷新', function () { gui.sync(); });
   }
@@ -1009,6 +1012,7 @@ var LDGui = (() => {
     return 'main';
   }
   function render(gui, st, p) {
+    who = nameOf(p);
     clear(gui);
     if (!PAGES[st.page]) st.page = 'main';
     if (st.page !== 'main') chrome(gui, st, p, backPage(st.page));
@@ -1055,6 +1059,7 @@ var LDGui = (() => {
       safe('收藏检查', function () { LDCollections.check(p); });
     }
     var st = {page: page || 'main'}, holder = {};
+    console.info('[ldtel] menu ' + nameOf(p) + ' ' + st.page);
     try {
       p.openChestGUI(gold(TITLES[st.page] || TITLES.main), 6, function (gui) {
         gui.playerSlots = false; holder.gui = gui;

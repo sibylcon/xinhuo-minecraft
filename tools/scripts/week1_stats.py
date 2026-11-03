@@ -9,6 +9,7 @@
   玩法   —— world/stats/*.json 的原版统计（累积量，永不回退）。
   进度   —— world/ftbquests/<uuid>.snbt 的 completed（任务书）；分章比率用 pack 的章节 id 映射。
   经济   —— world/data/liandong_economy.<槽>.json 的 payload（当日累计，北京时间零点后首笔交易清零）。
+  菜单/交易 —— 日志 [ldtel]；旧 [菜单] 仅统计匿名点击，铜数按玩家收入为正、支出为负。
   停在哪 —— 日志「logged in … at (x,y,z)」+ playerdata/*.dat 的 Pos/Dimension（离线 NBT 解析）。
 
 样本不足（总在线 < 1 小时或玩家 < 2 人）时照常输出，只在结论里标「样本不足」，不报错。
@@ -230,6 +231,47 @@ def load_sessions(root, since=None, until=None):
     return events, pos, advs, [f.name for f in files]
 
 
+def load_ldtel(root, since=None, until=None):
+    """菜单/交易日志；压缩归档与当前日志按原始行去重，旧点击无法归属玩家。"""
+    current = re.compile(r'\[KubeJS Server/\]: \[ldtel\] (?P<kind>\w+) (?P<name>\S+) (?P<rest>.*)$')
+    legacy = re.compile(r'\[KubeJS Server/\]: \[菜单\] (?P<rest>.*)$')
+    events, seen = [], set()
+    files = sorted((root / 'logs').glob('*.log')) + sorted((root / 'logs').glob('*.log.gz'))
+    for f in files:
+        try:
+            with (gzip.open(f, 'rt', encoding='utf-8', errors='replace') if f.suffix == '.gz'
+                  else open(f, encoding='utf-8', errors='replace')) as fh:
+                for line in fh:
+                    line = line.rstrip('\n')
+                    if line in seen:
+                        continue
+                    m = current.search(line)
+                    old = False
+                    if not m:
+                        m = legacy.search(line)
+                        old = True
+                        if not m or m.group('rest').startswith('操作失败'):
+                            continue
+                    seen.add(line)
+                    ts = parse_ts(line.split(']')[0][1:])
+                    if ts and in_range(ts, since, until):
+                        events.append({'ts': ts, 'kind': 'click' if old else m.group('kind'),
+                                       'name': '?' if old else m.group('name'),
+                                       'rest': m.group('rest'), 'legacy': old})
+        except Exception as e:
+            print('  ! 遥测日志 %s 读不了：%s' % (f.name, e), file=sys.stderr)
+    return sorted(events, key=lambda e: e['ts'])
+
+
+def menu_pages(pack):
+    """从菜单实际注册表取页名，避免统计脚本维护第二份菜单。"""
+    s = (pack / 'kubejs/server_scripts/22_guild_ui.js').read_text(encoding='utf-8')
+    m = re.search(r'var PAGES = \{(.*?)\};', s, re.S)
+    if not m:
+        raise ValueError('找不到菜单 PAGES 注册表')
+    return re.findall(r'(\w+):', m.group(1))
+
+
 def build_sessions(evs):
     """配对登录/退出；重启打断的会话记「未记录退出」且不计时长。"""
     out = []
@@ -301,6 +343,45 @@ def summarize(snapshot, pack, rules, since=None, until=None):
     quests = load_quest_progress(root)
     chapters = load_chapters(pack)
     events, pos, advs, logfiles = load_sessions(root, since, until)
+    telemetry = load_ldtel(root, since, until)
+    menu, clicks, trades, traders = {}, {}, {}, {}
+    opened = set()
+    for e in telemetry:
+        kind, name, rest = e['kind'], e['name'], e['rest']
+        if kind == 'menu':
+            row = menu.setdefault(rest, {'opens': 0, 'names': set()})
+            row['opens'] += 1
+            if name != '?':
+                row['names'].add(name)
+                opened.add(name)
+        elif kind == 'click':
+            row = clicks.setdefault(rest, {'count': 0, 'names': set()})
+            row['count'] += 1
+            row['names'].add(name)
+        elif kind == 'trade':
+            m = re.fullmatch(r'(sell|buy|sysbuy|syssell) (\S+) (-?\d+)', rest)
+            if not m:
+                continue
+            trade_kind, key, copper = m.groups()
+            copper = int(copper)
+            row = trades.setdefault((trade_kind, key), {'count': 0, 'copper': 0})
+            row['count'] += 1
+            row['copper'] += copper
+            row = traders.setdefault(name, {'count': 0, 'copper': 0, 'orders': 0})
+            row['count'] += 1
+            row['copper'] += copper
+            row['orders'] += int(trade_kind == 'sell')
+    ldtel = {
+        'has_new_format': any(not e['legacy'] for e in telemetry),
+        'menu': {page: {'opens': row['opens'], 'players': len(row['names']),
+                        'names': sorted(row['names'])} for page, row in sorted(menu.items())},
+        'never_opened': [page for page in menu_pages(pack) if page not in menu],
+        'click_top': [{'label': label, 'count': row['count'], 'names': sorted(row['names'])}
+                      for label, row in sorted(clicks.items(), key=lambda kv: (-kv[1]['count'], kv[0]))[:30]],
+        'trade': {'by_item': [dict(kind=kind, key=key, **row) for (kind, key), row in sorted(trades.items())],
+                  'by_player': [dict(name=name, **row) for name, row in sorted(traders.items())]},
+        'players_opened_menu': len(opened),
+    }
     econ = {}
     ecfg = pack / 'kubejs/config/liandong_economy.json'
     if ecfg.exists():
@@ -417,6 +498,7 @@ def summarize(snapshot, pack, rules, since=None, until=None):
         'window': {'since': since.isoformat() if since else None, 'until': until.isoformat() if until else None},
         'ledger_generation': ledger.get('generation'),
         'players': players,
+        'ldtel': ldtel,
         'chapters': ch_rows,
         'untouched': untouched_report(players, chapters, econ),
         'econ': {k: econ.get(k) for k in ('daily_copper', 'daily_orders')},
@@ -494,6 +576,54 @@ def render_md(res):
             A('')
             A('挖得最多：' + '、'.join('%s ×%d' % (k.split(':')[-1], v) for k, v in s['top_mined']))
         A('')
+    tel = res['ldtel']
+    def cell(value):
+        return str(value).replace('|', '\\|').replace('\n', ' ')
+
+    A('## 菜单与交易')
+    A('')
+    if not tel['has_new_format']:
+        A('1.0.16 前没有玩家名，只有旧点击统计。开页人数、未打开页及交易均未验证。')
+        A('')
+    A('口径：仅统计所选时间窗内留存的日志，按原始行去重；开页含操作后刷新，点击含失败尝试，交易仅记成功。铜数为玩家净收入（收入为正、支出为负），委托对应 `sell`。`?` 表示旧点击无法归属玩家。')
+    A('')
+    A('| 项 | 值 |')
+    A('|---|---|')
+    A('| 开过菜单的玩家数 | %s |' % (tel['players_opened_menu'] if tel['has_new_format'] else '未验证'))
+    A('')
+    A('| 页面 | 打开次数 | 打开人数 | 玩家 |')
+    A('|---|---|---|---|')
+    for page, row in tel['menu'].items():
+        A('| %s | %d | %d | %s |' % (cell(page), row['opens'], row['players'], cell('、'.join(row['names']))))
+    if not tel['menu']:
+        A('| 无开页日志 | — | 未验证 | — |')
+    A('')
+    A('| 没有打开记录的页面 | 判定 |')
+    A('|---|---|')
+    A('| %s | %s |' % (cell('、'.join(tel['never_opened']) or '无'),
+                            '仅指当前日志时间窗，不代表从未使用' if tel['has_new_format'] else '未验证，旧格式不记录开页'))
+    A('')
+    A('| 点击前 30 名 | 次数 | 玩家 |')
+    A('|---|---|---|')
+    for row in tel['click_top']:
+        A('| %s | %d | %s |' % (cell(row['label']), row['count'], cell('、'.join(row['names']))))
+    if not tel['click_top']:
+        A('| 无点击日志 | — | — |')
+    A('')
+    A('| 交易类型 | 商品/委托键 | 成功次数 | 铜数合计 |')
+    A('|---|---|---|---|')
+    for row in tel['trade']['by_item']:
+        A('| %s | %s | %d | %+d |' % (row['kind'], cell(row['key']), row['count'], row['copper']))
+    if not tel['trade']['by_item']:
+        A('| 无成功交易日志 | — | 未验证 | — |')
+    A('')
+    A('| 交易玩家 | 成功次数 | 委托单数 | 铜数合计 |')
+    A('|---|---|---|---|')
+    for row in tel['trade']['by_player']:
+        A('| %s | %d | %d | %+d |' % (cell(row['name']), row['count'], row['orders'], row['copper']))
+    if not tel['trade']['by_player']:
+        A('| 无成功交易日志 | 未验证 | 未验证 | — |')
+    A('')
     A('## 任务书各章（0.3.1 任务书，E13 下线前的最后数据）')
     A('')
     A('| 章节 | 任务数 | 有人完成 | 铜币预算上限 |')
