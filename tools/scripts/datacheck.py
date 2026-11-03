@@ -1143,6 +1143,60 @@ class Check:
         self.menu_summary = {'首领': len(config['bosses']), '讨伐门': len(gates), '维度足迹': len(config['dims']),
                              '指南书': len(config['books']), '固定图标': len(self.MENU_ICONS)}
 
+    def hints(self):
+        path = self.pack / 'kubejs/config/liandong_hints.json'
+        config = read(path)
+        self.hints_summary = {'条数': 0}
+        if config.get('schema') != 1:
+            self.fail(path, '首次提示配置版本必须1')
+        cooldown = config.get('cooldown_seconds')
+        if not isinstance(cooldown, int) or isinstance(cooldown, bool) or cooldown <= 0:
+            self.fail(path, 'cooldown_seconds 必须为正整数')
+        hints = config.get('hints')
+        if not isinstance(hints, list) or not hints:
+            self.fail(path, 'hints 必须是非空列表'); return
+        self.hints_summary['条数'] = len(hints)
+        if len(hints) > 25:
+            self.fail(path, '首次提示不能超过25条：当前' + str(len(hints)))
+        # 角色等级不封顶（max_level 为 null），只核正整数；以后若封顶再核上限。
+        max_level = read(self.pack / 'kubejs/config/liandong_level.json').get('max_level')
+        seen = set()
+        for row in hints:
+            ident = row.get('id') if isinstance(row, dict) else None
+            where = str(path) + '/' + str(ident)
+            if not isinstance(ident, str) or not ident:
+                self.fail(path, '提示缺 ID'); continue
+            if ident in seen:
+                self.fail(path, '提示 ID 重复：' + ident); continue
+            seen.add(ident)
+            title = row.get('title')
+            if not isinstance(title, str) or not title:
+                self.fail(where, '标题必须是字符串')
+            elif len(title) > 8:
+                self.fail(where, '标题超过8字：' + title)
+            lines = row.get('lines')
+            if not isinstance(lines, list) or len(lines) != 2 or not all(isinstance(x, str) and x for x in lines):
+                self.fail(where, 'lines 必须是两行非空文本'); continue
+            for text in lines:
+                if len(text) > 22:
+                    self.fail(where, '正文超过22字：' + text)
+            trigger = row.get('trigger')
+            if not isinstance(trigger, dict) or len(trigger) != 1:
+                self.fail(where, 'trigger 必须是 item/advancement/level 之一'); continue
+            (kind, value), = trigger.items()
+            if kind == 'item':
+                self.ref('items', value, where)
+            elif kind == 'advancement':
+                # 原版和模组 jar 里的进度不在本仓库，只核命名空间:路径格式。
+                if not isinstance(value, str) or not ID.fullmatch(value):
+                    self.fail(where, '进度 ID 格式错误：' + str(value))
+            elif kind == 'level':
+                if not isinstance(value, int) or isinstance(value, bool) or value < 1 \
+                        or (isinstance(max_level, int) and value > max_level):
+                    self.fail(where, 'level 须在 1..' + str(max_level) + '：' + str(value))
+            else:
+                self.fail(where, 'trigger 必须是 item/advancement/level 之一：' + str(kind))
+
     def economy(self):
         path = self.pack / 'kubejs/config/liandong_economy.json'
         econ = read(path)
@@ -1194,12 +1248,13 @@ class Check:
             self.fail('注册表', 'pack 清单有、test-server/mods 缺的 jar（先补 jar 再跑）：' + '、'.join(missing))
         for fn in (self.references, self.advances, self.language, self.gates, self.switches,
                    self.skills, self.collections, self.level, self.economy_flow, self.gateways,
-                   self.hub_dimension, self.menu, self.economy,
+                   self.hub_dimension, self.menu, self.hints, self.economy,
                    self.balance): fn()
         return {'通过': not self.errors, '引用数': len(self.checked), '材料锁': self.locks,
                 '语言检查': self.language_summary,
                 '数值总账': self.balance_summary,
                 '面板': self.menu_summary, '系统商店': self.economy_summary,
+                '首次提示': self.hints_summary,
                 '收藏': self.collections_summary,
                 '联动等级': self.level_summary,
                 '钱流水账': self.flow_summary,
