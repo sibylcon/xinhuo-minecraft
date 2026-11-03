@@ -4,6 +4,24 @@
 var LDH1 = {checks: {}, notes: {}, error: '', done: false, active: false, origin: null, source: null,
   commandErrors: [], harmless: 0, treeSkipped: 0, currentFunction: ''};
 
+// JsonIO.read 返回 Java Map/List；逐层转成 JS 对象，数字统一成 JS number。
+function h1Js(v) {
+  if (v === null || v === undefined) return v;
+  if (typeof v.keySet === 'function') {
+    var o = {}, it = v.keySet().iterator();
+    while (it.hasNext()) { var k = it.next(); o[String(k)] = h1Js(v.get(k)); }
+    return o;
+  }
+  if (typeof v.size === 'function' && typeof v.get === 'function') {
+    var a = [];
+    for (var i = 0; i < v.size(); i++) a.push(h1Js(v.get(i)));
+    return a;
+  }
+  if (typeof v === 'string' || typeof v.length === 'function') return String(v);
+  var n = Number(v);
+  return isNaN(n) ? String(v) : n;
+}
+
 function h1Command(server, name) {
   var p = LDH1.origin;
   LDH1.currentFunction = name;
@@ -26,65 +44,65 @@ function h1Unload(server) {
 }
 
 function h1Inspect(server) {
-  var world = server.overworld(), p = LDH1.origin;
+  var world = server.overworld(), L = LDH1.layout;
   var BP = Java.loadClass('net.minecraft.core.BlockPos');
   var Reg = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries');
   var Box = Java.loadClass('net.minecraft.world.phys.AABB');
   var Villager = Java.loadClass('net.minecraft.world.entity.npc.Villager');
   var Bat = Java.loadClass('net.minecraft.world.entity.ambient.Bat');
+  var HM = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types');
   function block(x, y, z) {
-    return String(Reg.BLOCK.getKey(world.getBlockState(new BP(p.x+x, p.y+y, p.z+z)).getBlock()));
+    return String(Reg.BLOCK.getKey(world.getBlockState(new BP(x, y, z)).getBlock()));
   }
   function occupied(id) {
     return id !== 'minecraft:air' && id !== 'minecraft:cave_air' && id !== 'minecraft:void_air';
   }
-  var plaza = block(65, -1, 63);
+  var c = L['广场中心'];
+  var plaza = block(c[0], c[1], c[2]);
   LDH1.notes['广场中心方块'] = plaza;
   LDH1.checks['广场中心非空气'] = occupied(plaza);
-  var buildings = [
-    {name: '委托所', x: 53, z: 6, w: 23, d: 23},
-    {name: '中央广场商铺', x: 43, z: 39, w: 44, d: 50},
-    {name: '典藏馆', x: 6, z: 34, w: 27, d: 27},
-    {name: '东站', x: 97, z: 26, w: 27, d: 35},
-    {name: '集市大楼', x: 97, z: 72, w: 25, d: 21},
-    {name: '讨伐场', x: 19, z: 99, w: 92, d: 92}
-  ];
-  buildings.forEach(function (b) {
-    var x = b.x + Math.floor(b.w/2), z = b.z + Math.floor(b.d/2), found = [];
-    for (var y = 0; y <= 10; y++) {
+  // 11-03 贴地布局：每栋楼按实测地形落在各自高度，核中心有建筑、站立层贴着当地地形。
+  L['建筑'].forEach(function (b) {
+    var x = b.x + Math.floor(b['宽']/2), z = b.z + Math.floor(b['深']/2), y0 = b['站立y'], found = [];
+    for (var y = y0; y <= y0 + 10; y++) {
       var id = block(x, y, z);
       if (occupied(id)) found.push({y: y, 方块: id});
     }
-    // 讨伐场中心是露天内场（地板在 y0-1，玻璃顶在 y0+34），改核屋顶。
-    if (b.name === '讨伐场') {
-      var roof = block(x, 34, z);
+    LDH1.notes[b['名'] + '中心'] = {x: x, z: z, 站立y: y0, 原地形中位: b['原地形中位'], 命中: found.slice(0, 3)};
+    LDH1.checks[b['名'] + '站立层离原地形中位不超过4格'] = Math.abs(y0 - 1 - b['原地形中位']) <= 4;
+    if (b['名'] === '讨伐场') {
+      var roof = block(x, y0 + 34, z);
       LDH1.checks['讨伐场中心y0加34为玻璃顶'] = roof === 'minecraft:light_gray_stained_glass';
-      LDH1.notes[b.name + '中心'] = {x: x, z: z, 屋顶: roof};
       return;
     }
-    LDH1.checks[b.name + '中心y0至y0加10有建筑'] = found.length > 0;
-    LDH1.notes[b.name + '中心'] = {x: x, z: z, 命中: found};
+    LDH1.checks[b['名'] + '中心y0至y0加10有建筑'] = found.length > 0;
   });
-  var arena = block(65, -1, 145);
-  LDH1.notes['讨伐门位中心方块'] = arena;
-  LDH1.notes['斗兽场中心屋顶y0加34'] = block(65, 34, 145);
-  LDH1.checks['斗兽场中央为平滑石'] = arena === 'minecraft:smooth_stone';
-  var box = new Box(p.x, p.y-5, p.z, p.x+130, p.y+46, p.z+197);
+  var a = L['斗兽场中心'];
+  LDH1.checks['斗兽场中央为平滑石'] = block(a[0], a[1], a[2]) === 'minecraft:smooth_stone';
+  var f = L['农田作物'];
+  LDH1.notes['农田作物'] = block(f[0], f[1], f[2]);
+  LDH1.checks['农田有作物'] = LDH1.notes['农田作物'] === 'minecraft:wheat';
+  // 路：抽样点地表应为土路或木桥。
+  var bad = [], total = 0;
+  Object.keys(L['路']).forEach(function (k) {
+    L['路'][k].forEach(function (p) {
+      total++;
+      var top = Number(world.getHeight(HM.MOTION_BLOCKING_NO_LEAVES, p[0], p[1])) - 1;
+      var id = block(p[0], top, p[1]);
+      if (id !== 'minecraft:dirt_path' && id !== 'minecraft:spruce_planks') bad.push([k, p[0], top, p[1], id]);
+    });
+  });
+  LDH1.notes['路抽样'] = {总数: total, 不是路面: bad.slice(0, 8)};
+  LDH1.checks['路抽样全是土路或木桥'] = bad.length === 0;
+  var bb = L['范围外框'];
+  var box = new Box(bb[0], -64, bb[1], bb[2]+1, 320, bb[3]+1);
   var villagers = Number(world.getEntitiesOfClass(Villager, box).size());
   var bats = Number(world.getEntitiesOfClass(Bat, box).size());
   LDH1.notes['城内实体'] = {村民: villagers, 蝙蝠: bats};
   LDH1.checks['城内村民为零'] = villagers === 0;
   LDH1.checks['城内蝙蝠为零'] = bats === 0;
-  // 11-03 改为无外墙、外沿坡接野外、东南农田。
-  var edge = [block(0, 2, 30), block(30, 2, 0), block(129, 2, 30), block(30, 2, 196)];
-  LDH1.notes['原城墙位置y0加2'] = edge;
-  LDH1.checks['无外城墙'] = edge.every(function (id) { return id !== 'minecraft:stone_bricks'; });
-  var crop = block(114, 0, 100);
-  LDH1.notes['农田作物'] = crop;
-  LDH1.checks['东南农田有作物'] = crop === 'minecraft:wheat';
   // 防刷怪：按原版条件（脚下方块允许僵尸生成、所在格无碰撞无液体）找方块光为 0 的点。
   var LightLayer = Java.loadClass('net.minecraft.world.level.LightLayer');
-  var HM = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types');
   var EntityType = Java.loadClass('net.minecraft.world.entity.EntityType');
   function dark(x, y, z) {
     var pos = new BP(x, y, z), below = pos.below();
@@ -94,22 +112,21 @@ function h1Inspect(server) {
     if (!world.getBlockState(below).isValidSpawn(world, below, EntityType.ZOMBIE)) return false;
     return Number(world.getBrightness(LightLayer.BLOCK, pos)) === 0;
   }
-  var surface = [], inside = [];
-  for (var sx = -12; sx <= 141; sx++) {
-    for (var sz = -12; sz <= 208; sz++) {
-      // 与 hub_city.py 同口径：离城矩形欧氏距离向上取整不超过 12 格才算主城范围。
-      var ex = Math.max(0, -sx, sx-129), ez = Math.max(0, -sz, sz-196);
-      if (Math.ceil(Math.sqrt(ex*ex + ez*ez)) > 12) continue;
-      var top = Number(world.getHeight(HM.MOTION_BLOCKING_NO_LEAVES, p.x+sx, p.z+sz));
-      if (dark(p.x+sx, top, p.z+sz)) surface.push([sx, top-p.y, sz]);
+  var surface = [], inside = [], cols = 0;
+  L['主城范围'].forEach(function (r) {
+    for (var x = r[1]; x <= r[2]; x++) {
+      cols++;
+      var top = Number(world.getHeight(HM.MOTION_BLOCKING_NO_LEAVES, x, r[0]));
+      if (dark(x, top, r[0])) surface.push([x, top, r[0]]);
     }
-  }
-  buildings.forEach(function (b) {
-    for (var bx = b.x; bx < b.x+b.w; bx++)
-      for (var bz = b.z; bz < b.z+b.d; bz++)
-        for (var by = -6; by <= 40; by++)
-          if (dark(p.x+bx, p.y+by, p.z+bz)) inside.push([b.name, bx, by, bz]);
   });
+  L['建筑'].forEach(function (b) {
+    for (var bx = b.x; bx < b.x + b['宽']; bx++)
+      for (var bz = b.z; bz < b.z + b['深']; bz++)
+        for (var by = b['站立y'] - 6; by <= b['站立y'] + 40; by++)
+          if (dark(bx, by, bz)) inside.push([b['名'], bx, by, bz]);
+  });
+  LDH1.notes['主城范围列数'] = cols;
   LDH1.notes['地表暗处可刷怪点'] = {数量: surface.length, 例: surface.slice(0, 8)};
   LDH1.notes['建筑内暗处可刷怪点'] = {数量: inside.length, 例: inside.slice(0, 8)};
   LDH1.checks['主城范围地表无暗处可刷怪点'] = surface.length === 0;
@@ -124,17 +141,11 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
     var phase = String(Java.loadClass('com.mojang.brigadier.arguments.StringArgumentType').getString(ctx, 'phase'));
     try {
       if (phase === 'run') {
-        var world = server.overworld();
-        var HM = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types');
-        var y = 100;
-        try {
-          y = Number(world.getHeight(HM.MOTION_BLOCKING_NO_LEAVES, 1000, 1000));
-          if (!isFinite(y) || y <= Number(world.getMinBuildHeight())) y = 100;
-        } catch (heightError) {
-          LDH1.notes['地表高度兜底'] = String(heightError);
-        }
-        LDH1.origin = {x: 1000, y: y, z: 1000};
-        LDH1.notes['城原点'] = LDH1.origin;
+        // 数据包坐标是绝对的（按实测地形生成）；布局由生成器写在数据包根目录。
+        LDH1.layout = h1Js(JsonIO.read('scenario-tmp/datapacks/datapack/hub_layout.json'));
+        if (!LDH1.layout) throw Error('读不到 hub_layout.json');
+        LDH1.origin = {x: 0, y: 0, z: 0};
+        LDH1.notes['广场中心'] = LDH1.layout['广场中心'];
         var Source = Java.loadClass('net.minecraft.commands.CommandSource');
         // 只收失败，避免数百条 fill 成功消息淹没摘要；真实失败单独落入结果。
         var sink = new Source({
@@ -162,7 +173,9 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         LDH1.source = server.createCommandSourceStack().withSource(sink);
         // 查询函数已加载，避免未安装数据包时把原世界方块当成生成成功。
         var RL = Java.loadClass('net.minecraft.resources.ResourceLocation');
-        ['load', 'build', 'unload'].forEach(function (name) {
+        var parts = [];
+        for (var i = 1; i <= Number(LDH1.layout['分段']); i++) parts.push('build_' + i);
+        ['load', 'unload'].concat(parts).forEach(function (name) {
           LDH1.checks['函数hub:' + name + '已加载'] = !!server.getFunctions().get(RL.parse('hub:' + name)).isPresent();
         });
         if (Object.keys(LDH1.checks).some(function (k) { return !LDH1.checks[k]; }))
@@ -175,7 +188,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           try {
             LDH1.notes['加载后等待tick'] = Number(server.getTickCount()) - loadTick;
             LDH1.notes['建城前TPS'] = h1Tps(server);
-            h1Command(server, 'build');
+            parts.forEach(function (name) { h1Command(server, name); });
             var buildTick = Number(server.getTickCount());
             server.scheduleInTicks(100, function () {
               if (!LDH1.active) return;

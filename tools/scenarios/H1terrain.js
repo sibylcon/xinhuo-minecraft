@@ -1,22 +1,34 @@
 // PHASES: gen,wait:150,check
 // 只生成主城候选区的原始地形，配合 --keep-world 留给 hub_city.py 读区块文件选址；不放任何方块。
-// 预览用：从 (1000,1000) 找最近的平原，以它为中心生成 320×320。线上选址（K20）读线上世界，不用本场景。
+// 预览用：按群系噪声在 (1000,1000) 周围 ±3000 粗扫，挑 320×320 内全是陆地平缓群系的点，以它为中心生成。
+// 线上选址（K20）读线上世界，不用本场景。
 var LDHT = null, LDHTsaid = '';
 
-function hubLocate(server, biomes) {
+function hubLocate(server) {
   var world = server.overworld();
-  var RK = Java.loadClass('net.minecraft.resources.ResourceKey');
-  var Registries = Java.loadClass('net.minecraft.core.registries.Registries');
-  var RL = Java.loadClass('net.minecraft.resources.ResourceLocation');
-  var BP = Java.loadClass('net.minecraft.core.BlockPos');
-  var keys = biomes.map(function (b) { return RK.create(Registries.BIOME, RL.parse(b)); });
-  var found = world.findClosestBiome3d(function (h) {
-    return keys.some(function (k) { return h.is(k); });
-  }, new BP(1000, 100, 1000), 6400, 32, 64);
-  if (!found) return null;
-  var pos = found.getFirst();
-  LDHTsaid = String(found.getSecond().unwrapKey().get().location());
-  return {x: Number(pos.getX()), z: Number(pos.getZ()), 原文: LDHTsaid};
+  var good = /plains|meadow|forest|grove|savanna|field|prairie|steppe|orchard|valley|lavender|shrubland/;
+  var bad = /ocean|river|beach|shore|swamp|marsh|frozen|ice|snow|peak|mountain|desert|badlands|jungle|mushroom|cave|deep|lake/;
+  var best = null;
+  function name(x, z) {
+    return String(world.getUncachedNoiseBiome(x >> 2, 18, z >> 2).unwrapKey().get().location());
+  }
+  for (var cx = -2000; cx <= 4000; cx += 320) {
+    for (var cz = -2000; cz <= 4000; cz += 320) {
+      var score = 0, seen = {};
+      for (var dx = -160; dx <= 160; dx += 40) {
+        for (var dz = -160; dz <= 160; dz += 40) {
+          var b = name(cx + dx, cz + dz);
+          seen[b] = (seen[b] || 0) + 1;
+          if (bad.test(b)) score -= 3; else if (good.test(b)) score += 1;
+        }
+      }
+      var d = Math.hypot(cx - 1000, cz - 1000);
+      if (!best || score > best.score || (score === best.score && d < best.d))
+        best = {x: cx, z: cz, score: score, d: Math.round(d), 群系: seen};
+    }
+  }
+  LDHTsaid = JSON.stringify(best);
+  return best ? {x: best.x, z: best.z, 原文: best} : null;
 }
 
 ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
@@ -26,7 +38,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
     var phase = String(Java.loadClass('com.mojang.brigadier.arguments.StringArgumentType').getString(ctx, 'phase'));
     var checks = {}, notes = {}, error = '';
     if (!LDHT) {
-      var at = hubLocate(server, ['minecraft:plains', 'minecraft:meadow', 'minecraft:forest', 'minecraft:flower_forest', 'minecraft:birch_forest']) || {x: 1000, z: 1000, 原文: '未找到平原，用 (1000,1000)：' + LDHTsaid};
+      var at = hubLocate(server) || {x: 1000, z: 1000, 原文: '未找到平原，用 (1000,1000)：' + LDHTsaid};
       LDHT = {x0: at.x - 160, z0: at.z - 160, x1: at.x + 159, z1: at.z + 159, 定位: at};
     }
     var a = LDHT, mid = Math.floor((a.x0 + a.x1) / 2);
