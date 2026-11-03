@@ -1,0 +1,3 @@
+{"type": "liandong:hub",
+ "generator": {"type": "minecraft:flat",
+   "settings": {"biome": "liandong:hub", "layers": [], "lakes": false, "features": false, "structure_overrides": []}}}

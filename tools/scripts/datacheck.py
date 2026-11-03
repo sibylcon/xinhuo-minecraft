@@ -1047,6 +1047,46 @@ class Check:
         lightmanscurrency:coin_copper gateways:gate_pearl
     '''.split()
 
+    def hub_dimension(self):
+        base = self.pack / 'kubejs/data/liandong'
+        paths = [('dimension_type/hub.json', base / 'dimension_type/hub.json'),
+                 ('worldgen/biome/hub.json', base / 'worldgen/biome/hub.json'),
+                 ('dimension/hub.json', base / 'dimension/hub.json')]
+        for label, p in paths:
+            if not p.is_file():
+                self.fail('主城维度', '文件缺失：' + label); return
+        try:
+            dtype, biome, dim = (read(p) for _, p in paths)
+        except ValueError as exc:
+            self.fail('主城维度', 'JSON 无法解析：' + str(exc)); return
+
+        def resolve(kind, ident):
+            ns, _, name = ident.partition(':')
+            return self.pack / f'kubejs/data/{ns}/{kind}/{name}.json'
+
+        type_id = dim.get('type')
+        if not isinstance(type_id, str) or not resolve('dimension_type', type_id).is_file():
+            self.fail(paths[2][1], 'type 指向的 dimension_type 文件不存在：' + str(type_id))
+        biome_id = dim.get('generator', {}).get('settings', {}).get('biome')
+        if not isinstance(biome_id, str) or not resolve('worldgen/biome', biome_id).is_file():
+            self.fail(paths[2][1], 'generator.settings.biome 指向的群系文件不存在：' + str(biome_id))
+        spawners = biome.get('spawners')
+        if not isinstance(spawners, dict) or any(spawners.values()):
+            self.fail(paths[1][1], '主城群系不得刷任何生物（spawners 各分类须为空）')
+        if biome.get('features') != []:
+            self.fail(paths[1][1], '主城群系不得有 features')
+        if biome.get('has_precipitation') is not False:
+            self.fail(paths[1][1], '主城群系须 has_precipitation: false')
+        fixed = dtype.get('fixed_time')
+        if type(fixed) is not int:
+            self.fail(paths[0][1], 'fixed_time 须为整数（固定正午）')
+        if dtype.get('min_y', 0) + dtype.get('height', 0) < 320:
+            self.fail(paths[0][1], 'min_y + height 须 ≥ 320（城最高到 y 196，留余量）')
+        snbt = (self.pack / 'config/ftbessentials.snbt').read_text(encoding='utf-8')
+        lines = [ln for ln in snbt.splitlines() if re.match(r'\s*dimension_blacklist\s*:', ln)]
+        if len(lines) != 1 or 'liandong:hub' not in lines[0]:
+            self.fail('主城维度', 'ftbessentials.snbt 的 rtp dimension_blacklist 须含 liandong:hub')
+
     def menu(self):
         path = self.pack / 'kubejs/config/liandong_menu.json'
         config = read(path)
@@ -1153,7 +1193,8 @@ class Check:
         if missing:
             self.fail('注册表', 'pack 清单有、test-server/mods 缺的 jar（先补 jar 再跑）：' + '、'.join(missing))
         for fn in (self.references, self.advances, self.language, self.gates, self.switches,
-                   self.skills, self.collections, self.level, self.economy_flow, self.gateways, self.menu, self.economy,
+                   self.skills, self.collections, self.level, self.economy_flow, self.gateways,
+                   self.hub_dimension, self.menu, self.economy,
                    self.balance): fn()
         return {'通过': not self.errors, '引用数': len(self.checked), '材料锁': self.locks,
                 '语言检查': self.language_summary,
