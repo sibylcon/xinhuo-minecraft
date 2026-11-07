@@ -49,12 +49,14 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         var s0 = LDHub.cfg.spawn;
         // 出生点区块也强制加载：冷启动卡顿时 mock 刚传送、区块未就绪，TNT 会被静默吞掉（11-04 H3 第1轮）。
         server.runCommandSilent('execute in liandong:hub run forceload add ' + s0.x + ' ' + s0.z);
-        server.runCommandSilent('execute in liandong:hub run forceload add 0 173');
+        var sg = LDHub.cfg.sign;
+        server.runCommandSilent('execute in liandong:hub run forceload add ' + Math.floor(sg.x) + ' ' + Math.floor(sg.z));
         H2.ground = String(hub.getBlock(s0.x, s0.y - 1, s0.z).id);
         // TNT 放在出生点旁 2 格：若主城保护没生效会直接炸到脚下地面，check 阶段拿 H2.ground 对出来。
-        server.runCommandSilent('execute in liandong:hub run summon minecraft:tnt 0.0 76.0 173.0 {fuse:1s}');
+        server.runCommandSilent('execute in liandong:hub run summon minecraft:tnt ' + (s0.x + 2).toFixed(1) + ' ' +
+          (s0.y + 1).toFixed(1) + ' ' + s0.z.toFixed(1) + ' {fuse:1s}');
       } else if (phase === 'check') {
-        var mock = H2.mock, s = LDHub.cfg.spawn;
+        var mock = H2.mock, s = LDHub.cfg.spawn, sg = LDHub.cfg.sign;
         // 1 首次上线进主城出生点
         checks['首次上线进主城出生点'] = String(mock.serverLevel().dimension) === 'liandong:hub' &&
           at(mock, s.x + 0.5, s.y, s.z + 0.5);
@@ -225,6 +227,23 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         LDHub.fromHub(mock);
         checks['城里回到进城前位置'] = !!prev && String(mock.serverLevel().dimension) === prev.dim &&
           at(mock, prev.x + 0.5, prev.y, prev.z + 0.5);
+        // 10b 取消生存世界出生点：死后床没起作用就进主城；床生效、从末地回来照原版。
+        var OW = Java.loadClass('net.minecraft.world.level.Level').OVERWORLD;
+        checks['末地回来不进城'] = LDHub.onRespawn(mock, true) === false;
+        mock.setRespawnPosition(OW, new BP(10, 70, 20), 0, true, false);
+        checks['床边重生不进城'] = LDHub.respawnedAtHome(mock) === true && LDHub.onRespawn(mock, false) === false;
+        mock.setRespawnPosition(OW, null, 0, false, false);
+        checks['无床重生进主城'] = LDHub.onRespawn(mock, false) === true && LDHub.prevOf(mock) === null;
+        // 北墙大字：首次进城时已生成（遥测 sign_add），再调用不重复；读回 NBT 核对字、大小、朝向。
+        var signAgain = LDHub.ensureSign(server), signs = [];
+        hub.getAllEntities().forEach(function (en) { if (en.getTags().contains('ld_hub_sign')) signs.push(en); });
+        var signNbt = signs.length ? signs[0].saveWithoutId(new (Java.loadClass('net.minecraft.nbt.CompoundTag'))()) : null;
+        notes['北墙大字'] = signNbt ? String(signNbt.toString()).substring(0, 600) : '无';
+        checks['北墙大字生成一次'] = signAgain === false && signs.length === 1 && telHas(LDHub, 'sign_add ') &&
+          Math.abs(signs[0].getX() - sg.x) < 0.01 && Math.abs(signs[0].getZ() - sg.z) < 0.01;
+        checks['北墙大字内容与大小'] = !!signNbt && String(signNbt.getString('text')).indexOf(String(sg.text)) >= 0 &&
+          String(signNbt.getCompound('transformation').toString()).indexOf('scale:[' + sg.scale + '.0f') >= 0 &&
+          String(signNbt.getString('billboard')) === 'fixed';
         var openTravel = function (pl) {
           if (pl.containerMenu !== pl.inventoryMenu) pl.doCloseContainer();
           LDGui.open(pl, 'travel');
@@ -232,8 +251,8 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         };
         var pOut = fake(server, 'LDH2Out'), pIn = fake(server, 'LDH2In', hub);
         pIn.setPos(s.x + 0.5, s.y, s.z + 0.5);
-        checks['城外传送页有回主城'] = String(openTravel(pOut).getSlot(7, 1).getItem().getHoverName().getString()) === '回主城';
-        checks['城里传送页是回野外'] = String(openTravel(pIn).getSlot(7, 1).getItem().getHoverName().getString()) === '回野外';
+        checks['城外传送页有回主城'] = String(openTravel(pOut).getSlot(4, 1).getItem().getHoverName().getString()) === '回主城';
+        checks['城里传送页是回野外'] = String(openTravel(pIn).getSlot(4, 1).getItem().getHoverName().getString()) === '回野外';
         pOut.doCloseContainer(); pIn.doCloseContainer();
         // 11 遥测
         checks['遥测齐全'] = telHas(LDHub, 'first_join test-mock-player') && telHas(LDHub, 'to_hub test-mock-player') &&

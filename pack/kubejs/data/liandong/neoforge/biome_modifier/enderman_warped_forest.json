@@ -1,0 +1,5 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "minecraft:warped_forest",
+  "spawners": {"type": "minecraft:enderman", "weight": 100, "minCount": 4, "maxCount": 4}
+}

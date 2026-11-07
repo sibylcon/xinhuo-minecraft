@@ -348,6 +348,12 @@
         "item": "minecraft:map",
         "count": 1,
         "cost": 10
+      },
+      "pearl": {
+        "name": "末影珍珠",
+        "item": "minecraft:ender_pearl",
+        "count": 4,
+        "cost": 60
       }
     },
     "sell": {

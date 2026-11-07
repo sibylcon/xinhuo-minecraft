@@ -8,8 +8,13 @@ var LDSpawnSafety = (() => {
   // 只在当前运行期记连死；重生换玩家对象，仍按 UUID 续上，不写玩家存档。
   var chains = {};
 
+  // safe_dimensions 整个维度都不自然刷怪：主城群系的 spawners 虽为空，Born in Chaos 用 neoforge:any 给所有群系（含主城）都加了怪。
+  var safeDims = cfg.safe_dimensions || [];
+
   function protectedAt(level, x, z) {
-    if (String(level.dimension) !== 'minecraft:overworld') return false;
+    var dim = String(level.dimension);
+    if (safeDims.indexOf(dim) >= 0) return true;
+    if (dim !== 'minecraft:overworld') return false;
     var sp = level.getSharedSpawnPos(), r = Number(cfg.radius);
     var dx = x - sp.x, dz = z - sp.z;
     return dx * dx + dz * dz < r * r;

@@ -25,7 +25,7 @@ var LDGui = (() => {
   var CAT_ORDER = ['combat', 'mining', 'farming', 'fishing', 'husbandry', 'engineering', 'arcane'];
   // 按钮与场景共用这些模板，场景不得另抄一份命令。
   var COMMANDS = {
-    home: 'home {home}', sethome: 'sethome {home}', spawn: 'spawn', back: 'back', rtp: 'rtp',
+    home: 'home {home}', sethome: 'sethome {home}', back: 'back', rtp: 'rtp',
     tpa: 'tpa {target}', enderchest: 'enderchest', crafting: 'open crafting', trashcan: 'trashcan',
     stonecutter: 'open stonecutter', anvil: 'open anvil', smithing: 'open smithing',
     market: 'lcterminal', claim: 'ftbchunks claim', unclaim: 'ftbchunks unclaim',
@@ -649,13 +649,13 @@ var LDGui = (() => {
   function travel(gui, st, p) {
     nav(gui, st, p, 'homes', 2, 1, 'minecraft:white_bed', '我的家',
       [gray('选家回去，或把当前位置保存为家/远行点'), gray('覆盖旧位置前会再次确认')]);
-    commandButton(gui, st, p, 4, 1, 'minecraft:grass_block', '出生点', 'spawn');
     commandButton(gui, st, p, 5, 1, 'minecraft:ender_pearl', '回到上一个位置', 'back', [gray('死亡或传送后，可以从这里回去')]);
     commandButton(gui, st, p, 6, 1, 'minecraft:compass', '随机远行', 'rtp');
     // 主城格：城里给「回野外」，城外给「回主城」；动作在 LDHub，这里只转调。
+    // 11-04 取消生存世界出生点，原「出生点」格（第 4 格）让给主城格。
     safe('主城格', function () {
       var inHub = String(p.serverLevel().dimension) === 'liandong:hub';
-      put(gui, 7, 1, Item.of(inHub ? 'minecraft:oak_door' : 'minecraft:lodestone'), gold(inHub ? '回野外' : '回主城'),
+      put(gui, 4, 1, Item.of(inHub ? 'minecraft:oak_door' : 'minecraft:lodestone'), gold(inHub ? '回野外' : '回主城'),
         inHub ? [gray('回到进城前的位置'), gray('没有记录就回床或世界出生点'), yellow('点击执行')] :
           [gray('去云上的主城：出生点、商店、委托、讨伐门'), gray('回程用主城里的回野外'), yellow('点击执行')],
         function () {

@@ -1,6 +1,7 @@
 {
   "enabled": true,
   "radius": 48,
+  "safe_dimensions": ["liandong:hub"],
   "cancel_spawn_types": ["NATURAL", "CHUNK_GENERATION", "PATROL", "REINFORCEMENT"],
   "respawn_resistance_seconds": 10,
   "respawn_resistance_amplifier": 4,

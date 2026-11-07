@@ -1,12 +1,12 @@
 name = "薪火"
 author = "tirn"
-version = "1.0.16"
+version = "1.0.18"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "a069a4f9fa6d4ff41b070db947a7c920c31c4d2c6fe68f4aca6b5d808a9bde4d"
+hash = "83240703f214c7e2b2b9323a5f52ed8f32ef514af088a3fb84214f6bbd946699"
 
 [versions]
 minecraft = "1.21.1"

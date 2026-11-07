@@ -6,7 +6,8 @@ var LDHub = (() => {
       var BucketItem = Java.loadClass('net.minecraft.world.item.BucketItem');
   var FTBPos = Java.loadClass('dev.ftb.mods.ftbessentials.util.TeleportPos');
   var HUB = 'liandong:hub', MARK = 'ld_hub_seen', PREV = 'ld_hub_prev',
-    TAG = 'ld_hub_npc', PAGE_TAG = 'ld_hub_page_', CMD_TAG = 'ld_hub_cmd_', BOARD_TAG = 'ld_hub_board';
+    TAG = 'ld_hub_npc', PAGE_TAG = 'ld_hub_page_', CMD_TAG = 'ld_hub_cmd_', BOARD_TAG = 'ld_hub_board',
+    SIGN_TAG = 'ld_hub_sign';
   var telLog = [], lastEnsure = 0;
 
   function nameOf(p) { return String(p.getGameProfile().getName()); }
@@ -45,6 +46,25 @@ var LDHub = (() => {
     if (typeof LDHints !== 'undefined') LDHints.cfg.hints.filter(h => h.trigger.hub).forEach(h => LDHints.fire(p, h));
   }
 
+  // 11-04 取消生存世界出生点：死亡后床/重生锚没起作用（没设过或被毁）就落到主城，不落野外出生点。
+  // 从末地回来不算死亡，照原版走。
+  function respawnedAtHome(p) {
+    var bp = p.getRespawnPosition();
+    if (!bp || String(p.getRespawnDimension().location()) !== String(p.serverLevel().dimension)) return false;
+    var dx = p.getX() - bp.getX() - 0.5, dz = p.getZ() - bp.getZ() - 0.5;
+    return dx * dx + dz * dz <= 9;
+  }
+  function onRespawn(p, endConquered) {
+    if (endConquered || isHub(p) || respawnedAtHome(p)) return false;
+    // 进城前记录是上次进城留下的，死后再用会把人送回很久以前的地方；清掉，回野外改走床或世界出生点。
+    p.persistentData.remove(PREV);
+    p.server.scheduleInTicks(1, function () {
+      try { goSpawn(p); ensureSoon(p.server); tel('respawn', nameOf(p)); }
+      catch (err) { console.warn('[主城] 重生进城失败 ' + err); }
+    });
+    return true;
+  }
+
   function onLogin(p) {
     try {
       if (p.persistentData.getBoolean(MARK) || !isNew(p)) return;
@@ -52,7 +72,7 @@ var LDHub = (() => {
       recordPrev(p);
       tel('first_join', nameOf(p));
       p.server.scheduleInTicks(1, function () {
-        try { goSpawn(p); ensureSoon(p.server); refreshBoard(p.server); }
+        try { goSpawn(p); ensureSoon(p.server); refreshBoard(p.server); ensureSign(p.server); }
         catch (err) { console.warn('[主城] 首次进城失败 ' + err); }
       });
     } catch (err) { console.warn('[主城] 登录检查失败 ' + err); }
@@ -67,6 +87,7 @@ var LDHub = (() => {
     ensureSoon(p.server);
     tel('to_hub', nameOf(p), from ? from.dim : '?');
     refreshBoard(p.server);
+    ensureSign(p.server);
     return '欢迎来到主城';
   }
   // 回野外选目标：进城前的位置 > 床 > 世界出生点。
@@ -138,7 +159,7 @@ var LDHub = (() => {
     var lv = level(server), added = 0, data = server.persistentData;
     if (!lv) return 0;
     cfg.npcs.forEach(function (npc) {
-      var key = 'ld_hub_npc_' + npc.name;
+      var key = 'ld_hub_npc_' + npc.name + (npc.rev ? '#' + npc.rev : '');
       if (data.getBoolean(key)) return;
       if (!lv.getChunkSource().hasChunk(npc.x >> 4, npc.z >> 4)) return;
       if (!npcAt(lv, npc)) { spawnNpc(lv, npc); added++; }
@@ -214,6 +235,26 @@ var LDHub = (() => {
     else owners.forEach(function (r) { lines.push(String(r.name) + ' · ' + String(r.date)); });
     return lines;
   }
+  // 北墙大字只生成一次（记在服务器数据里，理由同 NPC）；要重放，删掉实体后清 ld_hub_sign_<文字> 标记。
+  function ensureSign(server) {
+    var lv = level(server), sg = cfg.sign, data = server.persistentData;
+    if (!lv || !sg) return false;
+    var key = SIGN_TAG + '_' + sg.text;
+    if (data.getBoolean(key) || !lv.getChunkSource().hasChunk(Math.floor(sg.x) >> 4, Math.floor(sg.z) >> 4)) return false;
+    var text = JSON.stringify({text: String(sg.text), color: String(sg.color), bold: true})
+      .replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    var k = Number(sg.scale) + 'f';
+    // 坐标一律带小数：命令里整数 x/z 会被自动挪到方块中心（+0.5），字就偏了。
+    var pos = [sg.x, sg.y, sg.z].map(function (v) { return Number(v).toFixed(3); }).join(' ');
+    // Rotation 0 = 正面朝南，站在墙前往北看是正字；不加底色、不受明暗影响，像漆在墙上。
+    server.runCommandSilent('execute in ' + HUB + ' run summon minecraft:text_display ' + pos +
+      ' {Tags:["' + SIGN_TAG + '"],billboard:"fixed",Rotation:[0f,0f],background:0,shadow:0b,line_width:400,' +
+      'brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],' +
+      'translation:[0f,0f,0f],scale:[' + k + ',' + k + ',' + k + ']},text:\'' + text + '\'}');
+    data.putBoolean(key, true);
+    tel('sign_add', String(sg.text), sg.x + ',' + sg.y + ',' + sg.z);
+    return true;
+  }
   function refreshBoard(server) {
     var lv = level(server), b = cfg.board;
     if (!lv || !lv.getChunkSource().hasChunk(Math.floor(b.x) >> 4, Math.floor(b.z) >> 4)) return false;
@@ -270,7 +311,7 @@ var LDHub = (() => {
   }
 
   return {cfg: cfg, telLog: telLog, level: level, isHub: isHub, isAdmin: isAdmin, isNew: isNew,
-    onLogin: onLogin, toHub: toHub, fromHub: fromHub, backTarget: backTarget, prevOf: prevOf,
+    onLogin: onLogin, onRespawn: onRespawn, respawnedAtHome: respawnedAtHome, ensureSign: ensureSign, toHub: toHub, fromHub: fromHub, backTarget: backTarget, prevOf: prevOf,
     catchVoid: catchVoid, ensureNpcs: ensureNpcs, npcPage: npcPage, npcCommand: npcCommand, npcInteract: npcInteract,
     noteLevel: noteLevel, boardLines: boardLines, refreshBoard: refreshBoard,
     onHurt: onHurt, onBreak: onBreak, onPlace: onPlace, onBucket: onBucket, onBoom: onBoom,
@@ -283,11 +324,12 @@ function tryCancel(e, fn) {
   try { cancel = fn(e); } catch (err) { console.warn('[主城] 事件处理失败 ' + err); }
   if (cancel) e.cancel();
 }
+PlayerEvents.respawned(e => { try { LDHub.onRespawn(e.player, e.isEndConquered()); } catch (err) { console.warn('[主城] 重生检查失败 ' + err); } });
 PlayerEvents.loggedIn(e => { try { LDHub.noteLevel(e.player); LDHub.onLogin(e.player); } catch (err) { console.warn('[主城] 登录检查失败 ' + err); } });
 ServerEvents.loaded(e => {
   var server = e.server;
   server.scheduleRepeatingInTicks(LDHub.cfg.board.refresh_ticks, function () {
-    try { LDHub.refreshBoard(server); } catch (err) { console.warn('[主城] 看板刷新失败 ' + err); }
+    try { LDHub.refreshBoard(server); LDHub.ensureSign(server); } catch (err) { console.warn('[主城] 看板刷新失败 ' + err); }
   });
 });
 EntityEvents.beforeHurt('minecraft:player', e => tryCancel(e, LDHub.onHurt));
