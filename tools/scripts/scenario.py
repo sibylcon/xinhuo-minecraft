@@ -5,6 +5,7 @@
 - --dim 把一个维度文件夹放进临时世界的 dimensions/liandong/hub/；--keep-dim 停服后把它拷出到 ops/hub/ 下（H4b 交升级好的主城）。
 - 世界每次从 --world 复制一份到 test-server/scenario-tmp，跑完删掉，原档不动。
 - server.properties 临时改成离线、spawn-protection=0（与线上 ops 模板一致），结束必还原。
+- 模组配置（pack/config、defaultconfigs）每次覆盖到测试服、不还原（测试服＝要发的包）。
 - 先把 pack/kubejs 的 server_scripts / startup_scripts / config / data / assets 精确同步到测试服，结束还原，测的就是 pack 源。
 - 场景脚本注册 /ld-scenario <阶段>，把结果写到 kubejs/exported/scenario.json：
   {"checks": {"名字": true/false, ...}, "notes": {...}, "error": ""}
@@ -42,6 +43,25 @@ OVERRIDES = {'level-name': TMP_WORLD, 'online-mode': 'false', 'spawn-protection'
 def busy():
     r = subprocess.run(['pgrep', '-f', 'unix_args.txt nogui'], capture_output=True, text=True)
     return r.stdout.strip()
+
+
+MOD_CONFIG_DIRS = ('config', 'defaultconfigs')
+
+
+def sync_mod_configs():
+    """模组配置（pack/config、pack/defaultconfigs）覆盖到测试服且不还原：测试服就该和要发的包一样。
+    K27 教训：只同步 kubejs 时，测试服跑了一周旧的 Mek/冷汗/罗盘/随机传送配置，场景和 x4dump 测的不是发的包。"""
+    changed = []
+    for sub in MOD_CONFIG_DIRS:
+        for f in sorted((ROOT / 'pack' / sub).rglob('*')):
+            if not f.is_file():
+                continue
+            dst = SERVER / sub / f.relative_to(ROOT / 'pack' / sub)
+            if not dst.is_file() or dst.read_bytes() != f.read_bytes():
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(f, dst)
+                changed.append(f'{sub}/{f.relative_to(ROOT / "pack" / sub)}')
+    return changed
 
 
 SYNC_DIRS = ('server_scripts', 'startup_scripts', 'config', 'data', 'assets')
@@ -123,7 +143,7 @@ def main():
     for sub in SYNC_DIRS:
         shutil.copytree(SERVER / 'kubejs' / sub, Path(backup.name) / sub)
     try:
-        synced = sync_pack()
+        synced = sync_mod_configs() + sync_pack()
         shutil.rmtree(SERVER / TMP_WORLD, ignore_errors=True)
         shutil.copytree(src_world, SERVER / TMP_WORLD, ignore=shutil.ignore_patterns('session.lock'))
         if datapack:

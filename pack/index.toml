@@ -6,7 +6,7 @@ hash = "9d3e87e36b49f264e6b65e6f11032696ea4ef1781abe626e37589d6955a6aef4"
 
 [[files]]
 file = "config/Mekanism/tools-materials-startup.toml"
-hash = "5d9db80b2750eca90e5574bb1bb3c743ddd6cb699fd881280166c559c2cd9217"
+hash = "2d9760c4ba75abefcf41023fa48ee7b948401161694b46255894d00c27b96af7"
 
 [[files]]
 file = "config/almostunified/duplicates.json"
@@ -618,7 +618,7 @@ hash = "8e22508ad5f57b4ccf3b550724ba9c3a0b27a5b21228d69214d060ece7c1097f"
 
 [[files]]
 file = "kubejs/config/liandong_menu.json"
-hash = "f0c1859ab1687a772b48466ea8f0ddd64dd2947d5b96f03cd4d7e452c704b406"
+hash = "c428d0bcef0e50c6ec26607264edc8cb366b345e4cc7df03a012b5565468254e"
 
 [[files]]
 file = "kubejs/config/liandong_museum.json"
@@ -626,7 +626,7 @@ hash = "b4b7fac6612f15cb7192a36200fe6c7801fce3f4744d0a2f724ff1b6d1ceea7b"
 
 [[files]]
 file = "kubejs/config/liandong_power_caps.json"
-hash = "bbc2ac63b5daca41d1cc2c456d6f9e1a49e23019c9e9c4e84fb58cbf71ab6fd3"
+hash = "4d15dfd62539946efbbf7340ffed293b3a1e9be9956fbe7283fc2abde50b1c34"
 
 [[files]]
 file = "kubejs/config/liandong_quench.json"
@@ -2690,7 +2690,7 @@ hash = "7de26f1fdfd01501f5d7e544f85d05b061fb0535a30088cf35a1d600dd134739"
 
 [[files]]
 file = "kubejs/startup_scripts/01_power_caps.js"
-hash = "999fc5e3f01670a9031ec34e79d5a65ef33627464a6bae8b915e41b80c1ed230"
+hash = "e5958746057a05ae26ff6c9c449e6f5ea5e041ea64613bc968f42fe229ea889b"
 
 [[files]]
 file = "mods/ae2.pw.toml"

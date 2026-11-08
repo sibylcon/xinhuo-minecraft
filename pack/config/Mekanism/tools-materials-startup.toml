@@ -589,7 +589,7 @@
 		#Base attack damage of Refined Obsidian items.
 		# Default: 8.0
 		# Range: 0.0 ~ 3.4028234663852886E38
-		refined_obsidianAttackDamage = 6.0
+		refined_obsidianAttackDamage = 5.0
 		#Natural enchantability factor of Refined Obsidian items.
 		# Default: 18
 		# Range: > 0
@@ -615,7 +615,7 @@
 		#Attack speed of Refined Obsidian pickaxes.
 		refined_obsidianPickaxeAtkSpeed = -2.799999952316284
 		#Attack damage modifier of Refined Obsidian hoes. Must be greater than or equal to negative Base Damage.
-		refined_obsidianHoeDamage = -8.0
+		refined_obsidianHoeDamage = -5.0
 		#Attack speed of Refined Obsidian hoes.
 		refined_obsidianHoeAtkSpeed = 5.0
 		#Attack damage modifier of Refined Obsidian paxels. Must be greater than or equal to negative Base Damage.
@@ -663,7 +663,7 @@
 		#Protection value of Refined Obsidian chestplates.
 		# Default: 12
 		# Range: > 0
-		refined_obsidianChestplateArmor = 12
+		refined_obsidianChestplateArmor = 10
 		#Maximum durability of Refined Obsidian helmets.
 		# Default: 825
 		# Range: > 1
@@ -671,4 +671,4 @@
 		#Protection value of Refined Obsidian helmets.
 		# Default: 6
 		# Range: > 0
-		refined_obsidianHelmetArmor = 6
+		refined_obsidianHelmetArmor = 5

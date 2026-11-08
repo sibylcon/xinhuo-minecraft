@@ -803,7 +803,10 @@ def analyse(d=None, quiet=False):
             continue
         des, why = max(reasons)
         act = full[it][0]
-        if des - act >= gap:
+        pw = [r for r in reasons if r[1].startswith(('护甲 ', '每秒伤害 '))]
+        if pw and max(pw)[0] - act >= d.anchors['rules']['power_gap'] and des - act < gap:
+            des, why = max(pw)
+        if des - act >= gap or (why.startswith(('护甲 ', '每秒伤害 ')) and des - act >= d.anchors['rules']['power_gap']):
             kind = '买/领来的捷径' if why.startswith('正当渠道') else '跳阶'
             issues.append({'物品': it, '设计阶': des, '实际最早阶': act, '差': des - act, '类': kind,
                            '设计依据': why, '路线': route(full, it)})

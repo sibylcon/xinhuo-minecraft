@@ -1561,7 +1561,21 @@ def main():
     # ⑨ 阶段体检（K26b）：全渠道算实际最早阶，比设计阶跳 ≥2 阶且没进 progression_known.json 就不过
     sys.stdout.flush()
     stage = subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'progression.py'), '--quiet']).returncode
-    return 0 if report['通过'] and overlay == 0 and stage == 0 else 1
+    # ⑩ 测试服配置＝包（K27）：不一致时场景和 x4dump 测的不是要发的包，阶段体检里的属性数值也会算错
+    stale = []
+    for sub in ('config', 'defaultconfigs'):
+        base = args.root / 'pack' / sub
+        for f in base.rglob('*'):
+            if f.is_file():
+                t = args.root / 'test-server' / sub / f.relative_to(base)
+                if not t.is_file() or t.read_bytes() != f.read_bytes():
+                    stale.append(f'{sub}/{f.relative_to(base)}')
+    if stale:
+        print(f'⑩ 测试服配置与包不一致 {len(stale)} 个：' + '、'.join(stale[:6]) +
+              '；跑 python3 -c "import sys;sys.path.insert(0,\'tools/scripts\');import scenario;scenario.sync_mod_configs()" 或任一场景自动同步，改了属性类配置还要重导 x4dump')
+    else:
+        print('⑩ 测试服配置与包一致')
+    return 0 if report['通过'] and overlay == 0 and stage == 0 and not stale else 1
 
 
 if __name__ == '__main__':

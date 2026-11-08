@@ -280,7 +280,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       run('传送合页空列表', function() {
         var g=open(p,'travel');
         checks['没有石碑显示空列表及点亮方法'] = name(g,4,3)==='还没有点亮的传送石碑' && lore(g,4,3).indexOf('右键点亮') >= 0;
-        checks['传送页四个入口存在且家管理合并（第4格回主城）'] = [[2,'我的家'],[4,'回主城'],[5,'回到上一个位置'],[6,'随机远行']].every(r => name(g,r[0],1) === r[1]) && item(g,3,1).isEmpty();
+        checks['传送页五个入口存在（第3格我的铺子、第4格回主城）'] = [[2,'我的家'],[3,'我的铺子'],[4,'回主城'],[5,'回到上一个位置'],[6,'随机远行']].every(r => name(g,r[0],1) === r[1]);
       });
       run('传送页实际激活石碑列表', function() {
         // 复用公用完整连接夹具；只核我方列表，不执行模组传送。
@@ -296,7 +296,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         var g = open(onlinePlayer,'travel');
         checks['实际激活石碑出现在操作按钮下方'] = String(item(g,1,2).id) === 'waystones:waystone' &&
           name(g,1,2) === (String(stone.getName().getString()) || '无名石碑') && lore(g,1,2).indexOf('12, 200, 12') >= 0;
-        checks['石碑列表不挤占四个传送入口'] = [[2,'我的家'],[4,'回主城'],[5,'回到上一个位置'],[6,'随机远行']].every(r => name(g,r[0],1) === r[1]) && item(g,3,1).isEmpty();
+        checks['石碑列表不挤占五个传送入口'] = [[2,'我的家'],[3,'我的铺子'],[4,'回主城'],[5,'回到上一个位置'],[6,'随机远行']].every(r => name(g,r[0],1) === r[1]);
         notes['石碑列表首格'] = {name:name(g,1,2),lore:lore(g,1,2)};
       });
       checks['场景执行完成']=true;
