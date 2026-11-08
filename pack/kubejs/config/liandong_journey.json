@@ -2291,14 +2291,6 @@
       "direction": "exploration"
     },
     {
-      "id": "liandong:journey/explore_tier_2_minecraft",
-      "name": "档2探访：原版遗迹",
-      "source": "exploration",
-      "stage": 2,
-      "xp": 38,
-      "direction": "exploration"
-    },
-    {
       "id": "liandong:journey/explore_tier_2_nova_structures",
       "name": "档2探访：新生遗迹",
       "source": "exploration",

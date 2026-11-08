@@ -62,7 +62,7 @@ hash = "64d9e14401ce365f0565c32e40392fd59a2852811f5e876844ffce23eaa14430"
 
 [[files]]
 file = "config/explorerscompass-common.toml"
-hash = "27ddf6ade071c56816ed571064b6ac9af65d055eb5ea052a3080edf20dd70fdf"
+hash = "29f60c50226f4544edad87a94553bb62b5e02e11e9df05c62d1c97a0ec54b2de"
 
 [[files]]
 file = "config/ftbessentials.snbt"
@@ -287,6 +287,10 @@ hash = "c0f4dccb031189e6c6f3d5d2e983a8e64fc9c7b63b01c0ab4cf289f501ffe2b6"
 [[files]]
 file = "kubejs/assets/dynamic_fps/lang/zh_cn.json"
 hash = "6992b26361950e6e6c827a6e6212c3a0e6381e29ec9c1be79eff42d5c02afbfc"
+
+[[files]]
+file = "kubejs/assets/explorerscompass/lang/zh_cn.json"
+hash = "22a8c3d5eeac0a2829266d3b659206331108544714b49cc8955abad97495afdc"
 
 [[files]]
 file = "kubejs/assets/farmersdelight/lang/zh_cn.json"
@@ -582,7 +586,7 @@ hash = "4f99cff464db95261b9681571e6d3805c152ec392d5f3a09c60523b5328c2551"
 
 [[files]]
 file = "kubejs/config/liandong_journey.json"
-hash = "f9c25f9ba15ba99e4c8cdf6053058eb8ea4638289aa6e0ae675bd6d7c139451a"
+hash = "e0c671d711502ed04bbf6bc66ed78de3ab57cab9b3f429f75594f42f86d18259"
 
 [[files]]
 file = "kubejs/config/liandong_level.json"
@@ -598,7 +602,7 @@ hash = "8e22508ad5f57b4ccf3b550724ba9c3a0b27a5b21228d69214d060ece7c1097f"
 
 [[files]]
 file = "kubejs/config/liandong_menu.json"
-hash = "d84744467642bd7d3dbccbff45d09ef96301405eeba2b6103e80022e45d89d4f"
+hash = "31f23513fd83929c8e91380f7ca122584b45715435155b8639f007b94b77ff87"
 
 [[files]]
 file = "kubejs/config/liandong_museum.json"
@@ -1635,10 +1639,6 @@ hash = "c632e60127f129fea995a1947d0d31117b1248f4f5ca894415edb035fd9fb265"
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_2_irons_spellbooks_part_2.json"
 hash = "248e9211e563d0769a769c106ec888188db483cfba35e7f7c358d966ffe116bb"
-
-[[files]]
-file = "kubejs/data/liandong/advancement/journey/explore_tier_2_minecraft.json"
-hash = "676add3b92f17632e5baaa314cb0913338be4e19edc8527544e0f3f3af75e442"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_2_nova_structures.json"

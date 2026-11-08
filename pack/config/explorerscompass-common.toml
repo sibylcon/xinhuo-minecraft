@@ -12,7 +12,7 @@
 	# Range: 0 ~ 1000000
 	maxRadius = 3000
 	#A list of structures that the compass will not display in the GUI and will not be able to search for. Wildcard character * can be used to match any number of characters, and ? can be used to match one character. Ex: ["minecraft:buried_treasure", "minecraft:end*", "minecraft:*village*"]
-	structureBlacklist = []
+	structureBlacklist = ["minecraft:mineshaft", "minecraft:mineshaft_mesa", "minecraft:stronghold", "minecraft:fortress", "minecraft:desert_pyramid", "minecraft:jungle_pyramid", "minecraft:monument", "minecraft:swamp_hut", "born_in_chaos_v1:grave*", "terralith:rubble_*", "nova_structures:well_*", "supplementaries:road_sign"]
 	#The default number of XP levels consumed when searching for a structure. Individual structures can be configured via xpLevelOverrides.
 	# Default: 0
 	# Range: 0 ~ 3

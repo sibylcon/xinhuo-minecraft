@@ -99,6 +99,7 @@
     {"name": "女仆手册", "icon": "minecraft:cake", "patchouli": "touhou_little_maid:memorizable_gensokyo"}
   ],
   "changelog": [
+    {"version": "1.0.18", "date": "11-07", "title": "末影珍珠不再难找", "lines": ["末影人回来了，诡异森林和末地最好刷", "系统商店能买末影珍珠", "主城不再刷怪"]},
     {"version": "1.0.17", "date": "11-04", "title": "白墙上的薪火", "lines": ["进主城落在中央塔岛白墙前", "死了没床就回主城", "传送页「出生点」换成「回主城」"]},
     {"version":"1.0.16","date":"11-04","title":"云上的主城","lines":["新人进服落在主城，传送页回主城","菜单首页重排，多了下一步格","第一次拿到东西会弹提示"]},
     {
