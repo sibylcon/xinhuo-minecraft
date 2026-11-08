@@ -5,6 +5,10 @@ file = "config/Butchery.toml"
 hash = "9d3e87e36b49f264e6b65e6f11032696ea4ef1781abe626e37589d6955a6aef4"
 
 [[files]]
+file = "config/Mekanism/tools-materials-startup.toml"
+hash = "5d9db80b2750eca90e5574bb1bb3c743ddd6cb699fd881280166c559c2cd9217"
+
+[[files]]
 file = "config/almostunified/duplicates.json"
 hash = "94a5a487e8c3bf8fc1a46b9ba5cfdb325c4f92b71f3dc4730d8ba5eb09d92777"
 
@@ -566,7 +570,7 @@ hash = "65ac8a27623c05fa241215b7f95312d0074a3b30f20fab66ad2109cf7f55c010"
 
 [[files]]
 file = "kubejs/config/liandong_economy.json"
-hash = "a93ab556dab7fa7770a176edcacd55fd22f9d7d2921482a093d79f35c3b823a1"
+hash = "166cc559ef53c592e4e6faf212ee60d7c5b601881e598dc86889d9bd1e48d596"
 
 [[files]]
 file = "kubejs/config/liandong_epoch.json"
@@ -578,11 +582,23 @@ hash = "bb5fb60fd4ef1e865145fbba3e504c980fd4502b4be0288ccbe300be309f2df7"
 
 [[files]]
 file = "kubejs/config/liandong_hints.json"
-hash = "2ef4268cbb6983b636eebca143d157dfe139ccb2a5fc55a0f48966a5cca41d05"
+hash = "35d5350e9755634d335e43c826fb5d8ac3da62d77ee3c0b229f7fe86c88aed13"
 
 [[files]]
 file = "kubejs/config/liandong_hub.json"
-hash = "4f99cff464db95261b9681571e6d3805c152ec392d5f3a09c60523b5328c2551"
+hash = "665311fbcd5bc25037bcb9930f322dcc76ad4fe07a88f1b0147ecd4eec1fb576"
+
+[[files]]
+file = "kubejs/config/liandong_hub_plot_mask.json"
+hash = "c95c86f6835930a37d9d7c3b7cc834ec5d73fd40b57b1275156e1a8458f5c913"
+
+[[files]]
+file = "kubejs/config/liandong_hub_plots.json"
+hash = "f7f90728f2516a630dd4406475b0e0a0a3ea4a6e012bcebd0d31270d89f78bf6"
+
+[[files]]
+file = "kubejs/config/liandong_hub_treasure.json"
+hash = "278d4da58fa6c41fbe2523c126a0db73aff836b6ec1b28d8050c8ed0bacd3fc3"
 
 [[files]]
 file = "kubejs/config/liandong_journey.json"
@@ -590,7 +606,7 @@ hash = "e0c671d711502ed04bbf6bc66ed78de3ab57cab9b3f429f75594f42f86d18259"
 
 [[files]]
 file = "kubejs/config/liandong_level.json"
-hash = "03a5a130e4586ef17f1d7ef37db04acefcd4e2e3326c905430d3c8e24250184d"
+hash = "008a8109088802a7a762a7169802ef9241af1d1349b72c16b026333b17ff681a"
 
 [[files]]
 file = "kubejs/config/liandong_level_migration.json"
@@ -602,11 +618,15 @@ hash = "8e22508ad5f57b4ccf3b550724ba9c3a0b27a5b21228d69214d060ece7c1097f"
 
 [[files]]
 file = "kubejs/config/liandong_menu.json"
-hash = "31f23513fd83929c8e91380f7ca122584b45715435155b8639f007b94b77ff87"
+hash = "f0c1859ab1687a772b48466ea8f0ddd64dd2947d5b96f03cd4d7e452c704b406"
 
 [[files]]
 file = "kubejs/config/liandong_museum.json"
 hash = "b4b7fac6612f15cb7192a36200fe6c7801fce3f4744d0a2f724ff1b6d1ceea7b"
+
+[[files]]
+file = "kubejs/config/liandong_power_caps.json"
+hash = "bbc2ac63b5daca41d1cc2c456d6f9e1a49e23019c9e9c4e84fb58cbf71ab6fd3"
 
 [[files]]
 file = "kubejs/config/liandong_quench.json"
@@ -614,7 +634,7 @@ hash = "16a1ff77a56602cc4d69cbb0e54a724f3eb337dd7e766221d39208e5be9bee7e"
 
 [[files]]
 file = "kubejs/config/liandong_recipes.json"
-hash = "3a89ff4faae858279ee5138cebb1672626b9ddc1fe29018732ec15012505a701"
+hash = "0c4106ffbe94077880579f937e3f06244091206645a47df5a1ff93f836e8a177"
 
 [[files]]
 file = "kubejs/config/liandong_seasons.json"
@@ -626,7 +646,7 @@ hash = "bf5d8c16d6d81b3c2e9dfba6b97a946e1a21a40c768665fcc56e5514a51b9642"
 
 [[files]]
 file = "kubejs/config/liandong_spawn_safety.json"
-hash = "758504adcc3e2ec844c5ad827c9e2e40af56367723028bfef654842f5fbfe2c0"
+hash = "21512145af7e871a9491fb9e1989c85a6048af7858e6db7555a41e71b218bc91"
 
 [[files]]
 file = "kubejs/config/liandong_stalker.json"
@@ -845,6 +865,170 @@ file = "kubejs/data/betterstrongholds/loot_table/chests/cmd_yung.json"
 hash = "a8998bce43b4fe9298b092d421456c65b557d130875cc2bf4b094cb6fb1d933c"
 
 [[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/baby_skeleton_biome_modifier.json"
+hash = "313b83b0e8bf5059f9638d8f8bb6bf48ecbaf6505256fd49f1e4beeffad3d734"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/baby_spider_biome_modifier.json"
+hash = "633496a6b13a641beb5110efe88e73ecfc9115cfbf2735e29b5086a297328206"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/barrel_zombie_biome_modifier.json"
+hash = "af3fa2c2f3e6f92e0cfd9af7064a16e8093246c4c6bb0e4118a7dc3d655a796b"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/bloody_gadfly_biome_modifier.json"
+hash = "1eada0b2e5906ca837ae0f8317a5d3bbb17dcf9e884ca7705d3437c2f47315d1"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/bonescaller_biome_modifier.json"
+hash = "aeeaac44ef7f1ab08d500a705946b285deca776d18f90aae43e9b1f48a85cccc"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/corpse_fish_biome_modifier.json"
+hash = "00629cc829375b1df7f9315f5c43fe81d98eb7e697822a834d339a069eb05a5c"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/corpse_fly_biome_modifier.json"
+hash = "a322816cf942ed238f233f24f9a5433038d3d2555ce06d157343293e7db9891e"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/dark_vortex_biome_modifier.json"
+hash = "4418f2cdab2678c9ce0395a07ac9c1e01b5687f285b6c335db0b28cf73b89d97"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/decaying_zombie_biome_modifier.json"
+hash = "c1bbcd95c1d762ebb083e9a9027e06b572fa7c3d09124342816288fdc34c8f52"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/decrepit_skeleton_biome_modifier.json"
+hash = "40c7befa4af5d6058e4d758a2ff5a6d57828ee24bf0b3b812e2866b1d6999285"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/dire_hound_leader_biome_modifier.json"
+hash = "f3460ff2d17d0c2f195b39914e3ed1a5c985825dc50e2bb0dcff2f5388b8d949"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/door_knight_biome_modifier.json"
+hash = "eab03f0ba5428a1dc694bab6a5ecacf85e9f65f4302a8990f35fdb961294262a"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/dread_hound_biome_modifier.json"
+hash = "9ee20b7a469073c5212f28ce88ba5478f007aeb62889fb1c575b5db1a8516148"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/fallen_chaos_knight_biome_modifier.json"
+hash = "550ff47e62e4b220090815f77bc5e64c9e784481857fd6255a31db0311b6b0e4"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/glutton_fish_biome_modifier.json"
+hash = "26062b078f5c79c3c19fa0fde66b83446efa2c8f1b4ceff65c17313a37b62adb"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/krampus_biome_modifier.json"
+hash = "db80f0b58293610a8beeba23fbaeb3043d77c44029f4ad39de6f05ff3b4569fe"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/krampus_henchman_biome_modifier.json"
+hash = "525d29332eb95fe7deaf48828823badc252b66c7d6059c1de2f2e104e9402d97"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/lifestealer_biome_modifier.json"
+hash = "30209b1b21b551d941ce40b51d91d143177ea7a93d2fcb63d60066e76f9ac329"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/missioner_biome_modifier.json"
+hash = "b62d2ef68844e30f33b858e7b8daec0577a2962c00405dd0119f6ae44153185a"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/mother_spider_biome_modifier.json"
+hash = "95a71de6a9f6eaf5fc28c8d5cef0811a9202d2e30ab0a0668fdaaa1fdcd830f8"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/mr_pumpkin_biome_modifier.json"
+hash = "771cd08c49071a8876064a0ca1cc6be46fa41f57c5b71c42809ed4fbe94cd006"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/mrs_pumpkin_biome_modifier.json"
+hash = "df7ecf320ad70d5af583c3cfc9c1deb51b84988a1736230d6814172e0a4ce84b"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/nightmare_stalker_biome_modifier.json"
+hash = "ec0f4e3a626c9ab7a5c6edd9d84d3e785f1bd88283df73d2e658f0e92b47c7b3"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/phantom_creeper_biome_modifier.json"
+hash = "1a52e11448effa1d9da69e0b08e54866feab3f4997ea9729d9330e0233cb6ba3"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/pumpkin_bruiser_biome_modifier.json"
+hash = "f502c0e1c337197631146a4a792e8fdea2652b89e6515425f8b7ffaff5b52cef"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/pumpkin_dunce_biome_modifier.json"
+hash = "fd2f8898360a79a914c1d270d6df623cd2aedcf8d9ceb74ce7b6253c77a87151"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/restless_spirit_biome_modifier.json"
+hash = "5e16ef7845dedc20dec11b7110736e84f4585c6828a934e1d343d802466d9a93"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/senor_pumpkin_biome_modifier.json"
+hash = "93a9d94f8204f497b504ba2a375cce165a27d097db3b48033ff23c6e8887e72a"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/siamese_skeletons_biome_modifier.json"
+hash = "c791174788e1dc2dda2f5deb7482a2109f10642724bd256371b38f25e7116353"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/sir_pumpkinhead_biome_modifier.json"
+hash = "8955366f3903a0c5473389cbaaee57f454a5e9a656ad1e909c141aa7679e1c74"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/skeleton_demoman_biome_modifier.json"
+hash = "4f2faf51252e8811acacdaa344b0e2dc9b2b062f2361eec637d70e2cda785416"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/skeleton_thrasher_biome_modifier.json"
+hash = "dd15af07cafc2dbc65e252bd6e63efc31fcd2bc5949975510e093b6cfafd68de"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/spirit_guide_assistant_biome_modifier.json"
+hash = "52627777dd035c9860eb81416fcaf6b6bc6792a7889c2337c750ec1abe29d22b"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/spirit_guide_biome_modifier.json"
+hash = "f000c53d935c323baefd034f0d2068e225f3269a9dd7e8419bc6f9c0232ab201"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/spiritof_chaos_biome_modifier.json"
+hash = "121aef69e12e183ae8c3ff4d23b47d97dd97acde7087db26b2f27f563acac988"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/supreme_bonescaller_biome_modifier.json"
+hash = "6e62a16faa4e8347b9625c9757a2ed4d0b7c30593247c384c5a9c39f301d2fef"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/swarmer_biome_modifier.json"
+hash = "70aa482a5c5a20a899a4116679683c22a816664fc69eb6f3e8eefbcbb84da741"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/zombie_bruiser_biome_modifier.json"
+hash = "3b7dc6ff6f6eb92c0cb33e4cf4630abdfa2e01a58e24253efe3257bdd9271f18"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/zombie_clown_biome_modifier.json"
+hash = "baf6bf9cac2ed9a7ef81bc4a469e84c844caaeddc88c238d927d3669d6061d7a"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/zombie_fisherman_biome_modifier.json"
+hash = "b0e7cdd485af800c3be1b62a876cdc3772ef10db262b1290e3ffe7081d7c972a"
+
+[[files]]
+file = "kubejs/data/born_in_chaos_v1/neoforge/biome_modifier/zombie_lumberjack_biome_modifier.json"
+hash = "0a80d03089d81089e25108c78860563fd5506a59f1fe6c64253a7d4d1073ad58"
+
+[[files]]
 file = "kubejs/data/c/tags/item/dusts/salt.json"
 hash = "5aea388944d0a1cc6157b1c85ba7c3e79e9373e6cd964ae292afec37d090d282"
 
@@ -1039,6 +1223,10 @@ hash = "fa32595cd9485a15fe382ddffe175b750e6e25aa7636f8fd73c2220230f22489"
 [[files]]
 file = "kubejs/data/herbalbrews/loot_table/advancements/lilitus_coffee.json"
 hash = "98bdb440db6d15b6647f1f212f76ba7ddf5c7c0141c98babbedffad825d7e03c"
+
+[[files]]
+file = "kubejs/data/irons_spellbooks/neoforge/biome_modifier/necromancer_spawns.json"
+hash = "07e547a77c3bb4612a8e87e19ba8709526dedb56cb92ba248106ea3a3b79f829"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/epoch/relic_1.json"
@@ -1922,7 +2110,7 @@ hash = "f5de4ff4fea556681e39625db6a18fcd29455208b36da34f6a231e883ef4f4c2"
 
 [[files]]
 file = "kubejs/data/liandong/neoforge/biome_modifier/enderman_overworld.json"
-hash = "0467814d729e24a6d937a3693c7230ecff4034e0d11df19999991896402cef29"
+hash = "7714425499f0f012816811f534bb0a999351edddeeb39e0e937620180701e933"
 
 [[files]]
 file = "kubejs/data/liandong/neoforge/biome_modifier/enderman_warped_forest.json"
@@ -2402,7 +2590,7 @@ hash = "7d06f793ca9b333a32fab4395572cd885487ef10ce8f5a7832f10ac0ad220c09"
 
 [[files]]
 file = "kubejs/server_scripts/20_economy.js"
-hash = "d64ad0a17be48f42487b3dd027ebbc1befd9384f7890c2e8f2cf5f37b381e8fa"
+hash = "849ba46a6d293efcf356befe71860546a70b777a0c8fa2bb07d5dcac1cc25daf"
 
 [[files]]
 file = "kubejs/server_scripts/21_economy_recipes.js"
@@ -2410,7 +2598,7 @@ hash = "aa5a2b727e60c64964f2c79543a825ed34d61d9528566df74929ed7f7ee146fb"
 
 [[files]]
 file = "kubejs/server_scripts/22_guild_ui.js"
-hash = "1f446fc30eb4dd38e2b0a9bbad08b3d01902b3355e13870273ee388cb9ed806d"
+hash = "2647ee890b2cc444c928a118ece05fd0e45be84a19539b502d321efd1561bd4d"
 
 [[files]]
 file = "kubejs/server_scripts/24_skills.js"
@@ -2450,7 +2638,7 @@ hash = "7ad7e58a27e259edeee3d2b62245cc81d92658778f9a045577808725d814cb91"
 
 [[files]]
 file = "kubejs/server_scripts/32_hints.js"
-hash = "7f0e15ee5a22ca808fae520faf543457a0a5ea19bc5c8e582242e4d5f7464ea7"
+hash = "5dd56d6c1cd9033c23eeed44838a59be27a9ed9cff1d282b4453611a57686a15"
 
 [[files]]
 file = "kubejs/server_scripts/40_station_intro.js"
@@ -2462,7 +2650,7 @@ hash = "ef2f9527c4db5262edde6c15f6926a78108fa7b61e4d0425d27fd8e464937c8b"
 
 [[files]]
 file = "kubejs/server_scripts/44_spawn_safety.js"
-hash = "0ff8dcaea3211ab6f433321c0cd3c63ea513e133904b05d1074dd999e5452566"
+hash = "70a420eb41bb8ba7cdc9e1fd834ff2158fe030b7f70d1d887d4e8c83baba963c"
 
 [[files]]
 file = "kubejs/server_scripts/45_quench.js"
@@ -2474,7 +2662,11 @@ hash = "b51dc073f5cd8f1803f529dfbbf0c18f97b52b430f4b26c6f792e88b04012793"
 
 [[files]]
 file = "kubejs/server_scripts/50_hub.js"
-hash = "9e891d62ea5e04701e6f91c3e51ca69cdc36c77fa3f07aac8568c1c51de4a9e6"
+hash = "f7710cd7f8f21e391cb5dae0179016f5be217228fb0b7f4af1879954a9936a80"
+
+[[files]]
+file = "kubejs/server_scripts/51_hub_treasure.js"
+hash = "c99baca747193b0ef5861c8f3635852adff0d8c4d1202fc64883498447f94ba8"
 
 [[files]]
 file = "kubejs/server_scripts/90_validation.js"
@@ -2495,6 +2687,10 @@ hash = "2d660eacabf38eb85002b3ad3de00ffee1d27728d0927a11a2c25caaf0598c09"
 [[files]]
 file = "kubejs/startup_scripts/00_components.js"
 hash = "7de26f1fdfd01501f5d7e544f85d05b061fb0535a30088cf35a1d600dd134739"
+
+[[files]]
+file = "kubejs/startup_scripts/01_power_caps.js"
+hash = "999fc5e3f01670a9031ec34e79d5a65ef33627464a6bae8b915e41b80c1ed230"
 
 [[files]]
 file = "mods/ae2.pw.toml"

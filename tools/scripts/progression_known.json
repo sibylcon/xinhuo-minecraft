@@ -1,0 +1,9 @@
+{
+  "_说明": "progression.py 报的跳阶里，查过确认不算跳科技的条目。键＝物品 ID，值＝理由（写清凭什么）。新加一条前先想能不能改配方/数值修掉；只有「单拿它没用」或「模组机制本身限制了强度」才进这里。",
+  "create:cardboard_sword": "Create 纸板剑打非节肢生物时伤害被取消、只打击退（jar：CardboardSwordItem cardboardSwordsCannotHurtYou，11-08 javap），面板攻击力是假的",
+  "mekanismgenerators:fission_reactor_casing": "裂变堆外壳单拿没用：堆要燃料组件才能运行，燃料组件已改成要原子合金（阶4，liandong:fission_fuel_assembly）",
+  "mekanismgenerators:fission_reactor_port": "同上，裂变堆端口没有燃料组件就没用",
+  "mekanismgenerators:fission_reactor_logic_adapter": "同上，裂变堆逻辑适配器没有燃料组件就没用",
+  "ae2:drive": "ME 驱动器没有控制器只能接 8 个频道（AE2 无控制器网络上限），控制器已改成要精英电路（阶2，liandong:ae2_controller）；小网络早用不算跳科技",
+  "immersive_aircraft:gyrodyne": "旋翼机靠玩家蹬踏供能、慢、飞不高（Immersive Aircraft 设计就是入门机），其余飞机都要引擎，引擎已改成要烈焰人燃烧室（阶2，liandong:aircraft_engine）"
+}

@@ -193,26 +193,7 @@
       "min_level": 30
     }
   },
-  "goods": {
-    "fiery_blood": {
-      "name": "炽热之血",
-      "item": "twilightforest:fiery_blood",
-      "count": 1,
-      "cost": 240
-    },
-    "fiery_tears": {
-      "name": "炽热之泪",
-      "item": "twilightforest:fiery_tears",
-      "count": 1,
-      "cost": 240
-    },
-    "ignitium": {
-      "name": "焰魔锭",
-      "item": "cataclysm:ignitium_ingot",
-      "count": 1,
-      "cost": 600
-    }
-  },
+  "goods": {},
   "skill_names": {
     "combat": "战斗",
     "mining": "采矿",

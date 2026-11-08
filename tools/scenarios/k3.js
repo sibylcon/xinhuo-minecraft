@@ -121,10 +121,10 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           String(item(g,7,3).id) === 'ars_nouveau:novice_spell_book' && name(g,4,2).indexOf('技能平均') >= 0;
         var mining = name(g,2,3) + '\n' + lore(g,2,3);
         checks['采矿6级显示12%与下级奖励'] = ['Lv.6','挖掘速度 +12%','下一级'].every(s => mining.indexOf(s) >= 0) && mining.indexOf('暂时读不到') < 0;
-        var pages = {skills:'技能',orders:'委托',shop:'系统商店 · 买',shop_sell:'系统商店 · 卖',catalyst:'首领催化物',travel:'传送',players:'在线玩家',team:'队伍',claim:'领地',bosses:'首领录',gates:'讨伐门',books:'指南书',calendar:'日历',top:'排行榜',atlas:'图鉴',challenge:'挑战',social:'伙伴与领地'};
+        var pages = {skills:'技能',orders:'委托',shop:'系统商店 · 买',shop_sell:'系统商店 · 卖',travel:'传送',players:'在线玩家',team:'队伍',claim:'领地',bosses:'首领录',gates:'讨伐门',books:'指南书',calendar:'日历',top:'排行榜',atlas:'图鉴',challenge:'挑战',social:'伙伴与领地'};
         var rendered = [];
         Object.keys(pages).forEach(page => { var a = open(p,page); rendered.push({page:page,title:name(a,4,0),ok:name(a,4,0) === pages[page]}); });
-        checks['17子页均能打开且非主页回退'] = rendered.length === 17 && rendered.every(r => r.ok);
+        checks['16子页均能打开且非主页回退'] = rendered.length === 16 && rendered.every(r => r.ok);
         notes['子页标题'] = rendered; notes['采矿技能'] = mining;
         g = open(p,'team'); checks['未组队文案正确'] = name(g,4,1) === '还没组队';
         g = open(p,'claim'); checks['无领地显示0块'] = name(g,4,1) === '已认领 0 块';

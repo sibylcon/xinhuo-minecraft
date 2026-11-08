@@ -3,5 +3,6 @@
   "recipe:copycats:copycat_vertical_step|create:copycat_step": "copycats 与 create_connected 的仿制台阶互转是模组本意，两边都能再转回去，不丢东西（Claude 11-08 K25）",
   "recipe:culturaldelights:salt_block|mekanism:block_salt": "两边都是盐块（9 盐），出哪个都能拆回盐，用途一样（Claude 11-08 K25）",
   "recipe:friendsandfoes:beehive|minecraft:beehive": "Friends&Foes 的木纹蜂箱是原版蜂箱的外观变体，productivebees 改的原版蜂箱配方占了位；拿到哪个都能养蜂，看遥测再说（Claude 11-08 K25）",
-  "recipe:vinery:beam|vinery:grapevine_stem": "同一模组 vinery 自撞（#logs 含黑樱桃原木），只在用黑樱桃原木时出现，作者未改，不动别人模组内部（Claude 11-08 K25）"
+  "recipe:vinery:beam|vinery:grapevine_stem": "同一模组 vinery 自撞（#logs 含黑樱桃原木），只在用黑樱桃原木时出现，作者未改，不动别人模组内部（Claude 11-08 K25）",
+  "loop:cataclysm:ignitium_ingot": "焰魔锭是纪元「战斗线」钥匙，设计上就要打焰魔（阶5首领）拿；下界每座熔炉竞技场一只焰魔、世界无限生成，可续。原来商店 goods 也卖，但它是终极电路必经料（boss_catalysts），等于花铜币跳过阶5首领，K26g 必修已删（Claude 11-08 K26g）"
 }

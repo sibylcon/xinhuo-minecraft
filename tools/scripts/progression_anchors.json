@@ -1,0 +1,336 @@
+{
+  "_说明": "阶段标准（可机读）。progression.py 用它算两件事：每件东西「实际最早第几阶段能拿到」（按来源渠道），和「设计上该在第几阶段」（本文件的锚点＋战力预算＋正当渠道阶）。两者差 ≥2 就是跳阶。数值出处：docs/改造/05-角色等级主线总规划.md §5、§5.1、§8.3（首领阶在 liandong_level.json 的 bosses，这里不重复写）、§9.4 维度。改设计先改这里，再跑 progression.py。",
+  "dimensions": {
+    "_说明": "维度 → 实际阶段（05 §9.4）。群系按命名空间和 is_nether/is_end 标签归维度。",
+    "overworld": 0,
+    "twilight": 1,
+    "nether": 2,
+    "undergarden": 2,
+    "end": 4
+  },
+  "surface": {
+    "_说明": "不走 worldgen 特征、地表一定有的方块的维度。",
+    "overworld": "stone deepslate dirt grass_block sand red_sand gravel clay ice snow_block snowball sandstone tuff calcite terracotta obsidian mycelium podzol water_bucket",
+    "nether": "netherrack soul_sand soul_soil basalt blackstone",
+    "end": "end_stone"
+  },
+  "entities": {
+    "_说明": "不在 spawndump 自然刷新表、也不在首领表里的生物的兜底阶。引擎先查结构数据（刷怪笼/摆放，按所在维度和箱子规则定阶），查不到才用这里；没列的按命名空间默认。",
+    "minecraft:wither_skeleton": 2,
+    "minecraft:blaze": 2,
+    "minecraft:piglin_brute": 2,
+    "minecraft:shulker": 4,
+    "irons_spellbooks:citadel_keeper": 2,
+    "minecraft:evoker": 0,
+    "minecraft:vindicator": 0,
+    "minecraft:guardian": 0,
+    "minecraft:endermite": 0,
+    "minecraft:breeze": 0,
+    "minecraft:bogged": 0
+  },
+  "namespace_default": {
+    "_说明": "没有更具体依据时，生物与结构箱子按命名空间归阶（维度所在阶）。",
+    "twilightforest": 1,
+    "undergarden": 2,
+    "cataclysm": 3
+  },
+  "chests": {
+    "_说明": "结构箱子战利品表 → 阶段，按顺序第一条匹配生效（05 §9.1 结构五档、§9.4 维度）。没匹配的按命名空间默认，再没有按 0。 When Dungeons Arise 是 §9.1「大牢」（建议阶3–4），不锁进入但要装备才清得动，按 2 记。 铁魔法城堡（citadel）生成在堡垒遗迹群系＝下界。liandong:boss/<首领> 取该首领的阶。",
+    "rules": [
+      [
+        "(nether(?!ite)|bastion|ruined_portal_nether)",
+        2
+      ],
+      [
+        "(end_city|/end(/|$)|end_castle)",
+        4
+      ],
+      [
+        "^lootr:chests/elytra",
+        4
+      ],
+      [
+        "ancient_city",
+        4
+      ],
+      [
+        "^irons_spellbooks:chests/citadel",
+        2
+      ],
+      [
+        "^dungeons_arise:",
+        2
+      ],
+      [
+        "^twilightforest:.*(aurora|troll|final_castle|darktower|dark_tower)",
+        3
+      ],
+      [
+        "^twilightforest:.*(stronghold|labyrinth|tower_library|tower_room|hydra)",
+        2
+      ],
+      [
+        "^cataclysm:",
+        3
+      ],
+      [
+        "^undergarden:",
+        2
+      ]
+    ]
+  },
+  "items": {
+    "_说明": "05 §5.1 点名的里程碑（设计阶）。正则匹配物品 ID；同一件取最大。",
+    "rules": [
+      [
+        "^mekanism:(ultimate_control_circuit|ultimate_)",
+        5,
+        "§5.1 阶5 终极电路/终极档"
+      ],
+      [
+        "^liandong:ultimate_circuit$",
+        5,
+        "§5.1 阶5 终极电路"
+      ],
+      [
+        "^mekanism:(elite_control_circuit|elite_)",
+        3,
+        "§5.1 阶3 Mek 倍增档（精英）"
+      ],
+      [
+        "^mekanism:(purification_chamber|chemical_injection_chamber)$",
+        3,
+        "§5.1 阶3 Mek 倍增"
+      ],
+      [
+        "^mekanism:digital_miner$",
+        4,
+        "§5.1 阶4 数字矿机"
+      ],
+      [
+        "^mekanismgenerators:fission",
+        4,
+        "§5.1 阶4 裂变"
+      ],
+      [
+        "^(mekanism|mekanismgenerators):(fusion_reactor|sps_|antiprotonic|pellet_polonium|pellet_plutonium|pellet_antimatter|mekasuit)",
+        5,
+        "§5.1 阶5 聚变/钋钚/MekaSuit"
+      ],
+      [
+        "^ae2:(controller|drive)$",
+        3,
+        "§5.1 阶3 ME 网络"
+      ],
+      [
+        "^(ae2:.*256k|liandong:cell_component_256k)",
+        4,
+        "§5.1 阶4 256k"
+      ],
+      [
+        "^fluxnetworks:",
+        4,
+        "§5.2 阶4 Flux Networks"
+      ],
+      [
+        "^immersive_aircraft:(biplane|gyrodyne|airship|cargo_airship|warship|quadrocopter)$",
+        3,
+        "§5.1 阶3 飞机"
+      ],
+      [
+        "^create:(track_station|controls)$",
+        3,
+        "§5.1 阶3 列车"
+      ]
+    ]
+  },
+  "flight": {
+    "_说明": "能持续飞的穿戴件 → 设计阶（§5.1 阶3 飞机；原版鞘翅在末地阶4）。只认属性 elytra_flight 或下面点名的 ID（按名字猜会把鞘翅推进器、蜂翅材料误判）。",
+    "stage": 3,
+    "ids": "^(mekanism:jetpack|mekanism:jetpack_armored|cataclysm:ignitium_elytra_chestplate)$"
+  },
+  "power": {
+    "_说明": "战力预算（设计阶）。护甲＝同部位「护甲+韧性」比钻石件多多少；武器＝主手每秒伤害（(1+攻击)×(4+攻速)）是钻石剑（11.2）的几倍。下界合金（阶2）每件只多 1、剑只快 14%，所以这档算 0（不报）；再往上按档。阈值：多出 ≤1 / ≤3 / ≤5 / 更多 → 阶 0/2/3/4；倍数 ≤1.15 / ≤1.35 / ≤1.6 / 更高 → 阶 0/2/3/4。",
+    "armor_delta": [
+      [
+        1,
+        0
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        99,
+        4
+      ]
+    ],
+    "weapon_dps_ratio": [
+      [
+        1.15,
+        0
+      ],
+      [
+        1.35,
+        2
+      ],
+      [
+        1.6,
+        3
+      ],
+      [
+        99,
+        4
+      ]
+    ]
+  },
+  "offchain": {
+    "_说明": "不靠打/挖/造的渠道。正当渠道阶＝去掉这些渠道算出的阶；拿它比全渠道阶，差 ≥2 就是买/领来的捷径。",
+    "channels": [
+      "商店",
+      "等级奖励",
+      "收藏奖励"
+    ]
+  },
+  "rules": {
+    "gap": 2,
+    "_gap说明": "设计阶 − 实际最早阶 ≥ gap 算跳阶。"
+  },
+  "mechanics": {
+    "_说明": "配方导出里没有、又会产出东西的机制（酿造、用物品开战利品表）。in＝每格可选物品，out＝产物，或 loot＝用完开的战利品表（该表不再按箱子/生物算）。出处写在 why。 「~fluid:ID」＝流体或 Mek 化学品。",
+    "list": [
+      {
+        "id": "butchery:magic_wishbone 酿造",
+        "in": [
+          [
+            "butchery:wishbone"
+          ],
+          [
+            "minecraft:nether_star"
+          ]
+        ],
+        "out": [
+          "butchery:magic_wishbone"
+        ],
+        "why": "MagicWishboneRecipeBrewingRecipe：鸡胸骨＋下界之星（javap 11-08）"
+      },
+      {
+        "id": "butchery:magic_wishbone 掰开",
+        "in": [
+          [
+            "butchery:magic_wishbone"
+          ]
+        ],
+        "loot": "butchery:entities/magic_wishbone_loot",
+        "why": "MagicwishbonebreakProcedure 开 magic_wishbone_loot"
+      },
+      {
+        "id": "farmersdelight:organic_compost 腐熟",
+        "in": [
+          [
+            "farmersdelight:organic_compost"
+          ]
+        ],
+        "out": [
+          "farmersdelight:rich_soil"
+        ],
+        "why": "Farmer's Delight：有机堆肥放地上随时间（附近有光/水/菌加速）变成沃土"
+      },
+      {
+        "id": "mekanismgenerators 裂变堆烧裂变燃料",
+        "in": [
+          [
+            "mekanismgenerators:fission_reactor_casing"
+          ],
+          [
+            "mekanismgenerators:fission_fuel_assembly"
+          ],
+          [
+            "mekanismgenerators:control_rod_assembly"
+          ],
+          [
+            "~fluid:mekanism:fissile_fuel"
+          ]
+        ],
+        "out": [
+          "~fluid:mekanism:nuclear_waste"
+        ],
+        "why": "Mekanism Generators 裂变反应堆多方块：裂变燃料→核废料（代码，不是配方）"
+      },
+      {
+        "id": "mekanism SPS 钋→反物质",
+        "in": [
+          [
+            "mekanism:sps_casing"
+          ],
+          [
+            "mekanism:sps_port"
+          ],
+          [
+            "mekanism:supercharged_coil"
+          ],
+          [
+            "~fluid:mekanism:polonium"
+          ]
+        ],
+        "out": [
+          "~fluid:mekanism:antimatter"
+        ],
+        "why": "Mekanism 超临界移相器（SPS）多方块：钋→反物质（代码）"
+      }
+    ]
+  },
+  "dim_ids": {
+    "_说明": "维度 ID → dimensions 里的键（Tide 钓鱼条件用）",
+    "minecraft:overworld": "overworld",
+    "minecraft:the_nether": "nether",
+    "minecraft:the_end": "end",
+    "twilightforest:twilight_forest": "twilight",
+    "undergarden:undergarden": "undergarden"
+  },
+  "gateways": {
+    "_说明": "门关奖励阶＝max(波次里最难生物的阶, 这里的门阶)。Apotheosis 分级门按世界等级（Apotheosis 世界等级 haven/frontier/ascent/summit/pinnacle，05 §9.1 对应 0/1/3/4/5）。",
+    "rules": [
+      [
+        "^apotheosis:tiered/frontier$",
+        1
+      ],
+      [
+        "^apotheosis:tiered/ascent$",
+        3
+      ],
+      [
+        "^apotheosis:tiered/summit$",
+        4
+      ],
+      [
+        "^apotheosis:tiered/pinnacle$",
+        5
+      ]
+    ]
+  },
+  "code_drops": {
+    "_说明": "代码里掉、战利品表里没有的生物掉落（阶＝该生物的阶）。 龙息＝玻璃瓶装末影龙吐息云。",
+    "minecraft:wither": [
+      "minecraft:nether_star"
+    ],
+    "minecraft:ender_dragon": [
+      "minecraft:dragon_egg",
+      "minecraft:dragon_breath"
+    ]
+  },
+  "catalysts": {
+    "_说明": "风扇批量加工要的催化流体/方块（配方 JSON 里不写）。Create Dragons Plus：「末影化」风扇吹过龙息流体（龙息流体只能由龙息瓶倒出，龙息瓶来自末影龙）。 值写流体 ID。",
+    "create_dragons_plus:ending": "create_dragons_plus:dragon_breath"
+  },
+  "code_sources": {
+    "_说明": "reachability.CODE_SOURCES（代码产出、读不出 JSON）的阶段；没列的按 0。值写数字＝固定阶；写 entity:<生物>＝阶跟着那只生物走（烈焰人燃烧室要装进一只活烈焰人）。龙首在末地城船（阶4）；暮色结构方块阶1。",
+    "minecraft:dragon_head": 4,
+    "create:blaze_burner": "entity:minecraft:blaze",
+    "twilightforest:*": 1
+  }
+}

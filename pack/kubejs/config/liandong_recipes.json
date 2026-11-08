@@ -96,7 +96,7 @@
           "item": "create:precision_mechanism"
         },
         "F": {
-          "item": "minecraft:blast_furnace"
+          "item": "create:blaze_burner"
         },
         "C": {
           "item": "kubejs:sealed_component"
@@ -1192,6 +1192,189 @@
         "count": 3,
         "id": "handcrafted:wood_cup"
       }
+    },
+    "liandong:refined_obsidian_dust": {
+      "type": "create:mixing",
+      "ingredients": [
+        {
+          "tag": "c:dusts/obsidian"
+        },
+        {
+          "tag": "c:dusts/diamond"
+        }
+      ],
+      "results": [
+        {
+          "id": "mekanism:dust_refined_obsidian",
+          "count": 1
+        }
+      ],
+      "heat_requirement": "heated"
+    },
+    "liandong:alloy_reinforced": {
+      "type": "create:mixing",
+      "ingredients": [
+        {
+          "tag": "mekanism:alloys/infused"
+        },
+        {
+          "tag": "c:dusts/diamond"
+        },
+        {
+          "tag": "c:dusts/diamond"
+        }
+      ],
+      "results": [
+        {
+          "id": "mekanism:alloy_reinforced",
+          "count": 1
+        }
+      ],
+      "heat_requirement": "heated"
+    },
+    "liandong:alloy_atomic": {
+      "type": "create:mixing",
+      "ingredients": [
+        {
+          "item": "mekanism:alloy_reinforced"
+        },
+        {
+          "item": "mekanism:alloy_reinforced"
+        },
+        {
+          "tag": "c:dusts/refined_obsidian"
+        },
+        {
+          "tag": "c:dusts/refined_obsidian"
+        },
+        {
+          "tag": "c:dusts/refined_obsidian"
+        },
+        {
+          "tag": "c:dusts/refined_obsidian"
+        },
+        {
+          "tag": "c:dusts/refined_obsidian"
+        },
+        {
+          "tag": "c:dusts/refined_obsidian"
+        },
+        {
+          "tag": "c:dusts/refined_obsidian"
+        },
+        {
+          "tag": "c:dusts/refined_obsidian"
+        },
+        {
+          "item": "minecraft:shulker_shell"
+        }
+      ],
+      "results": [
+        {
+          "id": "mekanism:alloy_atomic",
+          "count": 2
+        }
+      ],
+      "heat_requirement": "heated"
+    },
+    "liandong:fission_fuel_assembly": {
+      "type": "minecraft:crafting_shaped",
+      "pattern": [
+        "LAL",
+        "LTL",
+        "LAL"
+      ],
+      "key": {
+        "L": {
+          "tag": "c:ingots/lead"
+        },
+        "A": {
+          "item": "mekanism:alloy_atomic"
+        },
+        "T": {
+          "item": "mekanism:basic_chemical_tank"
+        }
+      },
+      "result": {
+        "id": "mekanismgenerators:fission_fuel_assembly",
+        "count": 1
+      }
+    },
+    "liandong:jetpack": {
+      "type": "minecraft:crafting_shaped",
+      "pattern": [
+        "SCS",
+        "ITI",
+        " I "
+      ],
+      "key": {
+        "S": {
+          "tag": "c:ingots/steel"
+        },
+        "C": {
+          "item": "mekanism:elite_control_circuit"
+        },
+        "I": {
+          "tag": "c:ingots/tin"
+        },
+        "T": {
+          "item": "mekanism:basic_chemical_tank"
+        }
+      },
+      "result": {
+        "id": "mekanism:jetpack",
+        "count": 1
+      }
+    },
+    "liandong:ae2_controller": {
+      "type": "minecraft:crafting_shaped",
+      "pattern": [
+        "aba",
+        "bcb",
+        "aba"
+      ],
+      "key": {
+        "a": {
+          "item": "ae2:smooth_sky_stone_block"
+        },
+        "b": {
+          "item": "ae2:fluix_crystal"
+        },
+        "c": {
+          "item": "mekanism:elite_control_circuit"
+        }
+      },
+      "result": {
+        "id": "ae2:controller",
+        "count": 1
+      }
+    },
+    "liandong:purification_chamber": {
+      "type": "mekanism:mek_data",
+      "category": "misc",
+      "key": {
+        "A": {
+          "tag": "mekanism:alloys/reinforced"
+        },
+        "C": {
+          "tag": "c:circuits/advanced"
+        },
+        "O": {
+          "tag": "c:ingots/osmium"
+        },
+        "P": {
+          "item": "mekanism:enrichment_chamber"
+        }
+      },
+      "pattern": [
+        "ACA",
+        "OPO",
+        "ACA"
+      ],
+      "result": {
+        "count": 1,
+        "id": "mekanism:purification_chamber"
+      }
     }
   },
   "removed": [
@@ -1232,6 +1415,14 @@
     "ars_additions:crafting/buttons/polished_sourcestone_button",
     "createdieselgenerators:crafting/chip_wood_block",
     "cold_sweat:boiler",
-    "handcrafted:wood_cup"
+    "handcrafted:wood_cup",
+    "mekanism:metallurgic_infusing/alloy/reinforced",
+    "mekanism:metallurgic_infusing/alloy/atomic",
+    "mekanism:processing/refined_obsidian/dust/from_obsidian_dust",
+    "mekanismgenerators:fission_reactor/fuel_assembly",
+    "mekanism:jetpack",
+    "ae2:network/blocks/controller",
+    "mekanism:control_circuit/infused_elite",
+    "mekanism:purification_chamber"
   ]
 }

@@ -284,8 +284,21 @@ def main():
                     linked_item = entry.get('出处', {}).get('物品')
                     if layer == 'F' and linked_item and linked_item != object_id:
                         number_index[linked_item].append(f'/层/{layer}/{index}')
+        # K26b 阶段层：实际最早阶段＋依据来自 tools/reports/numbers/progression.json（progression.py 产出）。
+        stage_path = ROOT / 'tools/reports/numbers/progression.json'
+        stage_report = json.loads(stage_path.read_text()) if stage_path.exists() else {}
+        stage_items = stage_report.get('阶段', {})
+        stage_names_all = json.loads((ROOT / 'pack/kubejs/config/liandong_level.json').read_text()).get('stage_names', [])
         for row in ledger:
-            row['阶段'] = {'配方深度初算': stages.get(row['id']), '等级锁': '未核实（推荐阶段不当硬门）', '服务使用最低等级': service_levels.get(row['id']), '口径': '配方深度推算，非最早阶段'}
+            entry = stage_items.get(row['id'], {})
+            st = entry.get('阶')
+            row['阶段'] = {'最早阶段': st,
+                           '阶段名': stage_names_all[st] if st is not None and st < len(stage_names_all) else None,
+                           '依据': entry.get('依据'),
+                           '配方深度初算': stages.get(row['id']),
+                           '等级锁': '未核实（推荐阶段不当硬门）',
+                           '服务使用最低等级': service_levels.get(row['id']),
+                           '口径': '实际最早阶段（全渠道可达，不含设计阶下限）：维度/生物/结构/商店/奖励＋全部配方推到不动点；本服无逐物品硬锁'}
             row['数值'] = {'报告': str(numbers_path.relative_to(ROOT)),
                            '指针': number_index.get(row['id'], []), '完整性': '未完成抽取'}
     else:
@@ -388,8 +401,19 @@ def write_doc(ledger, matrix, pairs, n_recipes):
     lines += [f'| {k} | {n} |' for k, n in c(r['how'] for r in ledger if r['how'].startswith('不可得')).most_common()]
     lines += ['', '未实装清单：' + '、'.join(f'`{r["id"]}`' for r in ledger if r['how'].startswith('不可得·未实装')), '']
     report_path = ROOT / 'tools/reports/costaudit/numbers.json'
-    lines += ['', '## 阶段与数值（K26a 抽取中）', '',
-              '逐物品阶段与数值索引仅存 full.json；配方深度为推算，不代表最早阶段。', '',
+    lines += ['', '## 阶段（K26b 推算）', '',
+              '逐物品「实际最早阶段＋依据」只存 full.json；按全渠道可达推算（不拿设计阶当下限），'
+              '本服**没有逐物品硬锁**。体检脚本：`python3 tools/scripts/progression.py`（跳阶、钻空子报告）。', '',
+              '| 阶段 | 名字 | 件数 |', '|---|---|---:|']
+    stage_counts = collections.Counter(r['阶段'].get('阶段名') for r in ledger if r['阶段'].get('最早阶段') is not None)
+    level_cfg = json.loads((ROOT / 'pack/kubejs/config/liandong_level.json').read_text())
+    stage_names = level_cfg.get('stage_names', [])
+    for name in stage_names:
+        lines.append(f'| {stage_names.index(name)} | {name} | {stage_counts.get(name, 0)} |')
+    unknown_stage = sum(1 for r in ledger if r['阶段'].get('最早阶段') is None)
+    lines += ['', f'无法推算（不可得/内部物品）：{unknown_stage} 件；跳阶清单与钻空子报告见 `tools/reports/numbers/progression.json`。', '']
+    lines += ['', '## 数值（K26a 抽取中）', '',
+              '逐物品数值索引只存 full.json；配方深度为推算，不代表最早阶段。', '',
               '| 层 | 条数 | 已抽命名空间 | 主要缺口 |', '|---|---:|---:|---|']
     if report_path.exists():
         report = json.loads(report_path.read_text())

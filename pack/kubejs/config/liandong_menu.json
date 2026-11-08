@@ -46,7 +46,6 @@
     {"id": "coins_30", "min_level": 30, "max_level": 59, "coins": 30, "text": "30铜先买回城卷轴，出门更安全", "page": "shop", "priority": 42, "icon": "lightmanscurrency:coin_copper"},
     {"id": "coins_80", "min_level": 40, "max_level": 59, "coins": 80, "text": "攒够80铜买背包，多装一整箱", "page": "shop", "priority": 41, "icon": "lightmanscurrency:coin_copper"},
     {"id": "epoch_cook", "min_level": 30, "max_level": 59, "item": "farmersdelight:steak_and_potatoes", "count": 2, "text": "牛排配马铃薯是终极门料，留着", "page": "epoch", "icon": "farmersdelight:steak_and_potatoes"},
-    {"id": "catalyst_coins", "min_level": 30, "max_level": 59, "coins": 240, "text": "240铜能买炽热之血或炽热之泪", "page": "catalyst", "priority": 40, "icon": "minecraft:blaze_powder"},
     {"id": "hearth_place", "min_level": 60, "max_level": 99, "item": "kubejs:hearth", "count": 1, "text": "放下心火炉，投火种加属性", "page": "hearth", "icon": "kubejs:hearth"},
     {"id": "epoch_two", "min_level": 60, "max_level": 99, "item": "create:precision_mechanism", "count": 2, "text": "精密构件有了，去终极门看缺口", "page": "epoch", "icon": "create:precision_mechanism"},
     {"id": "epoch_three", "min_level": 60, "max_level": 99, "item": "cataclysm:ignitium_ingot", "count": 1, "text": "腾炎锭有了，终极门看还差什么", "page": "epoch", "icon": "cataclysm:ignitium_ingot"},

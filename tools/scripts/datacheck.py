@@ -1558,7 +1558,10 @@ def main():
     import subprocess
     sys.stdout.flush()
     overlay = subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'overlaycheck.py')]).returncode
-    return 0 if report['通过'] and overlay == 0 else 1
+    # ⑨ 阶段体检（K26b）：全渠道算实际最早阶，比设计阶跳 ≥2 阶且没进 progression_known.json 就不过
+    sys.stdout.flush()
+    stage = subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'progression.py'), '--quiet']).returncode
+    return 0 if report['通过'] and overlay == 0 and stage == 0 else 1
 
 
 if __name__ == '__main__':

@@ -226,8 +226,6 @@ var LDShop = (() => {
   function textMenu(p) {
     p.tell('§6【账房】§r 账房只认主背包里的钱和货。10 铜 = 1 铁币，10 铁 = 1 金币；北京时间零点换新，每天 '+cfg.daily_orders+' 张委托、最多 '+cfg.daily_copper+' 铜，每张限交一次。');
     todayOrders(p).forEach(k=>{var o=cfg.orders[k];p.tell(Text.of('§a[交货] '+o.name+'：'+o.count+' × '+o.item_name+' → '+o.pay+'铜').clickRunCommand('/guild sell '+k));});
-    p.tell('§6只卖不买，点一下就到手：');
-    Object.keys(cfg.goods).forEach(k=>{var g=cfg.goods[k];p.tell(Text.of('§e[购买] '+g.name+' ×'+g.count+'：'+g.cost+'铜').clickRunCommand('/guild buy '+k));});
     p.tell(Text.of('§b[我的档案]').clickRunCommand('/guild'));
     p.tell('领地扩容走莱特曼原生命令 /lcclaims buy claim：每区块 2 金币，最多 64 块；/lcclaims info 查询。强加载买不到。/lcterminal 开交易终端，能建店、拍卖。');
   }

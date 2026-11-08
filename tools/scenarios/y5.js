@@ -84,7 +84,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
     }
     var PAGE_TITLE = {main: '联动菜单', atlas: '图鉴', challenge: '挑战', social: '伙伴与领地', next: '下一步',
       profile: '我的档案', skills: '技能', orders: '委托', shop: '系统商店 · 买', shop_sell: '系统商店 · 卖',
-      catalyst: '首领催化物', travel: '传送', homes: '我的家', tools: '随身工具', players: '在线玩家',
+      travel: '传送', homes: '我的家', tools: '随身工具', players: '在线玩家',
       team: '队伍', claim: '领地', bosses: '首领录', gates: '讨伐门', books: '指南书', hints: '提示记录',
       calendar: '日历', top: '排行榜', collections: '收藏', col_mining: '收藏 · 采矿',
       col_engineering: '收藏 · 工程', col_farming: '收藏 · 农耕', col_combat: '收藏 · 战斗',
@@ -109,7 +109,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         nether_rod: [itemName('cataclysm:ignitium_ingot'), '材料按背包现有数量统计'],
         nether_supply: ['随机远行'], hearth_58: ['下一级花费'],
         coins_30: ['左键买一份'], coins_80: ['左键买一份'],
-        epoch_cook: ['材料按背包现有数量统计'], catalyst_coins: ['只卖不买'],
+        epoch_cook: ['材料按背包现有数量统计'],
         hearth_place: ['下一级花费'], epoch_two: ['材料按背包现有数量统计'],
         epoch_three: ['材料按背包现有数量统计'], tinder_100: ['下一级花费'],
         museum_unlock: ['一键登记'], gates_page: ['钥匙：'], deep_gate: ['钥匙：'],

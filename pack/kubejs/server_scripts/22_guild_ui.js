@@ -35,7 +35,7 @@ var LDGui = (() => {
   var ELEVATED = {crafting: true, stonecutter: true, anvil: true, smithing: true};
   var TITLES = {hub_warp: '城内摆渡',
     hub_plot: '房管 · 十二栋楼',
-    main: '联动菜单', atlas: '图鉴', challenge: '挑战', social: '伙伴与领地', next: '下一步', profile: '我的档案', skills: '技能', orders: '委托', shop: '系统商店 · 买', shop_sell: '系统商店 · 卖', catalyst: '首领催化物',
+    main: '联动菜单', atlas: '图鉴', challenge: '挑战', social: '伙伴与领地', next: '下一步', profile: '我的档案', skills: '技能', orders: '委托', shop: '系统商店 · 买', shop_sell: '系统商店 · 卖',
     travel: '传送', homes: '我的家', home_detail: '家与远行点', home_confirm: '确认覆盖', tools: '随身工具',
     players: '在线玩家', team: '队伍', claim: '领地',
     bosses: '首领录', gates: '讨伐门', books: '指南书', hints: '提示记录', calendar: '日历', top: '排行榜',
@@ -628,7 +628,6 @@ var LDGui = (() => {
       put(gui, xy[0], xy[1], Item.of(g.item), gold(g.name), [gray(g.count + ' 个 · ' + g.cost + ' 铜'), yellow('左键买一份 · Shift 左键买四份')],
         function () { buy(1); }, null, function () { buy(4); });
     });
-    nav(gui, st, p, 'catalyst', 6, 5, 'minecraft:blaze_powder', '首领催化物', []);
     nav(gui, st, p, 'shop_sell', 7, 5, 'minecraft:hopper', '去卖', [gray('杂物和机器产出都能换铜')]);
     shopStatus(gui, p);
   }
@@ -642,16 +641,6 @@ var LDGui = (() => {
     });
     nav(gui, st, p, 'shop', 7, 5, 'minecraft:chest', '去买', [gray('基础材料、经验瓶、背包')]);
     shopStatus(gui, p);
-  }
-  function catalyst(gui, st, p) {
-    Object.keys(LDShop.cfg.goods).forEach(function (k, i) {
-      var g = LDShop.cfg.goods[k];
-      put(gui, 2 + i * 2, 2, Item.of(g.item), gold(g.name), [gray('数量：' + g.count), yellow('价格：' + g.cost + ' 铜'),
-        gray('只卖不买；硬币从背包里出'), yellow('点击执行')], function () {
-        act(gui, st, p, function () { return LDShop.transact(p.server, p, 'buy', k); });
-      });
-    });
-    quotaItem(gui, p, 4, 3);
   }
   // H8b：岛上师傅页。只卖本岛专卖的货，只有主城岛上能买（islebuy 里再核一次维度）。
   function isle(gui, st, p, key) {
@@ -1254,7 +1243,7 @@ var LDGui = (() => {
     put(gui, 4, 3, Item.of('kubejs:tinder'), gold('背包火种：' + LDHearth.tinder(p)),
       [gray('只统计主背包与快捷栏'), gray('每次点击只投一级；五个方向自由投入')]);
   }
-  var PAGES = {hub_warp: hubWarp, hub_plot: hubPlot, main: main, atlas: atlas, challenge: challenge, social: social, next: next, epoch: epoch, hearth: hearth, profile: profile, skills: skills, orders: orders, shop: shop, shop_sell: shopSell, catalyst: catalyst, travel: travel,
+  var PAGES = {hub_warp: hubWarp, hub_plot: hubPlot, main: main, atlas: atlas, challenge: challenge, social: social, next: next, epoch: epoch, hearth: hearth, profile: profile, skills: skills, orders: orders, shop: shop, shop_sell: shopSell, travel: travel,
     tools: tools, homes: homes, home_detail: homeDetail, home_confirm: homeConfirm,
     players: players, team: team, claim: claim, bosses: bosses, gates: gates, books: books, hints: hints, calendar: calendar, top: top,
     collections: collections, col_mining: (g, s, p) => collection(g, s, p, 'mining'),
@@ -1280,7 +1269,6 @@ var LDGui = (() => {
     if (page === 'homes') return 'travel';
     if (page === 'home_detail') return 'homes';
     if (page === 'home_confirm') return 'home_detail';
-    if (page === 'catalyst') return 'shop';
     if (page === 'gates') return 'bosses';
     if (page === 'collections' || page === 'museum') return 'atlas';
     if (page === 'bosses' || page === 'epoch' || page === 'calendar') return 'challenge';
