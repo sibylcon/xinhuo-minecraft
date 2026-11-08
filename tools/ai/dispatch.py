@@ -10,7 +10,7 @@ python3 tools/ai/dispatch.py run <id>        指定跑一张
 python3 tools/ai/dispatch.py learn           看学到了什么：各类卡各模型的战绩、不算模型账的原因；learn add 文字 记一条经验
 python3 tools/ai/dispatch.py judge <任务> <模型> <胜|败|不计|误退> <原因>  Claude 改判战绩；误退=复核员退回了没问题的改动
 python3 tools/ai/dispatch.py defect <任务> <原因>  合并后才发现这张卡有问题：执行模型记败，放行的复核员记漏放
-python3 tools/ai/dispatch.py eval            综合评判：考试＋实战，写进 docs/模型能力.md
+python3 tools/ai/dispatch.py eval            综合评判：考试＋实战，写进 docs/历史/模型能力.md
 python3 tools/ai/dispatch.py retry <id> [提示]  把停下的任务放回队列，提示会交给执行模型；调度运行中也能用
 
 队列字段：verify 是完成后调度器在主机上跑的命令，起服场景写这里，执行模型不用自己跑；
@@ -1164,7 +1164,7 @@ EXAM_FILE = REPORTS / "考试/结果.jsonl"
 EXAM_TOPICS = {"文书": ("d汉化",), "数据": ("a数据", "f跨源", "l撞车"), "主程": ("c逻辑", "g重构", "h可达", "j撮合"),
                "场景": ("c逻辑", "g重构", "h可达", "j撮合"), "复核": ("e复核", "i大审")}
 EXAM_WEIGHT = 2  # 考试抵两张真实卡：题是小夹具，只作起点，实战一多就被盖过
-MODEL_DOC = ROOT / "docs/模型能力.md"
+MODEL_DOC = ROOT / "docs/历史/模型能力.md"
 EVAL_HEAD, EVAL_TAIL = "<!-- 综合评判开始 -->", "<!-- 综合评判结束 -->"
 
 
@@ -1266,7 +1266,7 @@ def eval_text(rows, cfg):
 
 
 def write_eval(cfg=None):
-    """重写 docs/模型能力.md 里的评判段，其余内容不动。"""
+    """重写 docs/历史/模型能力.md 里的评判段，其余内容不动。"""
     cfg = cfg or roles()
     block = eval_text(evaluation(), cfg)
     text = MODEL_DOC.read_text("utf-8") if MODEL_DOC.exists() else "# 模型能力档案\n"

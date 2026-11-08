@@ -11,7 +11,7 @@
 玩家 30 分钟内能感到：炊烟原怎么走都不冷不热；往深处挖到 Y<0 体温计开始往蓝走，久待会冻；喝碗热汤马上暖回来；屏幕角落一直有个体温计，知道自己该准备什么。
 
 ## 需读
-`docs/同行-总设计.md` 第 4、5 节；`docs/模组清单.md` 第 1 节核验方法与附录 A 格式；jar 内 `META-INF/neoforge.mods.toml`、`*.mixins.json`、默认配置。
+`docs/历史/同行-总设计.md` 第 4、5 节；`docs/模组清单.md` 第 1 节核验方法与附录 A 格式；jar 内 `META-INF/neoforge.mods.toml`、`*.mixins.json`、默认配置。
 
 ## 步骤
 1. STATUS 写断点。下载 2.4.4 到临时目录，查 mods.toml 依赖、mixin 目标类；和 Sodium/Lithium/ServerCore/ModernFix/机械动力的 mixin 有重叠就写进记录，`defaultRequire` 冲突即停卡退回 Claude。
