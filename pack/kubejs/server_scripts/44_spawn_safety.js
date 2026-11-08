@@ -43,6 +43,7 @@ var LDSpawnSafety = (() => {
     p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, Number(seconds) * 20,
       Number(cfg.respawn_resistance_amplifier), false, true));
     p.setStatusMessage(Text.green(message));
+    p.tell(Text.green(message));
   }
 
   return {cfg: cfg, chains: chains, protectedAt: protectedAt, checkSpawn: checkSpawn, died: died, respawned: respawned};

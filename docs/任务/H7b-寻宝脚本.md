@@ -1,7 +1,7 @@
 # H7b 寻宝脚本（全城灵萤）
 
 - 状态：⬜ ｜ 档位：**合并验收** ｜ 推荐：**主程** ｜ 依赖：H7a ☑、H5 ☑ ｜ 要起测试服：是（`scenario.py h7`）
-- 写入范围：`pack/kubejs/server_scripts/51_hub_treasure.js`（新建）、`pack/kubejs/server_scripts/50_hub.js`（只在末尾导出对象加 `tel: tel`）、`pack/kubejs/server_scripts/22_guild_ui.js`（只改 H5 的 `hubWarp` 每格说明）、`tools/scripts/datacheck.py`（只改 `hub_script()`）、`tools/scenarios/h7.js`（新建）、本卡、STATUS 自己那行、`docs/踩坑.md` 追加。
+- 写入范围：`pack/kubejs/config/liandong_hub_treasure.json`（只为站位不合格的点就近改选）、`pack/kubejs/server_scripts/51_hub_treasure.js`（新建）、`pack/kubejs/server_scripts/50_hub.js`（只在末尾导出对象加 `tel: tel`）、`pack/kubejs/server_scripts/22_guild_ui.js`（只改 H5 的 `hubWarp` 每格说明）、`tools/scripts/datacheck.py`（只改 `hub_script()`）、`tools/scenarios/h7.js`（新建）、本卡、STATUS 自己那行、`docs/踩坑.md` 追加。
 - 规划：`docs/改造/10-主城二期.md` 第 2、5、6 节。数据：H7a 的 `liandong_hub_treasure.json` 与 `liandong_level.json` 里 41 个 `liandong:hub_treasure_NN`。
 
 ## 目标
@@ -34,7 +34,7 @@
 3. `22_guild_ui.js` 的 `hubWarp`：每岛说明在「岛上：…」下加一行 `gray('灵萤 ' + a + '/' + b)`（`LDHubTreasure.foundOn`）；该岛 b 为 0 不加；全找到用 `green`。
 4. `datacheck.py` 的 `hub_script()`：读 `liandong_hub_treasure.json`：41 点、id 1–41 不重复、坐标整数在主城范围且不重复、`island` 都是 warps 的 id、`radius`/`show` 为正数、`milestones` 递增且 ≤ 点数；每点 `award_prefix + 两位编号` 在 `liandong_level.json` 的 awards 里且 `source == 'exploration'`。
 5. 新建 `tools/scenarios/h7.js`（头行 `// PHASES: enter,wait:8,check`）。断言：
-   - 41 个点脚下实心、身体两格可过（同 H5 写法；不过的列出坐标，不改坐标，写「需总监」）。
+   - 41 个点脚下实心、身体两格可过（不过的就近改选，改点位文件并记录）。
    - 夹具 A（主城）传到点 1 → `LDHubTreasure.tick(server, true)` → `found(A) === 1`、`ld_level_awards` 有 `liandong:hub_treasure_01`、`LDHub.telLog` 有 `treasure A… 1 1`；再 tick 一次仍是 1。
    - 把 A 的数据预置 9 个已找（2–10 号）→ 传到 11 号点 tick → `found === 11`，最大生命比原来多 1；`apply` 再调一次不叠加。
    - 夹具 B 在主世界、站在与点 1 相同的 x/y/z → tick 后 `found(B) === 0`。

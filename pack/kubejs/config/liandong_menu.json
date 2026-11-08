@@ -30,6 +30,7 @@
     {"id": "water_wheel", "min_level": 10, "max_level": 14, "text": "接水车和磨机，让产线转起来", "page": "skills", "icon": "create:water_wheel"},
     {"id": "magic_start", "min_level": 10, "max_level": 14, "text": "指南书领笔记，先做新手法术书", "page": "books", "icon": "ars_nouveau:worn_notebook"},
     {"id": "gate_bone", "min_level": 10, "max_level": 29, "item": "minecraft:bone", "count": 4, "text": "骨头备好，再凑紫水晶和珍珠", "page": "gates", "icon": "gateways:gate_pearl"},
+    {"id": "pearl_shop", "min_level": 10, "max_level": 29, "item": "minecraft:bone", "count": 4, "lack": "minecraft:ender_pearl", "text": "缺珍珠？系统商店60铜买4颗", "page": "shop", "priority": 20, "icon": "minecraft:ender_pearl"},
     {"id": "token_bone", "min_level": 10, "max_level": 29, "item": "kubejs:token_bone", "count": 4, "text": "4块讨伐令换镶孔符石", "page": "gates", "icon": "kubejs:token_bone"},
     {"id": "source_gem", "min_level": 10, "max_level": 29, "item": "ars_nouveau:source_gem", "count": 16, "text": "魔源宝石攒够16个再交收藏", "page": "collections", "icon": "ars_nouveau:source_gem"},
     {"id": "boss_record", "min_level": 15, "max_level": 24, "text": "首领录看看打过谁", "page": "bosses", "icon": "minecraft:wither_skeleton_skull"},

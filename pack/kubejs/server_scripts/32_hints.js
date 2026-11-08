@@ -1,4 +1,4 @@
-// 首次提示：只在物品变化、进度和升级时触发，记录可在指南书里重看。
+// 首次提示：只在物品变化、进度和升级时触发，记录可在指南书里重看。冷却只拦标题和声音，聊天行每条都发。
 var LDHints = (() => {
   var cfg = JSON.parse(String(JsonIO.readString('kubejs/config/liandong_hints.json')));
   var items = {}, advancements = {}, levels = {}, lastAt = {};
@@ -29,16 +29,18 @@ var LDHints = (() => {
       ids.push(id);
       p.persistentData.putString('ld_hints', ids.join(','));
       var name = String(p.getGameProfile().getName()), uuid = String(p.uuid), now = Date.now();
-      console.info('[ldtel] hint ' + name + ' ' + id);
-      if (lastAt[uuid] !== undefined && now - lastAt[uuid] < Number(cfg.cooldown_seconds) * 1000) return true;
-      lastAt[uuid] = now;
-      p.server.runCommandSilent('title ' + name + ' times 10 70 20');
-      p.server.runCommandSilent('title ' + name + ' subtitle ' + JSON.stringify({text: hint.lines[0], color: 'gold'}));
-      p.server.runCommandSilent('title ' + name + ' title ' + JSON.stringify({text: hint.title, color: 'gold'}));
-      p.server.runCommandSilent('playsound minecraft:block.note_block.bell player ' + name + ' ' + p.x + ' ' + p.y + ' ' + p.z);
+      var loud = lastAt[uuid] === undefined || now - lastAt[uuid] >= Number(cfg.cooldown_seconds) * 1000;
+      console.info('[ldtel] hint ' + name + ' ' + id + (loud ? '' : ' quiet'));
+      if (loud) {
+        lastAt[uuid] = now;
+        p.server.runCommandSilent('title ' + name + ' times 10 70 20');
+        p.server.runCommandSilent('title ' + name + ' subtitle ' + JSON.stringify({text: hint.lines[0], color: 'gold'}));
+        p.server.runCommandSilent('title ' + name + ' title ' + JSON.stringify({text: hint.title, color: 'gold'}));
+        p.server.runCommandSilent('playsound minecraft:block.note_block.bell player ' + name + ' ' + p.x + ' ' + p.y + ' ' + p.z);
+      }
       p.tell(Text.gold('[提示] ' + hint.title + ' ').append(Text.gray(hint.lines.join(' ')))
         .append(Text.yellow(' [在菜单查看]').clickRunCommand('/ldhints')));
-      return true;
+      return loud ? 'title' : 'chat';
     }, false);
   }
   function onItem(p, stack) {

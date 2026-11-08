@@ -5,7 +5,7 @@
   "cancel_spawn_types": ["NATURAL", "CHUNK_GENERATION", "PATROL", "REINFORCEMENT"],
   "respawn_resistance_seconds": 10,
   "respawn_resistance_amplifier": 4,
-  "respawn_message": "重生保护 10 秒。死时带的东西在遗体里，回去右键取回",
+  "respawn_message": "重生保护10秒。东西在遗体里：菜单→传送→回到上一个位置",
   "chain_window_seconds": 180,
   "chain_start": 3,
   "chain_resistance_seconds": 30,
