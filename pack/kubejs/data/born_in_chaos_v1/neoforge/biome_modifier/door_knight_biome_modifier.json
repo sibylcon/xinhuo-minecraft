@@ -1,0 +1,22 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": {
+    "type": "neoforge:and",
+    "values": [
+      "#minecraft:is_overworld",
+      {
+        "type": "neoforge:not",
+        "value": [
+          "minecraft:mushroom_fields",
+          "minecraft:deep_dark"
+        ]
+      }
+    ]
+  },
+  "spawners": {
+    "type": "born_in_chaos_v1:door_knight",
+    "weight": 13,
+    "minCount": 1,
+    "maxCount": 1
+  }
+}

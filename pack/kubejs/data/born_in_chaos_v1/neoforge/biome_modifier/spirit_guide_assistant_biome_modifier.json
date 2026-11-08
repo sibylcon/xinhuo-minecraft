@@ -1,0 +1,22 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": {
+    "type": "neoforge:and",
+    "values": [
+      "#minecraft:is_overworld",
+      {
+        "type": "neoforge:not",
+        "value": [
+          "minecraft:mushroom_fields",
+          "minecraft:deep_dark"
+        ]
+      }
+    ]
+  },
+  "spawners": {
+    "type": "born_in_chaos_v1:spirit_guide_assistant",
+    "weight": 9,
+    "minCount": 2,
+    "maxCount": 2
+  }
+}
