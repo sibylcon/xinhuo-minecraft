@@ -100,7 +100,9 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         });
         checks['12栋落脚点站得住'] = standBad.length === 0;
         notes['落脚点问题'] = standBad;
-        checks['位图原建筑18876格'] = total === 18876;
+        var expectedMasks = JSON.parse(String(JsonIO.readString('kubejs/config/liandong_hub_plot_mask.json'))).plots;
+        var expectedTotal = Object.keys(expectedMasks).reduce(function (n, id) { return n + expectedMasks[id].count; }, 0);
+        checks['位图原建筑格数匹配生成结果'] = total === expectedTotal;
         notes['位图原建筑格数'] = total;
         checks['位图与当前原建筑一致'] = dirty.length === 0;
         notes['位图差额'] = dirty;
@@ -229,6 +231,53 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         pA.setPos(SX + 2.5, SY, SZ + 0.5);
         pA.gameMode.destroyBlock(bp(SX, SY, SZ));
         checks['拆干净后能退'] = String(LDHub.releasePlot(pA, 'P8')).indexOf('退了') >= 0 && !LDHub.plotOwner(server, 'P8');
+        // H6b：从生成器记录寻找真实草格，不固定坐标；只在临时世界改动。
+        var masks = JSON.parse(String(JsonIO.readString('kubejs/config/liandong_hub_plot_mask.json'))).plots;
+        var grassPlot = null, grassPos = null;
+        plots.forEach(function (plot) {
+          if (grassPlot) return;
+          var row = masks[plot.id], b = plot.box, dx = b[3]-b[0]+1, dz = b[5]-b[2]+1;
+          Object.keys(row.replaceable || {}).forEach(function (key) {
+            if (grassPlot || row.replaceable[key] !== 'minecraft:short_grass') return;
+            var i = Number(key);
+            grassPlot = plot; grassPos = [b[0]+i%dx, b[1]+Math.floor(i/(dx*dz)), b[2]+Math.floor(i/dx)%dz];
+          });
+        });
+        if (!grassPlot) throw Error('原地图没有可测矮草');
+        LDHub.claimPlot(pA, grassPlot.id);
+        var gx=grassPos[0], gy=grassPos[1], gz=grassPos[2];
+        pA.setPos(gx+2.5, gy, gz+0.5);
+        pA.gameMode.destroyBlock(bp(gx,gy,gz));
+        checks['房主能清掉原有矮草'] = bid(hub,gx,gy,gz) === 'minecraft:air';
+        placeAt(pA,hub,gx,gy,gz,'minecraft:oak_planks');
+        checks['原草格放置成功'] = bid(hub,gx,gy,gz) === 'minecraft:oak_planks';
+        checks['原草格有房主方块退不了房'] = String(LDHub.releasePlot(pA,grassPlot.id)).indexOf('还有') >= 0;
+        pA.gameMode.destroyBlock(bp(gx,gy,gz));
+        checks['原草格摆下后能拆回'] = bid(hub,gx,gy,gz) === 'minecraft:air';
+        // 还原原草，保留其余原草：退房不得把天然可替换格计为遗留物。
+        hub.getBlock(gx,gy,gz).set('minecraft:short_grass');
+        checks['只有原有草丛也能退房'] = String(LDHub.releasePlot(pA,grassPlot.id)).indexOf('退了') >= 0;
+        var stackPlot = null, stackPos = null;
+        plots.forEach(function (plot) {
+          if (stackPlot || LDHub.plotOwner(server,plot.id)) return;
+          var b=plot.box;
+          for(var y=b[1];y<=b[4];y++) for(var z=b[2];z<=b[5];z++) for(var x=b[0];x<=b[3];x++) {
+            if (!stackPlot && bid(hub,x,y,z)==='minecraft:sea_pickle') { stackPlot=plot; stackPos=[x,y,z]; }
+          }
+        });
+        if (!stackPlot) throw Error('原地图没有可测海泡菜');
+        LDHub.claimPlot(pA,stackPlot.id);
+        var tx=stackPos[0],ty=stackPos[1],tz=stackPos[2];
+        // 将原建筑测试格调为可叠放数量，位置仍须来自原地图且在保护位。
+        hub.getBlock(tx,ty,tz).set('minecraft:sea_pickle',{pickles:'1',waterlogged:'false'});
+        var beforeState=String(hub.getBlockState(bp(tx,ty,tz)));
+        pA.setPos(tx+2.5,ty,tz+0.5);
+        pA.setItemInHand(Hand.MAIN_HAND,Item.of('minecraft:sea_pickle',2));
+        var stackHit=new BHR(new Vec(tx+0.5,ty+0.5,tz+0.5),Dir.UP,bp(tx,ty,tz),false);
+        pA.gameMode.useItemOn(pA,hub,pA.getMainHandItem(),Hand.MAIN_HAND,stackHit);
+        checks['原建筑叠放被拦且物品保留'] = LDHub.isOriginal(stackPlot,tx,ty,tz) &&
+          String(hub.getBlockState(bp(tx,ty,tz)))===beforeState && pA.getMainHandItem().getCount()===2;
+        LDHub.releasePlot(pA,stackPlot.id);
         // 9 摆渡页的铺子行、传送页的我的铺子
         var warpPage = openPage(mock, 'hub_warp');
         var shopCells = [slotName(warpPage, 1, 3), slotName(warpPage, 2, 3), slotName(warpPage, 3, 3)];

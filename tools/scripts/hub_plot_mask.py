@@ -5,10 +5,11 @@
 默认：ops/hub/lihuajing3/dimension-1.21.1/region、pack/kubejs/config/liandong_hub_plots.json、
       pack/kubejs/config/liandong_hub_plot_mask.json
 位图：box=[x0,y0,z0,x1,y1,z1]（含两端），下标 i=((y-y0)*DZ+(z-z0))*DX+(x-x0)，
-      第 i 位在字节 i>>3 的第 (i&7) 位（低位在前），1=原建筑非空气方块，base64 存。
-房主只能拆位为 0 的格子（即自己后放的方块）；原建筑一格也拆不动。
+      第 i 位在字节 i>>3 的第 (i&7) 位（低位在前），1=原建筑不可替换方块，base64 存。
+房主只能拆位为 0 的格子（空气、原有可替换格及后放方块）；原建筑不可替换格拆不动。
+replaceable 记录原有可替换格的下标和运行时 ID，退房时排除尚未被替换的天然方块。
 """
-import base64, glob, json, os, struct, sys, zlib
+import base64, glob, json, os, struct, sys, zlib, zipfile
 
 def nbt(buf):
     pos = [0]
@@ -41,9 +42,19 @@ def nbt(buf):
         raise ValueError(t)
     t = rd(1)[0]; s(); return pay(t)
 
-def solid_in(regdir, boxes):
-    """返回 {plot_id: set((x,y,z))}，只收 box 内的非空气方块。"""
+def replaceable_ids():
+    """从随包原版标签取规则；旧地图 grass 在 1.21 对应 short_grass。"""
+    with zipfile.ZipFile("tools/client-test/versions/1.21.1/1.21.1.jar") as jar:
+        def resolve(tag):
+            values = json.loads(jar.read("data/minecraft/tags/block/" + tag + ".json"))["values"]
+            return {x for v in values for x in (resolve(v[11:]) if v.startswith("#minecraft:") else [v])}
+        return resolve("replaceable") | {"minecraft:grass"}
+
+def solid_in(regdir, boxes, vegetation=None):
+    """返回 {plot_id: set((x,y,z))}，只收 box 内不可替换的非空气方块，可替换格另记 vegetation。"""
     out = {k: set() for k in boxes}
+    replaceable = replaceable_ids()
+    if vegetation is None: vegetation = {k: {} for k in boxes}
     for f in glob.glob(os.path.join(regdir, 'r.*.mca')):
         data = open(f, 'rb').read()
         for i in range(1024):
@@ -79,7 +90,10 @@ def solid_in(regdir, boxes):
                     x = cx * 16 + (n & 15); z = cz * 16 + ((n >> 4) & 15); y = sy * 16 + (n >> 8)
                     for k in hit:
                         b = boxes[k]
-                        if b[0] <= x <= b[3] and b[1] <= y <= b[4] and b[2] <= z <= b[5]: out[k].add((x, y, z))
+                        if b[0] <= x <= b[3] and b[1] <= y <= b[4] and b[2] <= z <= b[5]:
+                            if pal[pi] in replaceable:
+                                vegetation[k][(x, y, z)] = 'minecraft:short_grass' if pal[pi] == 'minecraft:grass' else pal[pi]
+                            else: out[k].add((x, y, z))
     return out
 
 def main():
@@ -88,7 +102,8 @@ def main():
     outp = sys.argv[3] if len(sys.argv) > 3 else 'pack/kubejs/config/liandong_hub_plot_mask.json'
     plots = json.load(open(cfgp, encoding='utf-8'))['plots']
     boxes = {p['id']: p['box'] for p in plots}
-    solid = solid_in(regdir, boxes)
+    vegetation = {k: {} for k in boxes}
+    solid = solid_in(regdir, boxes, vegetation)
     res = {'_说明': 'hub_plot_mask.py 生成，勿手改；位为1=原建筑方块，房主拆不动。', 'plots': {}}
     for k, b in boxes.items():
         dx, dy, dz = b[3] - b[0] + 1, b[4] - b[1] + 1, b[5] - b[2] + 1
@@ -96,7 +111,7 @@ def main():
         for (x, y, z) in solid[k]:
             i = ((y - b[1]) * dz + (z - b[2])) * dx + (x - b[0])
             buf[i >> 3] |= 1 << (i & 7)
-        res['plots'][k] = {'box': b, 'count': len(solid[k]), 'bits': base64.b64encode(bytes(buf)).decode()}
+        res['plots'][k] = {'box': b, 'count': len(solid[k]), 'replaceable': {str(((y-b[1])*dz+(z-b[2]))*dx+(x-b[0])): name for (x,y,z), name in vegetation[k].items()}, 'bits': base64.b64encode(bytes(buf)).decode()}
         print(k, '范围格', dx * dy * dz, '原建筑', len(solid[k]))
     json.dump(res, open(outp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('写出', outp, os.path.getsize(outp), '字节')

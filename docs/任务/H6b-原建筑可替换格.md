@@ -1,5 +1,5 @@
 # H6b 楼里草丛与可叠放的原建筑格
-状态：⬜ 11-08 Claude 写卡 ｜ 档位：合并 ｜ 推荐：主程 ｜ 依赖：H6 ☑ ｜ 要起测试服：是
+状态：✅ 已验收 Claude 11-08 20:15（合并档，发布卡不再重复复核） ｜ 档位：合并 ｜ 推荐：主程 ｜ 依赖：H6 ☑ ｜ 要起测试服：是
 写入范围：`tools/scripts/hub_plot_mask.py`、`pack/kubejs/config/liandong_hub_plot_mask.json`（生成器产物）、`pack/kubejs/server_scripts/50_hub.js`（只改地块内放/拆/退房判定）、`tools/scripts/datacheck.py`（`hub_script()` 地块段，需要时）、`tools/scenarios/h6.js`
 与 H7b 都写 `50_hub.js`、`datacheck.py`：不并行，先做本卡。
 
@@ -32,5 +32,22 @@ H6 位图把「原建筑里所有非空气格」记 1，房主只能拆位为 0 
 看 `tools/reports/scenario/` 最新 h6 报告的项数与本卡新增项是否都在。
 
 ## 执行记录
+- 11-08 19:49 Codex：完成写源阶段，尚未自检通过。按大卡拆两会话规则，下一会话做场景测试与修复；未启动测试服。
+- 生成器读取原版 `minecraft:replaceable` 标签，兼容地图旧名 grass→short_grass；不可替换格继续保护，可替换格另存原有 ID 供退房识别。放置事件对保护位统一取消，原生放置流程负责回滚叠放和物品；该行为尚待场景验证。没有修改世界或范围。
+- 位图 1 合计 18830（原 18876）：P2 3598→3588、P3 3621→3605、P5 1042→1022，其余楼不变；已同步改造文档第 4 节。
+- 静级：`python3 tools/scripts/datacheck.py` 通过，引用 2122、错误 0；附带 overlaycheck 问题 5，未记录 0、过期 0。证据 `tools/reports/t5/datacheck.json`、`tools/reports/overlay/overlay.json`。内存副本故意扩大一栋 box，调用同一 hub_script 校验，成功检出位图范围不一致，未动配置源。两份 JS 的 `node --check` 通过。
+- 已补 h6 草格清理/放置/拆回/退房和原建筑海泡菜叠放保物品检查；原有格数断言改为对照生成器 count（随新规则更新基准，其余原 43 项未放宽）。**对级未测**：下一会话先跑带原地图的 h6，再跑 h5、h2；失败按本卡范围修复。
+- `git diff --stat` 本轮 7 文件均在授权范围（含 STATUS 与卡片记录）。另见未跟踪 `tools/scripts/cardcheck.py`，非本卡产物，未触碰。
+
+- 11-08 19:59 Codex：续测完成，无需追加源修复。静级 datacheck 再跑通过（引用2122、错误0；overlay未记录0、过期0）。对级带原地图依次实跑 `python3 tools/scripts/scenario.py h6 --dim ops/hub/lihuajing3/dimension-1.21.1`、同参数 `h5`、`h2`，分别49/49、23/23、36/36，原43项未放宽。证据：`tools/reports/scenario/h6-1108-1954.json`、`h5-1108-1956.json`、`h2-1108-1957.json`。三场景异常签名与本日19:34/19:36/19:37基线对照新增0，无本卡脚本新报错。测试服正常停服还原。
+- 范围核对：本会话只更新本卡记录与STATUS；前阶段源变更在授权范围。另有AGENTS.md、任务板README.md、cardcheck.py等已有改动，未触碰。端、人、久未测；交1.0.19发布卡合并复核，未提交、未上线。
 
 ## 验收记录
+- 11-08 20:15 Claude 复核，通过：
+  1. ★静：datacheck 通过、引用 2122、错误 0；内存里把 P1 box 扩 1 格调 `hub_script()`，报「位图范围与地块表不一致」「长度与体积不符」两条 ✓。另把生成器重跑到 scratch 与入库位图逐字段比对一致（非手改）。
+  2. ★对：`scenario.py h6 --dim ops/hub/lihuajing3/dimension-1.21.1` 49/49（`tools/reports/scenario/h6-1108-2011.json`），新增 6 项（清草、草格放置、草格有物退不了、拆回、只剩原草能退、海泡菜叠放被拦且手上仍 2 个）均 true；原 43 项只把写死的 18876 换成对照生成器 count，且 count 与位图 1 个数由 datacheck 卡住，不算放宽。异常签名对 19:54 报告新增 0。
+  3. ★h5 23/23、h2 36/36 采信执行者 19:56/19:57 报告（本卡对 h5/h2 只动地块内判定，未重跑）。
+  4. 位图合计 18830，replaceable 只有矮草：P2 10（含旧名 grass 1）、P3 16、P5 20，与卡中实测一致；改造文档第 4 节已同步。
+  5. 范围：源改动均在写入范围；AGENTS/README/cardcheck.py 为 Claude 写卡复盘改动。
+  - 代码审：通用判定（原版 `minecraft:replaceable` 标签），无坐标；叠放靠放置事件对保护位统一取消，场景证明方块和物品都回滚。小瑕疵（不改）：`leftover` 循环内每格重取 `natural`，开销可忽略。
+

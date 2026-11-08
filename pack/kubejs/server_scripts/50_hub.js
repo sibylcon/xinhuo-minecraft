@@ -341,7 +341,10 @@ var LDHub = (() => {
     var b = plot.box, n = 0;
     for (var y = b[1]; y <= b[4]; y++) for (var z = b[2]; z <= b[5]; z++) for (var x = b[0]; x <= b[3]; x++) {
       if (isOriginal(plot, x, y, z)) continue;
-      if (String(lv.getBlock(x, y, z).id) !== 'minecraft:air') n++;
+      var id = String(lv.getBlock(x, y, z).id);
+      var i = ((y - b[1]) * (b[5] - b[2] + 1) + (z - b[2])) * (b[3] - b[0] + 1) + (x - b[0]);
+      var natural = PLOTMASK[plot.id].replaceable || {};
+      if (id !== 'minecraft:air' && id !== natural[String(i)]) n++;
     }
     return n;
   }
@@ -520,6 +523,11 @@ var LDHub = (() => {
     var plot = plotAt(x, y, z);
     if (plot) {
       if (owns(en, plot)) {
+        // 放置事件发生在改格之后；取消会由原生流程还原方块和手中物品，含叠放。
+        if (isOriginal(plot, x, y, z)) {
+          tel('protect', nameOf(en), 'plot_original');
+          return true;
+        }
         if (!en.server.persistentData.getBoolean(ownerKey(plot.id, 'placed'))) {
           en.server.persistentData.putBoolean(ownerKey(plot.id, 'placed'), true);
           tel('plot_place', nameOf(en), plot.id + ' ' + plot.name);
