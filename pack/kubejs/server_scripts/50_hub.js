@@ -557,7 +557,7 @@ var LDHub = (() => {
     return true;
   }
 
-  return {cfg: cfg, warp: warp, ensureLabels: ensureLabels, telLog: telLog, level: level, isHub: isHub, isAdmin: isAdmin, isNew: isNew,
+  return {cfg: cfg, tel: tel, warp: warp, ensureLabels: ensureLabels, telLog: telLog, level: level, isHub: isHub, isAdmin: isAdmin, isNew: isNew,
     onLogin: onLogin, onRespawn: onRespawn, respawnedAtHome: respawnedAtHome, ensureSign: ensureSign, toHub: toHub, fromHub: fromHub, backTarget: backTarget, prevOf: prevOf,
     catchVoid: catchVoid, ensureNpcs: ensureNpcs, npcPage: npcPage, npcCommand: npcCommand, npcInteract: npcInteract,
     noteLevel: noteLevel, boardLines: boardLines, refreshBoard: refreshBoard,

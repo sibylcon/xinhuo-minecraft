@@ -1163,6 +1163,35 @@ class Check:
             if sum(nearby(n, w) for n in ferries) != 1:
                 self.fail(path, f"warps {w['id']} 4 格内须恰有一个摆渡人")
 
+        # H7 灵萤配置：完成记录与探索经验同源。
+        treasure_path = self.pack / 'kubejs/config/liandong_hub_treasure.json'
+        treasure = read(treasure_path) or {}
+        points = treasure.get('points')
+        awards = (read(self.pack / 'kubejs/config/liandong_level.json') or {}).get('awards', {})
+        islands = {w['id'] for w in valid}
+        if not isinstance(points, list) or len(points) != 41:
+            self.fail(treasure_path, 'points 须有 41 个灵萤点')
+            points = points if isinstance(points, list) else []
+        ids = []
+        for point in points:
+            if not isinstance(point, dict):
+                self.fail(treasure_path, '灵萤点须为对象'); continue
+            ident = point.get('id')
+            if type(ident) is not int or not 1 <= ident <= 41:
+                self.fail(treasure_path, '灵萤编号须为 1–41'); continue
+            ids.append(ident)
+            if point.get('island') not in islands:
+                self.fail(treasure_path, f'灵萤 {ident} 所属岛不存在')
+            if not all(type(point.get(k)) is int for k in ('x', 'y', 'z')):
+                self.fail(treasure_path, f'灵萤 {ident} 坐标须为整数')
+            elif not (-64 <= point['y'] < 320 and abs(point['x']) <= 512 and abs(point['z']) <= 512):
+                self.fail(treasure_path, f'灵萤 {ident} 坐标超出主城范围')
+            award = awards.get(str(treasure.get('award_prefix', '')) + f'{ident:02d}', {})
+            if award.get('direction') != 'exploration' or award.get('period') != 'once' or not isinstance(award.get('xp'), (int, float)) or award.get('xp', 0) <= 0:
+                self.fail(treasure_path, f'灵萤 {ident} 须对应一次性探索经验条目')
+        if sorted(ids) != list(range(1, 42)):
+            self.fail(treasure_path, '灵萤编号须唯一且连续覆盖 1–41')
+
         # H6 分房开铺：地块表与位图必须对得上。改了 box 没重跑 hub_plot_mask.py，就在这里报错。
         import base64
         plots_path = self.pack / 'kubejs/config/liandong_hub_plots.json'

@@ -736,7 +736,7 @@ var LDGui = (() => {
       var dx = p.getX() - w.x - 0.5, dy = p.getY() - w.y, dz = p.getZ() - w.z - 0.5;
       var here = LDHub.isHub(p) && dx * dx + dy * dy + dz * dz <= 32 * 32;
       put(gui, 1 + i % 7, 1 + Math.floor(i / 7), Item.of(w.icon), gold(w.name),
-        [gray(w.has), here ? green('你在这里') : yellow('点击前往')], here ? null : function () {
+        [gray(w.has), gray('灵萤 ' + LDHubTreasure.progress(p, w.id).done + '/' + LDHubTreasure.progress(p, w.id).total), here ? green('你在这里') : yellow('点击前往')], here ? null : function () {
           var ok = true, msg;
           try { close(p); msg = String(LDHub.warp(p, w.id)); }
           catch (err) { ok = false; msg = String(err && err.message ? err.message : err); console.warn('[菜单] 摆渡 ' + msg); }
