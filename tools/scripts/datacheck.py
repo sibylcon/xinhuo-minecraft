@@ -1529,6 +1529,47 @@ class Check:
                          '快照来自 jar 静态扫描，pack/kubejs/data 与配方清单覆盖其上；allow.txt 列出静态取不到的 ID。']}
 
 
+
+def same_config(pack_file, server_file):
+    """⑩ 按取值比，不按字节比：模组开服会重排格式、补默认项（K27 复核误报 4 份）。
+    json 比解析结果；toml 要求包里每个 [节] 键=值 在测试服都有且相等；其余去注释、空白、逗号后比。"""
+    a, b = pack_file.read_bytes(), server_file.read_bytes()
+    if a == b:
+        return True
+    ta, tb = a.decode('utf-8', 'replace'), b.decode('utf-8', 'replace')
+    suf = pack_file.suffix.lower()
+    if suf == '.json':
+        try:
+            return json.loads(ta) == json.loads(tb)
+        except ValueError:
+            return False
+    if suf == '.toml':
+        def kv(text):
+            out, sec, buf = {}, '', None
+            for line in text.splitlines():
+                s = line.strip()
+                if buf is not None:
+                    buf[1] += s
+                    if buf[1].count('[') <= buf[1].count(']'):
+                        out[buf[0]] = re.sub(r'\s|,(?=\])', '', buf[1]); buf = None
+                    continue
+                if not s or s.startswith('#'):
+                    continue
+                if s.startswith('[') and '=' not in s:
+                    sec = s.strip('[]').strip(); continue
+                if '=' in s:
+                    k, v = s.split('=', 1)
+                    key = (sec, k.strip().strip('"'))
+                    v = v.strip()
+                    if v.startswith('[') and v.count('[') > v.count(']'):
+                        buf = [key, v]; continue
+                    out[key] = re.sub(r'\s|,(?=\])', '', v)
+            return out
+        pa, pb = kv(ta), kv(tb)
+        return all(pb.get(k) == v for k, v in pa.items())
+    norm = lambda t: re.sub(r'[\s,]', '', re.sub(r'(?m)^\s*#.*$', '', t))
+    return norm(ta) == norm(tb)
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--root', type=Path, default=ROOT)
@@ -1568,7 +1609,7 @@ def main():
         for f in base.rglob('*'):
             if f.is_file():
                 t = args.root / 'test-server' / sub / f.relative_to(base)
-                if not t.is_file() or t.read_bytes() != f.read_bytes():
+                if not t.is_file() or not same_config(f, t):
                     stale.append(f'{sub}/{f.relative_to(base)}')
     if stale:
         print(f'⑩ 测试服配置与包不一致 {len(stale)} 个：' + '、'.join(stale[:6]) +
