@@ -13,6 +13,7 @@
   - 下张发布卡 1.0.19 合并复核：Y7、Y8、K25、H7a、H8a、H8b（任务板「等发布卡复核」），外加 K23★3 罗盘端截图、Y6 端观感截图。
   - 待收口：K10★5/F10/F9 一周观察（已到期，用 O6c 取数时一并看）、K19 把关（SQLite 证据、ftbessentials 原文、ERROR 签名）、K20/K22 收尾、O7 余项。
 - 下一步（Claude）：做 O6c 遥测取数（只读），顺带收掉一周观察；看 `[ldtel] hub respawn/first_join`、F26 lag.log；源器/纪元缓做。
+- 写卡规范：11-08 16:08 0b2077b 称 H6/H7b 已按新模板实际没改；H6/H7b/Y9 已按模板重写，H5 已开工不中途改写；体检加旧格式提示。
 - 其他：oldoldoldyinbi/tersnake 上线后核团队 floor；旧 `ai/*`、`work/wt/` 不删。
 
 ## 版本与环境
