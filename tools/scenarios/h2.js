@@ -1,4 +1,4 @@
-// PHASES: enter,wait:8,check
+// PHASES: load,wait:8,enter,wait:8,check
 // H2：主城脚本全链路——首次上线进城、老玩家不强拉、菜单回主城/回野外、掉下浮岛接住、
 // 主城保护（挖/放/倒桶/爆炸）、功能点 NPC 与 [ldtel] hub 遥测。
 // 运行：python3 tools/scripts/scenario.py h2 --dim /Users/tirn/Documents/minecraft/ops/hub/lihuajing3/dimension-1.21.1
@@ -34,7 +34,15 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
     try {
       // LDHub 是 server_scripts/50_hub.js 的顶层 var，server 脚本共享作用域（同 LDGui）。
       var hub = h2Level(server), ow = server.overworld();
-      if (phase === 'enter') {
+      if (phase === 'load') {
+        // 先把全部 NPC 与出生点区块强制加载并跑几秒原生 tick：方块同步可读不代表实体已异步载入，
+        // 远岛摆渡人在 enter 同一 tick 里数不全（H5 11-08 同因，h2-1108-1617 hub_warp 12/14）。
+        LDHub.cfg.npcs.forEach(function (n) {
+          server.runCommandSilent('execute in liandong:hub run forceload add ' + n.x + ' ' + n.z);
+        });
+        server.runCommandSilent('execute in liandong:hub run forceload add ' + LDHub.cfg.spawn.x + ' ' + LDHub.cfg.spawn.z);
+        notes['预加载NPC数'] = LDHub.cfg.npcs.length;
+      } else if (phase === 'enter') {
         checks['LDHub已加载'] = !!LDHub && !!LDHub.cfg && LDHub.cfg.npcs.length >= 6;
         checks['主城维度已加载'] = hub != null;
         var mock = LDTest.online(server);

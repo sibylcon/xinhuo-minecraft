@@ -1,4 +1,4 @@
-// PHASES: enter,wait:8,check
+// PHASES: load,wait:8,enter,wait:8,check
 var H5 = {mock: null, fakes: []};
 // LDTest.player 没有真连接：一旦传进别的维度就会被该维度 tick，模组发包时 Connection.channel 空指针崩服
 // （h2-1103-2304）。这里登记下来，同一条命令结束前从所在维度移除，不让它活到下一 tick。
@@ -31,7 +31,11 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
     try {
       var hub = h5Level(server), ow = server.overworld(), warps = LDHub.cfg.warps;
       var BP = Java.loadClass('net.minecraft.core.BlockPos');
-      if (phase === 'enter') {
+      if (phase === 'load') {
+        // 方块同步读取不代表实体已异步加载；先让全部目标区块经过原生 tick。
+        warps.forEach(w => server.runCommandSilent('execute in liandong:hub run forceload add '+w.x+' '+w.z));
+        notes['预加载岛数']=warps.length;
+      } else if (phase === 'enter') {
         checks['摆渡配置14岛'] = warps.length === 14;
         warps.forEach(function(w) {
           var pos = new BP(w.x, w.y - 1, w.z), feet = new BP(w.x,w.y,w.z), head = new BP(w.x,w.y+1,w.z);
@@ -56,10 +60,10 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         LDHub.ensureNpcs(server);
       } else if (phase === 'check') {
         LDHub.ensureNpcs(server);
-        var ferries=0, labels=[], eastText='';
+        var ferries=0, labels=[], eastText='', ferryPositions=[], labelPositions=[];
         hub.getAllEntities().forEach(function(en) {
-          if(en.getTags().contains('ld_hub_npc') && en.getTags().contains('ld_hub_page_hub_warp')) ferries++;
-          if(en.getTags().contains('ld_hub_label') && String(en.type)==='minecraft:text_display') labels.push(en);
+          if(en.getTags().contains('ld_hub_npc') && en.getTags().contains('ld_hub_page_hub_warp')) { ferries++; ferryPositions.push([String(en.name),en.getX(),en.getY(),en.getZ()]); }
+          if(en.getTags().contains('ld_hub_label') && String(en.type)==='minecraft:text_display') { labels.push(en); labelPositions.push([en.getX(),en.getY(),en.getZ()]); }
         });
         var east = warps.filter(w => w.id === 'east')[0];
         labels.forEach(function(en) {
@@ -68,6 +72,8 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         checks['摆渡人14位'] = ferries>=14;
         checks['岛名浮字14块'] = labels.length===14;
         checks['东岛浮字内容'] = eastText.indexOf('东岛·商铺')>=0;
+        notes['摆渡人位置']=ferryPositions; notes['浮字位置']=labelPositions;
+        notes['逐岛加载']=warps.map(w => ({id:w.id,loaded:hub.getChunkSource().hasChunk(w.x>>4,w.z>>4),marked:server.persistentData.getBoolean('ld_hub_label_'+w.id)}));
         notes['实体数量'] = {ferries:ferries,labels:labels.length}; notes['东岛文字']=eastText;
         var mock = LDTest.online(server);
         LDGui.open(mock,'hub_warp');
