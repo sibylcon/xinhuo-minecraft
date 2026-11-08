@@ -1,5 +1,5 @@
 {
-  "_说明": "H2 主城脚本数据。spawn 是进主城的落脚点（脚站的方块坐标，yaw 180 面朝北）：首次上线、回主城、掉下浮岛、死亡没床重生都到这里；11-04 用户指定中央塔岛白墙前 (2,100,3)。npcs 是各功能点的村民 NPC，page 是右键打开的菜单页 ID（见 22_guild_ui.js 的 TITLES）；向导站出生点左前方、面朝出生点；挪了位置要给 rev 加 1，否则「只生成一次」的标记会挡住新位置。sign 是北墙方解石面板（内框 x -10..9、y 109..113，墙面 z=-45）上的大字，text_display 只生成一次。改这里不用改脚本。渔夫/农夫/牧人/矿工/匠师/术士是 H8b 岛上师傅（page isle_<岛键>），卖 liandong_economy.json 的 island 专卖。",
+  "_\u8bf4\u660e": "H2 主城脚本数据。spawn 是进主城的落脚点（脚站的方块坐标，yaw 180 面朝北）：首次上线、回主城、掉下浮岛、死亡没床重生都到这里；11-04 用户指定中央塔岛白墙前 (2,100,3)。npcs 是各功能点的村民 NPC，page 是右键打开的菜单页 ID（见 22_guild_ui.js 的 TITLES）；向导站出生点左前方、面朝出生点；挪了位置要给 rev 加 1，否则「只生成一次」的标记会挡住新位置。sign 是北墙方解石面板（内框 x -10..9、y 109..113，墙面 z=-45）上的大字，text_display 只生成一次。改这里不用改脚本。渔夫/农夫/牧人/矿工/匠师/术士是 H8b 岛上师傅（page isle_<岛键>），卖 liandong_economy.json 的 island 专卖。warps 是 H5 岛间摆渡的到达点，摆渡人（page hub_warp）右键列出全部岛；每个 warp 上空有一块岛名浮字（ld_hub_label_<id>）。",
   "spawn": {"x": 2, "y": 100, "z": 3, "yaw": 180},
   "npcs": [
     {"name": "向导", "page": "next", "x": -1, "y": 100, "z": 1, "yaw": -56, "rev": 2},
@@ -13,8 +13,38 @@
     {"name": "牧人", "page": "isle_husbandry", "x": 23, "y": 96, "z": -190, "yaw": 180},
     {"name": "矿工", "page": "isle_mining", "x": 193, "y": 98, "z": -45, "yaw": 180},
     {"name": "匠师", "page": "isle_engineering", "x": 213, "y": 91, "z": 47, "yaw": 180},
-    {"name": "术士", "page": "isle_arcana", "x": 132, "y": 81, "z": -125, "yaw": 180}
+    {"name": "术士", "page": "isle_arcana", "x": 132, "y": 81, "z": -125, "yaw": 180},
+    {"name": "摆渡人·广场", "page": "hub_warp", "x": 3, "y": 100, "z": 6, "yaw": 146},
+    {"name": "摆渡人·东岛", "page": "hub_warp", "x": 91, "y": 117, "z": 16, "yaw": 90},
+    {"name": "摆渡人·北岛", "page": "hub_warp", "x": 2, "y": 126, "z": -76, "yaw": 90},
+    {"name": "摆渡人·西岛", "page": "hub_warp", "x": -97, "y": 92, "z": -22, "yaw": 90},
+    {"name": "摆渡人·擂台", "page": "hub_warp", "x": -59, "y": 115, "z": -151, "yaw": 90},
+    {"name": "摆渡人·渔港", "page": "hub_warp", "x": 149, "y": 87, "z": 137, "yaw": 90},
+    {"name": "摆渡人·农庄", "page": "hub_warp", "x": -156, "y": 94, "z": 177, "yaw": 90},
+    {"name": "摆渡人·牧场", "page": "hub_warp", "x": 25, "y": 96, "z": -192, "yaw": 90},
+    {"name": "摆渡人·矿崖", "page": "hub_warp", "x": 195, "y": 98, "z": -47, "yaw": 90},
+    {"name": "摆渡人·工坊", "page": "hub_warp", "x": 215, "y": 91, "z": 45, "yaw": 90},
+    {"name": "摆渡人·灵亭", "page": "hub_warp", "x": 134, "y": 81, "z": -127, "yaw": 90},
+    {"name": "摆渡人·南岛", "page": "hub_warp", "x": 42, "y": 74, "z": 197, "yaw": 90},
+    {"name": "摆渡人·西北岛", "page": "hub_warp", "x": -134, "y": 82, "z": -165, "yaw": 90},
+    {"name": "摆渡人·西远岛", "page": "hub_warp", "x": -204, "y": 83, "z": -43, "yaw": 90}
   ],
   "sign": {"text": "薪火", "color": "#A8201A", "x": 0.0, "y": 109.5, "z": -44.94, "scale": 18},
-  "board": {"x": 2.5, "y": 103, "z": -0.5, "refresh_ticks": 6000, "top": 5}
+  "board": {"x": 2.5, "y": 103, "z": -0.5, "refresh_ticks": 6000, "top": 5},
+  "warps": [
+    {"id": "plaza", "name": "中央广场", "icon": "minecraft:bell", "has": "出生点、向导、首获榜", "x": 1, "y": 100, "z": 6, "yaw": -90},
+    {"id": "east", "name": "东岛·商铺", "icon": "minecraft:emerald", "has": "商人（买卖材料）、拍卖师", "x": 89, "y": 117, "z": 16, "yaw": -90},
+    {"id": "north", "name": "北岛·委托", "icon": "minecraft:writable_book", "has": "委托人（每日委托换铜）", "x": 0, "y": 126, "z": -76, "yaw": -90},
+    {"id": "west", "name": "西岛·典藏", "icon": "minecraft:item_frame", "has": "馆长（图鉴、典藏）", "x": -99, "y": 92, "z": -22, "yaw": -90},
+    {"id": "arena", "name": "北擂台·讨伐", "icon": "minecraft:iron_sword", "has": "讨伐官（首领录、讨伐门）", "x": -61, "y": 115, "z": -151, "yaw": -90},
+    {"id": "se", "name": "东南岛·渔港", "icon": "minecraft:fishing_rod", "has": "渔夫：只在这卖的鱼饵与渔具", "x": 147, "y": 87, "z": 137, "yaw": -90},
+    {"id": "sw", "name": "西南岛·农庄", "icon": "minecraft:wheat", "has": "农夫：只在这卖的种子与农具", "x": -158, "y": 94, "z": 177, "yaw": -90},
+    {"id": "far_north", "name": "北远岛·牧场", "icon": "minecraft:lead", "has": "牧人：只在这卖的养殖用品", "x": 23, "y": 96, "z": -192, "yaw": -90},
+    {"id": "far_ne", "name": "东北远岛·矿崖", "icon": "minecraft:iron_pickaxe", "has": "矿工：只在这卖的矿物与工具", "x": 193, "y": 98, "z": -47, "yaw": -90},
+    {"id": "far_east", "name": "东远岛·工坊", "icon": "create:cogwheel", "has": "匠师：只在这卖的机械零件", "x": 213, "y": 91, "z": 45, "yaw": -90},
+    {"id": "ne", "name": "东北岛·灵亭", "icon": "ars_nouveau:source_gem", "has": "术士：只在这卖的魔法入门材料", "x": 132, "y": 81, "z": -127, "yaw": -90},
+    {"id": "south", "name": "南岛·大殿", "icon": "minecraft:lantern", "has": "大殿", "x": 40, "y": 74, "z": 197, "yaw": -90},
+    {"id": "nw", "name": "西北岛", "icon": "minecraft:spruce_sapling", "has": "林间楼阁", "x": -136, "y": 82, "z": -165, "yaw": -90},
+    {"id": "far_west", "name": "西远岛", "icon": "minecraft:mangrove_propagule", "has": "崖上小楼", "x": -206, "y": 83, "z": -43, "yaw": -90}
+  ]
 }

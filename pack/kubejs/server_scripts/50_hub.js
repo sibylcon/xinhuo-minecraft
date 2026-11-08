@@ -165,6 +165,7 @@ var LDHub = (() => {
       if (!npcAt(lv, npc)) { spawnNpc(lv, npc); added++; }
       data.putBoolean(key, true);
     });
+    ensureLabels(server);
     return added;
   }
   // 玩家进主城后分几档补位；其余靠区块加载事件，不逐 tick 轮询。
@@ -255,6 +256,36 @@ var LDHub = (() => {
     tel('sign_add', String(sg.text), sg.x + ',' + sg.y + ',' + sg.z);
     return true;
   }
+  // H5：只在城内摆渡，岛名和功能来自同一份配置。
+  function warp(p, id) {
+    if (!isHub(p)) return '只有在主城里才能摆渡';
+    var w = cfg.warps.filter(function (w) { return w.id === id; })[0];
+    if (!w) return '没有这座岛';
+    teleport(p, level(p.server), w.x + 0.5, w.y, w.z + 0.5, w.yaw, 0);
+    ensureSoon(p.server);
+    tel('warp', nameOf(p), id);
+    p.server.runCommandSilent('title ' + nameOf(p) + ' subtitle ' + JSON.stringify({text: w.has, color: 'white'}));
+    p.server.runCommandSilent('title ' + nameOf(p) + ' title ' + JSON.stringify({text: w.name, color: 'gold'}));
+    return '到了：' + w.name;
+  }
+  function ensureLabels(server) {
+    var lv = level(server), data = server.persistentData;
+    if (!lv) return;
+    cfg.warps.forEach(function (w) {
+      var key = 'ld_hub_label_' + w.id;
+      if (data.getBoolean(key) || !lv.getChunkSource().hasChunk(w.x >> 4, w.z >> 4)) return;
+      var text = JSON.stringify([{text: w.name, color: 'gold', bold: true},
+        {text: '\n' + w.has, color: 'white', bold: false}])
+        .replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+      var pos = [w.x + 0.5, w.y + 4, w.z + 0.5].map(function (v) { return Number(v).toFixed(3); }).join(' ');
+      server.runCommandSilent('execute in ' + HUB + ' run summon minecraft:text_display ' + pos +
+        ' {Tags:["ld_hub_label"],billboard:"center",view_range:4.0f,background:1073741824,shadow:1b,line_width:300,' +
+        'brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],' +
+        'translation:[0f,0f,0f],scale:[2.5f,2.5f,2.5f]},text:\'' + text + '\'}');
+      data.putBoolean(key, true);
+      tel('label_add', w.id, w.x + ',' + w.y + ',' + w.z);
+    });
+  }
   function refreshBoard(server) {
     var lv = level(server), b = cfg.board;
     if (!lv || !lv.getChunkSource().hasChunk(Math.floor(b.x) >> 4, Math.floor(b.z) >> 4)) return false;
@@ -310,7 +341,7 @@ var LDHub = (() => {
     return true;
   }
 
-  return {cfg: cfg, telLog: telLog, level: level, isHub: isHub, isAdmin: isAdmin, isNew: isNew,
+  return {cfg: cfg, warp: warp, ensureLabels: ensureLabels, telLog: telLog, level: level, isHub: isHub, isAdmin: isAdmin, isNew: isNew,
     onLogin: onLogin, onRespawn: onRespawn, respawnedAtHome: respawnedAtHome, ensureSign: ensureSign, toHub: toHub, fromHub: fromHub, backTarget: backTarget, prevOf: prevOf,
     catchVoid: catchVoid, ensureNpcs: ensureNpcs, npcPage: npcPage, npcCommand: npcCommand, npcInteract: npcInteract,
     noteLevel: noteLevel, boardLines: boardLines, refreshBoard: refreshBoard,

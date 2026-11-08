@@ -1128,6 +1128,41 @@ class Check:
                 if not -64 <= npc['y'] <= 320 or abs(npc['x']) > 512 or abs(npc['z']) > 512:
                     self.fail(path, f'NPC {name} 坐标超出主城范围')
 
+        warps = cfg.get('warps')
+        if not isinstance(warps, list) or not warps:
+            self.fail(path, 'warps 须是非空数组'); return
+        seen = set()
+        valid = []
+        for w in warps:
+            if not isinstance(w, dict):
+                self.fail(path, 'warps 每项须为对象'); continue
+            ident = w.get('id')
+            if not isinstance(ident, str) or not re.fullmatch(r'[a-z_]+', ident):
+                self.fail(path, 'warps id 须匹配 ^[a-z_]+$'); continue
+            if ident in seen:
+                self.fail(path, f'warps id 重复：{ident}')
+            seen.add(ident)
+            for key in ('name', 'has'):
+                if not isinstance(w.get(key), str) or not w[key].strip():
+                    self.fail(path, f'warps {ident} 缺非空 {key}')
+            self.ref('items', w.get('icon', ''), str(path) + '/warps/' + ident)
+            if type(w.get('yaw')) not in (int, float):
+                self.fail(path, f'warps {ident} yaw 须为数')
+            if not all(type(w.get(k)) is int for k in ('x', 'y', 'z')):
+                self.fail(path, f'warps {ident} 须有整数 x/y/z'); continue
+            if not -64 <= w['y'] <= 320 or abs(w['x']) > 512 or abs(w['z']) > 512:
+                self.fail(path, f'warps {ident} 坐标超出主城范围')
+            valid.append(w)
+        ferries = [n for n in npcs if n.get('page') == 'hub_warp']
+        def nearby(n, w):
+            return all(type(n.get(k)) in (int, float) for k in ('x', 'y', 'z')) and sum((n[k] - w[k]) ** 2 for k in ('x', 'y', 'z')) <= 16
+        for n in ferries:
+            if not any(nearby(n, w) for w in valid):
+                self.fail(path, f"摆渡人 {n['name']} 离所有 warp 超过 4 格")
+        for w in valid:
+            if sum(nearby(n, w) for n in ferries) != 1:
+                self.fail(path, f"warps {w['id']} 4 格内须恰有一个摆渡人")
+
     def menu(self):
         path = self.pack / 'kubejs/config/liandong_menu.json'
         config = read(path)

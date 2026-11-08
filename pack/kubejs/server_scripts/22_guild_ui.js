@@ -33,7 +33,7 @@ var LDGui = (() => {
     teamLeave: 'ftbteams party leave'
   };
   var ELEVATED = {crafting: true, stonecutter: true, anvil: true, smithing: true};
-  var TITLES = {
+  var TITLES = {hub_warp: '城内摆渡',
     main: '联动菜单', atlas: '图鉴', challenge: '挑战', social: '伙伴与领地', next: '下一步', profile: '我的档案', skills: '技能', orders: '委托', shop: '系统商店 · 买', shop_sell: '系统商店 · 卖', catalyst: '首领催化物',
     travel: '传送', homes: '我的家', home_detail: '家与远行点', home_confirm: '确认覆盖', tools: '随身工具',
     players: '在线玩家', team: '队伍', claim: '领地',
@@ -716,6 +716,20 @@ var LDGui = (() => {
       });
     });
   }
+  function hubWarp(gui, st, p) {
+    LDHub.cfg.warps.forEach(function (w, i) {
+      var dx = p.getX() - w.x - 0.5, dy = p.getY() - w.y, dz = p.getZ() - w.z - 0.5;
+      var here = LDHub.isHub(p) && dx * dx + dy * dy + dz * dz <= 32 * 32;
+      put(gui, 1 + i % 7, 1 + Math.floor(i / 7), Item.of(w.icon), gold(w.name),
+        [gray(w.has), here ? green('你在这里') : yellow('点击前往')], here ? null : function () {
+          var ok = true, msg;
+          try { close(p); msg = String(LDHub.warp(p, w.id)); }
+          catch (err) { ok = false; msg = String(err && err.message ? err.message : err); console.warn('[菜单] 摆渡 ' + msg); }
+          setLast(p, ok, msg);
+          safe('摆渡提示', function () { p.setStatusMessage(ok ? green(msg) : red(msg)); });
+        });
+    });
+  }
   function tools(gui, st, p) {
     [['crafting', 'minecraft:crafting_table', '工作台'], ['stonecutter', 'minecraft:stonecutter', '切石机'],
       ['anvil', 'minecraft:anvil', '铁砧'], ['smithing', 'minecraft:smithing_table', '锻造台']].forEach(function (r, i) {
@@ -1185,7 +1199,7 @@ var LDGui = (() => {
     put(gui, 4, 3, Item.of('kubejs:tinder'), gold('背包火种：' + LDHearth.tinder(p)),
       [gray('只统计主背包与快捷栏'), gray('每次点击只投一级；五个方向自由投入')]);
   }
-  var PAGES = {main: main, atlas: atlas, challenge: challenge, social: social, next: next, epoch: epoch, hearth: hearth, profile: profile, skills: skills, orders: orders, shop: shop, shop_sell: shopSell, catalyst: catalyst, travel: travel,
+  var PAGES = {hub_warp: hubWarp, main: main, atlas: atlas, challenge: challenge, social: social, next: next, epoch: epoch, hearth: hearth, profile: profile, skills: skills, orders: orders, shop: shop, shop_sell: shopSell, catalyst: catalyst, travel: travel,
     tools: tools, homes: homes, home_detail: homeDetail, home_confirm: homeConfirm,
     players: players, team: team, claim: claim, bosses: bosses, gates: gates, books: books, hints: hints, calendar: calendar, top: top,
     collections: collections, col_mining: (g, s, p) => collection(g, s, p, 'mining'),
