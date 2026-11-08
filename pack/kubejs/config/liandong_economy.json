@@ -511,5 +511,223 @@
     "market_k": 6,
     "featured_mult": 1.5,
     "featured_count": 3
+  },
+  "island": {
+    "fishing": {
+      "npc": "渔夫",
+      "col": "col_fishing",
+      "goods": {
+        "lucky_bait": {
+          "item": "tide:lucky_bait",
+          "count": 4,
+          "cost": 20
+        },
+        "magnetic_bait": {
+          "item": "tide:magnetic_bait",
+          "count": 4,
+          "cost": 30
+        },
+        "bait": {
+          "item": "tide:bait",
+          "count": 4,
+          "cost": 15
+        },
+        "angling_table": {
+          "item": "tide:angling_table",
+          "count": 1,
+          "cost": 60
+        },
+        "tentacles": {
+          "item": "oceansdelight:tentacles",
+          "count": 4,
+          "cost": 10
+        },
+        "fish_display": {
+          "item": "tide:fish_display",
+          "count": 1,
+          "cost": 40
+        }
+      }
+    },
+    "farming": {
+      "npc": "农夫",
+      "col": "col_farming",
+      "goods": {
+        "cabbage_seeds": {
+          "item": "farmersdelight:cabbage_seeds",
+          "count": 4,
+          "cost": 8
+        },
+        "tomato_seeds": {
+          "item": "farmersdelight:tomato_seeds",
+          "count": 4,
+          "cost": 8
+        },
+        "onion": {
+          "item": "farmersdelight:onion",
+          "count": 4,
+          "cost": 8
+        },
+        "red_grape_seeds": {
+          "item": "vinery:red_grape_seeds",
+          "count": 4,
+          "cost": 10
+        },
+        "white_grape_seeds": {
+          "item": "vinery:white_grape_seeds",
+          "count": 4,
+          "cost": 10
+        },
+        "rich_soil": {
+          "item": "farmersdelight:rich_soil",
+          "count": 1,
+          "cost": 20
+        }
+      }
+    },
+    "husbandry": {
+      "npc": "牧人",
+      "col": "col_husbandry",
+      "goods": {
+        "bee_cage": {
+          "item": "productivebees:bee_cage",
+          "count": 1,
+          "cost": 20
+        },
+        "sturdy_bee_cage": {
+          "item": "productivebees:sturdy_bee_cage",
+          "count": 1,
+          "cost": 40
+        },
+        "honey_treat": {
+          "item": "productivebees:honey_treat",
+          "count": 1,
+          "cost": 20
+        },
+        "egg": {
+          "item": "minecraft:egg",
+          "count": 4,
+          "cost": 8
+        },
+        "hay_block": {
+          "item": "minecraft:hay_block",
+          "count": 1,
+          "cost": 15
+        },
+        "capture_net": {
+          "item": "naturalist:capture_net",
+          "count": 1,
+          "cost": 20
+        }
+      }
+    },
+    "mining": {
+      "npc": "矿工",
+      "col": "col_mining",
+      "goods": {
+        "raw_zinc": {
+          "item": "create:raw_zinc",
+          "count": 4,
+          "cost": 8
+        },
+        "raw_osmium": {
+          "item": "mekanism:raw_osmium",
+          "count": 4,
+          "cost": 10
+        },
+        "raw_tin": {
+          "item": "mekanism:raw_tin",
+          "count": 4,
+          "cost": 8
+        },
+        "iron_pickaxe": {
+          "item": "minecraft:iron_pickaxe",
+          "count": 1,
+          "cost": 24
+        },
+        "tnt": {
+          "item": "minecraft:tnt",
+          "count": 1,
+          "cost": 20
+        },
+        "lapis_lazuli": {
+          "item": "minecraft:lapis_lazuli",
+          "count": 4,
+          "cost": 8
+        }
+      }
+    },
+    "engineering": {
+      "npc": "匠师",
+      "col": "col_engineering",
+      "goods": {
+        "water_wheel": {
+          "item": "create:water_wheel",
+          "count": 1,
+          "cost": 40
+        },
+        "shaft": {
+          "item": "create:shaft",
+          "count": 4,
+          "cost": 15
+        },
+        "cogwheel": {
+          "item": "create:cogwheel",
+          "count": 4,
+          "cost": 20
+        },
+        "andesite_casing": {
+          "item": "create:andesite_casing",
+          "count": 1,
+          "cost": 20
+        },
+        "wrench": {
+          "item": "create:wrench",
+          "count": 1,
+          "cost": 30
+        },
+        "basic_control_circuit": {
+          "item": "mekanism:basic_control_circuit",
+          "count": 1,
+          "cost": 30
+        }
+      }
+    },
+    "arcana": {
+      "npc": "术士",
+      "col": "museum_spell",
+      "goods": {
+        "novice_spell_book": {
+          "item": "ars_nouveau:novice_spell_book",
+          "count": 1,
+          "cost": 80
+        },
+        "worn_notebook": {
+          "item": "ars_nouveau:worn_notebook",
+          "count": 1,
+          "cost": 40
+        },
+        "sourceberry_bush": {
+          "item": "ars_nouveau:sourceberry_bush",
+          "count": 4,
+          "cost": 8
+        },
+        "magebloom": {
+          "item": "ars_nouveau:magebloom",
+          "count": 4,
+          "cost": 8
+        },
+        "blank_parchment": {
+          "item": "ars_nouveau:blank_parchment",
+          "count": 1,
+          "cost": 20
+        },
+        "common_ink": {
+          "item": "irons_spellbooks:common_ink",
+          "count": 1,
+          "cost": 20
+        }
+      }
+    }
   }
 }

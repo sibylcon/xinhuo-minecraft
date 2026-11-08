@@ -1,6 +1,6 @@
 # H7a 寻宝点位（灵萤数据）
 
-- 状态：⬜ ｜ 档位：**合并验收** ｜ 推荐：**小卡** ｜ 依赖：— （可与 H5 并行） ｜ 要起测试服：否
+- 状态：☑ 自检通过（11-08 12:52 DeepSeek V4.1 Flash；随发布合并验收） ｜ 档位：**合并验收** ｜ 推荐：**小卡** ｜ 依赖：— （可与 H5 并行） ｜ 要起测试服：否
 - 写入范围：`pack/kubejs/config/liandong_hub_treasure.json`（新建）、`pack/kubejs/config/liandong_level.json`（只在 `awards` 里追加 41 项）、本卡、STATUS 自己那行、`docs/踩坑.md` 追加。
 - 规划：`docs/改造/10-主城二期.md` 第 2、5 节。脚本由 H7b 写，本卡只放数据。
 
@@ -64,7 +64,21 @@
 - `ls pack/kubejs/config/liandong_hub_treasure.json`；`grep -c hub_treasure_ pack/kubejs/config/liandong_level.json` → 41。
 
 ## 执行记录
+- 11-08 12:41–12:52 DeepSeek V4.1 Flash（小卡档，合并验收）执行；未起测试服。
+1. 新建 `pack/kubejs/config/liandong_hub_treasure.json`：`radius` 1.5、`show` 32、`milestones` [10,20,30,40]、`health_per` 1、`award_prefix` `liandong:hub_treasure_`，`points` 41 项。坐标由脚本直接从本卡表格解析后落盘（非手抄），字段名与 H7b 卡第 27–35 行读取的一致（`radius`/`show`/`milestones`/`health_per`/`award_prefix`/`points[].id,island,x,y,z`，坐标为整数）。
+2. `liandong_level.json` 的 `awards` 末尾追加 `liandong:hub_treasure_01`…`_41`（两位编号），每项 `{"source":"exploration","direction":"exploration","xp":10,"period":"once"}`；用定点文本插入（锚点＝原末项 `museum_creature_40` 到 `"weekly_cap"` 之间，唯一匹配），保持原缩进，未重排、未改动其他条目。
+3. `python3 tools/scripts/datacheck.py` → 「静态数据校验：通过；引用 2075 项；问题 0 项」（⑥ 数值总账 67 达标/16 已知偏差、⑦ 钱流水账照常输出）。
 
 ## 顺手发现
+- 本卡数据先于 H5 落地：`liandong_hub.json` 现在还没有 `warps` 数组（14 岛 id 只在 H5 卡里定稿），所以本卡第 4 项对照的是卡内表格的 id 列。H7b 的 datacheck（`island` 必须是 warps 的 id）要在 H5 ☑ 之后才能过，STATUS 已排 H5→H7b，无冲突。
+- `git diff --stat` 里 `liandong_economy.json`、`tools/scripts/datacheck.py`、H8a 卡、Y6 相关文件是本卡开工前就有的未提交改动（STATUS 记录为 Claude 12:38 的批量发酵蜘蛛眼与 Y6/H8a 收卡），不是本卡改的；本卡自己的改动只有写入范围那 3 个文件。
 
 ## 验收记录
+- 11-08 12:50 自检（合并验收档，交下张发布卡统一复核）：
+  1. ★`...50:54` 命令 → `41 41 41` ✅
+  2. ★`...:55` 命令 → `41 410 334` ✅
+  3. ★`datacheck.py` → 0 错误 ✅（证据：`tools/reports/t5/datacheck.json`）
+  4. 41 个点的 `island` 去重 14 个，全部在 `plaza east north west arena south nw far_north ne sw se far_east far_ne far_west` 内，越界集合为空 ✅（`liandong_hub.json` 尚无 warps，按卡内 id 列对照）
+  5. `git diff --numstat -- pack/kubejs/config/liandong_level.json` → `246 0 0`（纯新增）；本卡改动＝新文件 + STATUS 执行者行 + 本卡状态行/记录 ✅
+- 未做：不起服、不跑场景（本卡只放数据）；点位的可走性/是否在实心方块上由 H7b 场景与发布卡冒烟核。
+- 11-08 12:55 Claude 预审（不代替发布卡复核）：①②③ 重跑 → `41 41 41`、`41 410 334`、datacheck 0 错；另把 41 点逐项对照卡表（id/island/x/y/z）→ 0 处不一致；`liandong_level.json` diff `246 0` 纯新增。通过，保持 ☑。

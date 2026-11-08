@@ -2174,6 +2174,252 @@
       "direction": "agriculture",
       "xp": 13,
       "period": "once"
+    },
+    "liandong:hub_treasure_01": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_02": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_03": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_04": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_05": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_06": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_07": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_08": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_09": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_10": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_11": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_12": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_13": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_14": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_15": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_16": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_17": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_18": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_19": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_20": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_21": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_22": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_23": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_24": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_25": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_26": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_27": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_28": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_29": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_30": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_31": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_32": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_33": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_34": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_35": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_36": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_37": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_38": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_39": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_40": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
+    },
+    "liandong:hub_treasure_41": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 10,
+      "period": "once"
     }
   },
   "weekly_cap": 150,

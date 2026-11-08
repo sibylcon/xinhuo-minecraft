@@ -851,6 +851,7 @@ class Check:
         econ = read(self.pack / 'kubejs/config/liandong_economy.json')
         shops = {row.get('item') for row in (econ.get('system', {}).get('buy') or {}).values()}
         shops |= {row.get('item') for row in (econ.get('goods') or {}).values()}
+        shops |= {g.get('item') for isle in (econ.get('island') or {}).values() for g in (isle.get('goods') or {}).values()}
         for c in rows:
             if c.get('kind') != 'deposit': continue
             for t in c.get('targets') or []:
@@ -1322,7 +1323,45 @@ class Check:
                 if all(positive(v) for v in (b.get('cost'), b.get('count'), s.get('pay'), s.get('count'))):
                     if s['pay'] * system.get('featured_mult', 1) * b['count'] * 4 > b['cost'] * s['count']:
                         self.fail(path, b['item'] + ' 今日高价收购价的四倍高于单个售价')
-        self.economy_summary = {'系统出售': len(system.get('buy', {})),
+        island = econ.get('island')
+        cols = {'col_fishing', 'col_farming', 'col_husbandry', 'col_mining', 'col_engineering', 'museum_spell'}
+        if not isinstance(island, dict) or set(island) != {'fishing', 'farming', 'husbandry', 'mining', 'engineering', 'arcana'}:
+            self.fail(path, 'island 须正好有 fishing/farming/husbandry/mining/engineering/arcana 六座岛')
+            island = {}
+        buy_items = {r.get('item') for r in system.get('buy', {}).values()}
+        npcs = set()
+        for key, isle in island.items():
+            where = str(path) + '/island.' + key
+            if not isinstance(isle.get('npc'), str) or not isle['npc'] or isle['npc'] in npcs:
+                self.fail(where, 'npc 须是不重复的非空名字')
+            npcs.add(isle.get('npc'))
+            if isle.get('col') not in cols:
+                self.fail(where, 'col 不是已知的收藏/典藏页')
+            goods = isle.get('goods')
+            if not isinstance(goods, dict) or len(goods) != 6:
+                self.fail(where, 'goods 须正好 6 件'); continue
+            mods = set()
+            for gk, row in goods.items():
+                gw = where + '.goods.' + gk
+                if not re.fullmatch(r'[a-z_0-9]+', gk):
+                    self.fail(gw, '键只能是小写英文、数字、下划线')
+                self.ref('items', row.get('item'), gw)
+                for field in ('count', 'cost'):
+                    if not positive(row.get(field)):
+                        self.fail(gw, field + ' 必须为正整数')
+                if positive(row.get('cost')) and row['cost'] > 80:
+                    self.fail(gw, 'cost 不超过 80')
+                if row.get('item') in buy_items:
+                    self.fail(gw, '菜单商店已在卖，不进专卖')
+                mods.add(str(row.get('item', '')).split(':')[0])
+                for s in system.get('sell', {}).values():
+                    if s.get('item') == row.get('item') and all(positive(v) for v in (row.get('cost'), row.get('count'), s.get('pay'), s.get('count'))):
+                        if s['pay'] * system.get('featured_mult', 1) * row['count'] * 4 > row['cost'] * s['count']:
+                            self.fail(gw, '专卖价低于收购价的四倍，可套利')
+            if len(mods) < 2:
+                self.fail(where, '6 件须来自至少 2 个模组（原版算一个）')
+        self.economy_summary = {'岛上专卖': sum(len(i.get('goods', {})) for i in island.values()),
+                                '系统出售': len(system.get('buy', {})),
                                 '系统收购': len(system.get('sell', {})),
                                 '价格回升参数': system.get('market_k'), '今日高价数量': system.get('featured_count')}
 
