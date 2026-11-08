@@ -263,6 +263,35 @@ def main():
         use = ('回路·素材标签' if item in scraps else RULES.use_of(item)) if role == '材料' and not uses and item not in collect else ''
         ledger.append({'id': item, 'mod': mod, 'dir': RULES.DIRECTION[mod], 'role': role, 'how': how.get(item) or '无来源',
                        'uses': len(uses), 'cross': cross, 'shop': item in shop, 'collect': item in collect, 'data': other, 'use': use})
+    # K26a 只读数值结论：阶段深度不是实际等级门，完整性由抽取报告说明。
+    numbers_path = ROOT / 'tools/reports/costaudit/numbers.json'
+    if numbers_path.exists():
+        number_report = json.loads(numbers_path.read_text())
+        number_index = collections.defaultdict(list)
+        stages = {}
+        service_levels = {}
+        for layer, entries in number_report['层'].items():
+            for index, entry in enumerate(entries):
+                object_id = entry['对象 ID']
+                if layer == 'A' and entry['字段'] == '配方深度初算':
+                    stages[object_id] = entry['值']
+                else:
+                    if layer == 'A' and entry['字段'] == '服务使用最低等级':
+                        service_levels[object_id] = entry['值']
+                    number_index[object_id].append(f'/层/{layer}/{index}')
+                    # 交易对象仍独立保存；物品索引也能找到其买卖批量和币价。
+                    # 委托接取等级不转为物品等级锁。
+                    linked_item = entry.get('出处', {}).get('物品')
+                    if layer == 'F' and linked_item and linked_item != object_id:
+                        number_index[linked_item].append(f'/层/{layer}/{index}')
+        for row in ledger:
+            row['阶段'] = {'配方深度初算': stages.get(row['id']), '等级锁': '未核实（推荐阶段不当硬门）', '服务使用最低等级': service_levels.get(row['id']), '口径': '配方深度推算，非最早阶段'}
+            row['数值'] = {'报告': str(numbers_path.relative_to(ROOT)),
+                           '指针': number_index.get(row['id'], []), '完整性': '未完成抽取'}
+    else:
+        for row in ledger:
+            row['阶段'] = {'配方深度初算': None, '等级锁': '未核实'}
+            row['数值'] = {'指针': [], '完整性': '尚无抽取报告'}
     missing_role = [r['id'] for r in ledger if not r['role']]
     if missing_role:
         print('未归类形态', len(missing_role), missing_role[:30])
@@ -358,6 +387,15 @@ def write_doc(ledger, matrix, pairs, n_recipes):
     lines += ['## 不可得', '', '| 判定 | 项数 |', '|---|---:|']
     lines += [f'| {k} | {n} |' for k, n in c(r['how'] for r in ledger if r['how'].startswith('不可得')).most_common()]
     lines += ['', '未实装清单：' + '、'.join(f'`{r["id"]}`' for r in ledger if r['how'].startswith('不可得·未实装')), '']
+    report_path = ROOT / 'tools/reports/costaudit/numbers.json'
+    lines += ['', '## 阶段与数值（K26a 抽取中）', '',
+              '逐物品阶段与数值索引仅存 full.json；配方深度为推算，不代表最早阶段。', '',
+              '| 层 | 条数 | 已抽命名空间 | 主要缺口 |', '|---|---:|---:|---|']
+    if report_path.exists():
+        report = json.loads(report_path.read_text())
+        for layer, entries in report['层'].items():
+            covered = sum(r.get('状态') == '已抽' for r in report['命名空间'].get(layer, {}).values())
+            lines.append(f"| {layer} | {len(entries)} | {covered} | {report.get('缺口', {}).get(layer, '未核实')} |")
     lines += RULES.DOC_TAIL
     DOC.write_text('\n'.join(lines))
 

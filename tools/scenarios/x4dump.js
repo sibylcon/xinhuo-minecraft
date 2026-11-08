@@ -20,7 +20,15 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         if (it instanceof kinds.BlockItem) r.b = String(Reg.BLOCK.getKey(it.getBlock()));
         var st = it.getDefaultInstance();
         var food = st.get(DC.FOOD);
-        if (food) r.f = food.nutrition();
+        if (food) { r.f = food.nutrition(); r.sat = food.saturation(); }
+        r.attrs = [];
+        // NeoForge 护甲默认修饰经扩展钩子提供，直接读组件会漏掉原版护甲。
+        var modifiers = st.getAttributeModifiers();
+        if (modifiers) modifiers.modifiers().forEach(entry => {
+          r.attrs.push({attribute: String(Reg.ATTRIBUTE.getKey(entry.attribute().value())),
+            amount: Number(entry.modifier().amount()), operation: String(entry.modifier().operation()),
+            slot: String(entry.slot()), modifier: String(entry.modifier().id())});
+        });
         if (st.has(DC.JUKEBOX_PLAYABLE)) r.disc = 1;
         if (st.has(DC.TOOL)) r.tool = 1;
         if (st.has(DC.MAX_DAMAGE)) r.dmg = Number(st.get(DC.MAX_DAMAGE));
@@ -54,7 +62,28 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       Reg.BLOCK.forEach(b => blocks.push(String(Reg.BLOCK.getKey(b))));
       var entities = [];
       Reg.ENTITY_TYPE.forEach(b => entities.push(String(Reg.ENTITY_TYPE.getKey(b))));
-      JsonIO.write('kubejs/exported/x4dump.json', {items: items, recipes: recipes, ingredients: table, blocks: blocks, entities: entities});
+      // 只读默认属性供应器；不生成实体，不触发模组出生事件。
+      var Defaults = Java.loadClass('net.minecraft.world.entity.ai.attributes.DefaultAttributes');
+      var entityAttributes = [], attributeErrors = [];
+      Reg.ENTITY_TYPE.forEach(type => {
+        var id = String(Reg.ENTITY_TYPE.getKey(type));
+        try {
+          var supplier = Defaults.getSupplier(type);
+          if (!supplier) return;
+          var values = {};
+          Reg.ATTRIBUTE.forEach(attribute => {
+            var holder = Reg.ATTRIBUTE.wrapAsHolder(attribute);
+            if (supplier.hasAttribute(holder)) values[String(Reg.ATTRIBUTE.getKey(attribute))] = Number(supplier.getValue(holder));
+          });
+          entityAttributes.push({id: id, category: String(type.getCategory()), attributes: values});
+        } catch (err) { attributeErrors.push({id: id, error: String(err)}); }
+      });
+      checks['生物属性导出无异常'] = attributeErrors.length === 0;
+      checks['生物属性存在'] = entityAttributes.length > 50;
+      checks['原版铁胸甲护甲存在'] = items.some(r => r.id === 'minecraft:iron_chestplate' && r.attrs.some(a => a.attribute === 'minecraft:generic.armor' && a.amount === 6));
+      checks['食物饱和度存在'] = items.some(r => r.f !== undefined && r.sat !== undefined);
+      notes.attributeErrors = attributeErrors;
+      JsonIO.write('kubejs/exported/x4dump.json', {schema: 2, entity_attributes: entityAttributes, attribute_errors: attributeErrors, items: items, recipes: recipes, ingredients: table, blocks: blocks, entities: entities});
       checks['物品导出'] = items.length > 5000;
       checks['配方导出'] = recipes.length > 5000;
       notes.counts = [items.length, recipes.length, table.length, blocks.length, entities.length, failed];
