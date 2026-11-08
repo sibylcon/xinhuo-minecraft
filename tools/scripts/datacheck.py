@@ -1427,7 +1427,11 @@ def main():
         print('  ' + row['材料'] + ' → ' + ' → '.join(row['来源'] or ['未找到自然来源']))
     for err in report['错误'][:12]: print('  ✗ ' + err['位置'] + '：' + err['问题'])
     print('完整结论：' + str(out.relative_to(args.root)))
-    return 0 if report['通过'] else 1
+    # ⑧ 叠加体检（K25）：多个模组叠在一起后的刷怪、掉落、循环、配方摆法、套利
+    import subprocess
+    sys.stdout.flush()
+    overlay = subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'overlaycheck.py')]).returncode
+    return 0 if report['通过'] and overlay == 0 else 1
 
 
 if __name__ == '__main__':

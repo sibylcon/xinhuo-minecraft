@@ -1,0 +1,7 @@
+{
+  "spawn-safe:minecraft:deep_dark|mowziesmobs:grottol": "grottol 归在怪物类但不攻击、见人就逃，打死掉钻石；深暗里权重 2（约 6%），算探索奖励不算威胁。来源：Mowzie's Mobs 配置 mobs.grottol.biome_config 默认 !c:is_mushroom（Claude 11-08 K25）",
+  "recipe:copycats:copycat_vertical_step|create:copycat_step": "copycats 与 create_connected 的仿制台阶互转是模组本意，两边都能再转回去，不丢东西（Claude 11-08 K25）",
+  "recipe:culturaldelights:salt_block|mekanism:block_salt": "两边都是盐块（9 盐），出哪个都能拆回盐，用途一样（Claude 11-08 K25）",
+  "recipe:friendsandfoes:beehive|minecraft:beehive": "Friends&Foes 的木纹蜂箱是原版蜂箱的外观变体，productivebees 改的原版蜂箱配方占了位；拿到哪个都能养蜂，看遥测再说（Claude 11-08 K25）",
+  "recipe:vinery:beam|vinery:grapevine_stem": "同一模组 vinery 自撞（#logs 含黑樱桃原木），只在用黑樱桃原木时出现，作者未改，不动别人模组内部（Claude 11-08 K25）"
+}

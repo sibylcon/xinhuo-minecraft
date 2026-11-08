@@ -809,6 +809,389 @@
           "amount": 150
         }
       ]
+    },
+    "butchery:dioritebrickstairsrecipe": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "a  ",
+        "aa ",
+        "aaa"
+      ],
+      "key": {
+        "a": {
+          "item": "butchery:diorite_bricks"
+        }
+      },
+      "result": {
+        "id": "butchery:diorite_brick_stairs",
+        "count": 1
+      }
+    },
+    "another_furniture:acacia_table": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "group": "tables",
+      "key": {
+        "#": {
+          "item": "minecraft:acacia_planks"
+        },
+        "/": {
+          "item": "minecraft:stick"
+        }
+      },
+      "pattern": [
+        "###",
+        "/ /",
+        "/ /"
+      ],
+      "result": {
+        "count": 3,
+        "id": "another_furniture:acacia_table"
+      }
+    },
+    "another_furniture:bamboo_table": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "group": "tables",
+      "key": {
+        "#": {
+          "item": "minecraft:bamboo_planks"
+        },
+        "/": {
+          "item": "minecraft:stick"
+        }
+      },
+      "pattern": [
+        "###",
+        "/ /",
+        "/ /"
+      ],
+      "result": {
+        "count": 3,
+        "id": "another_furniture:bamboo_table"
+      }
+    },
+    "another_furniture:birch_table": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "group": "tables",
+      "key": {
+        "#": {
+          "item": "minecraft:birch_planks"
+        },
+        "/": {
+          "item": "minecraft:stick"
+        }
+      },
+      "pattern": [
+        "###",
+        "/ /",
+        "/ /"
+      ],
+      "result": {
+        "count": 3,
+        "id": "another_furniture:birch_table"
+      }
+    },
+    "another_furniture:cherry_table": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "group": "tables",
+      "key": {
+        "#": {
+          "item": "minecraft:cherry_planks"
+        },
+        "/": {
+          "item": "minecraft:stick"
+        }
+      },
+      "pattern": [
+        "###",
+        "/ /",
+        "/ /"
+      ],
+      "result": {
+        "count": 3,
+        "id": "another_furniture:cherry_table"
+      }
+    },
+    "another_furniture:crimson_table": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "group": "tables",
+      "key": {
+        "#": {
+          "item": "minecraft:crimson_planks"
+        },
+        "/": {
+          "item": "minecraft:stick"
+        }
+      },
+      "pattern": [
+        "###",
+        "/ /",
+        "/ /"
+      ],
+      "result": {
+        "count": 3,
+        "id": "another_furniture:crimson_table"
+      }
+    },
+    "another_furniture:dark_oak_table": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "group": "tables",
+      "key": {
+        "#": {
+          "item": "minecraft:dark_oak_planks"
+        },
+        "/": {
+          "item": "minecraft:stick"
+        }
+      },
+      "pattern": [
+        "###",
+        "/ /",
+        "/ /"
+      ],
+      "result": {
+        "count": 3,
+        "id": "another_furniture:dark_oak_table"
+      }
+    },
+    "another_furniture:jungle_table": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "group": "tables",
+      "key": {
+        "#": {
+          "item": "minecraft:jungle_planks"
+        },
+        "/": {
+          "item": "minecraft:stick"
+        }
+      },
+      "pattern": [
+        "###",
+        "/ /",
+        "/ /"
+      ],
+      "result": {
+        "count": 3,
+        "id": "another_furniture:jungle_table"
+      }
+    },
+    "another_furniture:mangrove_table": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "group": "tables",
+      "key": {
+        "#": {
+          "item": "minecraft:mangrove_planks"
+        },
+        "/": {
+          "item": "minecraft:stick"
+        }
+      },
+      "pattern": [
+        "###",
+        "/ /",
+        "/ /"
+      ],
+      "result": {
+        "count": 3,
+        "id": "another_furniture:mangrove_table"
+      }
+    },
+    "another_furniture:oak_table": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "group": "tables",
+      "key": {
+        "#": {
+          "item": "minecraft:oak_planks"
+        },
+        "/": {
+          "item": "minecraft:stick"
+        }
+      },
+      "pattern": [
+        "###",
+        "/ /",
+        "/ /"
+      ],
+      "result": {
+        "count": 3,
+        "id": "another_furniture:oak_table"
+      }
+    },
+    "another_furniture:spruce_table": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "group": "tables",
+      "key": {
+        "#": {
+          "item": "minecraft:spruce_planks"
+        },
+        "/": {
+          "item": "minecraft:stick"
+        }
+      },
+      "pattern": [
+        "###",
+        "/ /",
+        "/ /"
+      ],
+      "result": {
+        "count": 3,
+        "id": "another_furniture:spruce_table"
+      }
+    },
+    "another_furniture:warped_table": {
+      "type": "minecraft:crafting_shaped",
+      "category": "building",
+      "group": "tables",
+      "key": {
+        "#": {
+          "item": "minecraft:warped_planks"
+        },
+        "/": {
+          "item": "minecraft:stick"
+        }
+      },
+      "pattern": [
+        "###",
+        "/ /",
+        "/ /"
+      ],
+      "result": {
+        "count": 3,
+        "id": "another_furniture:warped_table"
+      }
+    },
+    "handcrafted:wood_plate": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "key": {
+        "#": {
+          "tag": "minecraft:wooden_slabs"
+        }
+      },
+      "pattern": [
+        "# #",
+        "###"
+      ],
+      "result": {
+        "count": 3,
+        "id": "handcrafted:wood_plate"
+      }
+    },
+    "supplementaries:item_shelf": {
+      "type": "minecraft:crafting_shaped",
+      "pattern": [
+        "###",
+        "# #"
+      ],
+      "key": {
+        "#": {
+          "tag": "minecraft:wooden_slabs"
+        }
+      },
+      "result": {
+        "id": "supplementaries:item_shelf",
+        "count": 2
+      }
+    },
+    "create_connected:crafting/kinetics/item_silo": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "key": {
+        "B": {
+          "item": "create:iron_sheet"
+        },
+        "C": {
+          "tag": "c:barrels/wooden"
+        }
+      },
+      "pattern": [
+        "BCB",
+        "B B"
+      ],
+      "result": {
+        "count": 1,
+        "id": "create_connected:item_silo"
+      }
+    },
+    "ars_additions:crafting/buttons/polished_sourcestone_button": {
+      "type": "minecraft:crafting_shapeless",
+      "category": "misc",
+      "ingredients": [
+        {
+          "item": "ars_nouveau:smooth_sourcestone"
+        },
+        {
+          "item": "ars_nouveau:smooth_sourcestone"
+        }
+      ],
+      "result": {
+        "count": 1,
+        "id": "ars_additions:polished_sourcestone_button"
+      }
+    },
+    "createdieselgenerators:crafting/chip_wood_block": {
+      "type": "minecraft:crafting_shaped",
+      "pattern": [
+        "AAA",
+        "AAA",
+        "AAA"
+      ],
+      "key": {
+        "A": {
+          "item": "createdieselgenerators:wood_chip"
+        }
+      },
+      "result": {
+        "id": "createdieselgenerators:chip_wood_block"
+      }
+    },
+    "cold_sweat:boiler": {
+      "type": "minecraft:crafting_shaped",
+      "pattern": [
+        "CCC",
+        "C C",
+        "DDD"
+      ],
+      "key": {
+        "C": {
+          "tag": "c:cobblestones/normal"
+        },
+        "D": {
+          "item": "minecraft:polished_deepslate"
+        }
+      },
+      "result": {
+        "id": "cold_sweat:boiler",
+        "count": 1
+      }
+    },
+    "handcrafted:wood_cup": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "key": {
+        "#": {
+          "tag": "minecraft:wooden_slabs"
+        }
+      },
+      "pattern": [
+        "# #",
+        "###",
+        " # "
+      ],
+      "result": {
+        "count": 3,
+        "id": "handcrafted:wood_cup"
+      }
     }
   },
   "removed": [
@@ -830,6 +1213,25 @@
     "ars_nouveau:archmage_book_upgrade",
     "ae2:network/cells/item_storage_components_cell_256k_part",
     "cataclysm:ignitium_upgrade_smithing_template",
-    "cataclysm:cursium_upgrade_smithing_template"
+    "cataclysm:cursium_upgrade_smithing_template",
+    "butchery:dioritebrickstairsrecipe",
+    "another_furniture:acacia_table",
+    "another_furniture:bamboo_table",
+    "another_furniture:birch_table",
+    "another_furniture:cherry_table",
+    "another_furniture:crimson_table",
+    "another_furniture:dark_oak_table",
+    "another_furniture:jungle_table",
+    "another_furniture:mangrove_table",
+    "another_furniture:oak_table",
+    "another_furniture:spruce_table",
+    "another_furniture:warped_table",
+    "handcrafted:wood_plate",
+    "supplementaries:item_shelf",
+    "create_connected:crafting/kinetics/item_silo",
+    "ars_additions:crafting/buttons/polished_sourcestone_button",
+    "createdieselgenerators:crafting/chip_wood_block",
+    "cold_sweat:boiler",
+    "handcrafted:wood_cup"
   ]
 }

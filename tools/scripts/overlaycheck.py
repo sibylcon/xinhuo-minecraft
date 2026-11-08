@@ -142,10 +142,9 @@ def check_spawns(problems, report):
                       '现在': {e: round(s, 4) for e, s in f.most_common()},
                       '模组怪合计': round(sum(s for _, s in new), 4)})
     for b in SAFE_BIOMES:
-        fm = final.get(b, {}).get('MONSTER', [])
-        if fm:
-            top = ', '.join(f'{e}' for e, _ in shares(fm).most_common(4))
-            problems.append(('spawn-safe:' + b, f'{b} 原版不刷敌对怪，现在刷（{top}）', '玩家当安全区的地方被加了怪'))
+        # 按「群系|怪」逐只记，known 只放过写明理由的那只，新加的怪仍会报
+        for e, s in shares(final.get(b, {}).get('MONSTER', [])).most_common():
+            problems.append((f'spawn-safe:{b}|{e}', f'{b} 原版不刷敌对怪，现在刷 {e}（占 {s:.0%}）', '玩家当安全区的地方被加了怪'))
     hub = final.get('liandong:hub', {}).get('MONSTER', [])
     cfg = load_json(CFG / 'liandong_spawn_safety.json')
     if hub and 'liandong:hub' not in cfg.get('safe_dimensions', []):

@@ -1,0 +1,24 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": {
+    "type": "neoforge:and",
+    "values": [
+      "#minecraft:is_overworld",
+      {
+        "type": "neoforge:not",
+        "value": [
+          "minecraft:mushroom_fields",
+          "minecraft:deep_dark"
+        ]
+      }
+    ]
+  },
+  "spawners": [
+    {
+      "type": "irons_spellbooks:necromancer",
+      "weight": 18,
+      "minCount": 1,
+      "maxCount": 1
+    }
+  ]
+}

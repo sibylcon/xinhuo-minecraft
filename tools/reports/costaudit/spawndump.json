@@ -207,7 +207,7 @@
 					91.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -312,11 +312,11 @@
 					30.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					38.0
+					26.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -368,11 +368,18 @@
 					21.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					22.0
+					27.0
+				],
+				[
+					"mutantmonsters:mutant_enderman",
+					1.0,
+					1.0,
+					1.0,
+					12.0
 				],
 				[
 					"mowziesmobs:grottol",
@@ -380,13 +387,6 @@
 					1.0,
 					1.0,
 					15.0
-				],
-				[
-					"mutantmonsters:mutant_enderman",
-					1.0,
-					1.0,
-					1.0,
-					5.0
 				],
 				[
 					"born_in_chaos_v1:supreme_bonescaller",
@@ -584,11 +584,11 @@
 					41.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_enderman",
 					1.0,
 					1.0,
-					30.0
+					1.0,
+					6.0
 				],
 				[
 					"born_in_chaos_v1:mrs_pumpkin",
@@ -843,11 +843,11 @@
 					25.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					3.0,
 					1.0,
 					1.0,
-					28.0
+					19.0
 				],
 				[
 					"born_in_chaos_v1:fallen_chaos_knight",
@@ -878,11 +878,11 @@
 					54.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
-					3.0,
+					"mutantmonsters:mutant_creeper",
+					5.0,
 					1.0,
 					1.0,
-					22.0
+					38.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -899,13 +899,6 @@
 					17.0
 				],
 				[
-					"mutantmonsters:mutant_enderman",
-					1.0,
-					1.0,
-					1.0,
-					7.0
-				],
-				[
 					"born_in_chaos_v1:missioner",
 					4.0,
 					1.0,
@@ -918,6 +911,13 @@
 					1.0,
 					2.0,
 					76.0
+				],
+				[
+					"mutantmonsters:mutant_zombie",
+					4.0,
+					1.0,
+					1.0,
+					24.0
 				],
 				[
 					"born_in_chaos_v1:krampus",
@@ -1276,18 +1276,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -1318,11 +1318,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -1420,7 +1420,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -1734,11 +1734,11 @@
 					35.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					30.0
+					38.0
 				],
 				[
 					"minecraft:zombie_villager",
@@ -1881,7 +1881,7 @@
 					62.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -1916,11 +1916,11 @@
 					16.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					30.0
+					26.0
 				],
 				[
 					"born_in_chaos_v1:corpse_fly",
@@ -1955,7 +1955,7 @@
 					1.0,
 					1.0,
 					1.0,
-					8.0
+					4.0
 				]
 			],
 			"CREATURE": [
@@ -2279,7 +2279,7 @@
 					91.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -2384,11 +2384,11 @@
 					30.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					38.0
+					26.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -2440,11 +2440,18 @@
 					21.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					22.0
+					27.0
+				],
+				[
+					"mutantmonsters:mutant_enderman",
+					1.0,
+					1.0,
+					1.0,
+					12.0
 				],
 				[
 					"mowziesmobs:grottol",
@@ -2452,13 +2459,6 @@
 					1.0,
 					1.0,
 					15.0
-				],
-				[
-					"mutantmonsters:mutant_enderman",
-					1.0,
-					1.0,
-					1.0,
-					5.0
 				],
 				[
 					"born_in_chaos_v1:supreme_bonescaller",
@@ -2733,11 +2733,11 @@
 					221.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					32.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:decaying_zombie",
@@ -2845,11 +2845,11 @@
 					98.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					39.0
+					33.0
 				],
 				[
 					"minecraft:witch",
@@ -2908,7 +2908,7 @@
 					104.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -2989,7 +2989,7 @@
 					1.0,
 					1.0,
 					1.0,
-					7.0
+					6.0
 				],
 				[
 					"mowziesmobs:umvuthana_raptor",
@@ -3397,18 +3397,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -3439,11 +3439,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -3541,7 +3541,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -3921,18 +3921,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -3963,11 +3963,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -4065,7 +4065,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -4235,11 +4235,11 @@
 					198.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_enderman",
 					1.0,
 					1.0,
-					31.0
+					1.0,
+					6.0
 				],
 				[
 					"minecraft:creeper",
@@ -4326,11 +4326,11 @@
 					145.0
 				],
 				[
-					"mutantmonsters:mutant_enderman",
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					1.0,
-					8.0
+					36.0
 				],
 				[
 					"born_in_chaos_v1:pumpkin_bruiser",
@@ -4487,7 +4487,7 @@
 					13.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -4519,7 +4519,7 @@
 					1.0,
 					1.0,
 					1.0,
-					8.0
+					5.0
 				]
 			],
 			"CREATURE": [
@@ -4871,18 +4871,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -4913,11 +4913,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -5015,7 +5015,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -5276,11 +5276,11 @@
 					61.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					33.0
+					39.0
 				],
 				[
 					"minecraft:spider",
@@ -5423,11 +5423,11 @@
 					116.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					32.0
+					23.0
 				],
 				[
 					"minecraft:witch",
@@ -5451,7 +5451,7 @@
 					16.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -5479,13 +5479,6 @@
 					10.0
 				],
 				[
-					"mutantmonsters:mutant_enderman",
-					1.0,
-					1.0,
-					1.0,
-					6.0
-				],
-				[
 					"born_in_chaos_v1:spiritof_chaos",
 					8.0,
 					1.0,
@@ -5498,6 +5491,13 @@
 					1.0,
 					1.0,
 					4.0
+				],
+				[
+					"mutantmonsters:mutant_enderman",
+					1.0,
+					1.0,
+					1.0,
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -5660,14 +5660,14 @@
 					119.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					43.0
+					36.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -5842,11 +5842,11 @@
 					47.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					32.0
+					41.0
 				],
 				[
 					"born_in_chaos_v1:mr_pumpkin",
@@ -5923,7 +5923,7 @@
 					1.0,
 					1.0,
 					1.0,
-					9.0
+					7.0
 				]
 			],
 			"CREATURE": [
@@ -6254,18 +6254,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -6296,11 +6296,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -6398,7 +6398,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -6673,18 +6673,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -6715,11 +6715,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -6817,7 +6817,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -6945,28 +6945,28 @@
 					1342.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
+					"mutantmonsters:mutant_enderman",
 					1.0,
 					1.0,
 					1.0,
 					145.0
 				],
 				[
-					"mutantmonsters:mutant_enderman",
+					"mutantmonsters:mutant_skeleton",
 					1.0,
 					1.0,
 					1.0,
 					139.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					1.0,
 					1.0,
 					1.0,
 					130.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
+					"mutantmonsters:mutant_zombie",
 					1.0,
 					1.0,
 					1.0,
@@ -7312,18 +7312,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -7354,11 +7354,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -7456,7 +7456,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -7745,18 +7745,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -7787,11 +7787,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -7889,7 +7889,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -8171,14 +8171,14 @@
 					119.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					43.0
+					36.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -8353,11 +8353,11 @@
 					47.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					32.0
+					41.0
 				],
 				[
 					"born_in_chaos_v1:mr_pumpkin",
@@ -8434,7 +8434,7 @@
 					1.0,
 					1.0,
 					1.0,
-					9.0
+					7.0
 				]
 			],
 			"CREATURE": [
@@ -8758,18 +8758,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -8800,11 +8800,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -8902,7 +8902,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -9254,18 +9254,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -9296,11 +9296,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -9398,7 +9398,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -9750,18 +9750,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -9792,11 +9792,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -9894,7 +9894,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -10134,11 +10134,11 @@
 					121.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_enderman",
 					1.0,
 					1.0,
-					34.0
+					1.0,
+					7.0
 				],
 				[
 					"minecraft:enderman",
@@ -10162,11 +10162,11 @@
 					10.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					27.0
+					33.0
 				],
 				[
 					"born_in_chaos_v1:restless_spirit",
@@ -10190,7 +10190,7 @@
 					102.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -10372,11 +10372,11 @@
 					14.0
 				],
 				[
-					"mutantmonsters:mutant_enderman",
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					1.0,
-					6.0
+					27.0
 				],
 				[
 					"cataclysm:deepling_warlock",
@@ -10724,18 +10724,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -10766,11 +10766,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -10868,7 +10868,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -11066,11 +11066,11 @@
 					163.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					37.0
+					29.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -11241,7 +11241,7 @@
 					82.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -11318,11 +11318,11 @@
 					47.0
 				],
 				[
-					"mutantmonsters:mutant_enderman",
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					1.0,
-					10.0
+					39.0
 				],
 				[
 					"friendsandfoes:barnacle",
@@ -11346,11 +11346,11 @@
 					30.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_enderman",
 					1.0,
 					1.0,
-					29.0
+					1.0,
+					8.0
 				],
 				[
 					"born_in_chaos_v1:supreme_bonescaller",
@@ -11680,18 +11680,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -11722,11 +11722,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -11824,7 +11824,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -12127,18 +12127,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -12169,11 +12169,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -12271,7 +12271,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -12546,18 +12546,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -12588,11 +12588,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -12690,7 +12690,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -12990,11 +12990,11 @@
 					221.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					32.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:decaying_zombie",
@@ -13102,11 +13102,11 @@
 					98.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					39.0
+					33.0
 				],
 				[
 					"minecraft:witch",
@@ -13165,7 +13165,7 @@
 					104.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -13246,7 +13246,7 @@
 					1.0,
 					1.0,
 					1.0,
-					7.0
+					6.0
 				],
 				[
 					"mowziesmobs:umvuthana_raptor",
@@ -13771,18 +13771,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -13813,11 +13813,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -13915,7 +13915,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -14232,18 +14232,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -14274,11 +14274,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -14376,7 +14376,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -14714,18 +14714,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -14756,11 +14756,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -14858,7 +14858,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -15266,11 +15266,11 @@
 					30.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					45.0
 				],
 				[
 					"born_in_chaos_v1:krampus_henchman",
@@ -15280,7 +15280,7 @@
 					78.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -15301,11 +15301,11 @@
 					77.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					36.0
+					25.0
 				],
 				[
 					"born_in_chaos_v1:krampus",
@@ -15594,7 +15594,7 @@
 					91.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -15699,11 +15699,11 @@
 					30.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					38.0
+					26.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -15755,11 +15755,18 @@
 					21.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					22.0
+					27.0
+				],
+				[
+					"mutantmonsters:mutant_enderman",
+					1.0,
+					1.0,
+					1.0,
+					12.0
 				],
 				[
 					"mowziesmobs:grottol",
@@ -15767,13 +15774,6 @@
 					1.0,
 					1.0,
 					15.0
-				],
-				[
-					"mutantmonsters:mutant_enderman",
-					1.0,
-					1.0,
-					1.0,
-					5.0
 				],
 				[
 					"born_in_chaos_v1:supreme_bonescaller",
@@ -16181,18 +16181,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -16223,11 +16223,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -16325,7 +16325,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -16648,14 +16648,14 @@
 					119.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					43.0
+					36.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -16830,11 +16830,11 @@
 					47.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					32.0
+					41.0
 				],
 				[
 					"born_in_chaos_v1:mr_pumpkin",
@@ -16911,7 +16911,7 @@
 					1.0,
 					1.0,
 					1.0,
-					9.0
+					7.0
 				]
 			],
 			"CREATURE": [
@@ -17207,7 +17207,7 @@
 					91.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -17312,11 +17312,11 @@
 					30.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					38.0
+					26.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -17368,11 +17368,18 @@
 					21.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					22.0
+					27.0
+				],
+				[
+					"mutantmonsters:mutant_enderman",
+					1.0,
+					1.0,
+					1.0,
+					12.0
 				],
 				[
 					"mowziesmobs:grottol",
@@ -17380,13 +17387,6 @@
 					1.0,
 					1.0,
 					15.0
-				],
-				[
-					"mutantmonsters:mutant_enderman",
-					1.0,
-					1.0,
-					1.0,
-					5.0
 				],
 				[
 					"born_in_chaos_v1:supreme_bonescaller",
@@ -17780,18 +17780,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -17822,11 +17822,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -17924,7 +17924,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -18255,18 +18255,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -18297,11 +18297,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -18399,7 +18399,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -18625,18 +18625,25 @@
 					68.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
-					1.0,
-					1.0,
-					56.0
-				],
-				[
 					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
-					79.0
+					69.0
+				],
+				[
+					"mutantmonsters:mutant_zombie",
+					4.0,
+					1.0,
+					1.0,
+					61.0
+				],
+				[
+					"mutantmonsters:mutant_enderman",
+					1.0,
+					1.0,
+					1.0,
+					18.0
 				],
 				[
 					"mowziesmobs:grottol",
@@ -18644,13 +18651,6 @@
 					1.0,
 					1.0,
 					26.0
-				],
-				[
-					"mutantmonsters:mutant_enderman",
-					1.0,
-					1.0,
-					1.0,
-					13.0
 				]
 			],
 			"CREATURE": [
@@ -18771,11 +18771,11 @@
 					163.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					37.0
+					29.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -18946,7 +18946,7 @@
 					82.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -19023,11 +19023,11 @@
 					47.0
 				],
 				[
-					"mutantmonsters:mutant_enderman",
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					1.0,
-					10.0
+					39.0
 				],
 				[
 					"friendsandfoes:barnacle",
@@ -19051,11 +19051,11 @@
 					30.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_enderman",
 					1.0,
 					1.0,
-					29.0
+					1.0,
+					8.0
 				],
 				[
 					"born_in_chaos_v1:supreme_bonescaller",
@@ -19337,18 +19337,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -19379,11 +19379,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -19481,7 +19481,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -19735,11 +19735,11 @@
 					221.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					32.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:decaying_zombie",
@@ -19847,11 +19847,11 @@
 					98.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					39.0
+					33.0
 				],
 				[
 					"minecraft:witch",
@@ -19910,7 +19910,7 @@
 					104.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -19991,7 +19991,7 @@
 					1.0,
 					1.0,
 					1.0,
-					7.0
+					6.0
 				],
 				[
 					"mowziesmobs:umvuthana_raptor",
@@ -20529,11 +20529,11 @@
 					130.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					3.0,
+					"mutantmonsters:mutant_zombie",
 					1.0,
 					1.0,
-					23.0
+					1.0,
+					8.0
 				],
 				[
 					"born_in_chaos_v1:spiritof_chaos",
@@ -20564,7 +20564,7 @@
 					68.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					3.0,
 					1.0,
 					1.0,
@@ -20585,18 +20585,18 @@
 					33.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					1.0,
-					1.0,
-					1.0,
-					4.0
-				],
-				[
 					"mutantmonsters:mutant_enderman",
 					1.0,
 					1.0,
 					1.0,
-					9.0
+					8.0
+				],
+				[
+					"mutantmonsters:mutant_skeleton",
+					3.0,
+					1.0,
+					1.0,
+					20.0
 				],
 				[
 					"mowziesmobs:grottol",
@@ -21025,18 +21025,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -21067,11 +21067,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -21169,7 +21169,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -21569,11 +21569,11 @@
 					226.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
+					"mutantmonsters:mutant_skeleton",
 					3.0,
 					1.0,
 					1.0,
-					30.0
+					18.0
 				],
 				[
 					"born_in_chaos_v1:pumpkin_bruiser",
@@ -21681,7 +21681,7 @@
 					36.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					3.0,
 					1.0,
 					1.0,
@@ -21730,18 +21730,25 @@
 					28.0
 				],
 				[
+					"mutantmonsters:mutant_zombie",
+					1.0,
+					1.0,
+					1.0,
+					11.0
+				],
+				[
+					"mutantmonsters:mutant_enderman",
+					1.0,
+					1.0,
+					1.0,
+					11.0
+				],
+				[
 					"born_in_chaos_v1:spiritof_chaos",
 					8.0,
 					1.0,
 					1.0,
 					71.0
-				],
-				[
-					"mutantmonsters:mutant_zombie",
-					1.0,
-					1.0,
-					1.0,
-					5.0
 				],
 				[
 					"born_in_chaos_v1:sir_pumpkinhead",
@@ -21777,13 +21784,6 @@
 					1.0,
 					1.0,
 					11.0
-				],
-				[
-					"mutantmonsters:mutant_enderman",
-					1.0,
-					1.0,
-					1.0,
-					5.0
 				]
 			],
 			"CREATURE": [
@@ -22309,18 +22309,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -22351,11 +22351,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -22453,7 +22453,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -22669,11 +22669,11 @@
 					163.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					37.0
+					29.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -22844,7 +22844,7 @@
 					82.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -22921,11 +22921,11 @@
 					47.0
 				],
 				[
-					"mutantmonsters:mutant_enderman",
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					1.0,
-					10.0
+					39.0
 				],
 				[
 					"friendsandfoes:barnacle",
@@ -22949,11 +22949,11 @@
 					30.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_enderman",
 					1.0,
 					1.0,
-					29.0
+					1.0,
+					8.0
 				],
 				[
 					"born_in_chaos_v1:supreme_bonescaller",
@@ -23235,18 +23235,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -23277,11 +23277,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -23379,7 +23379,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -23619,7 +23619,7 @@
 					84.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -23682,11 +23682,11 @@
 					111.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					27.0
+					20.0
 				],
 				[
 					"minecraft:enderman",
@@ -23717,11 +23717,11 @@
 					126.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					36.0
+					43.0
 				],
 				[
 					"born_in_chaos_v1:spiritof_chaos",
@@ -23801,18 +23801,18 @@
 					10.0
 				],
 				[
-					"mutantmonsters:mutant_enderman",
-					1.0,
-					1.0,
-					1.0,
-					7.0
-				],
-				[
 					"born_in_chaos_v1:supreme_bonescaller",
 					1.0,
 					1.0,
 					1.0,
 					8.0
+				],
+				[
+					"mutantmonsters:mutant_enderman",
+					1.0,
+					1.0,
+					1.0,
+					7.0
 				]
 			],
 			"CREATURE": [
@@ -24087,18 +24087,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -24129,11 +24129,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -24231,7 +24231,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -24625,18 +24625,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -24667,11 +24667,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -24769,7 +24769,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -25167,18 +25167,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -25209,11 +25209,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -25311,7 +25311,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -25579,18 +25579,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -25621,11 +25621,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -25723,7 +25723,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -26082,11 +26082,11 @@
 					84.0
 				],
 				[
-					"mutantmonsters:mutant_enderman",
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					1.0,
-					10.0
+					44.0
 				],
 				[
 					"born_in_chaos_v1:skeleton_thrasher",
@@ -26138,7 +26138,7 @@
 					21.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -26159,11 +26159,11 @@
 					86.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					31.0
+					22.0
 				],
 				[
 					"minecraft:enderman",
@@ -26192,13 +26192,6 @@
 					3.0,
 					5.0,
 					122.0
-				],
-				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
-					1.0,
-					1.0,
-					34.0
 				],
 				[
 					"born_in_chaos_v1:spiritof_chaos",
@@ -26276,6 +26269,13 @@
 					1.0,
 					1.0,
 					31.0
+				],
+				[
+					"mutantmonsters:mutant_enderman",
+					1.0,
+					1.0,
+					1.0,
+					9.0
 				],
 				[
 					"born_in_chaos_v1:supreme_bonescaller",
@@ -26473,11 +26473,11 @@
 					221.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					32.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:decaying_zombie",
@@ -26578,11 +26578,11 @@
 					98.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					39.0
+					33.0
 				],
 				[
 					"minecraft:witch",
@@ -26641,7 +26641,7 @@
 					20.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -26708,7 +26708,7 @@
 					1.0,
 					1.0,
 					1.0,
-					7.0
+					6.0
 				],
 				[
 					"born_in_chaos_v1:krampus_henchman",
@@ -26976,11 +26976,11 @@
 					121.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_enderman",
 					1.0,
 					1.0,
-					34.0
+					1.0,
+					7.0
 				],
 				[
 					"minecraft:enderman",
@@ -27004,11 +27004,11 @@
 					10.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					27.0
+					33.0
 				],
 				[
 					"born_in_chaos_v1:restless_spirit",
@@ -27032,7 +27032,7 @@
 					102.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -27214,11 +27214,11 @@
 					14.0
 				],
 				[
-					"mutantmonsters:mutant_enderman",
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					1.0,
-					6.0
+					27.0
 				],
 				[
 					"cataclysm:deepling_warlock",
@@ -27952,7 +27952,7 @@
 					130.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -28064,11 +28064,11 @@
 					89.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
+					"mutantmonsters:mutant_skeleton",
 					5.0,
 					1.0,
 					1.0,
-					36.0
+					31.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -28078,11 +28078,25 @@
 					53.0
 				],
 				[
+					"mutantmonsters:mutant_enderman",
+					1.0,
+					1.0,
+					1.0,
+					6.0
+				],
+				[
 					"born_in_chaos_v1:bloody_gadfly",
 					15.0,
 					1.0,
 					1.0,
 					112.0
+				],
+				[
+					"mutantmonsters:mutant_zombie",
+					1.0,
+					1.0,
+					1.0,
+					8.0
 				],
 				[
 					"born_in_chaos_v1:skeleton_demoman",
@@ -28125,20 +28139,6 @@
 					1.0,
 					1.0,
 					7.0
-				],
-				[
-					"mutantmonsters:mutant_zombie",
-					1.0,
-					1.0,
-					1.0,
-					4.0
-				],
-				[
-					"mutantmonsters:mutant_enderman",
-					1.0,
-					1.0,
-					1.0,
-					5.0
 				]
 			],
 			"CREATURE": [
@@ -28455,18 +28455,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -28497,11 +28497,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -28599,7 +28599,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -28839,14 +28839,14 @@
 					119.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					43.0
+					36.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -29021,11 +29021,11 @@
 					47.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					32.0
+					41.0
 				],
 				[
 					"born_in_chaos_v1:mr_pumpkin",
@@ -29102,7 +29102,7 @@
 					1.0,
 					1.0,
 					1.0,
-					9.0
+					7.0
 				]
 			],
 			"CREATURE": [
@@ -29698,14 +29698,14 @@
 					119.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					43.0
+					36.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -29880,11 +29880,11 @@
 					47.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					32.0
+					41.0
 				],
 				[
 					"born_in_chaos_v1:mr_pumpkin",
@@ -29961,7 +29961,7 @@
 					1.0,
 					1.0,
 					1.0,
-					9.0
+					7.0
 				]
 			],
 			"CREATURE": [
@@ -30270,7 +30270,7 @@
 					130.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -30382,11 +30382,11 @@
 					89.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
+					"mutantmonsters:mutant_skeleton",
 					5.0,
 					1.0,
 					1.0,
-					36.0
+					31.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -30396,11 +30396,25 @@
 					53.0
 				],
 				[
+					"mutantmonsters:mutant_enderman",
+					1.0,
+					1.0,
+					1.0,
+					6.0
+				],
+				[
 					"born_in_chaos_v1:bloody_gadfly",
 					15.0,
 					1.0,
 					1.0,
 					112.0
+				],
+				[
+					"mutantmonsters:mutant_zombie",
+					1.0,
+					1.0,
+					1.0,
+					8.0
 				],
 				[
 					"born_in_chaos_v1:skeleton_demoman",
@@ -30443,20 +30457,6 @@
 					1.0,
 					1.0,
 					7.0
-				],
-				[
-					"mutantmonsters:mutant_zombie",
-					1.0,
-					1.0,
-					1.0,
-					4.0
-				],
-				[
-					"mutantmonsters:mutant_enderman",
-					1.0,
-					1.0,
-					1.0,
-					5.0
 				]
 			],
 			"CREATURE": [
@@ -30773,18 +30773,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -30815,11 +30815,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -30917,7 +30917,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -31366,18 +31366,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -31408,11 +31408,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -31510,7 +31510,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -31848,18 +31848,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -31890,11 +31890,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -31992,7 +31992,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -32260,7 +32260,7 @@
 					91.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -32365,11 +32365,11 @@
 					30.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					38.0
+					26.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -32421,11 +32421,18 @@
 					21.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					22.0
+					27.0
+				],
+				[
+					"mutantmonsters:mutant_enderman",
+					1.0,
+					1.0,
+					1.0,
+					12.0
 				],
 				[
 					"mowziesmobs:grottol",
@@ -32433,13 +32440,6 @@
 					1.0,
 					1.0,
 					15.0
-				],
-				[
-					"mutantmonsters:mutant_enderman",
-					1.0,
-					1.0,
-					1.0,
-					5.0
 				],
 				[
 					"born_in_chaos_v1:supreme_bonescaller",
@@ -32686,11 +32686,11 @@
 					163.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					37.0
+					29.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -32861,7 +32861,7 @@
 					82.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -32938,11 +32938,11 @@
 					47.0
 				],
 				[
-					"mutantmonsters:mutant_enderman",
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					1.0,
-					10.0
+					39.0
 				],
 				[
 					"friendsandfoes:barnacle",
@@ -32966,11 +32966,11 @@
 					30.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_enderman",
 					1.0,
 					1.0,
-					29.0
+					1.0,
+					8.0
 				],
 				[
 					"born_in_chaos_v1:supreme_bonescaller",
@@ -33217,7 +33217,7 @@
 					130.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -33329,11 +33329,11 @@
 					89.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
+					"mutantmonsters:mutant_skeleton",
 					5.0,
 					1.0,
 					1.0,
-					36.0
+					31.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -33343,11 +33343,25 @@
 					53.0
 				],
 				[
+					"mutantmonsters:mutant_enderman",
+					1.0,
+					1.0,
+					1.0,
+					6.0
+				],
+				[
 					"born_in_chaos_v1:bloody_gadfly",
 					15.0,
 					1.0,
 					1.0,
 					112.0
+				],
+				[
+					"mutantmonsters:mutant_zombie",
+					1.0,
+					1.0,
+					1.0,
+					8.0
 				],
 				[
 					"born_in_chaos_v1:skeleton_demoman",
@@ -33390,20 +33404,6 @@
 					1.0,
 					1.0,
 					7.0
-				],
-				[
-					"mutantmonsters:mutant_zombie",
-					1.0,
-					1.0,
-					1.0,
-					4.0
-				],
-				[
-					"mutantmonsters:mutant_enderman",
-					1.0,
-					1.0,
-					1.0,
-					5.0
 				]
 			],
 			"CREATURE": [
@@ -33720,18 +33720,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -33762,11 +33762,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -33864,7 +33864,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -34241,18 +34241,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -34283,11 +34283,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -34385,7 +34385,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -34513,11 +34513,11 @@
 					73.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					57.0
+					67.0
 				],
 				[
 					"minecraft:drowned",
@@ -34534,25 +34534,25 @@
 					36.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					76.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					73.0
+					58.0
 				],
 				[
 					"mutantmonsters:mutant_enderman",
 					1.0,
 					1.0,
 					1.0,
-					10.0
+					15.0
 				]
 			],
 			"CREATURE": [
@@ -34845,18 +34845,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -34887,11 +34887,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -34989,7 +34989,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -35285,7 +35285,7 @@
 					158.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -35390,11 +35390,11 @@
 					48.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					35.0
+					29.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -35411,11 +35411,11 @@
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					25.0
+					33.0
 				],
 				[
 					"born_in_chaos_v1:dire_hound_leader",
@@ -35450,7 +35450,7 @@
 					1.0,
 					1.0,
 					1.0,
-					8.0
+					6.0
 				]
 			],
 			"CREATURE": [
@@ -35725,18 +35725,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -35767,11 +35767,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -35869,7 +35869,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -36305,18 +36305,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -36347,11 +36347,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -36449,7 +36449,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -36633,14 +36633,14 @@
 					119.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					43.0
+					36.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -36815,11 +36815,11 @@
 					47.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					32.0
+					41.0
 				],
 				[
 					"born_in_chaos_v1:mr_pumpkin",
@@ -36896,7 +36896,7 @@
 					1.0,
 					1.0,
 					1.0,
-					9.0
+					7.0
 				]
 			],
 			"CREATURE": [
@@ -37059,11 +37059,11 @@
 					41.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_enderman",
 					1.0,
 					1.0,
-					30.0
+					1.0,
+					6.0
 				],
 				[
 					"born_in_chaos_v1:mrs_pumpkin",
@@ -37318,11 +37318,11 @@
 					25.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					3.0,
 					1.0,
 					1.0,
-					28.0
+					19.0
 				],
 				[
 					"born_in_chaos_v1:fallen_chaos_knight",
@@ -37353,11 +37353,11 @@
 					54.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
-					3.0,
+					"mutantmonsters:mutant_creeper",
+					5.0,
 					1.0,
 					1.0,
-					22.0
+					38.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -37374,13 +37374,6 @@
 					17.0
 				],
 				[
-					"mutantmonsters:mutant_enderman",
-					1.0,
-					1.0,
-					1.0,
-					7.0
-				],
-				[
 					"born_in_chaos_v1:missioner",
 					4.0,
 					1.0,
@@ -37393,6 +37386,13 @@
 					1.0,
 					2.0,
 					76.0
+				],
+				[
+					"mutantmonsters:mutant_zombie",
+					4.0,
+					1.0,
+					1.0,
+					24.0
 				],
 				[
 					"born_in_chaos_v1:krampus",
@@ -37744,18 +37744,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -37786,11 +37786,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -37888,7 +37888,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -38156,18 +38156,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -38198,11 +38198,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -38300,7 +38300,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -38547,11 +38547,11 @@
 					221.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					32.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:decaying_zombie",
@@ -38659,11 +38659,11 @@
 					98.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					39.0
+					33.0
 				],
 				[
 					"minecraft:witch",
@@ -38722,7 +38722,7 @@
 					104.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -38803,7 +38803,7 @@
 					1.0,
 					1.0,
 					1.0,
-					7.0
+					6.0
 				],
 				[
 					"mowziesmobs:umvuthana_raptor",
@@ -38971,22 +38971,6 @@
 			]
 		},
 		"minecraft:mushroom_fields": {
-			"MONSTER": [
-				[
-					"irons_spellbooks:necromancer",
-					18.0,
-					1.0,
-					1.0,
-					4319.0
-				],
-				[
-					"minecraft:enderman",
-					15.0,
-					1.0,
-					4.0,
-					3681.0
-				]
-			],
 			"CREATURE": [
 				[
 					"ars_nouveau:starbuncle",
@@ -39266,18 +39250,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -39308,11 +39292,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -39410,7 +39394,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -39825,11 +39809,11 @@
 					168.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
 					1.0,
 					1.0,
-					34.0
+					1.0,
+					10.0
 				],
 				[
 					"born_in_chaos_v1:phantom_creeper",
@@ -39867,11 +39851,11 @@
 					75.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					32.0
+					28.0
 				],
 				[
 					"born_in_chaos_v1:door_knight",
@@ -39923,6 +39907,13 @@
 					95.0
 				],
 				[
+					"mutantmonsters:mutant_creeper",
+					5.0,
+					1.0,
+					1.0,
+					40.0
+				],
+				[
 					"born_in_chaos_v1:krampus_henchman",
 					9.0,
 					2.0,
@@ -39942,13 +39933,6 @@
 					1.0,
 					1.0,
 					79.0
-				],
-				[
-					"mutantmonsters:mutant_enderman",
-					1.0,
-					1.0,
-					1.0,
-					12.0
 				],
 				[
 					"born_in_chaos_v1:dire_hound_leader",
@@ -40021,7 +40005,7 @@
 					55.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_enderman",
 					1.0,
 					1.0,
 					1.0,
@@ -40328,18 +40312,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -40370,11 +40354,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -40472,7 +40456,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -40803,11 +40787,11 @@
 					121.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_enderman",
 					1.0,
 					1.0,
-					34.0
+					1.0,
+					7.0
 				],
 				[
 					"minecraft:enderman",
@@ -40831,11 +40815,11 @@
 					10.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					27.0
+					33.0
 				],
 				[
 					"born_in_chaos_v1:restless_spirit",
@@ -40859,7 +40843,7 @@
 					102.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -41041,11 +41025,11 @@
 					14.0
 				],
 				[
-					"mutantmonsters:mutant_enderman",
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					1.0,
-					6.0
+					27.0
 				],
 				[
 					"cataclysm:deepling_warlock",
@@ -41438,11 +41422,11 @@
 					30.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					45.0
 				],
 				[
 					"born_in_chaos_v1:krampus_henchman",
@@ -41452,7 +41436,7 @@
 					78.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -41473,11 +41457,11 @@
 					77.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					36.0
+					25.0
 				],
 				[
 					"born_in_chaos_v1:krampus",
@@ -41657,25 +41641,11 @@
 		"minecraft:deep_dark": {
 			"MONSTER": [
 				[
-					"irons_spellbooks:necromancer",
-					18.0,
-					1.0,
-					1.0,
-					4203.0
-				],
-				[
-					"minecraft:enderman",
-					15.0,
-					1.0,
-					4.0,
-					3323.0
-				],
-				[
 					"mowziesmobs:grottol",
 					2.0,
 					1.0,
 					1.0,
-					474.0
+					8000.0
 				]
 			],
 			"CREATURE": [
@@ -41880,11 +41850,11 @@
 					35.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					30.0
+					38.0
 				],
 				[
 					"minecraft:zombie_villager",
@@ -42027,7 +41997,7 @@
 					62.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -42062,11 +42032,11 @@
 					16.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					30.0
+					26.0
 				],
 				[
 					"born_in_chaos_v1:corpse_fly",
@@ -42101,7 +42071,7 @@
 					1.0,
 					1.0,
 					1.0,
-					8.0
+					4.0
 				]
 			],
 			"CREATURE": [
@@ -42460,18 +42430,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -42502,11 +42472,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -42604,7 +42574,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -42739,11 +42709,11 @@
 					41.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_enderman",
 					1.0,
 					1.0,
-					30.0
+					1.0,
+					6.0
 				],
 				[
 					"born_in_chaos_v1:mrs_pumpkin",
@@ -42998,11 +42968,11 @@
 					25.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					3.0,
 					1.0,
 					1.0,
-					28.0
+					19.0
 				],
 				[
 					"born_in_chaos_v1:fallen_chaos_knight",
@@ -43033,11 +43003,11 @@
 					54.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
-					3.0,
+					"mutantmonsters:mutant_creeper",
+					5.0,
 					1.0,
 					1.0,
-					22.0
+					38.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -43054,13 +43024,6 @@
 					17.0
 				],
 				[
-					"mutantmonsters:mutant_enderman",
-					1.0,
-					1.0,
-					1.0,
-					7.0
-				],
-				[
 					"born_in_chaos_v1:missioner",
 					4.0,
 					1.0,
@@ -43073,6 +43036,13 @@
 					1.0,
 					2.0,
 					76.0
+				],
+				[
+					"mutantmonsters:mutant_zombie",
+					4.0,
+					1.0,
+					1.0,
+					24.0
 				],
 				[
 					"born_in_chaos_v1:krampus",
@@ -43437,18 +43407,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -43479,11 +43449,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -43581,7 +43551,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -43811,11 +43781,11 @@
 					152.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					24.0
+					37.0
 				],
 				[
 					"born_in_chaos_v1:restless_spirit",
@@ -43993,11 +43963,11 @@
 					64.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					27.0
+					22.0
 				],
 				[
 					"born_in_chaos_v1:skeleton_thrasher",
@@ -44028,18 +43998,11 @@
 					36.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					35.0
-				],
-				[
-					"mutantmonsters:mutant_enderman",
-					1.0,
-					1.0,
-					1.0,
-					13.0
 				],
 				[
 					"born_in_chaos_v1:nightmare_stalker",
@@ -44054,6 +44017,13 @@
 					1.0,
 					1.0,
 					15.0
+				],
+				[
+					"mutantmonsters:mutant_enderman",
+					1.0,
+					1.0,
+					1.0,
+					5.0
 				]
 			],
 			"CREATURE": [
@@ -44181,11 +44151,11 @@
 					73.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					57.0
+					67.0
 				],
 				[
 					"minecraft:drowned",
@@ -44202,25 +44172,25 @@
 					36.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					76.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					73.0
+					58.0
 				],
 				[
 					"mutantmonsters:mutant_enderman",
 					1.0,
 					1.0,
 					1.0,
-					10.0
+					15.0
 				]
 			],
 			"CREATURE": [
@@ -44522,7 +44492,7 @@
 					91.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -44627,11 +44597,11 @@
 					30.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					38.0
+					26.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -44683,11 +44653,18 @@
 					21.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					22.0
+					27.0
+				],
+				[
+					"mutantmonsters:mutant_enderman",
+					1.0,
+					1.0,
+					1.0,
+					12.0
 				],
 				[
 					"mowziesmobs:grottol",
@@ -44695,13 +44672,6 @@
 					1.0,
 					1.0,
 					15.0
-				],
-				[
-					"mutantmonsters:mutant_enderman",
-					1.0,
-					1.0,
-					1.0,
-					5.0
 				],
 				[
 					"born_in_chaos_v1:supreme_bonescaller",
@@ -45102,18 +45072,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -45144,11 +45114,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -45246,7 +45216,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -45560,11 +45530,11 @@
 					61.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					33.0
+					39.0
 				],
 				[
 					"minecraft:spider",
@@ -45707,11 +45677,11 @@
 					116.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					32.0
+					23.0
 				],
 				[
 					"minecraft:witch",
@@ -45735,7 +45705,7 @@
 					16.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -45763,13 +45733,6 @@
 					10.0
 				],
 				[
-					"mutantmonsters:mutant_enderman",
-					1.0,
-					1.0,
-					1.0,
-					6.0
-				],
-				[
 					"born_in_chaos_v1:spiritof_chaos",
 					8.0,
 					1.0,
@@ -45782,6 +45745,13 @@
 					1.0,
 					1.0,
 					4.0
+				],
+				[
+					"mutantmonsters:mutant_enderman",
+					1.0,
+					1.0,
+					1.0,
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -45916,11 +45886,11 @@
 					163.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					37.0
+					29.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -46091,7 +46061,7 @@
 					82.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -46161,11 +46131,11 @@
 					47.0
 				],
 				[
-					"mutantmonsters:mutant_enderman",
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					1.0,
-					10.0
+					39.0
 				],
 				[
 					"friendsandfoes:barnacle",
@@ -46189,18 +46159,18 @@
 					30.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
-					1.0,
-					1.0,
-					29.0
-				],
-				[
 					"minecraft:zombie_villager",
 					5.0,
 					1.0,
 					1.0,
 					41.0
+				],
+				[
+					"mutantmonsters:mutant_enderman",
+					1.0,
+					1.0,
+					1.0,
+					8.0
 				],
 				[
 					"born_in_chaos_v1:supreme_bonescaller",
@@ -46482,18 +46452,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -46524,11 +46494,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -46626,7 +46596,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -46964,11 +46934,11 @@
 					168.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
 					1.0,
 					1.0,
-					34.0
+					1.0,
+					10.0
 				],
 				[
 					"born_in_chaos_v1:phantom_creeper",
@@ -47006,11 +46976,11 @@
 					75.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					32.0
+					28.0
 				],
 				[
 					"born_in_chaos_v1:door_knight",
@@ -47062,6 +47032,13 @@
 					95.0
 				],
 				[
+					"mutantmonsters:mutant_creeper",
+					5.0,
+					1.0,
+					1.0,
+					40.0
+				],
+				[
 					"born_in_chaos_v1:krampus_henchman",
 					9.0,
 					2.0,
@@ -47081,13 +47058,6 @@
 					1.0,
 					1.0,
 					79.0
-				],
-				[
-					"mutantmonsters:mutant_enderman",
-					1.0,
-					1.0,
-					1.0,
-					12.0
 				],
 				[
 					"born_in_chaos_v1:dire_hound_leader",
@@ -47160,7 +47130,7 @@
 					55.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_enderman",
 					1.0,
 					1.0,
 					1.0,
@@ -47345,11 +47315,11 @@
 					41.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_enderman",
 					1.0,
 					1.0,
-					30.0
+					1.0,
+					6.0
 				],
 				[
 					"born_in_chaos_v1:mrs_pumpkin",
@@ -47604,11 +47574,11 @@
 					25.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					3.0,
 					1.0,
 					1.0,
-					28.0
+					19.0
 				],
 				[
 					"born_in_chaos_v1:fallen_chaos_knight",
@@ -47639,11 +47609,11 @@
 					54.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
-					3.0,
+					"mutantmonsters:mutant_creeper",
+					5.0,
 					1.0,
 					1.0,
-					22.0
+					38.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -47658,13 +47628,6 @@
 					1.0,
 					1.0,
 					17.0
-				],
-				[
-					"mutantmonsters:mutant_enderman",
-					1.0,
-					1.0,
-					1.0,
-					7.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -47686,6 +47649,13 @@
 					1.0,
 					1.0,
 					11.0
+				],
+				[
+					"mutantmonsters:mutant_zombie",
+					4.0,
+					1.0,
+					1.0,
+					24.0
 				],
 				[
 					"born_in_chaos_v1:krampus",
@@ -47974,11 +47944,11 @@
 					62.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					2.0,
+					"mutantmonsters:mutant_enderman",
 					1.0,
 					1.0,
-					18.0
+					1.0,
+					9.0
 				],
 				[
 					"born_in_chaos_v1:dread_hound",
@@ -48051,7 +48021,7 @@
 					70.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
+					"mutantmonsters:mutant_zombie",
 					2.0,
 					1.0,
 					1.0,
@@ -48212,6 +48182,13 @@
 					12.0
 				],
 				[
+					"mutantmonsters:mutant_skeleton",
+					2.0,
+					1.0,
+					1.0,
+					16.0
+				],
+				[
 					"born_in_chaos_v1:supreme_bonescaller",
 					1.0,
 					1.0,
@@ -48226,18 +48203,11 @@
 					27.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					2.0,
 					1.0,
 					1.0,
 					10.0
-				],
-				[
-					"mutantmonsters:mutant_enderman",
-					1.0,
-					1.0,
-					1.0,
-					7.0
 				]
 			],
 			"CREATURE": [
@@ -48665,7 +48635,7 @@
 					130.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -48777,11 +48747,11 @@
 					89.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
+					"mutantmonsters:mutant_skeleton",
 					5.0,
 					1.0,
 					1.0,
-					36.0
+					31.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -48791,11 +48761,25 @@
 					53.0
 				],
 				[
+					"mutantmonsters:mutant_enderman",
+					1.0,
+					1.0,
+					1.0,
+					6.0
+				],
+				[
 					"born_in_chaos_v1:bloody_gadfly",
 					15.0,
 					1.0,
 					1.0,
 					112.0
+				],
+				[
+					"mutantmonsters:mutant_zombie",
+					1.0,
+					1.0,
+					1.0,
+					8.0
 				],
 				[
 					"born_in_chaos_v1:skeleton_demoman",
@@ -48838,20 +48822,6 @@
 					1.0,
 					1.0,
 					7.0
-				],
-				[
-					"mutantmonsters:mutant_zombie",
-					1.0,
-					1.0,
-					1.0,
-					4.0
-				],
-				[
-					"mutantmonsters:mutant_enderman",
-					1.0,
-					1.0,
-					1.0,
-					5.0
 				]
 			],
 			"CREATURE": [
@@ -49168,18 +49138,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -49210,11 +49180,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -49312,7 +49282,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -49584,14 +49554,14 @@
 					119.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					43.0
+					36.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -49766,11 +49736,11 @@
 					47.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					32.0
+					41.0
 				],
 				[
 					"born_in_chaos_v1:mr_pumpkin",
@@ -49847,7 +49817,7 @@
 					1.0,
 					1.0,
 					1.0,
-					9.0
+					7.0
 				]
 			],
 			"CREATURE": [
@@ -50080,11 +50050,11 @@
 					152.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					24.0
+					37.0
 				],
 				[
 					"born_in_chaos_v1:restless_spirit",
@@ -50262,11 +50232,11 @@
 					64.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					27.0
+					22.0
 				],
 				[
 					"born_in_chaos_v1:skeleton_thrasher",
@@ -50297,18 +50267,11 @@
 					36.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					35.0
-				],
-				[
-					"mutantmonsters:mutant_enderman",
-					1.0,
-					1.0,
-					1.0,
-					13.0
 				],
 				[
 					"born_in_chaos_v1:nightmare_stalker",
@@ -50323,6 +50286,13 @@
 					1.0,
 					1.0,
 					15.0
+				],
+				[
+					"mutantmonsters:mutant_enderman",
+					1.0,
+					1.0,
+					1.0,
+					5.0
 				]
 			],
 			"CREATURE": [
@@ -50461,11 +50431,11 @@
 					73.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					57.0
+					67.0
 				],
 				[
 					"minecraft:drowned",
@@ -50482,25 +50452,25 @@
 					36.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					76.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					73.0
+					58.0
 				],
 				[
 					"mutantmonsters:mutant_enderman",
 					1.0,
 					1.0,
 					1.0,
-					10.0
+					15.0
 				]
 			],
 			"CREATURE": [
@@ -50851,18 +50821,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -50893,11 +50863,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -50995,7 +50965,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -51323,18 +51293,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -51365,11 +51335,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -51467,7 +51437,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -51840,18 +51810,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -51882,11 +51852,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -51984,7 +51954,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -52162,7 +52132,7 @@
 					29.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -52197,11 +52167,11 @@
 					92.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					70.0
+					58.0
 				],
 				[
 					"minecraft:witch",
@@ -52211,18 +52181,18 @@
 					67.0
 				],
 				[
+					"mutantmonsters:mutant_skeleton",
+					5.0,
+					1.0,
+					1.0,
+					69.0
+				],
+				[
 					"mutantmonsters:mutant_enderman",
 					1.0,
 					1.0,
 					1.0,
-					20.0
-				],
-				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
-					1.0,
-					1.0,
-					49.0
+					12.0
 				]
 			]
 		},
@@ -52460,18 +52430,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -52502,11 +52472,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -52604,7 +52574,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -52802,11 +52772,11 @@
 					221.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					32.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:decaying_zombie",
@@ -52914,11 +52884,11 @@
 					98.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					39.0
+					33.0
 				],
 				[
 					"minecraft:witch",
@@ -52977,7 +52947,7 @@
 					104.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -53058,7 +53028,7 @@
 					1.0,
 					1.0,
 					1.0,
-					7.0
+					6.0
 				],
 				[
 					"mowziesmobs:umvuthana_raptor",
@@ -53494,18 +53464,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -53536,11 +53506,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -53638,7 +53608,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -53850,11 +53820,11 @@
 					168.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
 					1.0,
 					1.0,
-					34.0
+					1.0,
+					10.0
 				],
 				[
 					"born_in_chaos_v1:phantom_creeper",
@@ -53892,11 +53862,11 @@
 					75.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					32.0
+					28.0
 				],
 				[
 					"born_in_chaos_v1:door_knight",
@@ -53948,6 +53918,13 @@
 					95.0
 				],
 				[
+					"mutantmonsters:mutant_creeper",
+					5.0,
+					1.0,
+					1.0,
+					40.0
+				],
+				[
 					"born_in_chaos_v1:krampus_henchman",
 					9.0,
 					2.0,
@@ -53967,13 +53944,6 @@
 					1.0,
 					1.0,
 					79.0
-				],
-				[
-					"mutantmonsters:mutant_enderman",
-					1.0,
-					1.0,
-					1.0,
-					12.0
 				],
 				[
 					"born_in_chaos_v1:dire_hound_leader",
@@ -54046,7 +54016,7 @@
 					55.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_enderman",
 					1.0,
 					1.0,
 					1.0,
@@ -54360,18 +54330,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -54402,11 +54372,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -54504,7 +54474,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -54828,18 +54798,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -54870,11 +54840,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -54972,7 +54942,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -55324,7 +55294,7 @@
 					91.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -55429,11 +55399,11 @@
 					30.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					38.0
+					26.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -55485,11 +55455,18 @@
 					21.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					22.0
+					27.0
+				],
+				[
+					"mutantmonsters:mutant_enderman",
+					1.0,
+					1.0,
+					1.0,
+					12.0
 				],
 				[
 					"mowziesmobs:grottol",
@@ -55497,13 +55474,6 @@
 					1.0,
 					1.0,
 					15.0
-				],
-				[
-					"mutantmonsters:mutant_enderman",
-					1.0,
-					1.0,
-					1.0,
-					5.0
 				],
 				[
 					"born_in_chaos_v1:supreme_bonescaller",
@@ -55855,7 +55825,7 @@
 					130.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -55967,11 +55937,11 @@
 					89.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
+					"mutantmonsters:mutant_skeleton",
 					5.0,
 					1.0,
 					1.0,
-					36.0
+					31.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -55981,11 +55951,25 @@
 					53.0
 				],
 				[
+					"mutantmonsters:mutant_enderman",
+					1.0,
+					1.0,
+					1.0,
+					6.0
+				],
+				[
 					"born_in_chaos_v1:bloody_gadfly",
 					15.0,
 					1.0,
 					1.0,
 					112.0
+				],
+				[
+					"mutantmonsters:mutant_zombie",
+					1.0,
+					1.0,
+					1.0,
+					8.0
 				],
 				[
 					"born_in_chaos_v1:skeleton_demoman",
@@ -56028,20 +56012,6 @@
 					1.0,
 					1.0,
 					7.0
-				],
-				[
-					"mutantmonsters:mutant_zombie",
-					1.0,
-					1.0,
-					1.0,
-					4.0
-				],
-				[
-					"mutantmonsters:mutant_enderman",
-					1.0,
-					1.0,
-					1.0,
-					5.0
 				]
 			],
 			"CREATURE": [
@@ -56524,18 +56494,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -56566,11 +56536,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -56668,7 +56638,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -56985,18 +56955,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -57027,11 +56997,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -57129,7 +57099,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -57959,18 +57929,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -58001,11 +57971,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -58103,7 +58073,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -58482,18 +58452,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -58524,11 +58494,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -58626,7 +58596,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -58971,18 +58941,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -59013,11 +58983,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -59115,7 +59085,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -59411,18 +59381,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -59453,11 +59423,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -59555,7 +59525,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -60018,18 +59988,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -60060,11 +60030,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -60162,7 +60132,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -60437,11 +60407,11 @@
 					121.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_enderman",
 					1.0,
 					1.0,
-					34.0
+					1.0,
+					7.0
 				],
 				[
 					"minecraft:enderman",
@@ -60465,11 +60435,11 @@
 					10.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					27.0
+					33.0
 				],
 				[
 					"born_in_chaos_v1:restless_spirit",
@@ -60493,7 +60463,7 @@
 					102.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -60675,11 +60645,11 @@
 					14.0
 				],
 				[
-					"mutantmonsters:mutant_enderman",
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					1.0,
-					6.0
+					27.0
 				],
 				[
 					"cataclysm:deepling_warlock",
@@ -60919,7 +60889,7 @@
 					185.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
+					"mutantmonsters:mutant_zombie",
 					5.0,
 					1.0,
 					1.0,
@@ -60933,11 +60903,11 @@
 					83.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
+					"mutantmonsters:mutant_skeleton",
 					5.0,
 					1.0,
 					1.0,
-					36.0
+					38.0
 				],
 				[
 					"born_in_chaos_v1:krampus",
@@ -61066,7 +61036,7 @@
 					105.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -61091,7 +61061,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					4.0
 				],
 				[
 					"born_in_chaos_v1:supreme_bonescaller",
@@ -61387,11 +61357,11 @@
 					168.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
 					1.0,
 					1.0,
-					34.0
+					1.0,
+					10.0
 				],
 				[
 					"born_in_chaos_v1:phantom_creeper",
@@ -61429,11 +61399,11 @@
 					75.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					32.0
+					28.0
 				],
 				[
 					"born_in_chaos_v1:door_knight",
@@ -61485,6 +61455,13 @@
 					95.0
 				],
 				[
+					"mutantmonsters:mutant_creeper",
+					5.0,
+					1.0,
+					1.0,
+					40.0
+				],
+				[
 					"born_in_chaos_v1:krampus_henchman",
 					9.0,
 					2.0,
@@ -61504,13 +61481,6 @@
 					1.0,
 					1.0,
 					79.0
-				],
-				[
-					"mutantmonsters:mutant_enderman",
-					1.0,
-					1.0,
-					1.0,
-					12.0
 				],
 				[
 					"born_in_chaos_v1:dire_hound_leader",
@@ -61583,7 +61553,7 @@
 					55.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_enderman",
 					1.0,
 					1.0,
 					1.0,
@@ -61911,18 +61881,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -61953,11 +61923,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -62055,7 +62025,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -62274,11 +62244,11 @@
 					311.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
+					"mutantmonsters:mutant_skeleton",
+					3.0,
 					1.0,
 					1.0,
-					1.0,
-					15.0
+					35.0
 				],
 				[
 					"born_in_chaos_v1:mother_spider",
@@ -62512,25 +62482,25 @@
 					17.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					3.0,
 					1.0,
 					1.0,
 					19.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					3.0,
-					1.0,
-					1.0,
-					21.0
-				],
-				[
 					"mutantmonsters:mutant_enderman",
 					1.0,
 					1.0,
 					1.0,
-					10.0
+					5.0
+				],
+				[
+					"mutantmonsters:mutant_zombie",
+					1.0,
+					1.0,
+					1.0,
+					6.0
 				],
 				[
 					"born_in_chaos_v1:supreme_bonescaller",
@@ -62784,28 +62754,28 @@
 					1342.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
+					"mutantmonsters:mutant_enderman",
 					1.0,
 					1.0,
 					1.0,
 					145.0
 				],
 				[
-					"mutantmonsters:mutant_enderman",
+					"mutantmonsters:mutant_skeleton",
 					1.0,
 					1.0,
 					1.0,
 					139.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					1.0,
 					1.0,
 					1.0,
 					130.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
+					"mutantmonsters:mutant_zombie",
 					1.0,
 					1.0,
 					1.0,
@@ -63114,18 +63084,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -63156,11 +63126,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -63258,7 +63228,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -63561,18 +63531,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -63603,11 +63573,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -63705,7 +63675,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -64092,18 +64062,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -64134,11 +64104,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -64236,7 +64206,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -64609,18 +64579,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -64651,11 +64621,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -64753,7 +64723,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -64976,11 +64946,11 @@
 					221.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					32.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:decaying_zombie",
@@ -65088,11 +65058,11 @@
 					98.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					39.0
+					33.0
 				],
 				[
 					"minecraft:witch",
@@ -65151,7 +65121,7 @@
 					104.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -65232,7 +65202,7 @@
 					1.0,
 					1.0,
 					1.0,
-					7.0
+					6.0
 				],
 				[
 					"mowziesmobs:umvuthana_raptor",
@@ -65654,18 +65624,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -65696,11 +65666,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -65798,7 +65768,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -66143,18 +66113,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -66185,11 +66155,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -66287,7 +66257,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -66597,18 +66567,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -66639,11 +66609,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -66741,7 +66711,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -67092,18 +67062,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -67134,11 +67104,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -67236,7 +67206,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -67594,11 +67564,11 @@
 					221.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					32.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:decaying_zombie",
@@ -67706,11 +67676,11 @@
 					98.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					39.0
+					33.0
 				],
 				[
 					"minecraft:witch",
@@ -67769,7 +67739,7 @@
 					104.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -67850,7 +67820,7 @@
 					1.0,
 					1.0,
 					1.0,
-					7.0
+					6.0
 				],
 				[
 					"mowziesmobs:umvuthana_raptor",
@@ -68153,11 +68123,11 @@
 					198.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_enderman",
 					1.0,
 					1.0,
-					31.0
+					1.0,
+					6.0
 				],
 				[
 					"minecraft:creeper",
@@ -68244,11 +68214,11 @@
 					145.0
 				],
 				[
-					"mutantmonsters:mutant_enderman",
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					1.0,
-					8.0
+					36.0
 				],
 				[
 					"born_in_chaos_v1:pumpkin_bruiser",
@@ -68405,7 +68375,7 @@
 					13.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -68437,7 +68407,7 @@
 					1.0,
 					1.0,
 					1.0,
-					8.0
+					5.0
 				]
 			],
 			"CREATURE": [
@@ -68880,11 +68850,11 @@
 					130.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					3.0,
+					"mutantmonsters:mutant_zombie",
 					1.0,
 					1.0,
-					23.0
+					1.0,
+					8.0
 				],
 				[
 					"born_in_chaos_v1:spiritof_chaos",
@@ -68915,7 +68885,7 @@
 					68.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					3.0,
 					1.0,
 					1.0,
@@ -68936,18 +68906,18 @@
 					33.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					1.0,
-					1.0,
-					1.0,
-					4.0
-				],
-				[
 					"mutantmonsters:mutant_enderman",
 					1.0,
 					1.0,
 					1.0,
-					9.0
+					8.0
+				],
+				[
+					"mutantmonsters:mutant_skeleton",
+					3.0,
+					1.0,
+					1.0,
+					20.0
 				],
 				[
 					"mowziesmobs:grottol",
@@ -69475,18 +69445,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -69517,11 +69487,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -69619,7 +69589,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -69964,18 +69934,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -70006,11 +69976,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -70108,7 +70078,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -70425,18 +70395,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -70467,11 +70437,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -70569,7 +70539,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -70967,18 +70937,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -71009,11 +70979,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -71111,7 +71081,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -71386,18 +71356,18 @@
 					124.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
 					31.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					34.0
+					40.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -71428,11 +71398,11 @@
 					211.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					48.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -71530,7 +71500,7 @@
 					1.0,
 					1.0,
 					1.0,
-					6.0
+					9.0
 				]
 			],
 			"CREATURE": [
@@ -71881,11 +71851,11 @@
 					168.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
 					1.0,
 					1.0,
-					34.0
+					1.0,
+					10.0
 				],
 				[
 					"born_in_chaos_v1:phantom_creeper",
@@ -71923,11 +71893,11 @@
 					75.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					32.0
+					28.0
 				],
 				[
 					"born_in_chaos_v1:door_knight",
@@ -71979,6 +71949,13 @@
 					95.0
 				],
 				[
+					"mutantmonsters:mutant_creeper",
+					5.0,
+					1.0,
+					1.0,
+					40.0
+				],
+				[
 					"born_in_chaos_v1:krampus_henchman",
 					9.0,
 					2.0,
@@ -71998,13 +71975,6 @@
 					1.0,
 					1.0,
 					79.0
-				],
-				[
-					"mutantmonsters:mutant_enderman",
-					1.0,
-					1.0,
-					1.0,
-					12.0
 				],
 				[
 					"born_in_chaos_v1:dire_hound_leader",
@@ -72077,7 +72047,7 @@
 					55.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_enderman",
 					1.0,
 					1.0,
 					1.0,
@@ -72279,11 +72249,11 @@
 					221.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					32.0
+					39.0
 				],
 				[
 					"born_in_chaos_v1:decaying_zombie",
@@ -72391,11 +72361,11 @@
 					98.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					39.0
+					33.0
 				],
 				[
 					"minecraft:witch",
@@ -72454,7 +72424,7 @@
 					104.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -72535,7 +72505,7 @@
 					1.0,
 					1.0,
 					1.0,
-					7.0
+					6.0
 				],
 				[
 					"mowziesmobs:umvuthana_raptor",
@@ -72807,7 +72777,7 @@
 					50.0,
 					1.0,
 					1.0,
-					199.0
+					196.0
 				],
 				[
 					"born_in_chaos_v1:spirit_guide_assistant",
@@ -72992,7 +72962,7 @@
 					25.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
+					"mutantmonsters:mutant_zombie",
 					3.0,
 					1.0,
 					1.0,
@@ -73004,13 +72974,6 @@
 					1.0,
 					1.0,
 					7.0
-				],
-				[
-					"mutantmonsters:mutant_zombie",
-					3.0,
-					1.0,
-					1.0,
-					11.0
 				],
 				[
 					"born_in_chaos_v1:missioner",
@@ -73077,6 +73040,13 @@
 				],
 				[
 					"mutantmonsters:mutant_skeleton",
+					3.0,
+					1.0,
+					1.0,
+					14.0
+				],
+				[
+					"mutantmonsters:mutant_creeper",
 					3.0,
 					1.0,
 					1.0,
@@ -73430,11 +73400,11 @@
 					90.0
 				],
 				[
-					"mutantmonsters:mutant_zombie",
-					4.0,
+					"mutantmonsters:mutant_skeleton",
+					5.0,
 					1.0,
 					1.0,
-					33.0
+					37.0
 				],
 				[
 					"born_in_chaos_v1:dark_vortex",
@@ -73507,11 +73477,11 @@
 					115.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
-					5.0,
+					"mutantmonsters:mutant_zombie",
+					4.0,
 					1.0,
 					1.0,
-					41.0
+					35.0
 				],
 				[
 					"born_in_chaos_v1:dread_hound",
@@ -73640,7 +73610,7 @@
 					109.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -73682,18 +73652,18 @@
 					23.0
 				],
 				[
-					"born_in_chaos_v1:supreme_bonescaller",
+					"mutantmonsters:mutant_enderman",
 					1.0,
 					1.0,
 					1.0,
 					6.0
 				],
 				[
-					"mutantmonsters:mutant_enderman",
+					"born_in_chaos_v1:supreme_bonescaller",
 					1.0,
 					1.0,
 					1.0,
-					4.0
+					6.0
 				],
 				[
 					"mowziesmobs:grottol",
@@ -74408,7 +74378,7 @@
 					130.0
 				],
 				[
-					"mutantmonsters:mutant_skeleton",
+					"mutantmonsters:mutant_creeper",
 					5.0,
 					1.0,
 					1.0,
@@ -74520,11 +74490,11 @@
 					89.0
 				],
 				[
-					"mutantmonsters:mutant_creeper",
+					"mutantmonsters:mutant_skeleton",
 					5.0,
 					1.0,
 					1.0,
-					36.0
+					31.0
 				],
 				[
 					"born_in_chaos_v1:zombie_clown",
@@ -74534,11 +74504,25 @@
 					53.0
 				],
 				[
+					"mutantmonsters:mutant_enderman",
+					1.0,
+					1.0,
+					1.0,
+					6.0
+				],
+				[
 					"born_in_chaos_v1:bloody_gadfly",
 					15.0,
 					1.0,
 					1.0,
 					112.0
+				],
+				[
+					"mutantmonsters:mutant_zombie",
+					1.0,
+					1.0,
+					1.0,
+					8.0
 				],
 				[
 					"born_in_chaos_v1:skeleton_demoman",
@@ -74581,20 +74565,6 @@
 					1.0,
 					1.0,
 					7.0
-				],
-				[
-					"mutantmonsters:mutant_zombie",
-					1.0,
-					1.0,
-					1.0,
-					4.0
-				],
-				[
-					"mutantmonsters:mutant_enderman",
-					1.0,
-					1.0,
-					1.0,
-					5.0
 				]
 			],
 			"CREATURE": [
