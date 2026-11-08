@@ -166,6 +166,7 @@ var LDHub = (() => {
       data.putBoolean(key, true);
     });
     ensureLabels(server);
+    ensurePlotLabels(server);
     return added;
   }
   // 玩家进主城后分几档补位；其余靠区块加载事件，不逐 tick 轮询。
@@ -268,6 +269,189 @@ var LDHub = (() => {
     p.server.runCommandSilent('title ' + nameOf(p) + ' title ' + JSON.stringify({text: w.name, color: 'gold'}));
     return '到了：' + w.name;
   }
+  // ---------- H6 分房开铺：12 栋楼的领/回/逛/退与楼内保护 ----------
+  // 楼的范围、落脚点、原建筑位图都在 config；房主记在存档 data（pack 每次更新会被覆盖，不能放 config）。
+  var PLOTS = JSON.parse(String(JsonIO.readString('kubejs/config/liandong_hub_plots.json'))).plots;
+  var PLOTMASK = JSON.parse(String(JsonIO.readString('kubejs/config/liandong_hub_plot_mask.json'))).plots;
+  var PLOT_LABEL = 'ld_hub_plot_label', B64CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+  var b64rev = {}, maskCache = {};
+  for (var b64i = 0; b64i < B64CHARS.length; b64i++) b64rev[B64CHARS.charAt(b64i)] = b64i;
+  // 位图是 base64，KubeJS 类过滤会拦一批 Java 类（docs/踩坑.md 搜「类过滤」），这里纯 JS 解，不赌 java.util.Base64。
+  function b64bytes(s) {
+    var out = [], acc = 0, bits = 0;
+    for (var i = 0; i < s.length; i++) {
+      var v = b64rev[s.charAt(i)];
+      if (v === undefined) break;
+      acc = (acc << 6) | v; bits += 6;
+      if (bits >= 8) { bits -= 8; out.push((acc >> bits) & 255); }
+    }
+    return out;
+  }
+  function plotById(id) {
+    for (var i = 0; i < PLOTS.length; i++) if (PLOTS[i].id === id) return PLOTS[i];
+    return null;
+  }
+  function plotAt(x, y, z) {
+    for (var i = 0; i < PLOTS.length; i++) {
+      var b = PLOTS[i].box;
+      if (x >= b[0] && x <= b[3] && y >= b[1] && y <= b[4] && z >= b[2] && z <= b[5]) return PLOTS[i];
+    }
+    return null;
+  }
+  function maskOf(plot) {
+    if (!(plot.id in maskCache)) {
+      var row = PLOTMASK[plot.id];
+      maskCache[plot.id] = row ? {box: row.box, bytes: b64bytes(String(row.bits))} : null;
+    }
+    return maskCache[plot.id];
+  }
+  // 位序见 tools/scripts/hub_plot_mask.py 文档串：1 = 建城时就在的原建筑（房主拆不动），0 = 空气或房主后放的。
+  function isOriginal(plot, x, y, z) {
+    var m = maskOf(plot);
+    if (!m) return true;
+    var b = m.box, dx = b[3] - b[0] + 1, dz = b[5] - b[2] + 1;
+    var i = ((y - b[1]) * dz + (z - b[2])) * dx + (x - b[0]);
+    var byte = m.bytes[i >> 3];
+    return byte === undefined ? true : ((byte >> (i & 7)) & 1) === 1;
+  }
+  function ownerKey(id, field) { return 'ld_plot_' + id + '_' + field; }
+  function ownerOf(server, id) {
+    var name = String(server.persistentData.getString(ownerKey(id, 'name')));
+    if (!name) return null;
+    return {name: name, uuid: String(server.persistentData.getString(ownerKey(id, 'uuid')))};
+  }
+  function owns(p, plot) {
+    var o = ownerOf(p.server, plot.id);
+    return !!o && o.uuid === String(p.uuid);
+  }
+  function plotOf(p) {
+    for (var i = 0; i < PLOTS.length; i++) if (owns(p, PLOTS[i])) return PLOTS[i];
+    return null;
+  }
+  function shops(server) {
+    var out = [];
+    PLOTS.forEach(function (plot) {
+      var o = ownerOf(server, plot.id);
+      if (o) out.push({id: plot.id, name: plot.name, isle: plot.isle, owner: o.name});
+    });
+    return out;
+  }
+  // 退房前数「位为 0 又不是空气」的格子：这些就是房主后放的东西，必须拆干净。
+  function leftover(lv, plot) {
+    var b = plot.box, n = 0;
+    for (var y = b[1]; y <= b[4]; y++) for (var z = b[2]; z <= b[5]; z++) for (var x = b[0]; x <= b[3]; x++) {
+      if (isOriginal(plot, x, y, z)) continue;
+      if (String(lv.getBlock(x, y, z).id) !== 'minecraft:air') n++;
+    }
+    return n;
+  }
+  function summonPlotLabel(server, plot, owner) {
+    var pos = [plot.stand[0] + 0.5, plot.stand[1] + 3, plot.stand[2] + 0.5]
+      .map(function (v) { return Number(v).toFixed(3); }).join(' ');
+    var text = JSON.stringify([{text: owner + ' 的铺子', color: 'gold', bold: true},
+      {text: '\n' + plot.name, color: 'white', bold: false}])
+      .replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    server.runCommandSilent('execute in ' + HUB + ' run summon minecraft:text_display ' + pos +
+      ' {Tags:["' + PLOT_LABEL + '_' + plot.id + '"],billboard:"center",alignment:"center",view_range:4.0f,background:1073741824,shadow:1b,line_width:300,' +
+      'brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],' +
+      'translation:[0f,0f,0f],scale:[2f,2f,2f]},text:\'' + text + '\'}');
+    tel('plot_label', plot.id, owner);
+  }
+  // 门牌跟 NPC 一样只生成一次（区块还没加载就留到下次补），标记在存档 data 里。
+  function ensurePlotLabel(server, plot) {
+    var lv = level(server), key = PLOT_LABEL + '_' + plot.id;
+    if (!lv || server.persistentData.getBoolean(key)) return false;
+    if (!lv.getChunkSource().hasChunk(plot.stand[0] >> 4, plot.stand[2] >> 4)) return false;
+    var o = ownerOf(server, plot.id);
+    if (!o) return false;
+    summonPlotLabel(server, plot, o.name);
+    server.persistentData.putBoolean(key, true);
+    return true;
+  }
+  function ensurePlotLabels(server) {
+    PLOTS.forEach(function (plot) { try { ensurePlotLabel(server, plot); } catch (err) { console.warn('[主城] 门牌补位失败 ' + err); } });
+  }
+  function killPlotLabel(server, plot) {
+    server.runCommandSilent('execute in ' + HUB + ' run kill @e[type=minecraft:text_display,tag=' + PLOT_LABEL + '_' + plot.id + ']');
+    server.persistentData.remove(PLOT_LABEL + '_' + plot.id);
+  }
+  function claimPlot(p, id) {
+    if (!isHub(p)) return '只有在主城里才能领楼';
+    var plot = plotById(id);
+    if (!plot) return '没有这栋楼';
+    var mine = plotOf(p);
+    if (mine) return '你已经领了「' + mine.name + '」：每人只能领一栋';
+    var other = ownerOf(p.server, id);
+    if (other) return '「' + plot.name + '」已经有人了：' + other.name;
+    var data = p.server.persistentData;
+    data.putString(ownerKey(id, 'name'), nameOf(p));
+    data.putString(ownerKey(id, 'uuid'), String(p.uuid));
+    data.putBoolean(ownerKey(id, 'placed'), false);
+    ensurePlotLabel(p.server, plot);
+    tel('plot_claim', nameOf(p), id + ' ' + plot.name);
+    return '领到了「' + plot.name + '」：菜单「传送 · 我的铺子」直接过去，摆上售货机就开张';
+  }
+  function releasePlot(p, id) {
+    var plot = plotById(id);
+    if (!plot) return '没有这栋楼';
+    if (!owns(p, plot)) return '这栋楼不是你的';
+    var lv = level(p.server);
+    if (!lv) return '主城维度暂时加载不了';
+    var left = leftover(lv, plot);
+    if (left) return '楼里还有 ' + left + ' 格你放的方块：拆干净才能退房';
+    var data = p.server.persistentData;
+    ['name', 'uuid', 'placed'].forEach(function (k) { data.remove(ownerKey(id, k)); });
+    killPlotLabel(p.server, plot);
+    tel('plot_retire', nameOf(p), id + ' ' + plot.name);
+    return '退了「' + plot.name + '」，别人可以领了';
+  }
+  function plotBack(p) {
+    var plot = plotOf(p);
+    if (!plot) return '你还没有铺子：中央广场的房管那里领一栋';
+    var lv = level(p.server);
+    if (!lv) return '主城维度暂时加载不了';
+    if (!isHub(p)) recordPrev(p);
+    teleport(p, lv, plot.stand[0] + 0.5, plot.stand[1], plot.stand[2] + 0.5, 0, 0);
+    ensureSoon(p.server);
+    tel('plot_back', nameOf(p), plot.id);
+    return '回到你的铺子：' + plot.name;
+  }
+  function plotVisit(p, id) {
+    var plot = plotById(id);
+    if (!plot) return '没有这栋楼';
+    var o = ownerOf(p.server, id);
+    if (!o) return '「' + plot.name + '」还没开张';
+    var lv = level(p.server);
+    if (!lv) return '主城维度暂时加载不了';
+    if (!isHub(p)) recordPrev(p);
+    teleport(p, lv, plot.stand[0] + 0.5, plot.stand[1], plot.stand[2] + 0.5, 0, 0);
+    ensureSoon(p.server);
+    tel('plot_visit', nameOf(p), id + ' ' + o.name);
+    return '到了' + o.name + '的「' + plot.name + '」';
+  }
+  // 箱子类方块＝有容器（原版 Container 的 getContainerSize/getItem）；不认 Java 类，免得多加载一个可能被类过滤拦的类。
+  function isContainerBlock(b) {
+    try {
+      var be = b.entity;
+      if (!be) return false;
+      return typeof be.getContainerSize === 'function' && typeof be.getItem === 'function';
+    } catch (err) { return false; }
+  }
+  // 别人楼里的箱子开不了；莱特曼（Lightman's Currency）的售货机、收银台得让客人用，那是开店的全部意义。
+  function onPlotUse(e) {
+    if (String(e.level.dimension) !== HUB) return false;
+    var p = e.player;
+    if (!p || !p.isPlayer() || isAdmin(p)) return false;
+    if (String(e.hand) !== 'MAIN_HAND') return false;
+    var b = e.block, x = Number(b.x), y = Number(b.y), z = Number(b.z);
+    var plot = plotAt(x, y, z);
+    if (!plot || owns(p, plot) || !isContainerBlock(b)) return false;
+    var id = String(b.id);
+    if (id.indexOf('lightmanscurrency:') === 0) return false;
+    tel('protect', nameOf(p), 'plot_open ' + plot.id);
+    return true;
+  }
+
   function ensureLabels(server) {
     var lv = level(server), data = server.persistentData;
     if (!lv) return;
@@ -314,6 +498,17 @@ var LDHub = (() => {
     if (String(e.getLevel().dimension) !== HUB) return false;
     var p = e.getEntity();
     if (isAdmin(p)) return false;
+    var b = e.block, x = Number(b.x), y = Number(b.y), z = Number(b.z);
+    var plot = plotAt(x, y, z);
+    if (plot) {
+      if (owns(p, plot)) {
+        if (!isOriginal(plot, x, y, z)) return false;   // 房主拆自己后放的方块
+        tel('protect', nameOf(p), 'plot_original');
+        return true;
+      }
+      tel('protect', nameOf(p), 'plot_break');
+      return true;
+    }
     tel('protect', nameOf(p), 'break');
     return true;
   }
@@ -321,6 +516,19 @@ var LDHub = (() => {
     if (String(e.getLevel().dimension) !== HUB) return false;
     var en = e.getEntity();
     if (!en || !en.isPlayer() || isAdmin(en)) return false;
+    var b = e.block, x = Number(b.x), y = Number(b.y), z = Number(b.z);
+    var plot = plotAt(x, y, z);
+    if (plot) {
+      if (owns(en, plot)) {
+        if (!en.server.persistentData.getBoolean(ownerKey(plot.id, 'placed'))) {
+          en.server.persistentData.putBoolean(ownerKey(plot.id, 'placed'), true);
+          tel('plot_place', nameOf(en), plot.id + ' ' + plot.name);
+        }
+        return false;
+      }
+      tel('protect', nameOf(en), 'plot_place');
+      return true;
+    }
     tel('protect', nameOf(en), 'place');
     return true;
   }
@@ -346,7 +554,10 @@ var LDHub = (() => {
     catchVoid: catchVoid, ensureNpcs: ensureNpcs, npcPage: npcPage, npcCommand: npcCommand, npcInteract: npcInteract,
     noteLevel: noteLevel, boardLines: boardLines, refreshBoard: refreshBoard,
     onHurt: onHurt, onBreak: onBreak, onPlace: onPlace, onBucket: onBucket, onBoom: onBoom,
-    onNpcClick: onNpcClick};
+    onNpcClick: onNpcClick,
+    plots: PLOTS, plotById: plotById, plotAt: plotAt, isOriginal: isOriginal, leftover: leftover,
+    plotOf: plotOf, plotOwner: ownerOf, shops: shops, claimPlot: claimPlot, releasePlot: releasePlot,
+    plotBack: plotBack, plotVisit: plotVisit, ensurePlotLabels: ensurePlotLabels, onPlotUse: onPlotUse};
 })();
 // KubeJS 7 的 e.cancel() 靠抛 EventExit 退出处理器（EventHandlerContainer 捕获后转取消结果），
 // 所以取消判断放 try 里，e.cancel() 必须留在 try 外，否则被下面的 catch 吞掉、保护失效。
@@ -360,7 +571,7 @@ PlayerEvents.loggedIn(e => { try { LDHub.noteLevel(e.player); LDHub.onLogin(e.pl
 ServerEvents.loaded(e => {
   var server = e.server;
   server.scheduleRepeatingInTicks(LDHub.cfg.board.refresh_ticks, function () {
-    try { LDHub.refreshBoard(server); LDHub.ensureSign(server); } catch (err) { console.warn('[主城] 看板刷新失败 ' + err); }
+    try { LDHub.refreshBoard(server); LDHub.ensureSign(server); LDHub.ensurePlotLabels(server); } catch (err) { console.warn('[主城] 看板刷新失败 ' + err); }
   });
 });
 EntityEvents.beforeHurt('minecraft:player', e => tryCancel(e, LDHub.onHurt));
@@ -368,5 +579,6 @@ BlockEvents.broken(e => tryCancel(e, LDHub.onBreak));
 BlockEvents.placed(e => tryCancel(e, LDHub.onPlace));
 LevelEvents.beforeExplosion('liandong:hub', e => tryCancel(e, LDHub.onBoom));
 BlockEvents.rightClicked(e => tryCancel(e, LDHub.onBucket));
+BlockEvents.rightClicked(e => tryCancel(e, LDHub.onPlotUse));
 ItemEvents.rightClicked(e => tryCancel(e, LDHub.onBucket));
 ItemEvents.entityInteracted(e => tryCancel(e, LDHub.onNpcClick));

@@ -34,6 +34,7 @@ var LDGui = (() => {
   };
   var ELEVATED = {crafting: true, stonecutter: true, anvil: true, smithing: true};
   var TITLES = {hub_warp: '城内摆渡',
+    hub_plot: '房管 · 十二栋楼',
     main: '联动菜单', atlas: '图鉴', challenge: '挑战', social: '伙伴与领地', next: '下一步', profile: '我的档案', skills: '技能', orders: '委托', shop: '系统商店 · 买', shop_sell: '系统商店 · 卖', catalyst: '首领催化物',
     travel: '传送', homes: '我的家', home_detail: '家与远行点', home_confirm: '确认覆盖', tools: '随身工具',
     players: '在线玩家', team: '队伍', claim: '领地',
@@ -693,6 +694,20 @@ var LDGui = (() => {
           safe('主城提示', function () { p.setStatusMessage(ok ? green(msg) : red(msg)); });
         });
     });
+    // H6 铺子格：领过楼的人随时回自己的楼；没领就写去哪领（同一个功能只这一处入口）。
+    safe('铺子格', function () {
+      var mine = LDHub.plotOf(p);
+      put(gui, 3, 1, Item.of(mine ? 'minecraft:barrel' : 'minecraft:oak_sign'), gold('我的铺子'),
+        mine ? [gray(mine.name + ' · ' + mine.isle), yellow('点击回自己的楼')] :
+          [gray('还没领楼'), gray('去中央广场找房管领一栋'), gray('领了就能在里面摆售货机')],
+        mine ? function () {
+          var ok = true, msg;
+          try { close(p); msg = String(LDHub.plotBack(p)); }
+          catch (err) { ok = false; msg = String(err && err.message ? err.message : err); console.warn('[菜单] 回铺子 ' + msg); }
+          setLast(p, ok, msg);
+          safe('铺子提示', function () { p.setStatusMessage(ok ? green(msg) : red(msg)); });
+        } : null);
+    });
     var ws = waystones(p);
     if (!ws || !ws.length) {
       put(gui, 4, 3, Item.of('minecraft:paper'), gold(ws ? '还没有点亮的传送石碑' : '暂时读不到'),
@@ -729,6 +744,46 @@ var LDGui = (() => {
           safe('摆渡提示', function () { p.setStatusMessage(ok ? green(msg) : red(msg)); });
         });
     });
+    // H6 铺子行：已开张的楼按房主列出来，点一下直接去逛；这也是逛别人铺子的唯一入口。
+    var list = LDHub.shops(p.server).slice(0, 14);
+    if (!list.length) {
+      put(gui, 1, 3, Item.of('minecraft:paper'), gold('还没有人开铺子'), [gray('去中央广场找房管领一栋楼，摆上售货机')]);
+      return;
+    }
+    list.forEach(function (s, i) {
+      put(gui, 1 + i % 7, 3 + Math.floor(i / 7), head(s.owner), gold(s.owner + ' 的铺子'),
+        [gray(s.name + ' · ' + s.isle), yellow('点击去逛')], function () {
+          var ok = true, msg;
+          try { close(p); msg = String(LDHub.plotVisit(p, s.id)); }
+          catch (err) { ok = false; msg = String(err && err.message ? err.message : err); console.warn('[菜单] 逛铺子 ' + msg); }
+          setLast(p, ok, msg);
+          safe('逛铺子提示', function () { p.setStatusMessage(ok ? green(msg) : red(msg)); });
+        });
+    });
+  }
+  // H6 房管页：只做两件事——领一栋空楼、退自己那栋。回铺子在传送页，逛别人的铺子在摆渡页。
+  function hubPlot(gui, st, p) {
+    var mine = LDHub.plotOf(p);
+    LDHub.plots.forEach(function (plot, i) {
+      var o = LDHub.plotOwner(p.server, plot.id), x = 1 + i % 7, y = 1 + Math.floor(i / 7);
+      if (o && o.uuid === String(p.uuid)) {
+        put(gui, x, y, Item.of('minecraft:oak_door'), gold(plot.name + '（你的铺子）'),
+          [gray(plot.isle), green('这栋楼是你的'), gray('回楼：传送页「我的铺子」'), yellow('点击退房：要先把自己放的方块拆干净')], function () {
+            act(gui, st, p, function () { return LDHub.releasePlot(p, plot.id); });
+          });
+      } else if (o) {
+        put(gui, x, y, head(o.name), gold(plot.name + '（已开张）'),
+          [gray(plot.isle), gray('房主：' + o.name), gray('从摆渡页点「' + o.name + ' 的铺子」去逛')]);
+      } else {
+        put(gui, x, y, Item.of('minecraft:spruce_door'), gold(plot.name),
+          [gray(plot.isle), gray('还没人领'), mine ? gray('你已经领了「' + mine.name + '」') : yellow('点击领下这栋楼')],
+          mine ? null : function () { act(gui, st, p, function () { return LDHub.claimPlot(p, plot.id); }); });
+      }
+    });
+    put(gui, 4, 4, Item.of('minecraft:paper'), gold('怎么开铺子'), [
+      gray('领了楼，在自己楼里就能放方块'), gray('摆上莱特曼售货机，别人从摆渡页来买'),
+      gray('传送页「我的铺子」随时回来'), gray('楼的原建筑拆不动，退房前拆干净自己放的')]);
+    statusItem(gui, p);
   }
   function tools(gui, st, p) {
     [['crafting', 'minecraft:crafting_table', '工作台'], ['stonecutter', 'minecraft:stonecutter', '切石机'],
@@ -1199,7 +1254,7 @@ var LDGui = (() => {
     put(gui, 4, 3, Item.of('kubejs:tinder'), gold('背包火种：' + LDHearth.tinder(p)),
       [gray('只统计主背包与快捷栏'), gray('每次点击只投一级；五个方向自由投入')]);
   }
-  var PAGES = {hub_warp: hubWarp, main: main, atlas: atlas, challenge: challenge, social: social, next: next, epoch: epoch, hearth: hearth, profile: profile, skills: skills, orders: orders, shop: shop, shop_sell: shopSell, catalyst: catalyst, travel: travel,
+  var PAGES = {hub_warp: hubWarp, hub_plot: hubPlot, main: main, atlas: atlas, challenge: challenge, social: social, next: next, epoch: epoch, hearth: hearth, profile: profile, skills: skills, orders: orders, shop: shop, shop_sell: shopSell, catalyst: catalyst, travel: travel,
     tools: tools, homes: homes, home_detail: homeDetail, home_confirm: homeConfirm,
     players: players, team: team, claim: claim, bosses: bosses, gates: gates, books: books, hints: hints, calendar: calendar, top: top,
     collections: collections, col_mining: (g, s, p) => collection(g, s, p, 'mining'),

@@ -1163,6 +1163,69 @@ class Check:
             if sum(nearby(n, w) for n in ferries) != 1:
                 self.fail(path, f"warps {w['id']} 4 格内须恰有一个摆渡人")
 
+        # H6 分房开铺：地块表与位图必须对得上。改了 box 没重跑 hub_plot_mask.py，就在这里报错。
+        import base64
+        plots_path = self.pack / 'kubejs/config/liandong_hub_plots.json'
+        mask_path = self.pack / 'kubejs/config/liandong_hub_plot_mask.json'
+        if not plots_path.is_file():
+            self.fail(plots_path, '缺地块表（H6 分房开铺）'); return
+        plots = (read(plots_path) or {}).get('plots')
+        if not isinstance(plots, list) or not plots:
+            self.fail(plots_path, 'plots 须是非空数组'); return
+        if len(plots) != 12:
+            self.fail(plots_path, '地块须为规划第 4 节的 12 栋；增减要同步改 docs/改造/10-主城二期.md 第 4 节与这里')
+        if not mask_path.is_file():
+            self.fail(mask_path, '缺位图：python3 tools/scripts/hub_plot_mask.py 生成'); return
+        masks = (read(mask_path) or {}).get('plots')
+        if not isinstance(masks, dict):
+            self.fail(mask_path, 'plots 须是对象（hub_plot_mask.py 的产物）'); return
+        ids, names = [], set()
+        for plot in plots:
+            ident = plot.get('id') if isinstance(plot, dict) else None
+            if not isinstance(ident, str) or not re.fullmatch(r'P\d+', ident):
+                self.fail(plots_path, '地块 id 须形如 P1：' + str(ident)); continue
+            if ident in ids:
+                self.fail(plots_path, '地块 id 重复：' + ident)
+            ids.append(ident)
+            name = plot.get('name')
+            if not isinstance(name, str) or not name.strip():
+                self.fail(plots_path, f'地块 {ident} 缺非空 name')
+            elif name in names:
+                self.fail(plots_path, f'地块名字重复：{name}')
+            else:
+                names.add(name)
+            box, stand = plot.get('box'), plot.get('stand')
+            if not (isinstance(box, list) and len(box) == 6 and all(type(v) is int for v in box)):
+                self.fail(plots_path, f'地块 {ident} box 须为 6 个整数'); continue
+            if not (box[0] < box[3] and box[1] < box[4] and box[2] < box[5]):
+                self.fail(plots_path, f'地块 {ident} box 的上下界反了')
+            vol = (box[3] - box[0] + 1) * (box[4] - box[1] + 1) * (box[5] - box[2] + 1)
+            if vol > 40000:
+                self.fail(plots_path, f'地块 {ident} box 有 {vol} 格：退房逐格查空会卡主线程，范围要收小')
+            if not (isinstance(stand, list) and len(stand) == 3 and all(type(v) is int for v in stand)):
+                self.fail(plots_path, f'地块 {ident} stand 须为 3 个整数（脚站的方块坐标）'); continue
+            if not all(box[i] <= stand[i] <= box[i + 3] for i in range(3)):
+                self.fail(plots_path, f'地块 {ident} 落脚点不在 box 里：{stand}')
+            row = masks.get(ident)
+            if not isinstance(row, dict):
+                self.fail(mask_path, f'位图缺地块 {ident}：改了地块表要重跑 hub_plot_mask.py'); continue
+            if row.get('box') != box:
+                self.fail(mask_path, f'地块 {ident} 位图范围与地块表不一致：改了 box 要重跑 hub_plot_mask.py')
+            try:
+                raw = base64.b64decode(str(row.get('bits') or ''), validate=True)
+            except Exception:
+                self.fail(mask_path, f'地块 {ident} 位图不是合法 base64：重跑 hub_plot_mask.py'); continue
+            if len(raw) != (vol + 7) // 8:
+                self.fail(mask_path, f'地块 {ident} 位图长度与 box 体积不符：重跑 hub_plot_mask.py'); continue
+            ones = sum(bin(b).count('1') for b in raw)
+            if ones != row.get('count'):
+                self.fail(mask_path, f'地块 {ident} 位图 1 的个数({ones})与 count({row.get("count")})不符：重跑 hub_plot_mask.py')
+            if not ones:
+                self.fail(mask_path, f'地块 {ident} 位图全 0：box 大概框偏了，这栋楼没有原建筑')
+        for ident in masks:
+            if ident not in ids:
+                self.fail(mask_path, f'位图里有地块表没有的 {ident}：重跑 hub_plot_mask.py')
+
     def menu(self):
         path = self.pack / 'kubejs/config/liandong_menu.json'
         config = read(path)
