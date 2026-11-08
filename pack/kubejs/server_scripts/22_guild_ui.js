@@ -42,7 +42,13 @@ var LDGui = (() => {
     col_farming: '收藏 · 农耕', col_combat: '收藏 · 战斗', col_fishing: '收藏 · 垂钓',
     col_husbandry: '收藏 · 畜牧', col_points: '收藏点', museum: '典藏',
     museum_food: '典藏 · 料理', museum_fish: '典藏 · 鱼', museum_spell: '典藏 · 法术',
-    museum_relic: '典藏 · 遗物', museum_creature: '典藏 · 生物', epoch: '纪元 · 终极门', hearth: '心火炉'
+    museum_relic: '典藏 · 遗物', museum_creature: '典藏 · 生物', epoch: '纪元 · 终极门', hearth: '心火炉',
+    isle_fishing: '渔夫 · 渔港专卖',
+    isle_farming: '农夫 · 农庄专卖',
+    isle_husbandry: '牧人 · 牧场专卖',
+    isle_mining: '矿工 · 矿崖专卖',
+    isle_engineering: '匠师 · 工坊专卖',
+    isle_arcana: '术士 · 灵亭专卖'
   };
   function gray(s) { return Text.gray(Text.of(String(s))); }
   function gold(s) { return Text.gold(Text.of(String(s))); }
@@ -646,6 +652,27 @@ var LDGui = (() => {
     });
     quotaItem(gui, p, 4, 3);
   }
+  // H8b：岛上师傅页。只卖本岛专卖的货，只有主城岛上能买（islebuy 里再核一次维度）。
+  function isle(gui, st, p, key) {
+    var c = LDShop.cfg.island && LDShop.cfg.island[key];
+    if (!c) return;
+    Object.keys(c.goods).forEach(function (k, i) {
+      var g = c.goods[k];
+      function buy(n) {
+        act(gui, st, p, function () {
+          var msg;
+          for (var j = 0; j < n; j++) msg = LDShop.transact(p.server, p, 'islebuy', key + '/' + k);
+          return msg;
+        });
+      }
+      put(gui, 1 + i, 1, Item.of(g.item, g.count), Text.gold(Text.of('')).append(itemName(g.item)),
+        [gray(g.count + ' 个 · ' + g.cost + ' 铜'), gray('只在这里卖'), yellow('左键买一份 · Shift 左键买四份')],
+        function () { buy(1); }, null, function () { buy(4); });
+    });
+    nav(gui, st, p, c.col, 2, 3, 'minecraft:book', '看这个方向的收藏进度', []);
+    put(gui, 2, 5, Item.of('lightmanscurrency:coin_copper'), gold('身上 ' + coins(p) + ' 铜'), []);
+    statusItem(gui, p);
+  }
   function travel(gui, st, p) {
     nav(gui, st, p, 'homes', 2, 1, 'minecraft:white_bed', '我的家',
       [gray('选家回去，或把当前位置保存为家/远行点'), gray('覆盖旧位置前会再次确认')]);
@@ -1172,7 +1199,13 @@ var LDGui = (() => {
     museum_fish: (g, s, p) => museumMissing(g, s, p, 'fish'),
     museum_spell: (g, s, p) => museumMissing(g, s, p, 'spell'),
     museum_relic: (g, s, p) => museumMissing(g, s, p, 'relic'),
-    museum_creature: (g, s, p) => museumMissing(g, s, p, 'creature')};
+    museum_creature: (g, s, p) => museumMissing(g, s, p, 'creature'),
+    isle_fishing: (g, s, p) => isle(g, s, p, 'fishing'),
+    isle_farming: (g, s, p) => isle(g, s, p, 'farming'),
+    isle_husbandry: (g, s, p) => isle(g, s, p, 'husbandry'),
+    isle_mining: (g, s, p) => isle(g, s, p, 'mining'),
+    isle_engineering: (g, s, p) => isle(g, s, p, 'engineering'),
+    isle_arcana: (g, s, p) => isle(g, s, p, 'arcana')};
   function backPage(page) {
     if (page === 'hints') return 'books';
     if (page === 'homes') return 'travel';

@@ -35,7 +35,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       // LDHub 是 server_scripts/50_hub.js 的顶层 var，server 脚本共享作用域（同 LDGui）。
       var hub = h2Level(server), ow = server.overworld();
       if (phase === 'enter') {
-        checks['LDHub已加载'] = !!LDHub && !!LDHub.cfg && LDHub.cfg.npcs.length === 6;
+        checks['LDHub已加载'] = !!LDHub && !!LDHub.cfg && LDHub.cfg.npcs.length >= 6;
         checks['主城维度已加载'] = hub != null;
         var mock = LDTest.online(server);
         H2.mock = mock;
@@ -181,7 +181,8 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           var got = LDHub.npcInteract(pNpc, en);
           if (got !== n.page || pNpc.containerMenu === pNpc.inventoryMenu) { openOk = false; return; }
           var g = pNpc.containerMenu.data, it = g.getSlot(4, 0).getItem();
-          if (String(it.getHoverName().getString()) !== expect[n.page]) openOk = false;
+          // 只核 H2 自己的五页标题；后加的 NPC 页（H8b 师傅、H5 摆渡）只核能打开，标题由各自场景管。
+          if (expect[n.page] && String(it.getHoverName().getString()) !== expect[n.page]) openOk = false;
           pNpc.doCloseContainer();
         });
         checks['NPC右键打开对应菜单页'] = openOk;

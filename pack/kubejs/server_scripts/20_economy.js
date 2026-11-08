@@ -170,6 +170,11 @@ var LDShop = (() => {
       g=cfg.goods[key];if(!g)throw Error('未知商品');money(a,-g.cost);add(a,g.item,g.count);
     } else if(kind==='sysbuy') {
       g=cfg.system.buy[key];if(!g)throw Error('未知商品');money(a,-g.cost);add(a,g.item,g.count);
+    } else if(kind==='islebuy') {
+      var ik=String(key).split('/'), isle=cfg.island&&cfg.island[ik[0]];
+      g=isle&&isle.goods[ik[1]];if(!g)throw Error('没有这件货');
+      if(typeof LDHub==='undefined'||!LDHub.isHub(p))throw Error('只有在主城的岛上才能找师傅买');
+      money(a,-g.cost);add(a,g.item,g.count);
     } else if(kind==='syssell') {
       o=cfg.system.sell[key];if(!o)throw Error('未知收购物品');
       got=price(key,today);
@@ -215,7 +220,7 @@ var LDShop = (() => {
     delete ledger.pending[id];persist();
     console.info('[ldtel] trade '+String(p.getGameProfile().getName())+' '+kind+' '+key+' '+(kind==='syssell'?got:(kind==='sell'?o.pay:-g.cost)));
     if(kind==='syssell')return '成交，得 '+got+' 铜。现价 '+price(key,today)+' 铜。';
-    if(kind==='sysbuy')return '购买成功。';
+    if(kind==='sysbuy'||kind==='islebuy')return '购买成功。';
     return '成交'+(gained>0?'，'+cfg.skill_names[o.skill]+'经验 +'+gained:'')+'。今天 '+next.orders+'/'+cfg.daily_orders+' 单，收入 '+next.earned+'/'+cfg.daily_copper+' 铜。';
   }
   function textMenu(p) {

@@ -1,6 +1,6 @@
 # H8b 岛上师傅（六座方向岛各站一个师傅，右键开本岛专卖）
 
-- 状态：⬜ ｜ 档位：**合并验收**（进包不动线上，随下一张发布卡统一复核＋起服） ｜ 推荐：**主程** ｜ 依赖：H8a ☑ ｜ 要起测试服：是（`scenario.py h8b`）
+- 状态：☑ 11-08 14:40 Claude 总监裁定后补跑通过（h8b 10/10、h2 36/36），随下一张发布卡复核 ｜ 档位：**合并验收**（进包不动线上，随下一张发布卡统一复核＋起服） ｜ 推荐：**主程** ｜ 依赖：H8a ☑ ｜ 要起测试服：是（`scenario.py h8b`）
 - 写入范围：`pack/kubejs/config/liandong_hub.json`（只在 `npcs` 末尾加 6 项、`_说明` 末尾补一句）、`pack/kubejs/server_scripts/20_economy.js`（只加 `islebuy` 分支和它的返回语）、`pack/kubejs/server_scripts/22_guild_ui.js`（只加 TITLES 6 项、PAGES 6 项、新函数 `isle`）、`tools/scenarios/h8b.js`（新建）、`tools/scenarios/h2.js`（只改 NPC 数量断言一行）、本卡、STATUS 自己那行、`docs/踩坑.md` 追加。
 - 规划：`docs/改造/10-主城二期.md` 第 7 节。数据由 H8a 放好（`liandong_economy.json` 的 `island`）。
 
@@ -87,4 +87,64 @@
 
 ## 执行记录
 
+### 11-08 13:12–13:35 DeepSeek V4.1 Flash（合并验收档；自检未通过 → ⏸ 需总监）
+
+**已落盘（步骤 1–5 的源改动，全在写入范围内）**
+1. `liandong_hub.json`：`npcs` 末尾加 6 个师傅（渔夫/农夫/牧人/矿工/匠师/术士，page `isle_<岛键>`，yaw 180），`_说明` 末尾补一句。断点核实：`page` 以 `isle_` 开头的 NPC = 6（npcs 共 12 项）。
+2. `20_economy.js`：`transact` 在 `sysbuy` 后加 `islebuy`（先核货、再核维度，最后才动钱），返回语并入 `sysbuy` 那句。`grep -c islebuy` → 2。
+3. `22_guild_ui.js`：`TITLES` 加 6 个页名、`PAGES` 加 6 项、新增 `isle(gui, st, p, key)` 放在 `catalyst` 后（6 件货一行、收藏直达 `nav`、身上铜、`statusItem`）。`grep -o isle_ | wc -l` → 12。
+4. `h2.js`：`LDHub.cfg.npcs.length === 6` → `>= 6`（只改这一处）。
+5. 新建 `tools/scenarios/h8b.js`（`PHASES: enter,wait:8,check`；夹具照 h2 的 `fake()/dropFakes()`；交易用 k3 的 `save` 适配器把假玩家 `.dat` 真写出去，否则 `transact` 的存档提交核验过不去）。场景里加了 `step()` 面包屑，原因见「顺手发现」。
+
+**验证结果（都真跑了）**
+- ★`datacheck.py` → 通过、0 问题。反向验证：渔夫 page 临时改 `isle_nope` → `✗ pack/kubejs/config/liandong_hub.json：NPC 渔夫 的 page 不在菜单 TITLES 里：isle_nope`；改回 → 0 问题。
+- ★`scenario.py h8b --dim ops/hub/lihuajing3/dimension-1.21.1` → 6/7 项过、enter 1 项失败（证据 `tools/reports/scenario/h8b-1108-1329.json`）：
+  - 过：主城维度已加载、六岛专卖数据齐全（每岛 6 件）、六个师傅写进主城配置且页名对上、主城师傅买得到且扣钱给货（lucky_bait 4 个：铜 128→108、货 0→4）、主世界买不了且不扣钱（`Error: 只有在主城的岛上才能找师傅买`）、没有这件货会拦下（`Error: 没有这件货`）。
+  - 败：`六个师傅站位脚下实心且两格可过`（见需总监①）。
+  - 「六师傅已在岛上生成」有侧证：h2 的 `NPC页分布` 里 `isle_fishing`…`isle_arcana` 各 1 只村民，`NPC无重复` 过。h8b 自己的 check 相位没跑（enter 有失败项，scenario.py 跳过后续相位），`师傅页能打开` 记**未测**。
+- ★`scenario.py h2` → 34/36（证据 `tools/reports/scenario/h2-1108-1332.json`），2 项因新增师傅失败（见需总监②）。
+- 两个场景日志里 `[菜单]/[公会]/[主城]/[账房]` 与 `20_economy/22_guild_ui/50_hub` 相关的 ERROR/WARN 为 0（grep 空）。
+- `git diff --stat`：我这边的改动只有卡里写入范围的文件（其余 Y7/Y8 的改动是别的窗口的）。
+
+### 需总监（两条，都是「卡里写的事实与实际不符」）
+
+**① 四个师傅站在水里——没有改坐标**
+六个师傅都正好是「岛到达点 +z2」（islands.json 的 `arrive`）。实跑测得的方块（证据同上）：
+
+| 师傅 | 坐标 | y-2 / y-1 / y / y+1 | 结论 |
+|---|---|---|---|
+| 渔夫 | 147,87,140 | quartz_block / **grass_block** / dandelion / air | 站得住（脚位有蒲公英，见②） |
+| 农夫 | -158,94,179 | spruce_wood / **brown_terracotta** / air / air | 站得住 |
+| 牧人 | 16,95,-184 | water / **water** / water / air | ✗ 泡在水里 |
+| 矿工 | 193,97,-40 | water / **water** / water / air | ✗ 泡在水里 |
+| 匠师 | 198,89,42 | water / **water** / water / water | ✗ 泡在水里 |
+| 术士 | 140,79,-123 | grass_block / **water** / water / water | ✗ 泡在水里 |
+
+即北远岛、东北远岛、东远岛、东北岛的到达点本身在水面上，「到达点周围 5×5 同高可站」对它们不成立。场景扫出的附近可站点（脚下实心、脚站与头位两格空，`notes['可选站位']` 有全量）：
+- 牧人：19,94,-188 / 19,94,-187 / 20,94,-188 / 20,94,-187 / 20,94,-186（dirt，低 1 格、东 3–4 格）
+- 矿工：191,96,-40（dirt，低 1 格、西 2 格）等 6 处，都在 189–192 之间
+- 匠师：195,88,41 / 194,88,42 / 194,89,44 / 194,89,45 / 194,90,46（低 1–2 格，多一层台阶）
+- 术士：136,79,-125 / 136,79,-124 / 136,80,-123 / 136,80,-122 / 136,79,-126 / 136,80,-127（dirt，西 4 格上下）
+
+要定什么：六位师傅（以及 H5 的十四位摆渡人，用的正是同一份 arrive/pad）用哪组坐标；水岛上的「到达点南 2 格」要不要统一换成实测可站的规则。
+
+**② h2.js 的写入范围要放宽**
+卡里只写「h2.js 第 38 行断言数量，改成 >= 6」，但 h2 还有两处会覆盖到新增 NPC：
+- `NPC站点站得住且不占出生点`（h2.js 161–170 行）：对**每个**带 page 的 NPC 要求 `y-1` 实心、`y`/`y+1` 的方块 id 必须是 `minecraft:air`。渔夫脚位的 `minecraft:dandelion` 碰撞箱为空（我的场景判过），但 h2 判不合法——它比「站得住」更严，不许有花/草。
+- `NPC右键打开对应菜单页`（h2.js 171–187 行）：`expect` 表只有 next/orders/atlas/shop/bosses 五页；师傅打开的是「渔夫 · 渔港专卖」等新标题，对不上就把整条判 false。实测 12 个 page NPC 逐个 `npcInteract` 都开出了页（h2 的 check 相位没有 error，说明没抛错），失败只因 expect 缺 6 条。
+
+要定什么：这条断言是扩写 `expect`（加 6 条页名→标题，需 h2.js 超出我的写入范围），还是改成只核原来 5 页。
+
+### 未测
+- h8b 的 check 相位（六师傅数、撤 forceload、`LDGui.open(..., 'isle_fishing')` 不抛错）：enter 有失败项，跳过。
+- 界面长相（本来就交发布卡冒烟）。
+
+### 11-08 14:20–14:40 Claude 总监裁定并补跑
+**①站位**：DeepSeek 场景里的「附近可站」用碰撞箱判，水的碰撞箱也是空的，列出的候选多半还在水下，不能直接用。改为离线读区块按 h2 的严标准（脚下实心、脚位头位纯空气）写了 `tools/scripts/hub_stand.py`：14 岛里 9 个到达点/摆渡位不合格（根因：规划第 1 节的连通算法把水当成可站）。`--fix` 规则：到达点 A、摆渡位 A+x2、师傅位 A+z2 同时合格且头顶 ≥4 格空，取离原点最近的一组，写回 `tools/reports/hub2/islands.json`（旧点留在 `arrive_old`）。师傅改为：渔夫 147,87,139（原脚位有蒲公英）｜牧人 23,96,-190｜矿工 193,98,-45｜匠师 213,91,47｜术士 132,81,-125｜农夫不变。没加 rev：师傅还没上线过，不存在旧标记。灵萤点离新到达点都 ≥12 格。H5 的到达点表和摆渡人坐标已同步改成新值。
+**②h2**：不扩写 expect（H5 还会加 14 个摆渡人，每加一种页就要改 h2）。改成只核 H2 自己五页的标题，后加的页只核能打开，标题归各自场景（h2.js 一行）。
+**补跑**：`hub_stand.py` → 不合格 0；`datacheck.py` → 问题 0；`scenario.py h8b` → 通过 10 项失败 0（`tools/reports/scenario/h8b-1108-1433.json`，含 check 相位：六师傅已生成、`isle_fishing` 页能打开）；`scenario.py h2` → 通过 36 项失败 0（`h2-1108-1434.json`）；两份日志里 `20_economy/22_guild_ui/50_hub` 无 ERROR/异常。等级：对。
+
 ## 顺手发现
+- `tools/scenarios/h8b.js` 首跑整个相位没出结果：`enter 异常：没有写出 scenario.json（命令未注册或脚本加载失败）`，服务器日志只有 `An unexpected error occurred trying to execute that command`、无堆栈。加 `step()` 面包屑后同一批改动正常跑通；当时是脚本自身抛错还是与另一窗口的测试服 kubejs 备份/还原撞车（会把 `99_scenario.js` 盖成别人的场景），无法确定。处置手法写进 `docs/踩坑.md`。
+- h2 的「站点站得住」比 H8b 自带的碰撞箱判定严（要求纯空气，不许花/草/水），以后加 NPC 要按 h2 的标准选点。
+
