@@ -211,6 +211,52 @@ def source(kind, item, src, rate=None, formula=None, **extra):
             '出处': src, **extra}
 
 
+def unenchanted_block_upper(data, item):
+    """无时运工具的方块表上界；未知增产函数直接拒算，不默认为1。"""
+    def maximum(value):
+        if isinstance(value, (int, float)):
+            return value
+        ty = value.get('type', '').split(':')[-1]
+        if ty == 'uniform':
+            return maximum(value['max'])
+        if ty == 'constant':
+            return value['value']
+        raise ValueError('未支持的数量提供器: ' + str(value))
+
+    def entry(e):
+        if 'children' in e:
+            # alternatives/sequence/group统一相加放宽，忽略互斥条件。
+            amount = sum(entry(c) for c in e['children'])
+        elif e.get('type', '').split(':')[-1] == 'item':
+            amount = 1 if e.get('name') == item else 0
+        elif e.get('type', '').split(':')[-1] == 'empty':
+            amount = 0
+        else:
+            raise ValueError('未支持的方块掉落条目: ' + str(e.get('type')))
+        if not amount:
+            return 0
+        for f in e.get('functions', []):
+            ty = f['function'].split(':')[-1]
+            if ty == 'set_count':
+                amount = amount + maximum(f['count']) if f.get('add') else maximum(f['count'])
+            elif ty == 'apply_bonus':
+                # 数字矿机getDrops只加精准采集，不带fortune；这两公式在0级不增产。
+                if f.get('formula') not in ('minecraft:ore_drops', 'minecraft:uniform_bonus_count'):
+                    raise ValueError('未支持的零时运公式: ' + str(f))
+            elif ty != 'explosion_decay':
+                raise ValueError('未支持的方块掉落函数: ' + ty)
+        return amount
+
+    total = 0
+    for pool in data.get('pools', []):
+        if maximum(pool.get('bonus_rolls', 0)) != 0 or pool.get('functions'):
+            raise ValueError('尚未核方块池增产')
+        total += maximum(pool.get('rolls', 1)) * sum(entry(e) for e in pool.get('entries', []))
+    if data.get('functions'):
+        raise ValueError('尚未核方块表增产')
+    return total
+
+
 def modeled_sources(wanted):
     import overlaycheck as ov
     files = dict(ov.data_files())
@@ -239,9 +285,15 @@ def modeled_sources(wanted):
         if not (block.endswith('_ore') or block in ('ancient_debris',)):
             continue
         for it in ov.item_names(data, set()) & wanted:
+            amount = unenchanted_block_upper(data, it)
+            # serverTick一个工作分支至多挖一方块；按每tick挖掘放宽升级周期。
             rows.append(source('数字矿机', it, [path, g['ticksPerMine']],
-                HOUR / g['ticksPerMine']['值'], '72000/ticksPerMine 方块/h；物品数与时运另计',
-                未验证='升级速率、时运数量及矿区储量未形成静态硬上界'))
+                HOUR / g['ticksPerMine']['值'],
+                f'每tick至多挖1方块×72000×无时运表最大产量{amount}',
+                每小时上界=HOUR * amount, 单块最大产量=amount,
+                前提='单台矿机，空库存，矿区与能源充足；忽略换矿区耗时；精准采集/普通掉落互斥按相加放宽；矿石非凭空再生',
+                代码出处='Mekanism TileEntityDigitalMiner.onUpdateServer/getDrops：单tick一次挖掘；新建充能AtomicDisassembler工具，仅可附加silk_touch 1，无fortune；方块表数量从真实配方读取',
+                未验证='仅原生矿机及方块表上界；全局掉落修改器影响待核'))
     drops = ov.entity_drops()
     modifiers = {name.rsplit('/', 1)[-1][:-5]: (data, src) for name, data, src in
                  jar_jsons('ApothicSpawners-1.21.1-1.4.0.jar',
@@ -426,7 +478,7 @@ def modeled_sources(wanted):
         if r.get('o') not in wanted:
             continue
         if r['ty'].startswith(('mekanism:', 'create:')) or (r['ty'] in ('minecraft:smelting', 'minecraft:blasting') and r['o'].startswith(('mekanism:', 'create:'))):
-            row = source('Mek 加工' if r['ty'].startswith('mekanism:') or r['o'].startswith('mekanism:') else 'Create 加工',
+            row = source('Mek 加工' if r['ty'].startswith('mekanism:') or r['ty'] == 'minecraft:smelting' else ('高炉' if r['ty'] == 'minecraft:blasting' else 'Create 加工'),
                 r['o'], ['tools/reports/costaudit/x4dump.json:' + r['id']],
                 None, '真实配方每批产出 ' + str(r.get('n', 1)) + '；速率依具体机器/升级/供料',
                 配方=r['id'], 类型=r['ty'], 输入索引=r['i'], 未验证='未把所有机器一律套200T；需各类型代码或数据时长')
@@ -449,6 +501,13 @@ def modeled_sources(wanted):
                     '前提': '单台基础机器，满速度升级、供能供料及输出空间充足；非工厂；只是加工能力，不保证上游原料供给',
                     '代码出处': 'Mekanism-1.21.1-10.7.19.85.jar:' + machines[r['ty']] + '.<init>；TileEntityProgressMachine.recalculateUpgrades；MekanismUtils.getTicksD/getTicks/getOperationsPerTick',
                     '升级配置': g['maxUpgradeMultiplier']})
+                row.pop('未验证')
+            if r['ty'] == 'minecraft:blasting':
+                # 原版高炉可经漏斗自动供料；不将其冒充Mek电炉配方。
+                row.update(每小时上界=HOUR * r.get('n', 1),
+                    推导=f"单高炉serverTick至多完成一次burn；72000×每批产量{r.get('n', 1)}",
+                    前提='单个原版高炉；忽略燃料与烹饪时间的乐观上界；输入可续另核；不是Mek电炉速率',
+                    代码出处='Minecraft 1.21.1 AbstractFurnaceBlockEntity.serverTick：cookingProgress达到cookingTotalTime后调用burn一次并清零')
                 row.pop('未验证')
             if r['ty'] == 'create:milling':
                 raw, recipe_path = recipe_data.get(r['id'], ({}, None))
@@ -483,9 +542,10 @@ def modeled_sources(wanted):
                 continue
             rows.append(source('Apotheosis 自动拆解', item, [src],
                 配方=name, 每次插入最大产量=out['max_count'] * out['stack'].get('count', 1),
-                输入条件=data.get('input'),
+                输入条件=data.get('input'), 计量角色='转换边', 上游连接=[],
+                前提='无独立单台速率，按上游计；仅手工/探索供料不构成自动化源',
                 代码出处='Apotheosis-1.21.1-8.9.0.jar:SalvagingTableTile$SalvagingItemHandler.insertItem；getSalvageResults后同步插入输出并返回输入count-1；SalvagingTableTile无ticker',
-                未验证='单台无内置节流：速率取决于外部insertItem调用次数；需先定供料装置/网络边界才能给有限每小时上界，不能套每tick一次'))
+                未验证='待将具体输入及其组件连接到有内置速率的上游；未连接前不报告自动化产量'))
     # 农场与女仆只连接实际作物战利品/钓鱼表，不捏造固定每小时产量。
     for path, data in files.items():
         if re.search(r'/loot_tables?/blocks/(wheat|carrots|potatoes|beetroots|rice|cabbage|tomatoes)\.json$', path):
@@ -528,7 +588,14 @@ def main():
                 '待核': '有配方需继续连接可自动执行的机器及输入供给；仅战利品需核掉落条件与实体获取途径'}
         for e in d['无上限出口']:
             cap = e['每日最高价库存吃满件数']
+            if cap is None:
+                issues.append({'键': '出口基准缺失:' + e['类型'] + ':' + item,
+                    '物品': item, '出口': e['类型'],
+                    '性质': '无限重复消耗没有有限吃满容量；当前需求只有用途集合，没有目标装备数/循环次数与时间窗，无法进行一台一天吃满判定',
+                    '出处': e['出处']})
             for s in srcs:
+                if s.get('计量角色') == '转换边':
+                    continue
                 if s.get('条件求值') is None and s['源'] == '蜜蜂':
                     continue
                 rate = s.get('每小时上界')
