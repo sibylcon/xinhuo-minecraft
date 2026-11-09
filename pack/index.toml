@@ -618,7 +618,7 @@ hash = "8e22508ad5f57b4ccf3b550724ba9c3a0b27a5b21228d69214d060ece7c1097f"
 
 [[files]]
 file = "kubejs/config/liandong_menu.json"
-hash = "c428d0bcef0e50c6ec26607264edc8cb366b345e4cc7df03a012b5565468254e"
+hash = "d1628ec72fc4a54b1541a9cb78e326708d1b6d0d36c2f39c90de68b1786369ca"
 
 [[files]]
 file = "kubejs/config/liandong_museum.json"
@@ -2874,7 +2874,7 @@ metafile = true
 
 [[files]]
 file = "mods/create-enchantment-industry.pw.toml"
-hash = "fb604f59e155e17ce4f193e043038789b29234f02be651b3d84d988fb938f64f"
+hash = "3128da18b9b986a0da5af0bebf679888fc7b4cd90e74ce7e6d2d76dd0512af20"
 metafile = true
 
 [[files]]
