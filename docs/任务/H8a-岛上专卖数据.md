@@ -187,3 +187,4 @@
   - 发现 1 处问题已改：`naturalist:snail_shell` 是收藏 `monster_parts`（上交类）的目标物，`liandong_collections.json` 规定「deposit 物品不得出现在系统商店 buy 里」——岛上专卖卖它等于花铜刷收藏里程碑（Ⅳ、Ⅴ 档给永恒织物、镶孔符印）。datacheck 原只查 `system.buy`/`goods`，漏了新 `island`。改：牧人第 6 件换 `naturalist:capture_net`（捕虫网 1 个 20 铜，Naturalist 抓蝴蝶/蜗牛等的工具，拿到马上能用；无阶锁、不在菜单、无门/纪元用途、非上交物）；`datacheck.py` 收藏段把 `island` 各岛货品并入「可买清单」。反例：只改校验器时报 `monster_parts：上交物品不得出现在系统商店可买清单：naturalist:snail_shell`；换件后 `静态数据校验：通过；引用 2076 项；问题 0 项`，岛上专卖 36。
   - 执行记录表第 1 行物品 ID 误写 `minecraft:wheat_seeds`（实际 json 为 `tide:lucky_bait`），已订正表格。
   - 其余核过：阶锁只命中阶 1（水车/轴/齿轮/新手法术书，卡规定 <2 可卖，且迁移规则是「设计下限」非运行时锁）；原矿 2–2.5 铜/个，锭收购 ≤0.47 铜/个（含 1.5 倍推荐），无套利；36 件不在 orders/goods；旅程进度里的水车、新手书等是一次性进度，买来走捷径可接受。
+- R1 初审 11-09 DeepSeek V4.1 Flash：过 12 条、未核 2 条（临时改源的反例、混提交里的 diff 范围），结论无错，见 `docs/复核/甲-H8a.md`。
