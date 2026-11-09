@@ -2,6 +2,8 @@
 // 不逐 tick。失败只掉级、扣耐久，不会碎（耐久最多扣到剩 1）。
 // T9：每冲一次先交手续费（steps[].fee）。钱不够就整个放弃：不扣料、不动装备、不改等级。
 var LDQuench = (() => {
+  var words14 = JsonIO.read('kubejs/config/liandong_y14_text.json');
+  var seen = {};
   var cfg = JsonIO.read('kubejs/config/liandong_quench.json');
   var Registries = Java.loadClass('net.minecraft.core.registries.Registries');
   var ResourceKey = Java.loadClass('net.minecraft.resources.ResourceKey');
@@ -28,6 +30,34 @@ var LDQuench = (() => {
     m.set(holder(server, enchantOf(stack)), lv);
     EH.setEnchantments(stack, m.toImmutable());
   }
+  function preview(p) {
+    var gear = p.getMainHandItem(), lv = level(p.server, gear);
+    if (lv < 0 || lv >= cfg.max_level) return null;
+    var step = cfg.steps[lv];
+    var parts = String(words14.quench_preview_component).replace('{level}', lv + 1)
+      .replace('{fee}', step.fee).replace('{chance}', Math.round(step.chance * 100)).split('{material}');
+    var text = Text.gold(parts[0]).append(Item.of(step.material).getHoverName()).append(Text.gold(parts[1]));
+    if (step.chance < 1) text.append(Text.gold(String(words14.quench_risk)
+      .replace('{drop}', step.fail_drop || 0).replace('{wear}', Math.round((step.fail_wear || 0) * 100))));
+    return {key: String(gear.id) + ':' + lv, text: text};
+  }
+  function announce(p, first) {
+    var v = preview(p);
+    if (!v) return false;
+    var parts = String(words14.quench_next).split('{preview}');
+    p.tell(first ? v.text : Text.gold(parts[0]).append(v.text).append(Text.gold(parts[1])));
+    if (first) p.tell(Text.gray(words14.quench_first));
+    seen[String(p.uuid)] = v.key;
+    return true;
+  }
+
+  function ready(p) {
+    var v = preview(p);
+    if (!v || seen[String(p.uuid)] === v.key) return true;
+    announce(p, true);
+    return false;
+  }
+  PlayerEvents.loggedOut(function (e) { delete seen[String(e.player.uuid)]; });
   // roll 只给场景用来固定结果；平时不传。返回 {result, level, need}
   function attempt(server, gear, mat, roll) {
     if (!enchantOf(gear)) return {result: 'skip'};
@@ -75,8 +105,9 @@ var LDQuench = (() => {
     var name = String(p.getGameProfile().getName());
     var tail = fee ? '（手续费 ' + fee + ' 铜）' : '';
     if (out.result === 'wrong') {
-      p.setStatusMessage(Text.red('这一回得用 ').append(Item.of(out.need).getHoverName()));
-      return '这一回得用 ' + Item.of(out.need).getHoverName().getString();
+      var message = Text.red(words14.quench_wrong).append(Item.of(out.need).getHoverName());
+      p.setStatusMessage(message);
+      return message;
     }
     p.setStatusMessage((out.result === 'up' ? Text.gold(words.up(out.level)) : Text.gray(words[out.result](out.level)))
       .append(Text.darkGray(tail)));
@@ -87,22 +118,27 @@ var LDQuench = (() => {
     }
     return words[out.result](out.level) + tail;
   }
-  return {attempt: attempt, level: level, charge: charge, tellResult: tellResult};
+  return {preview: preview, ready: ready, announce: announce, attempt: attempt, level: level, charge: charge, tellResult: tellResult};
 })();
 
 BlockEvents.rightClicked('minecraft:smithing_table', e => {
   if (String(e.hand) !== 'MAIN_HAND' || !e.player.isShiftKeyDown()) return;
   var p = e.player;
   try {
-    var pay = LDQuench.charge(p);
-    if (pay.failed) {
-      p.tell(Text.red(pay.msg));
+    if (!LDQuench.ready(p)) {
+      // 首次只预告；取消事件仍在 try 外。
     } else {
-      // 收费重排过主背包，主手和副手都重新取，避免拿着过期物品栈掷骰。
-      var gear = p.getMainHandItem(), mat = p.getOffHandItem();
-      var out = LDQuench.attempt(p.server, gear, mat);
-      if (out.result === 'skip') return;
-      LDQuench.tellResult(p, gear, out, pay.fee);
+      var pay = LDQuench.charge(p);
+      if (pay.failed) {
+        p.tell(Text.red(pay.msg));
+      } else {
+        // 收费重排过主背包，主手和副手都重新取，避免拿着过期物品栈掷骰。
+        var gear = p.getMainHandItem(), mat = p.getOffHandItem();
+        var out = LDQuench.attempt(p.server, gear, mat);
+        if (out.result === 'skip') return;
+        LDQuench.tellResult(p, gear, out, pay.fee);
+        LDQuench.announce(p, false);
+      }
     }
   } catch (err) {
     console.error('[淬炼] ' + err);

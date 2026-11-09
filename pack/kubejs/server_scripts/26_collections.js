@@ -145,6 +145,16 @@ var LDCollections = (() => {
     pending[key] = true;
     p.server.scheduleInTicks(1, () => { pending[key] = false; check(p); });
   }
+  function preview(p) {
+    var rows = {};
+    for (var i = 0; i < 36; i++) {
+      var stack = p.getInventory().getItem(i), c = depositByItem[String(stack.id)];
+      if (stack.isEmpty() || !c) continue;
+      if (!rows[c.id]) rows[c.id] = {id: c.id, name: c.name, count: 0};
+      rows[c.id].count += Number(stack.getCount());
+    }
+    return Object.keys(rows).sort().map(function (id) { return rows[id]; });
+  }
   function deposit(p) {
     var got = {}, parts = [];
     for (var i = 0; i < 36; i++) {
@@ -214,7 +224,7 @@ var LDCollections = (() => {
     });
   });
   return {
-    cfg: cfg, info: info, check: check, later: later, deposit: deposit, points: points,
+    cfg: cfg, info: info, check: check, later: later, deposit: deposit, preview: preview, points: points,
     maxPoints: maxPoints, milestones: () => cfg.milestones,
     claimedMilestones: p => Number(p.persistentData.getInt('liandong_col_points_claimed')),
     skillName: skill => cfg.skill_names[skill],

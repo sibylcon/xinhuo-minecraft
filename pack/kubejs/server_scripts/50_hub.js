@@ -59,6 +59,7 @@ var LDHub = (() => {
     // 进城前记录是上次进城留下的，死后再用会把人送回很久以前的地方；清掉，回野外改走床或世界出生点。
     p.persistentData.remove(PREV);
     p.server.scheduleInTicks(1, function () {
+      p.tell(Text.yellow(cfg.messages.respawn));
       try { goSpawn(p); ensureSoon(p.server); tel('respawn', nameOf(p)); }
       catch (err) { console.warn('[主城] 重生进城失败 ' + err); }
     });
@@ -118,6 +119,7 @@ var LDHub = (() => {
     return t.kind === 'prev' ? '回到进城前的地方' : t.kind === 'bed' ? '回到你的重生点' : '回到世界出生点';
   }
   function catchVoid(p) {
+    p.setStatusMessage(Text.yellow(cfg.messages.caught));
     try { goSpawn(p); tel('catch', nameOf(p)); }
     catch (err) { console.warn('[主城] 接住失败 ' + err); }
   }
@@ -507,12 +509,15 @@ var LDHub = (() => {
       if (owns(p, plot)) {
         if (!isOriginal(plot, x, y, z)) return false;   // 房主拆自己后放的方块
         tel('protect', nameOf(p), 'plot_original');
+        p.setStatusMessage(Text.yellow(cfg.messages.protected));
         return true;
       }
       tel('protect', nameOf(p), 'plot_break');
+      p.setStatusMessage(Text.yellow(cfg.messages.protected));
       return true;
     }
     tel('protect', nameOf(p), 'break');
+    p.setStatusMessage(Text.yellow(cfg.messages.protected));
     return true;
   }
   function onPlace(e) {
@@ -526,6 +531,7 @@ var LDHub = (() => {
         // 放置事件发生在改格之后；取消会由原生流程还原方块和手中物品，含叠放。
         if (isOriginal(plot, x, y, z)) {
           tel('protect', nameOf(en), 'plot_original');
+          en.setStatusMessage(Text.yellow(cfg.messages.protected));
           return true;
         }
         if (!en.server.persistentData.getBoolean(ownerKey(plot.id, 'placed'))) {
@@ -535,9 +541,11 @@ var LDHub = (() => {
         return false;
       }
       tel('protect', nameOf(en), 'plot_place');
+      en.setStatusMessage(Text.yellow(cfg.messages.protected));
       return true;
     }
     tel('protect', nameOf(en), 'place');
+    en.setStatusMessage(Text.yellow(cfg.messages.protected));
     return true;
   }
   // 只拦能倒出方块的桶（原版 BucketItem 家族，含水/岩浆/雪桶和生物桶）；奶桶可以照常喝。
@@ -548,6 +556,7 @@ var LDHub = (() => {
     if (!p || isAdmin(p)) return false;
     if (!(e.item.getItem() instanceof BucketItem)) return false;
     tel('protect', nameOf(p), 'bucket');
+    p.setStatusMessage(Text.yellow(cfg.messages.protected));
     return true;
   }
   function onBoom(e) {

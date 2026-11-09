@@ -273,7 +273,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         if (!writable) { notes['读取失败分支'] = '对象只读，未能模拟，未验证'; return; }
         checks['收藏读取失败时仍给三条'] = called && steps.length === 3;
         checks['收藏读取失败三条都有页面'] = called && steps.every(function (s) { return !!s.page; });
-        checks['收藏读取失败补位去图鉴'] = called && steps[2].id === 'collection_unread';
+        checks['收藏读取失败正文足够时三条全为正文'] = called && steps.every(function (s) { return s.id.indexOf('collection') !== 0; });
         notes['读取失败三条'] = steps.map(function (s) { return s.id + ':' + s.page; });
       });
 
@@ -292,7 +292,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         var steps = LDGui.nextSteps(p);
         checks['收藏满档仍三条'] = steps.length === 3;
         checks['收藏满档三条都有页面'] = steps.every(function (s) { return !!s.page; });
-        checks['收藏满档第三条补位图鉴'] = steps[2].id === 'collection_full' && steps[2].page === 'atlas';
+        checks['收藏满档不挤占三条正文'] = steps.every(function (s) { return s.id.indexOf('collection') !== 0; });
         var g = open('next'), rows = labels(g);
         checks['收藏满档页面三格有内容'] = rows.every(function (s) { return !!s; });
         p.doCloseContainer();

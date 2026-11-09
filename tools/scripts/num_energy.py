@@ -268,6 +268,10 @@ def main():
         issues.append({'类': '生物燃料加工入不敷出', '输入': 'minecraft:bamboo'})
     costs = cost_check(generators, issues)
     known = json.loads(Path(__file__).with_name('num_energy_known.json').read_text())
+    # 统一 known 接口：已有未验证边界必须仍有非空理由；不改变能源判定阈值。
+    required_gaps = ('农业与燃料持续产能未验证', '动态大装置上限未验证', '成本不可比较项', '互转覆盖边界', '矿机升级与体验未验证')
+    reasons = {row['类']: row.get('理由') for row in known}
+    issues.extend({'类': '未记录边界', '边界': key} for key in required_gaps if not reasons.get(key))
     report = {'卡': 'K26c', '状态': '静态体检完成；动态与不可比较项见known，不能视为机器或长期体验验收', '证据': '静（非实际机器测试）',
               '覆盖': {'已查模组数': 6, '总模组数口径': 81,
                        '已查': ['mekanism', 'mekanismgenerators', 'create', 'createaddition', 'createdieselgenerators', 'fluxnetworks'],

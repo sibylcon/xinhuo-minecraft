@@ -148,7 +148,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         checks['图鉴点击收藏打开收藏页'] = name(g,4,0) === '收藏';
         click(p,0,5,false);
         checks['收藏返回图鉴'] = name(g,4,0) === '图鉴';
-        g = open(p,'challenge'); click(p,3,2,false);
+        g = open(p,'challenge'); click(p,2,2,false);
         checks['挑战点击讨伐门打开讨伐门页'] = name(g,4,0) === '讨伐门';
         var routes = {museum:'图鉴',bosses:'挑战',epoch:'挑战',calendar:'挑战',players:'伙伴与领地',team:'伙伴与领地',claim:'伙伴与领地',top:'伙伴与领地'};
         Object.keys(routes).forEach(function(page) {

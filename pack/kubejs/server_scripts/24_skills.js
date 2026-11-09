@@ -20,7 +20,7 @@ var LDSkills = (() => {
     var c = cfg.cats[cat], out = [];
     c.per_level.forEach(b => out.push({label: b.label, value: b.amount * lv, pct: !!b.pct}));
     c.per_five.forEach(b => out.push({label: b.label, value: b.amount * Math.floor(lv / 5), pct: !!b.pct}));
-    if (c.bounty) out.push({label: '丰收', value: c.bounty.chance * lv, pct: true});
+    if (c.bounty) out.push({label: '丰收（矿石与成熟作物）', value: c.bounty.chance * lv, pct: true});
     return out;
   }
   function fmt(b) {
