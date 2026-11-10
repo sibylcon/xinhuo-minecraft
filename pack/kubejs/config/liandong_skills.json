@@ -155,5 +155,322 @@
     "enabled": true,
     "xp": 4,
     "cooldown_ticks": 20
+  },
+  "placed_limit": 16384,
+  "break_sources": {
+    "mining": [
+      {
+        "variables": {
+          "silk": {
+            "operations": [
+              {
+                "type": "puffish_skills:get_tool_item_stack"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "predicates": {
+                    "minecraft:enchantments": [
+                      {
+                        "enchantments": "minecraft:silk_touch"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "stone": {
+            "operations": [
+              {
+                "type": "puffish_skills:get_mined_block_state"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "block": "#minecraft:base_stone_overworld"
+                }
+              }
+            ]
+          },
+          "nether_stone": {
+            "operations": [
+              {
+                "type": "puffish_skills:get_mined_block_state"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "block": "#minecraft:base_stone_nether"
+                }
+              }
+            ]
+          },
+          "ore": {
+            "operations": [
+              {
+                "type": "puffish_skills:get_mined_block_state"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "block": "#c:ores"
+                }
+              }
+            ]
+          },
+          "debris": {
+            "operations": [
+              {
+                "type": "puffish_skills:get_mined_block_state"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "block": "#c:ores/netherite_scrap"
+                }
+              }
+            ]
+          },
+          "diamond": {
+            "operations": [
+              {
+                "type": "puffish_skills:get_mined_block_state"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "block": "#c:ores/diamond"
+                }
+              }
+            ]
+          },
+          "emerald": {
+            "operations": [
+              {
+                "type": "puffish_skills:get_mined_block_state"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "block": "#c:ores/emerald"
+                }
+              }
+            ]
+          },
+          "iron": {
+            "operations": [
+              {
+                "type": "puffish_skills:get_mined_block_state"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "block": "#c:ores/iron"
+                }
+              }
+            ]
+          },
+          "gold": {
+            "operations": [
+              {
+                "type": "puffish_skills:get_mined_block_state"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "block": "#c:ores/gold"
+                }
+              }
+            ]
+          },
+          "redstone": {
+            "operations": [
+              {
+                "type": "puffish_skills:get_mined_block_state"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "block": "#c:ores/redstone"
+                }
+              }
+            ]
+          },
+          "lapis": {
+            "operations": [
+              {
+                "type": "puffish_skills:get_mined_block_state"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "block": "#c:ores/lapis"
+                }
+              }
+            ]
+          }
+        },
+        "experience": [
+          {
+            "condition": "debris & !silk",
+            "expression": "40"
+          },
+          {
+            "condition": "(diamond | emerald) & !silk",
+            "expression": "25"
+          },
+          {
+            "condition": "(iron | gold | redstone | lapis) & !silk",
+            "expression": "6"
+          },
+          {
+            "condition": "ore & !silk",
+            "expression": "4"
+          },
+          {
+            "condition": "(stone | nether_stone) & !silk",
+            "expression": "1"
+          }
+        ]
+      }
+    ],
+    "farming": [
+      {
+        "variables": {
+          "silk": {
+            "operations": [
+              {
+                "type": "puffish_skills:get_tool_item_stack"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "predicates": {
+                    "minecraft:enchantments": [
+                      {
+                        "enchantments": "minecraft:silk_touch"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "crop": {
+            "operations": [
+              {
+                "type": "puffish_skills:get_mined_block_state"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "block": "#minecraft:crops",
+                  "state": {
+                    "age": "7"
+                  }
+                }
+              }
+            ]
+          },
+          "beet": {
+            "operations": [
+              {
+                "type": "puffish_skills:get_mined_block_state"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "block": "minecraft:beetroots",
+                  "state": {
+                    "age": "3"
+                  }
+                }
+              }
+            ]
+          },
+          "wart": {
+            "operations": [
+              {
+                "type": "puffish_skills:get_mined_block_state"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "block": "minecraft:nether_wart",
+                  "state": {
+                    "age": "3"
+                  }
+                }
+              }
+            ]
+          },
+          "cocoa": {
+            "operations": [
+              {
+                "type": "puffish_skills:get_mined_block_state"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "block": "minecraft:cocoa",
+                  "state": {
+                    "age": "2"
+                  }
+                }
+              }
+            ]
+          },
+          "melon": {
+            "operations": [
+              {
+                "type": "puffish_skills:get_mined_block_state"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "block": "minecraft:melon"
+                }
+              }
+            ]
+          }
+        },
+        "experience": [
+          {
+            "condition": "crop | beet | wart | cocoa",
+            "expression": "3"
+          },
+          {
+            "condition": "melon & !silk",
+            "expression": "2"
+          }
+        ]
+      }
+    ],
+    "engineering": [
+      {
+        "variables": {
+          "log": {
+            "operations": [
+              {
+                "type": "puffish_skills:get_mined_block_state"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "block": "#minecraft:logs"
+                }
+              }
+            ]
+          }
+        },
+        "experience": [
+          {
+            "condition": "log",
+            "expression": "2"
+          }
+        ]
+      }
+    ]
   }
 }

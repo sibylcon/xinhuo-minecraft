@@ -35,7 +35,7 @@ var LDCollections = (() => {
     if (c.kind === 'mined') {
       c.targets.forEach(t => {
         var b = Reg.BLOCK.get(RL.parse(t));
-        if (b) n += Number(p.getStats().getBlocksMined(b));
+        if (b) n += Math.max(0, Number(p.getStats().getBlocksMined(b)) - Number(pile(p, 'liandong_col_placed').getInt(t)));
       });
     } else if (c.kind === 'killed') {
       c.targets.forEach(t => {
@@ -190,7 +190,12 @@ var LDCollections = (() => {
   BlockEvents.broken(e => {
     var p = e.player;
     if (!p || !p.isPlayer() || !e.block) return;
-    var id = String(e.block.id), h = harvestByBlock[id];
+    var id = String(e.block.id), h = harvestByBlock[id], placed = LDSkills.wasPlaced(e);
+    LDSkills.forgetPlaced(e);
+    if (placed) {
+      if (minedByBlock[id]) bump(p, 'liandong_col_placed', id, 1);
+      return;
+    }
     if (h) {
       var st = e.block.blockState, prop = st.getBlock().getStateDefinition().getProperty('age');
       var age = prop ? Number(st.getValue(prop)) : -1;

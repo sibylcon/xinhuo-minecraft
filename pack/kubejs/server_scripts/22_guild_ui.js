@@ -91,6 +91,11 @@ var LDGui = (() => {
   }
   function coins(p) { return LDShop.balance(LDShop.snapshot(p)); }
   function setLast(p, ok, msg) { last[String(p.uuid)] = {ok: ok, msg: String(msg)}; }
+  // 只有脚本显式抛出的中文 Error 是玩家提示；运行时/Java 异常完整留日志。
+  function failureMessage(err) {
+    if (err && String(err.name) === 'Error' && /[\u4e00-\u9fff]/.test(String(err.message))) return String(err.message);
+    return '这次操作没完成，请稍后再试';
+  }
   function clear(gui) {
     for (var y = 0; y < 6; y++) for (var x = 0; x < 9; x++) {
       var border = x === 0 || x === 8 || y === 0 || y === 5;
@@ -119,13 +124,14 @@ var LDGui = (() => {
   }
   function go(gui, st, p, page) {
     console.info('[ldtel] menu ' + nameOf(p) + ' ' + page);
+    if (st.page !== page) delete last[String(p.uuid)];
     st.page = page; render(gui, st, p);
     safe('刷新', function () { gui.sync(); });
   }
   function act(gui, st, p, fn) {
     var ok = true, msg;
     try { msg = String(fn()); }
-    catch (err) { ok = false; msg = String(err && err.message ? err.message : err); console.warn('[菜单] 操作失败 ' + msg); }
+    catch (err) { ok = false; msg = failureMessage(err); console.warn('[菜单] 操作失败 ' + err); }
     setLast(p, ok, msg); go(gui, st, p, st.page);
     safe('结果提示', function () { p.setStatusMessage(ok ? green(msg) : red(msg)); });
   }
@@ -138,8 +144,8 @@ var LDGui = (() => {
   function quotaItem(gui, p, x, y) {
     var r = rec(p);
     put(gui, x, y, Item.of('minecraft:paper'), gold('今日额度'), [
-      gray('已交：' + r.orders + ' / ' + LDShop.cfg.daily_orders + ' 单'),
-      gray('收入：' + r.earned + ' / ' + LDShop.cfg.daily_copper + ' 铜'),
+      gray('已交：' + r.orders + ' / ' + LDShop.quota(p).daily_orders + ' 单'),
+      gray('收入：' + r.earned + ' / ' + LDShop.quota(p).daily_copper + ' 铜'),
       gray('主背包硬币：' + coins(p) + ' 铜'), gray('零点刷新（北京时间）'), gray('10 铜 = 1 铁币，10 铁 = 1 金币')
     ]);
   }
@@ -182,7 +188,7 @@ var LDGui = (() => {
   function run(p, key, target) { return ELEVATED[key] ? runElevated(p, command(p, key, target)) : runOwn(p, command(p, key, target)); }
   function commandButton(gui, st, p, x, y, icon, name, key, lines, redraw) {
     put(gui, x, y, Item.of(icon), gold(name), (lines || []).concat([yellow('点击执行')]), function () {
-      if (redraw) act(gui, st, p, function () { run(p, key); return '已执行'; });
+      if (redraw) act(gui, st, p, function () { run(p, key); return key === 'claim' || key === 'unclaim' ? '现在一共认领 ' + claimed(p) + ' 块' : '已执行'; });
       else safe(name, function () { close(p); run(p, key); });
     });
   }
@@ -602,13 +608,13 @@ var LDGui = (() => {
     var r = rec(p), daily = LDShop.todayOrders(p);
     daily.forEach(function (k, i) {
       var o = LDShop.cfg.orders[k], xy = grid(i), used = r.used[k] || 0;
-      var full = r.orders >= LDShop.cfg.daily_orders || r.earned + o.pay > LDShop.cfg.daily_copper || used >= 1;
+      var full = r.orders >= LDShop.quota(p).daily_orders || r.earned + o.pay > LDShop.quota(p).daily_copper || used >= 1;
       put(gui, xy[0], xy[1], Item.of(o.item), gold(o.name), [
         gray('交货：' + o.count + ' × ' + o.item_name), yellow('报酬：' + o.pay + ' 铜（' + LDShop.cfg.skill_names[o.skill] + '）'),
         used >= 1 ? green('已交') : gray('未交'), used >= 1 ? gray('这张委托已完成') : full ? red('今日额度已满') : yellow('点击交货')
       ], full ? null : function () { act(gui, st, p, function () { return LDShop.transact(p.server, p, 'sell', k); }); });
     });
-    if (r.orders >= LDShop.cfg.daily_orders || daily.every(k => (r.used[k] || 0) >= 1))
+    if (r.orders >= LDShop.quota(p).daily_orders || daily.every(k => (r.used[k] || 0) >= 1))
       put(gui, 4, 2, Item.of('minecraft:clock'), gold('今日委托已完成'), [gray('北京时间明天零点换新委托')]);
     quotaItem(gui, p, 4, 3);
   }
@@ -629,7 +635,7 @@ var LDGui = (() => {
     var done = 0, reason = '';
     for (var i = 0; i < n; i++) {
       try { LDShop.transact(server, p, kind, key); done++; }
-      catch (err) { reason = String(err.message || err); break; }
+      catch (err) { reason = failureMessage(err); console.warn('[菜单] 批量购买 ' + err); break; }
     }
     var msg = String(w.buy_result).replace('{done}', done).replace('{total}', n).replace('{cost}', done * g.cost);
     if (reason) msg += String(w.buy_stop).replace('{reason}', reason);
@@ -694,7 +700,7 @@ var LDGui = (() => {
         function () {
           var ok = true, msg;
           try { close(p); msg = String(inHub ? LDHub.fromHub(p) : LDHub.toHub(p)); }
-          catch (err) { ok = false; msg = String(err && err.message ? err.message : err); console.warn('[菜单] 回主城 ' + msg); }
+          catch (err) { ok = false; msg = failureMessage(err); console.warn('[菜单] 回主城 ' + err); }
           setLast(p, ok, msg);
           safe('主城提示', function () { p.setStatusMessage(ok ? green(msg) : red(msg)); });
         });
@@ -708,7 +714,7 @@ var LDGui = (() => {
         mine ? function () {
           var ok = true, msg;
           try { close(p); msg = String(LDHub.plotBack(p)); }
-          catch (err) { ok = false; msg = String(err && err.message ? err.message : err); console.warn('[菜单] 回铺子 ' + msg); }
+          catch (err) { ok = false; msg = failureMessage(err); console.warn('[菜单] 回铺子 ' + err); }
           setLast(p, ok, msg);
           safe('铺子提示', function () { p.setStatusMessage(ok ? green(msg) : red(msg)); });
         } : null);
@@ -744,7 +750,7 @@ var LDGui = (() => {
         [gray(w.has), gray('灵萤 ' + LDHubTreasure.progress(p, w.id).done + '/' + LDHubTreasure.progress(p, w.id).total), here ? green('你在这里') : yellow('点击前往')], here ? null : function () {
           var ok = true, msg;
           try { close(p); msg = String(LDHub.warp(p, w.id)); }
-          catch (err) { ok = false; msg = String(err && err.message ? err.message : err); console.warn('[菜单] 摆渡 ' + msg); }
+          catch (err) { ok = false; msg = failureMessage(err); console.warn('[菜单] 摆渡 ' + err); }
           setLast(p, ok, msg);
           safe('摆渡提示', function () { p.setStatusMessage(ok ? green(msg) : red(msg)); });
         });
@@ -760,7 +766,7 @@ var LDGui = (() => {
         [gray(s.name + ' · ' + s.isle), yellow('点击去逛')], function () {
           var ok = true, msg;
           try { close(p); msg = String(LDHub.plotVisit(p, s.id)); }
-          catch (err) { ok = false; msg = String(err && err.message ? err.message : err); console.warn('[菜单] 逛铺子 ' + msg); }
+          catch (err) { ok = false; msg = failureMessage(err); console.warn('[菜单] 逛铺子 ' + err); }
           setLast(p, ok, msg);
           safe('逛铺子提示', function () { p.setStatusMessage(ok ? green(msg) : red(msg)); });
         });
@@ -855,8 +861,8 @@ var LDGui = (() => {
   function homeAction(p, fn) {
     try { return fn(); }
     catch (err) {
-      var msg = String(err && err.message ? err.message : err);
-      setLast(p, false, msg); p.tell(red(msg)); console.warn('[菜单] 家管理 ' + msg);
+      var msg = failureMessage(err);
+      setLast(p, false, msg); p.tell(red(msg)); console.warn('[菜单] 家管理 ' + err);
     }
   }
   function homes(gui, st, p) {
@@ -974,8 +980,14 @@ var LDGui = (() => {
       var known = b.count > 0 || b.count === null, level = bossLevels[b.id];
       var hint = b.count === null ? '暂时读不到' : b.count > 0 ? '击败 ' + b.count + ' 次' :
         level !== undefined ? '建议 Lv' + level + ' 起' : '还没打过';
+      var bounty = LDShop.bounties().some(r=>r.id===b.id), state = bounty ? LDShop.bountyState(p,b.id) : '';
+      var lines = [gray(hint)];
+      if(bounty) lines=lines.concat([gold('本周悬赏 · '+state),gray(LDShop.bountyLocation(b.id)),
+        gray('奖励：骸骨印记 ×'+levelCfg.bounty.reward.count),gray('周一零点刷新（北京时间）')]);
+      else if(b.count===0)lines.push(gray('打过一次就显示名字'));
       put(gui, xy[0], xy[1], Item.of(b.count > 0 ? 'minecraft:wither_skeleton_skull' : 'minecraft:skeleton_skull'),
-        b.count > 0 ? Text.green(name) : known ? Text.gray(name) : Text.gray('？？？'), [gray(hint)]);
+        bounty ? Text.gold(name) : b.count > 0 ? Text.green(name) : known ? Text.gray(name) : Text.gray('？？？'), lines,
+        state==='可领取' ? function(){act(gui,st,p,function(){return LDShop.transact(p.server,p,'bounty',b.id);});} : null);
     });
     nav(gui, st, p, 'gates', 7, 5, cfg.gates.length ? Item.of('gateways:gate_pearl[gateways:gateway="' + cfg.gates[0] + '"]') : Item.of('gateways:gate_pearl'),
       '讨伐门', [gray('拿门珍珠对空地右键，打完几波拿装备')]);
@@ -1344,10 +1356,12 @@ var LDGui = (() => {
     return true;
   }
   function open(p, page) {
+    ensureMenu(p);
     // 收藏页打开前同步补一次：钓鱼/繁殖没有方块事件，靠这里补最新进度；此时主背包未被菜单捕获。
     if (page === 'collections' || (page && page.indexOf('col_') === 0)) {
       safe('收藏检查', function () { LDCollections.check(p); });
     }
+    delete last[String(p.uuid)];
     var st = {page: page || 'main'}, holder = {};
     console.info('[ldtel] menu ' + nameOf(p) + ' ' + st.page);
     try {
@@ -1363,15 +1377,36 @@ var LDGui = (() => {
       safe('首屏刷新', function () { holder.gui.sync(); });
     }
   }
-  function isMenu(s) {
+  function isLegacyMenu(s) {
     return s && !s.isEmpty() && String(s.id) === 'minecraft:nether_star' && String(s.getHoverName().getString()) === '联动菜单';
   }
+  function isMenu(s) {
+    return s && !s.isEmpty() && (String(s.id) === 'kubejs:server_menu' || isLegacyMenu(s));
+  }
+  function menuStack(count) {
+    return Item.of('kubejs:server_menu', count || 1).withCustomName(gold('联动菜单')).withLore(cellNotes('menu_item'));
+  }
+  function migrateMenus(p) {
+    var inv = p.getInventory(), has = false;
+    for (var i = 0; i < inv.getContainerSize(); i++) {
+      var s = inv.getItem(i);
+      if (isLegacyMenu(s)) {
+        // 保留整组数量；新版菜单与原版星一样可堆叠，避免拆栈丢失。
+        inv.setStackInSlot(i, menuStack(s.getCount()));
+        has = true;
+      } else if (isMenu(s)) has = true;
+    }
+    return has;
+  }
   function giveMenu(p) {
-    var menu = Item.of('minecraft:nether_star').withCustomName(gold('联动菜单')).withLore(cellNotes('menu_item'));
+    // 发放入口也要幂等，避免重复登录或打开菜单发出多份。
+    if (migrateMenus(p)) return;
+    var menu = menuStack(1);
     if (p.getInventory().getItem(8).isEmpty()) p.getInventory().setStackInSlot(8, menu);
     else p.give(menu);
   }
-  return {open: open, render: render, giveMenu: giveMenu, isMenu: isMenu, commands: commands, commandSource: commandSource, run: run,
+  function ensureMenu(p) { giveMenu(p); }
+  return {open: open, render: render, giveMenu: giveMenu, ensureMenu: ensureMenu, migrateMenus: migrateMenus, isLegacyMenu: isLegacyMenu, isMenu: isMenu, commands: commands, commandSource: commandSource, run: run,
     levelData: levelData, recommendations: recommendations, nextSteps: nextSteps, homeData: homeData, validHomeName: validHomeName,
     prepareHomeSave: prepareHomeSave, saveHome: saveHome};
 })();
@@ -1387,9 +1422,12 @@ ItemEvents.rightClicked(function (e) {
   e.cancel();
 });
 PlayerEvents.loggedIn(function (e) {
-  try {
-    var p = e.player, inv = p.getInventory(), has = false;
-    for (var i = 0; i < inv.getContainerSize(); i++) if (LDGui.isMenu(inv.getItem(i))) { has = true; break; }
-    if (!has) LDGui.giveMenu(p);
-  } catch (err) { console.error('[菜单] 登录发放失败 ' + err); }
+  try { LDGui.ensureMenu(e.player); }
+  catch (err) { console.error('[菜单] 登录发放失败 ' + err); }
+});
+// 只在旧菜单进入背包时迁移；普通物品事件不扫描、不补发。
+PlayerEvents.inventoryChanged(function (e) {
+  if (!LDGui.isLegacyMenu(e.item)) return;
+  try { LDGui.migrateMenus(e.player); }
+  catch (err) { console.error('[菜单] 旧菜单换新失败 ' + err); }
 });

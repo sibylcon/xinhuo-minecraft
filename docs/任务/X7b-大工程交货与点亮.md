@@ -1,5 +1,5 @@
 # X7b 大工程第一段：交货与点亮
-状态：⬜ ｜ 档位：合并 ｜ 推荐：主程 ｜ 依赖：X7a ｜ 要起测试服：是（写源、场景分两个会话）
+状态：⬜ ｜ 档位：合并 ｜ 推荐：主程 ｜ 依赖：X7a ｜ 要起测试服：是
 写入范围：新脚本 `pack/kubejs/server_scripts/33_project.js`；`22_guild_ui.js`（只加大工程页和它的一处入口）；`50_hub.js`（只加点亮时的 NPC 与浮字）；`pack/kubejs/config/liandong_menu.json`、`liandong_hub.json`（只加本卡条目）；`pack/kubejs/assets/` 语言文件；新场景 `tools/scenarios/x7.js`；回归场景 `k3.js`、`h2.js`、`h5.js`、`h8b.js`（只许改夹具）；本卡
 
 ## 目标（玩家 30 分钟内能感到什么）

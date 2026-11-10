@@ -422,29 +422,67 @@ def check_conflicts(problems, report, dump):
 
 
 # ---------- ⑤ 一步套利 ----------
+def buy_costs(eco):
+    """系统商店 + 六岛专卖的主城买入价（铜/个），同一物品取最便宜的来源。"""
+    costs, src = {}, {}
+    for o in eco['system']['buy'].values():
+        p = o['cost'] / o['count']
+        if p < costs.get(o['item'], 1e9):
+            costs[o['item']], src[o['item']] = p, '系统商店'
+    for isle, c in eco.get('island', {}).items():
+        for o in c.get('goods', {}).values():
+            p = o['cost'] / o['count']
+            if p < costs.get(o['item'], 1e9):
+                costs[o['item']], src[o['item']] = p, '岛店 ' + isle
+    return costs, src
+
+
+def order_pays(eco):
+    """委托每件铜收入；同一物品多单取最高。委托经验不在本检查里算。"""
+    pay = {}
+    for o in eco.get('orders', {}).values():
+        p = o['pay'] / o['count']
+        if p > pay.get(o['item'], -1):
+            pay[o['item']] = p
+    return pay
+
+
 def check_arbitrage(problems, report, dump):
-    eco = load_json(CFG / 'liandong_economy.json')['system']
-    buy = {o['item']: o['cost'] / o['count'] for o in eco['buy'].values()}
-    sell = {o['item']: o['pay'] / o['count'] for o in eco['sell'].values()}
+    eco = load_json(CFG / 'liandong_economy.json')
+    buy, buy_src = buy_costs(eco)
+    sell = {o['item']: o['pay'] / o['count'] for o in eco['system']['sell'].values()}
+    order = order_pays(eco)
     ing = dump['ingredients']
     rows = []
-    for r in dump['recipes']:
-        o = r.get('o')
-        if o not in sell or not r['i']:
-            continue
-        cost, ok = 0.0, True
+
+    def material_cost(r):
+        cost = 0.0
         for idx in r['i']:
             opts = [buy[x] for x in ing[int(idx)].split(' ') if x in buy]
             if not opts:
-                ok = False
-                break
+                return None
             cost += min(opts)
-        if ok and cost < sell[o] * r.get('n', 1):
-            rows.append({'配方': r['id'], '产物': o, '成本': round(cost, 3), '卖价': round(sell[o] * r.get('n', 1), 3)})
-            problems.append(('arb:' + r['id'], f'买原料 {cost:.2f} 铜合成 {o} 卖 {sell[o] * r.get("n", 1):.2f} 铜', '系统商店能刷钱'))
+        return cost
+
+    for r in dump['recipes']:
+        o = r.get('o')
+        if not r['i'] or (o not in sell and o not in order):
+            continue
+        cost = material_cost(r)
+        if cost is None:
+            continue
+        n = r.get('n', 1)
+        if o in sell and cost < sell[o] * n:
+            rows.append({'配方': r['id'], '产物': o, '成本': round(cost, 3), '卖价': round(sell[o] * n, 3)})
+            problems.append(('arb:' + r['id'], f'买原料 {cost:.2f} 铜合成 {o} 卖 {sell[o] * n:.2f} 铜', '系统商店/岛店能刷钱'))
+        if o in order and cost < order[o] * n:
+            problems.append(('arb:order:' + r['id'], f'买原料 {cost:.2f} 铜合成 {o} 交委托得 {order[o] * n:.2f} 铜', '买来交委托能赚'))
     for it in set(buy) & set(sell):
         if sell[it] >= buy[it]:
-            problems.append(('arb:direct:' + it, f'{it} 系统买 {buy[it]:.2f} 卖 {sell[it]:.2f}', '直接倒卖'))
+            problems.append(('arb:direct:' + it, f'{it} 买 {buy[it]:.2f}（{buy_src[it]}）卖 {sell[it]:.2f}', '直接倒卖'))
+    for it in set(buy) & set(order):
+        if order[it] > buy[it]:
+            problems.append(('arb:order-direct:' + it, f'{it} 买 {buy[it]:.2f}（{buy_src[it]}）交委托 {order[it]:.2f}', '买来直接交委托'))
     report['套利'] = rows
 
 

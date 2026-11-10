@@ -176,6 +176,23 @@ def excavators():
 
 
 
+def sell_logic():
+    """回收判定只依赖定价/回收代码；只取这几段做指纹，改账房其他功能不使旧裁定失效。找不到任一段即报错，避免改名后静默漏核。"""
+    js = (ROOT / 'pack/kubejs/server_scripts/20_economy.js').read_text()
+    parts = []
+    for name in ('marketView', 'market', 'featured', 'price', 'undoMarket'):
+        m = re.search(r'\n  function ' + name + r'\(.*?(?=\n  (?:function |//|var ))', js, re.S)
+        if not m:
+            raise SystemExit(f'num_output: 20_economy.js 找不到 function {name}，回收指纹无法计算')
+        parts.append(m.group(0))
+    for pat in (r"else if\(kind==='syssell'\).*?(?=\n    \} else )", r"\n      if\(kind==='syssell'\) \{.*?\n      \}"):
+        m = re.search(pat, js, re.S)
+        if not m:
+            raise SystemExit(f'num_output: 20_economy.js 找不到 syssell 分支（{pat}），回收指纹无法计算')
+        parts.append(m.group(0))
+    return '\n'.join(parts).encode()
+
+
 def demands(rounds):
     import overlaycheck as ov
     eco = jload(CFG / 'liandong_economy.json')
@@ -207,7 +224,7 @@ def demands(rounds):
             '推导': f'floor(2×{o["pay"]}×{mult}×{k}-{k})+1 批，每批 {o["count"]} 件',
             '限制': '全服市场共享销量、降价至零拒收；库存是从销量0到拒收的最高价包络，并非每日刷新，跨日销量减半',
             '判定基准指纹': hashlib.sha256(json.dumps({'sell': o, 'k': k, 'featured_mult': mult}, sort_keys=True).encode()
-                + (ROOT / 'pack/kubejs/server_scripts/20_economy.js').read_bytes()).hexdigest(),
+                + sell_logic()).hexdigest(),
             '出处': ['pack/kubejs/config/liandong_economy.json:system.sell.' + key,
                      'pack/kubejs/server_scripts/20_economy.js:price/syssell']})
     for r in by.values():

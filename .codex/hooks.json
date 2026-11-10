@@ -1,0 +1,8 @@
+{
+  "description": "薪火：任务未完成时纠正阶段性停手，仅作用于本项目。",
+  "hooks": {
+    "SessionStart": [{"hooks": [{"type": "command", "command": "python3 /Users/tirn/Documents/minecraft/.codex/hooks/task_continue.py", "timeout": 5}]}],
+    "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "python3 /Users/tirn/Documents/minecraft/.codex/hooks/task_continue.py", "timeout": 5}]}],
+    "Stop": [{"hooks": [{"type": "command", "command": "python3 /Users/tirn/Documents/minecraft/.codex/hooks/task_continue.py", "timeout": 5}]}]
+  }
+}

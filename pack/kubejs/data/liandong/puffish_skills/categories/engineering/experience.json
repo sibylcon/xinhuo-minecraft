@@ -10,27 +10,7 @@
     {
       "type": "puffish_skills:mine_block",
       "data": {
-        "variables": {
-          "log": {
-            "operations": [
-              {
-                "type": "puffish_skills:get_mined_block_state"
-              },
-              {
-                "type": "puffish_skills:test",
-                "data": {
-                  "block": "#minecraft:logs"
-                }
-              }
-            ]
-          }
-        },
-        "experience": [
-          {
-            "condition": "log",
-            "expression": "2"
-          }
-        ]
+        "experience": "0"
       }
     },
     {

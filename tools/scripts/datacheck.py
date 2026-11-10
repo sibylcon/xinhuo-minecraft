@@ -897,7 +897,7 @@ class Check:
         collections = read(self.pack / 'kubejs/config/liandong_collections.json')
         system = econ.get('system') or {}
         sells, buys, orders = system.get('sell') or {}, system.get('buy') or {}, econ.get('orders') or {}
-        daily = econ.get('daily_copper')
+        daily = max([econ.get('daily_copper', 0)] + [t.get('daily_copper', 0) for t in econ.get('quota_tiers', [])])
         cents = lambda value: type(value) is int and value > 0
         if not cents(daily) or not self.market_settings(system):
             self.fail(econ_path, '订单 daily_copper 或市场三项配置无效')
@@ -1426,6 +1426,21 @@ class Check:
     def economy(self):
         path = self.pack / 'kubejs/config/liandong_economy.json'
         econ = read(path)
+        # X5：只允许已有低阶印记奖励，来源下界为名单中的最低首领阶。
+        level = read(self.pack / 'kubejs/config/liandong_level.json')
+        bounty = level.get('bounty', {})
+        bosses = level.get('bosses', [])
+        if bounty.get('count') != 3 or len(bosses) < 3 or not any(b['stage'] <= 1 for b in bosses):
+            self.fail(path, '悬赏须选三只，且名单必须有阶≤1首领')
+        reward = bounty.get('reward', {})
+        self.ref('items', reward.get('item'), path)
+        if reward.get('item') != 'kubejs:mark_bone' or reward.get('count') != 2:
+            self.fail(path, '悬赏只发已有低阶骸骨印记两枚；变更须重新核阶段与套利')
+        for boss in bosses:
+            if not bounty.get('locations', {}).get(boss['id'], bounty.get('locations', {}).get(boss['id'].split(':')[0])):
+                self.fail(path, '悬赏缺寻找提示：' + boss['id'])
+        for key, order in econ.get('orders', {}).items():
+            self.ref('items', order.get('item'), str(path) + '/orders/' + key)
         system = econ.get('system', {})
 
         def positive(value):

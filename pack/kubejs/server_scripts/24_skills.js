@@ -7,7 +7,7 @@ var LDSkills = (() => {
   var Op = Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation');
   var Collections = Java.loadClass('java.util.Collections');
   var FakePlayer = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayer');
-  var cfg = JsonIO.read('kubejs/config/liandong_skills.json');
+  var cfg = JSON.parse(String(JsonIO.readString('kubejs/config/liandong_skills.json')));
   var CATS = ['combat', 'mining', 'farming', 'fishing', 'husbandry', 'engineering', 'arcane'];
   function category(cat) { return API.getCategory(RL.parse('liandong:' + cat)).get(); }
   function experience(cat) { return category(cat).getExperience().get(); }
@@ -99,11 +99,82 @@ var LDSkills = (() => {
     xp.addTotal(p, n);
     return n;
   }
+  // 放置账本持久化且有总上限；挖走即清理，超限淘汰最旧记录，无 tick 扫描。
+  var placedKey = 'liandong_placed_blocks', placedOrder = null;
+  function position(b) { return String(b.level.dimension) + '/' + b.x + '/' + b.y + '/' + b.z; }
+  function age(b) {
+    var st = b.blockState, prop = st.getBlock().getStateDefinition().getProperty('age');
+    return prop ? Number(st.getValue(prop)) : -1;
+  }
+  function markPlaced(e) {
+    var b = e.block, root = e.block.level.server.persistentData.getCompound(placedKey), key = position(b);
+    if (placedOrder === null) { placedOrder = []; root.getAllKeys().forEach(k => placedOrder.push(String(k))); }
+    if (root.contains(key)) placedOrder.splice(placedOrder.indexOf(key), 1);
+    root.putString(key, String(b.id) + '|' + age(b));
+    placedOrder.push(key);
+    while (placedOrder.length > cfg.placed_limit) root.remove(placedOrder.shift());
+    e.block.level.server.persistentData.put(placedKey, root);
+  }
+  function wasPlaced(e) {
+    var root = e.block.level.server.persistentData.getCompound(placedKey), value = String(root.getString(position(e.block)));
+    var parts = value.split('|');
+    // 种下后真实长大的作物照算；原木、矿石不能靠改变朝向洗掉记录。
+    return parts[0] === String(e.block.id) && !(Number(parts[1]) >= 0 && age(e.block) > Number(parts[1]));
+  }
+  function forgetPlaced(e) {
+    var root = e.block.level.server.persistentData.getCompound(placedKey), key = position(e.block);
+    if (!root.contains(key)) return;
+    root.remove(key); e.block.level.server.persistentData.put(placedKey, root);
+    if (placedOrder !== null) { var i = placedOrder.indexOf(key); if (i >= 0) placedOrder.splice(i, 1); }
+  }
+  function silk(p) {
+    var keys = p.mainHandItem.getEnchantments().keySet().iterator();
+    while (keys.hasNext()) if (String(keys.next().getRegisteredName()) === 'minecraft:silk_touch') return true;
+    return false;
+  }
+  // 只解释配置现有的布尔条件；不执行配置中的代码。
+  function condition(text, vars) {
+    var tokens = text.match(/[a-z_]+|[!&|()]/g), i = 0;
+    function atom() {
+      var t = tokens[i++];
+      if (t === '!') return !atom();
+      if (t === '(') { var v = or(); if (tokens[i++] !== ')') throw Error('经验条件括号不配对'); return v; }
+      return !!vars[t];
+    }
+    function and() { var v = atom(); while (tokens[i] === '&') { i++; var r = atom(); v = v && r; } return v; }
+    function or() { var v = and(); while (tokens[i] === '|') { i++; var r = and(); v = v || r; } return v; }
+    return or();
+  }
+  function breakXp(e) {
+    var p = e.player;
+    if (!p || p.isCreative() || p instanceof FakePlayer || wasPlaced(e)) return;
+    Object.keys(cfg.break_sources).forEach(cat => {
+      var amount = 0;
+      cfg.break_sources[cat].forEach(src => {
+        var vars = {};
+        Object.keys(src.variables).forEach(key => {
+          var ops = src.variables[key].operations, test = ops[1].data;
+          if (ops[0].type.split(':')[1] === 'get_tool_item_stack') { vars[key] = silk(p); return; }
+          var id = test.block, matches = id.charAt(0) === '#' ? e.block.hasTag(id.slice(1)) : String(e.block.id) === id;
+          if (test.state) Object.keys(test.state).forEach(prop => {
+            var stateProp = e.block.blockState.getBlock().getStateDefinition().getProperty(prop);
+            matches = matches && !!stateProp && String(e.block.blockState.getValue(stateProp)) === String(test.state[prop]);
+          });
+          vars[key] = matches;
+        });
+        // Pufferfish 原实现为各命中项求和，不能改成首项匹配。
+        src.experience.forEach(row => { if (condition(row.condition, vars)) amount += Number(row.expression); });
+      });
+      if (amount > 0) experience(cat).addTotal(p, amount);
+    });
+  }
   function harvest(e) {
     var p = e.player;
-    if (!p || p.isCreative() || p instanceof FakePlayer) return;
+    if (!p || p.isCreative() || p instanceof FakePlayer || wasPlaced(e)) return;
     var cat = null;
     if (e.block.hasTag('c:ores')) {
+      // 自掉落矿石不参与丰收，重启、活塞与机器放置均不能复制。
+      if (e.block.id === 'minecraft:ancient_debris') return;
       var keys = p.mainHandItem.getEnchantments().keySet().iterator();
       while (keys.hasNext()) if (String(keys.next().getRegisteredName()) === 'minecraft:silk_touch') return;
       cat = 'mining';
@@ -119,8 +190,9 @@ var LDSkills = (() => {
     console.info('[技能] 丰收 ' + cat);
   }
   return {cfg: cfg, CATS: CATS, experience: experience, level: level, info: info, bonus: bonus, fmt: fmt, nextText: nextText,
-    apply: apply, onLevel: onLevel, migrate: migrate, orderXp: orderXp, harvest: harvest, payPending: payPending};
+    apply: apply, onLevel: onLevel, migrate: migrate, orderXp: orderXp, harvest: harvest, payPending: payPending, markPlaced: markPlaced, wasPlaced: wasPlaced, forgetPlaced: forgetPlaced, breakXp: breakXp};
 })();
 PlayerEvents.loggedIn(e => { LDSkills.migrate(e.player); LDSkills.apply(e.player); });
 PlayerEvents.respawned(e => LDSkills.apply(e.player));
-BlockEvents.broken(e => LDSkills.harvest(e));
+BlockEvents.placed(e => LDSkills.markPlaced(e));
+BlockEvents.broken(e => { LDSkills.breakXp(e); LDSkills.harvest(e); });

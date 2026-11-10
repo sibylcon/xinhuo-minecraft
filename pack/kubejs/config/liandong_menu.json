@@ -19,7 +19,7 @@
   ],
   "next_steps": [
     {"id": "stone_bed", "min_level": 0, "max_level": 9, "text": "先凑床、火把和一顿热饭", "page": "homes", "icon": "minecraft:white_bed"},
-    {"id": "start_mining", "min_level": 0, "max_level": 4, "text": "先挖圆石，做石镐和熔炉", "page": "skills", "icon": "minecraft:cobblestone"},
+    {"id": "start_mining", "min_level": 0, "max_level": 4, "text": "看看采矿技能，挖圆石提升采矿", "page": "skills", "icon": "minecraft:cobblestone"},
     {"id": "guide_note", "min_level": 0, "max_level": 9, "lack": "ars_nouveau:worn_notebook", "text": "指南书领笔记，学做法术书", "page": "books", "icon": "ars_nouveau:worn_notebook"},
     {"id": "home_second", "min_level": 3, "max_level": 9, "text": "能存第2个家了，设一个", "page": "homes", "icon": "minecraft:white_bed"},
     {"id": "cobble_sell", "min_level": 0, "max_level": 9, "item": "minecraft:cobblestone", "count": 64, "text": "多余圆石拿去商店换铜币", "page": "shop_sell", "icon": "minecraft:cobblestone"},

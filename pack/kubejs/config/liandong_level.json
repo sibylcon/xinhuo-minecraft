@@ -26,7 +26,16 @@
     "agriculture": "农业",
     "exploration": "探索"
   },
-  "stage_names": ["安身", "水轮", "入火", "深层", "远征", "燎原", "不灭", "薪传"],
+  "stage_names": [
+    "安身",
+    "水轮",
+    "入火",
+    "深层",
+    "远征",
+    "燎原",
+    "不灭",
+    "薪传"
+  ],
   "stages": [
     0,
     10,
@@ -2620,5 +2629,29 @@
       ]
     }
   },
-  "journey": "kubejs/config/liandong_journey.json"
+  "journey": "kubejs/config/liandong_journey.json",
+  "bounty": {
+    "count": 3,
+    "reward": {
+      "item": "kubejs:mark_bone",
+      "count": 2
+    },
+    "locations": {
+      "twilightforest": "暮色森林，跟随魔法地图上的首领地标",
+      "mowziesmobs": "主世界，探索地下与地表的首领居所",
+      "minecraft:elder_guardian": "主世界海洋神殿",
+      "minecraft:wither": "在安全空地用灵魂沙和凋灵骷髅头召唤",
+      "minecraft:warden": "主世界深暗之域，由幽匿尖啸体唤出",
+      "minecraft:ender_dragon": "末地中央岛",
+      "cataclysm": "按 JEI 查询对应灾变探寻之眼，前往首领结构",
+      "irons_spellbooks": "探索主世界的魔法首领结构",
+      "undergarden": "幽暗领域的遗迹",
+      "mowziesmobs:ferrous_wroughtnaut": "主世界地下，铁匠地牢的大厅",
+      "mowziesmobs:frostmaw": "主世界寒冷群系，霜冻巨兽的露天栖地",
+      "mowziesmobs:umvuthi": "主世界热带草原，部落林地",
+      "mowziesmobs:sculptor": "主世界山地，修道院",
+      "irons_spellbooks:dead_king": "主世界地下，墓穴最深处",
+      "irons_spellbooks:fire_boss": "下界，城堡内的首领大厅"
+    }
+  }
 }

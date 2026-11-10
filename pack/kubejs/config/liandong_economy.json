@@ -97,7 +97,7 @@
       "name": "建设石材",
       "item": "minecraft:stone_bricks",
       "count": 64,
-      "pay": 20,
+      "pay": 16,
       "skill": "engineering",
       "item_name": "石砖",
       "min_level": 0
@@ -191,6 +191,42 @@
       "skill": "engineering",
       "item_name": "强化合金",
       "min_level": 30
+    },
+    "bulk_reinforced": {
+      "name": "精英电路备货",
+      "item": "mekanism:elite_control_circuit",
+      "item_name": "精英控制电路",
+      "min_level": 40,
+      "count": 64,
+      "pay": 180,
+      "skill": "engineering"
+    },
+    "bulk_arcane": {
+      "name": "网络中枢备货",
+      "item": "ae2:controller",
+      "item_name": "ME控制器",
+      "min_level": 60,
+      "count": 32,
+      "pay": 200,
+      "skill": "engineering"
+    },
+    "bulk_atomic": {
+      "name": "精英电路大单",
+      "item": "mekanism:elite_control_circuit",
+      "item_name": "精英控制电路",
+      "min_level": 80,
+      "count": 128,
+      "pay": 260,
+      "skill": "engineering"
+    },
+    "bulk_arcane_master": {
+      "name": "网络中枢大单",
+      "item": "ae2:controller",
+      "item_name": "ME控制器",
+      "min_level": 100,
+      "count": 64,
+      "pay": 360,
+      "skill": "engineering"
     }
   },
   "goods": {},
@@ -319,8 +355,8 @@
         "cost": 60
       },
       "waterskin": {
-        "name": "水袋",
-        "item": "cold_sweat:waterskin",
+        "name": "装水的水袋",
+        "item": "cold_sweat:filled_waterskin",
         "count": 1,
         "cost": 20
       },
@@ -710,5 +746,17 @@
         }
       }
     }
-  }
+  },
+  "quota_tiers": [
+    {
+      "min_level": 40,
+      "daily_orders": 6,
+      "daily_copper": 900
+    },
+    {
+      "min_level": 80,
+      "daily_orders": 8,
+      "daily_copper": 1600
+    }
+  ]
 }

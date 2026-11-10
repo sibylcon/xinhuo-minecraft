@@ -46,8 +46,8 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       });
       checks['未击败27只全部隐藏名字且保持灰色骷髅'] = unseen.length === 27 && unseen.every(value =>
         value.id === 'minecraft:skeleton_skull' && value.name === '？？？' && value.color === 0xAAAAAA);
-      checks['未击败27只建议等级逐格与配置一致且仅一行'] = unseen.every(value =>
-        value.expectedLevel !== undefined && value.lore.length === 1 && value.lore[0] === '建议 Lv' + value.expectedLevel + ' 起');
+      checks['未击败27只建议等级逐格与配置一致且说明解锁名字'] = unseen.every(value =>
+        value.expectedLevel !== undefined && value.lore.length === 2 && value.lore[0] === '建议 Lv' + value.expectedLevel + ' 起' && value.lore[1] === '打过一次就显示名字');
       notes['未击败首领'] = unseen;
 
       var first = String(menu.bosses[0]);
@@ -59,7 +59,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         killed.name === translatedName && killed.name !== '？？？' && killed.color === 0x55FF55 &&
         killed.lore.length === 1 && killed.lore[0] === '击败 3 次';
       checks['击败一只不解锁其他首领'] = untouched.id === 'minecraft:skeleton_skull' && untouched.name === '？？？' &&
-        untouched.color === 0xAAAAAA && untouched.lore.length === 1 && untouched.lore[0] === '建议 Lv' + expected[String(menu.bosses[1])] + ' 起';
+        untouched.color === 0xAAAAAA && untouched.lore.length === 2 && untouched.lore[0] === '建议 Lv' + expected[String(menu.bosses[1])] + ' 起' && untouched.lore[1] === '打过一次就显示名字';
       notes['已击败首领'] = killed; notes['相邻未击败首领'] = untouched;
       checks['场景执行完成'] = true;
     } catch (err) { error = String(err); }

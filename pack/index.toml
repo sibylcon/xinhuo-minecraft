@@ -570,7 +570,7 @@ hash = "65ac8a27623c05fa241215b7f95312d0074a3b30f20fab66ad2109cf7f55c010"
 
 [[files]]
 file = "kubejs/config/liandong_economy.json"
-hash = "166cc559ef53c592e4e6faf212ee60d7c5b601881e598dc86889d9bd1e48d596"
+hash = "39c1ce11c94a1df861cbf32276ce8324f24fdbd33a13b8cdf91c65f7e65e7390"
 
 [[files]]
 file = "kubejs/config/liandong_epoch.json"
@@ -606,7 +606,7 @@ hash = "e0c671d711502ed04bbf6bc66ed78de3ab57cab9b3f429f75594f42f86d18259"
 
 [[files]]
 file = "kubejs/config/liandong_level.json"
-hash = "008a8109088802a7a762a7169802ef9241af1d1349b72c16b026333b17ff681a"
+hash = "94b3c4fed5d00b6dafc822a745c8e3199a5ef3b57109388641ad53728220ecdc"
 
 [[files]]
 file = "kubejs/config/liandong_level_migration.json"
@@ -618,7 +618,7 @@ hash = "8e22508ad5f57b4ccf3b550724ba9c3a0b27a5b21228d69214d060ece7c1097f"
 
 [[files]]
 file = "kubejs/config/liandong_menu.json"
-hash = "98cbfc7191485c8213ca3a2066c69091099cbcf825c28d9b73ce92d41b91abe3"
+hash = "f2e3db3ed891030bfcbf82612afa550c0d9f4e25ca0508ed8a22afc82938c064"
 
 [[files]]
 file = "kubejs/config/liandong_museum.json"
@@ -2594,7 +2594,7 @@ hash = "7d06f793ca9b333a32fab4395572cd885487ef10ce8f5a7832f10ac0ad220c09"
 
 [[files]]
 file = "kubejs/server_scripts/20_economy.js"
-hash = "849ba46a6d293efcf356befe71860546a70b777a0c8fa2bb07d5dcac1cc25daf"
+hash = "25ff59f39f479ed82548c4126a72f39605a6b76170715c01561ac9535ffe5256"
 
 [[files]]
 file = "kubejs/server_scripts/21_economy_recipes.js"
@@ -2602,7 +2602,7 @@ hash = "aa5a2b727e60c64964f2c79543a825ed34d61d9528566df74929ed7f7ee146fb"
 
 [[files]]
 file = "kubejs/server_scripts/22_guild_ui.js"
-hash = "a8c7a6f06bc74b904fb7eb1f91840ebea9c82544eb8de2a5eaade1baec385774"
+hash = "92c78f4bdf226671975b951daa18e042e5c2c97f84ee69a9c2fe43799e910dfb"
 
 [[files]]
 file = "kubejs/server_scripts/24_skills.js"

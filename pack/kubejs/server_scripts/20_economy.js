@@ -21,16 +21,39 @@ var LDShop = (() => {
     for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h+=(h<<1)+(h<<4)+(h<<7)+(h<<8)+(h<<24);h|=0;}
     return h>>>0;
   }
+  var levelCfg = JSON.parse(String(JsonIO.readString('kubejs/config/liandong_level.json')));
+  function quota(p) {
+    var q={daily_orders:cfg.daily_orders,daily_copper:cfg.daily_copper}, lv=LDLevel.level(p);
+    (cfg.quota_tiers||[]).forEach(t=>{if(lv>=t.min_level)q=t;});return q;
+  }
+  function bountyWeek(date) { return Math.floor((Number(LocalDate.parse(String(date||day())).toEpochDay())+3)/7); }
+  function bounties(date) {
+    var w=bountyWeek(date), all=levelCfg.bosses.slice(), low=all.filter(b=>b.stage<=1);
+    function pick(rows,n) {return rows[((n%rows.length)+rows.length)%rows.length];}
+    var first=pick(low,w), rest=all.filter(b=>b.id!==first.id);
+    // 新手位逐周轮值，额外两位沿全名单轮值；与玩家无关。
+    return [first,pick(rest,w*2),pick(rest,w*2+1)];
+  }
+  function bountyLocation(id) {return levelCfg.bounty.locations[id]||levelCfg.bounty.locations[id.split(':')[0]];}
+  function bountyState(p,id,date) {
+    var w=bountyWeek(date), r=ledger&&ledger.players[String(p.uuid)];
+    if(r&&r.bounty&&r.bounty.week>=w&&r.bounty.used[id])return '已领取';
+    return p.persistentData.getString('ld_bounty_kill_'+id)===String(w)?'可领取':'击败后领取';
+  }
   function todayOrders(p,date) {
     var lv=LDLevel.level(p), id=String(p.uuid), d=String(date||day());
     var keys=Object.keys(cfg.orders).filter(k=>(cfg.orders[k].min_level||0)<=lv);
     function ranked(seed) {return (a,b)=>{var diff=hash(seed+a)-hash(seed+b);return diff||a.localeCompare(b);};}
     keys.sort(ranked(id+'/'));
-    if(keys.length<=cfg.daily_orders)return keys;
+    var limit=quota(p).daily_orders;
+    if(keys.length<=limit)return keys;
     // 今天必含轮值项、排除明天的轮值项：同等级相邻两天一定换单，其余随机排。
     var epoch=Number(LocalDate.parse(d).toEpochDay()), at=((epoch%keys.length)+keys.length)%keys.length;
     var anchor=keys[at], tomorrow=keys[(at+1)%keys.length];
-    return [anchor].concat(keys.filter(k=>k!==anchor&&k!==tomorrow).sort(ranked(d+'/'+id+'/')).slice(0,cfg.daily_orders-1));
+    var result=[anchor].concat(keys.filter(k=>k!==anchor&&k!==tomorrow).sort(ranked(d+'/'+id+'/')).slice(0,limit-1));
+    var high=keys.filter(k=>cfg.orders[k].min_level>=40);
+    if(high.length&&!result.some(k=>cfg.orders[k].min_level>=40))result[result.length-1]=high[at%high.length];
+    return result;
   }
   // 五个奖励键沿用技能名，方向在等级配置中映射；垂钓共用农耕奖励，仍按委托键去重。
   function commissionId(o) {return 'liandong:commission_'+(o.skill==='fishing'?'farming':o.skill);}
@@ -161,11 +184,18 @@ var LDShop = (() => {
     if(kind==='sell') {
       o=cfg.orders[key];if(!o)throw Error('未知订单');
       if(todayOrders(p,today).indexOf(key)<0)throw Error('这单今天没有');
-      if(next.orders>=cfg.daily_orders||next.earned+o.pay>cfg.daily_copper||(next.used[key]||0)>=1)throw Error('今日委托额度已用完，明日可再来，也可自由发展其他玩法');
+      if(next.orders>=quota(p).daily_orders||next.earned+o.pay>quota(p).daily_copper||(next.used[key]||0)>=1)throw Error('今日委托额度已用完，明日可再来，也可自由发展其他玩法');
       remove(a,o.item,o.count);money(a,o.pay);
       next.orders++;next.earned+=o.pay;next.used[key]=(next.used[key]||0)+1;
       cat=category(o.skill);
       if(!next.trained[o.skill]){reward='practice';next.trained[o.skill]=true;}
+    } else if(kind==='bounty') {
+      var w=bountyWeek(today);
+      if(!bounties(today).some(b=>b.id===key)||bountyState(p,key,today)!=='可领取')throw Error('本周悬赏尚未完成或已领取');
+      if(next.bounty&&next.bounty.week>w)throw Error('服务器时间回拨，暂不能领取');
+      if(!next.bounty||next.bounty.week!==w)next.bounty={week:w,used:{}};
+      next.bounty.used[key]=true;
+      g=levelCfg.bounty.reward;add(a,g.item,g.count);
     } else if(kind==='buy') {
       g=cfg.goods[key];if(!g)throw Error('未知商品');money(a,-g.cost);add(a,g.item,g.count);
     } else if(kind==='sysbuy') {
@@ -218,13 +248,14 @@ var LDShop = (() => {
     var saved=NbtIo.readCompressed(String(server.getWorldPath(LevelResource.PLAYER_DATA_DIR))+'/'+id+'.dat',NbtSize.unlimitedHeap());
     if(String(saved).indexOf(tx)<0)throw Error('玩家存档未确认；已锁定交易，请联系维护者或重连恢复');
     delete ledger.pending[id];persist();
-    console.info('[ldtel] trade '+String(p.getGameProfile().getName())+' '+kind+' '+key+' '+(kind==='syssell'?got:(kind==='sell'?o.pay:-g.cost)));
+    console.info('[ldtel] trade '+String(p.getGameProfile().getName())+' '+kind+' '+key+' '+(kind==='syssell'?got:(kind==='sell'?o.pay:(kind==='bounty'?0:-g.cost))));
+    if(kind==='bounty')return '本周悬赏奖励已领取：骸骨印记 ×'+g.count+'。';
     if(kind==='syssell')return '成交，得 '+got+' 铜。现价 '+price(key,today)+' 铜。';
     if(kind==='sysbuy'||kind==='islebuy')return '购买成功。';
-    return '成交'+(gained>0?'，'+cfg.skill_names[o.skill]+'经验 +'+gained:'')+'。今天 '+next.orders+'/'+cfg.daily_orders+' 单，收入 '+next.earned+'/'+cfg.daily_copper+' 铜。';
+    return '成交'+(gained>0?'，'+cfg.skill_names[o.skill]+'经验 +'+gained:'')+'。今天 '+next.orders+'/'+quota(p).daily_orders+' 单，收入 '+next.earned+'/'+quota(p).daily_copper+' 铜。';
   }
   function textMenu(p) {
-    p.tell('§6【账房】§r 账房只认主背包里的钱和货。10 铜 = 1 铁币，10 铁 = 1 金币；北京时间零点换新，每天 '+cfg.daily_orders+' 张委托、最多 '+cfg.daily_copper+' 铜，每张限交一次。');
+    p.tell('§6【账房】§r 账房只认主背包里的钱和货。10 铜 = 1 铁币，10 铁 = 1 金币；北京时间零点换新，每天 '+quota(p).daily_orders+' 张委托、最多 '+quota(p).daily_copper+' 铜，每张限交一次。');
     todayOrders(p).forEach(k=>{var o=cfg.orders[k];p.tell(Text.of('§a[交货] '+o.name+'：'+o.count+' × '+o.item_name+' → '+o.pay+'铜').clickRunCommand('/guild sell '+k));});
     p.tell(Text.of('§b[我的档案]').clickRunCommand('/guild'));
     p.tell('领地扩容走莱特曼原生命令 /lcclaims buy claim：每区块 2 金币，最多 64 块；/lcclaims info 查询。强加载买不到。/lcterminal 开交易终端，能建店、拍卖。');
@@ -235,7 +266,7 @@ var LDShop = (() => {
     } catch (err) { console.error('[公会] 图形菜单打开失败，回退聊天菜单：'+err); }
     textMenu(p);
   }
-  return {load:load,recover:recover,transact:transact,menu:menu,textMenu:textMenu,today:day,todayOrders:todayOrders,category:category,cfg:cfg,cats:cats,snapshot:snapshot,apply:apply,balance:balance,money:money,price:price,featured:featured,getLedger:()=>ledger,persist:persist};
+  return {quota:quota,bountyWeek:bountyWeek,bounties:bounties,bountyState:bountyState,bountyLocation:bountyLocation,load:load,recover:recover,transact:transact,menu:menu,textMenu:textMenu,today:day,todayOrders:todayOrders,category:category,cfg:cfg,cats:cats,snapshot:snapshot,apply:apply,balance:balance,money:money,price:price,featured:featured,getLedger:()=>ledger,persist:persist};
 })();
 ServerEvents.loaded(e=>{LDShop.load(e.server);console.info('[公会] 账本已加载；订单与六系技能接口就绪');});
 PlayerEvents.loggedIn(e=>{LDShop.recover(e.player);});
@@ -252,4 +283,13 @@ ServerEvents.commandRegistry(e=>{
  root.then(C.literal('skills').executes(c=>{LDGui.open(c.source.getPlayerOrException(),'profile');return 1;}));
  e.register(root);
  e.register(C.literal('menu').executes(c=>{LDShop.menu(c.source.getPlayerOrException());return 1;}));
+});
+
+EntityEvents.death(e=>{
+  var p=e.source?e.source.player:null;
+  if(!p||!p.isPlayer())return;
+  var id=String(e.entity.type);
+  if(!LDShop.bounties().some(b=>b.id===id))return;
+  p.persistentData.putString('ld_bounty_kill_'+id,String(LDShop.bountyWeek()));
+  p.tell('§6本周悬赏已完成，到讨伐官的首领录领取奖励。');
 });
