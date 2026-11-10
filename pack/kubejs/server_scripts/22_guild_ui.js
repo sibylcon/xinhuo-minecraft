@@ -984,7 +984,7 @@ var LDGui = (() => {
       var lines = [gray(hint)];
       if(bounty) lines=lines.concat([gold('本周悬赏 · '+state),gray(LDShop.bountyLocation(b.id)),
         gray('奖励：骸骨印记 ×'+levelCfg.bounty.reward.count),gray('周一零点刷新（北京时间）')]);
-      else if(b.count===0)lines.push(gray('打过一次就显示名字'));
+      else if(b.count===0)lines=lines.concat([gray('地点：'+(LDShop.bountyLocation(b.id)||'未查到')),gray('打过一次就显示名字')]);
       put(gui, xy[0], xy[1], Item.of(b.count > 0 ? 'minecraft:wither_skeleton_skull' : 'minecraft:skeleton_skull'),
         bounty ? Text.gold(name) : b.count > 0 ? Text.green(name) : known ? Text.gray(name) : Text.gray('？？？'), lines,
         state==='可领取' ? function(){act(gui,st,p,function(){return LDShop.transact(p.server,p,'bounty',b.id);});} : null);
@@ -1035,7 +1035,7 @@ var LDGui = (() => {
   function books(gui, st, p) {
     cfg.books.forEach(function (b, i) {
       var xy = grid(i);
-      put(gui, xy[0], xy[1], Item.of(b.icon), gold(b.name), [yellow('点击打开')], function () {
+      put(gui, xy[0], xy[1], Item.of(b.icon), gold(b.name), [yellow(b.give ? '点击领取' : '点击打开')], function () {
         if (b.give) act(gui, st, p, function () {
           for (var j = 0; j < p.getInventory().getContainerSize(); j++) {
             if (String(p.getInventory().getItem(j).id) === b.give) return '背包里已经有了';

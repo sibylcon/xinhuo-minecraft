@@ -1336,8 +1336,9 @@ class Check:
             if not isinstance(text, str) or not text or len(text) > 24:
                 self.fail(path, '下一步文字须为 1–24 字：' + ident)
             page = row.get('page')
-            if not isinstance(page, str) or page not in pages:
-                self.fail(path, '下一步条目必须给出可点页面且页在 PAGES：' + ident)
+            # 无合适页时可只写按键/JEI 操作提示（格子不跳转）；给了页就得真能去、且不自跳（Y20 总监口径）。
+            if page is not None and (not isinstance(page, str) or page not in pages or page == 'next'):
+                self.fail(path, '下一步页须在 PAGES 且不是 next 自身：' + ident)
             priority = row.get('priority')
             if priority is not None and (type(priority) is not int or priority < 0 or priority > 99):
                 self.fail(path, '下一步优先级须为 0–99 的整数：' + ident)
