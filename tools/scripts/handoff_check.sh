@@ -11,7 +11,7 @@ grep -E '^- (更新|执行者|断点|待验收|下一步)：' STATUS.md | cut -c
 if [ -f docs/任务/README.md ]; then
   busy=$(grep -E '^\| *[A-Z][A-Za-z0-9]* *\|.*(🔄|🔍|❌)' docs/任务/README.md | awk -F'|' '{gsub(/ /,"",$2); printf "%s ", $2}')
   echo "[任务板] 进行中/待验收/退回：${busy:-无}"
-  # 写卡规范（AGENTS 0.1-3）：待办卡不写「步骤」、正文（到「断点核实」为止）≤4KB
+  # 写卡规范（docs/设计标准.md 第 4 节）：待办卡不写「步骤」、正文（到「断点核实」为止）硬上限 8KB（目标 4KB 不报，11-10 免得为几百字节返工）
   old=$(python3 -I - <<'PY'
 import re, pathlib
 d = pathlib.Path('docs/任务'); out = []
@@ -22,7 +22,7 @@ for line in (d / 'README.md').read_text().split('\n## 等发布卡复核')[0].sp
     rec = re.search(r'^## 执行记录\n(.*?)(?=^## |\Z)', t, re.M | re.S)
     if rec and rec[1].strip(): continue  # 已开工的卡不中途改写，免丢接续线索
     why = (['有步骤段'] if re.search(r'^## 步骤', t, re.M) else []) + \
-          ([f'正文{len(body.encode())//1024}KB'] if len(body.encode()) > 4096 else [])
+          ([f'正文{len(body.encode())//1024}KB'] if len(body.encode()) > 8192 else [])
     if why: out.append(f"{m[1]}({'、'.join(why)})")
 print(' '.join(out))
 PY
