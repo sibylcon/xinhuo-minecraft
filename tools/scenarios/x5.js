@@ -24,6 +24,7 @@ ServerEvents.commandRegistry(e=>e.register(e.commands.literal('ld-scenario')
    }
    checks['Lv60每天至少一张高阶单']=stable;
    checks['Lv60能抽到所有已解锁高阶单']=Object.keys(LDShop.cfg.orders).filter(k=>LDShop.cfg.orders[k].min_level>=40&&LDShop.cfg.orders[k].min_level<=60).every(k=>seen[k]);
+   checks['Lv60能抽到非工程高阶单']=Object.keys(LDShop.cfg.orders).filter(k=>LDShop.cfg.orders[k].min_level>=40&&LDShop.cfg.orders[k].min_level<=60&&LDShop.cfg.orders[k].skill!=='engineering').every(k=>seen[k]);
    console.info('[x5] 悬赏轮换');var monday=LocalDate.parse(date).minusDays((Number(LocalDate.parse(date).getDayOfWeek().getValue())+6)%7);
    checks['同周统一且至少一只低阶']=true;checks['连续52周跨周更换']=true;
    for(var w=0;w<52;w++){

@@ -147,3 +147,50 @@ BlockEvents.rightClicked('minecraft:smithing_table', e => {
   // cancel靠抛EventExit退出，必须在try/catch外，手续费不足也走到这里。
   e.cancel();
 });
+
+// F29：数据附魔没有“同级不合升”的开关。仅在两个淬炼等级相等时，
+// 让原生铁砧算完修理、改名和普通附魔，再把淬炼限回输入最大值。
+// NativeEvents 随 server_scripts 重载清理；重入标记只包住同步原生计算。
+(() => {
+  var busy = false;
+  var EH = Java.loadClass('net.minecraft.world.item.enchantment.EnchantmentHelper');
+  var Mutable = Java.loadClass('net.minecraft.world.item.enchantment.ItemEnchantments$Mutable');
+  var Menu = Java.loadClass('net.minecraft.world.inventory.AnvilMenu');
+  var Priority = Java.loadClass('net.neoforged.bus.api.EventPriority');
+  NativeEvents.onEvent(Priority.LOWEST, Java.loadClass('net.neoforged.neoforge.event.AnvilUpdateEvent'), e => {
+    if (busy || !e.getPlayer() || e.getPlayer().level.isClientSide()) return;
+    var left = EH.getEnchantmentsForCrafting(e.getLeft());
+    var right = EH.getEnchantmentsForCrafting(e.getRight());
+    var caps = [], same = false;
+    left.entrySet().forEach(entry => {
+      var h = entry.getKey(), id = String(h.getKey().location());
+      if (id !== 'liandong:quench_weapon' && id !== 'liandong:quench_armor') return;
+      var a = entry.getIntValue(), b = right.getLevel(h);
+      caps.push({holder: h, max: Math.max(a, b)});
+      if (a > 0 && a === b) same = true;
+    });
+    if (!same) return;
+    var out = e.getOutput(), cost = e.getCost(), material = e.getMaterialCost();
+    if (out.isEmpty()) {
+      busy = true;
+      try {
+        var menu = new Menu(-1, e.getPlayer().getInventory());
+        menu.getSlot(0).set(e.getLeft().copy());
+        menu.getSlot(1).set(e.getRight().copy());
+        if (e.getName() !== null) menu.setItemName(e.getName());
+        menu.createResult();
+        out = menu.getSlot(2).getItem().copy();
+        cost = menu.getCost();
+        // 只处理附魔合并（非修理材料），原生消耗整个右槽。
+        material = 0;
+      } finally { busy = false; }
+    } else out = out.copy();
+    if (out.isEmpty()) return;
+    var m = new Mutable(EH.getEnchantmentsForCrafting(out));
+    caps.forEach(c => { if (m.getLevel(c.holder) > c.max) m.set(c.holder, c.max); });
+    EH.setEnchantments(out, m.toImmutable());
+    e.setOutput(out);
+    e.setCost(cost);
+    e.setMaterialCost(material);
+  });
+})();

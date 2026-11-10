@@ -47,6 +47,110 @@ def config(name):
             base.setdefault(section, {}).update(values)
     return base
 
+def growth(level, attributes):
+    return [{'属性': a['attr'], '运算': a['op'], '值': (level // a['every']) * a['amount']}
+            for a in attributes]
+
+
+def apply_attribute(base, modifiers):
+    # AttributeInstance: 加值 → 基础倍率相加 → 总倍率逐项相乘。
+    value = base + sum(m['amount'] for m in modifiers if m['operation'] == 'add_value')
+    value *= 1 + sum(m['amount'] for m in modifiers if m['operation'] == 'add_multiplied_base')
+    for m in modifiers:
+        if m['operation'] == 'add_multiplied_total': value *= 1 + m['amount']
+    return value
+
+
+def old_calibration(d, stage, attr, entities):
+    path = ROOT / 'tools/reports/players/oldoldoldyinbi-1108/player.json'
+    player = load(path)
+    inventory = player['Inventory']
+    equipment = [i for i in inventory if i['Slot'] in (0, 1, 100, 101, 102, 103)]
+    rows = []
+    for i in equipment:
+        rows.append({'槽': i['Slot'], '物品': i['id'], '来源阶': stage(i['id']),
+                     '附魔': i.get('components', {}).get('minecraft:enchantments', {}).get('levels', {})})
+    saved = {a['id']: a for a in player['attributes']}
+    def value(name, gear=0):
+        a = saved['minecraft:generic.' + name]
+        return apply_attribute(a['base'], a.get('modifiers', []) +
+                               [{'amount': gear, 'operation': 'add_value'}])
+    armor = [i for i in equipment if i['Slot'] >= 100]
+    armor_value = value('armor', sum(attr(i['id'], 'armor') for i in armor))
+    tough = value('armor_toughness', sum(attr(i['id'], 'armor_toughness') for i in armor))
+    epf = min(20, sum(i.get('components', {}).get('minecraft:enchantments', {}).get('levels', {}).get('minecraft:protection', 0) for i in armor))
+    crit = saved.get('apothic_attributes:crit_chance', {'base': .05})
+    crit_chance = apply_attribute(crit['base'], crit.get('modifiers', []))
+    crit = saved.get('apothic_attributes:crit_damage', {'base': 1.5})
+    crit_damage = apply_attribute(crit['base'], crit.get('modifiers', []))
+    weapon = next(i for i in equipment if i['Slot'] == 0)
+    sharp = weapon['components']['minecraft:enchantments']['levels'].get('minecraft:sharpness', 0)
+    hit = value('attack_damage', attr(weapon['id'], 'attack_damage', 'MAINHAND')) + (.5 * sharp + .5 if sharp else 0)
+    return {'出处': str(path.relative_to(ROOT)), '逐件穿戴与附魔': rows,
+            '攻击属性': value('attack_damage', attr(weapon['id'], 'attack_damage', 'MAINHAND')),
+            '暴击率': crit_chance, '暴击倍率': crit_damage,
+            '附魔后单击': hit, '攻速': value('attack_speed', attr(weapon['id'], 'attack_speed', 'MAINHAND')),
+            '护甲': armor_value, '韧性': tough, '生命': value('max_health'), '保护EPF': epf,
+            '保存属性': player['attributes'],
+            '说明': '按当前物品属性重算，保留历史玩家属性；非历史版本战斗还原。自动暴击未合并期望后再过桶，避免非线性封顶误算；当前秒数为无暴击分支。装备槽0剑作为攻击工具；槽1帕克斯单列；读取真实保存的技能/火候修饰，不拿当前模板覆盖历史存档。'}
+
+def calibrated_fights(player, entities):
+    try:
+        import tomllib
+    except ImportError:
+        from pip._vendor import tomli as tomllib
+    cfg = tomllib.loads((ROOT / 'pack/config/cataclysm-common.toml').read_text())
+    result = []
+    path = ROOT / 'pack/kubejs/data/liandong/gateways/epoch_1.json'
+    gate = load(path)
+    if gate.get('modifiers') or any(w.get('modifiers') or any(e.get('modifiers') for e in w['entities']) for w in gate['waves']):
+        raise ValueError('终极门出现未建模波次加强，须扩展解析，禁止沿用无加强数值')
+    for wave in gate['waves']:
+        for spawn in wave['entities']:
+            ident = spawn['entity']
+            attrs = entities[ident][1]['attributes']
+            hp = attrs['minecraft:generic.max_health']
+            settings = cfg.get('mobs', {}).get(ident.split(':')[1], {})
+            # 导出是旧快照；有已核 jar 基值时从基值套当前配置，禁止沿用旧倍率。
+            base = next((m for m in load(ROOT / 'tools/balance/mobs.json')['boss'] if m['id'] == ident), None)
+            combat = settings.get('combat_config', {})
+            if base:
+                hp = min(1024, base['hp'] * combat.get('health_multiplier', 1))
+            elif combat.get('health_multiplier', 1) != 1:
+                raise ValueError('缺少已核基础生命，不能推导当前倍率：' + ident)
+            cap = settings.get('cap_config', {})
+            armor = attrs.get('minecraft:generic.armor', 0)
+            toughness = attrs.get('minecraft:generic.armor_toughness', 0)
+            incoming = (base['atk'] if base else attrs.get('minecraft:generic.attack_damage'))
+            if incoming is not None: incoming *= combat.get('attack_multiplier', 1)
+            modes = []
+            for bypass in (False, True):
+                bucket, left, tick, next_hit, hits = 0., hp, 0, 0., 0
+                while left > 0 and tick <= 72000:
+                    if tick >= next_hit:
+                        amount = min(player['附魔后单击'], cap.get('damage_cap', math.inf))
+                        if not bypass and 'damage_cap' in cap:
+                            if bucket + amount > cap['damage_cap']:
+                                amount = max(0.1, cap['damage_cap'] - bucket)
+                                bucket = cap['damage_cap']
+                            else:
+                                bucket += amount
+                        left -= reduced(amount, armor, toughness)
+                        hits += 1
+                        next_hit += 20 / player['攻速']
+                    if left <= 0: break
+                    bucket = max(0, bucket - cap.get('dps_cap', 0) / 20)
+                    tick += 1
+                taken = reduced(incoming, player['护甲'], player['韧性']) * (1 - .04 * player['保护EPF']) if incoming else None
+                modes.append({'模式': '同单击破桶敏感性' if bypass else 'old普通剑',
+                              '秒数': tick / 20 if left <= 0 else None, '击数': hits,
+                              '受基础近战': taken, '挨几下死': math.ceil(player['生命'] / taken) if taken else None})
+            result.append({'实体': ident, '当前配置生命推算': hp, '伤害桶配置': cap, '结果': modes,
+                           '波次原文': wave,
+                           '边界': '静态满命中、无阶段无敌/回血/技能；破桶仅同单击对照，不表示11-08存档持有绞肉机。'})
+    return {'门出处': str(path.relative_to(ROOT)), '三首领': result,
+            '波次加强': '当前三波无 modifiers；新增加强时本校准须拒绝出数并扩展解析。'}
+
 def main():
     d = p.Data()
     src = p.Sources(d)
@@ -169,12 +273,16 @@ def main():
     issue('体温强度', '皮革等隔温在入维度前可得，但隔温是速率/阈值机制而非永久免疫；这里只核准备路线，极端温度与战斗续航未测，不改成熟模组曲线。')
     spells = [r for r in numbers['层']['D'] if '法术' in r['字段'] or '符文' in r['字段']]
     issue('法术上界', '法术配置参数不含完整施法等级、耗魔、冷却及命中数，不能可靠排序最强可得法术；保存参数出处，不把空数据当0。近战表不证明法术无碾压，待发布复核。')
+    calibration = old_calibration(d, stage, attr, entities)
+    calibration['终极门推算'] = calibrated_fights(calibration, entities)
+    issue('V2满配口径待定', 'liandong_level.json max_level=null；最高阶段从300级开始且不封顶。100/200/300/500仅敏感性点，不是毕业上限；理论极限还须计原版属性钳位与心火炉渐近值。V2未完成，不以体检通过代替卡片验收。')
     known = load(KNOWN) if KNOWN.exists() else {}
     unknown = [i for i in issues if not known.get(i['键'])]
     report = {'证据': '静；Codex 表格推算，非玩家反馈或实战', '口径': '原版护甲公式；基础主手攻击×攻速满命中；无词条/附魔组合，无受击无敌帧与攻击窗口。秒数是下界，不是通关时长。',
               '阶段求解': 'progression.solve 全渠道 + Sources.milestones，不另立阶段；与 full.json 同源', '阶段装备': stages, '首领': bosses, '代表敌对': enemies,
               '生存': {'食物保守证明': food_proof, '食物门槛': sol['benefits'], '食物': food_rows, '隔温': protections, '维度入口': entrances, '气候规则': climate, '本包覆写': overrides},
-              '法术参数': spells, '问题': [{**i, '已知理由': known.get(i['键'])} for i in issues], '未记录问题': unknown}
+              '法术参数': spells, 'old校准': calibration, 'V2状态': '进行中；仅长期属性与old校准已实现，两档完整身板/全首领门矩阵/反证未完成',
+              '火候长期属性': {lv: {'修饰': growth(lv, d.level['attributes']), '仅火候生命': min(1024, 20 + lv // 10), '仅火候攻击倍率': 1 + lv // 25 * .01, '出处': 'pack/kubejs/config/liandong_level.json /attributes；floor(level/every)，不含装备技能心火炉'} for lv in (100, 200, 300, 500)}, '问题': [{**i, '已知理由': known.get(i['键'])} for i in issues], '未记录问题': unknown}
     OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
     print(f'战力生存体检：首领 {len(bosses)}/{len(d.level["bosses"])}，代表敌对 {len(enemies)}，气候规则 {len(climate)}，入口 {len(entrances)}，食物 {len(foods)}；问题 {len(issues)}，未记录 {len(unknown)}')
     for i in unknown: print(i['键'], i['问题'])

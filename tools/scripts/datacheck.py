@@ -1441,6 +1441,17 @@ class Check:
                 self.fail(path, '悬赏缺寻找提示：' + boss['id'])
         for key, order in econ.get('orders', {}).items():
             self.ref('items', order.get('item'), str(path) + '/orders/' + key)
+        # X5b：五个非工程技能各至少一张 Lv40+ 高阶单，且奥术要有显示名。
+        names = econ.get('skill_names') or {}
+        high_by_skill = {}
+        for key, order in econ.get('orders', {}).items():
+            if (order.get('min_level') or 0) >= 40:
+                high_by_skill.setdefault(order.get('skill'), []).append(key)
+        for skill in ('combat', 'farming', 'fishing', 'husbandry', 'arcane'):
+            if skill not in names:
+                self.fail(path, 'X5b：skill_names 缺技能显示名 ' + skill)
+            if not high_by_skill.get(skill):
+                self.fail(path, 'X5b：技能 ' + skill + ' 没有 min_level ≥ 40 的高阶单')
         system = econ.get('system', {})
 
         def positive(value):

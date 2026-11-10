@@ -55,7 +55,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       p.setItemInHand(Hand.MAIN_HAND, Item.of('minecraft:iron_hoe'));
     };
     try {
-      var sp = world.getSharedSpawnPos(), bx = sp.x + 380, by = 220, bz = sp.z + 380;
+      var sp = world.getSharedSpawnPos(), bx = sp.x + 8, by = 220, bz = sp.z + 8;
 
       run('统计门槛与发奖', function () {
         var p = fresh('LDT11Mining');

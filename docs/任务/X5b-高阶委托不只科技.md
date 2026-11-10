@@ -1,5 +1,5 @@
 # X5b 高阶委托不只科技
-状态：⬜ 11-10 Claude 写卡 ｜ 档位：合并（随 X5 同一维护版复核） ｜ 推荐：数据 ｜ 依赖：X5（同文件，X5 已 ☑，本卡在它之上加单） ｜ 要起测试服：是（只跑回归）
+状态：☑ DeepSeek V4.1 Flash 11-10 22:45 自检通过（合并验收，随 X5 同一维护版复核） ｜ 档位：合并（随 X5 同一维护版复核） ｜ 推荐：数据 ｜ 依赖：X5（同文件，X5 已 ☑，本卡在它之上加单） ｜ 要起测试服：是（只跑回归）
 写入范围：`pack/kubejs/config/liandong_economy.json`（只加 `orders` 里的高阶单）、`tools/scripts/datacheck.py`（只加本卡一条检查）、`tools/scenarios/x5.js`（只许加断言，不放宽原有断言）；本卡
 
 ## 目标
@@ -37,5 +37,35 @@ Lv40 以上不搞工厂的人，打开委托也能抽到配得上他的单：会
 
 ## 断点核实
 ## 执行记录
+- 11-10 22:27 DeepSeek V4.1 Flash：接卡。战斗/奥术/农耕/畜牧/垂钓各加一张 Lv40+ 单（共 5 张），`skill_names` 补「奥术」；datacheck 加一条覆盖检查；x5.js 加一条断言（只加，不改原有）。
+- 新单与依据（数量口径照 X5：一条成熟产线约一小时；产能层宽上界只作来源证明，不当实际速率）：
+
+| 单 | 物品 | 数量 | 报酬 | 技能/等级 | 一小时产能假设 | 持续产出路线 |
+|---|---|---|---|---|---|---|
+| `bulk_stew` 大锅炖菜 | `farmersdelight:beef_stew` | 32 | 140 | farming/40 | 自动炖锅 32 份 | Create 机械臂+炖锅阵列（产能层 `beef_stew` Create 加工 72000/h 宽上界） |
+| `bulk_honey` 蜂场蜜块 | `minecraft:honey_block` | 16 | 100 | husbandry/40 | 4–5 个蜂箱约 64 瓶 → 压实 16 块 | 蜂箱自动采蜜 + 机械臂灌瓶 + Create 压实 |
+| `bulk_puffer` 河豚急单 | `minecraft:pufferfish` | 24 | 96 | fishing/40 | 自动钓鱼机约 24 条 | Create 部署器持鱼竿自动钓（产能层女仆/蜜蜂钓鱼链） |
+| `bulk_gunpowder` 火药备货 | `minecraft:gunpowder` | 128 | 160 | combat/50 | 刷怪塔 128 份 | 苦力怕/恶魂刷怪塔（产能层 Apothic 刷怪笼源） |
+| `bulk_magiccloth` 魔法布大单 | `irons_spellbooks:magic_cloth` | 16 | 120 | arcane/50 | 16 布 | 铁魔法注魔 + 机械臂（产能层 Create 加工源） |
+
+- 选物过程（含放弃的）：
+  - 先用过 `vinery:red_wine`（陈酿，最贴玩家口吻）：产能层没有红酒自动源，报「未建模:vinery:red_wine」。写入范围不含产能层/known，改选已有源的 `beef_stew` 大单（同做饭，炖锅可自动化）。
+  - 先用过 `minecraft:prismarine_shard`：它的一步配方 `create:haunting/lapis_recycling`（青金石→海晶碎片）触发「边界:Create 加工」上界未验证，且套利检查报「买青金石 2 铜交委托 2.5 铜」；换成 `gunpowder`。
+  - 先用过 `ars_nouveau:magebloom_fiber`：岛店魔花 2 铜 → 4 纤维 → 交委托赚，套利报错；换成 `magic_cloth`（一步配方无商店可买材料）。
+  - 5 件都不在系统商店/岛店直购、不在 `pack/kubejs/data/liandong/loot_table/tier/` 分档注入、不是首领料；5 件都已在产能层有自动源（`产出源` 非空），改完产能层「未完成连接 0」。
+- 套利：`overlaycheck.py` 改完报 6 项全已记录、未记录 0（此前新增单一度报 prismarine/magebloom 两条，换物后消失）。
+- 检查与回归：`datacheck.py` **rc=0**（静态 0、叠加未记录 0、阶段跳阶已记录 6/未记录 0、产能 25 条未记录 0、各层未记录 0），日志 `/tmp/dc-x5b2.log`；`scenario.py x5` **14/14**（含新断言「Lv60能抽到非工程高阶单」True，`tools/reports/scenario/x5-1110-2240.json`）；`scenario.py k3` **79/79**（`k3-1110-2241.json`）。
+- 与 X7a 的货单没有撞：本卡用了炖菜、蜂蜜块、河豚、火药、魔法布五样，X7a 定货单时避开即可（X7a 卡还未写货单）。
+
 ## 顺手发现
+- 生活技能物品在 `progression_anchors.json` 里没有锚点（items rules 只覆盖 Mek/ME/飞机/列车等科技里程碑），实际最早阶被箱子/基础配方压到 0，所以「阶 3–4」只能按产线后期判断，阶段体检也不会报跳阶。要按阶写卡，得先给生活技能补锚点（建议 Claude 开卡，不在本卡范围）。
+- 产能层对食物类几乎不建模（`apple_pie`/`honey_bottle` 等都无源），农耕/畜牧高阶单的可选面因此很窄；这次只能选 `beef_stew` 这种已有 Create 产线建模的。
+
 ## 验收记录
+- 11-10 22:45 DeepSeek V4.1 Flash 自检（合并验收档，达「静＋对」级）：
+  1. ★`datacheck.py` **rc=0**，含套利、跳阶与本卡新检查（非工程五技能各一张 ≥40 单；奥术显示名）。✅
+  2. ★`scenario.py x5` **14/14**，新断言「Lv60能抽到非工程高阶单」True。✅
+  3. `scenario.py k3` **79/79** 不退步。✅
+  4. 每张新单的数量依据与持续产出路线见上表。✅
+  5. `git diff --stat` 本卡只 `liandong_economy.json`（orders + skill_names）、`datacheck.py`（X5b 检查）、`x5.js`（一条断言）。✅
+  - 未测：端（委托页新单显示与中文名）、人（Lv40+ 玩家实际抽单体验）；数量仍是产线假设，未实机计时。

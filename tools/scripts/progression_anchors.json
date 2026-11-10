@@ -283,6 +283,21 @@
           "~fluid:mekanism:antimatter"
         ],
         "why": "Mekanism 超临界移相器（SPS）多方块：钋→反物质（代码）"
+      },
+      {
+        "id": "fluxnetworks:flux_dust 基岩压缩",
+        "in": [
+          [
+            "minecraft:redstone"
+          ],
+          [
+            "minecraft:obsidian"
+          ]
+        ],
+        "out": [
+          "fluxnetworks:flux_dust"
+        ],
+        "why": "Flux Networks CreatingFluxRecipe：在基岩上放红石粉、用黑曜石压成通量粉（jar javap 11-10）"
       }
     ]
   },

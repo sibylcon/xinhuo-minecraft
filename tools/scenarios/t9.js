@@ -57,7 +57,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
     };
     try {
       run('淬炼手续费', function () {
-        var p = FP.get(world, new GP(UUID.randomUUID(), 'LDScenarioT9'));
+        var p = LDTest.player(server, 'LDScenarioT9');
         var sp = world.getSharedSpawnPos(), x = sp.x + 220, y = 200, z = sp.z + 220;
         world.getBlock(x, y - 1, z).set('minecraft:stone');
         world.getBlock(x, y, z).set('minecraft:smithing_table');

@@ -227,6 +227,51 @@
       "count": 64,
       "pay": 360,
       "skill": "engineering"
+    },
+    "bulk_stew": {
+      "name": "大锅炖菜",
+      "item": "farmersdelight:beef_stew",
+      "item_name": "牛肉炖菜",
+      "min_level": 40,
+      "count": 32,
+      "pay": 140,
+      "skill": "farming"
+    },
+    "bulk_honey": {
+      "name": "蜂场蜜块",
+      "item": "minecraft:honey_block",
+      "item_name": "蜂蜜块",
+      "min_level": 40,
+      "count": 16,
+      "pay": 100,
+      "skill": "husbandry"
+    },
+    "bulk_puffer": {
+      "name": "河豚急单",
+      "item": "minecraft:pufferfish",
+      "item_name": "河豚",
+      "min_level": 40,
+      "count": 24,
+      "pay": 96,
+      "skill": "fishing"
+    },
+    "bulk_gunpowder": {
+      "name": "火药备货",
+      "item": "minecraft:gunpowder",
+      "item_name": "火药",
+      "min_level": 50,
+      "count": 128,
+      "pay": 160,
+      "skill": "combat"
+    },
+    "bulk_magiccloth": {
+      "name": "魔法布大单",
+      "item": "irons_spellbooks:magic_cloth",
+      "item_name": "魔法布",
+      "min_level": 50,
+      "count": 16,
+      "pay": 120,
+      "skill": "arcane"
     }
   },
   "goods": {},
@@ -236,7 +281,8 @@
     "farming": "农耕",
     "fishing": "垂钓",
     "husbandry": "畜牧",
-    "engineering": "工程"
+    "engineering": "工程",
+    "arcane": "奥术"
   },
   "system": {
     "buy": {
@@ -745,6 +791,18 @@
           "cost": 20
         }
       }
+    }
+  },
+  "project_shop": {
+    "_说明": "X7a 大工程第一段点亮西北岛后开张的工程铺，只在主城这间铺子卖；X7b 读本表接交易。",
+    "island": "nw",
+    "name": "林间工坊",
+    "goods": {
+      "drive": {"name": "ME 驱动器", "item": "ae2:drive", "count": 1, "cost": 1500},
+      "provider": {"name": "ME 样板供应器", "item": "ae2:pattern_provider", "count": 1, "cost": 1200},
+      "shulker": {"name": "潜影壳", "item": "minecraft:shulker_shell", "count": 2, "cost": 800},
+      "pickup2": {"name": "高级拾取升级", "item": "sophisticatedbackpacks:advanced_pickup_upgrade", "count": 1, "cost": 600},
+      "template": {"name": "下界合金升级模板", "item": "minecraft:netherite_upgrade_smithing_template", "count": 1, "cost": 2500}
     }
   },
   "quota_tiers": [

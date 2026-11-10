@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "_说明": "X7a 大工程：全服一起往主城一座空岛交大批量货，交满任一条线点亮该岛并开工程铺；进度永不清零。数只在本文件，交货/点亮/界面由 X7b 读这里实现。",
+  "stages": [
+    {
+      "id": "stage_1",
+      "name": "第一段：林间工坊",
+      "island": "nw",
+      "island_name": "西北岛·林间楼阁",
+      "complete": "any_track",
+      "xp": 120,
+      "tracks": [
+        {
+          "id": "tech",
+          "name": "机械线",
+          "icon": "create:brass_ingot",
+          "items": [
+            {
+              "item": "create:brass_ingot",
+              "item_name": "黄铜锭",
+              "count": 512
+            }
+          ]
+        },
+        {
+          "id": "magic",
+          "name": "魔法线",
+          "icon": "ars_nouveau:source_gem",
+          "items": [
+            {
+              "item": "ars_nouveau:source_gem",
+              "item_name": "魔源宝石",
+              "count": 512
+            }
+          ]
+        },
+        {
+          "id": "farm",
+          "name": "农牧线",
+          "icon": "farmersdelight:rice",
+          "items": [
+            {
+              "item": "farmersdelight:rice",
+              "item_name": "大米",
+              "count": 256
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "later": {
+    "_说明": "第 2 段以后只留结构，不填数；X7b 上线探完第一段再定。"
+  }
+}

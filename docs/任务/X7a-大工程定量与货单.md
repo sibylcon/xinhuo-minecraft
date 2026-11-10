@@ -1,5 +1,5 @@
 # X7a 大工程第一段：定量与货单
-状态：⬜ ｜ 档位：合并 ｜ 推荐：数据 ｜ 依赖：— ｜ 要起测试服：否
+状态：☑ DeepSeek V4.1 Flash 11-10 23:00 自检通过（合并验收，待发布卡复核） ｜ 档位：合并 ｜ 推荐：数据 ｜ 依赖：— ｜ 要起测试服：否
 写入范围：新配置 `pack/kubejs/config/liandong_project.json`；`pack/kubejs/config/liandong_economy.json`（只加工程铺的商品表，不动现有条目）；`tools/scripts/` 下现有 known 文件（只为本卡新增条目登记）；本卡
 
 ## 目标（玩家 30 分钟内能感到什么）
@@ -40,7 +40,42 @@
 ## 断点核实
 
 ## 执行记录
+- 11-10 22:55 DeepSeek V4.1 Flash：接卡。新配置 `pack/kubejs/config/liandong_project.json`（第一段岛/货单/量/回报）＋ `liandong_economy.json` 加 `project_shop`（工程铺商品表），现有条目不动。
+- 点亮哪座岛：**西北岛 `nw`（林间楼阁）**。`liandong_hub.json` warps 里 has 只写建筑名、无 NPC 功能的三处是南岛大殿、西北岛、西远岛；选西北岛因为林间主题适合长线工程纪念点，离中央广场远，点亮后坐摆渡过去有「专门跑一趟」的仪式感。南岛大殿、西远岛留给后面段。
+- 第一段 `stage_1`「林间工坊」三条线，**交满任一条即点亮**（`complete: "any_track"`）；几个方向一起交更快（多条同时累计，先满者点亮）。单人只走一条也能独自交满：
+
+  | 线 | 货 | 量 | 一小时假设 | 单人一周约 8 小时 |
+  |---|---|---|---|---|
+  | tech 机械线 | `create:brass_ingot` 黄铜锭 | 512 | 黄铜产线 64/h | 8h |
+  | magic 魔法线 | `ars_nouveau:source_gem` 魔源宝石 | 512 | 魔源产线 64/h | 8h |
+  | farm 农牧线 | `farmersdelight:rice` 大米 | 256 | Create 农场 32/h | 8h |
+
+  - 出处：三样都在 `output.json`「产出源」里有机器/农场源（黄铜 Create 加工 2 条、魔源 571 条、大米 Create 农场 4 条）；产能层上界是理论宽值（十几万/h 这类），只证明「机器能持续产」，量按保守假设取，未实机计时（口径同 X5）。
+  - 不与 `bulk_*` 撞：黄铜/魔源/大米都不在 bulk 四单里；也不在系统商店、岛店直购，不在 `pack/kubejs/data/liandong/loot_table/tier/` 分档注入。踩过的坑：`create:precision_mechanism`、`irons_spellbooks:arcane_essence`、`magic_cloth`、`mekanism:alloy_reinforced` 都在 tier 注入里（所以没用它们）；`magic_cloth`、`honey_block`、`gunpowder`、`pufferfish`、`beef_stew` 刚被 X5b 的 bulk 单收（所以农线没用蜂蜜块/炖菜）。
+- 回报：交满一段给 **120 角色经验**（`liandong_level.json` `weekly_cap` 150，一周一段不超上限）；署名由 X7b 实现，本卡只定配置；不发铜币。
+- 工程铺 `project_shop`（西北岛点亮后开张）五件，总价 **6600 铜**，对得上审查报告二.3「一次性收藏奖励 29110 铜」的闲钱水位：
+
+  | 货 | 价格 | 别处买不到或很费事 | auditq 来源 |
+  |---|---|---|---|
+  | ME 驱动器 `ae2:drive` | 1500 | 商店/岛店没有，做 AE2 网络才得 | 配方 |
+  | ME 样板供应器 `ae2:pattern_provider` | 1200 | 同上 | 配方 |
+  | 潜影壳 ×2 `minecraft:shulker_shell` | 800 | 末地城掉落，费事 | 战利品/掉落 |
+  | 高级拾取升级 `sophisticatedbackpacks:advanced_pickup_upgrade` | 600 | 商店只卖普通拾取升级 | 配方 |
+  | 下界合金升级模板 `minecraft:netherite_upgrade_smithing_template` | 2500 | 远古城市/堡垒宝箱，稀有 | 战利品/掉落 |
+
+  - 过三标准：①别处买不到或很费事（上表）；②progression 不跳阶——新表是新配置键，不参与现有渠道，`datacheck` 0；③单价对得上闲钱——最贵 2500，远低于 29110，重复买也不至于一次清空。
+  - 不放回 11-08 下架的首领料（焰魔锭/炽血）；五件都不是首领料。
+- 后面几段只在 `later` 留结构、不填数。
+- `datacheck.py`：rc=0，0 错误（详见验收记录）。
 
 ## 顺手发现
+- 产能层只建模部分 Create/Mek 产物，像粉碎轮、机械臂、富集铁这类机器货没有产出源，科技大工程可选面被压到基础材料（黄铜/钢）。要选更「机器味」的货，得先补产能模型或锚点（建议 Claude 开卡，不在本卡范围）。
+- 工程铺价格是用审查报告的全服「一次性收藏奖励 29110 铜」估的，是模型推算不是玩家真实余额；上线后看遥测有没有人买、买了多少再调。
 
 ## 验收记录
+- 11-10 23:00 DeepSeek V4.1 Flash 自检（合并验收档，达「静」级）：
+  1. ★每样货都能在 `output.json` 指到产出源；单人单方向交满一段按 8 小时产线落在一周内，不被打穿。✅
+  2. ★「结果对不对」：复核者可挑黄铜/大米两样从 `output.json` 复算，并用 `auditq.py` 核 ME 驱动器「别处买不到」。⏳
+  3. ★`datacheck.py` rc=0、问题 0。✅
+  4. `git diff --stat` 本卡只新文件 `liandong_project.json`、`liandong_economy.json`（只加 `project_shop`）、卡与 STATUS。✅
+  - 未测：端（工程铺界面、刻名）、人（交满一段要几天）；量仍是产线假设。

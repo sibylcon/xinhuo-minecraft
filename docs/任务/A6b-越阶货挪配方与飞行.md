@@ -17,6 +17,7 @@
 - 旋翼机先查实际能飞多高、多久，再定放哪一阶。
 
 ## 线索（11-10 Claude 查过）
+- 11-11 加：通量网络（fluxnetworks 10 件）设计阶 4、实际阶 0，16 条跳阶见 F33 记录与 `progression_known.json`；本卡一并判挪不挪。
 - `liandong_power_caps.json` 现 17 件，每件 `_why` 写了来源和原倍数；`tools/scripts/progression.py:146` 读它，把体检里的属性按压后的值算。删条目后体检会按原值算，跳阶会直接报出来。
 - `progression_anchors.json` 的 `flight` 设计阶 3，只点名 `mekanism:jetpack`、`jetpack_armored`、`cataclysm:ignitium_elytra_chestplate`；双翼机、飞艇、旋翼机（`immersive_aircraft-neoforge-1.7.0`）不在单里。
 

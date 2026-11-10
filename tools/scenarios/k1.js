@@ -41,9 +41,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         var UUID = Java.loadClass('java.util.UUID');
         var SP = Java.loadClass('net.minecraft.server.level.ServerPlayer');
         var CI = Java.loadClass('net.minecraft.server.level.ClientInformation');
-        var conn = FP.get(level, new GP(UUID.randomUUID(), 'LDK1Connection'));
-        var p = new SP(server, level, new GP(UUID.randomUUID(), 'LDK1Player'), CI.createDefault());
-        p.connection = conn.connection;
+        var p = LDTest.player(server, 'LDK1Player');
         LDK1.player = p;
         var sp = level.getSharedSpawnPos();
         for (var padIndex = 0; padIndex < 4; padIndex++) {
@@ -101,15 +99,18 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
             return out;
           };
           var first = count();
-          checks['开场三件物品'] = first['supplementaries:fire_pit'] === 1 && first['minecraft:white_bed'] === 1 && first['minecraft:paper'] === 1;
+          // F29 总监 11-10：K2 去掉了祁远的信，开场只发火盆和床，背包里不该再有纸。
+          checks['开场火盆和床'] = first['supplementaries:fire_pit'] === 1 && first['minecraft:white_bed'] === 1 && Object.keys(first).length === 2;
           LDStationIntro.deliver(p, server);
           checks['开场不重复发放'] = JSON.stringify(first) === JSON.stringify(count());
           notes['开场物品'] = first;
         });
         run('进度注册', function() {
-          ['root', 'black_pine', 'wroughtnaut', 'waystone', 'quench'].forEach(function(id) {
-            checks['进度/' + id] = server.getAdvancements().get(RL.parse('liandong:tongxing/' + id)) !== null;
+          // F29 总监 11-10：K13 删了 tongxing 旧进度；现行各树的根进度要在，旧根不能回来。
+          ['journey/root_0', 'journey/root_1', 'journey/root_2', 'gates/clear_rot_1', 'epoch/relic_1'].forEach(function(id) {
+            checks['进度/' + id] = server.getAdvancements().get(RL.parse('liandong:' + id)) !== null;
           });
+          checks['旧进度tongxing已删'] = server.getAdvancements().get(RL.parse('liandong:tongxing/root')) === null;
         });
         run('首领血量', function() {
           var expected = JsonIO.read('kubejs/exported/k1-expected.json');

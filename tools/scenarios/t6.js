@@ -54,7 +54,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       var FP = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayerFactory');
       var GP = Java.loadClass('com.mojang.authlib.GameProfile');
       var UUID = Java.loadClass('java.util.UUID');
-      var p = FP.get(level, new GP(UUID.randomUUID(), 'LDScenarioT6'));
+      var p = LDTest.player(server, 'LDScenarioT6');
       var sp = level.getSharedSpawnPos(), x = sp.x + 200, y = 200, z = sp.z + 200;
       level.getBlock(x, y - 1, z).set('minecraft:stone');
       level.getBlock(x, y, z).set('minecraft:smithing_table');
@@ -62,6 +62,8 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       p.getInventory().clearContent();
       p.setItemInHand(Hand.MAIN_HAND, Item.of('minecraft:diamond_sword'));
       p.setItemInHand(Hand.OFF_HAND, Item.of('apotheosis:mysterious_scrap_metal', 2));
+      p.getInventory().setItem(5, Item.of('lightmanscurrency:coin_copper', 10));
+      LDQuench.announce(p, true);
       p.setShiftKeyDown(true);
       var BHR = Java.loadClass('net.minecraft.world.phys.BlockHitResult');
       var Vec3 = Java.loadClass('net.minecraft.world.phys.Vec3');

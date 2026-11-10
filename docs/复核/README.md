@@ -14,6 +14,9 @@
 | 乙-Y0-走查-11-17 | DeepSeek V4.1 Flash | 11-09 | 7 | 3 | [乙-Y0-走查-11-17.md](乙-Y0-走查-11-17.md) |
 | 丙-liandong_hints.json | DeepSeek V4.1 Flash | 11-10 | 26 | 2 | [丙-liandong_hints.json.md](丙-liandong_hints.json.md) |
 | 甲-K29 | DeepSeek V4.1 Flash | 11-10 | 17 | 1 | [甲-K29.md](甲-K29.md) |
+| 甲-F34 | DeepSeek V4.1 Flash | 11-10 | 20 | 2 | [甲-F34.md](甲-F34.md) |
+| 甲-X5 | DeepSeek V4.1 Flash | 11-10 | 23 | 0 | [甲-X5.md](甲-X5.md) |
+| 甲-Y16 | DeepSeek V4.1 Flash | 11-10 | 18 | 0 | [甲-Y16.md](甲-Y16.md) |
 
 ## 需修处理（11-09 Claude 整理）
 - 甲-K23 需修 1、甲-K25 需修 1/2：已在原卡订正；乙-Y0/乙-Y6 的「已过期」：走查表头已加注指向本复核，不逐行改原表。

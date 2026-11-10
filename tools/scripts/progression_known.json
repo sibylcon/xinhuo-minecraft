@@ -5,5 +5,15 @@
   "mekanismgenerators:fission_reactor_port": "同上，裂变堆端口没有燃料组件就没用",
   "mekanismgenerators:fission_reactor_logic_adapter": "同上，裂变堆逻辑适配器没有燃料组件就没用",
   "ae2:drive": "ME 驱动器没有控制器只能接 8 个频道（AE2 无控制器网络上限），控制器已改成要精英电路（阶2，liandong:ae2_controller）；小网络早用不算跳科技",
-  "immersive_aircraft:gyrodyne": "旋翼机靠玩家蹬踏供能、慢、飞不高（Immersive Aircraft 设计就是入门机），其余飞机都要引擎，引擎已改成要烈焰人燃烧室（阶2，liandong:aircraft_engine）"
+  "immersive_aircraft:gyrodyne": "旋翼机靠玩家蹬踏供能、慢、飞不高（Immersive Aircraft 设计就是入门机），其余飞机都要引擎，引擎已改成要烈焰人燃烧室（阶2，liandong:aircraft_engine）",
+  "fluxnetworks:basic_flux_storage": "Flux 网络组件单拿没用：要控制器和能源网络才运转。通量粉只靠红石/黑曜石在基岩上压缩（CreatingFluxRecipe，jar javap 11-10），整串实际阶 0 是模组机制；设计锚点阶 4 是「后期大规模输电」的使用定位，不是获取门槛。要把实际阶压到后期需改模组配方/材料，超 F33 写入范围，卡里已记需总监。",
+  "fluxnetworks:flux_block": "Flux 网络组件单拿没用：要控制器和能源网络才运转。通量粉只靠红石/黑曜石在基岩上压缩（CreatingFluxRecipe，jar javap 11-10），整串实际阶 0 是模组机制；设计锚点阶 4 是「后期大规模输电」的使用定位，不是获取门槛。要把实际阶压到后期需改模组配方/材料，超 F33 写入范围，卡里已记需总监。",
+  "fluxnetworks:flux_configurator": "Flux 网络组件单拿没用：要控制器和能源网络才运转。通量粉只靠红石/黑曜石在基岩上压缩（CreatingFluxRecipe，jar javap 11-10），整串实际阶 0 是模组机制；设计锚点阶 4 是「后期大规模输电」的使用定位，不是获取门槛。要把实际阶压到后期需改模组配方/材料，超 F33 写入范围，卡里已记需总监。",
+  "fluxnetworks:flux_controller": "Flux 网络组件单拿没用：要控制器和能源网络才运转。通量粉只靠红石/黑曜石在基岩上压缩（CreatingFluxRecipe，jar javap 11-10），整串实际阶 0 是模组机制；设计锚点阶 4 是「后期大规模输电」的使用定位，不是获取门槛。要把实际阶压到后期需改模组配方/材料，超 F33 写入范围，卡里已记需总监。",
+  "fluxnetworks:flux_core": "Flux 网络组件单拿没用：要控制器和能源网络才运转。通量粉只靠红石/黑曜石在基岩上压缩（CreatingFluxRecipe，jar javap 11-10），整串实际阶 0 是模组机制；设计锚点阶 4 是「后期大规模输电」的使用定位，不是获取门槛。要把实际阶压到后期需改模组配方/材料，超 F33 写入范围，卡里已记需总监。",
+  "fluxnetworks:flux_dust": "Flux 网络组件单拿没用：要控制器和能源网络才运转。通量粉只靠红石/黑曜石在基岩上压缩（CreatingFluxRecipe，jar javap 11-10），整串实际阶 0 是模组机制；设计锚点阶 4 是「后期大规模输电」的使用定位，不是获取门槛。要把实际阶压到后期需改模组配方/材料，超 F33 写入范围，卡里已记需总监。",
+  "fluxnetworks:flux_plug": "Flux 网络组件单拿没用：要控制器和能源网络才运转。通量粉只靠红石/黑曜石在基岩上压缩（CreatingFluxRecipe，jar javap 11-10），整串实际阶 0 是模组机制；设计锚点阶 4 是「后期大规模输电」的使用定位，不是获取门槛。要把实际阶压到后期需改模组配方/材料，超 F33 写入范围，卡里已记需总监。",
+  "fluxnetworks:flux_point": "Flux 网络组件单拿没用：要控制器和能源网络才运转。通量粉只靠红石/黑曜石在基岩上压缩（CreatingFluxRecipe，jar javap 11-10），整串实际阶 0 是模组机制；设计锚点阶 4 是「后期大规模输电」的使用定位，不是获取门槛。要把实际阶压到后期需改模组配方/材料，超 F33 写入范围，卡里已记需总监。",
+  "fluxnetworks:gargantuan_flux_storage": "Flux 网络组件单拿没用：要控制器和能源网络才运转。通量粉只靠红石/黑曜石在基岩上压缩（CreatingFluxRecipe，jar javap 11-10），整串实际阶 0 是模组机制；设计锚点阶 4 是「后期大规模输电」的使用定位，不是获取门槛。要把实际阶压到后期需改模组配方/材料，超 F33 写入范围，卡里已记需总监。",
+  "fluxnetworks:herculean_flux_storage": "Flux 网络组件单拿没用：要控制器和能源网络才运转。通量粉只靠红石/黑曜石在基岩上压缩（CreatingFluxRecipe，jar javap 11-10），整串实际阶 0 是模组机制；设计锚点阶 4 是「后期大规模输电」的使用定位，不是获取门槛。要把实际阶压到后期需改模组配方/材料，超 F33 写入范围，卡里已记需总监。"
 }

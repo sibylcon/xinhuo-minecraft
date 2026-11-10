@@ -54,7 +54,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         count: Number(inst.getModifiers().stream().filter(v => String(v.id()) === id).count())};
     };
     try {
-      var sp = world.getSharedSpawnPos(), x = sp.x + 320, y = 220, z = sp.z + 320;
+      var sp = world.getSharedSpawnPos(), x = sp.x + 8, y = 220, z = sp.z + 8;
       for (var cx = (x - 16) >> 4; cx <= (x + 16) >> 4; cx++)
         for (var cz = (z - 16) >> 4; cz <= (z + 16) >> 4; cz++) world.setChunkForced(cx, cz, true);
       if (phase === 'setup') {
