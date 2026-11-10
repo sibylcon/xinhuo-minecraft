@@ -1,4 +1,4 @@
-// PHASES: setup,wait:5,moon,wait:8,check,wait:1800,tps
+// PHASES: pad0,pad1,pad2,pad3,setup,wait:5,moon,wait:8,check,wait:1800,tps
 // K1 综合运行时复核，只进隔离测试世界。原生 ServerPlayer 借用假玩家空连接：
 // 神化 killed_by_real_player 明确排除 FakePlayer，直接用 FakePlayer 会把正常掉落误判成失败。
 var LDK1 = {pads: [], entities: []};
@@ -35,25 +35,23 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       return entity;
     };
     try {
-      if (phase === 'setup') {
-        var FP = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayerFactory');
-        var GP = Java.loadClass('com.mojang.authlib.GameProfile');
-        var UUID = Java.loadClass('java.util.UUID');
-        var SP = Java.loadClass('net.minecraft.server.level.ServerPlayer');
-        var CI = Java.loadClass('net.minecraft.server.level.ClientInformation');
+      // 11-11 F29 夹具：60 秒看门狗下，生成远处新区块会把单 tick 拖过 60 秒（setChunkForced 阻塞在
+      // getChunkBlocking，连挂 3 次）。台面改建在出生点旁已生成的区块上空（y=200），pad0..pad3 每阶段一块；
+      // 台面尺寸、间距和全部断言不变，只是坐标从出生点 +160 挪进已生成范围。
+      if (phase.indexOf('pad') === 0 && phase.length === 4) {
+        var padIndex = Number(phase.charAt(3));
+        var sp0 = level.getSharedSpawnPos();
+        var padB = {x: sp0.x + 8 + 32 * padIndex, y: 200, z: sp0.z + 8};
+        LDK1.pads[padIndex] = padB;
+        for (var cx = (padB.x - 8) >> 4; cx <= (padB.x + 8) >> 4; cx++) {
+          for (var cz = (padB.z - 8) >> 4; cz <= (padB.z + 8) >> 4; cz++) level.setChunkForced(cx, cz, true);
+        }
+        for (var dx = -8; dx <= 8; dx++) for (var dz = -8; dz <= 8; dz++) {
+          level.getBlock(padB.x + dx, padB.y - 1, padB.z + dz).set('minecraft:stone');
+        }
+      } else if (phase === 'setup') {
         var p = LDTest.player(server, 'LDK1Player');
         LDK1.player = p;
-        var sp = level.getSharedSpawnPos();
-        for (var padIndex = 0; padIndex < 4; padIndex++) {
-          var pad = {x: sp.x + 160 + 48 * padIndex, y: 200, z: sp.z + 160};
-          LDK1.pads.push(pad);
-          for (var cx = (pad.x - 16) >> 4; cx <= (pad.x + 16) >> 4; cx++) {
-            for (var cz = (pad.z - 16) >> 4; cz <= (pad.z + 16) >> 4; cz++) level.setChunkForced(cx, cz, true);
-          }
-          for (var dx = -8; dx <= 8; dx++) for (var dz = -8; dz <= 8; dz++) {
-            level.getBlock(pad.x + dx, pad.y - 1, pad.z + dz).set('minecraft:stone');
-          }
-        }
         p.setPos(LDK1.pads[0].x + 0.5, 200, LDK1.pads[0].z + 3.5);
         server.runCommandSilent('gamerule doDaylightCycle false');
         server.runCommandSilent('gamerule doWeatherCycle false');
@@ -191,7 +189,10 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         run('首领掉落', function() {
           notes['首领已播完死亡动画'] = LDK1.boss.isRemoved();
           var loot = items(LDK1.pads[1]);
-          checks['首领旧铆钉三枚'] = loot.counts['liandong:old_rivet'] === 3;
+          // 1.0.10「清理旧故事线」（F21）已删掉 liandong:old_rivet，旧断言「首领掉三枚铆钉」已过期；
+          // 按现行源改准：注册表里不该有这个物品，首领掉落里也不该再出现。
+          var ITEMS = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries');
+          checks['旧铆钉已下线'] = !ITEMS.ITEM.containsKey(RL.parse('liandong:old_rivet')) && loot.counts['liandong:old_rivet'] === undefined;
           checks['首领布四份'] = loot.counts['apotheosis:timeworn_fabric'] === 4;
           checks['首领遗物经验两瓶'] = loot.counts['relics:relic_experience_bottle'] === 2;
           checks['首领词缀装备保底'] = loot.affixes >= 1;

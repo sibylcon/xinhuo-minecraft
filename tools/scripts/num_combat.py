@@ -61,6 +61,74 @@ def apply_attribute(base, modifiers):
     return value
 
 
+def hearth_investment(budget, cfg):
+    """单分支投入预算；禁止把各分支各自花同一份火种当可达组合。"""
+    if type(budget) is not int or budget < 0:
+        raise ValueError('火种预算须为非负整数')
+    cap = cfg['cost_cap']
+    if type(cap) is not int or cap <= 0 or cfg['half_levels'] <= 0:
+        raise ValueError('心火炉费用封顶与半衰级数须为正')
+    n, spent = 0, 0
+    while (n + 2) ** 2 < cap and spent + (n + 2) ** 2 <= budget:
+        spent += (n + 2) ** 2
+        n += 1
+    # 进入恒定费用段后一次算完，避免大预算导致循环无上限。
+    if (n + 2) ** 2 >= cap:
+        extra = (budget - spent) // cap
+        n += extra
+        spent += extra * cap
+    return n, spent
+
+
+def stage_growth(d, stage, options):
+    cfg = load(ROOT / 'pack/kubejs/config/liandong_hearth.json')
+    last_level = options['末阶参考等级']
+    if type(last_level) is not int or last_level < d.level['stages'][-1]:
+        raise ValueError('末阶参考等级低于末阶入口')
+    result = []
+    for s, entry in enumerate(d.level['stages']):
+        upper = d.level['stages'][s + 1] - 1 if s + 1 < len(d.level['stages']) else last_level
+        for mode, lv in (('普通', entry), ('满配', upper)):
+            modifiers = growth(lv, d.level['attributes'])
+            def value(ident, base):
+                return apply_attribute(base, [{'operation': m['运算'], 'amount': m['值']}
+                                               for m in modifiers if m['属性'] == ident])
+            enabled = lv >= cfg['min_level'] and stage('kubejs:hearth') <= s
+            if options['满配心火炉'] != '渐近上限':
+                raise ValueError('未知满配心火炉口径')
+            use_cap = enabled and mode == '满配'
+            hearth = {'已开炉': enabled, '分支': {}, '口径': '渐近上限、节点全开' if use_cap else '投入0',
+                      '实际投入合计': None if use_cap else 0}
+            for key, branch in cfg['branches'].items():
+                hearth['分支'][key] = {'主属性': branch['attr'], '运算': branch['op'],
+                    '效果': branch['cap'] if use_cap else 0,
+                    '节点': branch['nodes'] if use_cap else []}
+            extra = [{'operation': b['运算'], 'amount': b['效果'], 'attribute': b['主属性']}
+                     for b in hearth['分支'].values()]
+            extra += [{'operation': n['op'], 'amount': n['amount'], 'attribute': n['attr']}
+                      for b in hearth['分支'].values() for n in b['节点']]
+            def combined(ident, base):
+                return apply_attribute(base,
+                    [{'operation': m['运算'], 'amount': m['值']} for m in modifiers if m['属性'] == ident]
+                    + [m for m in extra if m['attribute'] == ident])
+            result.append({'阶段': s, '档': mode, '参考等级': lv, '等级修饰': modifiers,
+                '仅火候生命': min(1024, value('minecraft:generic.max_health', 20)),
+                '仅火候攻击倍率': value('minecraft:generic.attack_damage', 1), '心火炉': hearth,
+                '火候与心火炉生命': min(1024, combined('minecraft:generic.max_health', 20)),
+                '火候与心火炉攻击倍率': combined('minecraft:generic.attack_damage', 1),
+                '心火炉单列差值': {'攻击基础倍率增量': .2 if use_cap else 0,
+                    '生命基础倍率增量': .15 if use_cap else 0, '节点生命加值': 4 if use_cap else 0},
+                '出处': ['pack/kubejs/config/liandong_level.json /stages /attributes',
+                         'pack/kubejs/config/liandong_hearth.json',
+                         'pack/kubejs/server_scripts/31_hearth.js /cost /effect'],
+                '边界': '普通以阶段入口等级作参考，心火炉投入0；满配按总监决定用上限，含全部节点；此表仅属性层。'})
+    return {'两档等级参考': result,
+            '心火炉理论参考': {k: {'属性': b['attr'], '运算': b['op'], '渐近上限': b['cap']}
+                            for k, b in cfg['branches'].items()},
+            '心火炉来源阶': stage('kubejs:hearth'), '火种来源阶': stage('kubejs:tinder'),
+            '口径': '总监11-11 00:13决定：普通投入0，满配从实际开炉阶起用渐近上限及全部节点；不是有限投入实测。'}
+
+
 def old_calibration(d, stage, attr, entities):
     path = ROOT / 'tools/reports/players/oldoldoldyinbi-1108/player.json'
     player = load(path)
@@ -150,6 +218,191 @@ def calibrated_fights(player, entities):
                            '边界': '静态满命中、无阶段无敌/回血/技能；破桶仅同单击对照，不表示11-08存档持有绞肉机。'})
     return {'门出处': str(path.relative_to(ROOT)), '三首领': result,
             '波次加强': '当前三波无 modifiers；新增加强时本校准须拒绝出数并扩展解析。'}
+
+def endless_wave(gate, number):
+    """Gateways 5.1.0：可见波号=currentWave+1；先补实体再给全体追加修饰。"""
+    from copy import deepcopy
+    if number < 1: raise ValueError('波号必须从1开始')
+    wave = deepcopy(gate['base_wave'])
+    wave['波号'] = number
+    applications = []
+    for spec in gate.get('modifiers', []):
+        mode = spec['application_mode']
+        kind = mode['type']
+        if kind == 'gateways:after_every_n_waves':
+            count = min(number // mode['waves'], mode.get('max', 2147483647))
+        elif kind == 'gateways:only_on_wave':
+            count = int(number == mode['wave'])
+        else:
+            raise ValueError('无尽门应用方式未建模：' + kind)
+        for _ in range(count):
+            wave['entities'].extend(deepcopy(spec.get('entities', [])))
+            wave.setdefault('modifiers', []).extend(deepcopy(spec.get('modifiers', [])))
+            wave['max_wave_time'] += spec.get('max_wave_time', 0)
+            wave['setup_time'] = max(0, wave['setup_time'] + spec.get('setup_time', 0))
+        applications.append({'应用方式': mode, '次数': count})
+    wave['加强应用'] = applications
+    return wave
+
+def reference_matrix(d, stage, attr, entities, stages, reference):
+    """属性、技能、淬炼的可复算分支；缺少随机装备组合时不冒称满配。"""
+    import balance
+    model = balance.Model()
+    skills = load(ROOT / 'pack/kubejs/config/liandong_skills.json')
+    players = []
+    for row in reference['两档等级参考']:
+        s, mode = row['阶段'], row['档']
+        gear = stages[s]
+        mods = [{'attribute': m['属性'], 'amount': m['值'], 'operation': m['运算']}
+                for m in row['等级修饰']]
+        sources = [{'层': '火候', '来源阶': s, '参考等级': row['参考等级'],
+                    '出处': 'pack/kubejs/config/liandong_level.json /attributes'}]
+        for b in row['心火炉']['分支'].values():
+            mods.append({'attribute': b['主属性'], 'amount': b['效果'], 'operation': b['运算']})
+            mods.extend({'attribute': n['attr'], 'amount': n['amount'], 'operation': n['op']}
+                        for n in b['节点'])
+        sources.append({'层': '心火炉', '来源阶': reference['心火炉来源阶'],
+                        '口径': row['心火炉']['口径'], '出处': 'pack/kubejs/config/liandong_hearth.json'})
+        for cat, cfg in skills['cats'].items():
+            path = ROOT / f'pack/kubejs/data/liandong/puffish_skills/categories/{cat}/experience.json'
+            limit = load(path)['level_limit']
+            lv = limit if mode == '满配' else 0
+            for key, count in [('per_level', lv), ('per_five', lv // 5)]:
+                mods.extend({'attribute': m['attr'], 'amount': count * m['amount'], 'operation': m['op']}
+                            for m in cfg[key])
+            sources.append({'层': '技能:' + cat, '来源阶': 0, '等级': lv,
+                '口径': '可重复练习的技能上限分支；不是当阶玩家等级实测' if lv else '零投入参考，未推断普通玩家分布',
+                '出处': ['pack/kubejs/config/liandong_skills.json /cats/' + cat, str(path.relative_to(ROOT))]})
+        def value(name, base):
+            return apply_attribute(base, [m for m in mods if m['attribute'] == 'minecraft:generic.' + name])
+        quench = 0
+        for n, step in enumerate(model.quench['steps'], 1):
+            if stage(step['material']) > s: break
+            if mode == '满配': quench = n
+        factor = 1
+        if quench:
+            for effect in model.weapon_enchant['effects']['minecraft:damage']:
+                effect = effect['effect']
+                if effect['type'] != 'minecraft:multiply':
+                    raise ValueError('矩阵未建模淬炼运算：' + effect['type'])
+                factor *= balance.level_value(effect['factor'], quench)
+        armor_add = 0
+        if quench:
+            for effect in model.armor_enchant['effects']['minecraft:attributes']:
+                if effect['attribute'] != 'minecraft:generic.armor' or effect['operation'] != 'add_value':
+                    raise ValueError('矩阵未建模护甲淬炼运算')
+                armor_add += len(gear['护甲']) * balance.level_value(effect['amount'], quench)
+        sources.append({'层': '淬炼', '等级': quench,
+            '材料逐级来源阶': [{'等级': n, '物品': step['material'], '来源阶': stage(step['material'])}
+                for n, step in enumerate(model.quench['steps'], 1)],
+            '出处': ['pack/kubejs/config/liandong_quench.json',
+                     'pack/kubejs/data/liandong/enchantment/quench_weapon.json',
+                     'pack/kubejs/data/liandong/enchantment/quench_armor.json']})
+        flights = [i for i in d.items if re.search(d.anchors['flight']['ids'], i) and stage(i) <= s]
+        flights += [i for i, aa in d.attrs.items() if stage(i) <= s and any(
+            a['attribute'] == 'apothic_attributes:elytra_flight' and a['amount'] > 0 for a in aa)]
+        players.append({'阶段': s, '档': mode, '参考等级': row['参考等级'],
+            '武器': gear['武器'], '护甲装备': gear['护甲'],
+            '附魔后单击': value('attack_damage', gear['武器']['单击']) * factor,
+            '攻速': gear['武器']['攻速'], '生命': min(1024, value('max_health', 20)),
+            '护甲': min(30, value('armor', gear['总护甲'] + armor_add)),
+            '韧性': min(20, value('armor_toughness', gear['总韧性'])), '保护EPF': 0,
+            '能飞': bool(flights), '飞行来源': [{'物品': i, '来源阶': stage(i)} for i in sorted(set(flights))],
+            '倍率来源': sources, '属性修饰': mods,
+            '边界': '两档为已建模层参考：两档装备均取可达基础最优；普通尚无容易取得证明；满配未含附魔/词缀/宝石/饰品，不能当上限。技能满级不等于玩家实际已练满。'})
+    mobs = {m['id']: m for m in model.mobs['boss']}
+    from functools import lru_cache
+    def fight(player, ident):
+        return cached_fight(player['阶段'], player['档'], ident)
+    @lru_cache(maxsize=None)
+    def cached_fight(s, mode, ident):
+        player = next(pl for pl in players if pl['阶段'] == s and pl['档'] == mode)
+        return calculate_fight(player, ident)
+    def calculate_fight(player, ident, modifiers=()):
+        unsupported = [m for m in modifiers if m.get("type") != "gateways:attribute"]
+        if unsupported:
+            return {"实体": ident, "状态": "未测：随机装备/词缀加强未建模", "未建模加强": unsupported, "全部加强": modifiers}
+        if ident not in entities:
+            return {'实体': ident, '状态': '未测：属性导出缺失'}
+        attrs = entities[ident][1]['attributes']
+        base = mobs.get(ident)
+        hp, attack = attrs['minecraft:generic.max_health'], attrs.get('minecraft:generic.attack_damage')
+        settings = model.configs.get(ident.split(':')[0], {}).get('mobs', {}).get(ident.split(':')[1], {})
+        combat, caps = settings.get('combat_config', {}), settings.get('cap_config', {})
+        if base:
+            hp = min(1024, base['hp'] * combat.get('health_multiplier', 1))
+            attack = base['atk'] * combat.get('attack_multiplier', 1)
+        elif combat.get('health_multiplier', 1) != 1 or combat.get('attack_multiplier', 1) != 1:
+            raise ValueError('配置倍率没有基础属性证据：' + ident)
+        def strengthened(name, base):
+            selected = [dict(operation=m['operation'], amount=m['value']) for m in modifiers
+                        if m['attribute'] == 'minecraft:generic.' + name]
+            # Gateways AttributeModifier.apply 对不存在的属性直接返回。
+            return apply_attribute(base, selected) if base is not None else None
+        hp = min(1024, strengthened('max_health', hp))
+        attack = strengthened('attack_damage', attack)
+        armor = min(30, strengthened('armor', attrs.get('minecraft:generic.armor', 0)))
+        tough = min(20, strengthened('armor_toughness', attrs.get('minecraft:generic.armor_toughness', 0)))
+        unknown_attrs = [m for m in modifiers if m['attribute'] not in {
+            'minecraft:generic.' + a for a in ('max_health', 'attack_damage', 'armor', 'armor_toughness', 'movement_speed')}]
+        if unknown_attrs: raise ValueError('门加强属性未建模：' + str(unknown_attrs))
+        cap, leak = caps.get('damage_cap'), caps.get('dps_cap')
+        if (cap is None) != (leak is None): raise ValueError('伤害桶配置不成对：' + ident)
+        bucket, left, tick, next_hit, hits = 0., hp, 0, 0., 0
+        while left > 0 and tick <= 72000:
+            if tick >= next_hit:
+                amount = player['附魔后单击']
+                if cap is not None:
+                    amount = min(amount, cap)
+                    if bucket + amount > cap:
+                        amount = max(.1, cap - bucket)
+                        bucket = cap
+                    else: bucket += amount
+                left -= reduced(amount, armor, tough)
+                hits += 1
+                next_hit += 20 / player['攻速']
+            if left <= 0: break
+            bucket = max(0, bucket - (leak or 0) / 20)
+            tick += 1
+        taken = reduced(attack, player['护甲'], player['韧性']) * (1 - .04 * player['保护EPF']) if attack else None
+        return {'实体': ident, '生命': hp, '秒数': tick / 20 if left <= 0 else None,
+            '击数': hits, '受基础近战': taken, '挨几下死': math.ceil(player['生命'] / taken) if taken else None,
+            '伤害桶': caps, '门加强': modifiers, '门加强依据': 'GatewaysToEternity 5.1.0 WaveModifier.AttributeModifier.apply：独立永久修饰，缺失属性跳过', '实体属性出处': 'tools/reports/costaudit/x4dump.json /entity_attributes',
+            '基础属性复核': base, '配置出处': 'pack/config/' + ident.split(':')[0] + '-common.toml', '世界等级': 'haven属性基线，其他世界等级未合并',
+            '结论': '超过一小时' if left > 0 else '两击内' if hits <= 2 else '静态参考',
+            '边界': '满命中无暴击；无阶段无敌/回血/技能；技能附加暴击尚未结算，不能推导实际通关。'}
+    boss_rows = [{'阶段': pl['阶段'], '档': pl['档'], '首领阶段': b['stage'], **fight(pl, b['id'])}
+                 for pl in players for b in d.level['bosses']]
+    gates = []
+    for path in sorted((ROOT / 'pack/kubejs/data').glob('*/gateways/*.json')):
+        gate = load(path)
+        endless = gate.get('type') == 'gateways:endless'
+        if not endless and gate.get('modifiers'):
+            gates.append({'门': path.stem, '出处': str(path.relative_to(ROOT)),
+                '状态': '未测：无尽波次/门级加强未建模，拒绝输出无加强秒数', '源配置': gate})
+            continue
+        if not endless and 'waves' not in gate: raise ValueError('未知门结构：' + str(path))
+        selected_waves = [endless_wave(gate, n) for n in (1, 2, 3, 10, 20, 30, 40, 45, 50)] if endless else gate['waves']
+        for pl in players:
+            waves = []
+            for n, wave in enumerate(selected_waves, 1):
+                rows = []
+                for e in wave['entities']:
+                    modifiers = e.get('modifiers', []) + wave.get('modifiers', [])
+                    result = calculate_fight(pl, e['entity'], modifiers) if modifiers else fight(pl, e['entity'])
+                    rows.append(dict(result, 数量=e.get('count', 1), 生成参数=e))
+                waves.append({'波': wave.get('波号', n), '实体': rows, '加强应用': wave.get('加强应用', []),
+                    '波限时tick': wave['max_wave_time'], '准备tick': wave['setup_time']})
+            gates.append({'门': path.stem, '出处': str(path.relative_to(ROOT)), '阶段': pl['阶段'], '档': pl['档'],
+                          '波次': waves, '无尽门': endless, '取样口径': '第1/2/3/10/20/30/40/45/50波，非无尽门总通关时长' if endless else '全部波次', '边界': '逐实体静态输出，不把并行刷怪、波间等待与技能耗时相加伪造通关时长'})
+    counter = {'阶0普通对阶5': [r for r in boss_rows if r['阶段'] == 0 and r['档'] == '普通' and r['首领阶段'] == 5],
+               '阶6满配对娜迦': [r for r in boss_rows if r['阶段'] == 6 and r['档'] == '满配' and r['实体'] == 'twilightforest:naga'],
+               '验收状态': '未通过：身板组合尚未齐全，仅保留当前工具实际输出，不为通过反证调整源数值'}
+    return {'反证参考': counter, '身板参考': players, '全首领矩阵': boss_rows, '全门逐波矩阵': gates,
+            '未建模层': ['神化附魔与附魔工业印书/超额', '词缀组合、宝石插槽与兼容性',
+                '遗物饰品槽位冲突及动态效果', '铁魔法施法等级/耗魔/冷却/命中', '神化世界等级增强',
+                '普通装备容易取得的证据', '暴击逐次分支'],
+            '状态': '部分层参考，未完成V2；不得据此定满配无威胁清单'}
 
 def main():
     d = p.Data()
@@ -275,13 +528,15 @@ def main():
     issue('法术上界', '法术配置参数不含完整施法等级、耗魔、冷却及命中数，不能可靠排序最强可得法术；保存参数出处，不把空数据当0。近战表不证明法术无碾压，待发布复核。')
     calibration = old_calibration(d, stage, attr, entities)
     calibration['终极门推算'] = calibrated_fights(calibration, entities)
-    issue('V2满配口径待定', 'liandong_level.json max_level=null；最高阶段从300级开始且不封顶。100/200/300/500仅敏感性点，不是毕业上限；理论极限还须计原版属性钳位与心火炉渐近值。V2未完成，不以体检通过代替卡片验收。')
     known = load(KNOWN) if KNOWN.exists() else {}
+    reference = stage_growth(d, stage, known['_V2配置'])
+    matrix = reference_matrix(d, stage, attr, entities, stages, reference)
+    issue('V2组合未齐', '技能/淬炼/火候/心火炉/飞行、全首领、有限门属性加强及深层门抽样已算；随机装备/词缀、附魔、宝石、遗物、法术与世界等级组合未齐，不能当完整两档身板。')
     unknown = [i for i in issues if not known.get(i['键'])]
     report = {'证据': '静；Codex 表格推算，非玩家反馈或实战', '口径': '原版护甲公式；基础主手攻击×攻速满命中；无词条/附魔组合，无受击无敌帧与攻击窗口。秒数是下界，不是通关时长。',
               '阶段求解': 'progression.solve 全渠道 + Sources.milestones，不另立阶段；与 full.json 同源', '阶段装备': stages, '首领': bosses, '代表敌对': enemies,
               '生存': {'食物保守证明': food_proof, '食物门槛': sol['benefits'], '食物': food_rows, '隔温': protections, '维度入口': entrances, '气候规则': climate, '本包覆写': overrides},
-              '法术参数': spells, 'old校准': calibration, 'V2状态': '进行中；仅长期属性与old校准已实现，两档完整身板/全首领门矩阵/反证未完成',
+              '法术参数': spells, 'old校准': calibration, 'V2状态': '进行中：心火炉口径已接；来源组合、完整身板及反证待核，禁止按基础矩阵认定满配上限', 'V2等级与心火炉': reference, 'V2分层参考矩阵': matrix,
               '火候长期属性': {lv: {'修饰': growth(lv, d.level['attributes']), '仅火候生命': min(1024, 20 + lv // 10), '仅火候攻击倍率': 1 + lv // 25 * .01, '出处': 'pack/kubejs/config/liandong_level.json /attributes；floor(level/every)，不含装备技能心火炉'} for lv in (100, 200, 300, 500)}, '问题': [{**i, '已知理由': known.get(i['键'])} for i in issues], '未记录问题': unknown}
     OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
     print(f'战力生存体检：首领 {len(bosses)}/{len(d.level["bosses"])}，代表敌对 {len(enemies)}，气候规则 {len(climate)}，入口 {len(entrances)}，食物 {len(foods)}；问题 {len(issues)}，未记录 {len(unknown)}')

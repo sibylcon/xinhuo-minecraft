@@ -1,5 +1,6 @@
 # A6a 附魔总上限
-状态：⬜ 11-10 Claude 写卡 ｜ 档位：合并 ｜ 推荐：数据 ｜ 依赖：V2（上限数字按战力账定）、A8（高阶书架要血月结晶） ｜ 要起测试服：否（能静态就静态）
+> **11-11 作废**：F35 已把附魔封在原版+1（全服统一拉回），附魔总上限不再另做；高阶附魔书改商店卖归 X10b（改造/18 第 2 节）。本卡以下内容只作追溯。
+状态：作废（11-11）· 原 11-10 Claude 写卡 ｜ 档位：合并 ｜ 推荐：数据 ｜ 依赖：V2（上限数字按战力账定）、A8（高阶书架要血月结晶） ｜ 要起测试服：否（能静态就静态）
 写入范围：`pack/config/` 下神化附魔（Apothic Enchanting）与附魔工业（Create Enchantment Industry）的配置文件（新建覆盖）；`pack/kubejs/data/` 下高阶书架配方；`tools/scripts/num_combat_known.json`（只记上限结论）；本卡
 
 ## 目标
@@ -15,6 +16,7 @@
 - 先查本包现状：`pack/config/` 下目前没有神化或附魔工业的配置覆盖（11-10 ls），测试服 `test-server/config/` 里有生成好的默认配置可对照。
 
 ## 线索（11-10 Claude 查过）
+- 11-11：保守上限已拆给 F35 先封（伤害/保护/掉落类＝原版+1，不用 Forced Level Cap，已有装备照常生效）。11-11 晚：本卡排后，等遥测里有人真把附魔玩穿再开（改造/16 第 0 节）。本卡从 F35 的覆盖配置接着改，按 V2 数字放开并分阶，不另建配置。
 - 包里的附魔相关模组：`ApothicEnchanting-1.21.1-1.6.4.jar`、`create-enchantment-industry-2.5.4b.jar`（`test-server/mods/`）。附魔工业有分别针对神化和神化附魔的配置文件（`test-server/config/create_enchantment_industry-apothic_enchanting-server.toml` 等）。
 - V2 卡约束里点名必须计入「神化附魔等级上限、附魔工业的印书和超额附魔」，上限数字要等 V2 的输出。
 

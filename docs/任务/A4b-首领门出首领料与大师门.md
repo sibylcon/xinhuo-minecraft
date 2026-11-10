@@ -1,5 +1,6 @@
 # A4b 首领门出首领料，终极门改大师门
-状态：⬜ 11-10 Claude 写卡 ｜ 档位：合并 ｜ 推荐：数据 ｜ 依赖：A3（讨伐场）、A2（门页按首杀列门） ｜ 要起测试服：是
+> **11-11 作废：并入 [A4a 门和首领的奖励](A4a-门和首领的奖励.md)**（首领门出首领料、大师门 I–III 都搬过去了，改造/18 第 6 节）。本卡以下内容只作追溯。
+状态：作废（11-11）· 原 11-10 Claude 写卡 ｜ 档位：合并 ｜ 推荐：数据 ｜ 依赖：A3（讨伐场）、A2（门页按首杀列门） ｜ 要起测试服：是
 写入范围：`pack/kubejs/data/liandong/gateways/boss_*.json`、`epoch_1.json`（改作大师门 I）及新建大师门 II、III；`pack/kubejs/data/liandong/recipe/gateways/` 下对应配方；`pack/kubejs/data/liandong/advancement/gates/` 对应进度；`pack/kubejs/config/liandong_level.json` 的 `gates` 键和 A2 留的阶 6→7 门槛位；语言文件里门名；`tools/scenarios/a4b.js`；本卡
 
 ## 目标
