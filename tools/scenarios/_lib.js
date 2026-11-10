@@ -5,6 +5,8 @@
 //   LDTest.online(server)         原版 GameTest 工厂的完整内存连接玩家（名字固定 test-mock-player，已在玩家列表）：
 //                                 原生死亡/重生。execute as 它开模组界面不生效（lib-1029-1003），界面类按钮只核命令解析。
 //                                 isCreative() 恒为 true，setGameMode 改不了；被测逻辑有创造放行时要先关放行（G1 验收）。
+//   LDTest.online(server, {stayInWorld: true})  同上，但不走首登进主城（50_hub 在登录 1 tick 后把新玩家送进 liandong:hub，
+//                                 要在主世界开门、打怪的场景必须用这个，否则人被拉走、门判附近无人停第 0 波，F32 复查）。
 //   LDTest.cleanup(server)        finally 里调用：移出玩家列表、释放通道、注销监听。
 var LDTest = (() => {
   var FP = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayerFactory');
@@ -23,7 +25,7 @@ var LDTest = (() => {
     return p;
   }
 
-  function online(server) {
+  function online(server, opts) {
     var world = server.overworld();
     var TF = Java.loadClass('net.minecraft.gametest.framework.TestFunction');
     var GI = Java.loadClass('net.minecraft.gametest.framework.GameTestInfo');
@@ -43,9 +45,18 @@ var LDTest = (() => {
         Network.configureMockConnection(t.connection.getConnection());
     }});
     bus.addListener(Priority.HIGHEST, SyncEvent, sync);
+    // stayInWorld：在 KubeJS loggedIn（50_hub.onLogin）之前打上主城已到过标记，键名与 50_hub.js 的 MARK 一致。
+    var stay = null;
+    if (opts && opts.stayInWorld) {
+      stay = new Consumer({accept: function(ev) {
+        var t = ev.getEntity();
+        if (t && String(t.getGameProfile().getName()) === 'test-mock-player') t.persistentData.putBoolean('ld_hub_seen', true);
+      }});
+      bus.addListener(Priority.HIGHEST, Java.loadClass('net.neoforged.neoforge.event.entity.player.PlayerEvent$PlayerLoggedInEvent'), stay);
+    }
     var p;
     try { p = new GH(new GI(fn, Rotation.NONE, world, Retry.noRetries())).makeMockServerPlayerInLevel(); }
-    finally { bus.unregister(sync); }
+    finally { bus.unregister(sync); if (stay) bus.unregister(stay); }
     onlines.push(p);
     channels.push(p.connection.getConnection().channel());
     return p;

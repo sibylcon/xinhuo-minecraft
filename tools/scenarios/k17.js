@@ -59,7 +59,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           for (var cz = (pad.z - 32) >> 4; cz <= (pad.z + 32) >> 4; cz++) world.setChunkForced(cx, cz, true);
         for (var x = pad.x - 24; x <= pad.x + 24; x++)
           for (var z = pad.z - 24; z <= pad.z + 24; z++) world.setBlock(new BP(x, pad.y, z), Blocks.STONE.defaultBlockState(), 2);
-        var p = LDTest.online(server);
+        var p = LDTest.online(server, {stayInWorld: true});
         K17.online = p;
         p.teleportTo(pad.x + 0.5, pad.y + 1, pad.z + 12.5);
         // 遗物：放进真实 Curios 槽位，让 Curios 自己算属性

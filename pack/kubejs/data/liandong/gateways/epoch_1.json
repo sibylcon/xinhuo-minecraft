@@ -10,7 +10,10 @@
         {
           "type": "gateways:standard",
           "entity": "cataclysm:ancient_remnant",
-          "count": 1
+          "count": 1,
+          "nbt": {
+            "has_necklace": true
+          }
         }
       ]
     },

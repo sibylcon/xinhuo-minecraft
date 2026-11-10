@@ -582,11 +582,11 @@ hash = "bb5fb60fd4ef1e865145fbba3e504c980fd4502b4be0288ccbe300be309f2df7"
 
 [[files]]
 file = "kubejs/config/liandong_hints.json"
-hash = "35d5350e9755634d335e43c826fb5d8ac3da62d77ee3c0b229f7fe86c88aed13"
+hash = "563e0148e58af103492f7e1fdc94139e615a3ba4faa5ef59c1e7ae00ece8a3b0"
 
 [[files]]
 file = "kubejs/config/liandong_hub.json"
-hash = "665311fbcd5bc25037bcb9930f322dcc76ad4fe07a88f1b0147ecd4eec1fb576"
+hash = "a48873d34f03ab65a76ae29f64556dd24422dc061fa63ae194d9111d262085b6"
 
 [[files]]
 file = "kubejs/config/liandong_hub_plot_mask.json"
@@ -618,7 +618,7 @@ hash = "8e22508ad5f57b4ccf3b550724ba9c3a0b27a5b21228d69214d060ece7c1097f"
 
 [[files]]
 file = "kubejs/config/liandong_menu.json"
-hash = "d1628ec72fc4a54b1541a9cb78e326708d1b6d0d36c2f39c90de68b1786369ca"
+hash = "98cbfc7191485c8213ca3a2066c69091099cbcf825c28d9b73ce92d41b91abe3"
 
 [[files]]
 file = "kubejs/config/liandong_museum.json"
@@ -651,6 +651,10 @@ hash = "21512145af7e871a9491fb9e1989c85a6048af7858e6db7555a41e71b218bc91"
 [[files]]
 file = "kubejs/config/liandong_stalker.json"
 hash = "cab1afa75fce1d39d37527e030720e09524ac139337651f2f7f9510b82d3444e"
+
+[[files]]
+file = "kubejs/config/liandong_y14_text.json"
+hash = "9755270c0887837f210e6698c9182764931ed7f2ef2f1d4eab7a81de246ce3ff"
 
 [[files]]
 file = "kubejs/data/apotheosis/tier_augments/ascent/armor.json"
@@ -1918,7 +1922,7 @@ hash = "928852c41ca87219d55e4ae9cdb879fa5bfd9481dcbb73d8167473c2c3d14571"
 
 [[files]]
 file = "kubejs/data/liandong/gateways/boss_harbinger.json"
-hash = "1bf29d13b7abf74dc2fd39b9b92f844fae4da649f58927dc0d780b6eaa0eea70"
+hash = "2c38c307befccc8b8f575a6d5368aeff03d2cdc999179a04c95009a40e8fa379"
 
 [[files]]
 file = "kubejs/data/liandong/gateways/boss_ignis.json"
@@ -1934,7 +1938,7 @@ hash = "564bc7fb09a618e19bae8031a13d73b8d1d06ff8c7c3f4bc95494dc858f45b1d"
 
 [[files]]
 file = "kubejs/data/liandong/gateways/boss_remnant.json"
-hash = "be8adf671de5eacf4dca1fe269b03a9606d7a30dfc7a117c400d7ca64e2e77f4"
+hash = "f26fd8513d348b7c06ccfd1f4785d2720a1312663f22ff0c9e9e9de0569fd29c"
 
 [[files]]
 file = "kubejs/data/liandong/gateways/deep.json"
@@ -1942,7 +1946,7 @@ hash = "66b2253b594ccb3df35f45097cca65f45530b61b843dd3121f53538b22b599ff"
 
 [[files]]
 file = "kubejs/data/liandong/gateways/epoch_1.json"
-hash = "b0fa851f1c860492d3be29b2bc4a165db3d8fc3d7d3a63684989adbe7ae504e7"
+hash = "ec2a38e1a75a1d844632354d875e025b2fd8f6dc0a5a89396a02102a94b9bff9"
 
 [[files]]
 file = "kubejs/data/liandong/gateways/rot_1.json"
@@ -2598,11 +2602,11 @@ hash = "aa5a2b727e60c64964f2c79543a825ed34d61d9528566df74929ed7f7ee146fb"
 
 [[files]]
 file = "kubejs/server_scripts/22_guild_ui.js"
-hash = "2647ee890b2cc444c928a118ece05fd0e45be84a19539b502d321efd1561bd4d"
+hash = "a8c7a6f06bc74b904fb7eb1f91840ebea9c82544eb8de2a5eaade1baec385774"
 
 [[files]]
 file = "kubejs/server_scripts/24_skills.js"
-hash = "3f69060fb4ad391bfafa5b033c0eb6a681f2b7f4a19cc87ba8e1819dd12165d3"
+hash = "b0ef3ab7e2d97e7a6b7aa953d507d0979f952164ed730bd2952d4b02bbdca152"
 
 [[files]]
 file = "kubejs/server_scripts/25_skill_feedback.js"
@@ -2610,7 +2614,7 @@ hash = "2ef36a95def391ff249d15bcf629c8a9ce5e4c1f59a49ad7b84a2620367ff748"
 
 [[files]]
 file = "kubejs/server_scripts/26_collections.js"
-hash = "1d61a9935a7c95d4a038377a8492581869f409bbbfb7de5b88d2bd6d7dc2e76f"
+hash = "0a695c7882fefb5058da4c8bd927d8dc03bb28d42ea9a6673fa869f0640c9285"
 
 [[files]]
 file = "kubejs/server_scripts/27_level.js"
@@ -2654,7 +2658,7 @@ hash = "70a420eb41bb8ba7cdc9e1fd834ff2158fe030b7f70d1d887d4e8c83baba963c"
 
 [[files]]
 file = "kubejs/server_scripts/45_quench.js"
-hash = "744bc0529f370098729985dc58b01385f8dbdb79e7eb1e32facab54f9d44e42a"
+hash = "052d7a8348491aecf9f619af3bbf57a9e3ce88679ad5640a9a6f70e359e41aa5"
 
 [[files]]
 file = "kubejs/server_scripts/46_stalker.js"
@@ -2662,7 +2666,7 @@ hash = "b51dc073f5cd8f1803f529dfbbf0c18f97b52b430f4b26c6f792e88b04012793"
 
 [[files]]
 file = "kubejs/server_scripts/50_hub.js"
-hash = "f7710cd7f8f21e391cb5dae0179016f5be217228fb0b7f4af1879954a9936a80"
+hash = "2e742be123cd76e2d6936dfda838e33be1dbc1af3aa1c92cb9b8228c7b35d8b1"
 
 [[files]]
 file = "kubejs/server_scripts/51_hub_treasure.js"
