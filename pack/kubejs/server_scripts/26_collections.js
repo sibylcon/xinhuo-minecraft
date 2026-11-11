@@ -6,6 +6,7 @@ var LDCollections = (() => {
   var Reg = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries');
   var RL = Java.loadClass('net.minecraft.resources.ResourceLocation');
   var API = Java.loadClass('net.puffish.skillsmod.api.SkillsAPI');
+  var FakePlayer = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayer');
   var pending = {}, customSeen = {}, warned = {};
   var minedByBlock = {}, harvestByBlock = {}, killedBy = {}, depositByItem = {};
   var maxPoints = 5 * cfg.collections.length;
@@ -18,6 +19,8 @@ var LDCollections = (() => {
   });
 
   function nameOf(p) { return String(p.getGameProfile().getName()); }
+  // 机器/炮塔假玩家（Ars 炮塔为空名+主人 UUID）不进收藏、不交东西、不播报。
+  function isFake(p) { return !p || !p.isPlayer() || p instanceof FakePlayer; }
   function pile(p, key) { return p.persistentData.getCompound(key); }
   function bump(p, key, id, n) {
     var t = pile(p, key);
@@ -118,7 +121,7 @@ var LDCollections = (() => {
     }
   }
   function check(p) {
-    if (!p || !p.isPlayer()) return;
+    if (isFake(p)) return;
     var stopped = false;
     for (var i = 0; i < cfg.collections.length && !stopped; i++) {
       var c = cfg.collections[i];
@@ -139,13 +142,14 @@ var LDCollections = (() => {
     if (!stopped) milestones(p);
   }
   function later(p) {
-    if (!p || !p.isPlayer()) return;
+    if (isFake(p)) return;
     var key = String(p.uuid);
     if (pending[key]) return;
     pending[key] = true;
     p.server.scheduleInTicks(1, () => { pending[key] = false; check(p); });
   }
   function preview(p) {
+    if (isFake(p)) return [];
     var rows = {};
     for (var i = 0; i < 36; i++) {
       var stack = p.getInventory().getItem(i), c = depositByItem[String(stack.id)];
@@ -156,6 +160,7 @@ var LDCollections = (() => {
     return Object.keys(rows).sort().map(function (id) { return rows[id]; });
   }
   function deposit(p) {
+    if (isFake(p)) return null;
     var got = {}, parts = [];
     for (var i = 0; i < 36; i++) {
       var s = p.getInventory().getItem(i);
@@ -192,6 +197,7 @@ var LDCollections = (() => {
     if (!p || !p.isPlayer() || !e.block) return;
     var id = String(e.block.id), h = harvestByBlock[id], placed = LDSkills.wasPlaced(e);
     LDSkills.forgetPlaced(e);
+    if (isFake(p)) return;
     if (placed) {
       if (minedByBlock[id]) bump(p, 'liandong_col_placed', id, 1);
       return;
@@ -207,7 +213,7 @@ var LDCollections = (() => {
   });
   EntityEvents.death(e => {
     var p = e.source ? e.source.player : null;
-    if (!p || !p.isPlayer() || !e.entity) return;
+    if (isFake(p) || !e.entity) return;
     var key = Reg.ENTITY_TYPE.getKey(e.entity.type);
     if (key && killedBy[String(key)]) later(p);
   });
@@ -229,7 +235,7 @@ var LDCollections = (() => {
     });
   });
   return {
-    cfg: cfg, info: info, check: check, later: later, deposit: deposit, preview: preview, points: points,
+    cfg: cfg, info: info, check: check, later: later, deposit: deposit, preview: preview, points: points, isFake: isFake,
     maxPoints: maxPoints, milestones: () => cfg.milestones,
     claimedMilestones: p => Number(p.persistentData.getInt('liandong_col_points_claimed')),
     skillName: skill => cfg.skill_names[skill],

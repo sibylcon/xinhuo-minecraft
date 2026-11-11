@@ -2,6 +2,9 @@
 // K2（10-28 用户原话「开局的提示 给信 让去黑松岭 感觉就是单机游戏」）：去掉祁远的信和剧情大标题，换成多人服的开场。
 // 背包满就落在脚边（新档第一次进服背包是空的）。开场一分钟抗性 V 代替原来的逐 tick 无敌。
 var LDStationIntro = (() => {
+  var FakePlayer = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayer');
+  function isFake(p) { return !p || !p.isPlayer() || p instanceof FakePlayer; }
+
   function givePit() {
     return Item.of('supplementaries:fire_pit')
       .withLore([
@@ -21,6 +24,8 @@ var LDStationIntro = (() => {
   }
 
   function deliver(p, server) {
+    // 机器/炮塔假玩家不领开场物品、不占首登标记、不播报。
+    if (isFake(p)) return null;
     var data = p.getPersistentData();
     if (data.getBoolean('liandong_station_intro')) return;
     data.putBoolean('liandong_station_intro', true);
@@ -39,7 +44,7 @@ var LDStationIntro = (() => {
     if (others.length) p.tell(Text.gray('在线：' + others.join('、')));
   }
 
-  return {deliver: deliver};
+  return {deliver: deliver, isFake: isFake};
 })();
 
 PlayerEvents.loggedIn(e => LDStationIntro.deliver(e.player, e.server || e.player.server));

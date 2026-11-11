@@ -13,6 +13,25 @@ KNOWN = Path(__file__).with_name('num_combat_known.json')
 def load(path):
     return json.loads(path.read_text())
 
+def enchantment_caps():
+    text = (ROOT / 'pack/config/apotheosis/enchantments.cfg').read_text()
+    blocks = re.findall(r'^"([^"\n]+)"\s*\{(.*?)^}', text, re.M | re.S)
+    if not blocks:
+        raise ValueError('附魔封顶配置未解析出条目')
+    return {ident: int(re.search(r'I:"Forced Level Cap"=(-?\d+)', body)[1])
+            for ident, body in blocks}
+
+
+def effective_enchantments(levels, caps):
+    return {ident: min(level, caps[ident]) if caps.get(ident, -1) >= 0 else level
+            for ident, level in levels.items()}
+
+
+def protection_multiplier(points):
+    # Apothic Attributes 2.11.0 ALCombatRules；保护点数不截到20。
+    return 1 - min(.025 * points, .85)
+
+
 def reduced(hit, armor, tough):
     # 原版 CombatRules 的护甲公式；不包括模组穿甲、伤害类型及事件。
     return hit * (1 - min(20, max(armor / 5, armor - hit / (2 + tough / 4))) / 25)
@@ -133,11 +152,13 @@ def old_calibration(d, stage, attr, entities):
     path = ROOT / 'tools/reports/players/oldoldoldyinbi-1108/player.json'
     player = load(path)
     inventory = player['Inventory']
+    caps = enchantment_caps()
     equipment = [i for i in inventory if i['Slot'] in (0, 1, 100, 101, 102, 103)]
     rows = []
     for i in equipment:
         rows.append({'槽': i['Slot'], '物品': i['id'], '来源阶': stage(i['id']),
-                     '附魔': i.get('components', {}).get('minecraft:enchantments', {}).get('levels', {})})
+                     '书面附魔': i.get('components', {}).get('minecraft:enchantments', {}).get('levels', {}),
+                     '附魔': effective_enchantments(i.get('components', {}).get('minecraft:enchantments', {}).get('levels', {}), caps)})
     saved = {a['id']: a for a in player['attributes']}
     def value(name, gear=0):
         a = saved['minecraft:generic.' + name]
@@ -146,13 +167,13 @@ def old_calibration(d, stage, attr, entities):
     armor = [i for i in equipment if i['Slot'] >= 100]
     armor_value = value('armor', sum(attr(i['id'], 'armor') for i in armor))
     tough = value('armor_toughness', sum(attr(i['id'], 'armor_toughness') for i in armor))
-    epf = min(20, sum(i.get('components', {}).get('minecraft:enchantments', {}).get('levels', {}).get('minecraft:protection', 0) for i in armor))
+    epf = sum(effective_enchantments(i.get('components', {}).get('minecraft:enchantments', {}).get('levels', {}), caps).get('minecraft:protection', 0) for i in armor)
     crit = saved.get('apothic_attributes:crit_chance', {'base': .05})
     crit_chance = apply_attribute(crit['base'], crit.get('modifiers', []))
     crit = saved.get('apothic_attributes:crit_damage', {'base': 1.5})
     crit_damage = apply_attribute(crit['base'], crit.get('modifiers', []))
     weapon = next(i for i in equipment if i['Slot'] == 0)
-    sharp = weapon['components']['minecraft:enchantments']['levels'].get('minecraft:sharpness', 0)
+    sharp = effective_enchantments(weapon['components']['minecraft:enchantments']['levels'], caps).get('minecraft:sharpness', 0)
     hit = value('attack_damage', attr(weapon['id'], 'attack_damage', 'MAINHAND')) + (.5 * sharp + .5 if sharp else 0)
     return {'出处': str(path.relative_to(ROOT)), '逐件穿戴与附魔': rows,
             '攻击属性': value('attack_damage', attr(weapon['id'], 'attack_damage', 'MAINHAND')),
@@ -209,7 +230,7 @@ def calibrated_fights(player, entities):
                     if left <= 0: break
                     bucket = max(0, bucket - cap.get('dps_cap', 0) / 20)
                     tick += 1
-                taken = reduced(incoming, player['护甲'], player['韧性']) * (1 - .04 * player['保护EPF']) if incoming else None
+                taken = reduced(incoming, player['护甲'], player['韧性']) * protection_multiplier(player['保护EPF']) if incoming else None
                 modes.append({'模式': '同单击破桶敏感性' if bypass else 'old普通剑',
                               '秒数': tick / 20 if left <= 0 else None, '击数': hits,
                               '受基础近战': taken, '挨几下死': math.ceil(player['生命'] / taken) if taken else None})
@@ -364,7 +385,7 @@ def reference_matrix(d, stage, attr, entities, stages, reference):
             if left <= 0: break
             bucket = max(0, bucket - (leak or 0) / 20)
             tick += 1
-        taken = reduced(attack, player['护甲'], player['韧性']) * (1 - .04 * player['保护EPF']) if attack else None
+        taken = reduced(attack, player['护甲'], player['韧性']) * protection_multiplier(player['保护EPF']) if attack else None
         return {'实体': ident, '生命': hp, '秒数': tick / 20 if left <= 0 else None,
             '击数': hits, '受基础近战': taken, '挨几下死': math.ceil(player['生命'] / taken) if taken else None,
             '伤害桶': caps, '门加强': modifiers, '门加强依据': 'GatewaysToEternity 5.1.0 WaveModifier.AttributeModifier.apply：独立永久修饰，缺失属性跳过', '实体属性出处': 'tools/reports/costaudit/x4dump.json /entity_attributes',
@@ -496,6 +517,17 @@ def main():
         if missing: issue(f'食物:{s}', str(missing))
     issue('食物口径', '按全渠道最早阶计种类，是可得数量上界；不等于玩家已经吃过，粗来源及食物黑名单标签需人工抽查。')
     world, item = config('world.toml'), config('item.toml')
+    insulation_source = 'test-server/config/coldsweat/item.toml + pack/config/coldsweat/item.toml 覆写'
+    fallback_source = None
+    if 'Insulating Armor' not in item.get('Insulation', {}):
+        fallback = load(KNOWN)['_冷汗皮革默认']
+        import hashlib
+        jar = ROOT / fallback['jar']
+        if jar.exists() and hashlib.sha256(jar.read_bytes()).hexdigest() == fallback['sha256']:
+            item.setdefault('Insulation', {})['Insulating Armor'] = fallback['规则']
+            fallback_source = fallback['出处'] + '；仅皮革可达性下界，非完整默认列表'
+        else:
+            issue('隔温默认未知', '缺Insulation且冷汗jar与已核默认不匹配；抗寒抗热未知，不编造数值。')
     protections = []
     for kind, rows in item.get('Insulation', {}).items():
         if kind not in ['Insulation Ingredients', 'Insulating Armor', 'Insulating Curios']: continue
@@ -503,9 +535,11 @@ def main():
             ids = d.expand([row[0]])
             reachable = sorted((stage(i), i) for i in ids if stage(i) < 99)
             protections.append({'类型': kind, '规则': row, '最早阶段': reachable[0][0] if reachable else None, '最早物品': reachable[0][1] if reachable else None,
-                                '出处': 'test-server/config/coldsweat/item.toml + pack/config/coldsweat/item.toml 覆写'})
-    cold = min((x for x in protections if x['最早阶段'] is not None and x['规则'][1] > 0), key=lambda x: x['最早阶段'])
-    heat = min((x for x in protections if x['最早阶段'] is not None and (x['规则'][3:4] == ['adaptive'] or x['规则'][2] > 0)), key=lambda x: x['最早阶段'])
+                                '出处': fallback_source if kind == 'Insulating Armor' and fallback_source else insulation_source})
+    cold = min((x for x in protections if x['最早阶段'] is not None and x['规则'][1] > 0), key=lambda x: x['最早阶段'], default=None)
+    heat = min((x for x in protections if x['最早阶段'] is not None and (x['规则'][3:4] == ['adaptive'] or x['规则'][2] > 0)), key=lambda x: x['最早阶段'], default=None)
+    if cold is None or heat is None:
+        issue('隔温默认未知', '隔温规则无可达抗寒或抗热项；对应准备未知，不推断入口安全。')
     climate = []
     for section in ['Dimensions', 'Biomes']:
         for key, rows in world.get(section, {}).items():
@@ -520,9 +554,9 @@ def main():
     overrides = []
     for path in sorted((ROOT / 'pack/config/coldsweat/data').rglob('*.json')):
         overrides.append({'出处': str(path.relative_to(ROOT)), '规则': load(path)})
-    entrances = [{'入口': name, '阶段': s, '抗寒': cold, '抗热': heat, '结论': '进入前可得隔温手段；隔温非免疫，极端气候续航未测'} for name, s in [('minecraft:the_nether', 2), ('twilightforest:twilight_forest', 1)]]
+    entrances = [{'入口': name, '阶段': s, '抗寒': cold, '抗热': heat, '结论': '进入前可得隔温手段；隔温非免疫，极端气候续航未测' if cold and heat else '未知：缺可达隔温规则'} for name, s in [('minecraft:the_nether', 2), ('twilightforest:twilight_forest', 1)]]
     for x in entrances:
-        if max(x['抗寒']['最早阶段'], x['抗热']['最早阶段']) > x['阶段']: issue('体温入口:' + x['入口'], '隔温晚于入口')
+        if cold and heat and max(x['抗寒']['最早阶段'], x['抗热']['最早阶段']) > x['阶段']: issue('体温入口:' + x['入口'], '隔温晚于入口')
     issue('体温强度', '皮革等隔温在入维度前可得，但隔温是速率/阈值机制而非永久免疫；这里只核准备路线，极端温度与战斗续航未测，不改成熟模组曲线。')
     spells = [r for r in numbers['层']['D'] if '法术' in r['字段'] or '符文' in r['字段']]
     issue('法术上界', '法术配置参数不含完整施法等级、耗魔、冷却及命中数，不能可靠排序最强可得法术；保存参数出处，不把空数据当0。近战表不证明法术无碾压，待发布复核。')

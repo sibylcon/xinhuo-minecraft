@@ -1,0 +1,5 @@
+# F35：超额附魔与锻造不再突破神化 Max Level；其余参数沿用模组默认。
+[kinetics.enchantments]
+blazeEnchanterMaxLevelExtension = 0
+blazeForgerMaxLevelExtension = 0
+extractEnchantmentRespectLevelExtension = false

@@ -10,6 +10,7 @@ var LDLevel = (() => {
   var Op = Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation');
   var Ranks = Java.loadClass('dev.ftb.mods.ftbranks.api.FTBRanksAPI');
   var Essentials = Java.loadClass('dev.ftb.mods.ftbessentials.config.FTBEConfig');
+  var FakePlayer = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayer');
   var HOME_PERMISSION = 'ftbessentials.home.max';
   var homeRanksReady = false;
   var gateIds = {}, bossIds = {}, journeyIds = {};
@@ -17,6 +18,9 @@ var LDLevel = (() => {
   cfg.bosses.forEach(r => { bossIds[r.id] = true; });
   journey.advancements.forEach(r => { journeyIds[r.id] = true; });
   function integer(n) { return Math.max(0, Math.floor(Number(n) || 0)); }
+  // 机器/炮塔的假玩家不是人：不记火候、不占计分板、不发奖励、不播报。
+  // Ars 法术炮塔建的假玩家名字为空且沿用主人 UUID（能读到主人的统计与进度），是 11-10 空名 50 级播报的根因。
+  function isFake(p) { return !p || !p.isPlayer() || p instanceof FakePlayer; }
   function pile(p, key) { return p.persistentData.getCompound(key); }
   function done(p, id) {
     var adv = p.server.getAdvancements().get(RL.parse(id));
@@ -96,6 +100,7 @@ var LDLevel = (() => {
     return Math.min(c.max_level, Math.floor(n / c.xp_per_level));
   }
   function migrate(p) {
+    if (isFake(p)) return false;
     var id = String(p.uuid), row = snapshot.players[id];
     // G2/G5的锁表定稿后可刷新快照：只抬高floor，不重算补偿、不重发奖励。
     if (row && !snapshot.ready) throw Error('迁移只读快照未核完整，禁止写玩家进度');
@@ -114,6 +119,7 @@ var LDLevel = (() => {
     return true;
   }
   function apply(p) {
+    if (isFake(p)) return;
     var lv = level(p);
     cfg.attributes.forEach((b, i) => {
       var h = Reg.ATTRIBUTE.getHolder(RL.parse(b.attr));
@@ -180,7 +186,7 @@ var LDLevel = (() => {
     return null;
   }
   function refreshConveniences(p) {
-    if (!p || !p.isPlayer()) return;
+    if (isFake(p)) return;
     // refresh已先迁移；respawn只读核护栏，避免重复写floor或补偿。
     if (!snapshot.ready || integer(p.persistentData.getInt('ld_migration_version')) < cfg.migration.version) {
       throw Error('迁移未就绪，禁止写等级家权益');
@@ -216,7 +222,7 @@ var LDLevel = (() => {
     for (var n = Math.max(r.from, (Math.floor(claimed / r.every) + 1) * r.every); n <= lv; n += r.every) give(n, r.items);
   }
   function refresh(p) {
-    if (!p || !p.isPlayer()) return;
+    if (isFake(p)) return;
     migrate(p);
     var server = p.server, board = server.getScoreboard(), name = String(p.getGameProfile().getName());
     var obj = board.getObjective('ld_level');
@@ -238,7 +244,7 @@ var LDLevel = (() => {
   // 后续卡只登记配置并提交稳定凭证。未知id不计；一次性凭证不清除；周凭证与总经验分存。
   function award(p, id, token) {
     var a = cfg.awards[String(id)];
-    if (!a || !p || !p.isPlayer()) return 0;
+    if (!a || isFake(p)) return 0;
     migrate(p);
     if (a.period !== 'week') {
       var once = pile(p, 'ld_level_awards');
@@ -264,7 +270,7 @@ var LDLevel = (() => {
   }
   return {cfg: cfg, journey: journey, snapshot: snapshot, parts: parts, xp: xp, level: level, toNext: toNext, directions: directions, stage: stage,
     stored: stored, refresh: refresh, setup: setup, migrate: migrate, legacyLevel: legacyLevel, apply: apply, award: award, week: week,
-    conveniences: conveniences, nextConvenience: nextConvenience, homeLimit: homeLimit, refreshConveniences: refreshConveniences,
+    conveniences: conveniences, nextConvenience: nextConvenience, homeLimit: homeLimit, refreshConveniences: refreshConveniences, isFake: isFake,
     onAdvancement: onAdvancement, isBoss: entity => !!bossIds[String(entity.type)]};
 })();
 ServerEvents.loaded(e => LDLevel.setup(e.server));
@@ -273,6 +279,6 @@ PlayerEvents.respawned(e => { LDLevel.apply(e.player); LDLevel.refreshConvenienc
 PlayerEvents.advancement(e => LDLevel.onAdvancement(e));
 EntityEvents.death(e => {
   var p = e.source ? e.source.player : null;
-  if (!p || !p.isPlayer() || !e.entity || !LDLevel.isBoss(e.entity)) return;
+  if (LDLevel.isFake(p) || !e.entity || !LDLevel.isBoss(e.entity)) return;
   p.server.scheduleInTicks(1, () => LDLevel.refresh(p));
 });

@@ -524,5 +524,33 @@
     },
     "发现": "num_combat.py 用原版护甲/保护公式（护甲封顶 20、保护每点 4%）且没计世界等级穿甲穿保护和困难倍率，与本包神化公式不符；V2 首领对照表应按上面「公式」重算（已记 V2 卡）。",
     "回校": "11-17 遥测：门槛首领首杀时长、死亡次数；偏离目标 30% 以上回到这里改旋钮。"
-  }
+  },
+  "_冷汗皮革默认": {
+    "jar": "test-server/mods/ColdSweat-2.4.5.jar",
+    "sha256": "94998dcaa29fe02ef1c610b775c0134ecece4249271773af216be6c8ff0c0f17",
+    "出处": "ColdSweat 2.4.5 ItemSettingsConfig INSULATING_ARMOR 默认（本地jar字节码核对）",
+    "规则": [
+      [
+        "minecraft:leather_helmet",
+        5,
+        5
+      ],
+      [
+        "minecraft:leather_chestplate",
+        7,
+        7
+      ],
+      [
+        "minecraft:leather_leggings",
+        6,
+        6
+      ],
+      [
+        "minecraft:leather_boots",
+        5,
+        5
+      ]
+    ]
+  },
+  "隔温默认未知": "F35：缺完整Insulation且已核jar默认不可用或无可达候选时，准备项记未知；不得当0或推断入口安全。"
 }
