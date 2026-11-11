@@ -1,5 +1,5 @@
 # X5b 高阶委托不只科技
-状态：☑ DeepSeek V4.1 Flash 11-10 22:45 自检通过（合并验收，随 X5 同一维护版复核） ｜ 档位：合并（随 X5 同一维护版复核） ｜ 推荐：数据 ｜ 依赖：X5（同文件，X5 已 ☑，本卡在它之上加单） ｜ 要起测试服：是（只跑回归）
+状态：✅ 已验收（11-12 Claude 合并复核，x5 14/0，随 1.0.22 上线） ｜ 档位：合并（随 X5 同一维护版复核） ｜ 推荐：数据 ｜ 依赖：X5（同文件，X5 已 ☑，本卡在它之上加单） ｜ 要起测试服：是（只跑回归）
 写入范围：`pack/kubejs/config/liandong_economy.json`（只加 `orders` 里的高阶单）、`tools/scripts/datacheck.py`（只加本卡一条检查）、`tools/scenarios/x5.js`（只许加断言，不放宽原有断言）；本卡
 
 ## 目标
@@ -69,3 +69,4 @@ Lv40 以上不搞工厂的人，打开委托也能抽到配得上他的单：会
   4. 每张新单的数量依据与持续产出路线见上表。✅
   5. `git diff --stat` 本卡只 `liandong_economy.json`（orders + skill_names）、`datacheck.py`（X5b 检查）、`x5.js`（一条断言）。✅
   - 未测：端（委托页新单显示与中文名）、人（Lv40+ 玩家实际抽单体验）；数量仍是产线假设，未实机计时。
+- 11-12 00:40 Claude 合并复核（非执行者）：亲手跑 `remote.sh scenario x5` 14/0（`tools/reports/scenario/x5-1112-0026.json`，ld-test，20 TPS），合并树 datacheck 0，随 K30 发 1.0.22。✅

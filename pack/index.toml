@@ -29,6 +29,14 @@ file = "config/almostunified/unification/materials.json"
 hash = "b8698d1ec53c7f3d799ee7efd9b833632feb3fd22521e0540aaf8d49f85f0e23"
 
 [[files]]
+file = "config/apotheosis/apotheosis.cfg"
+hash = "d62384323e6bc6055fa239b89c2f553f387d7714c2b86030dd7e27b8a0b3d74d"
+
+[[files]]
+file = "config/apotheosis/enchantments.cfg"
+hash = "6ba3a8018a933a74bfe861185d7edcf810f785eab13f14900f9ad4c62a664b55"
+
+[[files]]
 file = "config/ars_nouveau-client.toml"
 hash = "ced071866bbd252acbe3595b4288e28c011429878c0e4e6a1490c0f3a4eb3d3d"
 
@@ -61,6 +69,10 @@ file = "config/coldsweat/item.toml"
 hash = "13bdb4e022b6847e5b39c544ee190e3e09cba10dcd81d1f46b5d3ec17277ce90"
 
 [[files]]
+file = "config/create_enchantment_industry-server.toml"
+hash = "fb7642682af0ad73b963bc8ac5a5acbeb2b19a6ef43a016d3d7f584c53b8a0c8"
+
+[[files]]
 file = "config/createaddition-common.toml"
 hash = "64d9e14401ce365f0565c32e40392fd59a2852811f5e876844ffce23eaa14430"
 
@@ -71,6 +83,10 @@ hash = "29f60c50226f4544edad87a94553bb62b5e02e11e9df05c62d1c97a0ec54b2de"
 [[files]]
 file = "config/ftbessentials.snbt"
 hash = "c1ee9aa6481044adba4ffeefd772c43ceafe2e9d924068c0bb47aa3a12383a1f"
+
+[[files]]
+file = "config/ftbranks-pack.snbt"
+hash = "45a1086210001d3bcd5470d5840d444ed18bb1140fc869866719fe5d1932bd7e"
 
 [[files]]
 file = "config/lightmanscurrency-common.txt"
@@ -357,6 +373,54 @@ file = "kubejs/assets/jei/lang/zh_cn.json"
 hash = "932aa4538ca9e7bfe685a19eddb1c7f9a712fe37804ab6afdbdc257a78c00055"
 
 [[files]]
+file = "kubejs/assets/kubejs/textures/block/hearth.png"
+hash = "a0557d97b8e4ce45fa88f7ebe711f46ca2975e586cbe1a3adb22e7d0bd02daa1"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/epoch_relic_1.png"
+hash = "dc2490ccdf99e462468c508d15c6cc0ec4d4517898850a596bea219fa9447b25"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/mark_bone.png"
+hash = "b2fbcc0103ae14cebb693b43bd43d005bf93c7db59347575446860e0b8e5951b"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/mark_rot.png"
+hash = "cc80c7b0093e797ded1d737ecc2c503f1ca739116b7980d04ba859b7a37161c6"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/mark_void.png"
+hash = "2af5554e4705c1543232b5ab2c62e4825fce161b9bbbaf1820eb7de743c27c21"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/resonant_mechanism.png"
+hash = "48d7c4d14b9eda2c31ccdd59f4a338b40c3f29b8b8c95beb3b7310916860ac7c"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/sealed_component.png"
+hash = "2a494f2885044467a74c32ced28ee02a6255c1b5923517bf98529cc6e993acc1"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/server_menu.png"
+hash = "efa78fb2a0910669e41fcc41efb32620204d20ff8209f973b1a1bd5993ae605e"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/tinder.png"
+hash = "9af23d9300d8fc5799c37540ecb2f98b1f1d796df9bcd0fec0b15a455ccbbc5d"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/token_bone.png"
+hash = "9b1f1417dc8a20747214e94ad67206a95ebfca3cafad38dc00b3b5dd16dad547"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/token_rot.png"
+hash = "e2f856cda5b9146cfda8de386e325467160baaa689a294b0c82541d190fe6da5"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/token_void.png"
+hash = "148592375e7a8870f1bbb4a03472f08cc8f1f7b55f5435a7a192f8f31eade275"
+
+[[files]]
 file = "kubejs/assets/liandong/l10_lang.json"
 hash = "5a90b740938328834bcbadf9320dd30d16d8deb797d35b7063ed256e5bcd0e35"
 
@@ -502,7 +566,7 @@ hash = "5079fb9267e39dd3d12d7b8f64174e85fc9e00ae5e72095259a3822e5c1c2d98"
 
 [[files]]
 file = "kubejs/assets/puffish_skills/lang/zh_cn.json"
-hash = "402dadd39f19ab797b3ce5aaf29ba3c3f88235615ad663ad3214b736e3bba613"
+hash = "a5a0e9b33d909ae5ebfc03bd800420a52bddb4ac6f9df778aeea116d2cca337a"
 
 [[files]]
 file = "kubejs/assets/relics/lang/zh_cn.json"
@@ -569,8 +633,12 @@ file = "kubejs/config/liandong_collections.json"
 hash = "65ac8a27623c05fa241215b7f95312d0074a3b30f20fab66ad2109cf7f55c010"
 
 [[files]]
+file = "kubejs/config/liandong_dummy.json"
+hash = "8b0a393d2fbde0be76a745724bbee811638d0ffd12495c7b95bc6543309cb418"
+
+[[files]]
 file = "kubejs/config/liandong_economy.json"
-hash = "39c1ce11c94a1df861cbf32276ce8324f24fdbd33a13b8cdf91c65f7e65e7390"
+hash = "a205203416a4d9da67abd36f0897cf79be02cf64c34994aa462d0b57062c456e"
 
 [[files]]
 file = "kubejs/config/liandong_epoch.json"
@@ -582,11 +650,11 @@ hash = "bb5fb60fd4ef1e865145fbba3e504c980fd4502b4be0288ccbe300be309f2df7"
 
 [[files]]
 file = "kubejs/config/liandong_hints.json"
-hash = "563e0148e58af103492f7e1fdc94139e615a3ba4faa5ef59c1e7ae00ece8a3b0"
+hash = "b67b3e33892104b0344a45f417e6dc338725d3c91bcb3bf9b8bc83c2588e65c7"
 
 [[files]]
 file = "kubejs/config/liandong_hub.json"
-hash = "a48873d34f03ab65a76ae29f64556dd24422dc061fa63ae194d9111d262085b6"
+hash = "4e6fdc326aec70228e5841b93f5b39d8f0399f6ad652415cac3f02cdf3fe148a"
 
 [[files]]
 file = "kubejs/config/liandong_hub_plot_mask.json"
@@ -618,7 +686,7 @@ hash = "8e22508ad5f57b4ccf3b550724ba9c3a0b27a5b21228d69214d060ece7c1097f"
 
 [[files]]
 file = "kubejs/config/liandong_menu.json"
-hash = "f2e3db3ed891030bfcbf82612afa550c0d9f4e25ca0508ed8a22afc82938c064"
+hash = "7a9415b2478877a493ec456e233c81f291ebe15ea445776c25ebdaa974e5b943"
 
 [[files]]
 file = "kubejs/config/liandong_museum.json"
@@ -627,6 +695,10 @@ hash = "b4b7fac6612f15cb7192a36200fe6c7801fce3f4744d0a2f724ff1b6d1ceea7b"
 [[files]]
 file = "kubejs/config/liandong_power_caps.json"
 hash = "4d15dfd62539946efbbf7340ffed293b3a1e9be9956fbe7283fc2abde50b1c34"
+
+[[files]]
+file = "kubejs/config/liandong_project.json"
+hash = "fa44f091cd361db130eab14b368e3343f0fbd6dd00165f1fbfa78439830d7911"
 
 [[files]]
 file = "kubejs/config/liandong_quench.json"
@@ -642,11 +714,11 @@ hash = "7891ce6fa960896cb6250122cb60ae36abab7be1eb87dcd6c5fe3bc90720fca7"
 
 [[files]]
 file = "kubejs/config/liandong_skills.json"
-hash = "bf5d8c16d6d81b3c2e9dfba6b97a946e1a21a40c768665fcc56e5514a51b9642"
+hash = "27ae5c6ec79074b7959fe9c04021c1c28bb998cbc7ea883b64e4b111e3349e7b"
 
 [[files]]
 file = "kubejs/config/liandong_spawn_safety.json"
-hash = "21512145af7e871a9491fb9e1989c85a6048af7858e6db7555a41e71b218bc91"
+hash = "51bcf4ee1af5753c03debb2c1773458ae3b45ed5dcc0f536d6638aa0c7a35bad"
 
 [[files]]
 file = "kubejs/config/liandong_stalker.json"
@@ -655,6 +727,22 @@ hash = "cab1afa75fce1d39d37527e030720e09524ac139337651f2f7f9510b82d3444e"
 [[files]]
 file = "kubejs/config/liandong_y14_text.json"
 hash = "9755270c0887837f210e6698c9182764931ed7f2ef2f1d4eab7a81de246ce3ff"
+
+[[files]]
+file = "kubejs/data/apotheosis/purity_weights/weights.json"
+hash = "0b208fa1e7a325228e880236cb0f3ea2c8e6dd3546f3f20ac8740e71a2026f9f"
+
+[[files]]
+file = "kubejs/data/apotheosis/rarities/mythic.json"
+hash = "171126cefe94b9d5de465af3aecca14ffc29c6456f9fb2a0b112ff69dceb50a0"
+
+[[files]]
+file = "kubejs/data/apotheosis/recipe/salvaging/affix_item/mythic.json"
+hash = "804c8b8ceaca0125f3dabdf5a8c5c73ef71b60313399f2efed0ad991fdec047f"
+
+[[files]]
+file = "kubejs/data/apotheosis/tags/potion/potion_charm_blacklist.json"
+hash = "5fa774044cc6618c83c51b6d4ed0f27d96e7b8b1fb405c9a9c35741008c58038"
 
 [[files]]
 file = "kubejs/data/apotheosis/tier_augments/ascent/armor.json"
@@ -1190,7 +1278,7 @@ hash = "b55ac22ddae19a1938d743c4d0709aeaa5208c9807671ed862b1290037cb8ffc"
 
 [[files]]
 file = "kubejs/data/enhancedcelestials/enhancedcelestials/lunar/event/blood_moon.json"
-hash = "898befa2a95e2f4c7a1080ea0f5e79b6d50d8634d91bc5a19e123c9ae650bd88"
+hash = "f61ae4b725a46c324243a22299f5c6d83152a3088fda6db35409122a68a185c1"
 
 [[files]]
 file = "kubejs/data/enhancedcelestials/enhancedcelestials/lunar/event/blue_moon.json"
@@ -1202,7 +1290,7 @@ hash = "988a52f6a89effff770f16071a0cfc16bd1253a649153563a04b6f8435db2ef6"
 
 [[files]]
 file = "kubejs/data/enhancedcelestials/enhancedcelestials/lunar/event/super_blood_moon.json"
-hash = "16c5da01434227e4a10e1e4eb372dff9d2063240672fed809e244d50db6d5abe"
+hash = "7889f6529336bcc7c3d076a73ce8d3eaa7eefaaa41d0e04a7a1a5bc809ec900a"
 
 [[files]]
 file = "kubejs/data/enhancedcelestials/enhancedcelestials/lunar/event/super_blue_moon.json"
@@ -2094,19 +2182,19 @@ hash = "dc99e0153c5603d07c61529a328a7f3cd3e308e8b5a50a966f4a5e965d2447a5"
 
 [[files]]
 file = "kubejs/data/liandong/loot_table/tier/tier_1.json"
-hash = "88d0660617149e17f70ac7420f7d1b48454102d5a4ccfe6db958a0f15e54f624"
+hash = "3271d568c2d3b5479999bb29557c4367e9ac32ddb8b03d47f235bc3ee458c222"
 
 [[files]]
 file = "kubejs/data/liandong/loot_table/tier/tier_2.json"
-hash = "626d4fdf31e852020352113ba28692234c68bed7070c590f66a98c55e18f5600"
+hash = "0918b35e3e03079588ee5c307e82431cc437e659bb1ba7ea1e0ac2acb7f4f026"
 
 [[files]]
 file = "kubejs/data/liandong/loot_table/tier/tier_3.json"
-hash = "91e75ab83e786068308e2364e467363f2800b91d4a55f9ef54b019697a010fa9"
+hash = "d1a63263eb15f646261b9798e7fb5687443c951c78da1dbd2b80092264040ed4"
 
 [[files]]
 file = "kubejs/data/liandong/loot_table/tier/tier_4.json"
-hash = "eb2ad67de480366c4b086b18c4d8711a0e0e8bd72cd30e3f3c7f7760ccdef8aa"
+hash = "f03072fb75bbb32623f96db41eac0f56f7841b3da742247d83bf6b6a92b6e802"
 
 [[files]]
 file = "kubejs/data/liandong/neoforge/biome_modifier/enderman_end.json"
@@ -2121,8 +2209,12 @@ file = "kubejs/data/liandong/neoforge/biome_modifier/enderman_warped_forest.json
 hash = "ad6fbb59adb4bdbd36ca9d558f2d36b372cdf5f406c5b2b864871bc84cc8eed8"
 
 [[files]]
+file = "kubejs/data/liandong/neoforge/biome_modifier/wild_rice_waterside.json"
+hash = "4f559ef7aa463b228baab97f37c23a733863d2622b8084df890c1ba576386889"
+
+[[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/arcane/category.json"
-hash = "eb8856378d45ba55788247421abbf9fe6dbb54e382fd9405b4fa6280975f6817"
+hash = "e98ef24a77746e87650ade38ee9f13747bae7c0976fb4cab785640f5f7262d87"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/arcane/connections.json"
@@ -2174,7 +2266,7 @@ hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/engineering/experience.json"
-hash = "e1435409bc41d8724db0165a1e5a84405ddde34f95324d550e955f8cb0371aca"
+hash = "15d4bff043ec4b02a4c828cd37fd9cc6e8282dc3bf53f3596992ff9b13753819"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/engineering/skills.json"
@@ -2194,7 +2286,7 @@ hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/farming/experience.json"
-hash = "c35ddb4e10113dd4d6c482df0685f13f16bfe0bb50352010dc73f42c7f61fa5b"
+hash = "a67df1009fc2a88ffb35306814ef3481c9d26c2a57d65cf78b5ae85d7e3adecf"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/farming/skills.json"
@@ -2254,7 +2346,7 @@ hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/mining/experience.json"
-hash = "f9d14ac3a8cee7c744c8bd38bfd67b4f259e579dd15fd6b806533b31a8a9d2e8"
+hash = "a67df1009fc2a88ffb35306814ef3481c9d26c2a57d65cf78b5ae85d7e3adecf"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/mining/skills.json"
@@ -2497,6 +2589,14 @@ file = "kubejs/data/liandong/worldgen/biome/hub.json"
 hash = "fdc56dc5a05fe4c44487c3363a05050b142c95fd98a839dca7f56da059b9a046"
 
 [[files]]
+file = "kubejs/data/liandong/worldgen/configured_feature/patch_wild_rice_waterside.json"
+hash = "3c38b6617ccd6d9ee6e010e5634afaf7f72d193d513c72f764af3ee29142c2a7"
+
+[[files]]
+file = "kubejs/data/liandong/worldgen/placed_feature/patch_wild_rice_waterside.json"
+hash = "3744c93440208a0c62e3c38765b3108e621cc62beda9403507e27d83357e07b7"
+
+[[files]]
 file = "kubejs/data/minecraft/advancement/give_quest_trader_trade.json"
 hash = "9ca0da91d1d3b4a9099d1d4ae8c7ceeaf6c871b101cc26125150179f62f500b1"
 
@@ -2602,11 +2702,11 @@ hash = "aa5a2b727e60c64964f2c79543a825ed34d61d9528566df74929ed7f7ee146fb"
 
 [[files]]
 file = "kubejs/server_scripts/22_guild_ui.js"
-hash = "92c78f4bdf226671975b951daa18e042e5c2c97f84ee69a9c2fe43799e910dfb"
+hash = "8aa7cd39c063937acafabea0834d5deb54552da50efec520fa901605d867f98d"
 
 [[files]]
 file = "kubejs/server_scripts/24_skills.js"
-hash = "b0ef3ab7e2d97e7a6b7aa953d507d0979f952164ed730bd2952d4b02bbdca152"
+hash = "222b84970e3acea78661cea84ef41d593367753c7cca7e440476f9b91fcff426"
 
 [[files]]
 file = "kubejs/server_scripts/25_skill_feedback.js"
@@ -2614,11 +2714,11 @@ hash = "2ef36a95def391ff249d15bcf629c8a9ce5e4c1f59a49ad7b84a2620367ff748"
 
 [[files]]
 file = "kubejs/server_scripts/26_collections.js"
-hash = "0a695c7882fefb5058da4c8bd927d8dc03bb28d42ea9a6673fa869f0640c9285"
+hash = "23ed6523f17b9dcd52b7de7c1267e3a65a0715e60276e8715bccf6004df1f194"
 
 [[files]]
 file = "kubejs/server_scripts/27_level.js"
-hash = "7e64962d6ece0b48fd490dc35914d46384e7542dc6a0f05d7aea7452d2315f24"
+hash = "bef9650ee8ce24c9dc49cde84d74850d753358feb0770b876a56a88ef4d0b6e7"
 
 [[files]]
 file = "kubejs/server_scripts/28_arcane.js"
@@ -2646,7 +2746,7 @@ hash = "5dd56d6c1cd9033c23eeed44838a59be27a9ed9cff1d282b4453611a57686a15"
 
 [[files]]
 file = "kubejs/server_scripts/40_station_intro.js"
-hash = "e4efd03b47eb74a9d062be0731c0b30cf137cd0b2b06b46bdd9346f45544befe"
+hash = "70216ca994a5ff8927703638d4143f98ebb910df1d3805ab3da870abce050326"
 
 [[files]]
 file = "kubejs/server_scripts/43_station_ruin.js"
@@ -2654,11 +2754,11 @@ hash = "ef2f9527c4db5262edde6c15f6926a78108fa7b61e4d0425d27fd8e464937c8b"
 
 [[files]]
 file = "kubejs/server_scripts/44_spawn_safety.js"
-hash = "70a420eb41bb8ba7cdc9e1fd834ff2158fe030b7f70d1d887d4e8c83baba963c"
+hash = "71ac8d1f8e4213c67e96dfe85c82cd7b2c4d3ecde9a773ad27ad60d7878e6cd6"
 
 [[files]]
 file = "kubejs/server_scripts/45_quench.js"
-hash = "052d7a8348491aecf9f619af3bbf57a9e3ce88679ad5640a9a6f70e359e41aa5"
+hash = "e82ccd0a7d36844b18e96de0df81fb1fd652d3642be2fc336535bc10117c5777"
 
 [[files]]
 file = "kubejs/server_scripts/46_stalker.js"
@@ -2666,11 +2766,23 @@ hash = "b51dc073f5cd8f1803f529dfbbf0c18f97b52b430f4b26c6f792e88b04012793"
 
 [[files]]
 file = "kubejs/server_scripts/50_hub.js"
-hash = "2e742be123cd76e2d6936dfda838e33be1dbc1af3aa1c92cb9b8228c7b35d8b1"
+hash = "b32c9645cb826ee59d7cab0272cbd75b91bdd1a28ba1b7c0b4963c707564be3c"
 
 [[files]]
 file = "kubejs/server_scripts/51_hub_treasure.js"
 hash = "c99baca747193b0ef5861c8f3635852adff0d8c4d1202fc64883498447f94ba8"
+
+[[files]]
+file = "kubejs/server_scripts/52_training_dummy.js"
+hash = "c93461d810019d24ed8b09a6b0f4e15404b0b1109e53b0d6e2672322ca3a94a7"
+
+[[files]]
+file = "kubejs/server_scripts/53_legacy_charm.js"
+hash = "263dcf356ba19903c1530828f06a1199dd05f3e4ad959e9b940068de2a46fa5f"
+
+[[files]]
+file = "kubejs/server_scripts/54_effect_guard.js"
+hash = "aa4d44454d081678e1ccabb49f09b8d841e687eb2f2c5d140a4a912fbd251062"
 
 [[files]]
 file = "kubejs/server_scripts/90_validation.js"
@@ -2690,7 +2802,7 @@ hash = "2d660eacabf38eb85002b3ad3de00ffee1d27728d0927a11a2c25caaf0598c09"
 
 [[files]]
 file = "kubejs/startup_scripts/00_components.js"
-hash = "7de26f1fdfd01501f5d7e544f85d05b061fb0535a30088cf35a1d600dd134739"
+hash = "6dcd96a622ada08cb78e42ecd209ef49bef3eb82c3fe7c8de15a7c0f0f694e5c"
 
 [[files]]
 file = "kubejs/startup_scripts/01_power_caps.js"
