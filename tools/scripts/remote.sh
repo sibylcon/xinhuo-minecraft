@@ -5,14 +5,39 @@
 #   tools/scripts/remote.sh status     远端在不在跑、上次结果、内存磁盘
 #   tools/scripts/remote.sh sync       只推不跑
 #   tools/scripts/remote.sh shell      等于 ssh ld-test
+# 两台测试机 ld-test（PVE 容器）、ld-win（Windows WSL）：scenario/sync 自动用第一台空闲的，都忙就退出；LD_TEST_HOST 可强制指定。
 # 本机 test-server/ 是原件，远端是镜像（每次带删除同步）；ops/ 只推 --dim/--datapack 点名的那一个目录。
 # 远端用 setsid+nohup 跑 scenario.py：Mac 断网、合盖、Ctrl-C 都不影响它走完还原。
 set -euo pipefail
-HOST=${LD_TEST_HOST:-ld-test}
+HOSTS=(ld-test ld-win)   # 两台测试机，谁空闲用谁（ld-test 优先）；LD_TEST_HOST=主机名 可强制指定
+HOST=${LD_TEST_HOST:-}
 RDIR=minecraft
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$ROOT"
 ssh_() { ssh -o ConnectTimeout=8 "$HOST" "$@"; }
+host_state() {  # 输出 idle / busy / down
+  local r
+  r=$(ssh -o ConnectTimeout=5 -o BatchMode=yes "$1" "cd minecraft 2>/dev/null || { echo idle; exit 0; }
+    if pgrep -f 'unix_args[.]txt nogui' >/dev/null || [ -d .remote/lock ]; then echo busy; else echo idle; fi" 2>/dev/null) || r=down
+  echo "${r:-down}"
+}
+pick_idle() {  # 没指定主机时挑第一台空闲的
+  [ -n "$HOST" ] && return 0
+  local h st line=''
+  for h in "${HOSTS[@]}"; do
+    st=$(host_state "$h"); line="$line $h=$st"
+    if [ "$st" = idle ]; then HOST=$h; echo "测试机：${HOST}（空闲）" >&2; return 0; fi
+  done
+  echo "两台测试机都不能用：$line" >&2; exit 3
+}
+pick_running() {  # attach：找有锁的那台
+  [ -n "$HOST" ] && return 0
+  local h
+  for h in "${HOSTS[@]}"; do
+    if ssh -o ConnectTimeout=5 -o BatchMode=yes "$h" "test -d minecraft/.remote/lock" 2>/dev/null; then HOST=$h; return 0; fi
+  done
+  HOST=${HOSTS[0]}
+}
 RS=(rsync -a --no-specials --no-devices -e "ssh -o ConnectTimeout=8")
 
 lock_or_die() {
@@ -52,7 +77,7 @@ follow() {  # 跟远端输出直到结束；Ctrl-C 只断开跟随
   pull
   local rc
   rc=$(ssh_ "cat $RDIR/.remote/run.rc 2>/dev/null" || echo '?')
-  echo "（远端 ld-test 运行，退出码 ${rc}；报告已拉回本机 tools/reports/）"
+  echo "（远端 ${HOST} 运行，退出码 ${rc}；报告已拉回本机 tools/reports/）"
   [ "$rc" = 0 ]
 }
 
@@ -73,15 +98,15 @@ pull() {
 
 cmd=${1:-status}; shift || true
 case "$cmd" in
-  shell) exec ssh "$HOST" "$@" ;;
-  sync) lock_or_die; trap unlock EXIT; push; echo '已同步到 ld-test' ;;
+  shell) exec ssh "${HOST:-${HOSTS[0]}}" "$@" ;;
+  sync) pick_idle; lock_or_die; trap unlock EXIT; push; echo "已同步到 $HOST" ;;
   status)
-    ssh_ "cd $RDIR 2>/dev/null || { echo '远端还没同步过'; exit 0; }
+    for HOST in ${LD_TEST_HOST:-${HOSTS[@]}}; do echo "== $HOST =="; ssh_ "cd $RDIR 2>/dev/null || { echo '远端还没同步过'; exit 0; }
       if pgrep -f 'unix_args[.]txt nogui' >/dev/null; then echo '测试服：在跑'; else echo '测试服：空闲'; fi
       [ -d .remote/lock ] && echo \"锁：有（pid \$(cat .remote/lock/pid 2>/dev/null || echo 同步中)）\"
       [ -f .remote/run.cmd ] && echo \"上次：\$(cat .remote/run.cmd)，退出码 \$(cat .remote/run.rc 2>/dev/null || echo 未结束)\"
-      free -h | sed -n 2p; df -h ~ | tail -1" ;;
-  attach) follow ;;
+      free -h | sed -n 2p; df -h ~ | tail -1" || echo '连不上'; done ;;
+  attach) pick_running; follow ;;
   scenario)
     [ $# -ge 1 ] || { echo '用法：remote.sh scenario <卡> [参数]'; exit 2; }
     args=() keep_world='' keep_dim='' extra=()
@@ -93,6 +118,7 @@ case "$cmd" in
         *) args+=("$1"); shift ;;
       esac
     done
+    pick_idle
     lock_or_die
     trap unlock EXIT
     push

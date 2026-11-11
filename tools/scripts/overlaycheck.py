@@ -4,13 +4,15 @@
 11-08 起因：发酵蜘蛛眼（台账早写着 12 个方向在用、来路窄）和末影人被 Born in Chaos 全群系权重稀释，
 都是资料里有、没人拿来算，等用户撞上才修。台账要当体检用，不是做完放着。
 
-查五类：
+查六类：
   ① 刷怪占比：每个群系最终刷怪表（tools/reports/costaudit/spawndump.json，scenario.py spawndump 导出）对比原版，
      原版怪被冲淡多少、原版不刷怪的地方（蘑菇岛、深暗之域、主城）现在刷不刷。
   ② 掉落供给：被冲淡的原版怪 × 它掉的抢手材料（台账跨方向 ≥5 或我们循环在要）× 有没有别的可续来源。
   ③ 循环需求：每日订单、淬炼、纪元钥匙、岛上专卖要的东西，必须有可续来源（不能只靠首领/结构箱子）。
   ④ 配方冲突：同一个摆法（含标签展开后能同时满足）出两个不同产物，玩家只能拿到其中一个。
   ⑤ 一步套利：从系统商店买原料、一步合成后卖给系统商店，能稳赚。
+  ⑥ 代码刷怪底账（V8）：入侵、波次、首领召唤、刷怪笼这些不进群系表的路，读 world_ledger.json 认得；
+     底账缺失或记为疑似漏洞就报，明细按模组列进报告。
 每条问题要么改掉，要么写进 tools/scripts/overlay_known.json（写清理由与来源），否则 datacheck 不通过。
 用法：python3 tools/scripts/overlaycheck.py [--all] ；datacheck.py 自动调用。
 """
@@ -486,6 +488,28 @@ def check_arbitrage(problems, report, dump):
     report['套利'] = rows
 
 
+# ---------- ⑥ 代码刷怪底账（V8） ----------
+WORLD_LEDGER = ROOT / 'tools/scripts/world_ledger.json'
+
+
+def check_spawn_ledger(problems, report):
+    """读 V8 底账里的代码刷怪：入侵、波次、首领召唤、刷怪笼这些不进群系表的路也认得。
+    群系刷怪表仍在 ① 按 spawndump 判，这里不重复；只把「表外凭空多出的怪」和底账缺失摆到台面。"""
+    if not WORLD_LEDGER.exists():
+        problems.append(('spawn-ledger', '缺 world_ledger.json', '代码刷怪无处核；先跑 tools/reports/v8/build_world_ledger.py'))
+        return
+    rows = [r for r in load_json(WORLD_LEDGER)['行'] if r.get('通道') == '刷怪']
+    mods = collections.defaultdict(lambda: collections.Counter())
+    for r in rows:
+        mods[r['模组']][r['结论']] += 1
+    report['代码刷怪'] = {m: dict(c) for m, c in sorted(mods.items())}
+    report['代码刷怪说明'] = '按模组统计 V8 底账 刷怪 通道；群系表外的怪（召唤/波次/刷怪笼）看这里，明细见 world_ledger.json。'
+    for r in rows:
+        if r.get('结论') == '疑似漏洞':
+            problems.append((f"spawn-ledger:{r['模组']}|{r['来源']}",
+                             f"底账记为疑似漏洞：{r['模组']} {r['来源']}", r.get('理由', '')[:80]))
+
+
 ledger_cache = {}
 
 
@@ -501,6 +525,7 @@ def run():
     check_loops(problems, report, full, need, drops, dump)
     check_conflicts(problems, report, dump)
     check_arbitrage(problems, report, dump)
+    check_spawn_ledger(problems, report)
     new = [p for p in problems if p[0] not in known]
     stale = [k for k in known if k not in {p[0] for p in problems}]
     report['问题'] = [{'键': k, '问题': a, '影响': b, '已记录': k in known, '理由': known.get(k, '')} for k, a, b in problems]

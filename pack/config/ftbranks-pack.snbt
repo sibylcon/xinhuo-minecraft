@@ -1,0 +1,29 @@
+{
+	// F45 普通玩家命令堵口：非 OP 玩家不该用的管理/调试/改数据命令。OP 不受影响（条件 not op）。
+	// spark/cmdconfig 注册晚于 Ranks 收节点、give_me_kit 命令内部自拒，三条不在此列（见底账「不需管」）。
+	// 清单与理由见 tools/scripts/permissions_ledger.json 的 f45_command_policy 与 docs/任务/F45。
+	f45_guard: {
+		name: "命令守卫"
+		power: 100000
+		condition: {
+			type: "not"
+			condition: "op"
+		}
+		command.kubejs: false
+		command.kjs: false
+		command.servercore: false
+		command.sc: false
+		command.mobcaps: false
+		command.modernfix: false
+		command.speed: false
+		command.cdg.oil.set: false
+		command.cdg.oil.regenerate: false
+		command.solonion.clear: false
+		command.solonion.resetOrigin: false
+		command.solonion.resetAllOrigins: false
+		command.atmosphere: false
+		command.ars-dropless: false
+		command.neoforge.track: false
+		command.vinery.dump: false
+	}
+}

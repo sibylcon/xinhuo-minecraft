@@ -79,6 +79,7 @@ var LDCollections = (() => {
       throw err;
     }
     LDShop.apply(p, a);
+    console.info('[ldtel] trade ' + String(p.getGameProfile().getName()) + ' colpay collection ' + Number(n));
     return true;
   }
   function itemText(items) {

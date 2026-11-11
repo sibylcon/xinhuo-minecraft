@@ -5411,5 +5411,418 @@
    "审查组": "yungsapi/指令",
    "理由": "无明确玩家/管理员证据，登记基线，待指令树核实"
   }
- ]
+ ],
+ "f45_command_policy": {
+  "说明": "F45（11-11）普通玩家命令堵口。实现＝pack/config/ftbranks-pack.snbt 的 f45_guard 等级（条件 not op，power 100000），随包分发，不放世界目录。11-11 修退回：give_me_kit 移出封禁、补封 4 条、补顶层逐项表、spark 改真敲抓回包。",
+  "封": {
+   "cdg oil set / regenerate": "改油田储量＝无限柴油；非 OP 探针返回 0（未报无权限）→封",
+   "solonion clear / resetOrigin / resetAllOrigins": "探针返回 1，真清空食物记录→封",
+   "kubejs / kjs": "探针 kubejs hand 返回 1→封",
+   "servercore / sc": "探针 status 返回 1→封",
+   "mobcaps": "探针返回 1→封",
+   "modernfix": "调试类→封",
+   "speed": "探针返回 1，调移速→封",
+   "atmosphere": "局部天气增删，干扰他人洒水器",
+   "ars-dropless": "全生物掉落模拟，卡服",
+   "neoforge track": "性能追踪调试",
+   "vinery dump": "调试导出"
+  },
+  "不需管": {
+   "spark": "注册晚于 Ranks；spark 自带 PermissionAPI 节点非 OP 全 false，非 OP 真敲收到「You do not have permission」（场景验）",
+   "cmdconfig": "CreativeCore 的开配置界面命令；改配置的 ConfigurationChangePacket 内有 hasPermissions 校验，命令本身返回 0 无副作用",
+   "cmdtest": "CreativeCore 内部测试注册表，无测试时只报 invalid_test，无副作用",
+   "give_me_kit": "FTB Essentials Kit.playerCanGetKit＝OP 或有 ftbessentials.give_me_kit.<礼包> 节点；包里无任何等级发此节点，非 OP 被命令自拒（场景验）"
+  },
+  "放行（验证仍可用）": [
+   "home",
+   "sethome",
+   "delhome",
+   "warp",
+   "tpa",
+   "tpahere",
+   "tpaccept",
+   "tpdeny",
+   "back",
+   "rtp",
+   "ftbchunks",
+   "ftbteams",
+   "guild",
+   "menu",
+   "lctrade",
+   "lcclaims",
+   "leaderboard",
+   "ldhints",
+   "farmguide",
+   "lcterminal",
+   "cdg oil get",
+   "solonion diversity"
+  ],
+  "顶层逐项": {
+   "ae2": {
+    "判定": "放",
+    "理由": "只有顶层字面量、无可执行子节点（子命令要 OP）"
+   },
+   "almostunified": {
+    "判定": "放",
+    "理由": "只打印统一信息，只读"
+   },
+   "apoth": {
+    "判定": "放",
+    "理由": "只有顶层、无可执行子节点"
+   },
+   "ars-chunks": {
+    "判定": "放",
+    "理由": "列自己的区块加载器；查别人要 OP"
+   },
+   "ars-dropless": {
+    "判定": "封（f45_guard）",
+    "理由": "对全部生物模拟掉落表的调试命令，可被反复敲来卡服"
+   },
+   "ars-light": {
+    "判定": "放",
+    "理由": "个人光源开关"
+   },
+   "atmosphere": {
+    "判定": "封（f45_guard）",
+    "理由": "Slice&Dice 内嵌天气库：local add/replace/remove 能在任意位置增删全服局部天气，会干扰别人洒水器"
+   },
+   "back": {
+    "判定": "放",
+    "理由": "FTB Essentials 回上个位置，玩家常用"
+   },
+   "balm": {
+    "判定": "放",
+    "理由": "只有顶层、无可执行子节点"
+   },
+   "c": {
+    "判定": "放",
+    "理由": "Create 别名：本地配置、debuginfo、highlight（只发高亮框）"
+   },
+   "catnip": {
+    "判定": "放",
+    "理由": "本地配置，只读"
+   },
+   "cca_api": {
+    "判定": "放",
+    "理由": "只打印 API 信息"
+   },
+   "cdg": {
+    "判定": "封（f45_guard）·部分",
+    "理由": "oil set/regenerate 封（无限柴油）；oil get 只读放行"
+   },
+   "chunks": {
+    "判定": "放",
+    "理由": "ftbchunks 重定向，领地"
+   },
+   "cmdconfig": {
+    "判定": "不需管",
+    "理由": "注册晚于 Ranks 收节点；改配置包内有 hasPermissions 校验，命令本身无副作用"
+   },
+   "cmdtest": {
+    "判定": "不需管",
+    "理由": "注册晚于 Ranks；CreativeCore 测试注册表为空，只报 invalid_test"
+   },
+   "coe": {
+    "判定": "放",
+    "理由": "只有顶层、无可执行子节点"
+   },
+   "config": {
+    "判定": "放",
+    "理由": "NeoForge config showfile，只给文件链接"
+   },
+   "create": {
+    "判定": "放",
+    "理由": "debuginfo/highlight，无写入"
+   },
+   "delhome": {
+    "判定": "放",
+    "理由": "删自己的家"
+   },
+   "enderchest": {
+    "判定": "放",
+    "理由": "FTB Essentials 开自己的末影箱，便利功能，不产出物品"
+   },
+   "farmguide": {
+    "判定": "放",
+    "理由": "我们的种田指引"
+   },
+   "fluxnetworks": {
+    "判定": "放",
+    "理由": "只有顶层、无可执行子节点"
+   },
+   "ftbchunks": {
+    "判定": "放",
+    "理由": "领地"
+   },
+   "ftblibrary": {
+    "判定": "放",
+    "理由": "本地客户端配置"
+   },
+   "ftbteams": {
+    "判定": "放",
+    "理由": "队伍"
+   },
+   "ftbultimine": {
+    "判定": "放",
+    "理由": "客户端/本人配置"
+   },
+   "give_me_kit": {
+    "判定": "不需管",
+    "理由": "FTB Essentials Kit.playerCanGetKit＝OP 或有 ftbessentials.give_me_kit.<礼包> 节点；包里无任何等级发此节点，非 OP 被命令自拒（场景验）"
+   },
+   "gl": {
+    "判定": "放",
+    "理由": "grieflogger 别名，只有顶层、无可执行子节点"
+   },
+   "grieflogger": {
+    "判定": "放",
+    "理由": "只有顶层、无可执行子节点（查询要 OP）"
+   },
+   "guild": {
+    "判定": "放",
+    "理由": "公会菜单"
+   },
+   "help": {
+    "判定": "放",
+    "理由": "帮助"
+   },
+   "home": {
+    "判定": "放",
+    "理由": "回家"
+   },
+   "kickme": {
+    "判定": "放",
+    "理由": "踢自己下线"
+   },
+   "kjs": {
+    "判定": "封（f45_guard）",
+    "理由": "kubejs 别名，调试"
+   },
+   "kubejs": {
+    "判定": "封（f45_guard）",
+    "理由": "hand/dump 等调试，探针返回 1"
+   },
+   "lcbaltop": {
+    "判定": "放",
+    "理由": "货币排行，只读"
+   },
+   "lcclaims": {
+    "判定": "放",
+    "理由": "Lightman 领地购买"
+   },
+   "lcconfig": {
+    "判定": "放",
+    "理由": "只改 lightmanscurrency:client 本人客户端配置；server/common 只能 view"
+   },
+   "lcterminal": {
+    "判定": "放",
+    "理由": "交易终端"
+   },
+   "lctrade": {
+    "判定": "放",
+    "理由": "玩家间交易"
+   },
+   "lctradeaccept": {
+    "判定": "放",
+    "理由": "接受交易"
+   },
+   "ld-scenario": {
+    "判定": "测试专用",
+    "理由": "测试服场景命令，线上不存在"
+   },
+   "ldhints": {
+    "判定": "放",
+    "理由": "我们的提示开关"
+   },
+   "leaderboard": {
+    "判定": "放",
+    "理由": "排行榜"
+   },
+   "list": {
+    "判定": "放",
+    "理由": "原版在线列表"
+   },
+   "listhomes": {
+    "判定": "放",
+    "理由": "列自己的家"
+   },
+   "listwarps": {
+    "判定": "放",
+    "理由": "列传送点"
+   },
+   "me": {
+    "判定": "放",
+    "理由": "原版聊天"
+   },
+   "mek": {
+    "判定": "放",
+    "理由": "只有顶层、无可执行子节点"
+   },
+   "menu": {
+    "判定": "放",
+    "理由": "主菜单"
+   },
+   "mnl": {
+    "判定": "放",
+    "理由": "moonlight 重定向"
+   },
+   "mobcaps": {
+    "判定": "封（f45_guard）",
+    "理由": "调试，探针返回 1"
+   },
+   "modernfix": {
+    "判定": "封（f45_guard）",
+    "理由": "调试"
+   },
+   "moonlight": {
+    "判定": "放",
+    "理由": "本地配置、掷骰子"
+   },
+   "msg": {
+    "判定": "放",
+    "理由": "私聊"
+   },
+   "neoforge": {
+    "判定": "封（f45_guard）·部分",
+    "理由": "track entity/blockentity 是性能追踪调试→封；tps/dimensions/mods/day/entity 只读放行"
+   },
+   "nickname": {
+    "判定": "放",
+    "理由": "改自己的昵称（FTB Essentials 默认玩家可用）"
+   },
+   "placebo": {
+    "判定": "放",
+    "理由": "hand/get_dimension_type 只打印信息"
+   },
+   "playerspawn": {
+    "判定": "放",
+    "理由": "回出生点"
+   },
+   "ponder": {
+    "判定": "放",
+    "理由": "Create 思索，客户端"
+   },
+   "puffish_skills": {
+    "判定": "放",
+    "理由": "只有顶层、无可执行子节点"
+   },
+   "random": {
+    "判定": "放",
+    "理由": "原版掷数，无写入"
+   },
+   "recording": {
+    "判定": "放",
+    "理由": "FTB Essentials 录制状态标记"
+   },
+   "rtp": {
+    "判定": "放",
+    "理由": "随机传送"
+   },
+   "sc": {
+    "判定": "封（f45_guard）",
+    "理由": "servercore 别名"
+   },
+   "servercore": {
+    "判定": "封（f45_guard）",
+    "理由": "status 等管理命令，探针返回 1"
+   },
+   "sethome": {
+    "判定": "放",
+    "理由": "设家"
+   },
+   "solonion": {
+    "判定": "封（f45_guard）·部分",
+    "理由": "clear/resetOrigin/resetAllOrigins 清食物记录→封；diversity 只读放行"
+   },
+   "spark": {
+    "判定": "不需管",
+    "理由": "注册晚于 Ranks；spark 自带 PermissionAPI 节点非 OP 全 false，非 OP 真敲收到「You do not have permission」（场景验）"
+   },
+   "speed": {
+    "判定": "封（f45_guard）",
+    "理由": "调自己移速，探针返回 1"
+   },
+   "streaming": {
+    "判定": "放",
+    "理由": "FTB Essentials 直播状态标记"
+   },
+   "supp": {
+    "判定": "放",
+    "理由": "supplementaries 重定向"
+   },
+   "supplementaries": {
+    "判定": "放",
+    "理由": "configs open 开客户端界面；reload 只从磁盘重读同一配置，无收益"
+   },
+   "teammsg": {
+    "判定": "放",
+    "理由": "队伍聊天"
+   },
+   "tell": {
+    "判定": "放",
+    "理由": "私聊"
+   },
+   "tf": {
+    "判定": "放",
+    "理由": "twilightforest 重定向"
+   },
+   "tffeature": {
+    "判定": "放",
+    "理由": "twilightforest 重定向"
+   },
+   "tm": {
+    "判定": "放",
+    "理由": "teammsg 重定向"
+   },
+   "tpa": {
+    "判定": "放",
+    "理由": "传送请求"
+   },
+   "tpaccept": {
+    "判定": "放",
+    "理由": "接受传送"
+   },
+   "tpahere": {
+    "判定": "放",
+    "理由": "请人过来"
+   },
+   "tpdeny": {
+    "判定": "放",
+    "理由": "拒绝传送"
+   },
+   "trashcan": {
+    "判定": "放",
+    "理由": "FTB Essentials 垃圾桶，只销毁自己物品"
+   },
+   "trigger": {
+    "判定": "放",
+    "理由": "原版 trigger，只能动允许的记分项"
+   },
+   "twilightforest": {
+    "判定": "放",
+    "理由": "structure_util clear_display 只清本人显示"
+   },
+   "undergarden": {
+    "判定": "放",
+    "理由": "只有顶层、无可执行子节点"
+   },
+   "vinery": {
+    "判定": "封（f45_guard）·部分",
+    "理由": "dump 调试导出→封"
+   },
+   "w": {
+    "判定": "放",
+    "理由": "私聊"
+   },
+   "warp": {
+    "判定": "放",
+    "理由": "传送点"
+   },
+   "wine": {
+    "判定": "放",
+    "理由": "info/time/storage 只读"
+   }
+  },
+  "顶层数量说明": "卡目标写 94，但 V7 产物和 V7 卡里都找不到 94 的出处；tools/reports/v7/指令树-非OP可用节点.txt 去重后是 91 个顶层（含测试专用 ld-scenario），本表以树文件为准逐项列出，修后场景 tree 阶段另导一份 notes「非 OP 可用顶层」。"
+ }
 }

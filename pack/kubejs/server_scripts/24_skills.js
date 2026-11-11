@@ -71,6 +71,7 @@ var LDSkills = (() => {
       throw err;
     }
     LDShop.apply(p, a);
+    console.info('[ldtel] trade ' + String(p.getGameProfile().getName()) + ' skillpay skill_level ' + n);
     p.persistentData.putLong('liandong_skill_copper', 0);
     return true;
   }

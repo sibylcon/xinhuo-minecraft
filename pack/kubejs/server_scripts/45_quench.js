@@ -118,6 +118,7 @@ var LDQuench = (() => {
     try {
       LDShop.money(a, -step.fee);
       LDShop.apply(p, a);
+      console.info('[ldtel] trade ' + String(p.getGameProfile().getName()) + ' quenchfee quench ' + (-step.fee));
     } catch (err) {
       return {fee: 0, failed: true, msg: '淬炼 +' + (lv + 1) + ' 要 ' + step.fee + ' 铜：' + String(err && err.message ? err.message : err)};
     }
