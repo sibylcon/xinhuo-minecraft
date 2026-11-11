@@ -21,7 +21,8 @@ OUT = ROOT / 'tools/reports/k1'
 REPORT = OUT / 'seed-trials.json'
 PROPS = SERVER / 'server.properties'
 HELPER = SERVER / 'kubejs/server_scripts/99_o2_seed_probe.js'
-JAVA = ROOT / 'tools/temurin-21/jdk-21.0.13+9/Contents/Home/bin/java'
+# LD_JAVA 优先（家里测试机 ld-test 设为 /opt/jdk21/bin/java，见 O13），否则用本机 Mac 自带的 Temurin。
+JAVA = Path(os.environ.get('LD_JAVA') or ROOT / 'tools/temurin-21/jdk-21.0.13+9/Contents/Home/bin/java')
 ALLOWED = ['plains', 'forest', 'birch_forest', 'meadow', 'cherry_grove', 'flower_forest']
 QUERIES = {
     'village': 'structure #minecraft:village',

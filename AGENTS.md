@@ -24,7 +24,7 @@ Codex 自动读本文件，Claude/DeepSeek 经 CLAUDE.md 导入。**本文件只
 1. `bash tools/scripts/handoff_check.sh`（只读体检；看线上加 `--remote`）。
 2. 读 `STATUS.md`：有「断点」→ 按该卡「断点核实」确认后续做；有「待验收」且执行者不是你 → 先验收；否则按第 7 节在自己那道接卡。
 3. 只读该卡「线索」列的文件，其余按需 grep。动手前按涉及的东西 grep `docs/踩坑.md`；报错先 grep 报错原文。
-4. **领卡**：看 STATUS「执行者」——已被领且在 2 小时内、或写入范围重叠 → 换下一张；测试服（`scenario.py`）同时只许一个窗口。可做就在「执行者」加一行「卡号 模型 时间 写入范围」，卡片状态改「🔄 模型 时间」，做完删。超过 2 小时没更新的行视为中断，按「断点核实」接手。
+4. **领卡**：看 STATUS「执行者」——已被领且在 2 小时内、或写入范围重叠 → 换下一张；测试服（`remote.sh`/`scenario.py`）同时只许一个窗口。可做就在「执行者」加一行「卡号 模型 时间 写入范围」，卡片状态改「🔄 模型 时间」，做完删。超过 2 小时没更新的行视为中断，按「断点核实」接手。
 
 ## 4 做卡（执行窗口）
 **不跑偏**
@@ -39,8 +39,8 @@ Codex 自动读本文件，Claude/DeepSeek 经 CLAUDE.md 导入。**本文件只
 - 只有四种情况能停在半路，停时卡末写「停止原因＋证据＋剩余验收项」：①用户叫停；②权限或外部条件阻塞；③同一项连改 3 轮不过（夹具问题 2 轮；DeepSeek 见第 7 节「转道」）；④上下文确实不足以可靠继续（写明具体风险）。
 
 **测试**（能静态就不起服）
-- 纯数据（配方、战利品、进度、标签、配置、语言）：只跑 `python3 tools/scripts/datacheck.py`（自带覆盖层、阶段、数值各层体检）。报出的每条问题要么修掉，要么在对应 known 文件写明理由。加删模组、改 biome_modifier 后先跑 `python3 tools/scripts/scenario.py spawndump` 并把产物拷进 `tools/reports/costaudit/`。
-- 脚本逻辑和交互：写 `tools/scenarios/<卡>.js`，`python3 tools/scripts/scenario.py <卡>` 一条命令跑完，达「对」级。玩家一律用公用夹具 `LDTest`（`_lib.js`）；夹具坑改 `_lib.js` 并跑 `scenario.py lib`。
+- 纯数据（配方、战利品、进度、标签、配置、语言）：只跑 `python3 tools/scripts/datacheck.py`（自带覆盖层、阶段、数值各层体检）。报出的每条问题要么修掉，要么在对应 known 文件写明理由。加删模组、改 biome_modifier 后先跑 `tools/scripts/remote.sh scenario spawndump` 并把产物拷进 `tools/reports/costaudit/`。
+- 脚本逻辑和交互：写 `tools/scenarios/<卡>.js`，`tools/scripts/remote.sh scenario <卡>` 一条命令跑完，达「对」级（家里测试机 ld-test 跑、报告拉回本机，参数同 `scenario.py`；连不上才退回本机 `python3 tools/scripts/scenario.py`，见运维手册第 21 节）。玩家一律用公用夹具 `LDTest`（`_lib.js`）；夹具坑改 `_lib.js` 并跑 `scenario.py lib`。
 - 「能打/能用/能交」必须用玩家真实动作证明一次（真攻击、真右键、真交付）；设血量、命令给予、直调函数只用来准备和清场。
 - 只断言我们源里的逻辑；模组自身行为（开界面、传送、首领波次）场景只核命令能被解析。失败原因在夹具、同项 2 轮不过，且被测代码只是挂在事件上的一行调用 → 该项记「静」（贴那行代码）交发布卡冒烟。
 - 图形客户端只看文字、贴图、界面、乱码；同一问题失败 2 次记「端未测」交发布卡。TPS、ERROR 差集、断电重启由发布卡统一做。
@@ -61,7 +61,7 @@ Codex 自动读本文件，Claude/DeepSeek 经 CLAUDE.md 导入。**本文件只
 
 ## 6 硬边界（所有窗口）
 - 不重置世界，不删玩家/账本/技能数据，不对外发布，不开新端口；保留全部已有改动。
-- 执行窗口不碰线上（ssh、mc update），不提交、不 commit/reset/stash/切分支。提交只在 Claude 窗口，提交说明写卡号。
+- 执行窗口不碰线上（ssh 线上机、mc update；家里测试机 `ld-test` 可以 ssh），不提交、不 commit/reset/stash/切分支。提交只在 Claude 窗口，提交说明写卡号。
 - 都在主目录 main 上改，不开 worktree、不切分支、不擅自开子会话。调度器 `tools/ai/` 已停用；旧 `ai/*` 分支、`work/wt/`、`work/pack-legacy.git` 不删；`ops/` 不入库。
 - 游戏源只有 `pack/`，运维源只有 `ops/`；`test-server/` 是测试环境，`dist/` 是产物（只留最近两版），不得用旧产物覆盖新源，不重跑一次性生成器（清单见踩坑）。
 - packwiz 只用 `tools/packwiz/pw`，禁止 `update --all`；不改 jar、不加兼容补丁模组、不用空资源或屏蔽日志掩盖问题。

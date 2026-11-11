@@ -52,6 +52,10 @@ elif [ -n "$pid" ] && ps -p "$pid" -o command= 2>/dev/null | grep -q java; then
 else
   echo "[测试服] 未运行"
 fi
+if [ "${HANDOFF_SKIP_REMOTE_TEST:-0}" != 1 ] && grep -q '^Host ld-test' ~/.ssh/config 2>/dev/null; then
+  r=$(ssh -o BatchMode=yes -o ConnectTimeout=3 ld-test "pgrep -f 'unix_args[.]txt nogui' >/dev/null && echo 在跑 || echo 空闲; [ -d minecraft/.remote/lock ] && echo '·有锁'" 2>/dev/null | tr '\n' ' ')
+  echo "[家里测试机 ld-test] ${r:-连不上（不在家里局域网？）}；用 tools/scripts/remote.sh"
+fi
 props=$(grep -E '^(online-mode|server-ip)=' test-server/server.properties 2>/dev/null | tr '\n' ' ')
 extra=$(ls test-server/kubejs/server_scripts 2>/dev/null | grep -vxF -f <(ls pack/kubejs/server_scripts 2>/dev/null))
 echo "  配置：${props:-无}${extra:+ · 有 pack 之外的脚本：$(echo $extra)}"
