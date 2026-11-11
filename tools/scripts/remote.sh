@@ -21,7 +21,7 @@ lock_or_die() {
     if pgrep -f 'unix_args[.]txt nogui' >/dev/null; then echo '远端测试服正在跑，不动它'; exit 3; fi
     if ! mkdir .remote/lock 2>/dev/null; then
       p=\$(cat .remote/lock/pid 2>/dev/null || true)
-      if [ -n \"\$p\" ] && kill -0 \"\$p\" 2>/dev/null; then echo \"远端已有场景在跑（pid \$p）\"; exit 3; fi
+      if [ -n \"\$p\" ] && kill -0 \"\$p\" 2>/dev/null; then echo \"远端已有场景在跑（pid \${p}）\"; exit 3; fi
       if [ -z \"\$p\" ] && [ -n \"\$(find .remote/lock -maxdepth 0 -mmin -30)\" ]; then echo '别的窗口正在同步（锁 30 分钟内）'; exit 3; fi
       rm -rf .remote/lock; mkdir .remote/lock
     fi"
@@ -52,7 +52,7 @@ follow() {  # 跟远端输出直到结束；Ctrl-C 只断开跟随
   pull
   local rc
   rc=$(ssh_ "cat $RDIR/.remote/run.rc 2>/dev/null" || echo '?')
-  echo "（远端 ld-test 运行，退出码 $rc；报告已拉回本机 tools/reports/）"
+  echo "（远端 ld-test 运行，退出码 ${rc}；报告已拉回本机 tools/reports/）"
   [ "$rc" = 0 ]
 }
 
@@ -109,5 +109,5 @@ case "$cmd" in
       for i in 1 2 3 4 5 6 7 8 9 10; do [ -s .remote/run.pid ] && [ -f .remote/lock/pid ] && break; sleep 0.3; done"
     trap - EXIT   # 锁归远端进程，结束时它自己删
     follow ;;
-  *) echo "未知子命令 $cmd（scenario/attach/status/sync/shell）"; exit 2 ;;
+  *) echo "未知子命令 ${cmd}（scenario/attach/status/sync/shell）"; exit 2 ;;
 esac
