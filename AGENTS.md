@@ -40,7 +40,7 @@ Codex 自动读本文件，Claude/DeepSeek 经 CLAUDE.md 导入。**本文件只
 
 **测试**（能静态就不起服）
 - 纯数据（配方、战利品、进度、标签、配置、语言）：只跑 `python3 tools/scripts/datacheck.py`（自带覆盖层、阶段、数值各层体检）。报出的每条问题要么修掉，要么在对应 known 文件写明理由。加删模组、改 biome_modifier 后先跑 `tools/scripts/remote.sh scenario spawndump` 并把产物拷进 `tools/reports/costaudit/`。
-- 脚本逻辑和交互：写 `tools/scenarios/<卡>.js`，`tools/scripts/remote.sh scenario <卡>` 一条命令跑完，达「对」级（家里测试机 ld-test 跑、报告拉回本机，参数同 `scenario.py`；连不上才退回本机 `python3 tools/scripts/scenario.py`，见运维手册第 21 节）。玩家一律用公用夹具 `LDTest`（`_lib.js`）；夹具坑改 `_lib.js` 并跑 `scenario.py lib`。
+- 脚本逻辑和交互：写 `tools/scenarios/<卡>.js`，`tools/scripts/remote.sh scenario <卡>` 一条命令跑完，达「对」级（家里测试机 ld-test 跑、报告拉回本机，参数同 `scenario.py`；连不上才退回本机 `python3 tools/scripts/scenario.py`，见运维手册第 21 节）。旧卡里写的 `python3 tools/scripts/scenario.py <卡> 参数` 一律照原参数换成 `tools/scripts/remote.sh scenario <卡> 参数`。玩家一律用公用夹具 `LDTest`（`_lib.js`）；夹具坑改 `_lib.js` 并跑 `remote.sh scenario lib`。
 - 「能打/能用/能交」必须用玩家真实动作证明一次（真攻击、真右键、真交付）；设血量、命令给予、直调函数只用来准备和清场。
 - 只断言我们源里的逻辑；模组自身行为（开界面、传送、首领波次）场景只核命令能被解析。失败原因在夹具、同项 2 轮不过，且被测代码只是挂在事件上的一行调用 → 该项记「静」（贴那行代码）交发布卡冒烟。
 - 图形客户端只看文字、贴图、界面、乱码；同一问题失败 2 次记「端未测」交发布卡。TPS、ERROR 差集、断电重启由发布卡统一做。
