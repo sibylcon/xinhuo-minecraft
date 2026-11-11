@@ -252,7 +252,7 @@ var LDHub = (() => {
     var pos = [sg.x, sg.y, sg.z].map(function (v) { return Number(v).toFixed(3); }).join(' ');
     // Rotation 0 = 正面朝南，站在墙前往北看是正字；不加底色、不受明暗影响，像漆在墙上。
     server.runCommandSilent('execute in ' + HUB + ' run summon minecraft:text_display ' + pos +
-      ' {Tags:["' + SIGN_TAG + '"],billboard:"fixed",Rotation:[0f,0f],background:0,shadow:0b,line_width:400,' +
+      ' {Tags:["' + SIGN_TAG + '"],billboard:"fixed",alignment:"center",Rotation:[0f,0f],background:0,shadow:0b,line_width:400,' +
       'brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],' +
       'translation:[0f,0f,0f],scale:[' + k + ',' + k + ',' + k + ']},text:\'' + text + '\'}');
     data.putBoolean(key, true);
@@ -468,7 +468,7 @@ var LDHub = (() => {
         .replace(/\\/g, '\\\\').replace(/'/g, "\\'");
       var pos = [w.x + 0.5, w.y + 4, w.z + 0.5].map(function (v) { return Number(v).toFixed(3); }).join(' ');
       server.runCommandSilent('execute in ' + HUB + ' run summon minecraft:text_display ' + pos +
-        ' {Tags:["ld_hub_label"],billboard:"center",view_range:4.0f,background:1073741824,shadow:1b,line_width:300,' +
+        ' {Tags:["ld_hub_label"],billboard:"center",alignment:"center",view_range:4.0f,background:1073741824,shadow:1b,line_width:300,' +
         'brightness:{sky:15,block:15},transformation:{left_rotation:[0f,0f,0f,1f],right_rotation:[0f,0f,0f,1f],' +
         'translation:[0f,0f,0f],scale:[2.5f,2.5f,2.5f]},text:\'' + text + '\'}');
       data.putBoolean(key, true);
@@ -483,7 +483,7 @@ var LDHub = (() => {
       if (String(en.type) === 'minecraft:text_display' && en.getTags().contains(BOARD_TAG)) found = true;
     });
     if (!found) server.runCommandSilent('execute in ' + HUB + ' run summon minecraft:text_display ' +
-      b.x + ' ' + b.y + ' ' + b.z + ' {Tags:["' + BOARD_TAG + '"],billboard:"center",line_width:200,text:\'""\'}');
+      b.x + ' ' + b.y + ' ' + b.z + ' {Tags:["' + BOARD_TAG + '"],billboard:"center",alignment:"center",line_width:200,text:\'""\'}');
     // JSON 作为 SNBT 单引号字符串传递，需要再转义反斜线与单引号。
     var text = JSON.stringify({text: boardLines(server).join('\n')}).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
     server.runCommandSilent('execute in ' + HUB + ' run data modify entity @e[type=minecraft:text_display,tag=' +

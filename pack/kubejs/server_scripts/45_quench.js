@@ -30,6 +30,31 @@ var LDQuench = (() => {
     m.set(holder(server, enchantOf(stack)), lv);
     EH.setEnchantments(stack, m.toImmutable());
   }
+  // F36：这件装备到过的最高级记在装备自己的 custom_data 上，跟着物品交易/转手走，不按玩家记。
+  // 老装备没有记录时把当前等级当作已到过，所以只有冲上更高一级才值得全服播一次。
+  // 键拼开写：datacheck 会把连写的 namespace:id 当注册表 ID 查，这里只是 custom_data 键。
+  var PEAK_KEY = 'liandong' + ':quench_peak';
+  function peakOf(stack) {
+    var tag = stack.getCustomData();
+    return tag.contains(PEAK_KEY) ? tag.getInt(PEAK_KEY) : -1;
+  }
+  // 已知到过的最高级：记录和当前等级取大（老装备没有记录时就是当前等级）。
+  function reached(server, stack) {
+    var peak = peakOf(stack), lv = level(server, stack);
+    return peak > lv ? peak : lv;
+  }
+  function isNewPeak(server, stack, target) {
+    return target > reached(server, stack);
+  }
+  function shouldBroadcast(server, stack, target) {
+    return target >= cfg.broadcast_from && isNewPeak(server, stack, target);
+  }
+  function recordPeak(stack, target) {
+    if (peakOf(stack) >= target) return;
+    var tag = stack.getCustomData();
+    tag.putInt(PEAK_KEY, target);
+    stack.setCustomData(tag);
+  }
   function preview(p) {
     var gear = p.getMainHandItem(), lv = level(p.server, gear);
     if (lv < 0 || lv >= cfg.max_level) return null;
@@ -67,7 +92,12 @@ var LDQuench = (() => {
     if (mat.isEmpty() || String(mat.id) !== step.material) return {result: 'wrong', level: lv, need: step.material};
     mat.shrink(1);
     var r = (roll === undefined || roll === null) ? Math.random() : roll;
-    if (r < step.chance) { setLevel(server, gear, lv + 1); return {result: 'up', level: lv + 1}; }
+    if (r < step.chance) {
+      var next = lv + 1, fresh = shouldBroadcast(server, gear, next);
+      setLevel(server, gear, next);
+      recordPeak(gear, next);
+      return {result: 'up', level: next, fresh: fresh};
+    }
     var next = lv - (step.fail_drop || 0), result = next < lv ? 'down' : 'keep';
     if (step.fail_wear && gear.isDamageableItem()) {
       var max = gear.getMaxDamage();
@@ -113,12 +143,13 @@ var LDQuench = (() => {
       .append(Text.darkGray(tail)));
     var sound = {up: 'minecraft:block.smithing_table.use', keep: 'minecraft:block.anvil.land', down: 'minecraft:block.anvil.land', crack: 'minecraft:entity.item.break', max: 'minecraft:block.anvil.land'}[out.result];
     p.server.runCommandSilent('playsound ' + sound + ' block ' + name);
-    if (out.result === 'up' && out.level >= cfg.broadcast_from) {
+    if (out.result === 'up' && out.fresh === true && out.level >= cfg.broadcast_from) {
       p.server.tell(Text.gold(name + ' 把 ').append(gear.getHoverName()).append(Text.gold(' 淬到了 +' + out.level)));
     }
     return words[out.result](out.level) + tail;
   }
-  return {preview: preview, ready: ready, announce: announce, attempt: attempt, level: level, charge: charge, tellResult: tellResult};
+  return {preview: preview, ready: ready, announce: announce, attempt: attempt, level: level, charge: charge, tellResult: tellResult,
+    peak: peakOf, isNewPeak: isNewPeak, shouldBroadcast: shouldBroadcast};
 })();
 
 BlockEvents.rightClicked('minecraft:smithing_table', e => {

@@ -21,6 +21,15 @@ function at(p, x, y, z) {
 function telHas(LDHub, prefix) {
   return LDHub.telLog.some(function (line) { return String(line).indexOf(prefix) === 0; });
 }
+// 浮字缩放在实体 transformation.scale 里（F27）：读回真实实体 NBT，不给默认值兜底。
+function labelScale(en) {
+  var tag = en.saveWithoutId(new (Java.loadClass('net.minecraft.nbt.CompoundTag'))());
+  var list = tag.getCompound('transformation').getList('scale', 5);
+  return list.size() === 3 ? [list.getFloat(0), list.getFloat(1), list.getFloat(2)] : null;
+}
+function labelAlignment(en) {
+  return String(en.saveWithoutId(new (Java.loadClass('net.minecraft.nbt.CompoundTag'))()).getString('alignment'));
+}
 
 ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
   .then(e.commands.argument('phase', Java.loadClass('com.mojang.brigadier.arguments.StringArgumentType').word())
@@ -72,6 +81,12 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         checks['摆渡人14位'] = ferries>=14;
         checks['岛名浮字14块'] = labels.length===14;
         checks['东岛浮字内容'] = eastText.indexOf('东岛·商铺')>=0;
+        var labelScales = labels.map(function (en) { return labelScale(en); });
+        checks['岛名浮字缩放2.5'] = labels.length===14 && labelScales.every(function (s) {
+          return !!s && Math.abs(s[0]-2.5)<0.001 && Math.abs(s[1]-2.5)<0.001 && Math.abs(s[2]-2.5)<0.001;
+        });
+        notes['浮字缩放'] = labelScales;
+        notes['浮字对齐'] = labels.map(function (en) { return labelAlignment(en); });
         notes['摆渡人位置']=ferryPositions; notes['浮字位置']=labelPositions;
         notes['逐岛加载']=warps.map(w => ({id:w.id,loaded:hub.getChunkSource().hasChunk(w.x>>4,w.z>>4),marked:server.persistentData.getBoolean('ld_hub_label_'+w.id)}));
         notes['实体数量'] = {ferries:ferries,labels:labels.length}; notes['东岛文字']=eastText;

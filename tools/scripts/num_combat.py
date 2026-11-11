@@ -183,6 +183,94 @@ def old_calibration(d, stage, attr, entities):
             '保存属性': player['attributes'],
             '说明': '按当前物品属性重算，保留历史玩家属性；非历史版本战斗还原。自动暴击未合并期望后再过桶，避免非线性封顶误算；当前秒数为无暴击分支。装备槽0剑作为攻击工具；槽1帕克斯单列；读取真实保存的技能/火候修饰，不拿当前模板覆盖历史存档。'}
 
+def old_current(attr, model):
+    """从原始NBT重建剑与四件护甲的静态属性，保留逐条来源。"""
+    import zipfile
+    import balance
+    from week1_stats import read_nbt
+    path = ROOT / 'tools/reports/stage6/week1/1111/raw/world/playerdata/bf8d35e7-7736-40cc-9a19-ce5987980bae.dat'
+    saved = read_nbt(path)
+    docs = {}
+    with zipfile.ZipFile(next((ROOT / 'test-server/mods').glob('Apotheosis-*.jar'))) as jar:
+        for name in jar.namelist():
+            if name.startswith(('data/apotheosis/affixes/', 'data/apotheosis/gems/')) and name.endswith('.json'):
+                docs[name] = json.loads(jar.read(name))
+    for path_override in (ROOT / 'pack/kubejs/data/apotheosis').rglob('*.json'):
+        docs['data/apotheosis/' + str(path_override.relative_to(ROOT / 'pack/kubejs/data/apotheosis'))] = load(path_override)
+    attributes = {a['id']: a for a in saved['attributes']}
+    mods, equipment, dynamic = [], [], []
+    caps = enchantment_caps()
+    slots = {0: 'melee_weapon', 100: 'boots', 101: 'leggings', 102: 'chestplate', 103: 'helmet'}
+    for item in saved['Inventory']:
+        slot = item['Slot']
+        if slot not in slots:
+            continue
+        comp = item.get('components', {})
+        ench = effective_enchantments(comp.get('minecraft:enchantments', {}).get('levels', {}), caps)
+        equipment.append({'槽': slot, '物品': item['id'], '组件原文': comp, '生效附魔': ench})
+        for a in ('attack_damage', 'attack_speed') if slot == 0 else ('armor', 'armor_toughness'):
+            mods.append({'attribute': 'minecraft:generic.' + a, 'operation': 'add_value',
+                         'amount': attr(item['id'], a, 'MAINHAND' if slot == 0 else None), '来源': item['id']})
+        for ident, roll in comp.get('apotheosis:affixes', {}).items():
+            doc = docs['data/' + ident.replace(':', '/affixes/', 1) + '.json']
+            if doc['type'] != 'apotheosis:attribute':
+                dynamic.append({'物品': item['id'], '词条': ident, '原值': roll, '定义': doc})
+                continue
+            value = doc['values'][comp['apotheosis:rarity']]
+            if isinstance(value, dict):
+                value = value['min'] + (value['max'] - value['min']) * roll
+            mods.append({'attribute': doc['attribute'], 'operation': doc['operation'], 'amount': value, '来源': ident})
+        for socket in comp.get('apotheosis:socketed_gems', []):
+            gem = socket['item']['components']
+            ident = gem['apotheosis:gem']
+            doc = docs['data/' + ident.replace(':', '/gems/', 1) + '.json']
+            for bonus in doc['bonuses']:
+                cls = bonus.get('gem_class')
+                classes = cls.get('types', []) if isinstance(cls, dict) else [cls]
+                if 'apotheosis:' + slots[slot] not in classes:
+                    continue
+                effects = bonus.get('modifiers', [bonus])
+                for effect in effects:
+                    names = effect.get('attributes', [effect.get('attribute')])
+                    if not names[0]:
+                        dynamic.append({'宝石': ident, '定义': effect})
+                        continue
+                    for name in names:
+                        mods.append({'attribute': name, 'operation': effect['operation'],
+                                     'amount': effect['values'][gem['apotheosis:purity']], '来源': ident})
+        if slot >= 100:
+            lv = ench.get('liandong:quench_armor', 0)
+            if lv:
+                for effect in model.armor_enchant['effects']['minecraft:attributes']:
+                    mods.append({'attribute': effect['attribute'], 'operation': effect['operation'],
+                                 'amount': balance.level_value(effect['amount'], lv), '来源': 'liandong:quench_armor'})
+    def value(ident, default=0):
+        a = attributes.get(ident, {'base': default})
+        return apply_attribute(a['base'], a.get('modifiers', []) + [m for m in mods if m['attribute'] == ident])
+    sword = next(i for i in equipment if i['槽'] == 0)
+    ench = sword['生效附魔']
+    sharp = ench.get('minecraft:sharpness', 0)
+    factor = 1
+    if ench.get('liandong:quench_weapon', 0):
+        for effect in model.weapon_enchant['effects']['minecraft:damage']:
+            factor *= balance.level_value(effect['effect']['factor'], ench['liandong:quench_weapon'])
+    effects = {e['id']: e for e in saved.get('active_effects', [])}
+    resistance = effects.get('minecraft:resistance', {}).get('amplifier', -1) + 1
+    return {'阶段': 7, '档': 'old参考', '生命': value('minecraft:generic.max_health', 20),
+            '护甲': value('minecraft:generic.armor'), '韧性': value('minecraft:generic.armor_toughness'),
+            '附魔后单击': (value('minecraft:generic.attack_damage', 1) + (.5 * sharp + .5 if sharp else 0)) * factor,
+            '攻速': value('minecraft:generic.attack_speed', 4),
+            '保护EPF': sum(i['生效附魔'].get('minecraft:protection', 0) for i in equipment if i['槽'] >= 100),
+            '抗性倍率': max(0, 1 - .2 * resistance), '吸收生命': saved['AbsorptionAmount'],
+            '暴击率': value('apothic_attributes:crit_chance', .05), '暴击倍率': value('apothic_attributes:crit_damage', 1.5),
+            '当前生命附伤': value('apothic_attributes:current_hp_damage'),
+            '穿甲': value('apothic_attributes:armor_pierce'), '削甲': value('apothic_attributes:armor_shred'),
+            '出处': str(path.relative_to(ROOT)), '逐件装备': equipment,
+            '保存属性': saved['attributes'], '装备属性修饰': mods, '药水': saved.get('active_effects', []),
+            '条件词条': dynamic, '存档当前生命': saved['Health'],
+            '边界': '切换到槽0剑、满生命连续普攻参考；宝石按每个插槽一份，保存属性含药水/技能/炉/火候；条件触发、斩杀、回血与走位不计；药水假定续存。词缀roll线性插值。'}
+
+
 def calibrated_fights(player, entities):
     try:
         import tomllib
@@ -199,9 +287,9 @@ def calibrated_fights(player, entities):
             ident = spawn['entity']
             attrs = entities[ident][1]['attributes']
             hp = attrs['minecraft:generic.max_health']
-            settings = cfg.get('mobs', {}).get(ident.split(':')[1], {})
+            settings = cfg.get('mobs', {}).get(ident.split(':')[1].removeprefix('the_'), {})
             # 导出是旧快照；有已核 jar 基值时从基值套当前配置，禁止沿用旧倍率。
-            base = next((m for m in load(ROOT / 'tools/balance/mobs.json')['boss'] if m['id'] == ident), None)
+            base = next((m for m in load(ROOT / 'tools/balance/mobs.json')['boss'] if m['id'] == ident or m['id'] == ident.replace(':the_', ':')), None)
             combat = settings.get('combat_config', {})
             if base:
                 hp = min(1024, base['hp'] * combat.get('health_multiplier', 1))
@@ -265,7 +353,7 @@ def endless_wave(gate, number):
     wave['加强应用'] = applications
     return wave
 
-def reference_matrix(d, stage, attr, entities, stages, reference):
+def reference_matrix(d, stage, attr, entities, stages, reference, comparison=False):
     """属性、技能、淬炼的可复算分支；缺少随机装备组合时不冒称满配。"""
     import balance
     model = balance.Model()
@@ -331,6 +419,16 @@ def reference_matrix(d, stage, attr, entities, stages, reference):
             '能飞': bool(flights), '飞行来源': [{'物品': i, '来源阶': stage(i)} for i in sorted(set(flights))],
             '倍率来源': sources, '属性修饰': mods,
             '边界': '两档为已建模层参考：两档装备均取可达基础最优；普通尚无容易取得证明；满配未含附魔/词缀/宝石/饰品，不能当上限。技能满级不等于玩家实际已练满。'})
+    if comparison:
+        players = [pl for pl in players if pl['档'] == '普通']
+        for pl in players:
+            level = 3 if pl['阶段'] <= 2 else 4
+            pl['附魔后单击'] += .5 * level + .5
+            pl['保护EPF'] = 4 * level
+            pl['边界'] = 'A0普通口径：可达基础装备、入口火候、锋利/保护III或IV、技能与心火炉零投入。普通可得性按最新决定免做。'
+        players.append(old_current(attr, model))
+    tier_mapping = load(KNOWN)['_V2配置']['世界等级映射']
+    direct_calls = load(ROOT / 'tools/reports/costaudit/numbers.json')['层']['D'] if comparison else []
     mobs = {m['id']: m for m in model.mobs['boss']}
     from functools import lru_cache
     def fight(player, ident):
@@ -341,20 +439,25 @@ def reference_matrix(d, stage, attr, entities, stages, reference):
         return calculate_fight(player, ident)
     def calculate_fight(player, ident, modifiers=()):
         unsupported = [m for m in modifiers if m.get("type") != "gateways:attribute"]
-        if unsupported:
+        if unsupported and not comparison:
             return {"实体": ident, "状态": "未测：随机装备/词缀加强未建模", "未建模加强": unsupported, "全部加强": modifiers}
         if ident not in entities:
             return {'实体': ident, '状态': '未测：属性导出缺失'}
+        modifiers = [m for m in modifiers if m.get('type') == 'gateways:attribute']
         attrs = entities[ident][1]['attributes']
-        base = mobs.get(ident)
+        base = mobs.get(ident) or mobs.get(ident.replace(':the_', ':'))
         hp, attack = attrs['minecraft:generic.max_health'], attrs.get('minecraft:generic.attack_damage')
-        settings = model.configs.get(ident.split(':')[0], {}).get('mobs', {}).get(ident.split(':')[1], {})
+        settings = model.configs.get(ident.split(':')[0], {}).get('mobs', {}).get(ident.split(':')[1].removeprefix('the_'), {})
         combat, caps = settings.get('combat_config', {}), settings.get('cap_config', {})
         if base:
             hp = min(1024, base['hp'] * combat.get('health_multiplier', 1))
             attack = base['atk'] * combat.get('attack_multiplier', 1)
         elif combat.get('health_multiplier', 1) != 1 or combat.get('attack_multiplier', 1) != 1:
             raise ValueError('配置倍率没有基础属性证据：' + ident)
+        candidates = [c for c in direct_calls if '直接伤害调用参数' in c['字段']
+                      and ident.split(':')[1].replace('_', '') in c.get('出处', {}).get('资源', '').lower().replace('_', '')]
+        if comparison:
+            attack = max([attack or 0] + [c['值'] for c in candidates]) or None
         def strengthened(name, base):
             selected = [dict(operation=m['operation'], amount=m['value']) for m in modifiers
                         if m['attribute'] == 'minecraft:generic.' + name]
@@ -367,31 +470,51 @@ def reference_matrix(d, stage, attr, entities, stages, reference):
         unknown_attrs = [m for m in modifiers if m['attribute'] not in {
             'minecraft:generic.' + a for a in ('max_health', 'attack_damage', 'armor', 'armor_toughness', 'movement_speed')}]
         if unknown_attrs: raise ValueError('门加强属性未建模：' + str(unknown_attrs))
+        # A2：世界等级由玩家自选、过本阶门槛才解锁下一档；挑战时生效的是玩家所在阶的档，不是首领所属阶。
+        tier_name = tier_mapping[player['阶段']]
+        tier = model.tier(tier_name) if comparison else {}
+        armor += tier.get('armor', 0)
+        def armor_hit(amount, armor_value):
+            a = 10 + max(0, amount - 20) / 2
+            return amount * a / (a + max(0, armor_value))
         cap, leak = caps.get('damage_cap'), caps.get('dps_cap')
         if (cap is None) != (leak is None): raise ValueError('伤害桶配置不成对：' + ident)
         bucket, left, tick, next_hit, hits = 0., hp, 0, 0., 0
         while left > 0 and tick <= 72000:
             if tick >= next_hit:
                 amount = player['附魔后单击']
+                if comparison:
+                    amount += left * .5 * player.get('当前生命附伤', 0)
+                    amount *= 1 + min(1, player.get('暴击率', 0)) * (player.get('暴击倍率', 1) - 1)
                 if cap is not None:
                     amount = min(amount, cap)
                     if bucket + amount > cap:
                         amount = max(.1, cap - bucket)
                         bucket = cap
                     else: bucket += amount
-                left -= reduced(amount, armor, tough)
+                if comparison:
+                    effective_armor = armor * (1 - player.get('削甲', 0)) - player.get('穿甲', 0)
+                    left -= armor_hit(amount, effective_armor) * (1 - tier.get('physical_reduction', 0))
+                else:
+                    left -= reduced(amount, armor, tough)
                 hits += 1
                 next_hit += 20 / player['攻速']
             if left <= 0: break
             bucket = max(0, bucket - (leak or 0) / 20)
             tick += 1
         taken = reduced(attack, player['护甲'], player['韧性']) * protection_multiplier(player['保护EPF']) if attack else None
-        return {'实体': ident, '生命': hp, '秒数': tick / 20 if left <= 0 else None,
-            '击数': hits, '受基础近战': taken, '挨几下死': math.ceil(player['生命'] / taken) if taken else None,
+        if comparison:
+            attack = attack * 1.5 if attack else None
+            taken = (armor_hit(attack, player['护甲'] - tier.get('armor_pierce', 0))
+                     * protection_multiplier(max(0, player['保护EPF'] - tier.get('prot_pierce', 0)))
+                     * player.get('抗性倍率', 1)) if attack else None
+        return {'实体': ident, '生命': hp, '随机加强未测': unsupported, '重击候选': candidates, '生效护甲': armor,
+            '世界等级假设': tier_name if comparison else 'haven', '秒数': tick / 20 if left <= 0 else None,
+            '击数': hits, '受基础近战': taken, '挨几下死': math.ceil((player['生命'] + player.get('吸收生命', 0)) / taken) if taken else None,
             '伤害桶': caps, '门加强': modifiers, '门加强依据': 'GatewaysToEternity 5.1.0 WaveModifier.AttributeModifier.apply：独立永久修饰，缺失属性跳过', '实体属性出处': 'tools/reports/costaudit/x4dump.json /entity_attributes',
-            '基础属性复核': base, '配置出处': 'pack/config/' + ident.split(':')[0] + '-common.toml', '世界等级': 'haven属性基线，其他世界等级未合并',
+            '基础属性复核': base, '配置出处': 'pack/config/' + ident.split(':')[0] + '-common.toml', '世界等级': '按玩家所在阶映射A2预期，首领吃增强尚待A11实测' if comparison else 'haven属性基线',
             '结论': '超过一小时' if left > 0 else '两击内' if hits <= 2 else '静态参考',
-            '边界': '满命中无暴击；无阶段无敌/回血/技能；技能附加暴击尚未结算，不能推导实际通关。'}
+            '边界': '满命中静态推算；old暴击按均值先过桶近似，超过100%的暴击率按100%保守截断；不含首领阶段无敌、回血、护盾与攻击窗口。随机加强仅列属性基线，非实际通关。' if comparison else '满命中无暴击；无阶段无敌/回血/技能；技能附加暴击尚未结算，不能推导实际通关。'}
     boss_rows = [{'阶段': pl['阶段'], '档': pl['档'], '首领阶段': b['stage'], **fight(pl, b['id'])}
                  for pl in players for b in d.level['bosses']]
     gates = []
@@ -416,6 +539,34 @@ def reference_matrix(d, stage, attr, entities, stages, reference):
                     '波限时tick': wave['max_wave_time'], '准备tick': wave['setup_time']})
             gates.append({'门': path.stem, '出处': str(path.relative_to(ROOT)), '阶段': pl['阶段'], '档': pl['档'],
                           '波次': waves, '无尽门': endless, '取样口径': '第1/2/3/10/20/30/40/45/50波，非无尽门总通关时长' if endless else '全部波次', '边界': '逐实体静态输出，不把并行刷怪、波间等待与技能耗时相加伪造通关时长'})
+    if comparison:
+        for gate in gates:
+            rows = [r for wave in gate.get('波次', []) for r in wave['实体']]
+            complete = bool(rows) and all(r.get('秒数') is not None for r in rows)
+            speed = next(pl['攻速'] for pl in players if pl['阶段'] == gate['阶段'] and pl['档'] == gate['档'])
+            gate['逐只顺序击杀秒数'] = round(sum((r['秒数'] + 1 / speed) * r['数量'] for r in rows) - 1 / speed, 3) if complete else None
+            gate['最重单击挨几下死'] = min((r['挨几下死'] for r in rows if r.get('挨几下死') is not None), default=None)
+            gate['随机加强未测数'] = sum(bool(r.get('随机加强未测')) * r['数量'] for r in rows)
+            gate['汇总口径'] = '逐只满命中相加并计换怪攻击间隔，零走位零准备等待；无尽只汇总抽样波；随机加强未测时为属性基线；挨打列为单只最重攻击，不含围攻。'
+        comparisons = []
+        for ident, target in load(KNOWN)['首领目标']['首领'].items():
+            actual = next((r for r in boss_rows if r['实体'] == ident and r['档'] == '普通' and r['阶段'] == target['阶']), None)
+            if actual is None:
+                continue
+            differences = {}
+            for field, expected in [('秒数', target['普通']['现秒']), ('挨几下死', target['普通']['现下'])]:
+                value = actual[field]
+                if field == '挨几下死' and isinstance(expected, (int, float)):
+                    expected = math.ceil(expected - 1e-9)  # 本表取整，A0 写小数；同口径比
+                differences[field] = {'本表': value, 'A0': expected,
+                    '相对偏差': abs(value / expected - 1) if value is not None and expected else None}
+            comparisons.append({'实体': ident, '差值': differences,
+                '超过30%': any(v['相对偏差'] is not None and v['相对偏差'] > .3 for v in differences.values())})
+        return {'证据': '静', '口径': '普通为主、old为参考；当前配置，按改造14映射世界等级的A2预期假设，困难1.5；世界等级对首领是否生效待A11。护甲与保护用A0神化公式。',
+                '普通身板': [pl for pl in players if pl['档'] == '普通'], 'old参考': players[-1],
+                '全首领矩阵': boss_rows, '全门逐波矩阵': gates, 'A0偏差核对': comparisons,
+                '未测': ['随机装备/词缀加强', '首领阶段无敌/回血/特殊技能伤害类型', '条件词条触发与持续治疗', '真实攻击窗口与多人围攻'],
+                '状态': '收窄口径静态表已交，A0偏差超过30%的项目须总监复核'}
     counter = {'阶0普通对阶5': [r for r in boss_rows if r['阶段'] == 0 and r['档'] == '普通' and r['首领阶段'] == 5],
                '阶6满配对娜迦': [r for r in boss_rows if r['阶段'] == 6 and r['档'] == '满配' and r['实体'] == 'twilightforest:naga'],
                '验收状态': '未通过：身板组合尚未齐全，仅保留当前工具实际输出，不为通过反证调整源数值'}
@@ -566,11 +717,12 @@ def main():
     reference = stage_growth(d, stage, known['_V2配置'])
     matrix = reference_matrix(d, stage, attr, entities, stages, reference)
     issue('V2组合未齐', '技能/淬炼/火候/心火炉/飞行、全首领、有限门属性加强及深层门抽样已算；随机装备/词缀、附魔、宝石、遗物、法术与世界等级组合未齐，不能当完整两档身板。')
+    comparison = reference_matrix(d, stage, attr, entities, stages, reference, comparison=True)
     unknown = [i for i in issues if not known.get(i['键'])]
     report = {'证据': '静；Codex 表格推算，非玩家反馈或实战', '口径': '原版护甲公式；基础主手攻击×攻速满命中；无词条/附魔组合，无受击无敌帧与攻击窗口。秒数是下界，不是通关时长。',
               '阶段求解': 'progression.solve 全渠道 + Sources.milestones，不另立阶段；与 full.json 同源', '阶段装备': stages, '首领': bosses, '代表敌对': enemies,
               '生存': {'食物保守证明': food_proof, '食物门槛': sol['benefits'], '食物': food_rows, '隔温': protections, '维度入口': entrances, '气候规则': climate, '本包覆写': overrides},
-              '法术参数': spells, 'old校准': calibration, 'V2状态': '进行中：心火炉口径已接；来源组合、完整身板及反证待核，禁止按基础矩阵认定满配上限', 'V2等级与心火炉': reference, 'V2分层参考矩阵': matrix,
+              '法术参数': spells, 'old校准': calibration, '首领对照表': comparison, 'V2状态': '按11-11收窄口径交普通与old参考表；随机加强与战斗机制未测', 'V2等级与心火炉': reference, 'V2分层参考矩阵': matrix,
               '火候长期属性': {lv: {'修饰': growth(lv, d.level['attributes']), '仅火候生命': min(1024, 20 + lv // 10), '仅火候攻击倍率': 1 + lv // 25 * .01, '出处': 'pack/kubejs/config/liandong_level.json /attributes；floor(level/every)，不含装备技能心火炉'} for lv in (100, 200, 300, 500)}, '问题': [{**i, '已知理由': known.get(i['键'])} for i in issues], '未记录问题': unknown}
     OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
     print(f'战力生存体检：首领 {len(bosses)}/{len(d.level["bosses"])}，代表敌对 {len(enemies)}，气候规则 {len(climate)}，入口 {len(entrances)}，食物 {len(foods)}；问题 {len(issues)}，未记录 {len(unknown)}')
