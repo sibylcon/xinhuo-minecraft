@@ -27,6 +27,17 @@ var LDF43 = (() => {
   var EvRemove = Java.loadClass('net.neoforged.neoforge.event.entity.living.MobEffectEvent$Remove');
 
   var counters = {capped: 0, heart: 0, luckCleared: 0};
+  // 我们自己的重生／首登保护（44_spawn_safety 的 V 级短时抗性）不封顶：经 exempt() 加的效果放行。
+  var exemptDepth = 0;
+  function exempt(fn) {
+    exemptDepth++;
+    try { return fn(); } finally { exemptDepth--; }
+  }
+  function ownProtection(p, amp) {
+    if (typeof LDSpawnSafety === 'undefined') return false;
+    var tr = LDSpawnSafety.tracked[String(p.uuid)];
+    return !!tr && Number(tr.amp) === Number(amp);
+  }
   var recent = [];
   function log(line) {
     recent.push(line);
@@ -70,6 +81,7 @@ var LDF43 = (() => {
       return;
     }
     if (id === 'minecraft:resistance' && amp > RES_CAP) {
+      if (exemptDepth > 0) return;
       e.setResult(Result.DO_NOT_APPLY);
       p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, dur, RES_CAP, inst.isAmbient(), inst.isVisible(), inst.showIcon()));
       counters.capped++;
@@ -105,7 +117,7 @@ var LDF43 = (() => {
     if (!(fortune !== null && p.hasEffect(fortune))) clearLuck(p, '登录');
     // 登录时身上若还留着超限抗性（旧存档的凋零之心 100 级），按上限收回。
     var cur = p.getEffect(MobEffects.DAMAGE_RESISTANCE);
-    if (cur !== null && cur.getAmplifier() > RES_CAP) {
+    if (cur !== null && cur.getAmplifier() > RES_CAP && !ownProtection(p, cur.getAmplifier())) {
       var left = cur.getDuration();
       p.removeEffect(MobEffects.DAMAGE_RESISTANCE);
       p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, left, RES_CAP, cur.isAmbient(), cur.isVisible(), cur.showIcon()));
@@ -122,7 +134,7 @@ var LDF43 = (() => {
   NativeEvents.onEvent(Priority.NORMAL, EvExpired, safe(e => onEnd(e, '效果结束')));
   NativeEvents.onEvent(Priority.NORMAL, EvRemove, safe(e => onEnd(e, '效果被清')));
 
-  return {onLogin: onLogin, count: function () { return counters; }, lines: function () { return recent.slice(); },
+  return {onLogin: onLogin, exempt: exempt, count: function () { return counters; }, lines: function () { return recent.slice(); },
     RES_CAP: RES_CAP};
 })();
 

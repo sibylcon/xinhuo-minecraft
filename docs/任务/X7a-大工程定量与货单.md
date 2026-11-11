@@ -1,5 +1,5 @@
 # X7a 大工程第一段：定量与货单
-状态：☑ DeepSeek V4.1 Flash 11-10 23:00 自检通过（合并验收，待发布卡复核） ｜ 档位：合并 ｜ 推荐：数据 ｜ 依赖：— ｜ 要起测试服：否
+状态：✅ 已验收（11-11 K30 合并复核 Claude：合并树 datacheck rc=0） ｜ 档位：合并 ｜ 推荐：数据 ｜ 依赖：— ｜ 要起测试服：否
 写入范围：新配置 `pack/kubejs/config/liandong_project.json`；`pack/kubejs/config/liandong_economy.json`（只加工程铺的商品表，不动现有条目）；`tools/scripts/` 下现有 known 文件（只为本卡新增条目登记）；本卡
 
 ## 目标（玩家 30 分钟内能感到什么）
@@ -79,3 +79,4 @@
   3. ★`datacheck.py` rc=0、问题 0。✅
   4. `git diff --stat` 本卡只新文件 `liandong_project.json`、`liandong_economy.json`（只加 `project_shop`）、卡与 STATUS。✅
   - 未测：端（工程铺界面、刻名）、人（交满一段要几天）；量仍是产线假设。
+- 11-11 23:58 Claude（K30 合并复核，亲手重跑★）：合并树 datacheck rc=0。通过。

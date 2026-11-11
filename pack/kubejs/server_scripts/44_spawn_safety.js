@@ -37,7 +37,9 @@ var LDSpawnSafety = (() => {
   function addResistance(p, ticks, amp) {
     var t = Math.min(Math.max(0, Math.round(Number(ticks))), maxTicks());
     if (t <= 0) return 0;
-    p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, t, Number(amp), false, true));
+    var give = function () { p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, t, Number(amp), false, true)); };
+    // 54_effect_guard（F43）把玩家抗性封顶 IV；这是我们自己的短时保护，经它的 exempt 放行。
+    if (typeof LDF43 !== 'undefined') LDF43.exempt(give); else give();
     tracked[String(p.uuid)] = {ticks: t, amp: Number(amp)};
     return t;
   }
