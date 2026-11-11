@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "apothic_attributes:flying",
+    "apothic_attributes:long_flying",
+    "apothic_attributes:extra_long_flying",
+    "apothic_attributes:knowledge",
+    "apothic_attributes:long_knowledge",
+    "apothic_attributes:strong_knowledge"
+  ]
+}
