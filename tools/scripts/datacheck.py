@@ -1630,7 +1630,7 @@ def main():
     sys.stdout.flush()
     stage = subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'progression.py'), '--quiet']).returncode
     # K26 收口：各层自己的 known 与判定维持原口径，任一层失败则整体验证失败。
-    numeric = []
+    numeric = [subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'channelscan.py'), '--root', str(args.root)]).returncode]
     for layer in ('energy', 'output', 'combat', 'economy'):
         print('数值层：' + layer, flush=True)
         numeric.append(subprocess.run([sys.executable, str(Path(__file__).resolve().parent / ('num_' + layer + '.py'))]).returncode)

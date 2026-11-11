@@ -1,0 +1,13 @@
+{
+  "_说明": "F42 擂台训练假人。位置在主城擂台岛（讨伐官 -58,115,-152 附近）；护甲取本阶（阶3）首领中高档：cataclysm:netherite_monstrosity 护甲 12、韧性 5（tools/reports/numbers/combat.json），世界等级加成不算。",
+  "enabled": true,
+  "dimension": "liandong:hub",
+  "max_health": 1024,
+  "heal_below": 0.5,
+  "round_idle_seconds": 10,
+  "window_seconds": 10,
+  "dummies": [
+    {"id": "plain", "name": "训练假人·无甲", "x": -62, "y": 115, "z": -147, "yaw": -90, "armor": 0, "toughness": 0},
+    {"id": "armored", "name": "训练假人·重甲", "x": -62, "y": 115, "z": -155, "yaw": -90, "armor": 12, "toughness": 5}
+  ]
+}

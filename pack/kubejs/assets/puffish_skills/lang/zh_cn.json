@@ -6,5 +6,8 @@
   "command.puffish_skills.level.set.success.single": "已将等级设为 %s，类别 %s，玩家 %s",
   "command.puffish_skills.no_level": "类别 ID %s 未启用等级",
   "text.puffish_skills.buy_point": "购买点数",
-  "tooltip.puffish_skills.cost": "消耗：%s"
+  "tooltip.puffish_skills.cost": "消耗：%s",
+  "text.puffish_skills.points_left": "等级加成自动生效，无需加点 · 点数：",
+  "tooltip.puffish_skills.earned_points": "累计点数（无需使用）：%s",
+  "tooltip.puffish_skills.spent_points": "已用点数：%s"
 }

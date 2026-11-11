@@ -144,11 +144,19 @@
           "attr": "irons_spellbooks:spell_power",
           "op": "add_multiplied_base",
           "amount": 0.01,
-          "label": "法术强度",
+          "label": "铁魔法法术强度",
           "pct": true
         }
       ],
-      "per_five": []
+      "per_five": [
+        {
+          "attr": "ars_nouveau:ars_nouveau.perk.spell_damage",
+          "op": "add_value",
+          "amount": 0.3,
+          "label": "新生魔艺法术强度",
+          "pct": false
+        }
+      ]
     }
   },
   "arcane_cast": {

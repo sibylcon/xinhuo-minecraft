@@ -19,7 +19,8 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       LDSpawnSafety.respawned({
         uuid: p.uuid,
         addEffect: function (effect) { return p.addEffect(effect); },
-        setStatusMessage: function (text) { message = String(text.getString()); }
+        setStatusMessage: function (text) { message = String(text.getString()); },
+        tell: function () {}  // 44_spawn_safety.respawned 会给真人发聊天；假玩家对象只用状态栏截取，这里吞掉
       });
       var effect = p.getEffect(MobEffects.DAMAGE_RESISTANCE);
       return {ticks: effect ? Number(effect.getDuration()) : 0,

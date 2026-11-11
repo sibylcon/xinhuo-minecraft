@@ -1,0 +1,488 @@
+{
+  "底账": {
+    "A": "items_ledger.json",
+    "B": "progression_ledger.json",
+    "C": "combat_ledger.json",
+    "D": "mobility_ledger.json",
+    "E": "economy_ledger.json",
+    "F": "world_ledger.json",
+    "G": "energy_ledger.json",
+    "H": "permissions_ledger.json",
+    "I": "stability_ledger.json"
+  },
+  "通道": {
+    "属性": {
+      "域": [
+        "C"
+      ],
+      "方法": [
+        "addTransientModifier",
+        "addPermanentModifier",
+        "addAttributeModifier",
+        "getDefaultAttributeModifiers",
+        "getAttributeModifiers",
+        "addOrUpdateTransientModifier",
+        "addModifiers"
+      ],
+      "类": [
+        "net/neoforged/neoforge/event/ItemAttributeModifierEvent"
+      ],
+      "常量": [
+        "ATTRIBUTE_MODIFIER",
+        "ATTRIBUTE_MODIFIERS"
+      ],
+      "数据路径": [
+        "/attributes/"
+      ],
+      "数据内容": [
+        "\"attribute\"\\s*:",
+        "\"attribute_modifiers\"\\s*:"
+      ],
+      "脚本": [
+        "\\b(addTransientModifier|addPermanentModifier|addAttributeModifier|modifyAttribute|attributes)\\b"
+      ]
+    },
+    "改伤害": {
+      "域": [
+        "C"
+      ],
+      "方法": [
+        "setNewDamage",
+        "setAmount",
+        "setDamage"
+      ],
+      "类": [
+        "net/neoforged/neoforge/event/entity/living/LivingIncomingDamageEvent",
+        "net/neoforged/neoforge/event/entity/living/LivingDamageEvent"
+      ],
+      "常量": [],
+      "数据路径": [],
+      "数据内容": [],
+      "脚本": [
+        "\\b(hurt|attack|damage|setNewDamage)\\s*\\("
+      ]
+    },
+    "药水": {
+      "域": [
+        "C"
+      ],
+      "方法": [
+        "addEffect",
+        "forceAddEffect"
+      ],
+      "类": [
+        "net/neoforged/neoforge/event/entity/living/MobEffectEvent"
+      ],
+      "常量": [],
+      "数据路径": [],
+      "数据内容": [
+        "\"effects\"\\s*:"
+      ],
+      "脚本": [
+        "\\b(addEffect|potionEffects\\.add)\\s*\\(",
+        "\\beffect give\\b"
+      ]
+    },
+    "飞行": {
+      "域": [
+        "C",
+        "D"
+      ],
+      "方法": [
+        "getAbilities",
+        "onUpdateAbilities"
+      ],
+      "类": [],
+      "常量": [
+        "mayfly",
+        "flying",
+        "neoforge:creative_flight",
+        "CREATIVE_FLIGHT"
+      ],
+      "数据路径": [
+        "/recipe/ritual_flight\\.json$"
+      ],
+      "数据内容": [
+        "creative_flight"
+      ],
+      "脚本": [
+        "\\b(mayfly|flying|creative_flight|onUpdateAbilities)\\b"
+      ]
+    },
+    "传送": {
+      "域": [
+        "C",
+        "D"
+      ],
+      "方法": [
+        "teleportTo",
+        "changeDimension",
+        "teleport",
+        "teleportToWithTicket"
+      ],
+      "类": [
+        "net/neoforged/neoforge/event/entity/EntityTeleportEvent"
+      ],
+      "常量": [],
+      "数据路径": [],
+      "数据内容": [],
+      "脚本": [
+        "\\b(teleportTo|changeDimension|teleport)\\s*\\(",
+        "\\b(tp|teleport) @"
+      ]
+    },
+    "回血": {
+      "域": [
+        "C"
+      ],
+      "方法": [
+        "heal",
+        "setHealth"
+      ],
+      "类": [
+        "net/neoforged/neoforge/event/entity/living/LivingHealEvent"
+      ],
+      "常量": [],
+      "数据路径": [],
+      "数据内容": [],
+      "脚本": [
+        "\\b(heal|setHealth)\\s*\\("
+      ]
+    },
+    "无敌": {
+      "域": [
+        "C"
+      ],
+      "方法": [
+        "isInvulnerable",
+        "setInvulnerable",
+        "isInvulnerableTo"
+      ],
+      "类": [],
+      "常量": [
+        "invulnerableTime",
+        "hurtTime"
+      ],
+      "数据路径": [],
+      "数据内容": [],
+      "脚本": [
+        "\\b(invulnerableTime|setInvulnerable|hurtTime)\\b"
+      ]
+    },
+    "经验": {
+      "域": [
+        "C"
+      ],
+      "方法": [
+        "giveExperiencePoints",
+        "giveExperienceLevels",
+        "setExperiencePoints",
+        "setExperienceLevels"
+      ],
+      "类": [
+        "net/neoforged/neoforge/event/entity/player/PlayerXpEvent"
+      ],
+      "常量": [
+        "apothic_attributes:experience_gained",
+        "EXPERIENCE_GAINED",
+        "knowledgeMultiplier",
+        "EXPERIENCE"
+      ],
+      "数据路径": [],
+      "数据内容": [
+        "experience_gained"
+      ],
+      "脚本": [
+        "\\b(giveExperiencePoints|giveExperienceLevels|addXP|addXp|setExperiencePoints)\\s*\\(",
+        "\\bexperience add\\b"
+      ]
+    },
+    "附魔等级": {
+      "域": [
+        "C"
+      ],
+      "方法": [
+        "getEnchantmentLevel",
+        "getEnchantmentLevels",
+        "enchant",
+        "setEnchantments"
+      ],
+      "类": [
+        "net/neoforged/neoforge/event/enchanting/GetEnchantmentLevelEvent"
+      ],
+      "常量": [],
+      "数据路径": [],
+      "数据内容": [],
+      "脚本": [
+        "\\b(enchant|setEnchantments|getEnchantmentLevel)\\s*\\("
+      ]
+    },
+    "饰品格": {
+      "域": [
+        "C"
+      ],
+      "方法": [
+        "addSlotModifier",
+        "addTransientSlotModifiers",
+        "addPermanentSlotModifiers",
+        "getSlotModifiers"
+      ],
+      "类": [],
+      "常量": [],
+      "数据路径": [
+        "/curios/(slots|entities)/"
+      ],
+      "数据内容": [],
+      "脚本": [
+        "\\b(addSlotModifier|addTransientSlotModifiers|addPermanentSlotModifiers)\\b"
+      ]
+    },
+    "数量耐久": {
+      "域": [
+        "C"
+      ],
+      "方法": [
+        "setDamageValue",
+        "setCount",
+        "setComponent"
+      ],
+      "类": [
+        "dev/shadowsoffire/apotheosis/socket/SocketedGems",
+        "dev/shadowsoffire/apotheosis/socket/gem/GemInstance"
+      ],
+      "常量": [
+        "UNBREAKABLE",
+        "MAX_DAMAGE",
+        "SOCKETS",
+        "GEMS",
+        "SOCKETED_GEMS",
+        "UNBREAKING",
+        "MAX_STACK_SIZE"
+      ],
+      "数据路径": [],
+      "数据内容": [
+        "minecraft:(unbreakable|max_damage)",
+        "\"(sockets|gems)\"",
+        "apotheosis:potion_charm_infusion"
+      ],
+      "脚本": [
+        "\\b(setDamageValue|setCount|unbreakable|MAX_DAMAGE|SOCKETS)\\b"
+      ]
+    },
+    "代码掉落": {
+      "域": [
+        "A",
+        "B"
+      ],
+      "方法": [
+        "spawnAtLocation",
+        "drop",
+        "dropAllDeathLoot",
+        "popResource",
+        "popResourceFromFace"
+      ],
+      "类": [],
+      "常量": [],
+      "数据路径": [],
+      "数据内容": [],
+      "脚本": [
+        "\\b(spawnAtLocation|popResource|drop)\\s*\\("
+      ]
+    },
+    "代码给物品": {
+      "域": [
+        "A",
+        "B",
+        "C"
+      ],
+      "方法": [
+        "addItem",
+        "placeItemBackInInventory",
+        "addItemStackToInventory",
+        "giveItemToPlayer"
+      ],
+      "类": [],
+      "常量": [],
+      "数据路径": [],
+      "数据内容": [],
+      "脚本": [
+        "\\b(give|addItem|placeItemBackInInventory)\\s*\\(",
+        "\\bgive @"
+      ]
+    },
+    "复制物品": {
+      "域": [
+        "A",
+        "B"
+      ],
+      "方法": [
+        "copy",
+        "copyWithCount",
+        "split"
+      ],
+      "类": [],
+      "常量": [],
+      "数据路径": [],
+      "数据内容": [],
+      "脚本": [
+        "\\b(copy|copyWithCount|split)\\s*\\("
+      ]
+    },
+    "代码合成": {
+      "域": [
+        "A",
+        "B"
+      ],
+      "方法": [
+        "assemble",
+        "getCraftingRemainingItem"
+      ],
+      "类": [
+        "net/minecraft/world/item/crafting/Recipe"
+      ],
+      "常量": [],
+      "数据路径": [
+        "/recipes?/"
+      ],
+      "数据内容": [],
+      "脚本": [
+        "\\b(shaped|shapeless|custom)\\s*\\("
+      ]
+    },
+    "交易": {
+      "域": [
+        "E"
+      ],
+      "方法": [
+        "getOffers",
+        "overrideOffers",
+        "notifyTrade"
+      ],
+      "类": [
+        "net/minecraft/world/item/trading/MerchantOffer"
+      ],
+      "常量": [],
+      "数据路径": [],
+      "数据内容": [],
+      "脚本": [
+        "\\b(pay|charge|withdraw|deposit|ld_money|ld_coin)\\b"
+      ]
+    },
+    "刷怪": {
+      "域": [
+        "F"
+      ],
+      "方法": [
+        "addFreshEntity",
+        "addFreshEntityWithPassengers",
+        "finalizeSpawn",
+        "loadEntityRecursive"
+      ],
+      "类": [
+        "net/neoforged/neoforge/event/entity/living/FinalizeSpawnEvent"
+      ],
+      "常量": [],
+      "数据路径": [
+        "/neoforge/biome_modifier/",
+        "/spawn"
+      ],
+      "数据内容": [],
+      "脚本": [
+        "\\b(summon|spawn|addFreshEntity)\\b"
+      ]
+    },
+    "结构维度": {
+      "域": [
+        "F"
+      ],
+      "方法": [],
+      "类": [
+        "net/minecraft/world/level/levelgen/structure/Structure",
+        "net/minecraft/world/level/dimension/DimensionType"
+      ],
+      "常量": [],
+      "数据路径": [
+        "/worldgen/(structure|structure_set)/",
+        "/dimension(_type)?/"
+      ],
+      "数据内容": [],
+      "脚本": []
+    },
+    "能源": {
+      "域": [
+        "G"
+      ],
+      "方法": [
+        "receiveEnergy",
+        "extractEnergy",
+        "getEnergyStored"
+      ],
+      "类": [
+        "net/neoforged/neoforge/energy/IEnergyStorage"
+      ],
+      "常量": [],
+      "数据路径": [],
+      "数据内容": [],
+      "脚本": []
+    },
+    "指令": {
+      "域": [
+        "H"
+      ],
+      "方法": [
+        "registerCommands",
+        "requires",
+        "hasPermission"
+      ],
+      "类": [
+        "net/neoforged/neoforge/event/RegisterCommandsEvent"
+      ],
+      "常量": [],
+      "数据路径": [],
+      "数据内容": [],
+      "脚本": [
+        "\\b(commands|registerCommand|runCommand|runCommandSilent|commandRegistry)\\b"
+      ]
+    },
+    "常载区块": {
+      "域": [
+        "I"
+      ],
+      "方法": [
+        "setChunkForced",
+        "addRegionTicket",
+        "forceChunk",
+        "removeRegionTicket"
+      ],
+      "类": [
+        "net/neoforged/neoforge/common/world/chunk/ForcedChunkManager"
+      ],
+      "常量": [],
+      "数据路径": [],
+      "数据内容": [],
+      "脚本": [
+        "\\b(forceload|forceChunk|setChunkForced|addRegionTicket)\\b"
+      ]
+    },
+    "破坏方块": {
+      "域": [
+        "I"
+      ],
+      "方法": [
+        "destroyBlock",
+        "removeBlock",
+        "explode"
+      ],
+      "类": [
+        "net/neoforged/neoforge/event/level/ExplosionEvent"
+      ],
+      "常量": [],
+      "数据路径": [],
+      "数据内容": [],
+      "脚本": [
+        "\\b(destroyBlock|removeBlock|explode)\\s*\\(",
+        "\\bfill .* air\\b"
+      ]
+    }
+  }
+}

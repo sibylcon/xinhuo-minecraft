@@ -34,7 +34,10 @@ var LDStationIntro = (() => {
 
     var name = String(p.getGameProfile().getName());
     var others = onlineNames(server, name);
-    server.runCommandSilent('effect give ' + name + ' minecraft:resistance 60 4 true');
+    // Y19：60 秒首登保护交给保护模块登记，玩家一 tick 后被送进主城时先冻结，下野外才真正计时。
+    // 模块不可用时退回原命令（不会因为模块缺失就不给保护）。
+    if (typeof LDSpawnSafety !== 'undefined' && LDSpawnSafety.grant) LDSpawnSafety.grant(p, 60, 4);
+    else server.runCommandSilent('effect give ' + name + ' minecraft:resistance 60 4 true');
     server.runCommandSilent('title ' + name + ' times 10 160 20');
     server.runCommandSilent('title ' + name + ' subtitle {"text":"' +
       (others.length ? '现在在线 ' + (others.length + 1) + ' 人' : '现在就你一个') + '","color":"gray"}');

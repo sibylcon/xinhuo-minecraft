@@ -116,6 +116,8 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         fresh();
         charmSlots().getStacks().setStackInSlot(0, flyOld);
         charmSlots().getStacks().setStackInSlot(1, knowOld);
+        // F39 合入后按 F38 卡总监决定：跑完 F39 转换再断言旧护符失效（只改夹具、不放宽断言）。
+        LDF39.sweep(LD38.p);
       } else if (phase === 'gap') {
         var p = LD38.p;
         LD38.gap = {

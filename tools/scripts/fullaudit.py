@@ -252,6 +252,9 @@ def main():
                     used[i].add((rid, tuple(sorted(o.split(':')[0] for o in outs))))
     # 素材回路的标签直接读源，导出的注册表可能早于最新改动
     scraps = {v for f in (ROOT / 'pack/kubejs/data/liandong/tags/item').glob('*_scraps.json') for v in json.loads(f.read_text())['values']}
+    import channelscan
+    channel_report = channelscan.scan(ROOT)
+    channel_index = channel_report['物品通道']
     ledger = []
     for row in rows:
         item = row['id']
@@ -262,7 +265,7 @@ def main():
         role = role_of(row)
         use = ('回路·素材标签' if item in scraps else RULES.use_of(item)) if role == '材料' and not uses and item not in collect else ''
         ledger.append({'id': item, 'mod': mod, 'dir': RULES.DIRECTION[mod], 'role': role, 'how': how.get(item) or '无来源',
-                       'uses': len(uses), 'cross': cross, 'shop': item in shop, 'collect': item in collect, 'data': other, 'use': use})
+                       '通道归属': channel_index.get(item, []), 'uses': len(uses), 'cross': cross, 'shop': item in shop, 'collect': item in collect, 'data': other, 'use': use})
     # K26a 只读数值结论：阶段深度不是实际等级门，完整性由抽取报告说明。
     numbers_path = ROOT / 'tools/reports/costaudit/numbers.json'
     if numbers_path.exists():
@@ -352,7 +355,7 @@ def main():
         for i in {i for s in slots if len(s) <= 40 for i in s} - outs:
             index[i]['used'].append(rid)
     json.dump(index, open(OUT.with_name('uses.json'), 'w'), ensure_ascii=False)
-    write_doc(ledger, matrix, pairs, len(recipes))
+    write_doc(ledger, matrix, pairs, len(recipes), channel_report)
     return ledger, matrix
 
 
@@ -365,7 +368,10 @@ def stale():
     return sorted(str(p.relative_to(ROOT)) for p in src if p.stat().st_mtime > base)
 
 
-def write_doc(ledger, matrix, pairs, n_recipes):
+def write_doc(ledger, matrix, pairs, n_recipes, channel_report=None):
+    if channel_report is None:
+        import channelscan
+        channel_report = channelscan.scan(ROOT)
     c = collections.Counter
     late = stale()
     if late:
@@ -420,6 +426,17 @@ def write_doc(ledger, matrix, pairs, n_recipes):
         for layer, entries in report['层'].items():
             covered = sum(r.get('状态') == '已抽' for r in report['命名空间'].get(layer, {}).values())
             lines.append(f"| {layer} | {len(entries)} | {covered} | {report.get('缺口', {}).get(layer, '未核实')} |")
+    lines += ['', '## 通道归属', '',
+              '逐物品通道见 full.json 的「通道归属」列，仅关联完整物品 ID 直接引用及注册表属性。空列表示当前静态引用未关联，不能据此判断没有战力效果。', '',
+              '| 通道 | 来源条数 |', '|---|---:|']
+    lines += [f'| {name} | {count} |' for name, count in sorted(channel_report['通道条数'].items())]
+    combat_path = ROOT / 'tools/scripts/combat_ledger.json'
+    if combat_path.exists():
+        combat = json.loads(combat_path.read_text())
+        c_total = sum('C' in r['域'] for r in channel_report['行'])
+        lines += ['', f"C 域候选 {c_total} 条，已入账 {len(combat['行'])} 条。其中存量待核 {sum(r['结论'] == '存量待核' for r in combat['行'])} 条。来源新增由 channelscan 报错，内容变化与过期底账提示复核。", '', '### C 域疑似漏洞', '']
+        suspects = [r for r in combat['行'] if r['结论'] == '疑似漏洞']
+        lines += [f"- {r['模组']} · {r['通道']} · `{r['来源']}`。{r['理由']}" for r in suspects]
     lines += RULES.DOC_TAIL
     DOC.write_text('\n'.join(lines))
 

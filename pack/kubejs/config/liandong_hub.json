@@ -1,7 +1,7 @@
 {
   "_说明": "H2 主城脚本数据。spawn 是进主城的落脚点（脚站的方块坐标，yaw 180 面朝北）：首次上线、回主城、掉下浮岛、死亡没床重生都到这里；11-04 用户指定中央塔岛白墙前 (2,100,3)。npcs 是各功能点的村民 NPC，page 是右键打开的菜单页 ID（见 22_guild_ui.js 的 TITLES）；向导站出生点左前方、面朝出生点；挪了位置要给 rev 加 1，否则「只生成一次」的标记会挡住新位置。sign 是北墙方解石面板（内框 x -10..9、y 109..113，墙面 z=-45）上的大字，text_display 只生成一次。改这里不用改脚本。渔夫/农夫/牧人/矿工/匠师/术士是 H8b 岛上师傅（page isle_<岛键>），卖 liandong_economy.json 的 island 专卖。warps 是 H5 岛间摆渡的到达点，摆渡人（page hub_warp）右键列出全部岛；每个 warp 上空有一块岛名浮字（ld_hub_label_<id>）。 npcs 里的房管（page hub_plot）是 H6 分房开铺的领楼入口，楼的范围与位图在 liandong_hub_plots.json / liandong_hub_plot_mask.json。messages 是保护受阻、掉落接回的动作栏提示与无有效重生点进城的聊天提示。",
   "messages": {
-    "protected": "主城建筑受保护；找房管领楼后，可在自己的楼内布置，原建筑不能拆改。",
+    "protected": "主城建筑受保护；开店领楼去中央广场找房管（出生点旁），原建筑不能拆改。",
     "caught": "你掉下了浮岛，已送回主城广场；找摆渡人前往各岛。",
     "respawn": "床或重生锚未能生效，已送你回主城；下次先睡床设好重生点。"
   },

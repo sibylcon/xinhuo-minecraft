@@ -10,6 +10,7 @@
   进度   —— world/ftbquests/<uuid>.snbt 的 completed（任务书）；分章比率用 pack 的章节 id 映射。
   经济   —— world/data/liandong_economy.<槽>.json 的 payload（当日累计，北京时间零点后首笔交易清零）。
   菜单/交易 —— 日志 [ldtel]；旧 [菜单] 仅统计匿名点击，铜数按玩家收入为正、支出为负。
+  死亡   —— 日志 [ldtel] death 行（F31）；按死因、维度、玩家各出一张表。
   停在哪 —— 日志「logged in … at (x,y,z)」+ playerdata/*.dat 的 Pos/Dimension（离线 NBT 解析）。
 
 样本不足（总在线 < 1 小时或玩家 < 2 人）时照常输出，只在结论里标「样本不足」，不报错。
@@ -42,7 +43,12 @@ def parse_ts(s):
     """[26Oct2026 05:00:49.110] → datetime；中文/英文月份都吃。"""
     m = re.match(r'(\d{1,2})([A-Za-z]{3})(\d{4}) (\d{2}):(\d{2}):(\d{2})(?:\.(\d+))?', s.strip())
     if not m:
-        return None
+        # 本机/中文语言环境的 log4j：11Nov → 1111月；ddMM月yyyy
+        m = re.match(r'(\d{1,2})(\d{1,2})月(\d{4}) (\d{2}):(\d{2}):(\d{2})(?:\.(\d+))?', s.strip())
+        if not m:
+            return None
+        d, mon, y, hh, mm, ss, ms = m.groups()
+        return datetime(int(y), int(mon), int(d), int(hh), int(mm), int(ss), int((ms or '0').ljust(6, '0')[:6]))
     d, mon, y, hh, mm, ss, ms = m.groups()
     month = MONTHS.get(mon.capitalize())
     if not month:
@@ -371,6 +377,35 @@ def summarize(snapshot, pack, rules, since=None, until=None):
             row['count'] += 1
             row['copper'] += copper
             row['orders'] += int(trade_kind == 'sell')
+    death_rows = []
+    for e in telemetry:
+        if e['kind'] != 'death':
+            continue
+        kv = dict(re.findall(r'([a-z]+)=(\S+)', e['rest']))
+        death_rows.append({'ts': e['ts'], 'name': e['name'], 'dim': kv.get('dim', '?'),
+                           'cause': kv.get('cause', '?'), 'killer': kv.get('killer', '-'),
+                           'x': kv.get('x', '?'), 'y': kv.get('y', '?'), 'z': kv.get('z', '?'),
+                           'chain': kv.get('chain', '?'), 'body': kv.get('body', '-')})
+
+    def death_table(keyfunc):
+        agg = defaultdict(lambda: {'count': 0, 'names': set()})
+        for d in death_rows:
+            row = agg[keyfunc(d)]
+            row['count'] += 1
+            row['names'].add(d['name'])
+        return [{'key': k, 'count': v['count'], 'names': sorted(v['names'])} for k, v in
+                sorted(agg.items(), key=lambda kv: (-kv[1]['count'], kv[0]))]
+
+    last_by_player = {}
+    for d in death_rows:
+        last_by_player[d['name']] = d
+    death_by_player = []
+    for row in death_table(lambda d: d['name']):
+        last = last_by_player[row['key']]
+        death_by_player.append({**row, 'last_cause': last['cause'], 'last_dim': last['dim'],
+                                'last_pos': '{},{},{}'.format(last['x'], last['y'], last['z']),
+                                'last_ts': last['ts'].isoformat(timespec='minutes')})
+
     ldtel = {
         'has_new_format': any(not e['legacy'] for e in telemetry),
         'menu': {page: {'opens': row['opens'], 'players': len(row['names']),
@@ -381,6 +416,8 @@ def summarize(snapshot, pack, rules, since=None, until=None):
         'trade': {'by_item': [dict(kind=kind, key=key, **row) for (kind, key), row in sorted(trades.items())],
                   'by_player': [dict(name=name, **row) for name, row in sorted(traders.items())]},
         'players_opened_menu': len(opened),
+        'death': {'count': len(death_rows), 'by_cause': death_table(lambda d: d['cause']),
+                  'by_dimension': death_table(lambda d: d['dim']), 'by_player': death_by_player},
     }
     econ = {}
     ecfg = pack / 'kubejs/config/liandong_economy.json'
@@ -624,6 +661,34 @@ def render_md(res):
     if not tel['trade']['by_player']:
         A('| 无成功交易日志 | 未验证 | 未验证 | — |')
     A('')
+    death = tel.get('death') or {'count': 0, 'by_cause': [], 'by_dimension': [], 'by_player': []}
+    A('## 死亡取数')
+    A('')
+    A('口径：只统计日志里的 `[ldtel] death` 行（F31 埋点上线后才有）；死因取 KubeJS 的伤害类型，维度/坐标/体温防护/穿戴只有服务器日志，不在游戏内显示。')
+    A('')
+    A('| 死因 | 次数 | 玩家 |')
+    A('|---|---|---|')
+    for row in death['by_cause']:
+        A('| %s | %d | %s |' % (cell(row['key']), row['count'], cell('、'.join(row['names']))))
+    if not death['by_cause']:
+        A('| 无死亡日志 | — | 未验证 |')
+    A('')
+    A('| 维度 | 次数 | 玩家 |')
+    A('|---|---|---|')
+    for row in death['by_dimension']:
+        A('| %s | %d | %s |' % (cell(row['key']), row['count'], cell('、'.join(row['names']))))
+    if not death['by_dimension']:
+        A('| 无死亡日志 | — | 未验证 |')
+    A('')
+    A('| 玩家 | 死亡次数 | 最近一次死因 | 最近维度/位置 | 最近时间 |')
+    A('|---|---|---|---|---|')
+    for row in death['by_player']:
+        A('| %s | %d | %s | %s / %s | %s |' % (cell(row['key']), row['count'], cell(row['last_cause']),
+                                               cell(row['last_dim']), cell(row['last_pos']),
+                                               row['last_ts'].replace('T', ' ')))
+    if not death['by_player']:
+        A('| 无死亡日志 | 未验证 | — | — | — |')
+    A('')
     A('## 任务书各章（0.3.1 任务书，E13 下线前的最后数据）')
     A('')
     A('| 章节 | 任务数 | 有人完成 | 铜币预算上限 |')
@@ -647,6 +712,7 @@ def render_md(res):
     A('- **在线/会话**：日志 joined/left 配对。服务器重启会打断会话，这类会话标「未记录退出」不计时长；`leave_game` 统计可交叉核对。')
     A('- **玩法量**：`world/stats` 原版统计是终身累积，不会回退；`play_time` 单位 tick，72000 tick = 1 小时。')
     A('- **经济**：`world/data/liandong_economy.<槽>.json` 的 `earned/orders/used/trained` 是**当日累计**，北京时间零点后首笔交易清零，只有玩家当日再交易才会刷新。单次拉取只能看到「最后一次交易那天」的数，整周曲线需每日快照（restic 日备保 7 天，11-02 仍能还原 10-27 起每天的状态）。')
+    A('- **死亡**：`[ldtel] death` 一行一次死亡，死因是伤害类型（如 `mob`、`lava`、`cold_sweat:cold`），维度/坐标/体温防护/穿戴只进服务器日志。F31 上线前的日志没有这类行，表空只说明没记录。')
     A('- **日志**：`logs/*.log.gz` 在磁盘上累积、不进 restic 备份（`config/backup.exclude` 排除 logs）。11-02 前丢日志就补不回来，O6 前至少再拉一次。')
     A('')
     A('## 下一步')

@@ -9,7 +9,7 @@ echo "== 接手体检 $(date '+%m-%d %H:%M')（STATUS 修改于 $(stat -f '%Sm' 
 grep -E '^- (更新|执行者|断点|待验收|下一步)：' STATUS.md | cut -c1-200
 
 if [ -f docs/任务/README.md ]; then
-  busy=$(grep -E '^\| *[A-Z][A-Za-z0-9]* *\|.*(🔄|🔍|❌)' docs/任务/README.md | awk -F'|' '{gsub(/ /,"",$2); printf "%s ", $2}')
+  busy=$(grep -E '^\| *\[?[A-Z][A-Za-z0-9]*\]?(\([^)]*\))? *\|.*(🔄|🔍|❌)' docs/任务/README.md | awk -F'|' '{gsub(/ /,"",$2); sub(/\].*/,"",$2); sub(/^\[/,"",$2); printf "%s ", $2}')
   echo "[任务板] 进行中/待验收/退回：${busy:-无}"
   # 写卡规范（docs/设计标准.md 第 4 节）：待办卡不写「步骤」、正文（到「断点核实」为止）硬上限 8KB（目标 4KB 不报，11-10 免得为几百字节返工）
   old=$(python3 -I - <<'PY'
