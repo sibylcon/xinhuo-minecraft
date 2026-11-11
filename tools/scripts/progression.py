@@ -74,6 +74,7 @@ OUT = ROOT / 'tools/reports/numbers/progression.json'
 
 INF = 99
 OFFCHAIN = ('商店', '等级奖励', '收藏奖励')
+LEDGER = Path(__file__).with_name('item_ledger.json')
 DIAMOND = {'HEAD': 5, 'CHEST': 10, 'LEGS': 8, 'FEET': 5}
 DIAMOND_SWORD = 6
 
@@ -380,6 +381,27 @@ def stage_of_level(stages, level):
     return max(i for i, t in enumerate(stages) if level >= t)
 
 
+def code_sources():
+    """V5 底账里的代码获取路：精确行带 阶段+物品 的（正常）才算来源。
+    规则行与未给阶段的行不参与阶段求解，避免把未核路径当已确认获取路。"""
+    try:
+        data = json.loads(LEDGER.read_text())
+    except (OSError, ValueError):
+        return []
+    out = []
+    for row in data.get('行', []):
+        if str(row.get('来源', '')).endswith('*') or row.get('结论') != '正常':
+            continue
+        stage = row.get('阶段')
+        if not isinstance(stage, int):
+            continue
+        for item in row.get('物品', []):
+            iid = item.get('id') if isinstance(item, dict) else item
+            if iid:
+                out.append((iid, stage, row.get('理由', '')[:70]))
+    return out
+
+
 class Sources:
     """非配方来源：{物品: [(阶, 渠道, 说明)]}。"""
 
@@ -397,6 +419,8 @@ class Sources:
             st, ewhy = self.entity_stage(ent, boss)
             self.add({it} & d.items, st, '世界', f'{why}（装进 {ewhy}）')
         self.config()
+        for item, st, why in code_sources():
+            self.add({item} & d.items, st, '代码', why)
 
     def add(self, items, stage, channel, why):
         for it in items:

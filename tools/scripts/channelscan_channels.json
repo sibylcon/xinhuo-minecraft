@@ -1,7 +1,7 @@
 {
   "底账": {
-    "A": "items_ledger.json",
-    "B": "progression_ledger.json",
+    "A": "item_ledger.json",
+    "B": "item_ledger.json",
     "C": "combat_ledger.json",
     "D": "mobility_ledger.json",
     "E": "economy_ledger.json",

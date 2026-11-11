@@ -16,6 +16,7 @@ OUT = ROOT / 'tools/reports/numbers/output.json'
 CFG = ROOT / 'pack/kubejs/config'
 FULLP = ROOT / 'tools/reports/costaudit/full.json'
 KNOWN = Path(__file__).with_name('num_output_known.json')
+ITEM_LEDGER = Path(__file__).with_name('item_ledger.json')
 HOUR = 72000  # 20 TPS 下一小时
 EXCLUDED = []
 MODEL_EVIDENCE = {}
@@ -1199,6 +1200,30 @@ def modeled_sources(wanted):
     return rows
 
 
+def code_ledger_sources(wanted):
+    """V5 底账里的代码获取路：正常精确行带每小时上界才当自动产出源；
+    其余带物品的精确行只作报告里的「代码获取路」说明，不冒充自动产能。"""
+    try:
+        data = json.loads(ITEM_LEDGER.read_text())
+    except (OSError, ValueError):
+        return [], {}
+    rows, items = [], {}
+    for row in data.get('行', []):
+        if str(row.get('来源', '')).endswith('*'):
+            continue
+        for it in row.get('物品', []):
+            iid = it.get('id') if isinstance(it, dict) else it
+            if not iid:
+                continue
+            items.setdefault(iid, []).append(row)
+            bound = row.get('每小时上界')
+            if iid in wanted and row.get('结论') == '正常' and isinstance(bound, (int, float)):
+                rows.append(source('代码路', iid, ['tools/scripts/item_ledger.json'], None,
+                                   '代码获取路：' + str(row.get('理由', ''))[:80],
+                                   每小时上界=bound, 阶段=row.get('阶段')))
+    return rows, items
+
+
 def main():
     EXCLUDED.clear()
     MODEL_EVIDENCE.clear()
@@ -1207,6 +1232,8 @@ def main():
     demand = demands(rounds)
     wanted = {r['物品'] for r in demand}
     sources = modeled_sources(wanted)
+    code_rows, code_items = code_ledger_sources(wanted)
+    sources += code_rows
     by = collections.defaultdict(list)
     for s in sources:
         by[s['物品']].append(s)
@@ -1228,7 +1255,9 @@ def main():
         item = d['物品']
         srcs = by[item]
         row = dict(d, 源=srcs, 阶段=full.get(item, {}).get('阶段'),
-                   另有来源=full.get(item, {}).get('how'), 来源依据=full.get(item, {}).get('阶段', {}).get('依据'))
+                   另有来源=full.get(item, {}).get('how'), 来源依据=full.get(item, {}).get('阶段', {}).get('依据'),
+                   代码获取路=[{'阶段': r.get('阶段'), '结论': r.get('结论'), '通道': r.get('通道'),
+                               '说明': r.get('理由', '')[:100]} for r in code_items.get(item, [])])
         row['判定'] = '未验证'  # 无硬速率界限时，不能把候选写成确定漏洞或无源。
         if not srcs:
             row['未连接说明'] = {
@@ -1322,6 +1351,10 @@ def main():
             '单出口最大一次清空铜币': max(e.get('空库存至拒收的铜币宽上界', 0) for d in demand for e in d['无上限出口']),
             '口径': '全部出口同时取最高热销价是有意放宽；全服共享、每批降价至零拒收、跨日仅销量减半，不是每人每日恢复满价；机器不能绕过终端预算，其他无上限铜币渠道归K26f'},
         '公共推导依据': MODEL_EVIDENCE, '完整进度轮': rounds, '需求': demand, '产出源': sources, '排除配方': EXCLUDED, '对照': table, '问题': issues, '未记录问题': opened, '未完成连接数': incomplete, '缺上界行数': len(gaps), '未闭合校验行数': len(unresolved),
+        '代码获取路': {'底账': 'tools/scripts/item_ledger.json',
+            '精确行带物品数': len(code_items), '自动产出源': len(code_rows),
+            '说明': 'V5 底账的代码获取路：带每小时上界的正常精确行才进产出源；一次性/条件获取只在对照片与本节列出，不冒充自动产能。',
+            '未建模': '代码路默认无自动速率模型；要建速率时在底账精确行补 每小时上界 字段。'},
         '机制覆盖': {kind: {'来源行数': len([s for s in sources if s['源'] == kind]),
             '具体产物数': len({s['物品'] for s in sources if s['源'] == kind}),
             '缺数': sum(s['每小时上界'] is None for s in sources if s['源'] == kind)} for kind in sorted({s['源'] for s in sources})},

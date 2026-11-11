@@ -27,3 +27,5 @@
 - 乙-Y6-1-10 需修 2（主城提示不提摆渡/师傅）→ Y15；乙-Y6-11-14 需修 3（D16）→ Y9；丙 需修 1（丰收只对矿石/作物）→ Y11b。
 - 其余「建议」类（行号偏、数字随包增长、采矿给护甲）不开卡。
 | 甲-F30 | Codex | 11-11 | 5 | 0 | [甲-F30.md](甲-F30.md) |
+
+| 丙-liandong_journey.json | Codex | 11-11 | 295 | 0（未核152） | [丙-liandong_journey.json.md](丙-liandong_journey.json.md) |

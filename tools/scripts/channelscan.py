@@ -153,36 +153,82 @@ def source_key(row):
     return row['模组'], row['通道'], source
 
 
+def rule_match(rules, key):
+    """最长前缀规则；精确行优先由调用方判断。"""
+    best = None
+    for row in rules:
+        prefix = row['来源'][:-1]
+        if key[2].startswith(prefix) and (best is None or len(prefix) > len(best[0])):
+            best = (prefix, row)
+    return best[1] if best else None
+
+
 def check(report):
+    """A、B 等域可共用一个底账文件：按文件归并域，取这些域命中行的并集比对。
+    `来源` 以 * 结尾为规则行（前缀规则），只许结论 不需管/存量待核；精确行优先。"""
     errors = []
     warnings = []
     domain_files = json.loads((HERE / 'channelscan_channels.json').read_text())['底账']
+    current = {domain: {} for domain in domain_files}
+    for row in report['行']:
+        key = source_key(row)
+        for domain in row['域']:
+            if domain in current:
+                current[domain][key] = row
+    files = {}
     for domain, filename in domain_files.items():
+        files.setdefault(filename, set()).add(domain)
+    for filename, domains in files.items():
+        label = '/'.join(sorted(domains))
         path = HERE / filename
         if not path.exists():
-            if domain == 'C':
+            if 'C' in domains:
                 errors.append('C 底账缺失 ' + filename)
             continue
         ledger = json.loads(path.read_text())['行']
-        known = {}
-        exact_keys = set()
+        exact, exact_full, rules = {}, set(), []
         for row in ledger:
+            conclusion = row.get('结论')
+            if not row.get('理由') or not row.get('侧'):
+                errors.append('底账结论缺失 ' + str((row.get('模组'), row.get('通道'), row.get('来源'))))
+                continue
+            if str(row.get('来源', '')).endswith('*'):
+                if conclusion not in ('不需管', '存量待核'):
+                    errors.append('规则行只许 不需管/存量待核 ' + str((row.get('模组'), row.get('通道'), row.get('来源'), conclusion)))
+                rules.append(row)
+                continue
+            if conclusion not in ('正常', '疑似漏洞', '不需管', '存量待核'):
+                errors.append('底账结论缺失 ' + str((row.get('模组'), row.get('通道'), row.get('来源'))))
             key = source_key(row)
-            exact_key = (row['模组'], row['通道'], row['来源'])
-            if exact_key in exact_keys:
-                errors.append('重复底账 ' + str(exact_key))
-            exact_keys.add(exact_key)
-            known[key] = row
-            if row.get('结论') not in ('正常', '疑似漏洞', '不需管', '存量待核') or not row.get('理由') or not row.get('侧'):
-                errors.append('底账结论缺失 ' + str(key))
-        current = {source_key(r): r for r in report['行'] if domain in r['域']}
-        for key, row in current.items():
-            if key not in known:
-                errors.append(f'{domain} 未入账 {key}')
-            elif known[key].get('指纹') != row['指纹']:
-                warnings.append(f'{domain} 来源内容变化，需复核 {key}')
-        for key in known.keys() - current.keys():
-            warnings.append(f'{domain} 过期底账，需清理 {key}')
+            full = (row.get('模组'), row.get('通道'), row.get('来源'))
+            if full in exact_full:
+                errors.append('重复底账 ' + str(full))
+            exact_full.add(full)
+            # 同一类的多个 jar 拷贝（内嵌 jar）在来源去 jar 名后撞车，保留最后一行。
+            exact[key] = row
+        rules_by = {}
+        for rule in rules:
+            rules_by.setdefault((rule['模组'], rule['通道']), []).append(rule)
+        merged = {}
+        for domain in domains:
+            merged.update(current[domain])
+        used = set()
+        for key, row in merged.items():
+            if key in exact:
+                if exact[key].get('指纹') != row['指纹']:
+                    warnings.append(f'{label} 来源内容变化，需复核 {key}')
+                continue
+            rule = rule_match(rules_by.get((key[0], key[1]), ()), key)
+            if rule is None:
+                errors.append(f'{label} 未入账 {key}')
+            else:
+                used.add(id(rule))
+        for key in exact.keys() - merged.keys():
+            warnings.append(f'{label} 过期底账，需清理 {key}')
+        for rule in rules:
+            if id(rule) not in used:
+                warnings.append(f'{label} 过期规则，未盖住任何当前行 '
+                                f'{rule["模组"]}/{rule["通道"]}/{rule["来源"]}')
     report['提示'] = warnings
     return errors
 

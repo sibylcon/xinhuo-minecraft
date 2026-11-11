@@ -62,52 +62,16 @@ var LDTest = (() => {
     return p;
   }
 
-  // 同 profile 的真实登录：先建 ServerPlayer，再用原版 placeNewPlayer 入服（读 playerdata、触发登录事件）。
-  // 用途：F39 这类「把物品放好再重新登录」的验收；profile 相同即同一玩家。
-  function onlineAs(server, profile, opts) {
-    var world = server.overworld();
-    var TF = Java.loadClass('net.minecraft.gametest.framework.TestFunction');
-    var GI = Java.loadClass('net.minecraft.gametest.framework.GameTestInfo');
-    var GH = Java.loadClass('net.minecraft.gametest.framework.GameTestHelper');
-    var Rotation = Java.loadClass('net.minecraft.world.level.block.Rotation');
-    var Retry = Java.loadClass('net.minecraft.gametest.framework.RetryOptions');
-    var bus = Java.loadClass('net.neoforged.neoforge.common.NeoForge').EVENT_BUS;
-    var Priority = Java.loadClass('net.neoforged.bus.api.EventPriority');
-    var SyncEvent = Java.loadClass('net.neoforged.neoforge.event.OnDatapackSyncEvent');
-    var Consumer = Java.loadClass('java.util.function.Consumer');
-    var Network = Java.loadClass('net.neoforged.neoforge.network.registration.NetworkRegistry');
-    var fn = new TF('ld', 'ld_online_as', 'empty', 100, 0, true, h => {});
-    // 原版工厂不协商模组网络；只在建玩家这一刻声明 NeoForge 原生模拟能力，建完立即注销。
-    var sync = new Consumer({accept: function(ev) {
-      var t = ev.getPlayer();
-      if (t && t.getUUID().equals(profile.getId()))
-        Network.configureMockConnection(t.connection.getConnection());
-    }});
-    bus.addListener(Priority.HIGHEST, SyncEvent, sync);
-    // stayInWorld：在 KubeJS loggedIn（50_hub.onLogin）之前打上主城已到过标记，键名与 50_hub.js 的 MARK 一致。
-    var stay = null;
-    if (opts && opts.stayInWorld) {
-      stay = new Consumer({accept: function(ev) {
-        var t = ev.getEntity();
-        if (t && t.getUUID().equals(profile.getId())) t.persistentData.putBoolean('ld_hub_seen', true);
-      }});
-      bus.addListener(Priority.HIGHEST, Java.loadClass('net.neoforged.neoforge.event.entity.player.PlayerEvent$PlayerLoggedInEvent'), stay);
-    }
-    var p;
-    try {
-      var Common = Java.loadClass('net.minecraft.server.network.CommonListenerCookie');
-      var cookie = Common.createInitial(profile, false);
-      p = new SP(server, world, profile, cookie.clientInformation());
-      var Conn = Java.loadClass('net.minecraft.network.Connection');
-      var Flow = Java.loadClass('net.minecraft.network.protocol.PacketFlow');
-      var Embedded = Java.loadClass('io.netty.channel.embedded.EmbeddedChannel');
-      var conn = new Conn(Flow.SERVERBOUND);
-      new Embedded(conn);
-      server.getPlayerList().placeNewPlayer(conn, p, cookie);
-    } finally { bus.unregister(sync); if (stay) bus.unregister(stay); }
-    onlines.push(p);
-    channels.push(p.connection.getConnection().channel());
-    return p;
+  // 同一玩家重新登录（F39 用）：下线保存后建同 profile 的新 ServerPlayer，走原版 placeNewPlayer 入服。
+  // 会重新读 playerdata、触发 PlayerLoggedInEvent；KubeJS 类过滤禁 io.netty，不另建 EmbeddedChannel，复用原连接。
+  function relogin(server, p) {
+    var world = p.serverLevel(), profile = p.getGameProfile(), conn = p.connection.getConnection();
+    server.getPlayerList().remove(p);
+    var q = new SP(server, world, profile, CI.createDefault());
+    var Common = Java.loadClass('net.minecraft.server.network.CommonListenerCookie');
+    server.getPlayerList().placeNewPlayer(conn, q, Common.createInitial(profile, false));
+    onlines.push(q);
+    return q;
   }
 
   // 死亡后原生重生，返回新玩家对象（旧对象作废）。
@@ -128,5 +92,5 @@ var LDTest = (() => {
     return notes;
   }
 
-  return {player: player, online: online, onlineAs: onlineAs, respawn: respawn, cleanup: cleanup};
+  return {player: player, online: online, relogin: relogin, respawn: respawn, cleanup: cleanup};
 })();

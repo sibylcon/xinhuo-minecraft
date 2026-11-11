@@ -69,6 +69,11 @@ class Check:
         self.root, self.pack, self.db = root, root / 'pack', snapshot
         self.errors, self.warnings, self.checked, self.locks = [], [], set(), []
         self.reg = {k: set(v) for k, v in snapshot['registries'].items()}
+        # 新生魔艺等模组在代码里注册属性，静态快照扫不到（93 对 131）；补真服导出 x4dump 里实体身上出现过的属性。
+        x4 = root / 'tools/reports/costaudit/x4dump.json'
+        if x4.exists():
+            for ent in json.loads(x4.read_text()).get('entity_attributes', []):
+                self.reg.setdefault('attributes', set()).update(ent.get('attributes', {}))
         self.tags = {k: {a: set(b) for a, b in v.items()} for k, v in snapshot['tags'].items()}
         if contents is None:
             contents = registry_static.load_resources(CONTENT_KINDS)

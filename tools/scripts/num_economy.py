@@ -100,6 +100,12 @@ def main():
     issue('后期消费证据', '商店以便民和基础设备为主；可重复淬炼不能证明后期值得花钱。需求频次和实际余额缺遥测，不按表格擅自涨价。')
     issue('探索时薪未验证', '结构箱可以持续探索获取，箱数每小时没有可靠上界；不能把单箱权重换成固定日收入。全局修改器与额外模组币源未穷尽。')
     issue('技能是收入', 'liandong_skills.coins_per_level 用于升级发钱，不是花钱：24_skills.js copper/apply。技能升级频率未知，不编时薪。')
+    ledger = load('tools/scripts/economy_ledger.json')
+    lrows = [r for r in ledger['行'] if r['结论'] != '不需管'] + ledger.get('补充', [])
+    ins = [dict(r) for r in lrows if r.get('方向', '').startswith('入') or r.get('方向', '').startswith('出')]
+    pending = [r for r in lrows if r.get('结论') == '存量待核']
+    if pending:
+        issue('底账存量待核', 'economy_ledger.json 仍有 %d 项存量待核（结构箱币、gateway 奖励、LC 村民币交易等），见 tools/reports/v6/结论.md' % len(pending))
     coin_rows = [r for r in numbers['层']['F'] if '箱币' in r['对象 ID']]
     reward_rows = [r for r in numbers['层']['F'] if '收藏档奖励' in r['对象 ID']]
     known = json.loads(KNOWN.read_text()) if KNOWN.exists() else {}
@@ -108,6 +114,7 @@ def main():
     report = {'卡': 'K26f', '证据': '静；Codex表格上下界推算，非实际玩家收入或玩家反馈',
               '口径': '每日委托按一次性批次组合；系统回收依正数Math.round逐批算至拒收。全服共享销量跨日减半，不把各品种同时特价包络当可实现收益。机器只取K26d条件上界，持续下界0，不仿真。',
               '阶段表': tables, '系统回收': market, '机器到商店': machines,
+              '代码钱路底账': {'来源': 'tools/scripts/economy_ledger.json', '含方向行数': len(ins), '存量待核': len(pending), '补充': ledger.get('补充', [])},
               '结构箱币': coin_rows, '收藏首次收入': reward_rows,
               '技能升级收入': {'公式': '(新级*(新级+1)-旧级*(旧级+1))/2 * coins_per_level',
                           '系数': skills['coins_per_level'], '出处': [CFG + 'liandong_skills.json:coins_per_level', 'pack/kubejs/server_scripts/24_skills.js:copper']},

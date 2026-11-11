@@ -21,17 +21,11 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       var q = LDTest.respawn(server, o);
       checks['online 原生重生'] = q !== o && !q.isDeadOrDying();
 
-      // onlineAs：指定 profile 的真实登录，供 F39 这类「放好物品再重登」的场景用。
-      var GP = Java.loadClass('com.mojang.authlib.GameProfile');
-      var UUID = Java.loadClass('java.util.UUID');
-      var prof = new GP(UUID.randomUUID(), 'test-mock-player');
-      var a = LDTest.onlineAs(server, prof, {stayInWorld: true});
-      checks['onlineAs 在玩家列表'] = server.getPlayerList().getPlayers().contains(a);
-      checks['onlineAs 用指定 profile'] = String(a.getGameProfile().getId()) === String(prof.getId());
-      server.getPlayerList().remove(a);
-      var b = LDTest.onlineAs(server, prof, {stayInWorld: true});
-      checks['onlineAs 同 profile 能重登'] = b !== a && String(b.uuid) === String(prof.getId())
-        && server.getPlayerList().getPlayers().contains(b);
+      // relogin：同一玩家下线保存后走原版 placeNewPlayer 重新入服，供 F39 这类「放好物品再重登」的场景用。
+      var a = LDTest.online(server, {stayInWorld: true});
+      var a2 = LDTest.relogin(server, a);
+      checks['relogin 重新入服'] = server.getPlayerList().getPlayers().contains(a2);
+      checks['relogin 仍在原世界'] = a2.level === world;
     } catch (err) { error = String(err); }
     finally {
       var left = LDTest.cleanup(server);
