@@ -14,6 +14,8 @@ var LDMuseum = (() => {
   function awardId(category, index) { return 'liandong:museum_' + category + '_' + (index + 1); }
   function unlocked(p) { return LDLevel.stage(p) >= cfg.min_stage; }
   function levelsLeft(p) { return Math.max(0, LDLevel.cfg.stages[cfg.min_stage] - LDLevel.level(p)); }
+  function unlockText(p) { return '需晋升' + LDLevel.cfg.stage_names[cfg.min_stage] + '阶后登记' +
+    (levelsLeft(p) > 0 ? '，等级资格还差 ' + levelsLeft(p) + ' 级' : '，等级资格已满足'); }
   function bagSeen(p) {
     var list = p.persistentData.getList('ld_bag_seen', 8), seen = {}, ids = [];
     for (var i = 0; i < list.size(); i++) {
@@ -106,7 +108,7 @@ var LDMuseum = (() => {
     applyBag(p);
     return added;
   }
-  return {cfg: cfg, awardId: awardId, unlocked: unlocked, levelsLeft: levelsLeft, register: register, status: status,
+  return {cfg: cfg, awardId: awardId, unlocked: unlocked, levelsLeft: levelsLeft, unlockText: unlockText, register: register, status: status,
     bagStatus: bagStatus, applyBag: applyBag, scanText: scanText};
 })();
 PlayerEvents.loggedIn(e => LDMuseum.applyBag(e.player));

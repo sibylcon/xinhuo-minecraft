@@ -28,23 +28,27 @@
   },
   "stage_names": [
     "安身",
-    "水轮",
-    "入火",
-    "深层",
+    "开拓",
+    "精工",
+    "启灵",
     "远征",
-    "燎原",
-    "不灭",
+    "御能",
+    "破界",
+    "化境",
+    "登极",
     "薪传"
   ],
   "stages": [
-    0,
+    1,
     10,
-    30,
-    60,
+    25,
+    45,
+    70,
     100,
-    150,
-    220,
-    300
+    130,
+    165,
+    200,
+    235
   ],
   "skill_directions": {
     "combat": "combat",
@@ -179,163 +183,190 @@
       "id": "twilightforest:naga",
       "stage": 1,
       "xp": 40,
-      "direction": "combat"
+      "direction": "combat",
+      "source_stage": 3
     },
     {
       "id": "mowziesmobs:ferrous_wroughtnaut",
       "stage": 1,
       "xp": 40,
-      "direction": "combat"
+      "direction": "combat",
+      "source_stage": 1
     },
     {
       "id": "twilightforest:lich",
       "stage": 2,
       "xp": 80,
-      "direction": "combat"
+      "direction": "combat",
+      "source_stage": 3
     },
     {
       "id": "twilightforest:minoshroom",
       "stage": 2,
       "xp": 80,
-      "direction": "combat"
+      "direction": "combat",
+      "source_stage": 3
     },
     {
       "id": "mowziesmobs:frostmaw",
       "stage": 2,
       "xp": 80,
-      "direction": "combat"
+      "direction": "combat",
+      "source_stage": 2
     },
     {
       "id": "mowziesmobs:umvuthi",
       "stage": 2,
       "xp": 80,
-      "direction": "combat"
+      "direction": "combat",
+      "source_stage": 2
     },
     {
       "id": "mowziesmobs:sculptor",
       "stage": 2,
       "xp": 80,
-      "direction": "combat"
+      "direction": "combat",
+      "source_stage": 2
     },
     {
       "id": "minecraft:elder_guardian",
       "stage": 2,
       "xp": 80,
-      "direction": "combat"
+      "direction": "combat",
+      "source_stage": 2
     },
     {
       "id": "twilightforest:hydra",
       "stage": 3,
       "xp": 120,
-      "direction": "combat"
+      "direction": "combat",
+      "source_stage": 3
     },
     {
       "id": "twilightforest:knight_phantom",
       "stage": 3,
       "xp": 120,
-      "direction": "combat"
+      "direction": "combat",
+      "source_stage": 3
     },
     {
       "id": "twilightforest:alpha_yeti",
       "stage": 3,
       "xp": 120,
-      "direction": "combat"
+      "direction": "combat",
+      "source_stage": 3
     },
     {
       "id": "minecraft:wither",
       "stage": 3,
       "xp": 120,
-      "direction": "combat"
+      "direction": "combat",
+      "source_stage": 3
     },
     {
       "id": "cataclysm:netherite_monstrosity",
       "stage": 3,
       "xp": 120,
-      "direction": "combat"
+      "direction": "combat",
+      "source_stage": 3
     },
     {
       "id": "cataclysm:ignis",
       "stage": 3,
       "xp": 120,
-      "direction": "combat"
+      "direction": "combat",
+      "source_stage": 3
     },
     {
       "id": "irons_spellbooks:dead_king",
       "stage": 3,
       "xp": 120,
-      "direction": "combat"
+      "direction": "combat",
+      "source_stage": 3
     },
     {
       "id": "irons_spellbooks:fire_boss",
       "stage": 3,
       "xp": 120,
-      "direction": "combat"
+      "direction": "combat",
+      "source_stage": 3
     },
     {
       "id": "undergarden:forgotten_guardian",
       "stage": 3,
       "xp": 120,
-      "direction": "combat"
+      "direction": "combat",
+      "source_stage": 4
     },
     {
       "id": "cataclysm:ancient_remnant",
       "stage": 4,
       "xp": 200,
-      "direction": "combat"
+      "direction": "combat",
+      "source_stage": 4
     },
     {
       "id": "cataclysm:maledictus",
       "stage": 4,
       "xp": 200,
-      "direction": "combat"
+      "direction": "combat",
+      "source_stage": 4
     },
     {
       "id": "cataclysm:the_harbinger",
       "stage": 4,
       "xp": 200,
-      "direction": "combat"
+      "direction": "combat",
+      "source_stage": 4
     },
     {
       "id": "minecraft:warden",
       "stage": 4,
       "xp": 200,
-      "direction": "combat"
+      "direction": "combat",
+      "source_stage": 4
     },
     {
       "id": "twilightforest:snow_queen",
       "stage": 4,
       "xp": 200,
-      "direction": "combat"
+      "direction": "combat",
+      "source_stage": 6
     },
     {
       "id": "twilightforest:ur_ghast",
       "stage": 4,
       "xp": 200,
-      "direction": "combat"
+      "direction": "combat",
+      "source_stage": 6
     },
     {
       "id": "minecraft:ender_dragon",
       "stage": 4,
       "xp": 200,
-      "direction": "combat"
+      "direction": "combat",
+      "source_stage": 6
     },
     {
       "id": "cataclysm:ender_guardian",
       "stage": 5,
       "xp": 400,
-      "direction": "combat"
+      "direction": "combat",
+      "source_stage": 6
     },
     {
       "id": "cataclysm:the_leviathan",
       "stage": 5,
       "xp": 400,
-      "direction": "combat"
+      "direction": "combat",
+      "source_stage": 5
     },
     {
       "id": "cataclysm:scylla",
       "stage": 5,
       "xp": 400,
-      "direction": "combat"
+      "direction": "combat",
+      "source_stage": 5
     }
   ],
   "gates": [
@@ -2652,6 +2683,208 @@
       "mowziesmobs:sculptor": "主世界山地，修道院",
       "irons_spellbooks:dead_king": "主世界地下，墓穴最深处",
       "irons_spellbooks:fire_boss": "下界，城堡内的首领大厅"
+    }
+  },
+  "civilization": {
+    "version": 1,
+    "legacy_stages": [
+      0,
+      10,
+      30,
+      60,
+      100,
+      150,
+      220,
+      300
+    ],
+    "details": [
+      {
+        "stage": 0,
+        "name": "安身",
+        "level": 1,
+        "technology": "Create 基础手工、水轮",
+        "magic": "入门法术/魔源",
+        "adventure": "原版装备、猎场 I",
+        "learn": "水轮动力或基础灌注，理解个人研究与交易材料的区别",
+        "growth": "本阶等级资格、个人研究与收益可见，后续等级不自动授阶",
+        "content": "Create 基础手工、水轮；入门法术/魔源；原版装备、猎场 I",
+        "loop": "采集或探索取得投入，生产与实战消耗，产物用于研究、订单或下一阶准备",
+        "research_direction": "首段两路任选，均须本人完成实际动作",
+        "trial_direction": "新档安身，无首次授阶试炼",
+        "status": "首段定义"
+      },
+      {
+        "stage": 1,
+        "name": "开拓",
+        "level": 10,
+        "technology": "风车、研磨、压制、农机",
+        "magic": "基础组合/辅助",
+        "adventure": "钻石类装备、猎场 II",
+        "learn": "风车应力与研磨压制，或基础法术组合",
+        "growth": "本阶等级资格、个人研究与收益可见，后续等级不自动授阶",
+        "content": "风车、研磨、压制、农机；基础组合/辅助；钻石类装备、猎场 II",
+        "loop": "采集或探索取得投入，生产与实战消耗，产物用于研究、订单或下一阶准备",
+        "research_direction": "科技批量生产、魔法辅助、生活供应方向任选组合",
+        "trial_direction": "猎场I个人攻击与探索，单人可完成",
+        "status": "首段定义"
+      },
+      {
+        "stage": 2,
+        "name": "精工",
+        "level": 25,
+        "technology": "批量加工、初阶矿脉工程",
+        "magic": "低阶法术研究",
+        "adventure": "下界入门、猎场 III、初级讨伐门",
+        "learn": "连续批量加工或低阶法术研究，理解生产通量",
+        "growth": "本阶等级资格、个人研究与收益可见，后续等级不自动授阶",
+        "content": "批量加工、初阶矿脉工程；低阶法术研究；下界入门、猎场 III、初级讨伐门",
+        "loop": "采集或探索取得投入，生产与实战消耗，产物用于研究、订单或下一阶准备",
+        "research_direction": "批量加工/矿脉工程、低阶法术研究、生产委托方向",
+        "trial_direction": "猎场II个人战斗及探索，随后开放下界与III区",
+        "status": "研究与试炼方向，材料归XH2，实际规则归M2/M3"
+      },
+      {
+        "stage": 3,
+        "name": "启灵",
+        "level": 45,
+        "technology": "动能电力转换、初阶附魔工业",
+        "magic": "自动魔源、仪式",
+        "adventure": "暮色前期、猎场 IV",
+        "learn": "动能转电力或可持续魔源与仪式",
+        "growth": "本阶等级资格、个人研究与收益可见，后续等级不自动授阶",
+        "content": "动能电力转换、初阶附魔工业；自动魔源、仪式；暮色前期、猎场 IV",
+        "loop": "采集或探索取得投入，生产与实战消耗，产物用于研究、订单或下一阶准备",
+        "research_direction": "动能发电/附魔工业、自动魔源/仪式方向",
+        "trial_direction": "猎场III及下界个人探索考核，随后开放暮色前期与IV区",
+        "status": "研究与试炼方向，材料归XH2，实际规则归M2/M3"
+      },
+      {
+        "stage": 4,
+        "name": "远征",
+        "level": 70,
+        "technology": "Mekanism 基础工业、初阶倍矿",
+        "magic": "法术专精/合成",
+        "adventure": "地下花园初阶、猎场 V",
+        "learn": "倍矿工序或法术专精配方，核原料与副产物",
+        "growth": "本阶等级资格、个人研究与收益可见，后续等级不自动授阶",
+        "content": "Mekanism 基础工业、初阶倍矿；法术专精/合成；地下花园初阶、猎场 V",
+        "loop": "采集或探索取得投入，生产与实战消耗，产物用于研究、订单或下一阶准备",
+        "research_direction": "基础工业倍矿、法术专精/合成、生活供应方向",
+        "trial_direction": "猎场IV及暮色前期个人考核，随后开放地下花园初阶与V区",
+        "status": "研究与试炼方向，材料归XH2，实际规则归M2/M3"
+      },
+      {
+        "stage": 5,
+        "name": "御能",
+        "level": 100,
+        "technology": "高级工厂、柴油发电、AE2 基础存储",
+        "magic": "高级仪式/法术强化",
+        "adventure": "地下花园深层、猎场 VI",
+        "learn": "存储网络或高级仪式，理解容量与持续供能",
+        "growth": "本阶等级资格、个人研究与收益可见，后续等级不自动授阶",
+        "content": "高级工厂、柴油发电、AE2 基础存储；高级仪式/法术强化；地下花园深层、猎场 VI",
+        "loop": "采集或探索取得投入，生产与实战消耗，产物用于研究、订单或下一阶准备",
+        "research_direction": "工厂与AE2基础存储、高级仪式/法术强化方向",
+        "trial_direction": "猎场V及地下花园初阶个人考核，随后开放深层与VI区",
+        "status": "研究与试炼方向，材料归XH2，实际规则归M2/M3"
+      },
+      {
+        "stage": 6,
+        "name": "破界",
+        "level": 130,
+        "technology": "高级矿物处理、AE2 自动合成",
+        "magic": "元素与维度材料",
+        "adventure": "末地、暮色后段、猎场 VII",
+        "learn": "自动合成请求或维度材料加工，理解配方依赖",
+        "growth": "本阶等级资格、个人研究与收益可见，后续等级不自动授阶",
+        "content": "高级矿物处理、AE2 自动合成；元素与维度材料；末地、暮色后段、猎场 VII",
+        "loop": "采集或探索取得投入，生产与实战消耗，产物用于研究、订单或下一阶准备",
+        "research_direction": "高级矿物与AE2自动合成、维度元素材料方向",
+        "trial_direction": "猎场VI及地下花园深层个人考核，随后开放末地/暮色后段与VII区",
+        "status": "研究与试炼方向，材料归XH2，实际规则归M2/M3"
+      },
+      {
+        "stage": 7,
+        "name": "化境",
+        "level": 165,
+        "technology": "高级电网/裂变、通量网络",
+        "magic": "复合仪式",
+        "adventure": "高阶首领、猎场 VIII",
+        "learn": "电网隔离与裂变安全或复合仪式，理解风险控制",
+        "growth": "本阶等级资格、个人研究与收益可见，后续等级不自动授阶",
+        "content": "高级电网/裂变、通量网络；复合仪式；高阶首领、猎场 VIII",
+        "loop": "采集或探索取得投入，生产与实战消耗，产物用于研究、订单或下一阶准备",
+        "research_direction": "裂变与电网、复合仪式及高阶供应方向",
+        "trial_direction": "猎场VII及已开放维度个人考核，随后开放VIII区",
+        "status": "研究与试炼方向，材料归XH2，实际规则归M2/M3"
+      },
+      {
+        "stage": 8,
+        "name": "登极",
+        "level": 200,
+        "technology": "聚变、MekaSuit 高阶研究",
+        "magic": "终局魔法研究",
+        "adventure": "猎场 IX、最高级材料",
+        "learn": "聚变供能与MekaSuit预算或终局法术研究",
+        "growth": "本阶等级资格、个人研究与收益可见，后续等级不自动授阶",
+        "content": "聚变、MekaSuit 高阶研究；终局魔法研究；猎场 IX、最高级材料",
+        "loop": "采集或探索取得投入，生产与实战消耗，产物用于研究、订单或下一阶准备",
+        "research_direction": "聚变与MekaSuit、终局魔法与高阶战利品加工方向",
+        "trial_direction": "猎场VIII高阶首领个人有效参与，随后开放IX区",
+        "status": "研究与试炼方向，材料归XH2，实际规则归M2/M3"
+      },
+      {
+        "stage": 9,
+        "name": "薪传",
+        "level": 235,
+        "technology": "全科技、文明工程",
+        "magic": "终局法术",
+        "adventure": "猎场 X、终局远征与公共传承",
+        "learn": "跨系统文明工程与公共传承，稳定完成终局循环",
+        "growth": "本阶等级资格、个人研究与收益可见，后续等级不自动授阶",
+        "content": "全科技、文明工程；终局法术；猎场 X、终局远征与公共传承",
+        "loop": "采集或探索取得投入，生产与实战消耗，产物用于研究、订单或下一阶准备",
+        "research_direction": "跨科技魔法公共工程、终局远征与文明遗产方向",
+        "trial_direction": "猎场IX终局远征个人有效参与及公共传承贡献，随后开放X区",
+        "status": "研究与试炼方向，材料归XH2，实际规则归M2/M3"
+      }
+    ],
+    "promotions": {
+      "1": {
+        "stage": 1,
+        "id": "xh1:promotion_2_v1",
+        "enabled": true,
+        "level": 10,
+        "research_any": [
+          "xh1:research_water_wheel",
+          "xh1:research_source_gem"
+        ],
+        "trial": "xh1:trial_hunting_1",
+        "coins": 100,
+        "items": [
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 16
+          },
+          {
+            "id": "minecraft:copper_ingot",
+            "count": 16
+          },
+          {
+            "id": "create:andesite_alloy",
+            "count": 8
+          },
+          {
+            "id": "ars_nouveau:source_gem",
+            "count": 4
+          }
+        ],
+        "research_details": {
+          "xh1:research_water_wheel": "本人搭建有水推动的水轮动力并完成安山合金、传动杆基础制造，XH13/XH7核真实动作",
+          "xh1:research_source_gem": "本人搭建灌注室并用青金石或紫水晶完成一次基础灌注，XH13/XH7核真实动作"
+        },
+        "trial_details": "本人进入猎场I并完成一次有效探索，在该区击败3只自然僵尸；每只均由本人实际攻击且有效伤害占比至少25%。购买掉落、机械击杀、队友独杀不计。XH6/XH7签发与核验，正式接线修改判据时必须更换rule.id。"
+      }
     }
   }
 }

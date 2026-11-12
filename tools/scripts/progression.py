@@ -187,11 +187,39 @@ class Data:
         parser = reachability.Parser(self.items, self.tags)
         static = registry_static.load_resources(['recipe'])['recipe']
         self.unparsed = collections.Counter()
+
+        def assembly_slots(obj):
+            """序列组装的过渡物只在每步内部流转；原料与每步机器仍须可达。"""
+            if not isinstance(obj, dict) or obj.get('type') != 'create:sequenced_assembly':
+                return None
+            transition = parser.alternatives(obj.get('transitional_item'))
+            base = parser.alternatives(obj.get('ingredient'))
+            steps = obj.get('sequence')
+            if not transition or len(transition) != 1 or base is None or not isinstance(steps, list) or not steps:
+                return None
+            slots = [base]
+            for step in steps:
+                if not isinstance(step, dict):
+                    return None
+                step_slots, _ = parser.recipe(step)
+                # 仅消除明确等于声明中间件的一格，其他同名原料及替代槽仍需来源。
+                if transition not in step_slots:
+                    return None
+                step_slots.remove(transition)
+                slots.extend(step_slots)
+                machine = MACHINE.get(step.get('type'))
+                if machine:
+                    slots.append({machine})
+            return slots
+
         for row in dump['recipes']:
             if row['id'] in drop or row['o'] not in self.items:
                 continue
             slots = [ingredients[int(i)] for i in row['i'] if ingredients[int(i)]]
-            if not row['i']:  # 导出器读不出配料的配方类型（Mek 机器、锻造台、Ars 等）：读 jar 里的配方原文
+            assembly = assembly_slots(static.get(row['id']))
+            if assembly is not None:
+                slots = assembly
+            if not row['i'] and assembly is None:  # 导出器读不出配料：读 jar 里的配方原文
                 obj = static.get(row['id'])
                 if isinstance(obj, dict):
                     slots = [x for x in parser.recipe(obj)[0] if x]
@@ -201,6 +229,9 @@ class Data:
         for rid, obj in catalog['recipes'].items():
             slots, outs = parser.recipe(obj)
             slots = [s for s in slots if s]
+            assembly = assembly_slots(obj)
+            if assembly is not None:
+                slots = assembly
             if outs:
                 out.append((rid, obj.get('type', ''), slots, outs))
         self.mech_loot, self.mech_out = set(), set()
@@ -378,7 +409,7 @@ class Data:
 
 
 def stage_of_level(stages, level):
-    return max(i for i, t in enumerate(stages) if level >= t)
+    return max((i for i, t in enumerate(stages) if level >= t), default=0)
 
 
 def code_sources():
@@ -414,7 +445,7 @@ class Sources:
         self.world()
         self.tide()
         self.mobs_and_chests()
-        boss = {b['id']: b['stage'] for b in d.level['bosses']}
+        boss = {b['id']: b.get('source_stage', b['stage']) for b in d.level['bosses']}
         for it, ent, why in self.pending_entity:
             st, ewhy = self.entity_stage(ent, boss)
             self.add({it} & d.items, st, '世界', f'{why}（装进 {ewhy}）')
@@ -578,7 +609,7 @@ class Sources:
 
     def mobs_and_chests(self):
         d = self.d
-        boss = {b['id']: b['stage'] for b in d.level['bosses']}
+        boss = {b['id']: b.get('source_stage', b['stage']) for b in d.level['bosses']}
         rules = [(re.compile(p), s) for p, s in d.anchors['chests']['rules']]
         # 结构 → 群系 → 维度：表在哪些结构里生成，取最低维度阶
         struct_st = self.by_structure(set(d.res['loot_table']))
@@ -667,10 +698,9 @@ class Sources:
         for isl, data in eco.get('island', {}).items():
             for key, e in data.get('goods', {}).items():
                 self.add({e.get('item')} & d.items, 0, '商店', f'岛专卖 {isl}.{key}')
-        stages = d.level['stages']
         for r in d.level.get('rewards', []):
-            st = stage_of_level(stages, r['level'])
-            self.add({x['id'] for x in r.get('items', [])} & d.items, st, '等级奖励', f"等级 {r['level']} 奖励")
+            # 等级与文明阶独立，安身玩家也能持续积累等级；领取等级奖励不要求晋升。
+            self.add({x['id'] for x in r.get('items', [])} & d.items, 0, '等级奖励', f"等级 {r['level']} 奖励（等级不授阶）")
         col = jload(CFG / 'liandong_collections.json')
         for i, r in enumerate(col.get('tier_rewards', [])):
             self.add({x['id'] for x in r.get('items', [])} & d.items, 1 if i < 3 else 2, '收藏奖励', f'收藏 {i + 1} 档')
@@ -679,7 +709,7 @@ class Sources:
     def milestones(self, best):
         """收藏里程碑阶＝凑够该点数最早在第几阶：每条收藏满档 tiers 个点，收藏阶＝其目标里最容易那件/那种生物的阶。"""
         d, col = self.d, self.col
-        boss = {b['id']: b['stage'] for b in d.level['bosses']}
+        boss = {b['id']: b.get('source_stage', b['stage']) for b in d.level['bosses']}
         cst = []
         for c in col.get('collections', []):
             if c['kind'] == 'killed':
@@ -689,9 +719,14 @@ class Sources:
             else:
                 st = min((best[t][0] for t in c['targets'] if t in best), default=INF)
             cst.append((st, len(c.get('tiers', []))))
+        # 阶数按该存档的有效阶段配置算（十阶即为 0–9），不写死 8 阶
+        stages = len(d.level.get('stages', []))
         for r in col.get('milestones', []):
             need = r.get('points', 0)
-            st = next((s for s in range(8) if sum(n for a, n in cst if a <= s) >= need), 7)
+            st = next((s for s in range(stages) if sum(n for a, n in cst if a <= s) >= need), None)
+            if st is None:
+                # 当前阶段配置里凑不够点数：不产生任何档次来源，避免虚报可获取
+                continue
             self.add({x['id'] for x in r.get('items', [])} & d.items, st, '收藏奖励',
                      f"收藏 {need} 点里程碑（凑够点数最早阶{st}）")
 
@@ -705,11 +740,7 @@ def solve(d, src, skip_channels=(), extra_block=None):
                 continue
             if st < best.get(it, (INF,))[0]:
                 best[it] = (st, f'{ch}：{why}', ('src', ch))
-    # 台账说有、但上面没找到的非配方来源（机制产物、种植、生物产出等）：按 0 阶补，注明来源粗
-    for it, row in d.full.items():
-        how = row.get('how', '')
-        if it in d.items and it not in best and it not in d.mech_out and it not in d.bucket_out and not how.startswith(('配方', '不可得', '战利品', '世界', '商店')) and how:
-            best[it] = (0, f'台账：{how}（维度未细分，按 0）', ('src', '台账'))
+    # 台账说明只供审计；可达来源须由上面的显式阶段证据或下游配方证明。
     changed = True
     while changed:
         changed = False
@@ -723,8 +754,6 @@ def solve(d, src, skip_channels=(), extra_block=None):
             for slot in slots:
                 cand = min(((best[i][0], i) for i in slot if i in best), default=None)
                 if cand is None:
-                    if all('incomplete' in i or 'unprocessed' in i for i in slot):
-                        continue
                     ok = False
                     break
                 gate = max(gate, cand[0])
@@ -868,7 +897,7 @@ def analyse(d=None, quiet=False):
     # 只用阶0–1 的来源（不进下界/地下花园/末地、不打阶2以上首领、不靠燃烧室这类代码来源）：配方照算
     nether_boss = solve(d, src, extra_block=lambda it, ch, why, st: st >= 2)
     exploit = {}
-    for s in range(0, 4):
+    for s in range(len(d.level['stages'])):
         exploit[f'阶{s}'] = {'最强护甲件': top(full, s, power), '最强武器': top(full, s, dmg),
                             '能飞': top(full, s, flies, 8), '里程碑': top(full, s, mile, 12)}
     exploit['只用阶0–1来源'] = {'最强护甲件': top(nether_boss, 2, power), '最强武器': top(nether_boss, 2, dmg),

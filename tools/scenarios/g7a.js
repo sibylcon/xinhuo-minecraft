@@ -62,9 +62,9 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       if (phase === 'run') {
         run('登记进度全部原生加载', () => {
           var rows = LDLevel.journey.advancements, custom = rows.filter(r => r.id.indexOf('liandong:journey/') === 0);
-          checks['260个计价进度均原生加载'] = rows.length === 260 && rows.every(r => !!holder(r.id));
-          checks['108个自有目标与3展示根均加载'] = custom.length === 108 && [0, 1, 2].every(n => !!holder('liandong:journey/root_' + n));
-          checks['首杀与门未重复登记'] = rows.every(r => !LDLevel.cfg.gates.some(g => g.id === r.id)) && Object.keys(LDLevel.cfg.awards).length === 0;
+          checks['295个现行计价进度均原生加载'] = rows.length === 295 && rows.every(r => !!holder(r.id));
+          checks['143个现行自有目标与3展示根均加载'] = custom.length === 143 && [0, 1, 2].every(n => !!holder('liandong:journey/root_' + n));
+          checks['首杀与门未重复登记'] = rows.every(r => !LDLevel.cfg.gates.some(g => g.id === r.id)) && Object.keys(LDLevel.cfg.awards).length === 334 && Object.keys(LDLevel.cfg.awards).every(id => !rows.some(r => r.id === id) && !LDLevel.cfg.gates.some(g => g.id === id));
         });
         run('原生背包事件与个人隔离', () => {
           var a = fresh('LDG7aA'), b = fresh('LDG7aB'); LDG7a.a = a; LDG7a.b = b;
@@ -131,18 +131,18 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           var p = fresh('LDG7aLegacy'), id = String(p.uuid), path = 'scenario-tmp/g7a-legacy.dat';
           // 先存原生历史，再清迁移标记模拟旧档；历史进度事件本身不冒充迁移测试。
           grant(p, 'minecraft:story/upgrade_tools'); grant(p, 'ars_nouveau:novice_spell_book');
-          p.persistentData.remove('ld_migration_version'); p.persistentData.putInt('liandong_level_claimed', 3);
+          p.persistentData.remove('ld_migration_version'); p.persistentData.remove('ld_civilization'); p.persistentData.putInt('liandong_level_claimed', 3);
           LDLevel.snapshot.players[id] = {old_level: 3, stage_floor: 1, dir_floor: {combat: 2}};
           try {
             checks['新首达未伪造历史'] = !done(p, 'liandong:journey/explore/biome/minecraft/plains');
             LDLevel.migrate(p);
             checks['历史60只补240保留旧Lv3和领奖键'] = LDLevel.xp(p) === 300 && Number(p.persistentData.getLong('ld_legacy_xp')) === 240 && p.persistentData.getInt('liandong_level_claimed') === 3;
-            checks['旧阶与方向权利保留而不伪造经验'] = LDLevel.stage(p) === 1 && LDLevel.directions(p).combat.useLevel === 2 && sumDirs(p) === 60;
+            checks['旧阶仅供审计且方向保底不伪造经验'] = LDLevel.stage(p) === 0 && LDLevel.verifiedStage(p) === 0 && p.persistentData.getCompound('ld_civilization').getInt('legacy_stage') === 1 && LDLevel.directions(p).combat.useLevel === 2 && sumDirs(p) === 60;
             grant(p, 'liandong:journey/explore/biome/minecraft/plains'); LDLevel.migrate(p); LDLevel.refresh(p);
             checks['迁移后新完成加38不重算补偿'] = LDLevel.xp(p) === 338 && Number(p.persistentData.getLong('ld_legacy_xp')) === 240;
             p.getAdvancements().save(); IO.writeCompressed(p.saveWithoutId(new NBT()), path);
             var q = fresh('LDG7aLegacy', p.getGameProfile()); q.load(IO.readCompressed(path, Acc.unlimitedHeap())); LDLevel.refresh(q); LDLevel.refresh(q);
-            checks['原生NBT和进度文件存读保留总额与凭证'] = LDLevel.xp(q) === 338 && done(q, 'minecraft:story/upgrade_tools') && done(q, 'ars_nouveau:novice_spell_book') && done(q, 'liandong:journey/explore/biome/minecraft/plains') && q.persistentData.getInt('liandong_level_claimed') === 3 && LDLevel.stage(q) === 1 && LDLevel.directions(q).combat.useLevel === 2;
+            checks['原生NBT和进度文件存读保留总额与凭证'] = LDLevel.xp(q) === 338 && done(q, 'minecraft:story/upgrade_tools') && done(q, 'ars_nouveau:novice_spell_book') && done(q, 'liandong:journey/explore/biome/minecraft/plains') && q.persistentData.getInt('liandong_level_claimed') === 3 && LDLevel.stage(q) === 0 && LDLevel.verifiedStage(q) === 0 && LDLevel.directions(q).combat.useLevel === 2;
             grant(q, 'liandong:journey/explore/biome/minecraft/plains');
             checks['存读后重复完成无额外补偿'] = LDLevel.xp(q) === 338 && Number(q.persistentData.getLong('ld_legacy_xp')) === 240;
             LDG7a.saved = q;
@@ -170,7 +170,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
     } catch (err) { error = String(err); }
     finally {
       LDLevel.snapshot.ready = oldReady;
-      checks['生产ready在命令结束恢复'] = LDLevel.snapshot.ready === oldReady && oldReady === false;
+      checks['生产ready在命令结束恢复'] = LDLevel.snapshot.ready === oldReady && oldReady === JSON.parse(String(JsonIO.readString(LDLevel.cfg.migration.snapshot))).ready;
       if (phase === 'check' || error || Object.keys(checks).some(k => checks[k] !== true)) notes['清理'] = LDTest.cleanup(server);
     }
     output(); return 1;

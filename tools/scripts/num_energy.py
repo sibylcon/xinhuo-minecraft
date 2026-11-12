@@ -221,7 +221,7 @@ def main():
     water = kinetic_sources(stage, addition)
     diesel = diesel_sources(stage)
     tables = []
-    for level in range(8):
+    for level in range(len(d.level['stages'])):
         active = [r for r in loads if r['阶段'] <= level]
         demand = sum(r['FE/t'] for r in active)
         available = [r for r in generators if r['阶段'] <= level and 'solar' not in r['物品']]
@@ -295,7 +295,7 @@ def main():
               '已知缺口': known, '未记录问题': issues}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
-    print(f'能源静态账：覆盖6/81，另查AE2；阶段表8行；互转转速{len(cycles)}档；未记录问题{len(issues)}；已知缺口{len(known)}')
+    print(f'能源静态账：覆盖6/81，另查AE2；阶段表{len(tables)}行；互转转速{len(cycles)}档；未记录问题{len(issues)}；已知缺口{len(known)}')
     wind = next(r for r in generators if r['物品'].endswith(':wind_generator'))
     print(f'矿机：阶段{miner["阶段"]}，基础{miner["FE/t"]:g} FE/t；单供电需{math.ceil(miner["FE/t"] / wind["FE/t"])}台露天风机（保底静算）')
     print('持续供需采用免燃料风机保底；动态装置和成本偏序限制逐条见known。')

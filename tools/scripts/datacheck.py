@@ -621,8 +621,29 @@ class Check:
             self.fail(path, '必须有五方向')
         if cfg.get('xp_per_level') != 100 or cfg.get('max_level') is not None or cfg.get('direction_xp_per_level') != 200:
             self.fail(path, '角色100/方向200经验一级且角色不封顶')
-        if cfg.get('stages') != [0, 10, 30, 60, 100, 150, 220, 300]:
-            self.fail(path, '阶段门槛与05不一致')
+        if cfg.get('stages') != [1, 10, 25, 45, 70, 100, 130, 165, 200, 235]:
+            self.fail(path, '十阶门槛与22第3.1节不一致')
+        if cfg.get('stage_names') != ['安身', '开拓', '精工', '启灵', '远征', '御能', '破界', '化境', '登极', '薪传']:
+            self.fail(path, '十阶名称与22第3.1节不一致')
+        civilization = cfg.get('civilization', {})
+        if civilization.get('version') != 1 or civilization.get('legacy_stages') != [0, 10, 30, 60, 100, 150, 220, 300]:
+            self.fail(path, '新版阶位版本或旧阶审计表错误')
+        details = civilization.get('details', [])
+        if len(details) != 10 or any(not all(r.get(k) for k in ('technology', 'magic', 'adventure', 'learn', 'growth', 'content', 'loop')) for r in details):
+            self.fail(path, '十阶能力与机制验收标准缺项')
+        promotions = civilization.get('promotions', {})
+        if set(promotions) != {'1'}:
+            self.fail(path, 'XH1仅定义首次晋升，后八阶条件归后续卡')
+        rule = promotions.get('1', {})
+        if not rule.get('enabled') or not rule.get('id') or len(rule.get('research_any', [])) < 2 or not rule.get('trial') or not positive(rule.get('coins')):
+            self.fail(path, '首次晋升研究可选、试炼或金币条件不完整')
+        materials = rule.get('items', [])
+        if not materials or len({r.get('id') for r in materials}) != len(materials):
+            self.fail(path, '首次晋升材料缺失或重复')
+        for row in materials:
+            self.ref('items', row.get('id'), path)
+            if not positive(row.get('count')):
+                self.fail(path, '首次晋升材料数量须为正整数')
         skills = read(self.pack / 'kubejs/config/liandong_skills.json')['cats']
         cols = read(self.pack / 'kubejs/config/liandong_collections.json')['collections']
         if set(cfg.get('skill_directions', {})) != set(skills):
@@ -645,6 +666,8 @@ class Check:
                 if registry == 'entities': self.ref(registry, ident, path)
                 elif ident not in self.resources.get('advancement', {}): self.fail(path, '讨伐进度不存在：' + str(ident))
                 if r.get('direction') not in dirs or not positive(r.get('xp')): self.fail(path, '来源方向或经验无效：' + str(ident))
+                if source == 'bosses' and (type(r.get('source_stage')) is not int or not 0 <= r['source_stage'] < len(cfg['stages'])):
+                    self.fail(path, '首领缺新版来源阶：' + str(ident))
                 if source == 'bosses' and r.get('xp') != {1:40, 2:80, 3:120, 4:200, 5:400}.get(r.get('stage')):
                     self.fail(path, '首杀单价与G3不一致：' + str(ident))
                 if source == 'gates':

@@ -52,9 +52,32 @@ elif [ -n "$pid" ] && ps -p "$pid" -o command= 2>/dev/null | grep -q java; then
 else
   echo "[测试服] 未运行"
 fi
-if [ "${HANDOFF_SKIP_REMOTE_TEST:-0}" != 1 ] && grep -q '^Host ld-test' ~/.ssh/config 2>/dev/null; then
-  r=$(ssh -o BatchMode=yes -o ConnectTimeout=3 ld-test "pgrep -f 'unix_args[.]txt nogui' >/dev/null && echo 在跑 || echo 空闲; [ -d minecraft/.remote/lock ] && echo '·有锁'" 2>/dev/null | tr '\n' ' ')
-  echo "[家里测试机 ld-test] ${r:-连不上（不在家里局域网？）}；用 tools/scripts/remote.sh"
+if [ "${HANDOFF_SKIP_REMOTE_TEST:-0}" != 1 ]; then
+  for host in ld-test ld-win; do
+    # Host 行可列多个别名，只查询已明确配置的测试机。
+    if ! awk -v host="$host" '
+      $1 == "Host" { for (i = 2; i <= NF; i++) if ($i == host) found = 1 }
+      END { exit !found }
+    ' ~/.ssh/config 2>/dev/null; then
+      continue
+    fi
+    # 先核 SSH 退出码，避免部分输出后断连被误判为空闲。
+    if r=$(ssh -o BatchMode=yes -o ConnectTimeout=3 \
+      -o ServerAliveInterval=3 -o ServerAliveCountMax=1 "$host" \
+      "pgrep -f 'unix_args[.]txt nogui' >/dev/null
+       probe_status=\$?
+       case \$probe_status in
+         0) echo 在跑 ;;
+         1) echo 空闲 ;;
+         *) exit \$probe_status ;;
+       esac
+       if [ -d minecraft/.remote/lock ]; then echo '·有锁'; fi" 2>/dev/null); then
+      r=$(printf '%s' "$r" | tr '\n' ' ')
+      echo "[家里测试机 $host] ${r:-状态未知（远端无输出）}；用 tools/scripts/remote.sh"
+    else
+      echo "[家里测试机 $host] 连不上或远端探测失败，运行与占用状态未知；用 tools/scripts/remote.sh"
+    fi
+  done
 fi
 props=$(grep -E '^(online-mode|server-ip)=' test-server/server.properties 2>/dev/null | tr '\n' ' ')
 extra=$(ls test-server/kubejs/server_scripts 2>/dev/null | grep -vxF -f <(ls pack/kubejs/server_scripts 2>/dev/null))

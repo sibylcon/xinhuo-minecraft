@@ -13,7 +13,7 @@ var LDGui = (() => {
   var bossLevels = {};
   var levelCfg = JsonIO.read('kubejs/config/liandong_level.json');
   levelCfg.bosses.forEach(function (boss) {
-    var level = levelCfg.stages[Number(boss.stage)];
+    var level = levelCfg.stages[Number(boss.source_stage)];
     if (level !== null && level !== undefined) bossLevels[String(boss.id)] = Number(level);
   });
   var last = {};
@@ -242,20 +242,23 @@ var LDGui = (() => {
       gray('饮食多样 ' + diet(p))]);
   }
   function levelData(p) {
-    var state = LDLevel.conveniences(p), next = LDLevel.nextConvenience(p), recommended = 0;
-    LDLevel.cfg.stages.forEach(function (n, i) { if (state.level >= n) recommended = i; });
-    var names = LDLevel.cfg.stage_names;
+    var state = LDLevel.conveniences(p), next = LDLevel.nextConvenience(p), current = LDLevel.stage(p);
+    var names = LDLevel.cfg.stage_names, detail = LDLevel.cfg.civilization.details[current];
     var lines = ['火候 ' + state.level + ' · 下一级还差 ' + LDLevel.toNext(p) + ' 经验',
-      '当前阶段：' + names[recommended] + ' · 可保存 ' + state.homes + ' 个家'];
+      '当前阶位 ' + (current + 1) + '阶 · ' + names[current] + ' · 可保存 ' + state.homes + ' 个家',
+      '本阶能力 · ' + detail.technology + ' · ' + detail.magic + ' · ' + detail.adventure];
+    if (current + 1 < names.length) {
+      var target = current + 1, ability = LDLevel.cfg.civilization.details[target];
+      lines.push('下一阶 ' + names[target] + ' · Lv' + LDLevel.cfg.stages[target] +
+        (state.level >= LDLevel.cfg.stages[target] ? ' 等级资格已满足' : ' 还差 ' + (LDLevel.cfg.stages[target] - state.level) + ' 级'));
+      lines.push('下一阶能力 · ' + ability.technology + ' · ' + ability.magic + ' · ' + ability.adventure);
+      lines.push('晋升还须完成新版研究、个人试炼、材料与金币交付');
+    }
     if (next) lines.push('下一便利：Lv' + next.level + ' 可保存' + next.homes + '个家 · 还差 ' + next.xp + ' 经验');
     else lines.push('首批家数量便利已覆盖；后续等级继续给材料和属性');
-    var floor = Number(p.persistentData.getInt('ld_stage_floor'));
-    if (floor > recommended) lines.push('老玩家保留使用权：' + names[floor] + '（不增加火候）');
-    var goal = cfg.stage_goals[0];
-    cfg.stage_goals.forEach(function (g) { if (state.level >= g.level) goal = g; });
-    lines.push('Lv' + goal.level + ' 推荐目标 · ' + goal.name + '：' + goal.action);
-    lines.push(goal.preparation + '；现有机器与维度可自由使用');
-    return {level: state.level, homes: state.homes, next: next, stage: recommended, retainedStage: floor, lines: lines};
+    lines.push('本阶研究方向 · ' + detail.research_direction);
+    lines.push('本阶个人试炼方向 · ' + detail.trial_direction);
+    return {level: state.level, homes: state.homes, next: next, stage: current, retainedStage: LDLevel.verifiedStage(p), lines: lines};
   }
   function recommendations(p) {
     var rows = LDCollections.info(p);
@@ -499,7 +502,7 @@ var LDGui = (() => {
     nav(gui, st, p, 'museum', 6, 2, 'minecraft:glow_item_frame', '典藏',
       [gray('登记一下就行，物品留在你手里'),
         gray('已登记 ' + museumCount + '/' + museumRows.reduce((n, r) => n + r.total, 0)),
-        gray(LDMuseum.unlocked(p) ? '一键登记背包新品，物品保留' : '还差 ' + LDMuseum.levelsLeft(p) + ' 级解锁登记'),
+        gray(LDMuseum.unlocked(p) ? '一键登记背包新品，物品保留' : LDMuseum.unlockText(p)),
         gray('点击查看缺少的料理、鱼、法术、遗物和生物物品')].concat(cellNotes('atlas_empty', 'museum')));
   }
   function challenge(gui, st, p) {
@@ -1217,12 +1220,12 @@ var LDGui = (() => {
       [gray('不同饰品 ' + bag.count + '/' + bag.total), green('累计：' + bag.bonus),
         bag.next ? yellow('下一档还差 ' + bag.next.remaining + ' 件：' + bag.next.text) : green('全部属性档位已解锁'),
         gray('点左侧一键登记，登记后无需随身携带'),
-        unlocked ? gray('同种只算一件，物品保留') : red('还差 ' + LDMuseum.levelsLeft(p) + ' 级解锁登记')]);
+        unlocked ? gray('同种只算一件，物品保留') : red(LDMuseum.unlockText(p))]);
     put(gui, 4, 3, Item.of(unlocked ? 'minecraft:hopper' : 'minecraft:barrier'), gold('一键登记'),
-      [unlocked ? green('扫描' + LDMuseum.scanText() + '，物品保留') : red('还差 ' + LDMuseum.levelsLeft(p) + ' 级解锁登记'),
+      [unlocked ? green('扫描' + LDMuseum.scanText() + '，物品保留') : red(LDMuseum.unlockText(p)),
         gray('典藏首次登记给经验，不同饰品累计给属性')], unlocked ? function () {
         act(gui, st, p, function () {
-          if (!LDMuseum.unlocked(p)) throw Error('还差 ' + LDMuseum.levelsLeft(p) + ' 级解锁登记');
+          if (!LDMuseum.unlocked(p)) throw Error(LDMuseum.unlockText(p));
           var before = LDMuseum.bagStatus(p).count;
           var added = LDMuseum.register(p), xp = added.reduce((n, r) => n + r.xp, 0);
           var bagAdded = LDMuseum.bagStatus(p).count - before, messages = [];

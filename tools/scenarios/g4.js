@@ -117,16 +117,16 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           checks['旧13级与已领10键保留'] = LDLevel.level(p) === 13 && p.persistentData.getInt('liandong_level_claimed') === 10;
           xp('arcane').setLevel(p, 1); LDLevel.migrate(p);
           checks['二次迁移不重算legacy'] = p.persistentData.getLong('ld_legacy_xp') === keep && LDLevel.xp(p) === 1330;
-          checks['floor不伪造经验分账'] = LDLevel.stage(p) === 4 && LDLevel.directions(p).combat.useLevel === 25 && sumDirs(p) === 30 && part(p, '老玩家保留').got === 1300;
+          checks['旧floor仅供审计且不伪造经验分账'] = LDLevel.stage(p) === 0 && LDLevel.verifiedStage(p) === 0 && p.persistentData.getCompound('ld_civilization').getInt('legacy_stage') === 4 && LDLevel.directions(p).combat.useLevel === 25 && sumDirs(p) === 30 && part(p, '老玩家保留').got === 1300;
           LDLevel.snapshot.players[pid].stage_floor = 1; LDLevel.snapshot.players[pid].dir_floor.combat = 0; LDLevel.migrate(p);
-          checks['同版本快照只升不降floor'] = LDLevel.stage(p) === 4 && LDLevel.directions(p).combat.useLevel === 25;
+          checks['同版本快照不授予新阶且方向保底不降'] = LDLevel.stage(p) === 0 && LDLevel.directions(p).combat.useLevel === 25;
           var path = 'scenario-tmp/g4-legacy.dat'; IO.writeCompressed(p.saveWithoutId(new CT()), path);
           var q = fresh('LDG4Legacy', p.getGameProfile()); q.load(IO.readCompressed(path, Acc.unlimitedHeap())); LDLevel.refresh(q); LDLevel.refresh(q);
-          checks['原生二进制存读后等级floor领取键保留'] = LDLevel.level(q) === 13 && LDLevel.stage(q) === 4 && LDLevel.directions(q).combat.useLevel === 25 && q.persistentData.getInt('liandong_level_claimed') === 10 && count(q, 'apotheosis:gem_dust') === 0;
+          checks['原生二进制存读后等级floor领取键保留'] = LDLevel.level(q) === 13 && LDLevel.stage(q) === 0 && LDLevel.verifiedStage(q) === 0 && LDLevel.directions(q).combat.useLevel === 25 && q.persistentData.getInt('liandong_level_claimed') === 10 && count(q, 'apotheosis:gem_dust') === 0;
           LDG4.saved = q;
           var team = Object.keys(LDLevel.snapshot.players).filter(id => id === '6f4bb992-ccf1-4493-a220-91343ce39d6a' || id === 'bf8d35e7-7736-40cc-9a19-ce5987980bae');
           var values = team.map(id => { var t = fresh('LDG4Team', new GP(UUID.fromString(id), 'LDG4Team')); LDLevel.migrate(t); return {stage: LDLevel.stage(t), combat: LDLevel.directions(t).combat.useLevel}; });
-          checks['实际两成员共享产线保留阶4'] = values.length === 2 && values.every(v => v.stage >= 4) && values[0].combat === values[1].combat;
+          checks['实际两成员缺新版凭证均从安身且方向保底保留'] = values.length === 2 && values.every(v => v.stage === 0) && values[0].combat === values[1].combat;
         });
         run('无上限与奖励属性', () => {
           var p = fresh('LDG4High'); p.persistentData.putInt('ld_migration_version', 2); p.persistentData.putLong('ld_legacy_xp', 31050); p.persistentData.putInt('liandong_level_claimed', 300);

@@ -1,0 +1,43 @@
+{
+  "max_calls_per_day": 24,
+  "max_attempts": 3,
+  "check_timeout_seconds": 1800,
+  "model_timeout_seconds": 1200,
+  "idle_seconds": 30,
+  "max_output_bytes": 12000000,
+  "max_tokens_per_call": 1000000,
+  "max_tokens_per_day": 12000000,
+  "worker_order": [
+    "goat",
+    "codex"
+  ],
+  "review_order": [
+    "codex"
+  ],
+  "providers": {
+    "goat": {
+      "model": "deepseek/deepseek-v4.1-flash",
+      "command": [
+        "/usr/local/bin/node",
+        "/Applications/Command Code.app/Contents/Resources/app/node_modules/command-code/dist/index.mjs"
+      ],
+      "max_turns": 16,
+      "transport": "pi"
+    },
+    "codex": {
+      "model": "gpt-6.1-terra",
+      "command": [
+        "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
+      ],
+      "effort": "medium"
+    }
+  },
+  "max_uncached_tokens_per_call": 100000,
+  "enable_planning_model": true,
+  "test_broker_hashes": {
+    "tools/scripts/remote.sh": "52d86b74170ed15269e3a4ffeb9ea729562014b538e2cc5aa0668c6cae6c749d",
+    "tools/scripts/scenario.py": "a203de26a3ba8427ecbf4f742b6fe4277e166209e6dde86cb0d65b975550cb08"
+  },
+  "test_host": "ld-test",
+  "max_uncached_tokens_per_day": 1000000
+}

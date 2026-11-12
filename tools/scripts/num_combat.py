@@ -428,6 +428,9 @@ def reference_matrix(d, stage, attr, entities, stages, reference, comparison=Fal
             pl['边界'] = 'A0普通口径：可达基础装备、入口火候、锋利/保护III或IV、技能与心火炉零投入。普通可得性按最新决定免做。'
         players.append(old_current(attr, model))
     tier_mapping = load(KNOWN)['_V2配置']['世界等级映射']
+    if d.level.get('civilization'):
+        # 22a五档对应十阶，每两阶一档；历史八阶映射仅留给旧表比较。
+        tier_mapping = [tier for tier in dict.fromkeys(tier_mapping) for _ in range(2)]
     direct_calls = load(ROOT / 'tools/reports/costaudit/numbers.json')['层']['D'] if comparison else []
     mobs = {m['id']: m for m in model.mobs['boss']}
     from functools import lru_cache
@@ -515,7 +518,7 @@ def reference_matrix(d, stage, attr, entities, stages, reference, comparison=Fal
             '基础属性复核': base, '配置出处': 'pack/config/' + ident.split(':')[0] + '-common.toml', '世界等级': '按玩家所在阶映射A2预期，首领吃增强尚待A11实测' if comparison else 'haven属性基线',
             '结论': '超过一小时' if left > 0 else '两击内' if hits <= 2 else '静态参考',
             '边界': '满命中静态推算；old暴击按均值先过桶近似，超过100%的暴击率按100%保守截断；不含首领阶段无敌、回血、护盾与攻击窗口。随机加强仅列属性基线，非实际通关。' if comparison else '满命中无暴击；无阶段无敌/回血/技能；技能附加暴击尚未结算，不能推导实际通关。'}
-    boss_rows = [{'阶段': pl['阶段'], '档': pl['档'], '首领阶段': b['stage'], **fight(pl, b['id'])}
+    boss_rows = [{'阶段': pl['阶段'], '档': pl['档'], '首领阶段': b.get('source_stage', b['stage']), **fight(pl, b['id'])}
                  for pl in players for b in d.level['bosses']]
     gates = []
     for path in sorted((ROOT / 'pack/kubejs/data').glob('*/gateways/*.json')):
@@ -644,7 +647,7 @@ def main():
             r['低阶碾压候选'] = low_design - low['阶段'] >= d.anchors['rules']['power_gap']
             if r['低阶碾压候选']: issue('低阶碾压:' + id, '低阶武器超过现有 power 预算，见来源与阶段。')
         return r
-    bosses = [entity_row(b['id'], b['stage'], True) for b in d.level['bosses']]
+    bosses = [entity_row(b['id'], b.get('source_stage', b['stage']), True) for b in d.level['bosses']]
     enemies = []
     for s in stages:
         candidates = [id for id, (_, e) in entities.items() if e.get('category') == 'MONSTER' and id not in {b['id'] for b in d.level['bosses']} and src.entity_stage(id, {})[0] == s]

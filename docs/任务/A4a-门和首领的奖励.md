@@ -1,5 +1,7 @@
+> 11-12 薪火新主线重判已并入。承接去处为M2/M3 三类十阶门，旧五档讨伐与大师门分法退出。本卡保留历史线索与记录，当前不直接领旧目标执行；接卡以新主线及 STATUS 为准。
+
 # A4a 门和首领的奖励：每次给钱，稀有有保底
-状态：⬜ 11-11 Claude 改写（原 A4a 讨伐门五档＋A4b 首领门出首领料与大师门，合并） ｜ 档位：合并 ｜ 推荐：数据 ｜ 依赖：A3（讨伐场先能进）、A2（世界等级与门槛位）、X9（钱的来路同批上） ｜ 要起测试服：是
+状态：⏸ 薪火新主线已并入｜ 档位：合并 ｜ 推荐：数据 ｜ 依赖：A3（讨伐场先能进）、A2（世界等级与门槛位）、X9（钱的来路同批上） ｜ 要起测试服：是
 写入范围：`pack/kubejs/data/liandong/gateways/`（新建讨伐门五档、大师门 I–III，改首领门奖励，`epoch_1` 改作大师门 I）；`pack/kubejs/data/liandong/recipe/gateways/`（新配方；删旧腐/骨/虚六扇及 `_mark`、`_certus` 配方）；`advancement/gates/` 对应进度；`10_recipes.js`（只加删外来门配方的几行）；`liandong_level.json` 的 `gates` 键与 A2 留的阶 6→7 门槛位；新建 `pack/kubejs/config/liandong_drops.json`（发钱与保底表）与一个服务端脚本（门完成/首领击杀时发钱、记保底）；`liandong_menu.json` 门页提示条；语言文件；`tools/scenarios/a4a.js` 及验收 4 点名的回归场景；本卡
 
 ## 目标

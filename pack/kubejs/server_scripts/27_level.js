@@ -82,9 +82,49 @@ var LDLevel = (() => {
     return out;
   }
   function stage(p) {
-    var lv = level(p), s = 0;
-    cfg.stages.forEach((n, i) => { if (lv >= n) s = i; });
-    return Math.max(s, integer(p.persistentData.getInt('ld_stage_floor')));
+    var record = pile(p, 'ld_civilization');
+    if (record.getInt('version') !== cfg.civilization.version) return 0;
+    return Math.min(integer(record.getInt('stage')), verifiedStage(p));
+  }
+  function verifiedStage(p) {
+    var record = pile(p, 'ld_civilization');
+    if (record.getInt('version') !== cfg.civilization.version) return 0;
+    return Math.min(cfg.stages.length - 1, integer(record.getInt('verified_max')));
+  }
+  // 仅接受服务器为新版条件签发的持久记录；背包、旧阶、旧等级不补个人凭证。
+  function validStageEvidence(p, target) {
+    var rule = cfg.civilization.promotions[String(target)];
+    if (!rule || !rule.enabled) return false;
+    var proof = pile(p, 'ld_civilization_evidence').getCompound(String(target));
+    var payment = proof.getCompound('payment'), items = payment.getCompound('items');
+    return proof.getInt('version') === cfg.civilization.version &&
+      String(proof.getString('player')) === String(p.uuid) &&
+      String(proof.getString('rule')) === rule.id &&
+      Number(proof.getInt('level')) >= cfg.stages[target] && level(p) >= cfg.stages[target] &&
+      rule.research_any.indexOf(String(proof.getString('research'))) >= 0 &&
+      String(proof.getString('trial')) === rule.trial &&
+      payment.getBoolean('committed') && /^[a-zA-Z0-9_.:/-]{1,120}$/.test(String(payment.getString('receipt'))) &&
+      Number(payment.getLong('coins')) >= rule.coins &&
+      rule.items.every(r => Number(items.getInt(r.id)) >= r.count);
+  }
+  function migrateCivilization(p) {
+    var previous = pile(p, 'ld_civilization'), version = previous.getInt('version');
+    if (version > cfg.civilization.version) throw Error('未知新版阶位存档，禁止覆盖');
+    if (version === cfg.civilization.version) return false;
+    var row = snapshot.players[String(p.uuid)], oldLevel = level(p), oldStage = 0;
+    cfg.civilization.legacy_stages.forEach((n, i) => { if (oldLevel >= n) oldStage = i; });
+    oldStage = Math.max(oldStage, integer(p.persistentData.getInt('ld_stage_floor')), row ? integer(row.stage_floor) : 0);
+    var confirmed = 0;
+    for (var target = 1; target < cfg.stages.length; target++) {
+      if (!validStageEvidence(p, target)) break;
+      confirmed = target;
+    }
+    var record = new (Java.loadClass('net.minecraft.nbt.CompoundTag'))();
+    record.putInt('version', cfg.civilization.version);
+    record.putInt('stage', confirmed); record.putInt('verified_max', confirmed);
+    record.putInt('legacy_stage', oldStage); record.putInt('legacy_level', oldLevel);
+    p.persistentData.put('ld_civilization', record);
+    return true;
   }
   function stored(server, name) {
     var board = server.getScoreboard(), obj = board.getObjective('ld_level');
@@ -101,6 +141,7 @@ var LDLevel = (() => {
   }
   function migrate(p) {
     if (isFake(p)) return false;
+    if (pile(p, 'ld_civilization').getInt('version') > cfg.civilization.version) throw Error('未知新版阶位存档，禁止覆盖');
     var id = String(p.uuid), row = snapshot.players[id];
     // G2/G5的锁表定稿后可刷新快照：只抬高floor，不重算补偿、不重发奖励。
     if (row && !snapshot.ready) throw Error('迁移只读快照未核完整，禁止写玩家进度');
@@ -110,11 +151,12 @@ var LDLevel = (() => {
       Object.keys(cfg.directions).forEach(k => floors.putInt(k, Math.max(integer(floors.getInt(k)), integer(row.dir_floor[k]))));
       p.persistentData.put('ld_dir_floor', floors);
     }
-    if (integer(p.persistentData.getInt('ld_migration_version')) >= cfg.migration.version) return false;
+    if (integer(p.persistentData.getInt('ld_migration_version')) >= cfg.migration.version) return migrateCivilization(p);
     if (!snapshot.ready) throw Error('迁移快照未就绪，禁止启用新等级');
     var old = Math.max(legacyLevel(p), integer(stored(p.server, p.getGameProfile().getName())), row ? integer(row.old_level) : 0);
     p.persistentData.putLong('ld_legacy_xp', Math.max(0, old * cfg.xp_per_level - rawXp(p)));
     p.persistentData.putInt('ld_migration_version', cfg.migration.version);
+    migrateCivilization(p);
     // 旧liandong_level_claimed等键原样保留。
     return true;
   }
@@ -270,6 +312,7 @@ var LDLevel = (() => {
   }
   return {cfg: cfg, journey: journey, snapshot: snapshot, parts: parts, xp: xp, level: level, toNext: toNext, directions: directions, stage: stage,
     stored: stored, refresh: refresh, setup: setup, migrate: migrate, legacyLevel: legacyLevel, apply: apply, award: award, week: week,
+    verifiedStage: verifiedStage, validStageEvidence: validStageEvidence,
     conveniences: conveniences, nextConvenience: nextConvenience, homeLimit: homeLimit, refreshConveniences: refreshConveniences, isFake: isFake,
     onAdvancement: onAdvancement, isBoss: entity => !!bossIds[String(entity.type)]};
 })();

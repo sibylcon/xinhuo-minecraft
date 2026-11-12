@@ -1,12 +1,12 @@
 {
-  "_说明": "阶段标准（可机读）。progression.py 用它算两件事：每件东西「实际最早第几阶段能拿到」（按来源渠道），和「设计上该在第几阶段」（本文件的锚点＋战力预算＋正当渠道阶）。两者差 ≥2 就是跳阶。数值出处：docs/改造/05-角色等级主线总规划.md §5、§5.1、§8.3（首领阶在 liandong_level.json 的 bosses，这里不重复写）、§9.4 维度。改设计先改这里，再跑 progression.py。",
+  "_说明": "十阶定义按docs/改造/22-薪火总设计.md第3.1节，内部索引0–9对应玩家1–10阶。来源阶用于理论可达求解，使用权限与实际维度开放须由XH11及各期场景另证。旧战力预算保留审计，后续战力尺子卡重校。",
   "dimensions": {
-    "_说明": "维度 → 实际阶段（05 §9.4）。群系按命名空间和 is_nether/is_end 标签归维度。",
+    "_说明": "十阶维度方向索引，实际进入封口待各期实施。",
     "overworld": 0,
-    "twilight": 1,
+    "twilight": 3,
     "nether": 2,
-    "undergarden": 2,
-    "end": 4
+    "undergarden": 4,
+    "end": 6
   },
   "surface": {
     "_说明": "不走 worldgen 特征、地表一定有的方块的维度。",
@@ -19,7 +19,7 @@
     "minecraft:wither_skeleton": 2,
     "minecraft:blaze": 2,
     "minecraft:piglin_brute": 2,
-    "minecraft:shulker": 4,
+    "minecraft:shulker": 6,
     "irons_spellbooks:citadel_keeper": 2,
     "minecraft:evoker": 0,
     "minecraft:vindicator": 0,
@@ -30,8 +30,8 @@
   },
   "namespace_default": {
     "_说明": "没有更具体依据时，生物与结构箱子按命名空间归阶（维度所在阶）。",
-    "twilightforest": 1,
-    "undergarden": 2,
+    "twilightforest": 3,
+    "undergarden": 4,
     "cataclysm": 3
   },
   "chests": {
@@ -43,11 +43,11 @@
       ],
       [
         "(end_city|/end(/|$)|end_castle)",
-        4
+        6
       ],
       [
         "^lootr:chests/elytra",
-        4
+        6
       ],
       [
         "ancient_city",
@@ -63,11 +63,11 @@
       ],
       [
         "^twilightforest:.*(aurora|troll|final_castle|darktower|dark_tower)",
-        3
+        6
       ],
       [
         "^twilightforest:.*(stronghold|labyrinth|tower_library|tower_room|hydra)",
-        2
+        3
       ],
       [
         "^cataclysm:",
@@ -75,72 +75,82 @@
       ],
       [
         "^undergarden:",
-        2
+        4
       ]
     ]
   },
   "items": {
-    "_说明": "05 §5.1 点名的里程碑（设计阶）。正则匹配物品 ID；同一件取最大。",
+    "_说明": "22第3.1节科技和魔法核心的设计阶索引。仅表示目标，实际来源与使用封口仍分别核实。",
     "rules": [
       [
-        "^mekanism:(ultimate_control_circuit|ultimate_)",
+        "^create:(windmill_bearing|millstone|mechanical_press|mechanical_harvester)$",
+        1,
+        "22第3.1节 开拓风车研磨压制农机"
+      ],
+      [
+        "^create:(mechanical_mixer|mechanical_crafter)$",
+        2,
+        "22第3.1节 精工批量加工"
+      ],
+      [
+        "^mekanism:(purification_chamber|chemical_injection_chamber|elite_control_circuit|elite_)",
         5,
-        "§5.1 阶5 终极电路/终极档"
+        "22第3.1节 御能高级工厂"
+      ],
+      [
+        "^mekanism:(ultimate_control_circuit|ultimate_|digital_miner)",
+        6,
+        "22第3.1节 破界高级矿物处理"
       ],
       [
         "^liandong:ultimate_circuit$",
-        5,
-        "§5.1 阶5 终极电路"
-      ],
-      [
-        "^mekanism:(elite_control_circuit|elite_)",
-        3,
-        "§5.1 阶3 Mek 倍增档（精英）"
-      ],
-      [
-        "^mekanism:(purification_chamber|chemical_injection_chamber)$",
-        3,
-        "§5.1 阶3 Mek 倍增"
-      ],
-      [
-        "^mekanism:digital_miner$",
-        4,
-        "§5.1 阶4 数字矿机"
+        6,
+        "22第3.1节 破界高级矿物处理"
       ],
       [
         "^mekanismgenerators:fission",
-        4,
-        "§5.1 阶4 裂变"
+        7,
+        "22第3.1节 化境裂变"
       ],
       [
-        "^(mekanism|mekanismgenerators):(fusion_reactor|sps_|antiprotonic|pellet_polonium|pellet_plutonium|pellet_antimatter|mekasuit)",
-        5,
-        "§5.1 阶5 聚变/钋钚/MekaSuit"
+        "^(mekanism|mekanismgenerators):(fusion_reactor|mekasuit)",
+        8,
+        "22第3.1节 登极聚变和MekaSuit"
+      ],
+      [
+        "^mekanism:(sps_|antiprotonic|pellet_antimatter)",
+        9,
+        "22第3.1节 薪传全科技"
       ],
       [
         "^ae2:(controller|drive)$",
-        3,
-        "§5.1 阶3 ME 网络"
+        5,
+        "22第3.1节 御能AE2基础存储"
       ],
       [
         "^(ae2:.*256k|liandong:cell_component_256k)",
-        4,
-        "§5.1 阶4 256k"
+        6,
+        "22第3.1节 破界高级AE2"
       ],
       [
         "^fluxnetworks:",
-        4,
-        "§5.2 阶4 Flux Networks"
+        7,
+        "22第3.1节 化境通量网络"
       ],
       [
         "^immersive_aircraft:(biplane|gyrodyne|airship|cargo_airship|warship|quadrocopter)$",
         3,
-        "§5.1 阶3 飞机"
+        "沿旧候选保留待P15b及后续飞行卡验证"
       ],
       [
         "^create:(track_station|controls)$",
         3,
-        "§5.1 阶3 列车"
+        "沿旧候选保留待列车卡验证"
+      ],
+      [
+        "^ae2:(crafting_accelerator|crafting_monitor|crafting_unit|molecular_assembler|pattern_provider)$",
+        6,
+        "22第3.1节 破界AE2自动合成"
       ]
     ]
   },
@@ -310,23 +320,23 @@
     "undergarden:undergarden": "undergarden"
   },
   "gateways": {
-    "_说明": "门关奖励阶＝max(波次里最难生物的阶, 这里的门阶)。Apotheosis 分级门按世界等级（Apotheosis 世界等级 haven/frontier/ascent/summit/pinnacle，05 §9.1 对应 0/1/3/4/5）。",
+    "_说明": "22a五档映射1–2/3–4/5–6/7–8/9–10，理论奖励最低索引0/2/4/6/8，正式区隔离仍由XH6等实证。",
     "rules": [
       [
         "^apotheosis:tiered/frontier$",
-        1
+        2
       ],
       [
         "^apotheosis:tiered/ascent$",
-        3
-      ],
-      [
-        "^apotheosis:tiered/summit$",
         4
       ],
       [
+        "^apotheosis:tiered/summit$",
+        6
+      ],
+      [
         "^apotheosis:tiered/pinnacle$",
-        5
+        8
       ]
     ]
   },
@@ -345,9 +355,9 @@
     "create_dragons_plus:ending": "create_dragons_plus:dragon_breath"
   },
   "code_sources": {
-    "_说明": "reachability.CODE_SOURCES（代码产出、读不出 JSON）的阶段；没列的按 0。值写数字＝固定阶；写 entity:<生物>＝阶跟着那只生物走（烈焰人燃烧室要装进一只活烈焰人）。龙首在末地城船（阶4）；暮色结构方块阶1。",
-    "minecraft:dragon_head": 4,
+    "_说明": "代码产出按显式来源阶，龙首随末地索引6，暮色基础结构随索引3；燃烧室随烈焰人。",
+    "minecraft:dragon_head": 6,
     "create:blaze_burner": "entity:minecraft:blaze",
-    "twilightforest:*": 1
+    "twilightforest:*": 3
   }
 }
