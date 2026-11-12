@@ -80,6 +80,35 @@ def card_state(text):
     return 'pending'
 
 
+def read_status(root):
+    """状态快照不是存活证明；以非阻塞文件锁核实当前后台。"""
+    root = Path(root)
+    work = root / 'work/continuous'
+    path = work / 'status.json'
+    try:
+        payload = json.loads(path.read_text()) if path.exists() else {'status': '尚未启动'}
+    except (OSError, ValueError):
+        payload = {'status': '状态文件不可读'}
+    held = False
+    lock_path = work / 'runner.lock'
+    if lock_path.exists():
+        try:
+            with lock_path.open('r') as handle:
+                try:
+                    fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    fcntl.flock(handle, fcntl.LOCK_UN)
+                except BlockingIOError:
+                    held = True
+        except OSError:
+            payload['runtime_warning'] = '无法核实运行锁，运行状态未知'
+    payload['runner_lock_held'] = held
+    payload['snapshot_stale'] = not held
+    if not held and payload.get('status') not in ('已停止', '尚未启动', '状态文件不可读'):
+        payload['snapshot_status'] = payload.get('status')
+        payload['status'] = '后台未运行，显示最后快照'
+    return payload
+
+
 def owned_paths(root, declared):
     result = []
     forbidden = {'.git', 'ops', 'dist', 'test-server'}
@@ -240,6 +269,7 @@ class Engine:
                 dependency_text = first.split('依赖：', 1)[-1].split('｜')[0] if '依赖：' in first else ''
                 self.discovered.append({'id': identifier, 'title': text.splitlines()[0].lstrip('# '),
                                         'status': state, 'depends': re.findall(r'\b[A-Z][A-Z0-9]*[a-z]?\b', dependency_text),
+                                        'independent_acceptance': bool(re.search(r'档位：\s*独立', first)),
                                         'card': str(path.relative_to(self.root))})
                 continue
             task = dict(found)
@@ -273,9 +303,8 @@ class Engine:
             row = self.row(task['id'])
             signature = spec_hash(task)
             if row is None:
-                initial = 'done' if card_state(text) == 'done' else 'pending'
                 self.db.execute('INSERT INTO tasks(id,spec_hash,status,updated_at) VALUES(?,?,?,?)',
-                                (task['id'], signature, initial, now()))
+                                (task['id'], signature, 'pending', now()))
             elif row['status'] == 'done' and card_state(text) != 'done':
                 self.db.execute('UPDATE tasks SET status=?,attempts=0,fingerprint=NULL,summary=?,updated_at=? WHERE id=?',
                                 ('pending', '卡片完成状态已撤回，重新核实', now(), task['id']))
@@ -294,7 +323,19 @@ class Engine:
         reports = {}
         for row in rows:
             if row['report'] and (self.root / row['report']).is_file():
-                reports[row['id']] = json.loads((self.root / row['report']).read_text())
+                try:
+                    report = json.loads((self.root / row['report']).read_text())
+                    if not isinstance(report.get('after'), dict) or not report['after'] or report.get('review', {}).get('verdict') != 'pass':
+                        raise ValueError('完成报告缺少哈希与独立通过结论')
+                    reports[row['id']] = report
+                except (OSError, ValueError, TypeError, AttributeError):
+                    done.discard(row['id'])
+            else:
+                done.discard(row['id'])
+        current_cards = {card['id']: card for card in self.discovered}
+        stale_done = {identifier for identifier in done
+                      if identifier in current_cards and current_cards[identifier]['status'] != 'done'}
+        done.difference_update(stale_done)
         for identifier, report in reports.items():
             changed = {name for name, sha in report['after'].items() if digest(self.root / name) != sha}
             if not changed:
@@ -307,8 +348,67 @@ class Engine:
                           for later in reports.values())
             if not covered:
                 done.discard(identifier)
-        done.update(card['id'] for card in self.discovered if card['status'] == 'done')
+        # 独立验收前置不能只凭卡头绿勾解锁；需导入绑定当前源的独立证据。
+        done.update(card['id'] for card in self.discovered
+                    if card['status'] == 'done' and not card.get('independent_acceptance'))
         return done
+
+    def adopt_manual(self, report_path):
+        """显式导入人工独立复核，不重复开发，也不冒充自动研发生命周期。"""
+        path = (self.root / report_path).resolve()
+        if not path.is_relative_to((self.root / 'tools/reports/continuous').resolve()):
+            raise ValueError('人工验收导入报告必须在continuous证据目录')
+        report = json.loads(path.read_text())
+        if report.get('schema') != 'manual-adoption-v1' or report.get('outcome') != '人工独立验收导入':
+            raise ValueError('不是人工独立验收导入凭据')
+        identifier = report.get('id')
+        task = self.tasks.get(identifier)
+        discovered = next((item for item in self.discovered if item['id'] == identifier), None)
+        card_name = task.get('_card') if task else (discovered or {}).get('card')
+        if not card_name or card_state((self.root / card_name).read_text()) != 'done':
+            raise ValueError('原卡尚未完结，不能导入人工通过状态')
+        after = report.get('after')
+        if not isinstance(after, dict) or not after or (task and not set(task['_paths']).issubset(after)):
+            raise ValueError('缺少完整写入范围的当前源哈希')
+        paths = owned_paths(self.root, list(after))
+        if set(paths) != set(after) or any(not re.fullmatch(r'[0-9a-f]{64}', str(sha)) or digest(self.root / name) != sha
+                                          for name, sha in after.items()):
+            raise ValueError('人工验收源码已变化或哈希无效，保留现场重新核实')
+        reviewer = report.get('reviewer_identity')
+        if not reviewer or reviewer == report.get('worker_identity') or report.get('review', {}).get('verdict') != 'pass':
+            raise ValueError('缺少不同执行者的独立复核身份与通过结论')
+        checks = report.get('checks', [])
+        required = task.get('checks', []) if task else report.get('required_checks', [])
+        review_checks = task.get('review_checks', []) if task else report.get('required_review_checks', [])
+        passed = [check.get('argv') for check in checks
+                  if check.get('ok') is True and check.get('returncode') == 0 and check.get('output')]
+        actual = report.get('review_commands', [])
+        if not required or not review_checks or any(argv not in passed for argv in required) or not any(
+                ' '.join(argv) in actual for argv in review_checks):
+            raise ValueError('缺少本次亲跑全部锁定检查与独立关键命令证据')
+        evidence = report.get('source_evidence', [])
+        if not evidence:
+            raise ValueError('缺少原始人工独立验收出处')
+        for item in evidence:
+            source = (self.root / item.get('path', '')).resolve()
+            permitted = source.is_relative_to(self.root / 'docs') or source.is_relative_to(self.root / 'tools/reports')
+            if not permitted or source == path or not source.is_file() or not re.fullmatch(r'[0-9a-f]{64}', str(item.get('sha256'))) or digest(source) != item['sha256']:
+                raise ValueError('原始验收证据缺失或已变化')
+        if task:
+            if self.claimed(task) or self.live_call(self.row(identifier)):
+                raise ValueError('任务仍被其他窗口认领或旧调用存活，暂缓导入')
+        old = self.row(identifier)
+        relative = str(path.relative_to(self.root))
+        signature = spec_hash(task) if task else digest(self.root / card_name)
+        if old and old['status'] == 'done' and old['report'] == relative:
+            return {'id': identifier, 'status': '已核验，保持原状态', 'report': relative}
+        self.db.execute('INSERT INTO tasks(id,spec_hash,status,summary,report,updated_at) VALUES(?,?,?,?,?,?) '
+                        'ON CONFLICT(id) DO UPDATE SET spec_hash=excluded.spec_hash,status=excluded.status,'
+                        'summary=excluded.summary,report=excluded.report,updated_at=excluded.updated_at,pid=NULL',
+                        (identifier, signature, 'done', '人工独立验收已导入；自动连续生命周期另验', relative, now()))
+        self.db.commit()
+        self.event(identifier + ' 已核验人工独立证据、锁定检查与当前源哈希，归档后继续选卡')
+        return {'id': identifier, 'status': '人工独立验收已导入', 'report': relative}
 
     def file_hashes(self, task):
         hashes = {}
@@ -405,8 +505,7 @@ class Engine:
             # 人工完成不等于调度证据已归档，但也不能再次自动领取。
             if card_state(task['_text']) == 'done':
                 continue
-            raw_done = {item['id'] for item in self.db.execute("SELECT id FROM tasks WHERE status='done'")}
-            resuming_owned_partial = bool(row['snapshot']) and set(task['depends']).issubset(raw_done | done)
+            resuming_owned_partial = bool(row['snapshot']) and set(task['depends']).issubset(done)
             if row['status'] == 'done' or (not set(task['depends']).issubset(done) and not resuming_owned_partial):
                 continue
             live = self.live_call(row)
@@ -926,13 +1025,25 @@ def install_login(root):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description='薪火自动研发')
-    parser.add_argument('action', choices=['run', 'start', 'pause', 'resume', 'stop', 'status', 'install-login'])
+    parser.add_argument('action', choices=['run', 'start', 'pause', 'resume', 'stop', 'status', 'adopt', 'install-login'])
+    parser.add_argument('--report', help='导入绑定当前源与独立复核的人工验收报告')
     parser.add_argument('--max-tasks', type=int, help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     root = Path(os.environ.get('XINHUO_ROOT', ROOT)).resolve()
     if args.action == 'status':
-        path = root / 'work/continuous/status.json'
-        payload = json.loads(path.read_text()) if path.exists() else {'status': '尚未启动'}
+        payload = read_status(root)
+    elif args.action == 'adopt':
+        if not args.report:
+            parser.error('adopt需要--report明确指定人工独立验收凭据')
+        engine = Engine(root)
+        try:
+            if not engine.lock():
+                raise RuntimeError('后台正在运行，不能并发导入人工验收')
+            engine.refresh()
+            payload = engine.adopt_manual(args.report)
+            engine.publish('已停止' if engine.control() == 'stop' else '已核实人工验收，待启动')
+        finally:
+            engine.close()
     elif args.action in ('pause', 'stop'):
         write_control(root, args.action)
         payload = {'status': '正在暂停' if args.action == 'pause' else '正在停止', 'message': '当前模型会在安全检查点保存进度'}

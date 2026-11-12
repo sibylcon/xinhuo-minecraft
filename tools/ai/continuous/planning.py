@@ -32,7 +32,8 @@ def active_ids(root):
     board = (root / 'docs/任务/README.md').read_text().split('## 旧卡', 1)[0]
     identifiers = re.findall(r'(?<![A-Za-z0-9])' + CARD_ID + r'(?![A-Za-z0-9])', current)
     identifiers += re.findall(r'^\|\s*\[(' + CARD_ID + r')\]\(', board, re.M)
-    return list(dict.fromkeys(identifiers))
+    # M0-M5 是里程碑，不是任务卡；不能被 STATUS/施工包文字误收进自动队列。
+    return list(dict.fromkeys(identifier for identifier in identifiers if identifier not in {f'M{n}' for n in range(6)}))
 
 
 def parse_command(command):

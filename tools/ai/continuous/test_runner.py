@@ -156,6 +156,115 @@ class RunnerTests(unittest.TestCase):
         self.assertNotIn('F48', engine.completed())
         self.assertEqual(self.calls, [])
 
+    def manual_report(self, identifier='F48', **changes):
+        task = self.engine().tasks[identifier]
+        card = self.root / task['_card']
+        card.write_text(card.read_text().replace('状态：⬜', '状态：✅'))
+        source = self.root / 'tools/reports/original-independent.json'
+        source.parent.mkdir(parents=True, exist_ok=True)
+        source.write_text('{"独立复核":"通过，原始证据"}')
+        report = {'schema': 'manual-adoption-v1', 'id': identifier, 'outcome': '人工独立验收导入',
+                  'after': {name: runner.digest(self.root / name) for name in task['_paths']},
+                  'reviewer_identity': '独立复核会话', 'worker_identity': '原执行会话',
+                  'review': {'verdict': 'pass', 'summary': '独立亲跑锁定反例'},
+                  'checks': [{'argv': argv, 'ok': True, 'returncode': 0, 'output': '亲跑通过'} for argv in task['checks']],
+                  'review_commands': [' '.join(argv) for argv in task['review_checks']],
+                  'source_evidence': [{'path': str(source.relative_to(self.root)), 'sha256': runner.digest(source)}]}
+        report.update(changes)
+        path = self.root / f'tools/reports/continuous/manual-adoption-{identifier}.json'
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(report))
+        return str(path.relative_to(self.root))
+
+    def test_manual_adoption_releases_stale_snapshot_and_selects_next_card(self):
+        self.task('F48')
+        self.task('F49', depends=['F48'])
+        engine = self.engine()
+        task = engine.tasks['F48']
+        folder, _ = engine.snapshot(task, 'before')
+        engine.set_state('F48', 'interrupted', snapshot=str(folder))
+        report = self.manual_report()
+        engine.refresh()
+        self.assertIsNone(engine.choose())
+        engine.adopt_manual(report)
+        self.assertIn('F48', engine.completed())
+        self.assertEqual(engine.choose()['id'], 'F49')
+        self.assertEqual(self.calls, [])
+        self.assertEqual(engine.row('F48')['snapshot'], str(folder))
+
+    def test_manual_green_tick_on_first_discovery_does_not_unlock_dependency(self):
+        self.task('F48')
+        path = self.root / 'docs/任务/F48-测试.md'
+        path.write_text(path.read_text().replace('状态：⬜', '状态：✅'))
+        self.task('F49', depends=['F48'])
+        engine = self.engine()
+        self.assertNotIn('F48', engine.completed())
+        self.assertIsNone(engine.choose())
+
+    def test_manual_adoption_rejects_hash_drift_or_missing_commands(self):
+        self.task()
+        report = self.manual_report()
+        engine = self.engine()
+        (self.root / 'tools/source.py').write_text('外部新变化')
+        with self.assertRaisesRegex(ValueError, '源码已变化'):
+            engine.adopt_manual(report)
+        report = self.manual_report(review_commands=[])
+        engine.refresh()
+        with self.assertRaisesRegex(ValueError, '亲跑'):
+            engine.adopt_manual(report)
+        self.assertNotIn('F48', engine.completed())
+
+    def test_manual_adoption_rejects_changed_original_evidence_and_same_reviewer(self):
+        self.task()
+        report = self.manual_report()
+        engine = self.engine()
+        (self.root / 'tools/reports/original-independent.json').write_text('证据外部变化')
+        with self.assertRaisesRegex(ValueError, '原始验收证据'):
+            engine.adopt_manual(report)
+        report = self.manual_report(reviewer_identity='原执行会话')
+        engine.refresh()
+        with self.assertRaisesRegex(ValueError, '独立复核身份'):
+            engine.adopt_manual(report)
+
+    def test_independent_discovery_requires_bound_manual_evidence(self):
+        self.task('F49', depends=['XH1'])
+        (self.root / 'docs/任务/XH1-前置.md').write_text('# XH1\n状态：✅ ｜ 档位：独立\n')
+        engine = self.engine()
+        self.assertNotIn('XH1', engine.completed())
+        self.assertIsNone(engine.choose())
+
+    def test_independent_manual_import_unlocks_only_while_hash_and_card_match(self):
+        self.task()
+        report_path = self.manual_report()
+        original = self.root / 'docs/任务/F48-测试.md'
+        original.write_text('# F48\n状态：✅ ｜ 档位：独立\n')
+        report_file = self.root / report_path
+        report = json.loads(report_file.read_text())
+        report['required_checks'] = [report['checks'][0]['argv']]
+        report['required_review_checks'] = [['python3', '-B', 'review.py']]
+        report_file.write_text(json.dumps(report))
+        self.task('F49', depends=['F48'])
+        engine = self.engine()
+        engine.adopt_manual(report_path)
+        self.assertIn('F48', engine.completed())
+        self.assertEqual(engine.choose()['id'], 'F49')
+        (self.root / 'tools/source.py').write_text('源码更新，原通过不再适用')
+        self.assertNotIn('F48', engine.completed())
+        self.assertIsNone(engine.choose())
+        original.write_text('# F48\n状态：❌ ｜ 档位：独立\n')
+        engine.refresh()
+        self.assertNotIn('F48', engine.completed())
+
+    def test_status_snapshot_without_lock_is_not_running(self):
+        engine = self.engine()
+        engine.publish('运行中')
+        status = runner.read_status(self.root)
+        self.assertFalse(status['runner_lock_held'])
+        self.assertTrue(status['snapshot_stale'])
+        self.assertEqual(status['status'], '后台未运行，显示最后快照')
+        self.assertTrue(engine.lock())
+        self.assertTrue(runner.read_status(self.root)['runner_lock_held'])
+
     def test_reviewer_self_report_alone_is_rejected(self):
         self.task()
         self.review_evidence = False
