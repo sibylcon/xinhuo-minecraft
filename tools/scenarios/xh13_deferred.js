@@ -1,4 +1,4 @@
-// PHASES: setup,wait:3,level,wait:2,levelcheck,wait:2,wheel,wait:3,recover,wait:2,finish
+// PHASES: setup,wait:3,prepare,wait:3,level,wait:2,levelcheck,wait:2,wheel,wait:3,recover,wait:2,finish
 // 生存玩家真实收割、真实放置/右键水轮；材料、临界经验及另两项研究前提为隔离夹具。
 var XH13Deferred={checks:{},notes:{},forced:false};
 ServerEvents.commandRegistry(e=>e.register(e.commands.literal('ld-scenario').then(
@@ -7,10 +7,11 @@ ServerEvents.commandRegistry(e=>e.register(e.commands.literal('ld-scenario').the
   var s=XH13Deferred,c=s.checks,n=s.notes,server=ctx.source.server,world=server.overworld();
   var phase=String(ctx.getArgument('phase',Java.loadClass('java.lang.String'))),p=s.player,error='';
   var Pos=Java.loadClass('net.minecraft.core.BlockPos'),Hand=Java.loadClass('net.minecraft.world.InteractionHand');
-  var GT=Java.loadClass('net.minecraft.world.level.GameType'),Objects=Java.loadClass('java.util.Objects');
+  var GT=Java.loadClass('net.minecraft.world.level.GameType'),IdentityMap=Java.loadClass('java.util.IdentityHashMap');
   var Action=Java.loadClass('net.minecraft.network.protocol.game.ServerboundPlayerActionPacket$Action');
   var Dir=Java.loadClass('net.minecraft.core.Direction'),Hit=Java.loadClass('net.minecraft.world.phys.BlockHitResult'),Vec=Java.loadClass('net.minecraft.world.phys.Vec3');
   var IO=Java.loadClass('net.minecraft.nbt.NbtIo'),Acc=Java.loadClass('net.minecraft.nbt.NbtAccounter'),Resource=Java.loadClass('net.minecraft.world.level.storage.LevelResource');
+  function sameRef(a,b){if(!a||!b)return false;var refs=new IdentityMap();refs.put(a,true);return refs.containsKey(b);}
   function cash(who){return Number(LDShop.balance(LDShop.snapshot(who)));}
   function experience(who){return Number(LDSkills.experience('farming').getTotal(who));}
   function paid(who){return Number(who.persistentData.getCompound('liandong_skill_reward_levels').getInt('farming'));}
@@ -24,18 +25,21 @@ ServerEvents.commandRegistry(e=>e.register(e.commands.literal('ld-scenario').the
   function researchData(who){return who.persistentData.getCompound('xh7_research_actions');}
   try{
    if(phase==='setup'){
-    var sp=world.getSharedSpawnPos(),x=Number(sp.x)+80,y=220,z=Number(sp.z)+80;
-    s.crop=new Pos(x,y,z);s.wheel=new Pos(x+8,y,z);s.chunks=[];
-    for(var cx=(x-4)>>4;cx<=(x+12)>>4;cx++){world.setChunkForced(cx,z>>4,true);s.chunks.push([cx,z>>4]);}s.forced=true;
-    for(var dx=-1;dx<=10;dx++)for(var dz=-1;dz<=3;dz++)world.getBlock(x+dx,y-1,z+dz).set('minecraft:stone');
-    world.getBlock(s.wheel.x,s.wheel.y+2,s.wheel.z+1).set('minecraft:water');
     p=LDTest.relogin(server,LDTest.online(server,{stayInWorld:true,tickConnection:true}));s.player=p;
-    p.setGameMode(GT.SURVIVAL);p.setPos(x+0.5,y,z+2.5);p.getInventory().clearContent();
+    var at=p.blockPosition(),cx=Number(at.x)>>4,cz=Number(at.z)>>4,x=cx*16+3,y=220,z=cz*16+3;
+    s.crop=new Pos(x,y,z);s.wheel=new Pos(x+8,y,z);s.chunks=[[cx,cz]];s.x=x;s.y=y;s.z=z;
+    p.setGameMode(GT.SURVIVAL);p.getInventory().clearContent();
     c['真实在线生存玩家已准备']=server.getPlayerList().getPlayers().contains(p)&&String(p.gameMode.getGameModeForPlayer())==='SURVIVAL';
     var detached=LDTest.player(server,'LDDeferredSync');detached.setGameMode(GT.SURVIVAL);detached.initInventoryMenu();LDLevel.refresh(detached);
     LDSkillFeedback.check(detached);var oldCash=cash(detached),ex=LDSkills.experience('farming'),need=Number(ex.getRequired(detached,0));
     ex.setTotal(detached,need);LDSkillFeedback.check(detached);var awarded=cash(detached);LDSkillFeedback.check(detached);
     c['未登记玩家同步技能检查仍发一次原有升级奖励']=!server.getPlayerList().getPlayers().contains(detached)&&paid(detached)===1&&awarded===oldCash+Number(LDSkills.cfg.coins_per_level)&&cash(detached)===awarded;
+   }else if(phase==='prepare'){
+    var cx=s.chunks[0][0],cz=s.chunks[0][1],x=s.x,y=s.y,z=s.z;
+    if(!world.getChunkSource().getChunkNow(cx,cz))throw Error('玩家出生区块尚未完整加载，停止场景准备');
+    s.forced=Boolean(world.setChunkForced(cx,cz,true));
+    for(var dx=-1;dx<=10;dx++)for(var dz=-1;dz<=3;dz++)world.getBlock(x+dx,y-1,z+dz).set('minecraft:stone');
+    world.getBlock(s.wheel.x,s.wheel.y+2,s.wheel.z+1).set('minecraft:water');p.setPos(x+0.5,y,z+2.5);
    }else if(phase==='level'){
     var exp=LDSkills.experience('farming'),required=Number(exp.getRequired(p,0));exp.setTotal(p,required-3);LDSkillFeedback.check(p);
     var beforeCash=cash(p),beforeTotal=experience(p),beforePaid=paid(p),tick=Number(server.tickCount);
@@ -45,7 +49,7 @@ ServerEvents.commandRegistry(e=>e.register(e.commands.literal('ld-scenario').the
     c['真实成熟麦使农耕刚好跨级']=String(world.getBlock(s.crop.x,s.crop.y,s.crop.z).id)==='minecraft:air'&&beforePaid===0&&afterHarvest===beforeTotal+3&&Number(exp.getLevel(p))===1&&paid(p)===0;
     p=LDTest.relogin(server,old);s.player=p;s.levelOld=old;s.levelOldNbt=nbt(old);s.levelOldCash=cash(old);s.levelDisk=disk(old);
     s.levelCash=cash(p);s.levelXp=experience(p);
-    c['跨级同tick重登按已发档位补一次钱']=Number(server.tickCount)===tick&&!Objects.equals(old,p)&&s.levelCash===beforeCash+Number(LDSkills.cfg.coins_per_level)&&paid(p)===1&&s.levelXp===afterHarvest;
+    c['跨级同tick重登按已发档位补一次钱']=Number(server.tickCount)===tick&&!sameRef(old,p)&&s.levelCash===beforeCash+Number(LDSkills.cfg.coins_per_level)&&paid(p)===1&&s.levelXp===afterHarvest;
     n['跨级数值']={required:required,xpBefore:beforeTotal,xpAfter:afterHarvest,cashBefore:beforeCash,cashAfterRelog:s.levelCash,paidAfterRelog:paid(p)};
    }else if(phase==='levelcheck'){
     c['跨tick旧对象与退出文件不变']=nbt(s.levelOld)===s.levelOldNbt&&cash(s.levelOld)===s.levelOldCash&&disk(s.levelOld)===s.levelDisk;
@@ -59,7 +63,7 @@ ServerEvents.commandRegistry(e=>e.register(e.commands.literal('ld-scenario').the
     p.setItemInHand(Hand.MAIN_HAND,Item.of('create:water_wheel'));var tick2=Number(server.tickCount);right(p,s.wheel.below());
     var placed=world.getBlockEntity(s.wheel);world.getBlock(s.wheel.x,s.wheel.y,s.wheel.z).set('create:water_wheel',{facing:'east'});
     var after=world.getBlockEntity(s.wheel);p.setItemInHand(Hand.MAIN_HAND,Item.empty);var action=String(right(p,s.wheel));
-    c['本人真实同tick放置和右键水轮']=Number(server.tickCount)===tick2&&!!placed&&Objects.equals(placed,after)&&String(world.getBlock(s.wheel.x,s.wheel.y,s.wheel.z).id)==='create:water_wheel';
+    c['本人真实同tick放置和右键水轮']=Number(server.tickCount)===tick2&&!!placed&&sameRef(placed,after)&&String(world.getBlock(s.wheel.x,s.wheel.y,s.wheel.z).id)==='create:water_wheel';
     n['水轮操作']={rightClick:action,ownerImmediately:String(after.getPersistentData().getString('xh7_placed_by')),speedImmediately:Number(after.getSpeed()),flowImmediately:Number(after.flowScore)};
     var old2=p;server.getPlayerList().remove(old2);
     var connections=server.getConnection().getConnections();s.wasRegistered=connections.contains(s.connection);

@@ -8,7 +8,11 @@
     "LootMixin",
     "ArmorSlotAccessMixin",
     "ArmorSlotAccessMixin$EquipmentChangesInvoker",
-    "ArmorSlotAccessMixin$ArmorDispenseMixin"
+    "ArmorSlotAccessMixin$ArmorDispenseMixin",
+    "PressGateMixin",
+    "PressGateMixin$Commit",
+    "PressBeltGateMixin",
+    "PlayerSaveAccessMixin"
   ],
   "injectors": {
     "defaultRequire": 1

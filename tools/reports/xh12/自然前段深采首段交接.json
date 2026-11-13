@@ -1,0 +1,4905 @@
+{
+  "性质": "同一自然玩家真实制作照明并下探15阶后的断点；未得安山岩",
+  "源档": "test-server/xh12-stage18-20261114-061100",
+  "保留档": "test-server/xh12-stage19-20261114-063600",
+  "玩家UUID": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+  "世界种子": "Long(-6521183219356209939)",
+  "玩家存档SHA256": "3ae4db963544fc555752e6586e36e7536f33ce8e03524a67349f4c06155838f4",
+  "level.datSHA256": "320c5ff3fcf34458805e5dcd40fcaa8419426a065aed01777b967d4376f5d2b2",
+  "原玩家SHA256不变": true,
+  "玩家最终状态": {
+    "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+    "dimension": "minecraft:overworld",
+    "x": -878.5,
+    "y": 68,
+    "z": 207.5,
+    "creative": false,
+    "online": true,
+    "level": 1,
+    "stage": 0,
+    "balance": 18,
+    "xp": 52,
+    "researchWater": false,
+    "researchMagic": false,
+    "inventory": [
+      {
+        "slot": 0,
+        "id": "tide:fishing_journal",
+        "count": 1
+      },
+      {
+        "slot": 1,
+        "id": "touhou_little_maid:smart_slab_init",
+        "count": 1
+      },
+      {
+        "slot": 2,
+        "id": "patchouli:guide_book",
+        "count": 1
+      },
+      {
+        "slot": 3,
+        "id": "supplementaries:fire_pit",
+        "count": 1
+      },
+      {
+        "slot": 4,
+        "id": "minecraft:white_bed",
+        "count": 1
+      },
+      {
+        "slot": 5,
+        "id": "ars_nouveau:worn_notebook",
+        "count": 1
+      },
+      {
+        "slot": 6,
+        "id": "minecraft:iron_pickaxe",
+        "count": 1
+      },
+      {
+        "slot": 8,
+        "id": "kubejs:server_menu",
+        "count": 1
+      },
+      {
+        "slot": 9,
+        "id": "minecraft:cobblestone",
+        "count": 64
+      },
+      {
+        "slot": 10,
+        "id": "minecraft:flint",
+        "count": 1
+      },
+      {
+        "slot": 11,
+        "id": "minecraft:gravel",
+        "count": 2
+      },
+      {
+        "slot": 12,
+        "id": "lightmanscurrency:coin_iron",
+        "count": 1
+      },
+      {
+        "slot": 13,
+        "id": "farmersdelight:cabbage_seeds",
+        "count": 1
+      },
+      {
+        "slot": 14,
+        "id": "minecraft:stick",
+        "count": 3
+      },
+      {
+        "slot": 15,
+        "id": "minecraft:stone_pickaxe",
+        "count": 1
+      },
+      {
+        "slot": 16,
+        "id": "minecraft:crafting_table",
+        "count": 1
+      },
+      {
+        "slot": 17,
+        "id": "minecraft:iron_ingot",
+        "count": 3
+      },
+      {
+        "slot": 18,
+        "id": "minecraft:coal",
+        "count": 3
+      },
+      {
+        "slot": 19,
+        "id": "lightmanscurrency:coin_copper",
+        "count": 8
+      },
+      {
+        "slot": 20,
+        "id": "minecraft:copper_ingot",
+        "count": 3
+      },
+      {
+        "slot": 21,
+        "id": "minecraft:wooden_pickaxe",
+        "count": 1
+      },
+      {
+        "slot": 22,
+        "id": "minecraft:cobblestone",
+        "count": 16
+      }
+    ],
+    "tick": 3154,
+    "ms": 1794602958637
+  },
+  "工具耐久": [
+    {
+      "id": "minecraft:iron_pickaxe",
+      "damage": 43
+    },
+    {
+      "id": "minecraft:stone_pickaxe",
+      "damage": 44
+    },
+    {
+      "id": "minecraft:wooden_pickaxe",
+      "damage": 22
+    }
+  ],
+  "动作与本段毫秒": [
+    {
+      "action": "原生加载同一生存玩家",
+      "elapsedMs": 1393,
+      "tick": 1,
+      "state": {
+        "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+        "dimension": "minecraft:overworld",
+        "x": -878.5,
+        "y": 83,
+        "z": 192.5,
+        "creative": false,
+        "online": true,
+        "level": 1,
+        "stage": 0,
+        "balance": 18,
+        "xp": 52,
+        "researchWater": false,
+        "researchMagic": false,
+        "inventory": [
+          {
+            "slot": 0,
+            "id": "tide:fishing_journal",
+            "count": 1
+          },
+          {
+            "slot": 1,
+            "id": "touhou_little_maid:smart_slab_init",
+            "count": 1
+          },
+          {
+            "slot": 2,
+            "id": "patchouli:guide_book",
+            "count": 1
+          },
+          {
+            "slot": 3,
+            "id": "supplementaries:fire_pit",
+            "count": 1
+          },
+          {
+            "slot": 4,
+            "id": "minecraft:white_bed",
+            "count": 1
+          },
+          {
+            "slot": 5,
+            "id": "ars_nouveau:worn_notebook",
+            "count": 1
+          },
+          {
+            "slot": 6,
+            "id": "minecraft:stone_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 7,
+            "id": "minecraft:wooden_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 8,
+            "id": "kubejs:server_menu",
+            "count": 1
+          },
+          {
+            "slot": 9,
+            "id": "minecraft:cobblestone",
+            "count": 37
+          },
+          {
+            "slot": 10,
+            "id": "minecraft:flint",
+            "count": 1
+          },
+          {
+            "slot": 11,
+            "id": "minecraft:gravel",
+            "count": 2
+          },
+          {
+            "slot": 12,
+            "id": "lightmanscurrency:coin_iron",
+            "count": 1
+          },
+          {
+            "slot": 13,
+            "id": "farmersdelight:cabbage_seeds",
+            "count": 1
+          },
+          {
+            "slot": 14,
+            "id": "minecraft:birch_planks",
+            "count": 2
+          },
+          {
+            "slot": 15,
+            "id": "minecraft:iron_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 16,
+            "id": "minecraft:crafting_table",
+            "count": 1
+          },
+          {
+            "slot": 17,
+            "id": "minecraft:iron_ingot",
+            "count": 3
+          },
+          {
+            "slot": 18,
+            "id": "minecraft:coal",
+            "count": 4
+          },
+          {
+            "slot": 19,
+            "id": "lightmanscurrency:coin_copper",
+            "count": 8
+          },
+          {
+            "slot": 20,
+            "id": "minecraft:copper_ingot",
+            "count": 3
+          }
+        ],
+        "tick": 1,
+        "ms": 1794602802473
+      },
+      "detail": null
+    },
+    {
+      "action": "模拟客户端就绪",
+      "elapsedMs": 2751,
+      "tick": 22,
+      "state": {
+        "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+        "dimension": "minecraft:overworld",
+        "x": -878.5,
+        "y": 83,
+        "z": 192.5,
+        "creative": false,
+        "online": true,
+        "level": 1,
+        "stage": 0,
+        "balance": 18,
+        "xp": 52,
+        "researchWater": false,
+        "researchMagic": false,
+        "inventory": [
+          {
+            "slot": 0,
+            "id": "tide:fishing_journal",
+            "count": 1
+          },
+          {
+            "slot": 1,
+            "id": "touhou_little_maid:smart_slab_init",
+            "count": 1
+          },
+          {
+            "slot": 2,
+            "id": "patchouli:guide_book",
+            "count": 1
+          },
+          {
+            "slot": 3,
+            "id": "supplementaries:fire_pit",
+            "count": 1
+          },
+          {
+            "slot": 4,
+            "id": "minecraft:white_bed",
+            "count": 1
+          },
+          {
+            "slot": 5,
+            "id": "ars_nouveau:worn_notebook",
+            "count": 1
+          },
+          {
+            "slot": 6,
+            "id": "minecraft:stone_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 7,
+            "id": "minecraft:wooden_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 8,
+            "id": "kubejs:server_menu",
+            "count": 1
+          },
+          {
+            "slot": 9,
+            "id": "minecraft:cobblestone",
+            "count": 37
+          },
+          {
+            "slot": 10,
+            "id": "minecraft:flint",
+            "count": 1
+          },
+          {
+            "slot": 11,
+            "id": "minecraft:gravel",
+            "count": 2
+          },
+          {
+            "slot": 12,
+            "id": "lightmanscurrency:coin_iron",
+            "count": 1
+          },
+          {
+            "slot": 13,
+            "id": "farmersdelight:cabbage_seeds",
+            "count": 1
+          },
+          {
+            "slot": 14,
+            "id": "minecraft:birch_planks",
+            "count": 2
+          },
+          {
+            "slot": 15,
+            "id": "minecraft:iron_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 16,
+            "id": "minecraft:crafting_table",
+            "count": 1
+          },
+          {
+            "slot": 17,
+            "id": "minecraft:iron_ingot",
+            "count": 3
+          },
+          {
+            "slot": 18,
+            "id": "minecraft:coal",
+            "count": 4
+          },
+          {
+            "slot": 19,
+            "id": "lightmanscurrency:coin_copper",
+            "count": 8
+          },
+          {
+            "slot": 20,
+            "id": "minecraft:copper_ingot",
+            "count": 3
+          }
+        ],
+        "tick": 22,
+        "ms": 1794602803821
+      },
+      "detail": null
+    },
+    {
+      "action": "同一玩家旧档连续",
+      "elapsedMs": 3855,
+      "tick": 43,
+      "state": {
+        "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+        "dimension": "minecraft:overworld",
+        "x": -878.5,
+        "y": 83,
+        "z": 192.5,
+        "creative": false,
+        "online": true,
+        "level": 1,
+        "stage": 0,
+        "balance": 18,
+        "xp": 52,
+        "researchWater": false,
+        "researchMagic": false,
+        "inventory": [
+          {
+            "slot": 0,
+            "id": "tide:fishing_journal",
+            "count": 1
+          },
+          {
+            "slot": 1,
+            "id": "touhou_little_maid:smart_slab_init",
+            "count": 1
+          },
+          {
+            "slot": 2,
+            "id": "patchouli:guide_book",
+            "count": 1
+          },
+          {
+            "slot": 3,
+            "id": "supplementaries:fire_pit",
+            "count": 1
+          },
+          {
+            "slot": 4,
+            "id": "minecraft:white_bed",
+            "count": 1
+          },
+          {
+            "slot": 5,
+            "id": "ars_nouveau:worn_notebook",
+            "count": 1
+          },
+          {
+            "slot": 6,
+            "id": "minecraft:stone_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 7,
+            "id": "minecraft:wooden_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 8,
+            "id": "kubejs:server_menu",
+            "count": 1
+          },
+          {
+            "slot": 9,
+            "id": "minecraft:cobblestone",
+            "count": 37
+          },
+          {
+            "slot": 10,
+            "id": "minecraft:flint",
+            "count": 1
+          },
+          {
+            "slot": 11,
+            "id": "minecraft:gravel",
+            "count": 2
+          },
+          {
+            "slot": 12,
+            "id": "lightmanscurrency:coin_iron",
+            "count": 1
+          },
+          {
+            "slot": 13,
+            "id": "farmersdelight:cabbage_seeds",
+            "count": 1
+          },
+          {
+            "slot": 14,
+            "id": "minecraft:birch_planks",
+            "count": 2
+          },
+          {
+            "slot": 15,
+            "id": "minecraft:iron_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 16,
+            "id": "minecraft:crafting_table",
+            "count": 1
+          },
+          {
+            "slot": 17,
+            "id": "minecraft:iron_ingot",
+            "count": 3
+          },
+          {
+            "slot": 18,
+            "id": "minecraft:coal",
+            "count": 4
+          },
+          {
+            "slot": 19,
+            "id": "lightmanscurrency:coin_copper",
+            "count": 8
+          },
+          {
+            "slot": 20,
+            "id": "minecraft:copper_ingot",
+            "count": 3
+          }
+        ],
+        "tick": 43,
+        "ms": 1794602804936
+      },
+      "detail": null
+    },
+    {
+      "action": "原生恢复铁镐与留料",
+      "elapsedMs": 6940,
+      "tick": 141,
+      "state": {
+        "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+        "dimension": "minecraft:overworld",
+        "x": -878.5,
+        "y": 83,
+        "z": 192.5,
+        "creative": false,
+        "online": true,
+        "level": 1,
+        "stage": 0,
+        "balance": 18,
+        "xp": 52,
+        "researchWater": false,
+        "researchMagic": false,
+        "inventory": [
+          {
+            "slot": 0,
+            "id": "tide:fishing_journal",
+            "count": 1
+          },
+          {
+            "slot": 1,
+            "id": "touhou_little_maid:smart_slab_init",
+            "count": 1
+          },
+          {
+            "slot": 2,
+            "id": "patchouli:guide_book",
+            "count": 1
+          },
+          {
+            "slot": 3,
+            "id": "supplementaries:fire_pit",
+            "count": 1
+          },
+          {
+            "slot": 4,
+            "id": "minecraft:white_bed",
+            "count": 1
+          },
+          {
+            "slot": 5,
+            "id": "ars_nouveau:worn_notebook",
+            "count": 1
+          },
+          {
+            "slot": 6,
+            "id": "minecraft:stone_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 7,
+            "id": "minecraft:wooden_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 8,
+            "id": "kubejs:server_menu",
+            "count": 1
+          },
+          {
+            "slot": 9,
+            "id": "minecraft:cobblestone",
+            "count": 37
+          },
+          {
+            "slot": 10,
+            "id": "minecraft:flint",
+            "count": 1
+          },
+          {
+            "slot": 11,
+            "id": "minecraft:gravel",
+            "count": 2
+          },
+          {
+            "slot": 12,
+            "id": "lightmanscurrency:coin_iron",
+            "count": 1
+          },
+          {
+            "slot": 13,
+            "id": "farmersdelight:cabbage_seeds",
+            "count": 1
+          },
+          {
+            "slot": 14,
+            "id": "minecraft:birch_planks",
+            "count": 2
+          },
+          {
+            "slot": 15,
+            "id": "minecraft:iron_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 16,
+            "id": "minecraft:crafting_table",
+            "count": 1
+          },
+          {
+            "slot": 17,
+            "id": "minecraft:iron_ingot",
+            "count": 3
+          },
+          {
+            "slot": 18,
+            "id": "minecraft:coal",
+            "count": 4
+          },
+          {
+            "slot": 19,
+            "id": "lightmanscurrency:coin_copper",
+            "count": 8
+          },
+          {
+            "slot": 20,
+            "id": "minecraft:copper_ingot",
+            "count": 3
+          }
+        ],
+        "tick": 141,
+        "ms": 1794602808010
+      },
+      "detail": {
+        "coal": 4,
+        "iron": 3,
+        "copper": 3,
+        "balance": 18
+      }
+    },
+    {
+      "action": "真实背包合成木棍与火把",
+      "elapsedMs": 7078,
+      "tick": 141,
+      "state": {
+        "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+        "dimension": "minecraft:overworld",
+        "x": -878.5,
+        "y": 83,
+        "z": 192.5,
+        "creative": false,
+        "online": true,
+        "level": 1,
+        "stage": 0,
+        "balance": 18,
+        "xp": 52,
+        "researchWater": false,
+        "researchMagic": false,
+        "inventory": [
+          {
+            "slot": 0,
+            "id": "tide:fishing_journal",
+            "count": 1
+          },
+          {
+            "slot": 1,
+            "id": "touhou_little_maid:smart_slab_init",
+            "count": 1
+          },
+          {
+            "slot": 2,
+            "id": "patchouli:guide_book",
+            "count": 1
+          },
+          {
+            "slot": 3,
+            "id": "supplementaries:fire_pit",
+            "count": 1
+          },
+          {
+            "slot": 4,
+            "id": "minecraft:white_bed",
+            "count": 1
+          },
+          {
+            "slot": 5,
+            "id": "ars_nouveau:worn_notebook",
+            "count": 1
+          },
+          {
+            "slot": 6,
+            "id": "minecraft:stone_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 7,
+            "id": "minecraft:wooden_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 8,
+            "id": "kubejs:server_menu",
+            "count": 1
+          },
+          {
+            "slot": 9,
+            "id": "minecraft:cobblestone",
+            "count": 37
+          },
+          {
+            "slot": 10,
+            "id": "minecraft:flint",
+            "count": 1
+          },
+          {
+            "slot": 11,
+            "id": "minecraft:gravel",
+            "count": 2
+          },
+          {
+            "slot": 12,
+            "id": "lightmanscurrency:coin_iron",
+            "count": 1
+          },
+          {
+            "slot": 13,
+            "id": "farmersdelight:cabbage_seeds",
+            "count": 1
+          },
+          {
+            "slot": 14,
+            "id": "minecraft:stick",
+            "count": 3
+          },
+          {
+            "slot": 15,
+            "id": "minecraft:iron_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 16,
+            "id": "minecraft:crafting_table",
+            "count": 1
+          },
+          {
+            "slot": 17,
+            "id": "minecraft:iron_ingot",
+            "count": 3
+          },
+          {
+            "slot": 18,
+            "id": "minecraft:coal",
+            "count": 3
+          },
+          {
+            "slot": 19,
+            "id": "lightmanscurrency:coin_copper",
+            "count": 8
+          },
+          {
+            "slot": 20,
+            "id": "minecraft:copper_ingot",
+            "count": 3
+          },
+          {
+            "slot": 21,
+            "id": "minecraft:torch",
+            "count": 4
+          }
+        ],
+        "tick": 141,
+        "ms": 1794602808160
+      },
+      "detail": {
+        "coal": 3,
+        "sticks": 3,
+        "torches": 4
+      }
+    },
+    {
+      "action": "自然下探进度",
+      "elapsedMs": 32973,
+      "tick": 662,
+      "state": {
+        "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+        "dimension": "minecraft:overworld",
+        "x": -878.5,
+        "y": 78,
+        "z": 197.5,
+        "creative": false,
+        "online": true,
+        "level": 1,
+        "stage": 0,
+        "balance": 18,
+        "xp": 52,
+        "researchWater": false,
+        "researchMagic": false,
+        "inventory": [
+          {
+            "slot": 0,
+            "id": "tide:fishing_journal",
+            "count": 1
+          },
+          {
+            "slot": 1,
+            "id": "touhou_little_maid:smart_slab_init",
+            "count": 1
+          },
+          {
+            "slot": 2,
+            "id": "patchouli:guide_book",
+            "count": 1
+          },
+          {
+            "slot": 3,
+            "id": "supplementaries:fire_pit",
+            "count": 1
+          },
+          {
+            "slot": 4,
+            "id": "minecraft:white_bed",
+            "count": 1
+          },
+          {
+            "slot": 5,
+            "id": "ars_nouveau:worn_notebook",
+            "count": 1
+          },
+          {
+            "slot": 6,
+            "id": "minecraft:iron_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 7,
+            "id": "minecraft:torch",
+            "count": 2
+          },
+          {
+            "slot": 8,
+            "id": "kubejs:server_menu",
+            "count": 1
+          },
+          {
+            "slot": 9,
+            "id": "minecraft:cobblestone",
+            "count": 50
+          },
+          {
+            "slot": 10,
+            "id": "minecraft:flint",
+            "count": 1
+          },
+          {
+            "slot": 11,
+            "id": "minecraft:gravel",
+            "count": 2
+          },
+          {
+            "slot": 12,
+            "id": "lightmanscurrency:coin_iron",
+            "count": 1
+          },
+          {
+            "slot": 13,
+            "id": "farmersdelight:cabbage_seeds",
+            "count": 1
+          },
+          {
+            "slot": 14,
+            "id": "minecraft:stick",
+            "count": 3
+          },
+          {
+            "slot": 15,
+            "id": "minecraft:stone_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 16,
+            "id": "minecraft:crafting_table",
+            "count": 1
+          },
+          {
+            "slot": 17,
+            "id": "minecraft:iron_ingot",
+            "count": 3
+          },
+          {
+            "slot": 18,
+            "id": "minecraft:coal",
+            "count": 3
+          },
+          {
+            "slot": 19,
+            "id": "lightmanscurrency:coin_copper",
+            "count": 8
+          },
+          {
+            "slot": 20,
+            "id": "minecraft:copper_ingot",
+            "count": 3
+          },
+          {
+            "slot": 21,
+            "id": "minecraft:wooden_pickaxe",
+            "count": 1
+          }
+        ],
+        "tick": 662,
+        "ms": 1794602834042
+      },
+      "detail": {
+        "steps": 5
+      }
+    },
+    {
+      "action": "自然下探进度",
+      "elapsedMs": 62468,
+      "tick": 1252,
+      "state": {
+        "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+        "dimension": "minecraft:overworld",
+        "x": -878.5,
+        "y": 73,
+        "z": 202.5,
+        "creative": false,
+        "online": true,
+        "level": 1,
+        "stage": 0,
+        "balance": 18,
+        "xp": 52,
+        "researchWater": false,
+        "researchMagic": false,
+        "inventory": [
+          {
+            "slot": 0,
+            "id": "tide:fishing_journal",
+            "count": 1
+          },
+          {
+            "slot": 1,
+            "id": "touhou_little_maid:smart_slab_init",
+            "count": 1
+          },
+          {
+            "slot": 2,
+            "id": "patchouli:guide_book",
+            "count": 1
+          },
+          {
+            "slot": 3,
+            "id": "supplementaries:fire_pit",
+            "count": 1
+          },
+          {
+            "slot": 4,
+            "id": "minecraft:white_bed",
+            "count": 1
+          },
+          {
+            "slot": 5,
+            "id": "ars_nouveau:worn_notebook",
+            "count": 1
+          },
+          {
+            "slot": 6,
+            "id": "minecraft:iron_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 7,
+            "id": "minecraft:torch",
+            "count": 1
+          },
+          {
+            "slot": 8,
+            "id": "kubejs:server_menu",
+            "count": 1
+          },
+          {
+            "slot": 9,
+            "id": "minecraft:cobblestone",
+            "count": 64
+          },
+          {
+            "slot": 10,
+            "id": "minecraft:flint",
+            "count": 1
+          },
+          {
+            "slot": 11,
+            "id": "minecraft:gravel",
+            "count": 2
+          },
+          {
+            "slot": 12,
+            "id": "lightmanscurrency:coin_iron",
+            "count": 1
+          },
+          {
+            "slot": 13,
+            "id": "farmersdelight:cabbage_seeds",
+            "count": 1
+          },
+          {
+            "slot": 14,
+            "id": "minecraft:stick",
+            "count": 3
+          },
+          {
+            "slot": 15,
+            "id": "minecraft:stone_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 16,
+            "id": "minecraft:crafting_table",
+            "count": 1
+          },
+          {
+            "slot": 17,
+            "id": "minecraft:iron_ingot",
+            "count": 3
+          },
+          {
+            "slot": 18,
+            "id": "minecraft:coal",
+            "count": 3
+          },
+          {
+            "slot": 19,
+            "id": "lightmanscurrency:coin_copper",
+            "count": 8
+          },
+          {
+            "slot": 20,
+            "id": "minecraft:copper_ingot",
+            "count": 3
+          },
+          {
+            "slot": 21,
+            "id": "minecraft:wooden_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 22,
+            "id": "minecraft:cobblestone",
+            "count": 1
+          }
+        ],
+        "tick": 1252,
+        "ms": 1794602863537
+      },
+      "detail": {
+        "steps": 10
+      }
+    },
+    {
+      "action": "自然下探进度",
+      "elapsedMs": 91969,
+      "tick": 1842,
+      "state": {
+        "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+        "dimension": "minecraft:overworld",
+        "x": -878.5,
+        "y": 68,
+        "z": 207.5,
+        "creative": false,
+        "online": true,
+        "level": 1,
+        "stage": 0,
+        "balance": 18,
+        "xp": 52,
+        "researchWater": false,
+        "researchMagic": false,
+        "inventory": [
+          {
+            "slot": 0,
+            "id": "tide:fishing_journal",
+            "count": 1
+          },
+          {
+            "slot": 1,
+            "id": "touhou_little_maid:smart_slab_init",
+            "count": 1
+          },
+          {
+            "slot": 2,
+            "id": "patchouli:guide_book",
+            "count": 1
+          },
+          {
+            "slot": 3,
+            "id": "supplementaries:fire_pit",
+            "count": 1
+          },
+          {
+            "slot": 4,
+            "id": "minecraft:white_bed",
+            "count": 1
+          },
+          {
+            "slot": 5,
+            "id": "ars_nouveau:worn_notebook",
+            "count": 1
+          },
+          {
+            "slot": 6,
+            "id": "minecraft:iron_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 8,
+            "id": "kubejs:server_menu",
+            "count": 1
+          },
+          {
+            "slot": 9,
+            "id": "minecraft:cobblestone",
+            "count": 64
+          },
+          {
+            "slot": 10,
+            "id": "minecraft:flint",
+            "count": 1
+          },
+          {
+            "slot": 11,
+            "id": "minecraft:gravel",
+            "count": 2
+          },
+          {
+            "slot": 12,
+            "id": "lightmanscurrency:coin_iron",
+            "count": 1
+          },
+          {
+            "slot": 13,
+            "id": "farmersdelight:cabbage_seeds",
+            "count": 1
+          },
+          {
+            "slot": 14,
+            "id": "minecraft:stick",
+            "count": 3
+          },
+          {
+            "slot": 15,
+            "id": "minecraft:stone_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 16,
+            "id": "minecraft:crafting_table",
+            "count": 1
+          },
+          {
+            "slot": 17,
+            "id": "minecraft:iron_ingot",
+            "count": 3
+          },
+          {
+            "slot": 18,
+            "id": "minecraft:coal",
+            "count": 3
+          },
+          {
+            "slot": 19,
+            "id": "lightmanscurrency:coin_copper",
+            "count": 8
+          },
+          {
+            "slot": 20,
+            "id": "minecraft:copper_ingot",
+            "count": 3
+          },
+          {
+            "slot": 21,
+            "id": "minecraft:wooden_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 22,
+            "id": "minecraft:cobblestone",
+            "count": 16
+          }
+        ],
+        "tick": 1842,
+        "ms": 1794602893038
+      },
+      "detail": {
+        "steps": 15
+      }
+    },
+    {
+      "action": "自然下探阶段完成",
+      "elapsedMs": 92019,
+      "tick": 1843,
+      "state": {
+        "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+        "dimension": "minecraft:overworld",
+        "x": -878.5,
+        "y": 68,
+        "z": 207.5,
+        "creative": false,
+        "online": true,
+        "level": 1,
+        "stage": 0,
+        "balance": 18,
+        "xp": 52,
+        "researchWater": false,
+        "researchMagic": false,
+        "inventory": [
+          {
+            "slot": 0,
+            "id": "tide:fishing_journal",
+            "count": 1
+          },
+          {
+            "slot": 1,
+            "id": "touhou_little_maid:smart_slab_init",
+            "count": 1
+          },
+          {
+            "slot": 2,
+            "id": "patchouli:guide_book",
+            "count": 1
+          },
+          {
+            "slot": 3,
+            "id": "supplementaries:fire_pit",
+            "count": 1
+          },
+          {
+            "slot": 4,
+            "id": "minecraft:white_bed",
+            "count": 1
+          },
+          {
+            "slot": 5,
+            "id": "ars_nouveau:worn_notebook",
+            "count": 1
+          },
+          {
+            "slot": 6,
+            "id": "minecraft:iron_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 8,
+            "id": "kubejs:server_menu",
+            "count": 1
+          },
+          {
+            "slot": 9,
+            "id": "minecraft:cobblestone",
+            "count": 64
+          },
+          {
+            "slot": 10,
+            "id": "minecraft:flint",
+            "count": 1
+          },
+          {
+            "slot": 11,
+            "id": "minecraft:gravel",
+            "count": 2
+          },
+          {
+            "slot": 12,
+            "id": "lightmanscurrency:coin_iron",
+            "count": 1
+          },
+          {
+            "slot": 13,
+            "id": "farmersdelight:cabbage_seeds",
+            "count": 1
+          },
+          {
+            "slot": 14,
+            "id": "minecraft:stick",
+            "count": 3
+          },
+          {
+            "slot": 15,
+            "id": "minecraft:stone_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 16,
+            "id": "minecraft:crafting_table",
+            "count": 1
+          },
+          {
+            "slot": 17,
+            "id": "minecraft:iron_ingot",
+            "count": 3
+          },
+          {
+            "slot": 18,
+            "id": "minecraft:coal",
+            "count": 3
+          },
+          {
+            "slot": 19,
+            "id": "lightmanscurrency:coin_copper",
+            "count": 8
+          },
+          {
+            "slot": 20,
+            "id": "minecraft:copper_ingot",
+            "count": 3
+          },
+          {
+            "slot": 21,
+            "id": "minecraft:wooden_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 22,
+            "id": "minecraft:cobblestone",
+            "count": 16
+          }
+        ],
+        "tick": 1843,
+        "ms": 1794602893087
+      },
+      "detail": {
+        "steps": 15,
+        "andesite": 0
+      }
+    }
+  ],
+  "阶梯": [
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 82,
+      "z": 193,
+      "startTick": 141,
+      "startMs": 7259,
+      "toolDamage": 0,
+      "beforeCobble": 37,
+      "beforeAndesite": 0,
+      "brokenTick": 167,
+      "afterCobble": 37,
+      "afterAndesite": 0,
+      "endMs": 8634
+    },
+    {
+      "action": "逐tick下降一阶",
+      "target": [
+        -878.5,
+        82,
+        193.5
+      ],
+      "frames": [
+        {
+          "requested": [
+            -878.5,
+            83.0,
+            192.6
+          ],
+          "actual": [
+            -878.5,
+            83.0,
+            192.6
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            83.0,
+            192.7
+          ],
+          "actual": [
+            -878.5,
+            83.0,
+            192.7
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            83.0,
+            192.8
+          ],
+          "actual": [
+            -878.5,
+            83.0,
+            192.8
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            83.0,
+            192.9
+          ],
+          "actual": [
+            -878.5,
+            83.0,
+            192.9
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            83.0,
+            193.0
+          ],
+          "actual": [
+            -878.5,
+            83.0,
+            193.0
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            83.0,
+            193.1
+          ],
+          "actual": [
+            -878.5,
+            83.0,
+            193.1
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            83.0,
+            193.2
+          ],
+          "actual": [
+            -878.5,
+            83.0,
+            193.2
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            83.0,
+            193.3
+          ],
+          "actual": [
+            -878.5,
+            83.0,
+            193.3
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            82.9216,
+            193.4
+          ],
+          "actual": [
+            -878.5,
+            82.9216,
+            193.4
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            82.766368,
+            193.5
+          ],
+          "actual": [
+            -878.5,
+            82.766368,
+            193.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            82.53584064,
+            193.5
+          ],
+          "actual": [
+            -878.5,
+            82.53584064,
+            193.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            82.23152382720001,
+            193.5
+          ],
+          "actual": [
+            -878.5,
+            82.23152382720001,
+            193.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            82.0,
+            193.5
+          ],
+          "actual": [
+            -878.5,
+            82.0,
+            193.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            82.0,
+            193.5
+          ],
+          "actual": [
+            -878.5,
+            82.0,
+            193.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            82.0,
+            193.5
+          ],
+          "actual": [
+            -878.5,
+            82.0,
+            193.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 83,
+      "z": 194,
+      "startTick": 191,
+      "startMs": 9422,
+      "toolDamage": 1,
+      "beforeCobble": 38,
+      "beforeAndesite": 0,
+      "brokenTick": 217,
+      "afterCobble": 38,
+      "afterAndesite": 0,
+      "endMs": 11122
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 82,
+      "z": 194,
+      "startTick": 225,
+      "startMs": 11122,
+      "toolDamage": 2,
+      "beforeCobble": 38,
+      "beforeAndesite": 0,
+      "brokenTick": 251,
+      "afterCobble": 39,
+      "afterAndesite": 0,
+      "endMs": 12821
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 81,
+      "z": 194,
+      "startTick": 259,
+      "startMs": 12821,
+      "toolDamage": 3,
+      "beforeCobble": 39,
+      "beforeAndesite": 0,
+      "brokenTick": 285,
+      "afterCobble": 40,
+      "afterAndesite": 0,
+      "endMs": 14519
+    },
+    {
+      "action": "逐tick下降一阶",
+      "target": [
+        -878.5,
+        81,
+        194.5
+      ],
+      "frames": [
+        {
+          "requested": [
+            -878.5,
+            82.0,
+            193.6
+          ],
+          "actual": [
+            -878.5,
+            82.0,
+            193.6
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            82.0,
+            193.7
+          ],
+          "actual": [
+            -878.5,
+            82.0,
+            193.7
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            82.0,
+            193.8
+          ],
+          "actual": [
+            -878.5,
+            82.0,
+            193.8
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            82.0,
+            193.9
+          ],
+          "actual": [
+            -878.5,
+            82.0,
+            193.9
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            82.0,
+            194.0
+          ],
+          "actual": [
+            -878.5,
+            82.0,
+            194.0
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            82.0,
+            194.1
+          ],
+          "actual": [
+            -878.5,
+            82.0,
+            194.1
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            82.0,
+            194.2
+          ],
+          "actual": [
+            -878.5,
+            82.0,
+            194.2
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            82.0,
+            194.3
+          ],
+          "actual": [
+            -878.5,
+            82.0,
+            194.3
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            81.9216,
+            194.4
+          ],
+          "actual": [
+            -878.5,
+            81.9216,
+            194.4
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            81.766368,
+            194.5
+          ],
+          "actual": [
+            -878.5,
+            81.766368,
+            194.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            81.53584064,
+            194.5
+          ],
+          "actual": [
+            -878.5,
+            81.53584064,
+            194.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            81.23152382720001,
+            194.5
+          ],
+          "actual": [
+            -878.5,
+            81.23152382720001,
+            194.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            81.0,
+            194.5
+          ],
+          "actual": [
+            -878.5,
+            81.0,
+            194.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            81.0,
+            194.5
+          ],
+          "actual": [
+            -878.5,
+            81.0,
+            194.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            81.0,
+            194.5
+          ],
+          "actual": [
+            -878.5,
+            81.0,
+            194.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 82,
+      "z": 195,
+      "startTick": 309,
+      "startMs": 15320,
+      "toolDamage": 4,
+      "beforeCobble": 41,
+      "beforeAndesite": 0,
+      "brokenTick": 335,
+      "afterCobble": 41,
+      "afterAndesite": 0,
+      "endMs": 17020
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 81,
+      "z": 195,
+      "startTick": 343,
+      "startMs": 17021,
+      "toolDamage": 5,
+      "beforeCobble": 41,
+      "beforeAndesite": 0,
+      "brokenTick": 369,
+      "afterCobble": 42,
+      "afterAndesite": 0,
+      "endMs": 18720
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 80,
+      "z": 195,
+      "startTick": 377,
+      "startMs": 18720,
+      "toolDamage": 6,
+      "beforeCobble": 42,
+      "beforeAndesite": 0,
+      "brokenTick": 403,
+      "afterCobble": 43,
+      "afterAndesite": 0,
+      "endMs": 20420
+    },
+    {
+      "action": "逐tick下降一阶",
+      "target": [
+        -878.5,
+        80,
+        195.5
+      ],
+      "frames": [
+        {
+          "requested": [
+            -878.5,
+            81.0,
+            194.6
+          ],
+          "actual": [
+            -878.5,
+            81.0,
+            194.6
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            81.0,
+            194.7
+          ],
+          "actual": [
+            -878.5,
+            81.0,
+            194.7
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            81.0,
+            194.8
+          ],
+          "actual": [
+            -878.5,
+            81.0,
+            194.8
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            81.0,
+            194.9
+          ],
+          "actual": [
+            -878.5,
+            81.0,
+            194.9
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            81.0,
+            195.0
+          ],
+          "actual": [
+            -878.5,
+            81.0,
+            195.0
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            81.0,
+            195.1
+          ],
+          "actual": [
+            -878.5,
+            81.0,
+            195.1
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            81.0,
+            195.2
+          ],
+          "actual": [
+            -878.5,
+            81.0,
+            195.2
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            81.0,
+            195.3
+          ],
+          "actual": [
+            -878.5,
+            81.0,
+            195.3
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            80.9216,
+            195.4
+          ],
+          "actual": [
+            -878.5,
+            80.9216,
+            195.4
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            80.766368,
+            195.5
+          ],
+          "actual": [
+            -878.5,
+            80.766368,
+            195.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            80.53584064,
+            195.5
+          ],
+          "actual": [
+            -878.5,
+            80.53584064,
+            195.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            80.23152382720001,
+            195.5
+          ],
+          "actual": [
+            -878.5,
+            80.23152382720001,
+            195.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            80.0,
+            195.5
+          ],
+          "actual": [
+            -878.5,
+            80.0,
+            195.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            80.0,
+            195.5
+          ],
+          "actual": [
+            -878.5,
+            80.0,
+            195.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            80.0,
+            195.5
+          ],
+          "actual": [
+            -878.5,
+            80.0,
+            195.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 81,
+      "z": 196,
+      "startTick": 427,
+      "startMs": 21220,
+      "toolDamage": 7,
+      "beforeCobble": 44,
+      "beforeAndesite": 0,
+      "brokenTick": 453,
+      "afterCobble": 44,
+      "afterAndesite": 0,
+      "endMs": 22923
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 80,
+      "z": 196,
+      "startTick": 461,
+      "startMs": 22923,
+      "toolDamage": 8,
+      "beforeCobble": 44,
+      "beforeAndesite": 0,
+      "brokenTick": 487,
+      "afterCobble": 45,
+      "afterAndesite": 0,
+      "endMs": 24623
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 79,
+      "z": 196,
+      "startTick": 495,
+      "startMs": 24623,
+      "toolDamage": 9,
+      "beforeCobble": 45,
+      "beforeAndesite": 0,
+      "brokenTick": 521,
+      "afterCobble": 46,
+      "afterAndesite": 0,
+      "endMs": 26321
+    },
+    {
+      "action": "逐tick下降一阶",
+      "target": [
+        -878.5,
+        79,
+        196.5
+      ],
+      "frames": [
+        {
+          "requested": [
+            -878.5,
+            80.0,
+            195.6
+          ],
+          "actual": [
+            -878.5,
+            80.0,
+            195.6
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            80.0,
+            195.7
+          ],
+          "actual": [
+            -878.5,
+            80.0,
+            195.7
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            80.0,
+            195.8
+          ],
+          "actual": [
+            -878.5,
+            80.0,
+            195.8
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            80.0,
+            195.9
+          ],
+          "actual": [
+            -878.5,
+            80.0,
+            195.9
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            80.0,
+            196.0
+          ],
+          "actual": [
+            -878.5,
+            80.0,
+            196.0
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            80.0,
+            196.1
+          ],
+          "actual": [
+            -878.5,
+            80.0,
+            196.1
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            80.0,
+            196.2
+          ],
+          "actual": [
+            -878.5,
+            80.0,
+            196.2
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            80.0,
+            196.3
+          ],
+          "actual": [
+            -878.5,
+            80.0,
+            196.3
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            79.9216,
+            196.4
+          ],
+          "actual": [
+            -878.5,
+            79.9216,
+            196.4
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            79.766368,
+            196.5
+          ],
+          "actual": [
+            -878.5,
+            79.766368,
+            196.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            79.53584064,
+            196.5
+          ],
+          "actual": [
+            -878.5,
+            79.53584064,
+            196.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            79.23152382720001,
+            196.5
+          ],
+          "actual": [
+            -878.5,
+            79.23152382720001,
+            196.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            79.0,
+            196.5
+          ],
+          "actual": [
+            -878.5,
+            79.0,
+            196.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            79.0,
+            196.5
+          ],
+          "actual": [
+            -878.5,
+            79.0,
+            196.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            79.0,
+            196.5
+          ],
+          "actual": [
+            -878.5,
+            79.0,
+            196.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 80,
+      "z": 197,
+      "startTick": 545,
+      "startMs": 27122,
+      "toolDamage": 10,
+      "beforeCobble": 47,
+      "beforeAndesite": 0,
+      "brokenTick": 571,
+      "afterCobble": 47,
+      "afterAndesite": 0,
+      "endMs": 28819
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 79,
+      "z": 197,
+      "startTick": 579,
+      "startMs": 28820,
+      "toolDamage": 11,
+      "beforeCobble": 47,
+      "beforeAndesite": 0,
+      "brokenTick": 605,
+      "afterCobble": 48,
+      "afterAndesite": 0,
+      "endMs": 30523
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 78,
+      "z": 197,
+      "startTick": 613,
+      "startMs": 30524,
+      "toolDamage": 12,
+      "beforeCobble": 48,
+      "beforeAndesite": 0,
+      "brokenTick": 639,
+      "afterCobble": 49,
+      "afterAndesite": 0,
+      "endMs": 32222
+    },
+    {
+      "action": "逐tick下降一阶",
+      "target": [
+        -878.5,
+        78,
+        197.5
+      ],
+      "frames": [
+        {
+          "requested": [
+            -878.5,
+            79.0,
+            196.6
+          ],
+          "actual": [
+            -878.5,
+            79.0,
+            196.6
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            79.0,
+            196.7
+          ],
+          "actual": [
+            -878.5,
+            79.0,
+            196.7
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            79.0,
+            196.8
+          ],
+          "actual": [
+            -878.5,
+            79.0,
+            196.8
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            79.0,
+            196.9
+          ],
+          "actual": [
+            -878.5,
+            79.0,
+            196.9
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            79.0,
+            197.0
+          ],
+          "actual": [
+            -878.5,
+            79.0,
+            197.0
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            79.0,
+            197.1
+          ],
+          "actual": [
+            -878.5,
+            79.0,
+            197.1
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            79.0,
+            197.2
+          ],
+          "actual": [
+            -878.5,
+            79.0,
+            197.2
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            79.0,
+            197.3
+          ],
+          "actual": [
+            -878.5,
+            79.0,
+            197.3
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            78.9216,
+            197.4
+          ],
+          "actual": [
+            -878.5,
+            78.9216,
+            197.4
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            78.766368,
+            197.5
+          ],
+          "actual": [
+            -878.5,
+            78.766368,
+            197.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            78.53584064,
+            197.5
+          ],
+          "actual": [
+            -878.5,
+            78.53584064,
+            197.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            78.23152382720001,
+            197.5
+          ],
+          "actual": [
+            -878.5,
+            78.23152382720001,
+            197.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            78.0,
+            197.5
+          ],
+          "actual": [
+            -878.5,
+            78.0,
+            197.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            78.0,
+            197.5
+          ],
+          "actual": [
+            -878.5,
+            78.0,
+            197.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            78.0,
+            197.5
+          ],
+          "actual": [
+            -878.5,
+            78.0,
+            197.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 79,
+      "z": 198,
+      "startTick": 663,
+      "startMs": 33026,
+      "toolDamage": 13,
+      "beforeCobble": 50,
+      "beforeAndesite": 0,
+      "brokenTick": 689,
+      "afterCobble": 50,
+      "afterAndesite": 0,
+      "endMs": 34722
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 78,
+      "z": 198,
+      "startTick": 697,
+      "startMs": 34722,
+      "toolDamage": 14,
+      "beforeCobble": 50,
+      "beforeAndesite": 0,
+      "brokenTick": 723,
+      "afterCobble": 51,
+      "afterAndesite": 0,
+      "endMs": 36419
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 77,
+      "z": 198,
+      "startTick": 731,
+      "startMs": 36419,
+      "toolDamage": 15,
+      "beforeCobble": 51,
+      "beforeAndesite": 0,
+      "brokenTick": 757,
+      "afterCobble": 52,
+      "afterAndesite": 0,
+      "endMs": 38120
+    },
+    {
+      "action": "逐tick下降一阶",
+      "target": [
+        -878.5,
+        77,
+        198.5
+      ],
+      "frames": [
+        {
+          "requested": [
+            -878.5,
+            78.0,
+            197.6
+          ],
+          "actual": [
+            -878.5,
+            78.0,
+            197.6
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            78.0,
+            197.7
+          ],
+          "actual": [
+            -878.5,
+            78.0,
+            197.7
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            78.0,
+            197.8
+          ],
+          "actual": [
+            -878.5,
+            78.0,
+            197.8
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            78.0,
+            197.9
+          ],
+          "actual": [
+            -878.5,
+            78.0,
+            197.9
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            78.0,
+            198.0
+          ],
+          "actual": [
+            -878.5,
+            78.0,
+            198.0
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            78.0,
+            198.1
+          ],
+          "actual": [
+            -878.5,
+            78.0,
+            198.1
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            78.0,
+            198.2
+          ],
+          "actual": [
+            -878.5,
+            78.0,
+            198.2
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            78.0,
+            198.3
+          ],
+          "actual": [
+            -878.5,
+            78.0,
+            198.3
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            77.9216,
+            198.4
+          ],
+          "actual": [
+            -878.5,
+            77.9216,
+            198.4
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            77.766368,
+            198.5
+          ],
+          "actual": [
+            -878.5,
+            77.766368,
+            198.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            77.53584064,
+            198.5
+          ],
+          "actual": [
+            -878.5,
+            77.53584064,
+            198.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            77.23152382720001,
+            198.5
+          ],
+          "actual": [
+            -878.5,
+            77.23152382720001,
+            198.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            77.0,
+            198.5
+          ],
+          "actual": [
+            -878.5,
+            77.0,
+            198.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            77.0,
+            198.5
+          ],
+          "actual": [
+            -878.5,
+            77.0,
+            198.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            77.0,
+            198.5
+          ],
+          "actual": [
+            -878.5,
+            77.0,
+            198.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 78,
+      "z": 199,
+      "startTick": 781,
+      "startMs": 38928,
+      "toolDamage": 16,
+      "beforeCobble": 53,
+      "beforeAndesite": 0,
+      "brokenTick": 807,
+      "afterCobble": 53,
+      "afterAndesite": 0,
+      "endMs": 40619
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 77,
+      "z": 199,
+      "startTick": 815,
+      "startMs": 40620,
+      "toolDamage": 17,
+      "beforeCobble": 53,
+      "beforeAndesite": 0,
+      "brokenTick": 841,
+      "afterCobble": 54,
+      "afterAndesite": 0,
+      "endMs": 42320
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 76,
+      "z": 199,
+      "startTick": 849,
+      "startMs": 42320,
+      "toolDamage": 18,
+      "beforeCobble": 54,
+      "beforeAndesite": 0,
+      "brokenTick": 875,
+      "afterCobble": 55,
+      "afterAndesite": 0,
+      "endMs": 44019
+    },
+    {
+      "action": "逐tick下降一阶",
+      "target": [
+        -878.5,
+        76,
+        199.5
+      ],
+      "frames": [
+        {
+          "requested": [
+            -878.5,
+            77.0,
+            198.6
+          ],
+          "actual": [
+            -878.5,
+            77.0,
+            198.6
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            77.0,
+            198.7
+          ],
+          "actual": [
+            -878.5,
+            77.0,
+            198.7
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            77.0,
+            198.8
+          ],
+          "actual": [
+            -878.5,
+            77.0,
+            198.8
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            77.0,
+            198.9
+          ],
+          "actual": [
+            -878.5,
+            77.0,
+            198.9
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            77.0,
+            199.0
+          ],
+          "actual": [
+            -878.5,
+            77.0,
+            199.0
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            77.0,
+            199.1
+          ],
+          "actual": [
+            -878.5,
+            77.0,
+            199.1
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            77.0,
+            199.2
+          ],
+          "actual": [
+            -878.5,
+            77.0,
+            199.2
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            77.0,
+            199.3
+          ],
+          "actual": [
+            -878.5,
+            77.0,
+            199.3
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            76.9216,
+            199.4
+          ],
+          "actual": [
+            -878.5,
+            76.9216,
+            199.4
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            76.766368,
+            199.5
+          ],
+          "actual": [
+            -878.5,
+            76.766368,
+            199.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            76.53584064,
+            199.5
+          ],
+          "actual": [
+            -878.5,
+            76.53584064,
+            199.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            76.23152382720001,
+            199.5
+          ],
+          "actual": [
+            -878.5,
+            76.23152382720001,
+            199.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            76.0,
+            199.5
+          ],
+          "actual": [
+            -878.5,
+            76.0,
+            199.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            76.0,
+            199.5
+          ],
+          "actual": [
+            -878.5,
+            76.0,
+            199.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            76.0,
+            199.5
+          ],
+          "actual": [
+            -878.5,
+            76.0,
+            199.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 77,
+      "z": 200,
+      "startTick": 899,
+      "startMs": 44819,
+      "toolDamage": 19,
+      "beforeCobble": 56,
+      "beforeAndesite": 0,
+      "brokenTick": 925,
+      "afterCobble": 56,
+      "afterAndesite": 0,
+      "endMs": 46520
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 76,
+      "z": 200,
+      "startTick": 933,
+      "startMs": 46521,
+      "toolDamage": 20,
+      "beforeCobble": 56,
+      "beforeAndesite": 0,
+      "brokenTick": 959,
+      "afterCobble": 57,
+      "afterAndesite": 0,
+      "endMs": 48220
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 75,
+      "z": 200,
+      "startTick": 967,
+      "startMs": 48221,
+      "toolDamage": 21,
+      "beforeCobble": 57,
+      "beforeAndesite": 0,
+      "brokenTick": 993,
+      "afterCobble": 58,
+      "afterAndesite": 0,
+      "endMs": 49927
+    },
+    {
+      "action": "逐tick下降一阶",
+      "target": [
+        -878.5,
+        75,
+        200.5
+      ],
+      "frames": [
+        {
+          "requested": [
+            -878.5,
+            76.0,
+            199.6
+          ],
+          "actual": [
+            -878.5,
+            76.0,
+            199.6
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            76.0,
+            199.7
+          ],
+          "actual": [
+            -878.5,
+            76.0,
+            199.7
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            76.0,
+            199.8
+          ],
+          "actual": [
+            -878.5,
+            76.0,
+            199.8
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            76.0,
+            199.9
+          ],
+          "actual": [
+            -878.5,
+            76.0,
+            199.9
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            76.0,
+            200.0
+          ],
+          "actual": [
+            -878.5,
+            76.0,
+            200.0
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            76.0,
+            200.1
+          ],
+          "actual": [
+            -878.5,
+            76.0,
+            200.1
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            76.0,
+            200.2
+          ],
+          "actual": [
+            -878.5,
+            76.0,
+            200.2
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            76.0,
+            200.3
+          ],
+          "actual": [
+            -878.5,
+            76.0,
+            200.3
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            75.9216,
+            200.4
+          ],
+          "actual": [
+            -878.5,
+            75.9216,
+            200.4
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            75.766368,
+            200.5
+          ],
+          "actual": [
+            -878.5,
+            75.766368,
+            200.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            75.53584064,
+            200.5
+          ],
+          "actual": [
+            -878.5,
+            75.53584064,
+            200.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            75.23152382720001,
+            200.5
+          ],
+          "actual": [
+            -878.5,
+            75.23152382720001,
+            200.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            75.0,
+            200.5
+          ],
+          "actual": [
+            -878.5,
+            75.0,
+            200.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            75.0,
+            200.5
+          ],
+          "actual": [
+            -878.5,
+            75.0,
+            200.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            75.0,
+            200.5
+          ],
+          "actual": [
+            -878.5,
+            75.0,
+            200.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 76,
+      "z": 201,
+      "startTick": 1017,
+      "startMs": 50725,
+      "toolDamage": 22,
+      "beforeCobble": 59,
+      "beforeAndesite": 0,
+      "brokenTick": 1043,
+      "afterCobble": 59,
+      "afterAndesite": 0,
+      "endMs": 52419
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 75,
+      "z": 201,
+      "startTick": 1051,
+      "startMs": 52419,
+      "toolDamage": 23,
+      "beforeCobble": 59,
+      "beforeAndesite": 0,
+      "brokenTick": 1077,
+      "afterCobble": 60,
+      "afterAndesite": 0,
+      "endMs": 54119
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 74,
+      "z": 201,
+      "startTick": 1085,
+      "startMs": 54119,
+      "toolDamage": 24,
+      "beforeCobble": 60,
+      "beforeAndesite": 0,
+      "brokenTick": 1111,
+      "afterCobble": 61,
+      "afterAndesite": 0,
+      "endMs": 55818
+    },
+    {
+      "action": "逐tick下降一阶",
+      "target": [
+        -878.5,
+        74,
+        201.5
+      ],
+      "frames": [
+        {
+          "requested": [
+            -878.5,
+            75.0,
+            200.6
+          ],
+          "actual": [
+            -878.5,
+            75.0,
+            200.6
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            75.0,
+            200.7
+          ],
+          "actual": [
+            -878.5,
+            75.0,
+            200.7
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            75.0,
+            200.8
+          ],
+          "actual": [
+            -878.5,
+            75.0,
+            200.8
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            75.0,
+            200.9
+          ],
+          "actual": [
+            -878.5,
+            75.0,
+            200.9
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            75.0,
+            201.0
+          ],
+          "actual": [
+            -878.5,
+            75.0,
+            201.0
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            75.0,
+            201.1
+          ],
+          "actual": [
+            -878.5,
+            75.0,
+            201.1
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            75.0,
+            201.2
+          ],
+          "actual": [
+            -878.5,
+            75.0,
+            201.2
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            75.0,
+            201.3
+          ],
+          "actual": [
+            -878.5,
+            75.0,
+            201.3
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            74.9216,
+            201.4
+          ],
+          "actual": [
+            -878.5,
+            74.9216,
+            201.4
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            74.766368,
+            201.5
+          ],
+          "actual": [
+            -878.5,
+            74.766368,
+            201.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            74.53584064,
+            201.5
+          ],
+          "actual": [
+            -878.5,
+            74.53584064,
+            201.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            74.23152382720001,
+            201.5
+          ],
+          "actual": [
+            -878.5,
+            74.23152382720001,
+            201.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            74.0,
+            201.5
+          ],
+          "actual": [
+            -878.5,
+            74.0,
+            201.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            74.0,
+            201.5
+          ],
+          "actual": [
+            -878.5,
+            74.0,
+            201.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            74.0,
+            201.5
+          ],
+          "actual": [
+            -878.5,
+            74.0,
+            201.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 75,
+      "z": 202,
+      "startTick": 1135,
+      "startMs": 56619,
+      "toolDamage": 25,
+      "beforeCobble": 62,
+      "beforeAndesite": 0,
+      "brokenTick": 1161,
+      "afterCobble": 62,
+      "afterAndesite": 0,
+      "endMs": 58319
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 74,
+      "z": 202,
+      "startTick": 1169,
+      "startMs": 58319,
+      "toolDamage": 26,
+      "beforeCobble": 62,
+      "beforeAndesite": 0,
+      "brokenTick": 1195,
+      "afterCobble": 63,
+      "afterAndesite": 0,
+      "endMs": 60019
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 73,
+      "z": 202,
+      "startTick": 1203,
+      "startMs": 60019,
+      "toolDamage": 27,
+      "beforeCobble": 63,
+      "beforeAndesite": 0,
+      "brokenTick": 1229,
+      "afterCobble": 64,
+      "afterAndesite": 0,
+      "endMs": 61718
+    },
+    {
+      "action": "逐tick下降一阶",
+      "target": [
+        -878.5,
+        73,
+        202.5
+      ],
+      "frames": [
+        {
+          "requested": [
+            -878.5,
+            74.0,
+            201.6
+          ],
+          "actual": [
+            -878.5,
+            74.0,
+            201.6
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            74.0,
+            201.7
+          ],
+          "actual": [
+            -878.5,
+            74.0,
+            201.7
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            74.0,
+            201.8
+          ],
+          "actual": [
+            -878.5,
+            74.0,
+            201.8
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            74.0,
+            201.9
+          ],
+          "actual": [
+            -878.5,
+            74.0,
+            201.9
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            74.0,
+            202.0
+          ],
+          "actual": [
+            -878.5,
+            74.0,
+            202.0
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            74.0,
+            202.1
+          ],
+          "actual": [
+            -878.5,
+            74.0,
+            202.1
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            74.0,
+            202.2
+          ],
+          "actual": [
+            -878.5,
+            74.0,
+            202.2
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            74.0,
+            202.3
+          ],
+          "actual": [
+            -878.5,
+            74.0,
+            202.3
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            73.9216,
+            202.4
+          ],
+          "actual": [
+            -878.5,
+            73.9216,
+            202.4
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            73.766368,
+            202.5
+          ],
+          "actual": [
+            -878.5,
+            73.766368,
+            202.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            73.53584064,
+            202.5
+          ],
+          "actual": [
+            -878.5,
+            73.53584064,
+            202.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            73.23152382720001,
+            202.5
+          ],
+          "actual": [
+            -878.5,
+            73.23152382720001,
+            202.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            73.0,
+            202.5
+          ],
+          "actual": [
+            -878.5,
+            73.0,
+            202.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            73.0,
+            202.5
+          ],
+          "actual": [
+            -878.5,
+            73.0,
+            202.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            73.0,
+            202.5
+          ],
+          "actual": [
+            -878.5,
+            73.0,
+            202.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 74,
+      "z": 203,
+      "startTick": 1253,
+      "startMs": 62519,
+      "toolDamage": 28,
+      "beforeCobble": 65,
+      "beforeAndesite": 0,
+      "brokenTick": 1279,
+      "afterCobble": 65,
+      "afterAndesite": 0,
+      "endMs": 64219
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 73,
+      "z": 203,
+      "startTick": 1287,
+      "startMs": 64220,
+      "toolDamage": 29,
+      "beforeCobble": 65,
+      "beforeAndesite": 0,
+      "brokenTick": 1313,
+      "afterCobble": 66,
+      "afterAndesite": 0,
+      "endMs": 65930
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 72,
+      "z": 203,
+      "startTick": 1321,
+      "startMs": 65930,
+      "toolDamage": 30,
+      "beforeCobble": 66,
+      "beforeAndesite": 0,
+      "brokenTick": 1347,
+      "afterCobble": 67,
+      "afterAndesite": 0,
+      "endMs": 67620
+    },
+    {
+      "action": "逐tick下降一阶",
+      "target": [
+        -878.5,
+        72,
+        203.5
+      ],
+      "frames": [
+        {
+          "requested": [
+            -878.5,
+            73.0,
+            202.6
+          ],
+          "actual": [
+            -878.5,
+            73.0,
+            202.6
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            73.0,
+            202.7
+          ],
+          "actual": [
+            -878.5,
+            73.0,
+            202.7
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            73.0,
+            202.8
+          ],
+          "actual": [
+            -878.5,
+            73.0,
+            202.8
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            73.0,
+            202.9
+          ],
+          "actual": [
+            -878.5,
+            73.0,
+            202.9
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            73.0,
+            203.0
+          ],
+          "actual": [
+            -878.5,
+            73.0,
+            203.0
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            73.0,
+            203.1
+          ],
+          "actual": [
+            -878.5,
+            73.0,
+            203.1
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            73.0,
+            203.2
+          ],
+          "actual": [
+            -878.5,
+            73.0,
+            203.2
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            73.0,
+            203.3
+          ],
+          "actual": [
+            -878.5,
+            73.0,
+            203.3
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            72.9216,
+            203.4
+          ],
+          "actual": [
+            -878.5,
+            72.9216,
+            203.4
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            72.766368,
+            203.5
+          ],
+          "actual": [
+            -878.5,
+            72.766368,
+            203.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            72.53584064,
+            203.5
+          ],
+          "actual": [
+            -878.5,
+            72.53584064,
+            203.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            72.23152382720001,
+            203.5
+          ],
+          "actual": [
+            -878.5,
+            72.23152382720001,
+            203.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            72.0,
+            203.5
+          ],
+          "actual": [
+            -878.5,
+            72.0,
+            203.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            72.0,
+            203.5
+          ],
+          "actual": [
+            -878.5,
+            72.0,
+            203.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            72.0,
+            203.5
+          ],
+          "actual": [
+            -878.5,
+            72.0,
+            203.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 73,
+      "z": 204,
+      "startTick": 1371,
+      "startMs": 68419,
+      "toolDamage": 31,
+      "beforeCobble": 68,
+      "beforeAndesite": 0,
+      "brokenTick": 1397,
+      "afterCobble": 68,
+      "afterAndesite": 0,
+      "endMs": 70120
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 72,
+      "z": 204,
+      "startTick": 1405,
+      "startMs": 70120,
+      "toolDamage": 32,
+      "beforeCobble": 68,
+      "beforeAndesite": 0,
+      "brokenTick": 1431,
+      "afterCobble": 69,
+      "afterAndesite": 0,
+      "endMs": 71818
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 71,
+      "z": 204,
+      "startTick": 1439,
+      "startMs": 71818,
+      "toolDamage": 33,
+      "beforeCobble": 69,
+      "beforeAndesite": 0,
+      "brokenTick": 1465,
+      "afterCobble": 70,
+      "afterAndesite": 0,
+      "endMs": 73518
+    },
+    {
+      "action": "逐tick下降一阶",
+      "target": [
+        -878.5,
+        71,
+        204.5
+      ],
+      "frames": [
+        {
+          "requested": [
+            -878.5,
+            72.0,
+            203.6
+          ],
+          "actual": [
+            -878.5,
+            72.0,
+            203.6
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            72.0,
+            203.7
+          ],
+          "actual": [
+            -878.5,
+            72.0,
+            203.7
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            72.0,
+            203.8
+          ],
+          "actual": [
+            -878.5,
+            72.0,
+            203.8
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            72.0,
+            203.9
+          ],
+          "actual": [
+            -878.5,
+            72.0,
+            203.9
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            72.0,
+            204.0
+          ],
+          "actual": [
+            -878.5,
+            72.0,
+            204.0
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            72.0,
+            204.1
+          ],
+          "actual": [
+            -878.5,
+            72.0,
+            204.1
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            72.0,
+            204.2
+          ],
+          "actual": [
+            -878.5,
+            72.0,
+            204.2
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            72.0,
+            204.3
+          ],
+          "actual": [
+            -878.5,
+            72.0,
+            204.3
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            71.9216,
+            204.4
+          ],
+          "actual": [
+            -878.5,
+            71.9216,
+            204.4
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            71.766368,
+            204.5
+          ],
+          "actual": [
+            -878.5,
+            71.766368,
+            204.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            71.53584064,
+            204.5
+          ],
+          "actual": [
+            -878.5,
+            71.53584064,
+            204.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            71.23152382720001,
+            204.5
+          ],
+          "actual": [
+            -878.5,
+            71.23152382720001,
+            204.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            71.0,
+            204.5
+          ],
+          "actual": [
+            -878.5,
+            71.0,
+            204.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            71.0,
+            204.5
+          ],
+          "actual": [
+            -878.5,
+            71.0,
+            204.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            71.0,
+            204.5
+          ],
+          "actual": [
+            -878.5,
+            71.0,
+            204.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 72,
+      "z": 205,
+      "startTick": 1489,
+      "startMs": 74320,
+      "toolDamage": 34,
+      "beforeCobble": 71,
+      "beforeAndesite": 0,
+      "brokenTick": 1515,
+      "afterCobble": 71,
+      "afterAndesite": 0,
+      "endMs": 76019
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 71,
+      "z": 205,
+      "startTick": 1523,
+      "startMs": 76019,
+      "toolDamage": 35,
+      "beforeCobble": 71,
+      "beforeAndesite": 0,
+      "brokenTick": 1549,
+      "afterCobble": 72,
+      "afterAndesite": 0,
+      "endMs": 77719
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 70,
+      "z": 205,
+      "startTick": 1557,
+      "startMs": 77720,
+      "toolDamage": 36,
+      "beforeCobble": 72,
+      "beforeAndesite": 0,
+      "brokenTick": 1583,
+      "afterCobble": 73,
+      "afterAndesite": 0,
+      "endMs": 79417
+    },
+    {
+      "action": "逐tick下降一阶",
+      "target": [
+        -878.5,
+        70,
+        205.5
+      ],
+      "frames": [
+        {
+          "requested": [
+            -878.5,
+            71.0,
+            204.6
+          ],
+          "actual": [
+            -878.5,
+            71.0,
+            204.6
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            71.0,
+            204.7
+          ],
+          "actual": [
+            -878.5,
+            71.0,
+            204.7
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            71.0,
+            204.8
+          ],
+          "actual": [
+            -878.5,
+            71.0,
+            204.8
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            71.0,
+            204.9
+          ],
+          "actual": [
+            -878.5,
+            71.0,
+            204.9
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            71.0,
+            205.0
+          ],
+          "actual": [
+            -878.5,
+            71.0,
+            205.0
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            71.0,
+            205.1
+          ],
+          "actual": [
+            -878.5,
+            71.0,
+            205.1
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            71.0,
+            205.2
+          ],
+          "actual": [
+            -878.5,
+            71.0,
+            205.2
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            71.0,
+            205.3
+          ],
+          "actual": [
+            -878.5,
+            71.0,
+            205.3
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            70.9216,
+            205.4
+          ],
+          "actual": [
+            -878.5,
+            70.9216,
+            205.4
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            70.766368,
+            205.5
+          ],
+          "actual": [
+            -878.5,
+            70.766368,
+            205.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            70.53584064,
+            205.5
+          ],
+          "actual": [
+            -878.5,
+            70.53584064,
+            205.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            70.23152382720001,
+            205.5
+          ],
+          "actual": [
+            -878.5,
+            70.23152382720001,
+            205.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            70.0,
+            205.5
+          ],
+          "actual": [
+            -878.5,
+            70.0,
+            205.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            70.0,
+            205.5
+          ],
+          "actual": [
+            -878.5,
+            70.0,
+            205.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            70.0,
+            205.5
+          ],
+          "actual": [
+            -878.5,
+            70.0,
+            205.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 71,
+      "z": 206,
+      "startTick": 1607,
+      "startMs": 80218,
+      "toolDamage": 37,
+      "beforeCobble": 74,
+      "beforeAndesite": 0,
+      "brokenTick": 1633,
+      "afterCobble": 74,
+      "afterAndesite": 0,
+      "endMs": 81930
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 70,
+      "z": 206,
+      "startTick": 1641,
+      "startMs": 81930,
+      "toolDamage": 38,
+      "beforeCobble": 74,
+      "beforeAndesite": 0,
+      "brokenTick": 1667,
+      "afterCobble": 75,
+      "afterAndesite": 0,
+      "endMs": 83618
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 69,
+      "z": 206,
+      "startTick": 1675,
+      "startMs": 83619,
+      "toolDamage": 39,
+      "beforeCobble": 75,
+      "beforeAndesite": 0,
+      "brokenTick": 1701,
+      "afterCobble": 76,
+      "afterAndesite": 0,
+      "endMs": 85318
+    },
+    {
+      "action": "逐tick下降一阶",
+      "target": [
+        -878.5,
+        69,
+        206.5
+      ],
+      "frames": [
+        {
+          "requested": [
+            -878.5,
+            70.0,
+            205.6
+          ],
+          "actual": [
+            -878.5,
+            70.0,
+            205.6
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            70.0,
+            205.7
+          ],
+          "actual": [
+            -878.5,
+            70.0,
+            205.7
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            70.0,
+            205.8
+          ],
+          "actual": [
+            -878.5,
+            70.0,
+            205.8
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            70.0,
+            205.9
+          ],
+          "actual": [
+            -878.5,
+            70.0,
+            205.9
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            70.0,
+            206.0
+          ],
+          "actual": [
+            -878.5,
+            70.0,
+            206.0
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            70.0,
+            206.1
+          ],
+          "actual": [
+            -878.5,
+            70.0,
+            206.1
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            70.0,
+            206.2
+          ],
+          "actual": [
+            -878.5,
+            70.0,
+            206.2
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            70.0,
+            206.3
+          ],
+          "actual": [
+            -878.5,
+            70.0,
+            206.3
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            69.9216,
+            206.4
+          ],
+          "actual": [
+            -878.5,
+            69.9216,
+            206.4
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            69.766368,
+            206.5
+          ],
+          "actual": [
+            -878.5,
+            69.766368,
+            206.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            69.53584064,
+            206.5
+          ],
+          "actual": [
+            -878.5,
+            69.53584064,
+            206.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            69.23152382720001,
+            206.5
+          ],
+          "actual": [
+            -878.5,
+            69.23152382720001,
+            206.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            69.0,
+            206.5
+          ],
+          "actual": [
+            -878.5,
+            69.0,
+            206.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            69.0,
+            206.5
+          ],
+          "actual": [
+            -878.5,
+            69.0,
+            206.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            69.0,
+            206.5
+          ],
+          "actual": [
+            -878.5,
+            69.0,
+            206.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 70,
+      "z": 207,
+      "startTick": 1725,
+      "startMs": 86118,
+      "toolDamage": 40,
+      "beforeCobble": 77,
+      "beforeAndesite": 0,
+      "brokenTick": 1751,
+      "afterCobble": 77,
+      "afterAndesite": 0,
+      "endMs": 87818
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 69,
+      "z": 207,
+      "startTick": 1759,
+      "startMs": 87818,
+      "toolDamage": 41,
+      "beforeCobble": 77,
+      "beforeAndesite": 0,
+      "brokenTick": 1785,
+      "afterCobble": 78,
+      "afterAndesite": 0,
+      "endMs": 89518
+    },
+    {
+      "id": "minecraft:stone",
+      "x": -879,
+      "y": 68,
+      "z": 207,
+      "startTick": 1793,
+      "startMs": 89519,
+      "toolDamage": 42,
+      "beforeCobble": 78,
+      "beforeAndesite": 0,
+      "brokenTick": 1819,
+      "afterCobble": 79,
+      "afterAndesite": 0,
+      "endMs": 91220
+    },
+    {
+      "action": "逐tick下降一阶",
+      "target": [
+        -878.5,
+        68,
+        207.5
+      ],
+      "frames": [
+        {
+          "requested": [
+            -878.5,
+            69.0,
+            206.6
+          ],
+          "actual": [
+            -878.5,
+            69.0,
+            206.6
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            69.0,
+            206.7
+          ],
+          "actual": [
+            -878.5,
+            69.0,
+            206.7
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            69.0,
+            206.8
+          ],
+          "actual": [
+            -878.5,
+            69.0,
+            206.8
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            69.0,
+            206.9
+          ],
+          "actual": [
+            -878.5,
+            69.0,
+            206.9
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            69.0,
+            207.0
+          ],
+          "actual": [
+            -878.5,
+            69.0,
+            207.0
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            69.0,
+            207.1
+          ],
+          "actual": [
+            -878.5,
+            69.0,
+            207.1
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            69.0,
+            207.2
+          ],
+          "actual": [
+            -878.5,
+            69.0,
+            207.2
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            69.0,
+            207.3
+          ],
+          "actual": [
+            -878.5,
+            69.0,
+            207.3
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            68.9216,
+            207.4
+          ],
+          "actual": [
+            -878.5,
+            68.9216,
+            207.4
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            68.766368,
+            207.5
+          ],
+          "actual": [
+            -878.5,
+            68.766368,
+            207.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            68.53584064,
+            207.5
+          ],
+          "actual": [
+            -878.5,
+            68.53584064,
+            207.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            68.23152382720001,
+            207.5
+          ],
+          "actual": [
+            -878.5,
+            68.23152382720001,
+            207.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            68.0,
+            207.5
+          ],
+          "actual": [
+            -878.5,
+            68.0,
+            207.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            68.0,
+            207.5
+          ],
+          "actual": [
+            -878.5,
+            68.0,
+            207.5
+          ]
+        },
+        {
+          "requested": [
+            -878.5,
+            68.0,
+            207.5
+          ],
+          "actual": [
+            -878.5,
+            68.0,
+            207.5
+          ]
+        }
+      ]
+    }
+  ],
+  "火把": [
+    {
+      "x": -879,
+      "y": 83,
+      "z": 192,
+      "tick": 141,
+      "remaining": 3
+    },
+    {
+      "x": -879,
+      "y": 79,
+      "z": 196,
+      "tick": 545,
+      "remaining": 2
+    },
+    {
+      "x": -879,
+      "y": 75,
+      "z": 200,
+      "tick": 1017,
+      "remaining": 1
+    },
+    {
+      "x": -879,
+      "y": 71,
+      "z": 204,
+      "tick": 1489,
+      "remaining": 0
+    }
+  ],
+  "收支": "2木板真实制作4木棍，再用1煤+1木棍制4火把并全部沿途放置；煤4→3，余3木棍；37→80圆石，铁镐损耗43，3铁锭/3铜锭/18铜等值保留。",
+  "验证": "13/13、退出0、保活10/10，较前轮无新增错误签名；从y83逐步降至y68，终点(-878.5,68,207.5)。",
+  "报告": "tools/reports/xh12/自然前段深采首段.json",
+  "源快照": "tools/reports/xh12/自然前段深采首段源快照.json",
+  "边界": "下一段需要更多照明燃料；安山岩、本人研究、试炼、晋升及真人耗时未测。深采路线由离线区块辅助。"
+}

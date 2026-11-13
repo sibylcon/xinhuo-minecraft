@@ -1,0 +1,1003 @@
+{
+  "性质": "同一自然玩家真实采得粗铁与粗铜；熔炼及主线整体未完成",
+  "源档": "test-server/xh12-stage15-20261114-052200",
+  "保留档": "test-server/xh12-stage16-20261114-053500",
+  "玩家UUID": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+  "世界种子": "Long(-6521183219356209939)",
+  "玩家存档SHA256": "3d8094bf2bc9d9478322cac442949544a401af36eaae4effa31db6ce11c5e153",
+  "level.datSHA256": "680238f2f3e51bdbf97e6d5869a31351b3ac73a4f6ea34be961ac3b9abf61c40",
+  "原玩家SHA256不变": true,
+  "玩家最终状态": {
+    "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+    "dimension": "minecraft:overworld",
+    "x": -878.5,
+    "y": 83,
+    "z": 192.5,
+    "creative": false,
+    "online": true,
+    "level": 1,
+    "stage": 0,
+    "balance": 12,
+    "xp": 35,
+    "researchWater": false,
+    "researchMagic": false,
+    "inventory": [
+      {
+        "slot": 0,
+        "id": "tide:fishing_journal",
+        "count": 1
+      },
+      {
+        "slot": 1,
+        "id": "touhou_little_maid:smart_slab_init",
+        "count": 1
+      },
+      {
+        "slot": 2,
+        "id": "patchouli:guide_book",
+        "count": 1
+      },
+      {
+        "slot": 3,
+        "id": "supplementaries:fire_pit",
+        "count": 1
+      },
+      {
+        "slot": 4,
+        "id": "minecraft:white_bed",
+        "count": 1
+      },
+      {
+        "slot": 5,
+        "id": "ars_nouveau:worn_notebook",
+        "count": 1
+      },
+      {
+        "slot": 6,
+        "id": "minecraft:stone_pickaxe",
+        "count": 1
+      },
+      {
+        "slot": 7,
+        "id": "minecraft:wooden_pickaxe",
+        "count": 1
+      },
+      {
+        "slot": 8,
+        "id": "kubejs:server_menu",
+        "count": 1
+      },
+      {
+        "slot": 9,
+        "id": "minecraft:cobblestone",
+        "count": 37
+      },
+      {
+        "slot": 10,
+        "id": "minecraft:flint",
+        "count": 1
+      },
+      {
+        "slot": 11,
+        "id": "minecraft:gravel",
+        "count": 2
+      },
+      {
+        "slot": 12,
+        "id": "lightmanscurrency:coin_iron",
+        "count": 1
+      },
+      {
+        "slot": 13,
+        "id": "farmersdelight:cabbage_seeds",
+        "count": 1
+      },
+      {
+        "slot": 14,
+        "id": "minecraft:birch_planks",
+        "count": 2
+      },
+      {
+        "slot": 15,
+        "id": "minecraft:stick",
+        "count": 2
+      },
+      {
+        "slot": 16,
+        "id": "minecraft:crafting_table",
+        "count": 1
+      },
+      {
+        "slot": 17,
+        "id": "minecraft:furnace",
+        "count": 1
+      },
+      {
+        "slot": 18,
+        "id": "minecraft:coal",
+        "count": 6
+      },
+      {
+        "slot": 19,
+        "id": "lightmanscurrency:coin_copper",
+        "count": 2
+      },
+      {
+        "slot": 20,
+        "id": "minecraft:raw_iron",
+        "count": 3
+      },
+      {
+        "slot": 21,
+        "id": "minecraft:raw_copper",
+        "count": 3
+      }
+    ],
+    "tick": 4951,
+    "ms": 1794601016384
+  },
+  "工具耐久": [
+    {
+      "id": "minecraft:stone_pickaxe",
+      "damage": 41
+    },
+    {
+      "id": "minecraft:wooden_pickaxe",
+      "damage": 22
+    }
+  ],
+  "动作与本段毫秒": [
+    {
+      "action": "原生加载同一生存玩家",
+      "elapsedMs": 1307,
+      "tick": 1,
+      "state": {
+        "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+        "dimension": "minecraft:overworld",
+        "x": -878.5,
+        "y": 84,
+        "z": 191.5,
+        "creative": false,
+        "online": true,
+        "level": 1,
+        "stage": 0,
+        "balance": 12,
+        "xp": 31,
+        "researchWater": false,
+        "researchMagic": false,
+        "inventory": [
+          {
+            "slot": 0,
+            "id": "tide:fishing_journal",
+            "count": 1
+          },
+          {
+            "slot": 1,
+            "id": "touhou_little_maid:smart_slab_init",
+            "count": 1
+          },
+          {
+            "slot": 2,
+            "id": "patchouli:guide_book",
+            "count": 1
+          },
+          {
+            "slot": 3,
+            "id": "supplementaries:fire_pit",
+            "count": 1
+          },
+          {
+            "slot": 4,
+            "id": "minecraft:white_bed",
+            "count": 1
+          },
+          {
+            "slot": 5,
+            "id": "ars_nouveau:worn_notebook",
+            "count": 1
+          },
+          {
+            "slot": 6,
+            "id": "minecraft:stone_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 7,
+            "id": "minecraft:wooden_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 8,
+            "id": "kubejs:server_menu",
+            "count": 1
+          },
+          {
+            "slot": 9,
+            "id": "minecraft:cobblestone",
+            "count": 36
+          },
+          {
+            "slot": 10,
+            "id": "minecraft:flint",
+            "count": 1
+          },
+          {
+            "slot": 11,
+            "id": "minecraft:gravel",
+            "count": 2
+          },
+          {
+            "slot": 12,
+            "id": "lightmanscurrency:coin_iron",
+            "count": 1
+          },
+          {
+            "slot": 13,
+            "id": "farmersdelight:cabbage_seeds",
+            "count": 1
+          },
+          {
+            "slot": 14,
+            "id": "minecraft:birch_planks",
+            "count": 2
+          },
+          {
+            "slot": 15,
+            "id": "minecraft:stick",
+            "count": 2
+          },
+          {
+            "slot": 16,
+            "id": "minecraft:crafting_table",
+            "count": 1
+          },
+          {
+            "slot": 17,
+            "id": "minecraft:furnace",
+            "count": 1
+          },
+          {
+            "slot": 18,
+            "id": "minecraft:coal",
+            "count": 6
+          },
+          {
+            "slot": 19,
+            "id": "lightmanscurrency:coin_copper",
+            "count": 2
+          }
+        ],
+        "tick": 1,
+        "ms": 1794600770276
+      },
+      "detail": null
+    },
+    {
+      "action": "模拟客户端就绪",
+      "elapsedMs": 2421,
+      "tick": 23,
+      "state": {
+        "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+        "dimension": "minecraft:overworld",
+        "x": -878.5,
+        "y": 84,
+        "z": 191.5,
+        "creative": false,
+        "online": true,
+        "level": 1,
+        "stage": 0,
+        "balance": 12,
+        "xp": 31,
+        "researchWater": false,
+        "researchMagic": false,
+        "inventory": [
+          {
+            "slot": 0,
+            "id": "tide:fishing_journal",
+            "count": 1
+          },
+          {
+            "slot": 1,
+            "id": "touhou_little_maid:smart_slab_init",
+            "count": 1
+          },
+          {
+            "slot": 2,
+            "id": "patchouli:guide_book",
+            "count": 1
+          },
+          {
+            "slot": 3,
+            "id": "supplementaries:fire_pit",
+            "count": 1
+          },
+          {
+            "slot": 4,
+            "id": "minecraft:white_bed",
+            "count": 1
+          },
+          {
+            "slot": 5,
+            "id": "ars_nouveau:worn_notebook",
+            "count": 1
+          },
+          {
+            "slot": 6,
+            "id": "minecraft:stone_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 7,
+            "id": "minecraft:wooden_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 8,
+            "id": "kubejs:server_menu",
+            "count": 1
+          },
+          {
+            "slot": 9,
+            "id": "minecraft:cobblestone",
+            "count": 36
+          },
+          {
+            "slot": 10,
+            "id": "minecraft:flint",
+            "count": 1
+          },
+          {
+            "slot": 11,
+            "id": "minecraft:gravel",
+            "count": 2
+          },
+          {
+            "slot": 12,
+            "id": "lightmanscurrency:coin_iron",
+            "count": 1
+          },
+          {
+            "slot": 13,
+            "id": "farmersdelight:cabbage_seeds",
+            "count": 1
+          },
+          {
+            "slot": 14,
+            "id": "minecraft:birch_planks",
+            "count": 2
+          },
+          {
+            "slot": 15,
+            "id": "minecraft:stick",
+            "count": 2
+          },
+          {
+            "slot": 16,
+            "id": "minecraft:crafting_table",
+            "count": 1
+          },
+          {
+            "slot": 17,
+            "id": "minecraft:furnace",
+            "count": 1
+          },
+          {
+            "slot": 18,
+            "id": "minecraft:coal",
+            "count": 6
+          },
+          {
+            "slot": 19,
+            "id": "lightmanscurrency:coin_copper",
+            "count": 2
+          }
+        ],
+        "tick": 23,
+        "ms": 1794600771388
+      },
+      "detail": null
+    },
+    {
+      "action": "同一玩家旧档连续",
+      "elapsedMs": 3507,
+      "tick": 45,
+      "state": {
+        "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+        "dimension": "minecraft:overworld",
+        "x": -878.5,
+        "y": 84,
+        "z": 191.5,
+        "creative": false,
+        "online": true,
+        "level": 1,
+        "stage": 0,
+        "balance": 12,
+        "xp": 31,
+        "researchWater": false,
+        "researchMagic": false,
+        "inventory": [
+          {
+            "slot": 0,
+            "id": "tide:fishing_journal",
+            "count": 1
+          },
+          {
+            "slot": 1,
+            "id": "touhou_little_maid:smart_slab_init",
+            "count": 1
+          },
+          {
+            "slot": 2,
+            "id": "patchouli:guide_book",
+            "count": 1
+          },
+          {
+            "slot": 3,
+            "id": "supplementaries:fire_pit",
+            "count": 1
+          },
+          {
+            "slot": 4,
+            "id": "minecraft:white_bed",
+            "count": 1
+          },
+          {
+            "slot": 5,
+            "id": "ars_nouveau:worn_notebook",
+            "count": 1
+          },
+          {
+            "slot": 6,
+            "id": "minecraft:stone_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 7,
+            "id": "minecraft:wooden_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 8,
+            "id": "kubejs:server_menu",
+            "count": 1
+          },
+          {
+            "slot": 9,
+            "id": "minecraft:cobblestone",
+            "count": 36
+          },
+          {
+            "slot": 10,
+            "id": "minecraft:flint",
+            "count": 1
+          },
+          {
+            "slot": 11,
+            "id": "minecraft:gravel",
+            "count": 2
+          },
+          {
+            "slot": 12,
+            "id": "lightmanscurrency:coin_iron",
+            "count": 1
+          },
+          {
+            "slot": 13,
+            "id": "farmersdelight:cabbage_seeds",
+            "count": 1
+          },
+          {
+            "slot": 14,
+            "id": "minecraft:birch_planks",
+            "count": 2
+          },
+          {
+            "slot": 15,
+            "id": "minecraft:stick",
+            "count": 2
+          },
+          {
+            "slot": 16,
+            "id": "minecraft:crafting_table",
+            "count": 1
+          },
+          {
+            "slot": 17,
+            "id": "minecraft:furnace",
+            "count": 1
+          },
+          {
+            "slot": 18,
+            "id": "minecraft:coal",
+            "count": 6
+          },
+          {
+            "slot": 19,
+            "id": "lightmanscurrency:coin_copper",
+            "count": 2
+          }
+        ],
+        "tick": 45,
+        "ms": 1794600772468
+      },
+      "detail": null
+    },
+    {
+      "action": "原生恢复探索矿道后的进度",
+      "elapsedMs": 6611,
+      "tick": 134,
+      "state": {
+        "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+        "dimension": "minecraft:overworld",
+        "x": -878.5,
+        "y": 84,
+        "z": 191.5,
+        "creative": false,
+        "online": true,
+        "level": 1,
+        "stage": 0,
+        "balance": 12,
+        "xp": 31,
+        "researchWater": false,
+        "researchMagic": false,
+        "inventory": [
+          {
+            "slot": 0,
+            "id": "tide:fishing_journal",
+            "count": 1
+          },
+          {
+            "slot": 1,
+            "id": "touhou_little_maid:smart_slab_init",
+            "count": 1
+          },
+          {
+            "slot": 2,
+            "id": "patchouli:guide_book",
+            "count": 1
+          },
+          {
+            "slot": 3,
+            "id": "supplementaries:fire_pit",
+            "count": 1
+          },
+          {
+            "slot": 4,
+            "id": "minecraft:white_bed",
+            "count": 1
+          },
+          {
+            "slot": 5,
+            "id": "ars_nouveau:worn_notebook",
+            "count": 1
+          },
+          {
+            "slot": 6,
+            "id": "minecraft:stone_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 7,
+            "id": "minecraft:wooden_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 8,
+            "id": "kubejs:server_menu",
+            "count": 1
+          },
+          {
+            "slot": 9,
+            "id": "minecraft:cobblestone",
+            "count": 36
+          },
+          {
+            "slot": 10,
+            "id": "minecraft:flint",
+            "count": 1
+          },
+          {
+            "slot": 11,
+            "id": "minecraft:gravel",
+            "count": 2
+          },
+          {
+            "slot": 12,
+            "id": "lightmanscurrency:coin_iron",
+            "count": 1
+          },
+          {
+            "slot": 13,
+            "id": "farmersdelight:cabbage_seeds",
+            "count": 1
+          },
+          {
+            "slot": 14,
+            "id": "minecraft:birch_planks",
+            "count": 2
+          },
+          {
+            "slot": 15,
+            "id": "minecraft:stick",
+            "count": 2
+          },
+          {
+            "slot": 16,
+            "id": "minecraft:crafting_table",
+            "count": 1
+          },
+          {
+            "slot": 17,
+            "id": "minecraft:furnace",
+            "count": 1
+          },
+          {
+            "slot": 18,
+            "id": "minecraft:coal",
+            "count": 6
+          },
+          {
+            "slot": 19,
+            "id": "lightmanscurrency:coin_copper",
+            "count": 2
+          }
+        ],
+        "tick": 134,
+        "ms": 1794600775569
+      },
+      "detail": {
+        "coal": 6,
+        "cobble": 36,
+        "balance": 12
+      }
+    },
+    {
+      "action": "真实清除铁矿上方石",
+      "elapsedMs": 9630,
+      "tick": 195,
+      "state": {
+        "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+        "dimension": "minecraft:overworld",
+        "x": -878.5,
+        "y": 84,
+        "z": 191.5,
+        "creative": false,
+        "online": true,
+        "level": 1,
+        "stage": 0,
+        "balance": 12,
+        "xp": 31,
+        "researchWater": false,
+        "researchMagic": false,
+        "inventory": [
+          {
+            "slot": 0,
+            "id": "tide:fishing_journal",
+            "count": 1
+          },
+          {
+            "slot": 1,
+            "id": "touhou_little_maid:smart_slab_init",
+            "count": 1
+          },
+          {
+            "slot": 2,
+            "id": "patchouli:guide_book",
+            "count": 1
+          },
+          {
+            "slot": 3,
+            "id": "supplementaries:fire_pit",
+            "count": 1
+          },
+          {
+            "slot": 4,
+            "id": "minecraft:white_bed",
+            "count": 1
+          },
+          {
+            "slot": 5,
+            "id": "ars_nouveau:worn_notebook",
+            "count": 1
+          },
+          {
+            "slot": 6,
+            "id": "minecraft:stone_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 7,
+            "id": "minecraft:wooden_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 8,
+            "id": "kubejs:server_menu",
+            "count": 1
+          },
+          {
+            "slot": 9,
+            "id": "minecraft:cobblestone",
+            "count": 37
+          },
+          {
+            "slot": 10,
+            "id": "minecraft:flint",
+            "count": 1
+          },
+          {
+            "slot": 11,
+            "id": "minecraft:gravel",
+            "count": 2
+          },
+          {
+            "slot": 12,
+            "id": "lightmanscurrency:coin_iron",
+            "count": 1
+          },
+          {
+            "slot": 13,
+            "id": "farmersdelight:cabbage_seeds",
+            "count": 1
+          },
+          {
+            "slot": 14,
+            "id": "minecraft:birch_planks",
+            "count": 2
+          },
+          {
+            "slot": 15,
+            "id": "minecraft:stick",
+            "count": 2
+          },
+          {
+            "slot": 16,
+            "id": "minecraft:crafting_table",
+            "count": 1
+          },
+          {
+            "slot": 17,
+            "id": "minecraft:furnace",
+            "count": 1
+          },
+          {
+            "slot": 18,
+            "id": "minecraft:coal",
+            "count": 6
+          },
+          {
+            "slot": 19,
+            "id": "lightmanscurrency:coin_copper",
+            "count": 2
+          }
+        ],
+        "tick": 195,
+        "ms": 1794600778587
+      },
+      "detail": null
+    },
+    {
+      "action": "自然采得煤粗铁粗铜",
+      "elapsedMs": 25530,
+      "tick": 513,
+      "state": {
+        "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+        "dimension": "minecraft:overworld",
+        "x": -878.5,
+        "y": 83,
+        "z": 192.5,
+        "creative": false,
+        "online": true,
+        "level": 1,
+        "stage": 0,
+        "balance": 12,
+        "xp": 35,
+        "researchWater": false,
+        "researchMagic": false,
+        "inventory": [
+          {
+            "slot": 0,
+            "id": "tide:fishing_journal",
+            "count": 1
+          },
+          {
+            "slot": 1,
+            "id": "touhou_little_maid:smart_slab_init",
+            "count": 1
+          },
+          {
+            "slot": 2,
+            "id": "patchouli:guide_book",
+            "count": 1
+          },
+          {
+            "slot": 3,
+            "id": "supplementaries:fire_pit",
+            "count": 1
+          },
+          {
+            "slot": 4,
+            "id": "minecraft:white_bed",
+            "count": 1
+          },
+          {
+            "slot": 5,
+            "id": "ars_nouveau:worn_notebook",
+            "count": 1
+          },
+          {
+            "slot": 6,
+            "id": "minecraft:stone_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 7,
+            "id": "minecraft:wooden_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 8,
+            "id": "kubejs:server_menu",
+            "count": 1
+          },
+          {
+            "slot": 9,
+            "id": "minecraft:cobblestone",
+            "count": 37
+          },
+          {
+            "slot": 10,
+            "id": "minecraft:flint",
+            "count": 1
+          },
+          {
+            "slot": 11,
+            "id": "minecraft:gravel",
+            "count": 2
+          },
+          {
+            "slot": 12,
+            "id": "lightmanscurrency:coin_iron",
+            "count": 1
+          },
+          {
+            "slot": 13,
+            "id": "farmersdelight:cabbage_seeds",
+            "count": 1
+          },
+          {
+            "slot": 14,
+            "id": "minecraft:birch_planks",
+            "count": 2
+          },
+          {
+            "slot": 15,
+            "id": "minecraft:stick",
+            "count": 2
+          },
+          {
+            "slot": 16,
+            "id": "minecraft:crafting_table",
+            "count": 1
+          },
+          {
+            "slot": 17,
+            "id": "minecraft:furnace",
+            "count": 1
+          },
+          {
+            "slot": 18,
+            "id": "minecraft:coal",
+            "count": 6
+          },
+          {
+            "slot": 19,
+            "id": "lightmanscurrency:coin_copper",
+            "count": 2
+          },
+          {
+            "slot": 20,
+            "id": "minecraft:raw_iron",
+            "count": 3
+          },
+          {
+            "slot": 21,
+            "id": "minecraft:raw_copper",
+            "count": 3
+          }
+        ],
+        "tick": 513,
+        "ms": 1794600794489
+      },
+      "detail": {
+        "coal": 6,
+        "rawIron": 3,
+        "rawCopper": 3
+      }
+    }
+  ],
+  "真实采矿": [
+    {
+      "block": "minecraft:iron_ore",
+      "item": "minecraft:raw_iron",
+      "x": -879,
+      "y": 84,
+      "z": 192,
+      "startTick": 199,
+      "startMs": 9831,
+      "before": 0,
+      "beforeCoins": 12,
+      "stopTick": 239,
+      "brokenTick": 240,
+      "after": 1,
+      "afterCoins": 12,
+      "endMs": 13381
+    },
+    {
+      "block": "minecraft:iron_ore",
+      "item": "minecraft:raw_iron",
+      "x": -879,
+      "y": 83,
+      "z": 192,
+      "startTick": 274,
+      "startMs": 13579,
+      "before": 1,
+      "beforeCoins": 12,
+      "stopTick": 314,
+      "brokenTick": 315,
+      "after": 2,
+      "afterCoins": 12,
+      "endMs": 17128,
+      "recovered": 17986
+    },
+    {
+      "block": "minecraft:iron_ore",
+      "item": "minecraft:raw_iron",
+      "x": -880,
+      "y": 84,
+      "z": 192,
+      "startTick": 366,
+      "startMs": 18209,
+      "before": 2,
+      "beforeCoins": 12,
+      "stopTick": 406,
+      "brokenTick": 407,
+      "after": 3,
+      "afterCoins": 12,
+      "endMs": 21732
+    },
+    {
+      "block": "minecraft:copper_ore",
+      "item": "minecraft:raw_copper",
+      "x": -878,
+      "y": 83,
+      "z": 192,
+      "startTick": 441,
+      "startMs": 21930,
+      "before": 0,
+      "beforeCoins": 12,
+      "stopTick": 481,
+      "brokenTick": 482,
+      "after": 3,
+      "afterCoins": 12,
+      "endMs": 25486
+    }
+  ],
+  "清顶": [
+    {
+      "x": -879,
+      "y": 85,
+      "z": 192,
+      "startTick": 134,
+      "startMs": 6628,
+      "before": 36,
+      "brokenTick": 175,
+      "after": 37,
+      "endMs": 9630
+    }
+  ],
+  "验证": "13/13、退出0、保活16/16，较上一轮无新增错误签名；实际粗铁3、粗铜3、煤6，余额12铜等值。",
+  "报告": "tools/reports/xh12/自然前段铁铜.json",
+  "源快照": "tools/reports/xh12/自然前段铁铜源快照.json",
+  "下一步": "同UUID原生读盘，真实放置已有熔炉投入3粗铁与1煤，原生tick产出并取出；再用余热处理3粗铜，记录实际燃料、矿料及产出。路线曾用离线辅助，未测真人节奏。"
+}

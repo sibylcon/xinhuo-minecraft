@@ -9,6 +9,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario').t
       var p=XH9Test.player, checks={}, notes={}, error='';
       var NBT=Java.loadClass('net.minecraft.nbt.CompoundTag'), Click=Java.loadClass('net.minecraft.world.inventory.ClickType');
       var Menus=Java.loadClass('cn.xinhuo.compat.ServerMenus'), Components=Java.loadClass('net.minecraft.core.component.DataComponents');
+      function identical(first, second) { var refs=new (Java.loadClass('java.util.IdentityHashMap'))();refs.put(first,true);return refs.containsKey(second); }
       function click(slot) { Menus.click(p,slot,0,Click.PICKUP); }
       function stack(slot) { return Menus.slotItem(p,slot); }
       function name(slot) { var s=stack(slot); return s.isEmpty()?'':String(s.getHoverName().getString()); }
@@ -90,7 +91,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario').t
           p.setHealth(0); p.die(server.overworld().damageSources().genericKill());
           checks['原生死亡已触发']=p.isDeadOrDying();
           p=LDTest.respawn(server,p); XH9Test.player=p; checks['玩家通过原生重生回到服务端']=p.isAlive();
-          checks['重生连接监听器已切至新实体']=Java.loadClass('java.util.Objects').equals(p.connection.player,p);
+          checks['重生连接监听器已切至新实体']=identical(p.connection.player,p);
         } else if(phase==='deathcheck') {
           var Corpse=Java.loadClass('de.maxhenkel.corpse.entities.CorpseEntity'), AABB=Java.loadClass('net.minecraft.world.phys.AABB');
           var Hand=Java.loadClass('net.minecraft.world.InteractionHand'), d=XH9Test.where;

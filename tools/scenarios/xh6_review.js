@@ -1,4 +1,4 @@
-// PHASES: setup,wait:6,prepare,wait:2,spawnchecks,travel,wait:3,walk,wait:15,combat,wait:3,structure_find,wait:6,structure_walk,wait:30,structure_open,tier_two,cross_damage,wait:2,cross_pickup,return_home,wait:3,finish
+// PHASES: setup,wait:6,prepare,wait:2,spawn_prepare,wait:2,spawnchecks,travel,wait:3,walk,wait:15,combat,wait:3,structure_find,wait:6,structure_walk,wait:30,structure_open,tier_two,cross_damage,wait:2,cross_pickup,return_home,wait:3,finish
 // Sol独立复跑，保留作者原断言并核地表准备传送确认。能力夹具：仅准备硬币和显式生成原因；不能作为自然开局或自然刷怪证据。
 var XH6Test = {p:null,conn:null,heartbeat:null,move:null,mobs:[],forced:[],oldEnabled:null,errors:[],observeSpawn:false,observedSpawn:null};
 NativeEvents.onEvent(Java.loadClass('net.neoforged.bus.api.EventPriority').LOWEST,
@@ -77,7 +77,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario').t
           };
           XH6Test.pulse=function(){if(XH6Test.heartbeat.active){XH6Test.scan();if(XH6Test.heartbeat.active)server.scheduleInTicks(20,XH6Test.pulse);}};
           server.scheduleInTicks(20,XH6Test.pulse);
-        } else if (phase === 'spawnchecks') {
+        } else if (phase === 'spawn_prepare') {
           var Type=Java.loadClass('net.minecraft.world.entity.EntityType'), Spawn=Java.loadClass('net.minecraft.world.entity.MobSpawnType');
           var Pos=Java.loadClass('net.minecraft.core.BlockPos'), Box=Java.loadClass('net.minecraft.world.phys.AABB');
           var MobClass=Java.loadClass('net.minecraft.world.entity.Mob');
@@ -90,10 +90,12 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario').t
             {name:'二区名单外僵尸被拦截',type:'ZOMBIE',id:'minecraft:zombie',x:220,z:104,allow:false},
             {name:'安全落点怪物被拦截',type:'ZOMBIE',id:'minecraft:zombie',x:-128,z:0,allow:false}
           ];
+          XH6Test.spawnRows=[];
           cases.forEach(row => {
             world.getChunk(Math.floor(row.x/16),Math.floor(row.z/16));
             XH6Test.observedSpawn=null; XH6Test.observeSpawn=true;
-            try { Type[row.type].spawn(world,new Pos(row.x,64,row.z),Spawn.NATURAL); }
+            var spawned=null;
+            try { spawned=Type[row.type].spawn(world,new Pos(row.x,64,row.z),Spawn.NATURAL);if(spawned)spawned.setNoAi(true); }
             finally { XH6Test.observeSpawn=false; }
             var seen=XH6Test.observedSpawn, present=false;
             if(seen && seen.id===row.id) {
@@ -103,10 +105,28 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario').t
               });
               XH6Test.mobs.push(seen.mob);
             }
-            checks[row.name]=!!seen&&seen.id===row.id&&seen.cancelled===!row.allow&&present===row.allow;
-            notes[row.name]={event:!!seen,id:seen&&seen.id,cancelled:seen&&seen.cancelled,present:present};
+            row.seen=seen;row.spawned=spawned;row.presentImmediately=present;XH6Test.spawnRows.push(row);
+            notes[row.name]={event:!!seen,id:seen&&seen.id,cancelled:seen&&seen.cancelled,presentImmediately:present};
           });
-          notes['出生反证范围']='原生EntityType.spawn显式NATURAL触发实际事件，检验取消标志和世界实体；不证明无干预自然刷怪。';
+          checks['出生反证已准备并等待实体索引可见']=XH6Test.spawnRows.length===7;
+        } else if (phase === 'spawnchecks') {
+          var MobClass=Java.loadClass('net.minecraft.world.entity.Mob'),Box=Java.loadClass('net.minecraft.world.phys.AABB');
+          XH6Test.spawnRows.forEach(row=>{
+            var seen=row.seen,present=false,live=null;
+            if(seen){
+              live=seen.mob;
+              world.getEntitiesOfClass(MobClass,new Box(row.x-1,63,row.z-1,row.x+2,68,row.z+2)).forEach(m=>{
+                if(String(m.uuid)===String(seen.mob.uuid))present=true;
+              });
+            }
+            checks[row.name]=!!seen&&seen.id===row.id&&seen.cancelled===!row.allow&&present===row.allow;
+            notes[row.name]={event:!!seen,id:seen&&seen.id,cancelled:seen&&seen.cancelled,present:present,
+              presentImmediately:row.presentImmediately,returned:row.spawned?String(row.spawned.uuid):null,
+              observed:seen?String(seen.mob.uuid):null,observedObjectAlive:!!live&&live.isAlive(),observedTicks:seen?Number(seen.mob.tickCount):null,
+              position:seen?[Number(seen.mob.getX()),Number(seen.mob.getY()),Number(seen.mob.getZ())]:null,
+              removed:seen?seen.mob.isRemoved():null,removal:seen?String(seen.mob.getRemovalReason()):null};
+          });
+          notes['出生反证范围']='原生EntityType.spawn显式NATURAL触发实际事件，出生后仅禁AI防观察间移动，隔原生tick查原范围/UUID和移除原因；不证明无干预自然刷怪。';
         } else if (phase === 'travel') {
           var Click=Java.loadClass('net.minecraft.world.inventory.ClickType');
           LDGui.open(p,'services'); Menus.click(p,13,0,Click.PICKUP); Menus.click(p,29,0,Click.PICKUP);

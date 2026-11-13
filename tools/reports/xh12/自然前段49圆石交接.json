@@ -1,0 +1,113 @@
+{
+  "性质": "同玩家自然采石后的保存交接，首笔收入尚未取得；本轮pack含在途XH6源码",
+  "源档": "test-server/xh12-stage5-20261114-024649",
+  "保留档": "test-server/xh12-stage6-20261114-025328",
+  "世界精确种子": "-6521183219356209939",
+  "玩家UUID": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+  "玩家名": "XH12Natural",
+  "玩家存档SHA256": "ea999f84728ac2e0ae12f4abb7878b0064c6b2b71f9176e1751f47be1c502687",
+  "level.datSHA256": "8f72c9d01e31a8630548b02570d57015de9e6f73834926c9ccb4ef81acefaca0",
+  "原档SHA256不变": true,
+  "游戏模式": 0,
+  "位置": [
+    -866.5,
+    88.0,
+    188.31
+  ],
+  "物品": [
+    {
+      "slot": 0,
+      "id": "tide:fishing_journal",
+      "count": 1
+    },
+    {
+      "slot": 1,
+      "id": "touhou_little_maid:smart_slab_init",
+      "count": 1
+    },
+    {
+      "slot": 2,
+      "id": "patchouli:guide_book",
+      "count": 1
+    },
+    {
+      "slot": 3,
+      "id": "supplementaries:fire_pit",
+      "count": 1
+    },
+    {
+      "slot": 4,
+      "id": "minecraft:white_bed",
+      "count": 1
+    },
+    {
+      "slot": 5,
+      "id": "ars_nouveau:worn_notebook",
+      "count": 1
+    },
+    {
+      "slot": 6,
+      "id": "minecraft:wooden_pickaxe",
+      "count": 1
+    },
+    {
+      "slot": 7,
+      "id": "minecraft:wooden_pickaxe",
+      "count": 1
+    },
+    {
+      "slot": 8,
+      "id": "kubejs:server_menu",
+      "count": 1
+    },
+    {
+      "slot": 9,
+      "id": "minecraft:cobblestone",
+      "count": 49
+    }
+  ],
+  "末次实测级阶余额经验": {
+    "level": 1,
+    "stage": 0,
+    "balance": 0,
+    "xp": 10,
+    "researchWater": false,
+    "researchMagic": false
+  },
+  "断点": {
+    "status": "采石搜索停止",
+    "error": "Error: 已加载区块保守搜索无可见石头",
+    "blocks": 29,
+    "cobble": 49,
+    "balance": 0
+  },
+  "已证": "以真实移动取回先前地面圆石，继续亲采29石；背包圆石19→20→49，余额0。",
+  "限制": "保守路径搜索未发现可见石头，不代表世界无矿；本次pack含在途XH6，待整包稳定后继续，不将其作为整段集成验收。",
+  "新增日志": "版本检查网络请求超时，详原始场景日志；本轮相对前轮新增一个异常签名。",
+  "后续": "等待XH6完整快照；复制本保留档至新唯一目录，按同UUID原生读盘，核seed、玩家哈希及49圆石后续采；原源档不改。",
+  "工具耐久证据": [
+    {
+      "slot": 6,
+      "id": "minecraft:wooden_pickaxe",
+      "damage": 49
+    },
+    {
+      "slot": 7,
+      "id": "minecraft:wooden_pickaxe",
+      "damage": 0
+    }
+  ],
+  "附近地形只读": {
+    "说明": "玩家相邻下方与其下一格均为天然石候选；仅NBT盘点，不证明原生射线、路径或拾取",
+    "目标": [
+      -866,
+      87,
+      188
+    ],
+    "支撑": [
+      -866,
+      86,
+      188
+    ]
+  }
+}

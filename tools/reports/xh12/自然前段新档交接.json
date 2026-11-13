@@ -1,0 +1,74 @@
+{
+  "性质": "隔离世界唯一新玩家交接；原生登出存档，未完成自然旅程",
+  "世界源": "test-server/xh12-origin-20261114-021253",
+  "保留档": "test-server/xh12-stage-20261114-021253",
+  "世界精确种子": "-6521183219356209939",
+  "玩家UUID": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+  "玩家名": "XH12Natural",
+  "玩家存档SHA256": "cca6a0c9712517efff250e053956dedbd06a1993f6118c916b3999fc6a8aa968",
+  "level.datSHA256": "933fbc01f3ea2a728b2195347fb9d21907cd2addfbb5af261f96994fbffd9ead",
+  "游戏模式": 0,
+  "位置": [
+    -851.32,
+    84.0,
+    191.5
+  ],
+  "物品": [
+    {
+      "slot": 0,
+      "id": "tide:fishing_journal",
+      "count": 1
+    },
+    {
+      "slot": 1,
+      "id": "touhou_little_maid:smart_slab_init",
+      "count": 1
+    },
+    {
+      "slot": 2,
+      "id": "patchouli:guide_book",
+      "count": 1
+    },
+    {
+      "slot": 3,
+      "id": "supplementaries:fire_pit",
+      "count": 1
+    },
+    {
+      "slot": 4,
+      "id": "minecraft:white_bed",
+      "count": 1
+    },
+    {
+      "slot": 5,
+      "id": "ars_nouveau:worn_notebook",
+      "count": 1
+    },
+    {
+      "slot": 8,
+      "id": "kubejs:server_menu",
+      "count": 1
+    }
+  ],
+  "场景中的级阶余额": {
+    "level": 1,
+    "stage": 0,
+    "balance": 0
+  },
+  "断点": "采集准备停止",
+  "失败": "Error: 木材不在玩家直接视线内",
+  "候选木材": {
+    "x": -851,
+    "y": 84,
+    "z": 191,
+    "id": "minecraft:birch_log",
+    "node": 257
+  },
+  "后续": "复制保留档到下一唯一世界；按同一UUID直接placeNewPlayer加载.dat，不先保存未加载玩家；先核文件SHA，不覆盖旧档。",
+  "视线证据": "只读区块显示低层与上方都是白桦原木；指向低层中心的射线可能先碰上层，需调整目标或角度并保留原生视线检测。",
+  "原生玩家NBT": {
+    "综合经验": 10,
+    "研究记录": "ld_research键不存在",
+    "文明阶段": 0
+  }
+}

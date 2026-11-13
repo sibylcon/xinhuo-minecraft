@@ -1,0 +1,16 @@
+{
+  "执行": "Terra/xhigh，Sol/xhigh独立",
+  "时间": "2026-11-14T06:04:30.645131+08:00",
+  "完整写入目标初始SHA256": {
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/PressAccess.java": null,
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/PressCycleAccess.java": null,
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/PressGateMixin.java": null,
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/PressBeltGateMixin.java": null,
+    "tools/scenarios/p15c_press_submit.js": null,
+    "tools/reports/p15/p15c-提交门认领.json": null,
+    "tools/reports/p15/p15c-提交门实现.json": null,
+    "tools/reports/p15/p15c-提交门自测.json": null
+  },
+  "本卡写前SHA256": "3f700cad0b791fd99dab6ca20add58d7da0da9483de1f9fbd156020315ea9248",
+  "范围": "机械提交门、周期恢复及同步Predicate接口；真实授权算法、共享构建与jar由Sol负责。"
+}

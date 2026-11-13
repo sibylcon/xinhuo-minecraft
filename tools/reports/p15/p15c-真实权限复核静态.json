@@ -1,0 +1,18 @@
+{
+  "状态": "独立静核及场景准备时的快照；后续真实两进程结果见 p15c-真实权限复核结论.json，不代表持续权限整体通过",
+  "复核": "gpt-6.1-terra/xhigh；实际费用未知；权限脚本由 Sol/xhigh 实施，离线桥本人参与实现，桥的独立静核由 Sol 负责。",
+  "输入SHA256": {
+    "pack/kubejs/server_scripts/xh_machine_access.js": "1613abc60a5d96da85e64bffe9a6f034fb755305baf215d5126239bcad18309b",
+    "pack/mods/xinhuo-region-0.1.0.jar": "b9d5e7e588be248318718e9f3c72ec0ba7c8088995b6fb9dae904c63efe344e8",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/OfflineStageData.java": "44b7261011e9e84ec194ec3efc4482fe5b28953e12a6eaf68984c4f51f448237",
+    "tools/scenarios/p15c_machine_auth_review.js": "fca9c2e3cd244ed61f6db5cbea48ee8b256c607c5f1851338e04120363bedfd5"
+  },
+  "静态结果": [
+    "在线现有真实生存玩家 stageFor 调用同一 LDLevel.stage；离线必须有同规则与玩家UUID的版本1证书，桥逐次读取实际文件，SHA一致且已保存文明stage/verified_max和highwater满足相应requiredXp才给已证下界。未知、文件变化及未就绪不应授权。",
+    "真实放置时以当时FTB party的UUID或个人UUID绑定，执行时按当前团队 getMembers 逐个检查在线/离线有效阶；队伍不存在、失效、类型不符、归属缺失或版本未知均拒绝。FTB AbstractTeamBase.getMembers 调 getPlayersByRank(MEMBER)，实际成员范围待真实队伍亲跑。",
+    "NeoForge 21.1.264-server.jar 的 PlayerList.remove 先 firePlayerLoggedOut，后调用 save，再移除玩家映射，支持退出回调捕获当前本人并延迟到离线后读取的本版静态时序；正常 runServer 先 handleServerStopping，再 stopServer，后者 saveAll/removeAll 再保存世界。两者尚须实测正常停服与下次 loaded，异常停止不可推同结论。",
+    "未知证书根和条目受 replaceable 版本护栏保护，不应覆写；每次离线提交均重读实际玩家文件和比SHA，不是假定后台缓存资格。"
+  ],
+  "独立场景": "两名不同UUID真实在线生存玩家，用实际FTBTeamsAPI创建/加入/退出队伍并用 useItemOn 实际放压机；高水位/已验证阶是隔离NBT准备并用原LDLevel.stage核算，不替换布尔predicate，不证明自然晋升。覆盖当前唯一合法成员、退出团队、全体失权、恢复、合法成员真实下线后证书、实际玩家dat改写后SHA失效、未知证书保留；用实际压机原生提交方法观察授权与拒绝，但直接调用不等于自然机械tick。首轮成功后有意保持隔离owner在线到正常停服，保留世界并以第二Java进程启动同场景，玩家登录前核loaded签出的离线有效阶；该过程尚未执行。",
+  "尚缺": ["等待测试机亲跑及当前jar/源哈希复核。", "正常stop→新Java启动loaded签发须另做两进程；真实持续加工三模式由机理场景另证，不能由直接调用替代。", "旧设备绑定、移动复制、跨文件异常断电、一致性恢复、性能、真实客户端/多人长期使用未通过。"]
+}

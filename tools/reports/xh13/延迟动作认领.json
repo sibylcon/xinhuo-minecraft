@@ -1,0 +1,16 @@
+{
+  "任务": "XH13 技能反馈与本人水轮延迟动作跨退出",
+  "执行": "gpt-6.1-terra/xhigh；Sol/xhigh 独立复核；实际费用未知",
+  "认领源SHA256": {
+    "pack/kubejs/server_scripts/25_skill_feedback.js": "c8fa62591123334a97aff44a8ebf5e7388763e92baed64634b2b277ab303f7bc",
+    "pack/kubejs/server_scripts/xh_research.js": "ece1955b6bcfcf1801fbc553010f34683d4b35b97732603329a09e5d69217d6b"
+  },
+  "静态完整点": {
+    "25_skill_feedback.js": "651a8dae0828dbc23b16c2a14543dcfaf7d1d1d440a54fa6ea085f2a891ee87a",
+    "xh_research.js": "a42408d35f9d4338b6e580e5130a20f20dc728f8438714542992ba59767072c4",
+    "tools/scenarios/xh13_deferred.js": "824e0ae6fcb159b8b9cc6a66583a8e5515173bb3e8c145830124c2061aa363af",
+    "检查": "全 pack JS node --check、706 个 JSON 解析和定向场景语法检查通过。"
+  },
+  "待测": "真实 START 收麦恰跨级后同 tick 重登，检查同步接口、旧对象/存档与已发档去重；真实放置和右键水轮后离线，验证本人设备后保存收据，再同 UUID 重登入服补录并去重。临界经验、其他研究标志和水源为夹具；不证明自然晋升、崩溃恢复或长期行为。",
+  "状态": "两轮原始证据均保留。首轮远区块 watchdog 零断言；二轮真实采集跨级、立即重登、唯一补款、旧对象/磁盘不变与同步接口通过，水轮收据与离线补领3项失败且时刻分量不足，详延迟动作首轮/二轮.json。按两轮夹具止线交 Sol；25/26 引用采用 IdentityHashMap，server.persistentData 与玩家档案的异常断电原子性未验证。"
+}

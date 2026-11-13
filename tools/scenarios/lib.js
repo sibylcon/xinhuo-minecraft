@@ -8,13 +8,18 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
     var server = ctx.source.server, world = server.overworld(), checks = {}, notes = {}, error = '';
     var phase = String(ctx.getArgument('phase', Java.loadClass('java.lang.String')));
     var Objects = Java.loadClass('java.util.Objects');
+    function identical(first, second) {
+      var references = new (Java.loadClass('java.util.IdentityHashMap'))();
+      references.put(first, true);
+      return references.containsKey(second);
+    }
     var FakePlayer = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayer');
     var connections = server.getConnection().getConnections(), optedConnection = null;
     checks['场景执行完成'] = false;
     try {
       if (phase === 'tickcheck') {
         var current = LDLibState.current, previous = LDLibState.previous;
-        checks['重生监听器指向新实体'] = Objects.equals(current.connection.player, current);
+        checks['重生监听器指向新实体'] = identical(current.connection.player, current);
         checks['重生新实体由服务器连接继续tick'] = Number(current.tickCount) > LDLibState.currentTick;
         checks['重生旧实体不再被连接推进'] = Number(previous.tickCount) === LDLibState.previousTick;
         notes['重生tick'] = {oldBefore: LDLibState.previousTick, oldNow: Number(previous.tickCount),
@@ -51,7 +56,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       b2.setHealth(0);
       b2.die(world.damageSources().genericKill());
       var b3 = LDTest.respawn(server, b2);
-      checks['显式连接重生仍指向新玩家且只注册一次'] = Objects.equals(b3.connection.player, b3) &&
+      checks['显式连接重生仍指向新玩家且只注册一次'] = identical(b3.connection.player, b3) &&
         connections.contains(optedConnection) && Collections.frequency(connections, optedConnection) === 1;
       LDLibState = {current: b3, previous: b2, currentTick: Number(b3.tickCount), previousTick: Number(b2.tickCount), connection: optedConnection};
       }

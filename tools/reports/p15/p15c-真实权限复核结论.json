@@ -1,0 +1,30 @@
+{
+  "状态": "真实权限接线局部独立复核通过；P15c整体持续生产未通过，仍待三模式与故障完整验收",
+  "复核": "gpt-6.1-terra/xhigh；Sol/xhigh实施真实权限脚本；实际费用未知。离线桥由本人编写，桥源码的异模型静核另由Sol负责，本报告亲跑真实整合链。",
+  "固定快照": {
+    "pack/kubejs/server_scripts/xh_machine_access.js": "1613abc60a5d96da85e64bffe9a6f034fb755305baf215d5126239bcad18309b",
+    "pack/mods/xinhuo-region-0.1.0.jar": "b9d5e7e588be248318718e9f3c72ec0ba7c8088995b6fb9dae904c63efe344e8",
+    "tools/scenarios/p15c_machine_auth_review.js": "fca9c2e3cd244ed61f6db5cbea48ee8b256c607c5f1851338e04120363bedfd5"
+  },
+  "首轮": {
+    "命令": "LD_TEST_HOST=ld-test tools/scripts/remote.sh scenario p15c_machine_auth_review --keep-world p15c-auth-review-20261114-0700",
+    "报告": "tools/reports/scenario/p15c_machine_auth_review-1114-0646.json",
+    "报告SHA256": "3d29fa1aec796b8493ad5eef434f6af51c46ef5e20de750e8335382b36fa9b3b",
+    "结果": "退出0，累计57次阶段断言通过；最终去重21/21。两名不同UUID生存玩家使用真实FTBTeamsAPI创建、加入、退出队伍，真实useItemOn放置压机并确认队伍ID与放置者绑定。在线唯一合法成员可维持，同队全体低阶或唯一合格成员退出队伍后拒绝；重新加入恢复。",
+    "离线与反例": "该合格成员实际正常下线并由真实dat签发 OFFLINE_VERIFIED/1，仍可为队伍授权；真实隔离playerdata加标记后SHA从 ecfa1736064a6cabea88cca53cdd591f03f8554d6c26d96232b0e5eced86d511 变为 eaac3af1e216f7e8e51634d8f1fa29e955c1816b99644373583dd4a9aba33cdd，状态 FILE_CHANGED 且压机拒绝、铁锭不变。未知版本证书经invalidate后原样保留并拒绝。合法/拒绝压机结果是对实际原生tryProcessInWorld直接调用，不等于自然tick持续加工。"
+  },
+  "第二Java进程": {
+    "前提": "首轮末同一隔离世界的owner保持真实在线，scenario.py正常停服并保存到独立副本 test-server/p15c-auth-review-20261114-0700；原世界未覆盖。",
+    "命令": "LD_TEST_HOST=ld-test tools/scripts/remote.sh scenario p15c_machine_auth_review --world p15c-auth-review-20261114-0700",
+    "报告": "tools/reports/scenario/p15c_machine_auth_review-1114-0648.json",
+    "报告SHA256": "5c636230a9f7bd2c7942dd43026d7cce524f145c11f254b1b6f6596d7f82b368",
+    "结果": "退出0，阶段累计6次通过，去重2/2。在任何测试玩家登录前，新Java启动的 loaded 已签发该UUID OFFLINE_VERIFIED/1；跨tick保持。只证明正常停止后的这一路，不证明异常断电或跨文件原子性。"
+  },
+  "证据界限": [
+    "玩家阶位、高水位及物料使用隔离NBT/物品夹具；stageFor调用未替换的LDLevel.stage及真实磁盘桥，但不证明自然研究、试炼、支付或真实玩家自然晋升。",
+    "自然机械tick下世界、盆、皮带三路径与临界失权/恢复/物料守恒须由各自机械场景完成；本报告不替代它们。",
+    "旧设备迁移、设备移动复制、非法或失效组队数据、持久撤权的断电原子性、跨模组权限、性能、客户端与多人长期体验尚未全部验证。"
+  ],
+  "日志与性能": "首轮相对 xh13_logout_review-1114-0608 错误签名集合新增0；第二轮相对首轮新增HTTP connect/read timeout签名，保留原样。首轮TPS18.631、第二轮20.0；单次隔离场景不代表持续生产性能通过。",
+  "机器": "两次报告回拉后 ld-test 已确认无锁空闲；已告知Sol及其他执行者。"
+}

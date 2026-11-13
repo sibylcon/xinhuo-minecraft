@@ -1,7 +1,7 @@
 {
-  "时间": "2026-11-14T06:02:31.028367",
+  "时间": "2026-11-14T07:54:28.247574",
   "命令": "cd pack && ../tools/packwiz/pw refresh",
-  "索引文件数": 893,
+  "索引文件数": 894,
   "逐文件哈希问题": [],
   "pack索引哈希一致": true,
   "兼容源码进入分发索引": false,
@@ -10,7 +10,8 @@
   "版本": "1.0.22",
   "边界": "仅内部索引刷新，沿用版本元信息，未构建/发布或更新正式服。",
   "SHA256": {
-    "pack/index.toml": "01684fa17e4c0216f020755103b1cd8a82d6f1bfa8db9c188d17de5523bd9b97",
-    "pack/pack.toml": "b014c48493b14044e7c383ae1a3977d708e0cf665ac6decc023dba87d7101d70"
-  }
+    "pack/index.toml": "50c6c320216173c8a80be45f6fc860bb73e117a6e91e1697c5846fde0df30936",
+    "pack/pack.toml": "ca3b0db0e5b41dd86d4906001c6d07e3c7c099e441679b53aa59c6fab8cdb29b"
+  },
+  "JarSHA256": "b9d5e7e588be248318718e9f3c72ec0ba7c8088995b6fb9dae904c63efe344e8"
 }

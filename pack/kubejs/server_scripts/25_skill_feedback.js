@@ -4,11 +4,12 @@
 var LDSkillFeedback = (() => {
   var Skills = Java.loadClass('net.puffish.skillsmod.api.SkillsAPI');
   var RL = Java.loadClass('net.minecraft.resources.ResourceLocation');
-  var Objects = Java.loadClass('java.util.Objects');
+  var IdentityMap = Java.loadClass('java.util.IdentityHashMap');
   var CATS = LDSkills.CATS;
   var NAMES = {}; CATS.forEach(id => { NAMES[id] = LDSkills.cfg.cats[id].name; });
   var BAR = 10;
   var seen = {}, last = {}, pending = {};
+  function samePlayer(a, b) { if (!a || !b) return false; var refs = new IdentityMap(); refs.put(a, true); return refs.containsKey(b); }
 
   function cat(id) {
     var opt = Skills.getCategory(RL.parse('liandong:' + id));
@@ -65,19 +66,19 @@ var LDSkillFeedback = (() => {
   function later(p) {
     if (!p || !p.isPlayer()) return;
     var key = String(p.uuid), server = p.server, id = p.getGameProfile().getId();
-    if (pending[key] && Objects.equals(pending[key].player, p)) return;
+    if (pending[key] && samePlayer(pending[key].player, p)) return;
     var task = {player: p}; pending[key] = task;
     server.scheduleInTicks(1, () => {
       if (pending[key] !== task) return;
       delete pending[key];
       var current = server.getPlayerList().getPlayer(id);
-      if (current && Objects.equals(current, task.player)) check(current);
+      if (current && samePlayer(current, task.player)) check(current);
     });
   }
   function forget(p) {
     var key = String(p.uuid), current = p.server.getPlayerList().getPlayer(p.getGameProfile().getId());
-    if (current && !Objects.equals(current, p)) return;
-    if (pending[key] && Objects.equals(pending[key].player, p)) delete pending[key];
+    if (current && !samePlayer(current, p)) return;
+    if (pending[key] && samePlayer(pending[key].player, p)) delete pending[key];
     delete seen[key]; delete last[key];
   }
   return {check: check, later: later, lastLine: p => last[String(p.uuid)] || '', forget: forget};

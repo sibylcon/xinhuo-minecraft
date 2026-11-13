@@ -1,4 +1,4 @@
-// PHASES: setup,wait:3,cut,wait:2,after,wait:2,respawn,wait:2,boss,wait:2,finish
+// PHASES: setup,wait:3,cut,wait:2,after,wait:2,respawn,wait:2,boss_prepare,wait:2,boss,wait:2,finish
 // Sol异模型独立复跑，保留原断言并补重生分量明细；共享夹具按原生监听器切换引用。
 // 真实服务端生存玩家 START 收割成熟作物 / 攻击首领；接近门槛的历史数值、作物与首领为夹具。
 var XH13Logout={checks:{},notes:{},forced:false,trace:[]};
@@ -12,6 +12,11 @@ ServerEvents.commandRegistry(e=>e.register(e.commands.literal('ld-scenario').the
     var Dir=Java.loadClass('net.minecraft.core.Direction'), Objects=Java.loadClass('java.util.Objects');
     var IO=Java.loadClass('net.minecraft.nbt.NbtIo'), Acc=Java.loadClass('net.minecraft.nbt.NbtAccounter');
     var Resource=Java.loadClass('net.minecraft.world.level.storage.LevelResource');
+    function identical(first, second) {
+      var references = new (Java.loadClass('java.util.IdentityHashMap'))();
+      references.put(first, true);
+      return references.containsKey(second);
+    }
     function balance(who){return Number(LDShop.balance(LDShop.snapshot(who)));}
     function xp(who){return Number(LDSkills.experience('farming').getTotal(who));}
     function claimed(who){return Number(who.persistentData.getCompound('liandong_col_claimed').getInt('wheat'));}
@@ -53,7 +58,7 @@ ServerEvents.commandRegistry(e=>e.register(e.commands.literal('ld-scenario').the
         checks['成熟麦真实采集即时增加3农耕经验']=harvestedXp===origXp+3;
         var old=p;p=LDTest.relogin(server,old);s.player=p;s.oldLogout=old;
         s.logoutOldNbt=personal(old);s.logoutOldMoney=balance(old);s.logoutDisk=disk(old);s.logoutMoney=balance(p);s.logoutXp=xp(p);
-        checks['真实收割同tick退出并重登入服']=Number(server.tickCount)===tick&&server.getPlayerList().getPlayers().contains(p)&&!Objects.equals(old,p)&&harvested(p)===50;
+        checks['真实收割同tick退出并重登入服']=Number(server.tickCount)===tick&&server.getPlayerList().getPlayers().contains(p)&&!identical(old,p)&&harvested(p)===50;
         checks['重登后领取仍在等待tick']=claimed(p)===0&&s.logoutMoney===harvestedMoney&&s.logoutXp===harvestedXp;
         notes['首档动作前后']={moneyBefore:origMoney,moneyAfterHarvest:harvestedMoney,moneyAfterRelog:s.logoutMoney,xpBefore:origXp,xpAfterHarvest:harvestedXp,xpAfterRelog:s.logoutXp,claimedAfterRelog:claimed(p)};
         notes['首档夹具']='预设成熟作物计数49、随后真实 START 收割；未模拟49次自然收成。';
@@ -71,25 +76,34 @@ ServerEvents.commandRegistry(e=>e.register(e.commands.literal('ld-scenario').the
         p=LDTest.respawn(server,old2);s.player=p;p.setGameMode(GT.SURVIVAL);p.setPos(s.pos.x+0.5,s.pos.y,s.pos.z+2.5);
         s.oldRespawn=old2;s.respawnOldNbt=personal(old2);s.respawnOldMoney=balance(old2);
         s.respawnMoney=balance(p);s.respawnXp=xp(p);
+        s.respawnDataShared=identical(p.persistentData,old2.persistentData);
+        s.respawnTrace=[];s.originalRespawnRefresh=LDLevel.refresh;
+        LDLevel.refresh=function(who){s.respawnTrace.push({old:identical(who,s.oldRespawn),current:identical(who,s.player),tick:Number(server.tickCount)});return s.originalRespawnRefresh(who);};
         s.respawnTick=Number(p.tickCount);s.oldRespawnTick=Number(old2.tickCount);
-        notes['重生分量']={before:s.beforeRespawn,after:{tick:Number(server.tickCount),playerTick:Number(p.tickCount),sameObject:Objects.equals(old2,p),online:server.getPlayerList().getPlayers().contains(p),listenerCurrent:Objects.equals(p.connection.player,p),harvested:harvested(p),claimed:claimed(p),data:personal(p),dim:String(p.serverLevel().dimension)}};
-        checks['收割同tick真实重生替换玩家']=Number(server.tickCount)===tick2&&!Objects.equals(old2,p)&&server.getPlayerList().getPlayers().contains(p)&&harvested(p)===250;
+        notes['重生分量']={before:s.beforeRespawn,after:{tick:Number(server.tickCount),playerTick:Number(p.tickCount),sameObject:identical(old2,p),online:server.getPlayerList().getPlayers().contains(p),listenerCurrent:identical(p.connection.player,p),harvested:harvested(p),claimed:claimed(p),data:personal(p),dim:String(p.serverLevel().dimension)}};
+        checks['收割同tick真实重生替换玩家']=Number(server.tickCount)===tick2&&!identical(old2,p)&&server.getPlayerList().getPlayers().contains(p)&&harvested(p)===250;
         notes['第二档夹具']='预设累计249后真实 START 收割；死亡由测试伤害准备，不模拟正常战斗致死。';
-      }else if(phase==='boss'){
-        checks['重生连接推进新玩家且旧玩家不再tick']=Objects.equals(p.connection.player,p)&&Number(p.tickCount)>s.respawnTick&&Number(s.oldRespawn.tickCount)===s.oldRespawnTick;
+      }else if(phase==='boss_prepare'){
+        checks['重生连接推进新玩家且旧玩家不再tick']=identical(p.connection.player,p)&&Number(p.tickCount)>s.respawnTick&&Number(s.oldRespawn.tickCount)===s.oldRespawnTick;
         notes['重生等待后']={tick:Number(server.tickCount),playerTick:Number(p.tickCount),oldPlayerTick:Number(s.oldRespawn.tickCount),harvested:harvested(p),claimed:claimed(p),money:balance(p),xp:xp(p),dim:String(p.serverLevel().dimension)};
         checks['重生后当前玩家补领二档']=claimed(p)===2&&balance(p)===s.respawnMoney+15&&xp(p)===s.respawnXp+30;
-        checks['重生旧对象未被延迟回调修改']=personal(s.oldRespawn)===s.respawnOldNbt&&balance(s.oldRespawn)===s.respawnOldMoney;
+        checks['重生回调仅用新实体且旧背包不发钱']=s.respawnTrace.some(v=>v.current)&&!s.respawnTrace.some(v=>v.old)&&balance(s.oldRespawn)===s.respawnOldMoney;
+        notes['重生共享NBT与真实目标']={sharedRawData:s.respawnDataShared,trace:s.respawnTrace,oldMoneyBefore:s.respawnOldMoney,oldMoneyAfter:balance(s.oldRespawn),oldDataBefore:s.respawnOldNbt,oldDataAfter:personal(s.oldRespawn)};
+        LDLevel.refresh=s.originalRespawnRefresh;
         s.afterRespawnMoney=balance(p);s.afterRespawnXp=xp(p);LDCollections.later(p);LDCollections.later(p);
+        p['teleportTo(net.minecraft.server.level.ServerLevel,double,double,double,float,float)'](world,s.pos.x+0.5,s.pos.y,s.pos.z+2.5,0,0);
+        if(p.isChangingDimension())p.hasChangedDimension();
+      }else if(phase==='boss'){
+        checks['首领攻击在同一主世界且近距']=String(p.serverLevel().dimension)==='minecraft:overworld'&&Math.abs(Number(p.getX())-(s.pos.x+0.5))<0.2&&Math.abs(Number(p.getY())-s.pos.y)<0.2&&Math.abs(Number(p.getZ())-(s.pos.z+2.5))<0.2;
         var b=world.createEntity('minecraft:elder_guardian');b.setPos(s.pos.x+1.5,s.pos.y,s.pos.z+1.5);b.setNoAi(true);b.setSilent(true);world.addFreshEntity(b);b.setHealth(1);s.boss=b;
         p.setItemInHand(Hand.MAIN_HAND,Item.of('minecraft:stone_sword'));
         var oldBoss=p; s.bossOld=oldBoss;s.originalRefresh=LDLevel.refresh;
-        LDLevel.refresh=function(who){s.trace.push({old:Objects.equals(who,oldBoss),current:Objects.equals(who,s.player),tick:Number(server.tickCount)});return s.originalRefresh(who);};
+        LDLevel.refresh=function(who){s.trace.push({old:identical(who,oldBoss),current:identical(who,s.player),tick:Number(server.tickCount)});return s.originalRefresh(who);};
         var before=Number(LDLevel.xp(p)),tick3=Number(server.tickCount);p.attack(b);
         checks['生存玩家真实攻击击败首领']=b.isDeadOrDying();
         p=LDTest.relogin(server,oldBoss);s.player=p;s.bossOldNbt=personal(oldBoss);s.bossDisk=disk(oldBoss);
         s.bossTraceStart=s.trace.length;s.bossBefore=before;
-        checks['击杀同tick退出重登入服']=Number(server.tickCount)===tick3&&!Objects.equals(p,oldBoss)&&server.getPlayerList().getPlayers().contains(p);
+        checks['击杀同tick退出重登入服']=Number(server.tickCount)===tick3&&!identical(p,oldBoss)&&server.getPlayerList().getPlayers().contains(p);
         notes['首领夹具']='远古守卫者由隔离世界生成并设为1生命，击杀使用实际生存玩家攻击。';
       }else if(phase==='finish'){
         var Reg=Java.loadClass('net.minecraft.core.registries.BuiltInRegistries'),RL=Java.loadClass('net.minecraft.resources.ResourceLocation');
@@ -102,6 +116,7 @@ ServerEvents.commandRegistry(e=>e.register(e.commands.literal('ld-scenario').the
     }catch(err){error=String(err);notes[phase+'异常']={message:error,stack:String(err.stack)};}
     if(phase==='finish'||error){
       if(s.originalRefresh)LDLevel.refresh=s.originalRefresh;
+      else if(s.originalRespawnRefresh)LDLevel.refresh=s.originalRespawnRefresh;
       var cleanup=[];
       try{if(s.boss&&!s.boss.isRemoved())s.boss.discard();}catch(err){cleanup.push('首领:'+String(err));}
       try{var result=LDTest.cleanup(server);if(result.length)cleanup.push('玩家:'+String(result));}catch(err){cleanup.push('玩家:'+String(err));}

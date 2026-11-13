@@ -1,0 +1,954 @@
+{
+  "性质": "只读存档方块状态，未实时测量流速；water level非速度",
+  "world": "test-server/xh12-stage32-20261114-120000",
+  "region_sha256": "567bd5f2c823e19d19c74c55c31b82ae913039f9ee030ca545e1cc6b8cf2f8ba",
+  "wheel": [
+    -850,
+    64,
+    212
+  ],
+  "water_source": [
+    -850,
+    65,
+    211
+  ],
+  "范围": "x=-852..-848,y=63..66,z=210..214",
+  "blocks": [
+    {
+      "pos": [
+        -852,
+        63,
+        210
+      ],
+      "id": "minecraft:stone",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -851,
+        63,
+        210
+      ],
+      "id": "minecraft:stone",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -850,
+        63,
+        210
+      ],
+      "id": "minecraft:dirt",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -849,
+        63,
+        210
+      ],
+      "id": "minecraft:grass_block",
+      "properties": {
+        "snowy": "false"
+      }
+    },
+    {
+      "pos": [
+        -848,
+        63,
+        210
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -852,
+        63,
+        211
+      ],
+      "id": "minecraft:stone",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -851,
+        63,
+        211
+      ],
+      "id": "minecraft:dirt",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -850,
+        63,
+        211
+      ],
+      "id": "minecraft:dirt",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -849,
+        63,
+        211
+      ],
+      "id": "minecraft:water",
+      "properties": {
+        "level": "8"
+      }
+    },
+    {
+      "pos": [
+        -848,
+        63,
+        211
+      ],
+      "id": "minecraft:water",
+      "properties": {
+        "level": "1"
+      }
+    },
+    {
+      "pos": [
+        -852,
+        63,
+        212
+      ],
+      "id": "minecraft:dirt",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -851,
+        63,
+        212
+      ],
+      "id": "minecraft:dirt",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -850,
+        63,
+        212
+      ],
+      "id": "minecraft:grass_block",
+      "properties": {
+        "snowy": "false"
+      }
+    },
+    {
+      "pos": [
+        -849,
+        63,
+        212
+      ],
+      "id": "minecraft:water",
+      "properties": {
+        "level": "1"
+      }
+    },
+    {
+      "pos": [
+        -848,
+        63,
+        212
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -852,
+        63,
+        213
+      ],
+      "id": "minecraft:stone",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -851,
+        63,
+        213
+      ],
+      "id": "minecraft:dirt",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -850,
+        63,
+        213
+      ],
+      "id": "minecraft:short_grass",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -849,
+        63,
+        213
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -848,
+        63,
+        213
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -852,
+        63,
+        214
+      ],
+      "id": "minecraft:dirt",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -851,
+        63,
+        214
+      ],
+      "id": "minecraft:grass_block",
+      "properties": {
+        "snowy": "false"
+      }
+    },
+    {
+      "pos": [
+        -850,
+        63,
+        214
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -849,
+        63,
+        214
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -848,
+        63,
+        214
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -852,
+        64,
+        210
+      ],
+      "id": "minecraft:stone",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -851,
+        64,
+        210
+      ],
+      "id": "minecraft:dirt",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -850,
+        64,
+        210
+      ],
+      "id": "minecraft:dirt",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -849,
+        64,
+        210
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -848,
+        64,
+        210
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -852,
+        64,
+        211
+      ],
+      "id": "minecraft:stone",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -851,
+        64,
+        211
+      ],
+      "id": "minecraft:dirt",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -850,
+        64,
+        211
+      ],
+      "id": "minecraft:grass_block",
+      "properties": {
+        "snowy": "false"
+      }
+    },
+    {
+      "pos": [
+        -849,
+        64,
+        211
+      ],
+      "id": "minecraft:water",
+      "properties": {
+        "level": "8"
+      }
+    },
+    {
+      "pos": [
+        -848,
+        64,
+        211
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -852,
+        64,
+        212
+      ],
+      "id": "minecraft:dirt",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -851,
+        64,
+        212
+      ],
+      "id": "minecraft:grass_block",
+      "properties": {
+        "snowy": "false"
+      }
+    },
+    {
+      "pos": [
+        -850,
+        64,
+        212
+      ],
+      "id": "create:water_wheel",
+      "properties": {
+        "facing": "east"
+      }
+    },
+    {
+      "pos": [
+        -849,
+        64,
+        212
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -848,
+        64,
+        212
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -852,
+        64,
+        213
+      ],
+      "id": "minecraft:dirt",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -851,
+        64,
+        213
+      ],
+      "id": "minecraft:grass_block",
+      "properties": {
+        "snowy": "false"
+      }
+    },
+    {
+      "pos": [
+        -850,
+        64,
+        213
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -849,
+        64,
+        213
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -848,
+        64,
+        213
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -852,
+        64,
+        214
+      ],
+      "id": "minecraft:dirt",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -851,
+        64,
+        214
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -850,
+        64,
+        214
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -849,
+        64,
+        214
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -848,
+        64,
+        214
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -852,
+        65,
+        210
+      ],
+      "id": "minecraft:stone",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -851,
+        65,
+        210
+      ],
+      "id": "minecraft:dirt",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -850,
+        65,
+        210
+      ],
+      "id": "minecraft:dirt",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -849,
+        65,
+        210
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -848,
+        65,
+        210
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -852,
+        65,
+        211
+      ],
+      "id": "minecraft:dirt",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -851,
+        65,
+        211
+      ],
+      "id": "minecraft:dirt",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -850,
+        65,
+        211
+      ],
+      "id": "minecraft:water",
+      "properties": {
+        "level": "0"
+      }
+    },
+    {
+      "pos": [
+        -849,
+        65,
+        211
+      ],
+      "id": "minecraft:water",
+      "properties": {
+        "level": "1"
+      }
+    },
+    {
+      "pos": [
+        -848,
+        65,
+        211
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -852,
+        65,
+        212
+      ],
+      "id": "minecraft:dirt",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -851,
+        65,
+        212
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -850,
+        65,
+        212
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -849,
+        65,
+        212
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -848,
+        65,
+        212
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -852,
+        65,
+        213
+      ],
+      "id": "minecraft:dirt",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -851,
+        65,
+        213
+      ],
+      "id": "minecraft:pink_tulip",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -850,
+        65,
+        213
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -849,
+        65,
+        213
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -848,
+        65,
+        213
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -852,
+        65,
+        214
+      ],
+      "id": "minecraft:grass_block",
+      "properties": {
+        "snowy": "false"
+      }
+    },
+    {
+      "pos": [
+        -851,
+        65,
+        214
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -850,
+        65,
+        214
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -849,
+        65,
+        214
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -848,
+        65,
+        214
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -852,
+        66,
+        210
+      ],
+      "id": "minecraft:dirt",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -851,
+        66,
+        210
+      ],
+      "id": "minecraft:dirt",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -850,
+        66,
+        210
+      ],
+      "id": "minecraft:grass_block",
+      "properties": {
+        "snowy": "false"
+      }
+    },
+    {
+      "pos": [
+        -849,
+        66,
+        210
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -848,
+        66,
+        210
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -852,
+        66,
+        211
+      ],
+      "id": "minecraft:dirt",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -851,
+        66,
+        211
+      ],
+      "id": "minecraft:grass_block",
+      "properties": {
+        "snowy": "false"
+      }
+    },
+    {
+      "pos": [
+        -850,
+        66,
+        211
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -849,
+        66,
+        211
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -848,
+        66,
+        211
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -852,
+        66,
+        212
+      ],
+      "id": "minecraft:grass_block",
+      "properties": {
+        "snowy": "false"
+      }
+    },
+    {
+      "pos": [
+        -851,
+        66,
+        212
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -850,
+        66,
+        212
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -849,
+        66,
+        212
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -848,
+        66,
+        212
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -852,
+        66,
+        213
+      ],
+      "id": "minecraft:grass_block",
+      "properties": {
+        "snowy": "false"
+      }
+    },
+    {
+      "pos": [
+        -851,
+        66,
+        213
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -850,
+        66,
+        213
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -849,
+        66,
+        213
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -848,
+        66,
+        213
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -852,
+        66,
+        214
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -851,
+        66,
+        214
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -850,
+        66,
+        214
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -849,
+        66,
+        214
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    },
+    {
+      "pos": [
+        -848,
+        66,
+        214
+      ],
+      "id": "minecraft:air",
+      "properties": {}
+    }
+  ]
+}

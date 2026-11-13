@@ -1,0 +1,47 @@
+{
+  "任务": "XH13 退出回调独立尾项只读诊断",
+  "实际模型": "Terra/xhigh，Sol派工指定",
+  "动态执行": "本次未起服；只读已有第三轮场景报告、完整日志、生产源及配置",
+  "结论": "二档重复检查比较跨越真实首领击杀、登出与重登，夹杂其他事件，无法直接隔离重复收藏发放；本轮缺少失败合取的最终各分量，不足以确认首领收益造成失败，也不足以排除真实重复发放。保留失败，需定向补证。",
+  "证据": {
+    "报告": {
+      "路径": "tools/reports/scenario/xh13_logout_review-1114-0651.json",
+      "sha256": "33f380fad9f04354b0f61f8bc21f92caba5f1d9955d5d0c7247111fdd2c4b1c1",
+      "去重": "finish.checks 共23项：22真1假；所有阶段累计89真1假系反复快照，不是89项独立通过。",
+      "已知前值": {
+        "claimed": 2,
+        "money": 15,
+        "farming_xp": 46
+      },
+      "失败合取": "claimed(p)===2 && balance(p)===s.afterRespawnMoney && xp(p)===s.afterRespawnXp",
+      "缺失": "失败时claimed、balance、farming_xp各自最终值未记录。"
+    },
+    "日志": {
+      "路径": "tools/reports/scenario/xh13_logout_review-1114-0651.log",
+      "sha256": "51f6a2c93174f2b7962b7257613ef77f7e6e9bdbd1842fb48212396436c8894",
+      "观测": [
+        "第1200行隔离未登记玩家 LDXH13Sync colpay 5，与当前玩家分开",
+        "第1228行 test-mock-player colpay 5",
+        "第1245行 test-mock-player colpay 15",
+        "第1257-1258行首领攻击后的 Monster Hunter 进度及重登",
+        "全文无 skillpay 行及首领后 colpay 行；缺少日志不能独立证明余额/经验最终值及所有奖励路径。"
+      ]
+    },
+    "场景": {
+      "路径": "tools/scenarios/xh13_logout_review.js",
+      "sha256": "0f61e2e5e6f39af306d4a651de47e7aac48e2970517ee1b81eea6d01ef62772b",
+      "时序": "第93行取二档领取后的余额/农耕XP并两次later，PHASES在boss_prepare和boss之间等待2秒；boss第101-104行实际攻击及同tick重登；finish第113行才比较原基线，期间有独立行为。"
+    },
+    "配置与源": [
+      "liandong_collections.json wheat档位50/250；二档15铜+30 farming XP；26_collections.js 先发币、发对应技能经验、记claimed并refresh。",
+      "liandong_level.json elder_guardian对应成长经验80、方向combat；27_level.js成长奖励按已领等级发物品；不能将成长80推断为农耕经验或铜币。",
+      "liandong_skills.json coins_per_level=2；24_skills.js payPending实际发币后记录skillpay，但本轮日志无此行，不能据此捏造该收益。"
+    ]
+  },
+  "最小定向复核": [
+    "在场景boss阶段开头，原本两次later及其后的等待完成后、任何首领创建/攻击/重登之前，分项记录并断言 claimed=2、money=原s.afterRespawnMoney、farming XP=原s.afterRespawnXp；保留同一合取而不放宽。",
+    "其后原首领近距真攻击、真实重登、当前对象刷新、原对象与磁盘反证和成长至少80保持；若另需击杀后的收藏去重，须等待首领相关收益稳定、另取击杀后的三分量基线，重复later并跨tick单独比对，且保留首次去重检查。",
+    "任何分量变化逐项记录时点、对象、金额、经验、已领标记和日志，不从单条布尔合取猜原因。"
+  ],
+  "边界": "本报告为对既有动态记录的静态归因，尚未亲跑更正后的尾项；真实自然旅程、真人网络及断电不在此次范围。成本未知。"
+}

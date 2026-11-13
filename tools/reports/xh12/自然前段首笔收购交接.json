@@ -1,0 +1,810 @@
+{
+  "性质": "同一生存新档分段自然采集、制作与首次收入的断点；XH12 整段未验收",
+  "来源": "test-server/xh12-stage6-20261114-025328",
+  "保留档": "test-server/xh12-stage7-20261114-032200",
+  "玩家UUID": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+  "世界精确种子": "Long(-6521183219356209939)",
+  "玩家存档SHA256": "900d7d37fc1414184620a3f2d925bd88e9868549729b9b92e2cc4dbe74dc04f9",
+  "level.datSHA256": "33020d3abad7a02b74c2f3f003b5720b894f6ad6c6b06d26dc7605c08a8f801b",
+  "原玩家SHA256未变": true,
+  "原levelSHA256未变": true,
+  "最终玩家状态": {
+    "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+    "dimension": "minecraft:overworld",
+    "x": -865.4899999999999,
+    "y": 85,
+    "z": 188.69,
+    "creative": false,
+    "online": true,
+    "level": 1,
+    "stage": 0,
+    "balance": 3,
+    "xp": 13,
+    "researchWater": false,
+    "researchMagic": false,
+    "inventory": [
+      {
+        "slot": 0,
+        "id": "tide:fishing_journal",
+        "count": 1
+      },
+      {
+        "slot": 1,
+        "id": "touhou_little_maid:smart_slab_init",
+        "count": 1
+      },
+      {
+        "slot": 2,
+        "id": "patchouli:guide_book",
+        "count": 1
+      },
+      {
+        "slot": 3,
+        "id": "supplementaries:fire_pit",
+        "count": 1
+      },
+      {
+        "slot": 4,
+        "id": "minecraft:white_bed",
+        "count": 1
+      },
+      {
+        "slot": 5,
+        "id": "ars_nouveau:worn_notebook",
+        "count": 1
+      },
+      {
+        "slot": 6,
+        "id": "lightmanscurrency:coin_copper",
+        "count": 3
+      },
+      {
+        "slot": 7,
+        "id": "minecraft:wooden_pickaxe",
+        "count": 1
+      },
+      {
+        "slot": 8,
+        "id": "kubejs:server_menu",
+        "count": 1
+      }
+    ],
+    "tick": 4955,
+    "ms": 1794596796684
+  },
+  "工具耐久": [
+    {
+      "slot": 7,
+      "id": "minecraft:wooden_pickaxe",
+      "damage": 5
+    }
+  ],
+  "已放置工作台": [
+    -851,
+    84,
+    191
+  ],
+  "本轮真实动作": {
+    "自然采石数量": 15,
+    "采石前圆石": 49,
+    "实际收购前圆石": 64,
+    "收购后圆石": 0,
+    "一格低处追取": {
+      "hint": {
+        "x": -865.5,
+        "y": 85,
+        "z": 188.5
+      },
+      "before": 58,
+      "frames": [
+        {
+          "requested": [
+            -866.238,
+            86.0,
+            188.338
+          ],
+          "actual": [
+            -866.238,
+            86.0,
+            188.338
+          ],
+          "falling": false
+        },
+        {
+          "requested": [
+            -866.1560000000001,
+            86.0,
+            188.356
+          ],
+          "actual": [
+            -866.1560000000001,
+            86.0,
+            188.356
+          ],
+          "falling": false
+        },
+        {
+          "requested": [
+            -866.0740000000001,
+            86.0,
+            188.374
+          ],
+          "actual": [
+            -866.0740000000001,
+            86.0,
+            188.374
+          ],
+          "falling": false
+        },
+        {
+          "requested": [
+            -865.9920000000001,
+            86.0,
+            188.392
+          ],
+          "actual": [
+            -865.9920000000001,
+            86.0,
+            188.392
+          ],
+          "falling": false
+        },
+        {
+          "requested": [
+            -865.9100000000001,
+            86.0,
+            188.41
+          ],
+          "actual": [
+            -865.9100000000001,
+            86.0,
+            188.41
+          ],
+          "falling": false
+        },
+        {
+          "requested": [
+            -865.828,
+            86.0,
+            188.428
+          ],
+          "actual": [
+            -865.828,
+            86.0,
+            188.428
+          ],
+          "falling": false
+        },
+        {
+          "requested": [
+            -865.746,
+            86.0,
+            188.446
+          ],
+          "actual": [
+            -865.746,
+            86.0,
+            188.446
+          ],
+          "falling": false
+        },
+        {
+          "requested": [
+            -865.664,
+            85.9216,
+            188.464
+          ],
+          "actual": [
+            -865.664,
+            85.9216,
+            188.464
+          ],
+          "falling": true
+        },
+        {
+          "requested": [
+            -865.582,
+            85.766368,
+            188.482
+          ],
+          "actual": [
+            -865.582,
+            85.766368,
+            188.482
+          ],
+          "falling": true
+        },
+        {
+          "requested": [
+            -865.5,
+            85.53584064,
+            188.5
+          ],
+          "actual": [
+            -865.5,
+            85.53584064,
+            188.5
+          ],
+          "falling": true
+        },
+        {
+          "requested": [
+            -865.5,
+            85.23152382720001,
+            188.5
+          ],
+          "actual": [
+            -865.5,
+            85.23152382720001,
+            188.5
+          ],
+          "falling": true
+        },
+        {
+          "requested": [
+            -865.5,
+            85.0,
+            188.5
+          ],
+          "actual": [
+            -865.5,
+            85.0,
+            188.5
+          ],
+          "falling": true
+        },
+        {
+          "requested": [
+            -865.5,
+            85.0,
+            188.5
+          ],
+          "actual": [
+            -865.5,
+            85.0,
+            188.5
+          ],
+          "falling": true
+        },
+        {
+          "requested": [
+            -865.5,
+            85.0,
+            188.5
+          ],
+          "actual": [
+            -865.5,
+            85.0,
+            188.5
+          ],
+          "falling": true
+        },
+        {
+          "requested": [
+            -865.5,
+            85.0,
+            188.5
+          ],
+          "actual": [
+            -865.5,
+            85.0,
+            188.5
+          ],
+          "falling": true
+        }
+      ],
+      "started": 42425,
+      "descent": {
+        "x": -866,
+        "y": 85,
+        "z": 188
+      },
+      "after": 59,
+      "elapsedMs": 43275
+    },
+    "首笔收入": {
+      "数量铜": 2,
+      "本轮毫秒": 10127,
+      "来源": "技能等级收益；日志 ldtel trade XH12Natural skillpay skill_level 2；24_skills.js payPending 将该数字打印为实付铜币数量"
+    },
+    "系统收购": {
+      "quote": 1,
+      "beforeBalance": 2,
+      "afterBalance": 3,
+      "beforeCobble": 64,
+      "afterCobble": 0,
+      "elapsedMs": 60803
+    },
+    "本轮动作": [
+      {
+        "action": "原生加载同一生存玩家",
+        "elapsedMs": 1332,
+        "tick": 1,
+        "state": {
+          "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+          "dimension": "minecraft:overworld",
+          "x": -866.5,
+          "y": 88,
+          "z": 188.31,
+          "creative": false,
+          "online": true,
+          "level": 1,
+          "stage": 0,
+          "balance": 0,
+          "xp": 10,
+          "researchWater": false,
+          "researchMagic": false,
+          "inventory": [
+            {
+              "slot": 0,
+              "id": "tide:fishing_journal",
+              "count": 1
+            },
+            {
+              "slot": 1,
+              "id": "touhou_little_maid:smart_slab_init",
+              "count": 1
+            },
+            {
+              "slot": 2,
+              "id": "patchouli:guide_book",
+              "count": 1
+            },
+            {
+              "slot": 3,
+              "id": "supplementaries:fire_pit",
+              "count": 1
+            },
+            {
+              "slot": 4,
+              "id": "minecraft:white_bed",
+              "count": 1
+            },
+            {
+              "slot": 5,
+              "id": "ars_nouveau:worn_notebook",
+              "count": 1
+            },
+            {
+              "slot": 6,
+              "id": "minecraft:wooden_pickaxe",
+              "count": 1
+            },
+            {
+              "slot": 7,
+              "id": "minecraft:wooden_pickaxe",
+              "count": 1
+            },
+            {
+              "slot": 8,
+              "id": "kubejs:server_menu",
+              "count": 1
+            },
+            {
+              "slot": 9,
+              "id": "minecraft:cobblestone",
+              "count": 49
+            }
+          ],
+          "tick": 1,
+          "ms": 1794596550404
+        },
+        "detail": null
+      },
+      {
+        "action": "模拟客户端就绪",
+        "elapsedMs": 2629,
+        "tick": 21,
+        "state": {
+          "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+          "dimension": "minecraft:overworld",
+          "x": -866.5,
+          "y": 88,
+          "z": 188.31,
+          "creative": false,
+          "online": true,
+          "level": 1,
+          "stage": 0,
+          "balance": 0,
+          "xp": 10,
+          "researchWater": false,
+          "researchMagic": false,
+          "inventory": [
+            {
+              "slot": 0,
+              "id": "tide:fishing_journal",
+              "count": 1
+            },
+            {
+              "slot": 1,
+              "id": "touhou_little_maid:smart_slab_init",
+              "count": 1
+            },
+            {
+              "slot": 2,
+              "id": "patchouli:guide_book",
+              "count": 1
+            },
+            {
+              "slot": 3,
+              "id": "supplementaries:fire_pit",
+              "count": 1
+            },
+            {
+              "slot": 4,
+              "id": "minecraft:white_bed",
+              "count": 1
+            },
+            {
+              "slot": 5,
+              "id": "ars_nouveau:worn_notebook",
+              "count": 1
+            },
+            {
+              "slot": 6,
+              "id": "minecraft:wooden_pickaxe",
+              "count": 1
+            },
+            {
+              "slot": 7,
+              "id": "minecraft:wooden_pickaxe",
+              "count": 1
+            },
+            {
+              "slot": 8,
+              "id": "kubejs:server_menu",
+              "count": 1
+            },
+            {
+              "slot": 9,
+              "id": "minecraft:cobblestone",
+              "count": 49
+            }
+          ],
+          "tick": 21,
+          "ms": 1794596551690
+        },
+        "detail": null
+      },
+      {
+        "action": "同一玩家旧档连续",
+        "elapsedMs": 3699,
+        "tick": 48,
+        "state": {
+          "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+          "dimension": "minecraft:overworld",
+          "x": -866.5,
+          "y": 88,
+          "z": 188.31,
+          "creative": false,
+          "online": true,
+          "level": 1,
+          "stage": 0,
+          "balance": 0,
+          "xp": 10,
+          "researchWater": false,
+          "researchMagic": false,
+          "inventory": [
+            {
+              "slot": 0,
+              "id": "tide:fishing_journal",
+              "count": 1
+            },
+            {
+              "slot": 1,
+              "id": "touhou_little_maid:smart_slab_init",
+              "count": 1
+            },
+            {
+              "slot": 2,
+              "id": "patchouli:guide_book",
+              "count": 1
+            },
+            {
+              "slot": 3,
+              "id": "supplementaries:fire_pit",
+              "count": 1
+            },
+            {
+              "slot": 4,
+              "id": "minecraft:white_bed",
+              "count": 1
+            },
+            {
+              "slot": 5,
+              "id": "ars_nouveau:worn_notebook",
+              "count": 1
+            },
+            {
+              "slot": 6,
+              "id": "minecraft:wooden_pickaxe",
+              "count": 1
+            },
+            {
+              "slot": 7,
+              "id": "minecraft:wooden_pickaxe",
+              "count": 1
+            },
+            {
+              "slot": 8,
+              "id": "kubejs:server_menu",
+              "count": 1
+            },
+            {
+              "slot": 9,
+              "id": "minecraft:cobblestone",
+              "count": 49
+            }
+          ],
+          "tick": 48,
+          "ms": 1794596552762
+        },
+        "detail": null
+      },
+      {
+        "action": "原生恢复上次采石进度",
+        "elapsedMs": 6811,
+        "tick": 138,
+        "state": {
+          "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+          "dimension": "minecraft:overworld",
+          "x": -866.5,
+          "y": 88,
+          "z": 188.31,
+          "creative": false,
+          "online": true,
+          "level": 1,
+          "stage": 0,
+          "balance": 0,
+          "xp": 10,
+          "researchWater": false,
+          "researchMagic": false,
+          "inventory": [
+            {
+              "slot": 0,
+              "id": "tide:fishing_journal",
+              "count": 1
+            },
+            {
+              "slot": 1,
+              "id": "touhou_little_maid:smart_slab_init",
+              "count": 1
+            },
+            {
+              "slot": 2,
+              "id": "patchouli:guide_book",
+              "count": 1
+            },
+            {
+              "slot": 3,
+              "id": "supplementaries:fire_pit",
+              "count": 1
+            },
+            {
+              "slot": 4,
+              "id": "minecraft:white_bed",
+              "count": 1
+            },
+            {
+              "slot": 5,
+              "id": "ars_nouveau:worn_notebook",
+              "count": 1
+            },
+            {
+              "slot": 6,
+              "id": "minecraft:wooden_pickaxe",
+              "count": 1
+            },
+            {
+              "slot": 7,
+              "id": "minecraft:wooden_pickaxe",
+              "count": 1
+            },
+            {
+              "slot": 8,
+              "id": "kubejs:server_menu",
+              "count": 1
+            },
+            {
+              "slot": 9,
+              "id": "minecraft:cobblestone",
+              "count": 49
+            }
+          ],
+          "tick": 138,
+          "ms": 1794596555878
+        },
+        "detail": {
+          "cobble": 49,
+          "picks": 2
+        }
+      },
+      {
+        "action": "自然采石进度",
+        "elapsedMs": 35627,
+        "tick": 715,
+        "state": {
+          "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+          "dimension": "minecraft:overworld",
+          "x": -866.5,
+          "y": 86,
+          "z": 188.5,
+          "creative": false,
+          "online": true,
+          "level": 1,
+          "stage": 0,
+          "balance": 2,
+          "xp": 13,
+          "researchWater": false,
+          "researchMagic": false,
+          "inventory": [
+            {
+              "slot": 0,
+              "id": "tide:fishing_journal",
+              "count": 1
+            },
+            {
+              "slot": 1,
+              "id": "touhou_little_maid:smart_slab_init",
+              "count": 1
+            },
+            {
+              "slot": 2,
+              "id": "patchouli:guide_book",
+              "count": 1
+            },
+            {
+              "slot": 3,
+              "id": "supplementaries:fire_pit",
+              "count": 1
+            },
+            {
+              "slot": 4,
+              "id": "minecraft:white_bed",
+              "count": 1
+            },
+            {
+              "slot": 5,
+              "id": "ars_nouveau:worn_notebook",
+              "count": 1
+            },
+            {
+              "slot": 6,
+              "id": "minecraft:wooden_pickaxe",
+              "count": 1
+            },
+            {
+              "slot": 7,
+              "id": "minecraft:wooden_pickaxe",
+              "count": 1
+            },
+            {
+              "slot": 8,
+              "id": "kubejs:server_menu",
+              "count": 1
+            },
+            {
+              "slot": 9,
+              "id": "minecraft:cobblestone",
+              "count": 57
+            },
+            {
+              "slot": 10,
+              "id": "lightmanscurrency:coin_copper",
+              "count": 2
+            }
+          ],
+          "tick": 715,
+          "ms": 1794596584686
+        },
+        "detail": {
+          "blocks": 8,
+          "cobble": 57
+        }
+      },
+      {
+        "action": "真实菜单系统收购圆石",
+        "elapsedMs": 60803,
+        "tick": 1209,
+        "state": {
+          "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+          "dimension": "minecraft:overworld",
+          "x": -865.4899999999999,
+          "y": 85,
+          "z": 188.69,
+          "creative": false,
+          "online": true,
+          "level": 1,
+          "stage": 0,
+          "balance": 3,
+          "xp": 13,
+          "researchWater": false,
+          "researchMagic": false,
+          "inventory": [
+            {
+              "slot": 0,
+              "id": "tide:fishing_journal",
+              "count": 1
+            },
+            {
+              "slot": 1,
+              "id": "touhou_little_maid:smart_slab_init",
+              "count": 1
+            },
+            {
+              "slot": 2,
+              "id": "patchouli:guide_book",
+              "count": 1
+            },
+            {
+              "slot": 3,
+              "id": "supplementaries:fire_pit",
+              "count": 1
+            },
+            {
+              "slot": 4,
+              "id": "minecraft:white_bed",
+              "count": 1
+            },
+            {
+              "slot": 5,
+              "id": "ars_nouveau:worn_notebook",
+              "count": 1
+            },
+            {
+              "slot": 6,
+              "id": "lightmanscurrency:coin_copper",
+              "count": 3
+            },
+            {
+              "slot": 7,
+              "id": "minecraft:wooden_pickaxe",
+              "count": 1
+            },
+            {
+              "slot": 8,
+              "id": "kubejs:server_menu",
+              "count": 1
+            }
+          ],
+          "tick": 1209,
+          "ms": 1794596609881
+        },
+        "detail": {
+          "quote": 1,
+          "beforeBalance": 2,
+          "afterBalance": 3,
+          "beforeCobble": 64,
+          "afterCobble": 0,
+          "elapsedMs": 60803
+        }
+      }
+    ]
+  },
+  "各段动作时钟毫秒": {
+    "新档到树冠候选": 7687,
+    "第一次采木并制作工作台": 15948,
+    "再采木并制作木镐": 25215,
+    "制作第二把木镐并采3石末次": 23872,
+    "再采17石末次含1个当时未拾掉落": 77368,
+    "取回旧掉落并采29石末次": 117926,
+    "本轮续采15石并收购": 60803
+  },
+  "计时边界": "上述均为各脚本独立开始后的动作时钟，包含脚本调度与搜索；并非真人时间、不是连续首小时测量，不含重启等待及各轮末尾清理。",
+  "验证": {
+    "本轮断言通过": 13,
+    "本轮断言失败": 0,
+    "退出码": 0,
+    "保活": {
+      "received": 16,
+      "replied": 16,
+      "error": null
+    },
+    "原生清理": [],
+    "场景报告": "tools/reports/xh12/自然前段首笔收购.json",
+    "源快照": "tools/reports/xh12/自然前段首笔收购源快照.json"
+  },
+  "日志差集": "较上一轮新增 RecipeBookCategories dedicated-server 加载错误签名，与场景显式访问 inventoryMenu 的已定位夹具读取相关；不代表整包无其他日志。",
+  "未完成": "研究、试炼、晋升与完整首段生产闭环、独立模型验收、真人多人/长期体验均未测；当前仅0圆石、3铜、1损耗5木镐，须继续自然获取并留存主线所需材料。",
+  "下一步": "从本档复制到唯一新目录，以同 UUID 原生登录先核玩家、世界哈希和余额；继续自然采集木材、圆石与铁，真实制作、留料及研究主线，避免直接注资。"
+}

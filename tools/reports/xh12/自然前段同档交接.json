@@ -1,0 +1,70 @@
+{
+  "性质": "同一隔离世界与生存玩家的原生保存交接，非完整主线验收",
+  "源档": "test-server/xh12-stage-20261114-021253",
+  "保留档": "test-server/xh12-stage2-20261114-022637",
+  "世界精确种子": "-6521183219356209939",
+  "玩家UUID": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+  "玩家名": "XH12Natural",
+  "玩家存档SHA256": "ed27b5ab569cca18625e7fd26274c8a15cce77a3f3698c5a05b2265384cf15d8",
+  "level.datSHA256": "ab9fa2d92a5b4facfb454cb5b735a5c87c999058e1af0010d2c32a6d3e6a0d41",
+  "原档SHA256不变": true,
+  "游戏模式": 0,
+  "位置": [
+    -851.31,
+    84.0,
+    191.5
+  ],
+  "物品": [
+    {
+      "slot": 0,
+      "id": "tide:fishing_journal",
+      "count": 1
+    },
+    {
+      "slot": 1,
+      "id": "touhou_little_maid:smart_slab_init",
+      "count": 1
+    },
+    {
+      "slot": 2,
+      "id": "patchouli:guide_book",
+      "count": 1
+    },
+    {
+      "slot": 3,
+      "id": "supplementaries:fire_pit",
+      "count": 1
+    },
+    {
+      "slot": 4,
+      "id": "minecraft:white_bed",
+      "count": 1
+    },
+    {
+      "slot": 5,
+      "id": "ars_nouveau:worn_notebook",
+      "count": 1
+    },
+    {
+      "slot": 7,
+      "id": "minecraft:crafting_table",
+      "count": 1
+    },
+    {
+      "slot": 8,
+      "id": "kubejs:server_menu",
+      "count": 1
+    }
+  ],
+  "末次实测级阶余额经验": {
+    "level": 1,
+    "stage": 0,
+    "balance": 0,
+    "xp": 10,
+    "researchWater": false,
+    "researchMagic": false
+  },
+  "已证": "同一UUID原生恢复，按射线可见同株白桦原木，120 tick徒手采集并自然拾取，背包真实合成木板及工作台。",
+  "仍缺": "无首笔收入、收藏、本人研究、猎场、试炼、晋升，脚本两段不构成真人或连续实际耗时。",
+  "后续": "从本保留档只读复制到新的唯一keep-world，按同UUID直接placeNewPlayer读盘，先核种子、玩家数据哈希、物品与资格，不重新领取。"
+}

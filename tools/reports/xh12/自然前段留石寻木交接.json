@@ -1,0 +1,137 @@
+{
+  "性质": "自然采石后续档断点；本轮寻树未完成",
+  "源档": "test-server/xh12-stage7-20261114-032200",
+  "保留档": "test-server/xh12-stage8-20261114-034800",
+  "玩家UUID": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+  "世界精确种子": "Long(-6521183219356209939)",
+  "玩家存档SHA256": "b9f86a950d8ef499bfa284911d558074ceba8e9f1bd21b094fe477cae9340f99",
+  "level.datSHA256": "285b797ba3ace2635f09f9f1b8426277d3548fc7dbbd10d3b2c1ca649f1cec57",
+  "源玩家SHA256未变": true,
+  "玩家最终状态": {
+    "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+    "dimension": "minecraft:overworld",
+    "x": -863.5,
+    "y": 83,
+    "z": 188.5,
+    "creative": false,
+    "online": true,
+    "level": 1,
+    "stage": 0,
+    "balance": 3,
+    "xp": 13,
+    "researchWater": false,
+    "researchMagic": false,
+    "inventory": [
+      {
+        "slot": 0,
+        "id": "tide:fishing_journal",
+        "count": 1
+      },
+      {
+        "slot": 1,
+        "id": "touhou_little_maid:smart_slab_init",
+        "count": 1
+      },
+      {
+        "slot": 2,
+        "id": "patchouli:guide_book",
+        "count": 1
+      },
+      {
+        "slot": 3,
+        "id": "supplementaries:fire_pit",
+        "count": 1
+      },
+      {
+        "slot": 4,
+        "id": "minecraft:white_bed",
+        "count": 1
+      },
+      {
+        "slot": 5,
+        "id": "ars_nouveau:worn_notebook",
+        "count": 1
+      },
+      {
+        "slot": 6,
+        "id": "lightmanscurrency:coin_copper",
+        "count": 3
+      },
+      {
+        "slot": 7,
+        "id": "minecraft:wooden_pickaxe",
+        "count": 1
+      },
+      {
+        "slot": 8,
+        "id": "kubejs:server_menu",
+        "count": 1
+      },
+      {
+        "slot": 9,
+        "id": "minecraft:cobblestone",
+        "count": 11
+      }
+    ],
+    "tick": 1344,
+    "ms": 1794597526051
+  },
+  "木镐损耗": 16,
+  "本段末次拾取完成毫秒": 45808,
+  "断点": {
+    "status": "采石搜索停止",
+    "error": "Error: 已加载区块保守搜索无可见目标 minecraft:birch_log",
+    "blocks": 11,
+    "cobble": 11,
+    "birchLog": 0,
+    "balance": 3
+  },
+  "证据": "tools/reports/xh12/自然前段留石寻木.json",
+  "源快照": "tools/reports/xh12/自然前段石镐熔炉源快照.json",
+  "离线地形候选": {
+    "说明": "仅只读NBT盘点，不证明视线、路径或自然可采",
+    "近树干": [
+      -854,
+      83,
+      185
+    ],
+    "附近煤矿": [
+      -864,
+      84,
+      190
+    ],
+    "附近铁矿": [
+      -879,
+      83,
+      192
+    ],
+    "附近铜矿": [
+      -861,
+      77,
+      189
+    ],
+    "玩家前方连续石阶候选": [
+      [
+        -863,
+        84,
+        188
+      ],
+      [
+        -863,
+        85,
+        188
+      ],
+      [
+        -862,
+        85,
+        188
+      ],
+      [
+        -862,
+        86,
+        188
+      ]
+    ]
+  },
+  "后续": "考虑以真实破坏、碰撞与跳跃逐格开自然上行阶梯；不可把保守寻路失败等同世界无树。制作、研究及晋升仍未完成。"
+}

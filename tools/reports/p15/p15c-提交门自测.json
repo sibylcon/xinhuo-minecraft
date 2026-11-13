@@ -1,0 +1,69 @@
+{
+  "测试": "Terra/xhigh隔离ld-test，首轮",
+  "jar": "336487d76349de46d37047cfdb50325b2672c6057474073f9a3a6d923f0b5a28",
+  "真实策略快照": "cacf83ca3d5a4ac87ca53d7b75b86ea52659cf9bdb5929ad3330e79150ec4470",
+  "场景SHA256": "90290397c9ff491dafafae96a71bc3becf70d23fde3268a9fd12d32988fbb00c",
+  "报告": "tools/reports/scenario/p15c_press_submit-1114-0633.json",
+  "报告SHA256": "ffec936f501148ee2b106f52f0b7daf7cc0a5cfc1758b0fc7706088e39bcec97",
+  "阶段": {
+    "setup": {
+      "checks": {
+        "世界玩家真实放置压机": true,
+        "盆玩家真实放置压机": true,
+        "皮带玩家真实放置压机": true
+      },
+      "notes": {
+        "准备边界": "玩家的有效阶与全部物料为夹具准备；压机由生存角色实际useItemOn放置，电机/盆/皮带为隔离布置；Predicate仅测试通道，不是实际授权账本。"
+      },
+      "error": ""
+    },
+    "inputs": {
+      "checks": {},
+      "error": "没有写出 scenario.json（命令未注册或脚本加载失败）"
+    }
+  },
+  "结论": "setup真实角色放三台压机3项通过；inputs命令未写scenario.json，runner退出1，其后跳过。真实权限脚本启动时JsonIO.readString把JS当JSON解析失败；因此不能认定生产授权加载成功。场景finally判undefined但未判null，可能次生抛错掩盖最初异常；已加null保护与异常日志，待真实策略修复后定向复测。",
+  "局限": [
+    "未得三模式自然加工结论",
+    "未证明真实身份/共有人/离线账本",
+    "未证明跨重启/锁边界",
+    "旧错误签名76类，包含本次真实权限脚本异常，不得忽略"
+  ],
+  "针对性第二轮": {
+    "jar": "b9d5e7e588be248318718e9f3c72ec0ba7c8088995b6fb9dae904c63efe344e8",
+    "真实策略SHA256": "1613abc60a5d96da85e64bffe9a6f034fb755305baf215d5126239bcad18309b",
+    "场景SHA256": "a5cce5e07aacd0193cbbef6cc817b13e2397ba2c62f07f4b685e2f69be955813",
+    "报告": "tools/reports/scenario/p15c_press_submit-1114-0639.json",
+    "报告SHA256": "5c6537177c263b39c8fb9d1c9b9d199e38c5e951501ba2254e9ed49788e5a662",
+    "阶段": {
+      "setup": {
+        "checks": {
+          "世界玩家真实放置压机": true,
+          "盆玩家真实放置压机": true,
+          "皮带玩家真实放置压机": true
+        },
+        "notes": {
+          "准备边界": "玩家的有效阶与全部物料为夹具准备；压机由生存角色实际useItemOn放置，电机/盆/皮带为隔离布置；Predicate仅测试通道，不是实际授权账本。"
+        },
+        "error": ""
+      },
+      "inputs": {
+        "checks": {},
+        "error": "没有写出 scenario.json（命令未注册或脚本加载失败）"
+      }
+    },
+    "结论": "策略完成加载，setup三台真实放置通过；inputs命令再次未写scenario.json，无catch日志，结束退出1；同夹具两轮止线，交Sol。未判定首错，也没有三模式产出证据。",
+    "远端debug只读证据": {
+      "当时路径": "ld-test:test-server/logs/debug-1.log.gz",
+      "sha256": "0634a18423b4cac6a0d584c71bf37e93c59c2655ae1176d54bde7c59d4267843",
+      "实际变换": [
+        "06:40:24.557 PressGateMixin$Commit → MechanicalPressBlockEntity",
+        "06:41:15.194 PressGateMixin → PressingBehaviour"
+      ],
+      "皮带Mixin": "日志中无Mixing PressBeltGateMixin；不宣称其已加载或行为通过",
+      "保存范围": "只读提取摘要，远端轮转文件可能变化；原始场景本地日志持续保留。",
+      "后续轮转路径": "ld-test:test-server/logs/debug-2.log.gz",
+      "命令首错栈": "搜索Command exception、P15c场景、StackOverflowError、IllegalAccessError及Press相关NoClassDefFoundError均无命中；06:41:18只见BlockEntity类加载和generic命令失败。Commands仅logger debug启用时输出栈，不能据此判根因。"
+    }
+  }
+}

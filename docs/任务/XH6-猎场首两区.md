@@ -66,3 +66,5 @@ Sol裁定按P15d现已独立实跑的生成、精英延迟、地面原生宝石�
 - 11-14 Sol/xhigh独立xh6_review二轮48/48，含地表100tick步行、生产首开绑定、双人Lootr不重领、188GLM/28遗物43配置核验、两区付费/攻击/越界和原家返回。首轮发现ResourceKey.equals生产异常由Terra修复再过；详tools/reports/xh6/独立结论.json。自然刷怪/真实旅程与完整日志差集仍待，服务保持关闭。
 
 - 自然观察两轮夹具止线后，Sol接手tools/scenarios/xh6_natural_review.js：原生重登把GameTestHelper$2（isCreative恒true）换成普通ServerPlayer，逐人记录生存/区位/连接，保留原NATURAL→Join→世界实体断言。此前二号开箱/二区样本同属匿名子类，需在xh6_review给第二人重登并补显式非创造断言后复验，旧48项保留能力边界。
+
+- Sol普通双人复验0701在旧通用出生反证停：二区骷髅事件确已允许，但同tick空间索引未见。保留原失败，依既有实体索引可见性线索将原生spawn准备与查询分阶段，冻结已出生对象AI防观察间移动，仍按原范围/UUID和原取消断言，补返回对象/位置/移除原因分量后唯一针对性复跑；普通双人Lootr仍待本轮。

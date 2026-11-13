@@ -1,0 +1,40 @@
+{
+  "时间": "2026-11-14T06:16:42.173598+08:00",
+  "状态": "代码初版与静态编译；未装Mixin、未构建jar、未启动或动态验证",
+  "执行": "Terra/xhigh，Sol/xhigh独立",
+  "源SHA256": {
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/PressAccess.java": "9bb83b0c92c7fc7d234b924a434996bfed2957192a83a665492c20b3477cd7a0",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/PressCycleAccess.java": "f973c55f8313ca4ed17036b977eb7e7404ab270336435b232c42502c32a83a84",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/PressGateMixin.java": "3542fd931eeabf71d771c94cde99b9b3337093288d643e70b94e2ba29bbd19d7",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/PressBeltGateMixin.java": "0d448e6737922f549ab3d386dd915e9f1f553ce9e01afdf5d86f855186094e26",
+    "tools/scenarios/p15c_press_submit.js": "90290397c9ff491dafafae96a71bc3becf70d23fde3268a9fd12d32988fbb00c"
+  },
+  "接口": "PressAccess.install(Predicate<BlockEntity>)；null、无level或运行时异常返回false；不包含身份、共有人或阶位算法。",
+  "候选Mixin注册": [
+    "PressGateMixin",
+    "PressGateMixin$Commit",
+    "PressBeltGateMixin"
+  ],
+  "静态验证": [
+    "4新Java使用实际NeoForge/Minecraft/Create6.0.10、Create内嵌ponder/flywheel/registrate及依赖javac --release 21 -proc:none通过",
+    "含另一执行者离线桥的全部13个Java，在加入实际KubeJS与其余模组依赖后临时编译通过；首次因classpath缺KubeJS报错，已保留说明",
+    "场景Node静检通过；尚未经Rhino及游戏验证",
+    "只读审查后修正：同已加载位置无BE或无运输行为表示旧载体已移除，可清暂停按原生取消；未知实现与未加载控制器仍拒绝。重新全模块编译通过，行为未测。",
+    "依据现有99_scenario先于xh_machine_access加载的记录，测试Predicate移至setup覆盖；结束/异常恢复生产XHMachineAccess.allowed。Node通过，尚未运行。"
+  ],
+  "说明": [
+    "simulate保持原生；盆flag本就非模拟，拒绝所有提交。运行周期失权冻结，二次校验发生于原料粒子变更前，拒绝路径不消费。",
+    "BELT暂停120及handler后确认写版本化周期标记；恢复采用119截断，已交handler的同周期拒绝再次调用；不可将void handler返回当实际转换或持久化证明。",
+    "未知/格式损坏NBT原样保留且拒绝；有可知版本的未知附加字段被保留。载体不可判定时保守暂停；确认载体已空按正常取消。",
+    "没有安装policy时所有机械压机提交均拒绝；仅用于隔离试验，不可视为已接真实生产权限或完整可发布包。"
+  ],
+  "场景准备": "三台玩家放置压机，world/盆/真实移动皮带，64RPM、临界拒绝及恢复计数；第二轮通过predicate在BELT精准120撤权，核标记和只处理一次；显式predicate仅测机械门、不是真实身份。场景/顺序/重启均未运行。 盆恢复由测试Predicate第二布尔值单独允许，仅证桥接，不代表真实共有人。",
+  "未测": [
+    "真实Mixin变换/类加载/JS回调",
+    "三模式自然加工与零损一次恢复",
+    "实际设备身份和合法共有人",
+    "带与压机不同tick顺序、移除输入、零速、混合堆叠",
+    "未知字段重启/跨区块/崩溃",
+    "Sol独立★、真实多人和长测"
+  ]
+}

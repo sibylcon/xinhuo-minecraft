@@ -2830,11 +2830,11 @@ hash = "f69d148bbf4d4639c264c3983a69f04ec4661368172f61eb202fe197ac835456"
 
 [[files]]
 file = "kubejs/server_scripts/25_skill_feedback.js"
-hash = "42d1e8f304e7dac121ef7c3c7612772f1b8f15c0e2088c4cbc734764d64cfd7d"
+hash = "651a8dae0828dbc23b16c2a14543dcfaf7d1d1d440a54fa6ea085f2a891ee87a"
 
 [[files]]
 file = "kubejs/server_scripts/26_collections.js"
-hash = "1a22ee5d5282f64d798fe45e75e74cf52319fd209bc6834a8b8c5b91d5d82ce8"
+hash = "4c3c480ec56941c84e40583632be3cecaac64980011134fa068cc78837004b84"
 
 [[files]]
 file = "kubejs/server_scripts/27_level.js"
@@ -2931,6 +2931,10 @@ hash = "73b9b456cfbe874e4bb6ee81b5008f9ae353eb9a8d180ce8c479d6210e4259d6"
 [[files]]
 file = "kubejs/server_scripts/xh_hunting.js"
 hash = "657a814f12fee1a159653b6805bf8716bcd9ee8a605ddec098a9e3aa8019a784"
+
+[[files]]
+file = "kubejs/server_scripts/xh_machine_access.js"
+hash = "1613abc60a5d96da85e64bffe9a6f034fb755305baf215d5126239bcad18309b"
 
 [[files]]
 file = "kubejs/server_scripts/xh_promotion.js"
@@ -3662,7 +3666,7 @@ metafile = true
 
 [[files]]
 file = "mods/xinhuo-region-0.1.0.jar"
-hash = "ce71ac5e2996e244c24a075176467bd5ccbcfc6ce61437dfca4b82d253c842e4"
+hash = "b9d5e7e588be248318718e9f3c72ec0ba7c8088995b6fb9dae904c63efe344e8"
 
 [[files]]
 file = "mods/yungs-api.pw.toml"

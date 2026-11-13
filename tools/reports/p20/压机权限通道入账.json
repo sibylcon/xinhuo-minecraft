@@ -1,0 +1,48 @@
+{
+  "时间": "2026-11-14T06:55:31.221045",
+  "模型": "Sol/xhigh",
+  "扫描": "50267行/4项新复制引用，逐源核后精确入账；无通配规则。",
+  "新增": [
+    {
+      "模组": "liandong",
+      "通道": "复制物品",
+      "来源": "pack/kubejs/server_scripts/xh_machine_access.js#0bb2f6dee02d63e9",
+      "指纹": "80236f1c79007f6d80728e1ac077e6194f2395a9904af463b67e5e86eb705291",
+      "侧": "内部元数据",
+      "结论": "不需管",
+      "审查组": "P20/P15c-11-14",
+      "理由": "仅返回压机归属CompoundTag的诊断副本，含版本/设备UUID/放置人/个人或队伍归属；不写库存、不授物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "复制物品",
+      "来源": "pack/kubejs/server_scripts/xh_machine_access.js#a266a9170c61d3ab",
+      "指纹": "521a0672ef3717a4badd830c8b2d9594120ce7fa6f2a9769471e08bb3731be28",
+      "侧": "内部元数据",
+      "结论": "不需管",
+      "审查组": "P20/P15c-11-14",
+      "理由": "将已验证签发意图的版本、玩家、规则、stage元数据复制成离线证书并加实际文件SHA；没有物品记录或授物。"
+    },
+    {
+      "模组": "xinhuo_region",
+      "通道": "复制物品",
+      "来源": "test-server/mods/xinhuo-region-0.1.0.jar!/cn/xinhuo/compat/OfflineStageData.class",
+      "指纹": "bf5a0f928a9395a56d0988a51d714e7beac41024abfd1ea645cc7716a2e41998",
+      "侧": "内部元数据",
+      "结论": "不需管",
+      "审查组": "P20/P15c-11-14",
+      "理由": "copy仅隔离KubeJSPersistentData和读取快照，纯读玩家实际文件用于有效阶下界；saveOnline亦只原生保存现有玩家数据，无物品合成/返还接口。该单人保存API未进入实际策略，后续收敛另记。"
+    },
+    {
+      "模组": "xinhuo_region",
+      "通道": "复制物品",
+      "来源": "test-server/mods/xinhuo-region-0.1.0.jar!/cn/xinhuo/region/mixin/PressGateMixin.class",
+      "指纹": "a27e8904b084f1e3d7a3a5c1976863cf7758b798782adda158606b57ab77847f",
+      "侧": "内部元数据",
+      "结论": "不需管",
+      "审查组": "P20/P15c-11-14",
+      "理由": "copy用于保留未知压机周期NBT及附加字段，读写暂停/提交标记；不复制或授予ItemStack。真实三模式机理仍待独立动态，不能据本条宣称加工完成。"
+    }
+  ],
+  "JarSHA256": "b9d5e7e588be248318718e9f3c72ec0ba7c8088995b6fb9dae904c63efe344e8"
+}

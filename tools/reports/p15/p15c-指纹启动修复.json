@@ -1,0 +1,13 @@
+{
+  "时间": "2026-11-14T06:38:51.533064",
+  "修正": "JsonIO.readString实际解析JSON，不能读JS。改用固定路径UTF-8原生读取及SHA256，配置/源码一并绑定，失败不fallback。",
+  "完整SHA256": {
+    "pack/mods/xinhuo-region-0.1.0.jar": "b9d5e7e588be248318718e9f3c72ec0ba7c8088995b6fb9dae904c63efe344e8",
+    "test-server/mods/xinhuo-region-0.1.0.jar": "b9d5e7e588be248318718e9f3c72ec0ba7c8088995b6fb9dae904c63efe344e8",
+    "pack/kubejs/server_scripts/xh_machine_access.js": "1613abc60a5d96da85e64bffe9a6f034fb755305baf215d5126239bcad18309b",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/OfflineStageData.java": "44b7261011e9e84ec194ec3efc4482fe5b28953e12a6eaf68984c4f51f448237"
+  },
+  "旧11class变化": [],
+  "静态": "Java21全模块编译通过，源码指纹Java与Python同值，JS Node通过；运行态尚待。",
+  "前次结果": "首启动真实策略因错误API中断。三模式setup3过，inputs原异常被finally二次异常遮蔽；原报告保留，作者补阶段标记。"
+}

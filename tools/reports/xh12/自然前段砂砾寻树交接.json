@@ -1,0 +1,796 @@
+{
+  "性质": "同一玩家真实砂砾阶、寻树与采木后的断点",
+  "源档": "test-server/xh12-stage10-20261114-041300",
+  "保留档": "test-server/xh12-stage11-20261114-042200",
+  "玩家UUID": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+  "世界种子": "Long(-6521183219356209939)",
+  "玩家存档SHA256": "a3a51f98f48af2e9b7564db048da87939e0891eac4b81496d6bc20b01caa05a7",
+  "level.datSHA256": "5a08634f82faf9a60b210b0b81e99480036cb9f712c98b163ba6093175d643fc",
+  "原玩家SHA256不变": true,
+  "玩家最终状态": {
+    "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+    "dimension": "minecraft:overworld",
+    "x": -853.5,
+    "y": 84,
+    "z": 186.31,
+    "creative": false,
+    "online": true,
+    "level": 1,
+    "stage": 0,
+    "balance": 3,
+    "xp": 16,
+    "researchWater": false,
+    "researchMagic": false,
+    "inventory": [
+      {
+        "slot": 0,
+        "id": "tide:fishing_journal",
+        "count": 1
+      },
+      {
+        "slot": 1,
+        "id": "touhou_little_maid:smart_slab_init",
+        "count": 1
+      },
+      {
+        "slot": 2,
+        "id": "patchouli:guide_book",
+        "count": 1
+      },
+      {
+        "slot": 3,
+        "id": "supplementaries:fire_pit",
+        "count": 1
+      },
+      {
+        "slot": 4,
+        "id": "minecraft:white_bed",
+        "count": 1
+      },
+      {
+        "slot": 5,
+        "id": "ars_nouveau:worn_notebook",
+        "count": 1
+      },
+      {
+        "slot": 6,
+        "id": "lightmanscurrency:coin_copper",
+        "count": 3
+      },
+      {
+        "slot": 7,
+        "id": "minecraft:wooden_pickaxe",
+        "count": 1
+      },
+      {
+        "slot": 8,
+        "id": "kubejs:server_menu",
+        "count": 1
+      },
+      {
+        "slot": 9,
+        "id": "minecraft:cobblestone",
+        "count": 17
+      },
+      {
+        "slot": 10,
+        "id": "minecraft:flint",
+        "count": 1
+      },
+      {
+        "slot": 11,
+        "id": "minecraft:gravel",
+        "count": 2
+      },
+      {
+        "slot": 12,
+        "id": "minecraft:birch_log",
+        "count": 1
+      },
+      {
+        "slot": 13,
+        "id": "farmersdelight:cabbage_seeds",
+        "count": 1
+      }
+    ],
+    "tick": 1341,
+    "ms": 1794598499239
+  },
+  "木镐NBT损耗": 22,
+  "砂砾动作": [
+    {
+      "block": "minecraft:gravel",
+      "x": -861,
+      "y": 87,
+      "z": 188,
+      "startTick": 135,
+      "brokenTick": 166,
+      "after": {
+        "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+        "dimension": "minecraft:overworld",
+        "x": -861.5,
+        "y": 85,
+        "z": 188.5,
+        "creative": false,
+        "online": true,
+        "level": 1,
+        "stage": 0,
+        "balance": 3,
+        "xp": 13,
+        "researchWater": false,
+        "researchMagic": false,
+        "inventory": [
+          {
+            "slot": 0,
+            "id": "tide:fishing_journal",
+            "count": 1
+          },
+          {
+            "slot": 1,
+            "id": "touhou_little_maid:smart_slab_init",
+            "count": 1
+          },
+          {
+            "slot": 2,
+            "id": "patchouli:guide_book",
+            "count": 1
+          },
+          {
+            "slot": 3,
+            "id": "supplementaries:fire_pit",
+            "count": 1
+          },
+          {
+            "slot": 4,
+            "id": "minecraft:white_bed",
+            "count": 1
+          },
+          {
+            "slot": 5,
+            "id": "ars_nouveau:worn_notebook",
+            "count": 1
+          },
+          {
+            "slot": 6,
+            "id": "lightmanscurrency:coin_copper",
+            "count": 3
+          },
+          {
+            "slot": 7,
+            "id": "minecraft:wooden_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 8,
+            "id": "kubejs:server_menu",
+            "count": 1
+          },
+          {
+            "slot": 9,
+            "id": "minecraft:cobblestone",
+            "count": 17
+          },
+          {
+            "slot": 10,
+            "id": "minecraft:flint",
+            "count": 1
+          }
+        ],
+        "tick": 186,
+        "ms": 1794598441491
+      }
+    },
+    {
+      "block": "minecraft:gravel",
+      "x": -861,
+      "y": 86,
+      "z": 188,
+      "startTick": 186,
+      "brokenTick": 217,
+      "after": {
+        "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+        "dimension": "minecraft:overworld",
+        "x": -861.5,
+        "y": 85,
+        "z": 188.5,
+        "creative": false,
+        "online": true,
+        "level": 1,
+        "stage": 0,
+        "balance": 3,
+        "xp": 13,
+        "researchWater": false,
+        "researchMagic": false,
+        "inventory": [
+          {
+            "slot": 0,
+            "id": "tide:fishing_journal",
+            "count": 1
+          },
+          {
+            "slot": 1,
+            "id": "touhou_little_maid:smart_slab_init",
+            "count": 1
+          },
+          {
+            "slot": 2,
+            "id": "patchouli:guide_book",
+            "count": 1
+          },
+          {
+            "slot": 3,
+            "id": "supplementaries:fire_pit",
+            "count": 1
+          },
+          {
+            "slot": 4,
+            "id": "minecraft:white_bed",
+            "count": 1
+          },
+          {
+            "slot": 5,
+            "id": "ars_nouveau:worn_notebook",
+            "count": 1
+          },
+          {
+            "slot": 6,
+            "id": "lightmanscurrency:coin_copper",
+            "count": 3
+          },
+          {
+            "slot": 7,
+            "id": "minecraft:wooden_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 8,
+            "id": "kubejs:server_menu",
+            "count": 1
+          },
+          {
+            "slot": 9,
+            "id": "minecraft:cobblestone",
+            "count": 17
+          },
+          {
+            "slot": 10,
+            "id": "minecraft:flint",
+            "count": 1
+          },
+          {
+            "slot": 11,
+            "id": "minecraft:gravel",
+            "count": 1
+          }
+        ],
+        "tick": 237,
+        "ms": 1794598444040
+      }
+    },
+    {
+      "action": "正常跳上砂砾阶",
+      "frames": [
+        {
+          "requested": [
+            -861.4,
+            85.42,
+            188.5
+          ],
+          "actual": [
+            -861.4,
+            85.42,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -861.3,
+            85.7532,
+            188.5
+          ],
+          "actual": [
+            -861.3,
+            85.7532,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -861.2,
+            86.001336,
+            188.5
+          ],
+          "actual": [
+            -861.2,
+            86.001336,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -861.1,
+            86.16610928,
+            188.5
+          ],
+          "actual": [
+            -861.1,
+            86.16610928,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -861.0,
+            86.2491870944,
+            188.5
+          ],
+          "actual": [
+            -861.0,
+            86.2491870944,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -860.9,
+            86.252203352512,
+            188.5
+          ],
+          "actual": [
+            -860.9,
+            86.252203352512,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -860.8,
+            86.17675928546176,
+            188.5
+          ],
+          "actual": [
+            -860.8,
+            86.17675928546176,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -860.7,
+            86.02442409975252,
+            188.5
+          ],
+          "actual": [
+            -860.7,
+            86.02442409975252,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -860.6,
+            86.0,
+            188.5
+          ],
+          "actual": [
+            -860.6,
+            86.0,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -860.5,
+            86.0,
+            188.5
+          ],
+          "actual": [
+            -860.5,
+            86.0,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -860.5,
+            86.0,
+            188.5
+          ],
+          "actual": [
+            -860.5,
+            86.0,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -860.5,
+            86.0,
+            188.5
+          ],
+          "actual": [
+            -860.5,
+            86.0,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -860.5,
+            86.0,
+            188.5
+          ],
+          "actual": [
+            -860.5,
+            86.0,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -860.5,
+            86.0,
+            188.5
+          ],
+          "actual": [
+            -860.5,
+            86.0,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -860.5,
+            86.0,
+            188.5
+          ],
+          "actual": [
+            -860.5,
+            86.0,
+            188.5
+          ]
+        }
+      ]
+    },
+    {
+      "block": "minecraft:gravel",
+      "x": -860,
+      "y": 87,
+      "z": 188,
+      "startTick": 252,
+      "brokenTick": 283,
+      "after": {
+        "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+        "dimension": "minecraft:overworld",
+        "x": -860.5,
+        "y": 86,
+        "z": 188.5,
+        "creative": false,
+        "online": true,
+        "level": 1,
+        "stage": 0,
+        "balance": 3,
+        "xp": 13,
+        "researchWater": false,
+        "researchMagic": false,
+        "inventory": [
+          {
+            "slot": 0,
+            "id": "tide:fishing_journal",
+            "count": 1
+          },
+          {
+            "slot": 1,
+            "id": "touhou_little_maid:smart_slab_init",
+            "count": 1
+          },
+          {
+            "slot": 2,
+            "id": "patchouli:guide_book",
+            "count": 1
+          },
+          {
+            "slot": 3,
+            "id": "supplementaries:fire_pit",
+            "count": 1
+          },
+          {
+            "slot": 4,
+            "id": "minecraft:white_bed",
+            "count": 1
+          },
+          {
+            "slot": 5,
+            "id": "ars_nouveau:worn_notebook",
+            "count": 1
+          },
+          {
+            "slot": 6,
+            "id": "lightmanscurrency:coin_copper",
+            "count": 3
+          },
+          {
+            "slot": 7,
+            "id": "minecraft:wooden_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 8,
+            "id": "kubejs:server_menu",
+            "count": 1
+          },
+          {
+            "slot": 9,
+            "id": "minecraft:cobblestone",
+            "count": 17
+          },
+          {
+            "slot": 10,
+            "id": "minecraft:flint",
+            "count": 1
+          },
+          {
+            "slot": 11,
+            "id": "minecraft:gravel",
+            "count": 2
+          }
+        ],
+        "tick": 303,
+        "ms": 1794598447339
+      }
+    },
+    {
+      "action": "正常跳上砂砾阶",
+      "frames": [
+        {
+          "requested": [
+            -860.4,
+            86.42,
+            188.5
+          ],
+          "actual": [
+            -860.4,
+            86.42,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -860.3,
+            86.7532,
+            188.5
+          ],
+          "actual": [
+            -860.3,
+            86.7532,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -860.2,
+            87.001336,
+            188.5
+          ],
+          "actual": [
+            -860.2,
+            87.001336,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -860.1,
+            87.16610928,
+            188.5
+          ],
+          "actual": [
+            -860.1,
+            87.16610928,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -860.0,
+            87.2491870944,
+            188.5
+          ],
+          "actual": [
+            -860.0,
+            87.2491870944,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -859.9,
+            87.252203352512,
+            188.5
+          ],
+          "actual": [
+            -859.9,
+            87.252203352512,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -859.8,
+            87.17675928546176,
+            188.5
+          ],
+          "actual": [
+            -859.8,
+            87.17675928546176,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -859.7,
+            87.02442409975252,
+            188.5
+          ],
+          "actual": [
+            -859.7,
+            87.02442409975252,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -859.6,
+            87.0,
+            188.5
+          ],
+          "actual": [
+            -859.6,
+            87.0,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -859.5,
+            87.0,
+            188.5
+          ],
+          "actual": [
+            -859.5,
+            87.0,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -859.5,
+            87.0,
+            188.5
+          ],
+          "actual": [
+            -859.5,
+            87.0,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -859.5,
+            87.0,
+            188.5
+          ],
+          "actual": [
+            -859.5,
+            87.0,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -859.5,
+            87.0,
+            188.5
+          ],
+          "actual": [
+            -859.5,
+            87.0,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -859.5,
+            87.0,
+            188.5
+          ],
+          "actual": [
+            -859.5,
+            87.0,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -859.5,
+            87.0,
+            188.5
+          ],
+          "actual": [
+            -859.5,
+            87.0,
+            188.5
+          ]
+        }
+      ]
+    }
+  ],
+  "采木动作": [
+    {
+      "block": "minecraft:birch_log",
+      "item": "minecraft:birch_log",
+      "x": -854,
+      "y": 85,
+      "z": 185,
+      "startTick": 447,
+      "startMs": 22220,
+      "before": 0,
+      "beforeCoins": 3,
+      "stopTick": 567,
+      "brokenTick": 568,
+      "after": 1,
+      "afterCoins": 3,
+      "endMs": 29769
+    },
+    {
+      "block": "minecraft:birch_log",
+      "item": "minecraft:birch_log",
+      "x": -854,
+      "y": 86,
+      "z": 185,
+      "startTick": 605,
+      "startMs": 30120,
+      "before": 1,
+      "beforeCoins": 3,
+      "stopTick": 725,
+      "brokenTick": 726,
+      "after": 1,
+      "afterCoins": 3,
+      "endMs": 37669
+    }
+  ],
+  "拾取诊断": {
+    "hint": {
+      "x": -853.5,
+      "y": 86,
+      "z": 185.5
+    },
+    "before": 1,
+    "frames": [],
+    "started": 37670,
+    "error": "Error: 掉落方向存在碰撞或缺少站立支撑"
+  },
+  "断点": {
+    "status": "拾取走近停止",
+    "error": "Error: 掉落方向存在碰撞或缺少站立支撑",
+    "blocks": 2,
+    "cobble": 17,
+    "birchLog": 1,
+    "balance": 3
+  },
+  "自然掉落实体NBT": {
+    "id": "minecraft:birch_log",
+    "count": 1,
+    "pos": [
+      -853.9866095248494,
+      83.0,
+      183.9473864396909
+    ],
+    "pickupDelay": 0,
+    "age": 916,
+    "说明": "保存时的真实实体；下一次启动后会随世界tick变化，必须重新查活实体并正常走近拾取"
+  },
+  "报告": "tools/reports/xh12/自然前段砂砾寻树.json",
+  "源快照": "tools/reports/xh12/自然前段砂砾阶源快照.json",
+  "下一步": "使用原生碰撞支撑的BFS绕树桩走向掉落附近并让世界自然拾取，记录成败；成功后真实合成石镐和熔炉。"
+}

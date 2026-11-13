@@ -1,0 +1,3278 @@
+{
+  "性质": "同UUID真实翻坡寻木，候选目标支撑不符停止",
+  "源档": "test-server/xh12-stage27-20261114-093000",
+  "保留档": "test-server/xh12-stage28-20261114-100000",
+  "测试机": "ld-test",
+  "玩家UUID": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+  "世界种子": -6521183219356209939,
+  "源玩家sha256": "5bdb41d4058ec9a17aa98bd5daaf9920d283bdd7e3234646efd3566d5c555f6d",
+  "源level.datsha256": "31bbd511cc18a041e2102623b216312450f4dd5dcd0e325cc00e1d406200e9f5",
+  "新玩家sha256": "8e155ad01378a848a2ed36e87309d90e3058430ec806e88f207e67526ba86c3b",
+  "新level.datsha256": "06615a2c74a399f663eb8650d82d2af36f069b8809a48def4704a812d18dcabd",
+  "玩家最终状态": {
+    "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+    "dimension": "minecraft:overworld",
+    "x": -854.5,
+    "y": 86,
+    "z": 189.5,
+    "creative": false,
+    "spectator": false,
+    "fakePlayer": false,
+    "op": false,
+    "permissions": {
+      "level0": true,
+      "level1": false,
+      "level2": false,
+      "level3": false,
+      "level4": false
+    },
+    "online": true,
+    "level": 1,
+    "stage": 0,
+    "balance": 20,
+    "xp": 60,
+    "researchWater": false,
+    "researchMagic": false,
+    "inventory": [
+      {
+        "slot": 0,
+        "id": "tide:fishing_journal",
+        "count": 1
+      },
+      {
+        "slot": 1,
+        "id": "touhou_little_maid:smart_slab_init",
+        "count": 1
+      },
+      {
+        "slot": 2,
+        "id": "patchouli:guide_book",
+        "count": 1
+      },
+      {
+        "slot": 3,
+        "id": "supplementaries:fire_pit",
+        "count": 1
+      },
+      {
+        "slot": 4,
+        "id": "minecraft:white_bed",
+        "count": 1
+      },
+      {
+        "slot": 5,
+        "id": "ars_nouveau:worn_notebook",
+        "count": 1
+      },
+      {
+        "slot": 6,
+        "id": "minecraft:iron_pickaxe",
+        "count": 1
+      },
+      {
+        "slot": 7,
+        "id": "minecraft:cobblestone",
+        "count": 62
+      },
+      {
+        "slot": 8,
+        "id": "kubejs:server_menu",
+        "count": 1
+      },
+      {
+        "slot": 9,
+        "id": "minecraft:torch",
+        "count": 30
+      },
+      {
+        "slot": 10,
+        "id": "minecraft:flint",
+        "count": 1
+      },
+      {
+        "slot": 11,
+        "id": "minecraft:gravel",
+        "count": 2
+      },
+      {
+        "slot": 12,
+        "id": "lightmanscurrency:coin_iron",
+        "count": 2
+      },
+      {
+        "slot": 13,
+        "id": "farmersdelight:cabbage_seeds",
+        "count": 1
+      },
+      {
+        "slot": 14,
+        "id": "minecraft:stick",
+        "count": 1
+      },
+      {
+        "slot": 15,
+        "id": "minecraft:stone_pickaxe",
+        "count": 1
+      },
+      {
+        "slot": 16,
+        "id": "minecraft:crafting_table",
+        "count": 1
+      },
+      {
+        "slot": 17,
+        "id": "minecraft:iron_ingot",
+        "count": 2
+      },
+      {
+        "slot": 18,
+        "id": "minecraft:coal",
+        "count": 1
+      },
+      {
+        "slot": 19,
+        "id": "minecraft:smooth_basalt",
+        "count": 3
+      },
+      {
+        "slot": 20,
+        "id": "minecraft:copper_ingot",
+        "count": 3
+      },
+      {
+        "slot": 21,
+        "id": "minecraft:wooden_pickaxe",
+        "count": 1
+      },
+      {
+        "slot": 22,
+        "id": "minecraft:cobblestone",
+        "count": 64
+      },
+      {
+        "slot": 23,
+        "id": "minecraft:cobblestone",
+        "count": 51
+      },
+      {
+        "slot": 24,
+        "id": "minecraft:dirt",
+        "count": 11
+      },
+      {
+        "slot": 25,
+        "id": "create:shaft",
+        "count": 8
+      },
+      {
+        "slot": 26,
+        "id": "minecraft:iron_nugget",
+        "count": 5
+      }
+    ],
+    "tick": 445,
+    "ms": 1794609897871
+  },
+  "动作与耗时": [
+    {
+      "action": "原生加载同一生存玩家",
+      "elapsedMs": 5352,
+      "tick": 1,
+      "state": {
+        "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+        "dimension": "minecraft:overworld",
+        "x": -863.5,
+        "y": 84,
+        "z": 189.5,
+        "creative": false,
+        "spectator": false,
+        "fakePlayer": false,
+        "op": false,
+        "permissions": {
+          "level0": true,
+          "level1": false,
+          "level2": false,
+          "level3": false,
+          "level4": false
+        },
+        "online": true,
+        "level": 1,
+        "stage": 0,
+        "balance": 20,
+        "xp": 60,
+        "researchWater": false,
+        "researchMagic": false,
+        "inventory": [
+          {
+            "slot": 0,
+            "id": "tide:fishing_journal",
+            "count": 1
+          },
+          {
+            "slot": 1,
+            "id": "touhou_little_maid:smart_slab_init",
+            "count": 1
+          },
+          {
+            "slot": 2,
+            "id": "patchouli:guide_book",
+            "count": 1
+          },
+          {
+            "slot": 3,
+            "id": "supplementaries:fire_pit",
+            "count": 1
+          },
+          {
+            "slot": 4,
+            "id": "minecraft:white_bed",
+            "count": 1
+          },
+          {
+            "slot": 5,
+            "id": "ars_nouveau:worn_notebook",
+            "count": 1
+          },
+          {
+            "slot": 6,
+            "id": "minecraft:iron_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 7,
+            "id": "minecraft:cobblestone",
+            "count": 62
+          },
+          {
+            "slot": 8,
+            "id": "kubejs:server_menu",
+            "count": 1
+          },
+          {
+            "slot": 9,
+            "id": "minecraft:torch",
+            "count": 30
+          },
+          {
+            "slot": 10,
+            "id": "minecraft:flint",
+            "count": 1
+          },
+          {
+            "slot": 11,
+            "id": "minecraft:gravel",
+            "count": 2
+          },
+          {
+            "slot": 12,
+            "id": "lightmanscurrency:coin_iron",
+            "count": 2
+          },
+          {
+            "slot": 13,
+            "id": "farmersdelight:cabbage_seeds",
+            "count": 1
+          },
+          {
+            "slot": 14,
+            "id": "minecraft:stick",
+            "count": 1
+          },
+          {
+            "slot": 15,
+            "id": "minecraft:stone_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 16,
+            "id": "minecraft:crafting_table",
+            "count": 1
+          },
+          {
+            "slot": 17,
+            "id": "minecraft:iron_ingot",
+            "count": 2
+          },
+          {
+            "slot": 18,
+            "id": "minecraft:coal",
+            "count": 1
+          },
+          {
+            "slot": 19,
+            "id": "minecraft:smooth_basalt",
+            "count": 3
+          },
+          {
+            "slot": 20,
+            "id": "minecraft:copper_ingot",
+            "count": 3
+          },
+          {
+            "slot": 21,
+            "id": "minecraft:wooden_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 22,
+            "id": "minecraft:cobblestone",
+            "count": 64
+          },
+          {
+            "slot": 23,
+            "id": "minecraft:cobblestone",
+            "count": 51
+          },
+          {
+            "slot": 24,
+            "id": "minecraft:dirt",
+            "count": 11
+          },
+          {
+            "slot": 25,
+            "id": "create:shaft",
+            "count": 8
+          },
+          {
+            "slot": 26,
+            "id": "minecraft:iron_nugget",
+            "count": 5
+          }
+        ],
+        "tick": 1,
+        "ms": 1794609861219
+      },
+      "detail": null
+    },
+    {
+      "action": "模拟客户端就绪",
+      "elapsedMs": 6783,
+      "tick": 6,
+      "state": {
+        "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+        "dimension": "minecraft:overworld",
+        "x": -863.5,
+        "y": 84,
+        "z": 189.5,
+        "creative": false,
+        "spectator": false,
+        "fakePlayer": false,
+        "op": false,
+        "permissions": {
+          "level0": true,
+          "level1": false,
+          "level2": false,
+          "level3": false,
+          "level4": false
+        },
+        "online": true,
+        "level": 1,
+        "stage": 0,
+        "balance": 20,
+        "xp": 60,
+        "researchWater": false,
+        "researchMagic": false,
+        "inventory": [
+          {
+            "slot": 0,
+            "id": "tide:fishing_journal",
+            "count": 1
+          },
+          {
+            "slot": 1,
+            "id": "touhou_little_maid:smart_slab_init",
+            "count": 1
+          },
+          {
+            "slot": 2,
+            "id": "patchouli:guide_book",
+            "count": 1
+          },
+          {
+            "slot": 3,
+            "id": "supplementaries:fire_pit",
+            "count": 1
+          },
+          {
+            "slot": 4,
+            "id": "minecraft:white_bed",
+            "count": 1
+          },
+          {
+            "slot": 5,
+            "id": "ars_nouveau:worn_notebook",
+            "count": 1
+          },
+          {
+            "slot": 6,
+            "id": "minecraft:iron_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 7,
+            "id": "minecraft:cobblestone",
+            "count": 62
+          },
+          {
+            "slot": 8,
+            "id": "kubejs:server_menu",
+            "count": 1
+          },
+          {
+            "slot": 9,
+            "id": "minecraft:torch",
+            "count": 30
+          },
+          {
+            "slot": 10,
+            "id": "minecraft:flint",
+            "count": 1
+          },
+          {
+            "slot": 11,
+            "id": "minecraft:gravel",
+            "count": 2
+          },
+          {
+            "slot": 12,
+            "id": "lightmanscurrency:coin_iron",
+            "count": 2
+          },
+          {
+            "slot": 13,
+            "id": "farmersdelight:cabbage_seeds",
+            "count": 1
+          },
+          {
+            "slot": 14,
+            "id": "minecraft:stick",
+            "count": 1
+          },
+          {
+            "slot": 15,
+            "id": "minecraft:stone_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 16,
+            "id": "minecraft:crafting_table",
+            "count": 1
+          },
+          {
+            "slot": 17,
+            "id": "minecraft:iron_ingot",
+            "count": 2
+          },
+          {
+            "slot": 18,
+            "id": "minecraft:coal",
+            "count": 1
+          },
+          {
+            "slot": 19,
+            "id": "minecraft:smooth_basalt",
+            "count": 3
+          },
+          {
+            "slot": 20,
+            "id": "minecraft:copper_ingot",
+            "count": 3
+          },
+          {
+            "slot": 21,
+            "id": "minecraft:wooden_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 22,
+            "id": "minecraft:cobblestone",
+            "count": 64
+          },
+          {
+            "slot": 23,
+            "id": "minecraft:cobblestone",
+            "count": 51
+          },
+          {
+            "slot": 24,
+            "id": "minecraft:dirt",
+            "count": 11
+          },
+          {
+            "slot": 25,
+            "id": "create:shaft",
+            "count": 8
+          },
+          {
+            "slot": 26,
+            "id": "minecraft:iron_nugget",
+            "count": 5
+          }
+        ],
+        "tick": 6,
+        "ms": 1794609862633
+      },
+      "detail": null
+    },
+    {
+      "action": "同一玩家旧档连续",
+      "elapsedMs": 8217,
+      "tick": 23,
+      "state": {
+        "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+        "dimension": "minecraft:overworld",
+        "x": -863.5,
+        "y": 84,
+        "z": 189.5,
+        "creative": false,
+        "spectator": false,
+        "fakePlayer": false,
+        "op": false,
+        "permissions": {
+          "level0": true,
+          "level1": false,
+          "level2": false,
+          "level3": false,
+          "level4": false
+        },
+        "online": true,
+        "level": 1,
+        "stage": 0,
+        "balance": 20,
+        "xp": 60,
+        "researchWater": false,
+        "researchMagic": false,
+        "inventory": [
+          {
+            "slot": 0,
+            "id": "tide:fishing_journal",
+            "count": 1
+          },
+          {
+            "slot": 1,
+            "id": "touhou_little_maid:smart_slab_init",
+            "count": 1
+          },
+          {
+            "slot": 2,
+            "id": "patchouli:guide_book",
+            "count": 1
+          },
+          {
+            "slot": 3,
+            "id": "supplementaries:fire_pit",
+            "count": 1
+          },
+          {
+            "slot": 4,
+            "id": "minecraft:white_bed",
+            "count": 1
+          },
+          {
+            "slot": 5,
+            "id": "ars_nouveau:worn_notebook",
+            "count": 1
+          },
+          {
+            "slot": 6,
+            "id": "minecraft:iron_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 7,
+            "id": "minecraft:cobblestone",
+            "count": 62
+          },
+          {
+            "slot": 8,
+            "id": "kubejs:server_menu",
+            "count": 1
+          },
+          {
+            "slot": 9,
+            "id": "minecraft:torch",
+            "count": 30
+          },
+          {
+            "slot": 10,
+            "id": "minecraft:flint",
+            "count": 1
+          },
+          {
+            "slot": 11,
+            "id": "minecraft:gravel",
+            "count": 2
+          },
+          {
+            "slot": 12,
+            "id": "lightmanscurrency:coin_iron",
+            "count": 2
+          },
+          {
+            "slot": 13,
+            "id": "farmersdelight:cabbage_seeds",
+            "count": 1
+          },
+          {
+            "slot": 14,
+            "id": "minecraft:stick",
+            "count": 1
+          },
+          {
+            "slot": 15,
+            "id": "minecraft:stone_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 16,
+            "id": "minecraft:crafting_table",
+            "count": 1
+          },
+          {
+            "slot": 17,
+            "id": "minecraft:iron_ingot",
+            "count": 2
+          },
+          {
+            "slot": 18,
+            "id": "minecraft:coal",
+            "count": 1
+          },
+          {
+            "slot": 19,
+            "id": "minecraft:smooth_basalt",
+            "count": 3
+          },
+          {
+            "slot": 20,
+            "id": "minecraft:copper_ingot",
+            "count": 3
+          },
+          {
+            "slot": 21,
+            "id": "minecraft:wooden_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 22,
+            "id": "minecraft:cobblestone",
+            "count": 64
+          },
+          {
+            "slot": 23,
+            "id": "minecraft:cobblestone",
+            "count": 51
+          },
+          {
+            "slot": 24,
+            "id": "minecraft:dirt",
+            "count": 11
+          },
+          {
+            "slot": 25,
+            "id": "create:shaft",
+            "count": 8
+          },
+          {
+            "slot": 26,
+            "id": "minecraft:iron_nugget",
+            "count": 5
+          }
+        ],
+        "tick": 23,
+        "ms": 1794609864028
+      },
+      "detail": null
+    },
+    {
+      "action": "原生恢复本人制作记录",
+      "elapsedMs": 11748,
+      "tick": 47,
+      "state": {
+        "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+        "dimension": "minecraft:overworld",
+        "x": -863.5,
+        "y": 84,
+        "z": 189.5,
+        "creative": false,
+        "spectator": false,
+        "fakePlayer": false,
+        "op": false,
+        "permissions": {
+          "level0": true,
+          "level1": false,
+          "level2": false,
+          "level3": false,
+          "level4": false
+        },
+        "online": true,
+        "level": 1,
+        "stage": 0,
+        "balance": 20,
+        "xp": 60,
+        "researchWater": false,
+        "researchMagic": false,
+        "inventory": [
+          {
+            "slot": 0,
+            "id": "tide:fishing_journal",
+            "count": 1
+          },
+          {
+            "slot": 1,
+            "id": "touhou_little_maid:smart_slab_init",
+            "count": 1
+          },
+          {
+            "slot": 2,
+            "id": "patchouli:guide_book",
+            "count": 1
+          },
+          {
+            "slot": 3,
+            "id": "supplementaries:fire_pit",
+            "count": 1
+          },
+          {
+            "slot": 4,
+            "id": "minecraft:white_bed",
+            "count": 1
+          },
+          {
+            "slot": 5,
+            "id": "ars_nouveau:worn_notebook",
+            "count": 1
+          },
+          {
+            "slot": 6,
+            "id": "minecraft:iron_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 7,
+            "id": "minecraft:cobblestone",
+            "count": 62
+          },
+          {
+            "slot": 8,
+            "id": "kubejs:server_menu",
+            "count": 1
+          },
+          {
+            "slot": 9,
+            "id": "minecraft:torch",
+            "count": 30
+          },
+          {
+            "slot": 10,
+            "id": "minecraft:flint",
+            "count": 1
+          },
+          {
+            "slot": 11,
+            "id": "minecraft:gravel",
+            "count": 2
+          },
+          {
+            "slot": 12,
+            "id": "lightmanscurrency:coin_iron",
+            "count": 2
+          },
+          {
+            "slot": 13,
+            "id": "farmersdelight:cabbage_seeds",
+            "count": 1
+          },
+          {
+            "slot": 14,
+            "id": "minecraft:stick",
+            "count": 1
+          },
+          {
+            "slot": 15,
+            "id": "minecraft:stone_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 16,
+            "id": "minecraft:crafting_table",
+            "count": 1
+          },
+          {
+            "slot": 17,
+            "id": "minecraft:iron_ingot",
+            "count": 2
+          },
+          {
+            "slot": 18,
+            "id": "minecraft:coal",
+            "count": 1
+          },
+          {
+            "slot": 19,
+            "id": "minecraft:smooth_basalt",
+            "count": 3
+          },
+          {
+            "slot": 20,
+            "id": "minecraft:copper_ingot",
+            "count": 3
+          },
+          {
+            "slot": 21,
+            "id": "minecraft:wooden_pickaxe",
+            "count": 1
+          },
+          {
+            "slot": 22,
+            "id": "minecraft:cobblestone",
+            "count": 64
+          },
+          {
+            "slot": 23,
+            "id": "minecraft:cobblestone",
+            "count": 51
+          },
+          {
+            "slot": 24,
+            "id": "minecraft:dirt",
+            "count": 11
+          },
+          {
+            "slot": 25,
+            "id": "create:shaft",
+            "count": 8
+          },
+          {
+            "slot": 26,
+            "id": "minecraft:iron_nugget",
+            "count": 5
+          }
+        ],
+        "tick": 47,
+        "ms": 1794609867529
+      },
+      "detail": {
+        "shaft": 8,
+        "cobble": 177,
+        "balance": 20
+      }
+    }
+  ],
+  "路线": [
+    {
+      "index": 0,
+      "from": [
+        -863.5,
+        84.0,
+        189.5
+      ],
+      "target": [
+        -863.5,
+        83.0,
+        188.5
+      ],
+      "frames": [
+        {
+          "requested": [
+            -863.5,
+            84.0,
+            189.4
+          ],
+          "actual": [
+            -863.5,
+            84.0,
+            189.4
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -863.5,
+            84.0,
+            189.3
+          ],
+          "actual": [
+            -863.5,
+            84.0,
+            189.3
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -863.5,
+            84.0,
+            189.2
+          ],
+          "actual": [
+            -863.5,
+            84.0,
+            189.2
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -863.5,
+            84.0,
+            189.1
+          ],
+          "actual": [
+            -863.5,
+            84.0,
+            189.1
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -863.5,
+            84.0,
+            189.0
+          ],
+          "actual": [
+            -863.5,
+            84.0,
+            189.0
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -863.5,
+            84.0,
+            188.9
+          ],
+          "actual": [
+            -863.5,
+            84.0,
+            188.9
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -863.5,
+            84.0,
+            188.8
+          ],
+          "actual": [
+            -863.5,
+            84.0,
+            188.8
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -863.5,
+            84.0,
+            188.7
+          ],
+          "actual": [
+            -863.5,
+            84.0,
+            188.7
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -863.5,
+            83.9216,
+            188.6
+          ],
+          "actual": [
+            -863.5,
+            83.9216,
+            188.6
+          ],
+          "ceilingLimited": false,
+          "falling": true
+        },
+        {
+          "requested": [
+            -863.5,
+            83.766368,
+            188.5
+          ],
+          "actual": [
+            -863.5,
+            83.766368,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": true
+        },
+        {
+          "requested": [
+            -863.5,
+            83.53584064,
+            188.5
+          ],
+          "actual": [
+            -863.5,
+            83.53584064,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": true
+        },
+        {
+          "requested": [
+            -863.5,
+            83.23152382720001,
+            188.5
+          ],
+          "actual": [
+            -863.5,
+            83.23152382720001,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": true
+        },
+        {
+          "requested": [
+            -863.5,
+            83.0,
+            188.5
+          ],
+          "actual": [
+            -863.5,
+            83.0,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": true
+        },
+        {
+          "requested": [
+            -863.5,
+            83.0,
+            188.5
+          ],
+          "actual": [
+            -863.5,
+            83.0,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": true
+        },
+        {
+          "requested": [
+            -863.5,
+            83.0,
+            188.5
+          ],
+          "actual": [
+            -863.5,
+            83.0,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": true
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "from": [
+        -863.5,
+        83.0,
+        188.5
+      ],
+      "target": [
+        -862.5,
+        84.0,
+        188.5
+      ],
+      "frames": [
+        {
+          "requested": [
+            -863.5,
+            83.42,
+            188.5
+          ],
+          "actual": [
+            -863.5,
+            83.42,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -863.5,
+            83.7532,
+            188.5
+          ],
+          "actual": [
+            -863.5,
+            83.7532,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -863.3333333333334,
+            84.001336,
+            188.5
+          ],
+          "actual": [
+            -863.3333333333334,
+            84.001336,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -863.1666666666666,
+            84.16610928,
+            188.5
+          ],
+          "actual": [
+            -863.1666666666666,
+            84.16610928,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -863.0,
+            84.2491870944,
+            188.5
+          ],
+          "actual": [
+            -863.0,
+            84.2491870944,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -862.8333333333334,
+            84.252203352512,
+            188.5
+          ],
+          "actual": [
+            -862.8333333333334,
+            84.252203352512,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -862.6666666666666,
+            84.17675928546176,
+            188.5
+          ],
+          "actual": [
+            -862.6666666666666,
+            84.17675928546176,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -862.5,
+            84.02442409975252,
+            188.5
+          ],
+          "actual": [
+            -862.5,
+            84.02442409975252,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -862.5,
+            84.0,
+            188.5
+          ],
+          "actual": [
+            -862.5,
+            84.0,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -862.5,
+            84.0,
+            188.5
+          ],
+          "actual": [
+            -862.5,
+            84.0,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -862.5,
+            84.0,
+            188.5
+          ],
+          "actual": [
+            -862.5,
+            84.0,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -862.5,
+            84.0,
+            188.5
+          ],
+          "actual": [
+            -862.5,
+            84.0,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -862.5,
+            84.0,
+            188.5
+          ],
+          "actual": [
+            -862.5,
+            84.0,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -862.5,
+            84.0,
+            188.5
+          ],
+          "actual": [
+            -862.5,
+            84.0,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -862.5,
+            84.0,
+            188.5
+          ],
+          "actual": [
+            -862.5,
+            84.0,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "from": [
+        -862.5,
+        84.0,
+        188.5
+      ],
+      "target": [
+        -861.5,
+        85.0,
+        188.5
+      ],
+      "frames": [
+        {
+          "requested": [
+            -862.5,
+            84.42,
+            188.5
+          ],
+          "actual": [
+            -862.5,
+            84.42,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -862.5,
+            84.7532,
+            188.5
+          ],
+          "actual": [
+            -862.5,
+            84.7532,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -862.3333333333334,
+            85.001336,
+            188.5
+          ],
+          "actual": [
+            -862.3333333333334,
+            85.001336,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -862.1666666666666,
+            85.16610928,
+            188.5
+          ],
+          "actual": [
+            -862.1666666666666,
+            85.16610928,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -862.0,
+            85.19,
+            188.5
+          ],
+          "actual": [
+            -862.0,
+            85.19,
+            188.5
+          ],
+          "ceilingLimited": true,
+          "falling": false
+        },
+        {
+          "requested": [
+            -861.8333333333334,
+            85.19,
+            188.5
+          ],
+          "actual": [
+            -861.8333333333334,
+            85.19,
+            188.5
+          ],
+          "ceilingLimited": true,
+          "falling": false
+        },
+        {
+          "requested": [
+            -861.6666666666666,
+            85.17675928546176,
+            188.5
+          ],
+          "actual": [
+            -861.6666666666666,
+            85.17675928546176,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -861.5,
+            85.02442409975252,
+            188.5
+          ],
+          "actual": [
+            -861.5,
+            85.02442409975252,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -861.5,
+            85.0,
+            188.5
+          ],
+          "actual": [
+            -861.5,
+            85.0,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -861.5,
+            85.0,
+            188.5
+          ],
+          "actual": [
+            -861.5,
+            85.0,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -861.5,
+            85.0,
+            188.5
+          ],
+          "actual": [
+            -861.5,
+            85.0,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -861.5,
+            85.0,
+            188.5
+          ],
+          "actual": [
+            -861.5,
+            85.0,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -861.5,
+            85.0,
+            188.5
+          ],
+          "actual": [
+            -861.5,
+            85.0,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -861.5,
+            85.0,
+            188.5
+          ],
+          "actual": [
+            -861.5,
+            85.0,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -861.5,
+            85.0,
+            188.5
+          ],
+          "actual": [
+            -861.5,
+            85.0,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "from": [
+        -861.5,
+        85.0,
+        188.5
+      ],
+      "target": [
+        -860.5,
+        86.0,
+        188.5
+      ],
+      "frames": [
+        {
+          "requested": [
+            -861.5,
+            85.42,
+            188.5
+          ],
+          "actual": [
+            -861.5,
+            85.42,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -861.5,
+            85.7532,
+            188.5
+          ],
+          "actual": [
+            -861.5,
+            85.7532,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -861.3333333333334,
+            86.001336,
+            188.5
+          ],
+          "actual": [
+            -861.3333333333334,
+            86.001336,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -861.1666666666666,
+            86.16610928,
+            188.5
+          ],
+          "actual": [
+            -861.1666666666666,
+            86.16610928,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -861.0,
+            86.2491870944,
+            188.5
+          ],
+          "actual": [
+            -861.0,
+            86.2491870944,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -860.8333333333334,
+            86.252203352512,
+            188.5
+          ],
+          "actual": [
+            -860.8333333333334,
+            86.252203352512,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -860.6666666666666,
+            86.17675928546176,
+            188.5
+          ],
+          "actual": [
+            -860.6666666666666,
+            86.17675928546176,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -860.5,
+            86.02442409975252,
+            188.5
+          ],
+          "actual": [
+            -860.5,
+            86.02442409975252,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -860.5,
+            86.0,
+            188.5
+          ],
+          "actual": [
+            -860.5,
+            86.0,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -860.5,
+            86.0,
+            188.5
+          ],
+          "actual": [
+            -860.5,
+            86.0,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -860.5,
+            86.0,
+            188.5
+          ],
+          "actual": [
+            -860.5,
+            86.0,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -860.5,
+            86.0,
+            188.5
+          ],
+          "actual": [
+            -860.5,
+            86.0,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -860.5,
+            86.0,
+            188.5
+          ],
+          "actual": [
+            -860.5,
+            86.0,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -860.5,
+            86.0,
+            188.5
+          ],
+          "actual": [
+            -860.5,
+            86.0,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -860.5,
+            86.0,
+            188.5
+          ],
+          "actual": [
+            -860.5,
+            86.0,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "from": [
+        -860.5,
+        86.0,
+        188.5
+      ],
+      "target": [
+        -859.5,
+        87.0,
+        188.5
+      ],
+      "frames": [
+        {
+          "requested": [
+            -860.5,
+            86.42,
+            188.5
+          ],
+          "actual": [
+            -860.5,
+            86.42,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -860.5,
+            86.7532,
+            188.5
+          ],
+          "actual": [
+            -860.5,
+            86.7532,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -860.3333333333334,
+            87.001336,
+            188.5
+          ],
+          "actual": [
+            -860.3333333333334,
+            87.001336,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -860.1666666666666,
+            87.16610928,
+            188.5
+          ],
+          "actual": [
+            -860.1666666666666,
+            87.16610928,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -860.0,
+            87.2491870944,
+            188.5
+          ],
+          "actual": [
+            -860.0,
+            87.2491870944,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -859.8333333333334,
+            87.252203352512,
+            188.5
+          ],
+          "actual": [
+            -859.8333333333334,
+            87.252203352512,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -859.6666666666666,
+            87.17675928546176,
+            188.5
+          ],
+          "actual": [
+            -859.6666666666666,
+            87.17675928546176,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -859.5,
+            87.02442409975252,
+            188.5
+          ],
+          "actual": [
+            -859.5,
+            87.02442409975252,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -859.5,
+            87.0,
+            188.5
+          ],
+          "actual": [
+            -859.5,
+            87.0,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -859.5,
+            87.0,
+            188.5
+          ],
+          "actual": [
+            -859.5,
+            87.0,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -859.5,
+            87.0,
+            188.5
+          ],
+          "actual": [
+            -859.5,
+            87.0,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -859.5,
+            87.0,
+            188.5
+          ],
+          "actual": [
+            -859.5,
+            87.0,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -859.5,
+            87.0,
+            188.5
+          ],
+          "actual": [
+            -859.5,
+            87.0,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -859.5,
+            87.0,
+            188.5
+          ],
+          "actual": [
+            -859.5,
+            87.0,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -859.5,
+            87.0,
+            188.5
+          ],
+          "actual": [
+            -859.5,
+            87.0,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "from": [
+        -859.5,
+        87.0,
+        188.5
+      ],
+      "target": [
+        -859.5,
+        88.0,
+        189.5
+      ],
+      "frames": [
+        {
+          "requested": [
+            -859.5,
+            87.42,
+            188.5
+          ],
+          "actual": [
+            -859.5,
+            87.42,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -859.5,
+            87.7532,
+            188.5
+          ],
+          "actual": [
+            -859.5,
+            87.7532,
+            188.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -859.5,
+            88.001336,
+            188.66666666666666
+          ],
+          "actual": [
+            -859.5,
+            88.001336,
+            188.66666666666666
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -859.5,
+            88.16610928,
+            188.83333333333334
+          ],
+          "actual": [
+            -859.5,
+            88.16610928,
+            188.83333333333334
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -859.5,
+            88.2491870944,
+            189.0
+          ],
+          "actual": [
+            -859.5,
+            88.2491870944,
+            189.0
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -859.5,
+            88.252203352512,
+            189.16666666666666
+          ],
+          "actual": [
+            -859.5,
+            88.252203352512,
+            189.16666666666666
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -859.5,
+            88.17675928546176,
+            189.33333333333334
+          ],
+          "actual": [
+            -859.5,
+            88.17675928546176,
+            189.33333333333334
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -859.5,
+            88.02442409975252,
+            189.5
+          ],
+          "actual": [
+            -859.5,
+            88.02442409975252,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -859.5,
+            88.0,
+            189.5
+          ],
+          "actual": [
+            -859.5,
+            88.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -859.5,
+            88.0,
+            189.5
+          ],
+          "actual": [
+            -859.5,
+            88.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -859.5,
+            88.0,
+            189.5
+          ],
+          "actual": [
+            -859.5,
+            88.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -859.5,
+            88.0,
+            189.5
+          ],
+          "actual": [
+            -859.5,
+            88.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -859.5,
+            88.0,
+            189.5
+          ],
+          "actual": [
+            -859.5,
+            88.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -859.5,
+            88.0,
+            189.5
+          ],
+          "actual": [
+            -859.5,
+            88.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -859.5,
+            88.0,
+            189.5
+          ],
+          "actual": [
+            -859.5,
+            88.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "from": [
+        -859.5,
+        88.0,
+        189.5
+      ],
+      "target": [
+        -858.5,
+        89.0,
+        189.5
+      ],
+      "frames": [
+        {
+          "requested": [
+            -859.5,
+            88.42,
+            189.5
+          ],
+          "actual": [
+            -859.5,
+            88.42,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -859.5,
+            88.7532,
+            189.5
+          ],
+          "actual": [
+            -859.5,
+            88.7532,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -859.3333333333334,
+            89.001336,
+            189.5
+          ],
+          "actual": [
+            -859.3333333333334,
+            89.001336,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -859.1666666666666,
+            89.16610928,
+            189.5
+          ],
+          "actual": [
+            -859.1666666666666,
+            89.16610928,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -859.0,
+            89.2491870944,
+            189.5
+          ],
+          "actual": [
+            -859.0,
+            89.2491870944,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -858.8333333333334,
+            89.252203352512,
+            189.5
+          ],
+          "actual": [
+            -858.8333333333334,
+            89.252203352512,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -858.6666666666666,
+            89.17675928546176,
+            189.5
+          ],
+          "actual": [
+            -858.6666666666666,
+            89.17675928546176,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -858.5,
+            89.02442409975252,
+            189.5
+          ],
+          "actual": [
+            -858.5,
+            89.02442409975252,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -858.5,
+            89.0,
+            189.5
+          ],
+          "actual": [
+            -858.5,
+            89.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -858.5,
+            89.0,
+            189.5
+          ],
+          "actual": [
+            -858.5,
+            89.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -858.5,
+            89.0,
+            189.5
+          ],
+          "actual": [
+            -858.5,
+            89.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -858.5,
+            89.0,
+            189.5
+          ],
+          "actual": [
+            -858.5,
+            89.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -858.5,
+            89.0,
+            189.5
+          ],
+          "actual": [
+            -858.5,
+            89.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -858.5,
+            89.0,
+            189.5
+          ],
+          "actual": [
+            -858.5,
+            89.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -858.5,
+            89.0,
+            189.5
+          ],
+          "actual": [
+            -858.5,
+            89.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "from": [
+        -858.5,
+        89.0,
+        189.5
+      ],
+      "target": [
+        -857.5,
+        88.0,
+        189.5
+      ],
+      "frames": [
+        {
+          "requested": [
+            -858.4,
+            89.0,
+            189.5
+          ],
+          "actual": [
+            -858.4,
+            89.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -858.3,
+            89.0,
+            189.5
+          ],
+          "actual": [
+            -858.3,
+            89.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -858.2,
+            89.0,
+            189.5
+          ],
+          "actual": [
+            -858.2,
+            89.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -858.1,
+            89.0,
+            189.5
+          ],
+          "actual": [
+            -858.1,
+            89.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -858.0,
+            89.0,
+            189.5
+          ],
+          "actual": [
+            -858.0,
+            89.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -857.9,
+            89.0,
+            189.5
+          ],
+          "actual": [
+            -857.9,
+            89.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -857.8,
+            89.0,
+            189.5
+          ],
+          "actual": [
+            -857.8,
+            89.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -857.7,
+            89.0,
+            189.5
+          ],
+          "actual": [
+            -857.7,
+            89.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -857.6,
+            88.9216,
+            189.5
+          ],
+          "actual": [
+            -857.6,
+            88.9216,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": true
+        },
+        {
+          "requested": [
+            -857.5,
+            88.766368,
+            189.5
+          ],
+          "actual": [
+            -857.5,
+            88.766368,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": true
+        },
+        {
+          "requested": [
+            -857.5,
+            88.53584064,
+            189.5
+          ],
+          "actual": [
+            -857.5,
+            88.53584064,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": true
+        },
+        {
+          "requested": [
+            -857.5,
+            88.23152382720001,
+            189.5
+          ],
+          "actual": [
+            -857.5,
+            88.23152382720001,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": true
+        },
+        {
+          "requested": [
+            -857.5,
+            88.0,
+            189.5
+          ],
+          "actual": [
+            -857.5,
+            88.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": true
+        },
+        {
+          "requested": [
+            -857.5,
+            88.0,
+            189.5
+          ],
+          "actual": [
+            -857.5,
+            88.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": true
+        },
+        {
+          "requested": [
+            -857.5,
+            88.0,
+            189.5
+          ],
+          "actual": [
+            -857.5,
+            88.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": true
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "from": [
+        -857.5,
+        88.0,
+        189.5
+      ],
+      "target": [
+        -856.5,
+        87.0,
+        189.5
+      ],
+      "frames": [
+        {
+          "requested": [
+            -857.4,
+            88.0,
+            189.5
+          ],
+          "actual": [
+            -857.4,
+            88.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -857.3,
+            88.0,
+            189.5
+          ],
+          "actual": [
+            -857.3,
+            88.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -857.2,
+            88.0,
+            189.5
+          ],
+          "actual": [
+            -857.2,
+            88.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -857.1,
+            88.0,
+            189.5
+          ],
+          "actual": [
+            -857.1,
+            88.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -857.0,
+            88.0,
+            189.5
+          ],
+          "actual": [
+            -857.0,
+            88.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -856.9,
+            88.0,
+            189.5
+          ],
+          "actual": [
+            -856.9,
+            88.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -856.8,
+            88.0,
+            189.5
+          ],
+          "actual": [
+            -856.8,
+            88.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -856.7,
+            88.0,
+            189.5
+          ],
+          "actual": [
+            -856.7,
+            88.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -856.6,
+            87.9216,
+            189.5
+          ],
+          "actual": [
+            -856.6,
+            87.9216,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": true
+        },
+        {
+          "requested": [
+            -856.5,
+            87.766368,
+            189.5
+          ],
+          "actual": [
+            -856.5,
+            87.766368,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": true
+        },
+        {
+          "requested": [
+            -856.5,
+            87.53584064,
+            189.5
+          ],
+          "actual": [
+            -856.5,
+            87.53584064,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": true
+        },
+        {
+          "requested": [
+            -856.5,
+            87.23152382720001,
+            189.5
+          ],
+          "actual": [
+            -856.5,
+            87.23152382720001,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": true
+        },
+        {
+          "requested": [
+            -856.5,
+            87.0,
+            189.5
+          ],
+          "actual": [
+            -856.5,
+            87.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": true
+        },
+        {
+          "requested": [
+            -856.5,
+            87.0,
+            189.5
+          ],
+          "actual": [
+            -856.5,
+            87.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": true
+        },
+        {
+          "requested": [
+            -856.5,
+            87.0,
+            189.5
+          ],
+          "actual": [
+            -856.5,
+            87.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": true
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "from": [
+        -856.5,
+        87.0,
+        189.5
+      ],
+      "target": [
+        -855.5,
+        87.0,
+        189.5
+      ],
+      "frames": [
+        {
+          "requested": [
+            -856.4,
+            87.0,
+            189.5
+          ],
+          "actual": [
+            -856.4,
+            87.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -856.3,
+            87.0,
+            189.5
+          ],
+          "actual": [
+            -856.3,
+            87.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -856.2,
+            87.0,
+            189.5
+          ],
+          "actual": [
+            -856.2,
+            87.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -856.1,
+            87.0,
+            189.5
+          ],
+          "actual": [
+            -856.1,
+            87.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -856.0,
+            87.0,
+            189.5
+          ],
+          "actual": [
+            -856.0,
+            87.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -855.9,
+            87.0,
+            189.5
+          ],
+          "actual": [
+            -855.9,
+            87.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -855.8,
+            87.0,
+            189.5
+          ],
+          "actual": [
+            -855.8,
+            87.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -855.7,
+            87.0,
+            189.5
+          ],
+          "actual": [
+            -855.7,
+            87.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -855.6,
+            87.0,
+            189.5
+          ],
+          "actual": [
+            -855.6,
+            87.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -855.5,
+            87.0,
+            189.5
+          ],
+          "actual": [
+            -855.5,
+            87.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "from": [
+        -855.5,
+        87.0,
+        189.5
+      ],
+      "target": [
+        -854.5,
+        86.0,
+        189.5
+      ],
+      "frames": [
+        {
+          "requested": [
+            -855.4,
+            87.0,
+            189.5
+          ],
+          "actual": [
+            -855.4,
+            87.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -855.3,
+            87.0,
+            189.5
+          ],
+          "actual": [
+            -855.3,
+            87.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -855.2,
+            87.0,
+            189.5
+          ],
+          "actual": [
+            -855.2,
+            87.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -855.1,
+            87.0,
+            189.5
+          ],
+          "actual": [
+            -855.1,
+            87.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -855.0,
+            87.0,
+            189.5
+          ],
+          "actual": [
+            -855.0,
+            87.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -854.9,
+            87.0,
+            189.5
+          ],
+          "actual": [
+            -854.9,
+            87.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -854.8,
+            87.0,
+            189.5
+          ],
+          "actual": [
+            -854.8,
+            87.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -854.7,
+            87.0,
+            189.5
+          ],
+          "actual": [
+            -854.7,
+            87.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": false
+        },
+        {
+          "requested": [
+            -854.6,
+            86.9216,
+            189.5
+          ],
+          "actual": [
+            -854.6,
+            86.9216,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": true
+        },
+        {
+          "requested": [
+            -854.5,
+            86.766368,
+            189.5
+          ],
+          "actual": [
+            -854.5,
+            86.766368,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": true
+        },
+        {
+          "requested": [
+            -854.5,
+            86.53584064,
+            189.5
+          ],
+          "actual": [
+            -854.5,
+            86.53584064,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": true
+        },
+        {
+          "requested": [
+            -854.5,
+            86.23152382720001,
+            189.5
+          ],
+          "actual": [
+            -854.5,
+            86.23152382720001,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": true
+        },
+        {
+          "requested": [
+            -854.5,
+            86.0,
+            189.5
+          ],
+          "actual": [
+            -854.5,
+            86.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": true
+        },
+        {
+          "requested": [
+            -854.5,
+            86.0,
+            189.5
+          ],
+          "actual": [
+            -854.5,
+            86.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": true
+        },
+        {
+          "requested": [
+            -854.5,
+            86.0,
+            189.5
+          ],
+          "actual": [
+            -854.5,
+            86.0,
+            189.5
+          ],
+          "ceilingLimited": false,
+          "falling": true
+        }
+      ]
+    }
+  ],
+  "真实采木": [],
+  "结果": "走11段后目标原生支撑检查失败，10/11、退出1；候选脚位(-854,86,189)下方pink_tulip非实心，未开始采木。",
+  "新增签名": [],
+  "集成对比": "上一轮 xh_machine_access JsonSyntaxException 与其堆栈本轮未出现；仅说明本轮日志差异，不代替策略独立复核。",
+  "收支": "未消耗材料；余额20铜，留8轴、177圆石、2铁锭、5铁粒、3铜锭、1煤、30火把。",
+  "报告": "tools/reports/xh12/自然前段寻木采木首跑.json",
+  "源快照": "tools/reports/xh12/自然前段寻木采木源快照.json",
+  "下一步": "以排除植物等非实心方块的实际支撑重新规划，保持同档继续真实采木。",
+  "边界": "路线有离线辅助，研究、个人试炼和晋升未完成。"
+}

@@ -1,0 +1,28 @@
+{
+  "状态": "静态准备，未起服；前两轮止线保留，既有水轮3项失败未撤销。",
+  "执行": "Terra/xhigh；成本未知。",
+  "场景": {
+    "路径": "tools/scenarios/xh13_water_deferred_review.js",
+    "sha256": "6f75e48555d6180d4f764057d3e3587b7a2561bb63b0b17b8d8f32b00bd3d563",
+    "检查": "node --check通过；未验证Rhino或任何运行断言。",
+    "观测": "setup命令才包装公开placed/clicked，原参透传各执行一次；放置和点击参数、tick0/1/2/3/5/10、同BE的IdentityHashMap引用、owner、速度、水流、配置版本/kind、服务器收据和在线状态。clicked原函数前后各排2tick样本，实际先后与执行tick须从运行轨迹验证。错误另记并恢复包装。",
+    "真实动作": "在线普通生存玩家真实useItemOn放置并右键同一水轮；同tick通过PlayerList.remove下线，移除内存连接tick；校验旧对象与原生玩家文件；复用同profile和连接真实重登，在自然通水后本人再次真实右键，核研究及重复动作幂等。合金和轴标志、水源、材料与平台均为隔离夹具。",
+    "两tick判定": "仅在所记录的同tick条件完整时比较该回调预期收据，条件不齐期待无收据；若调度顺序、事件分支或对象不成立不得宣称已证验证路径。未对源码直接签发或更改验证窗口。"
+  },
+  "旧证据": {
+    "第二轮报告": "tools/reports/xh13/延迟动作二轮.json",
+    "已知": "动作瞬间速度与flow均0；3秒后速度-8、flow -1、owner为本人但收据空。两tick时的流速和实际调度先后未记录，不能倒推。"
+  },
+  "实际jar静核": {
+    "路径": "test-server/mods/create-1.21.1-6.0.10.jar",
+    "sha256": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a",
+    "WaterWheelBlockEntity": "构造器setLazyTickRate(60)；lazyTick调用determineAndApplyFlowScore，遍历水轮轴垂直邻位流体向量；getGeneratedSpeed由flowScore夹至[-1,1]后乘8。",
+    "WaterWheelBlock": "onPlace及updateShape均可安排1 tick后的方块tick，因此不能认为必等60 tick，实际时序须动态观测。",
+    "既有拓扑": "复用此前证过可旋转的面向east、小轮旁上方一格水源；此前仅证明晚时动力，不能证明两tick条件已满足。"
+  },
+  "游戏源": {
+    "xh_research.js": "a42408d35f9d4338b6e580e5130a20f20dc728f8438714542992ba59767072c4",
+    "关键路径": "placed临时保存BE和UUID，1tick核同BE后记owner；本人同tick点击临时BE会注册2tick验证，同BE、owner、speed、flow、版本及kind均满足时才写世界收据并按当前在线玩家恢复。"
+  },
+  "限制": "纯诊断候选，等待Sol安排运行；模拟连接重登并非真人网络，未测自然研究、断电、验证前重启、正式服和长期表现。"
+}

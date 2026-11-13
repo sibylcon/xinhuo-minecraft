@@ -1,0 +1,11 @@
+{
+  "状态": "失败保留；setup 强制未加载区块触发 watchdog，零断言，不能判断生产逻辑",
+  "执行": "gpt-6.1-terra/xhigh，实际费用未知",
+  "命令": "LD_TEST_HOST=ld-test tools/scripts/remote.sh scenario xh13_deferred",
+  "原始日志": "tools/reports/scenario/xh13_deferred-1114-0614.log",
+  "日志SHA256": "281587f9c027a4e41085432cf8b5a4666795f778d83f342792c5c6d0d6f83f2f",
+  "首轮场景SHA256": "824e0ae6fcb159b8b9cc6a66583a8e5515173bb3e8c145830124c2061aa363af",
+  "源SHA256": {"25_skill_feedback.js": "651a8dae0828dbc23b16c2a14543dcfaf7d1d1d440a54fa6ea085f2a891ee87a", "26_collections.js": "4c3c480ec56941c84e40583632be3cecaac64980011134fa068cc78837004b84", "xh_research.js": "a42408d35f9d4338b6e580e5130a20f20dc728f8438714542992ba59767072c4"},
+  "失败证据": "启动93秒后首个setup命令卡在 ServerLevel.setChunkForced -> ServerChunkCache.getChunkBlocking，单tick超过60秒看门狗退出，scenario.py 返回1；未产出阶段JSON，技能与水轮断言均未执行。该栈与 docs/踩坑.md:190 所列远区块生成问题相同。",
+  "针对性修正": "先创建并登录原生玩家，隔3秒用 getChunkNow 预检其出生区块确已完整加载，场地只用该区块，强制加载仅清理由本次新增的标记。其余所有真实动作和断言不变，场景SHA256 331a77257666b256393b90fbdaed553d9b46fc8aa1eea45c0568bf6048a438e1；node --check 通过。按已核定排程在另一测试结束后仅针对新证据复跑一次。"
+}

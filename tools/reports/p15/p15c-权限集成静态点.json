@@ -1,0 +1,39 @@
+{
+  "时间": "2026-11-14T06:33:00.565379",
+  "模型": "Sol/xhigh集成，压机/离线桥Terra实施",
+  "源码SHA256": {
+    "pack/mods/xinhuo-region-0.1.0.jar": "336487d76349de46d37047cfdb50325b2672c6057474073f9a3a6d923f0b5a28",
+    "test-server/mods/xinhuo-region-0.1.0.jar": "336487d76349de46d37047cfdb50325b2672c6057474073f9a3a6d923f0b5a28",
+    "pack/kubejs/server_scripts/xh_machine_access.js": "cacf83ca3d5a4ac87ca53d7b75b86ea52659cf9bdb5929ad3330e79150ec4470",
+    "pack/kubejs/server_scripts/25_skill_feedback.js": "651a8dae0828dbc23b16c2a14543dcfaf7d1d1d440a54fa6ea085f2a891ee87a",
+    "pack/kubejs/server_scripts/26_collections.js": "4c3c480ec56941c84e40583632be3cecaac64980011134fa068cc78837004b84",
+    "pack/kubejs/server_scripts/xh_research.js": "a42408d35f9d4338b6e580e5130a20f20dc728f8438714542992ba59767072c4",
+    "pack/compat/xinhuo-region/build.sh": "123bc216baf6dc577ea64a21e8a743367c6b5d9588e2c38a69eb3ac6f98c71de",
+    "pack/compat/xinhuo-region/src/main/resources/xinhuo_region.mixins.json": "541916ccd80e0a91febede3996a629366893a053e166fa0baddfaeff447f78d6",
+    "pack/compat/xinhuo-region/src/main/resources/META-INF/neoforge.mods.toml": "29ab6f38b523bb54df72e9ceb778973efcbfe5e951ddd89f3835141be60fce7d"
+  },
+  "静态": {
+    "JS_Node通过": 41,
+    "JSON通过": 706,
+    "完整Java编译": "通过，PressGateMixin有过时API提示",
+    "旧class逐字节相同": 11,
+    "新增class": [
+      "cn/xinhuo/compat/OfflineStageData.class",
+      "cn/xinhuo/compat/PressAccess.class",
+      "cn/xinhuo/compat/PressCycleAccess.class",
+      "cn/xinhuo/region/mixin/PlayerSaveAccessMixin.class",
+      "cn/xinhuo/region/mixin/PressBeltGateMixin.class",
+      "cn/xinhuo/region/mixin/PressGateMixin$Commit.class",
+      "cn/xinhuo/region/mixin/PressGateMixin.class"
+    ]
+  },
+  "真实权限选择": "新放置压机持久绑定个人或当时FTB队伍。队伍当前成员任一有效可维持。在线LDLevel.stage，离线同一实际玩家文件SHA+同版本已保存高水位下界，逐次读盘，不缓存许可。",
+  "尚未动态验证": [
+    "新Mixin原生加载与三模式真实提交门",
+    "纯读/保存桥在真实玩家上的状态及文件一致性",
+    "真实归属/团队/离线签发/失权恢复",
+    "未绑定旧设备迁移、移动/复制、外部改档竞争、跨文件异常断电和性能"
+  ],
+  "边界": "当前仅完整可同步候选，既有区域/菜单/装备class字节未变，完整权限验收仍未完成。",
+  "持久签发": "正常退出保留在线核实的签发意图，最终文件写完后取SHA。停服无后续tick时ServerStopping保留意图，loaded核实际文件。未知顶层/个人记录原始类型版本保留且拒绝。动态未测。"
+}

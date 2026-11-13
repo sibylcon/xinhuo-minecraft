@@ -7,8 +7,9 @@ var LDCollections = (() => {
   var RL = Java.loadClass('net.minecraft.resources.ResourceLocation');
   var API = Java.loadClass('net.puffish.skillsmod.api.SkillsAPI');
   var FakePlayer = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayer');
-  var Objects = Java.loadClass('java.util.Objects');
+  var IdentityMap = Java.loadClass('java.util.IdentityHashMap');
   var pending = {}, customSeen = {}, warned = {};
+  function samePlayer(a, b) { if (!a || !b) return false; var refs = new IdentityMap(); refs.put(a, true); return refs.containsKey(b); }
   var minedByBlock = {}, harvestByBlock = {}, killedBy = {}, depositByItem = {};
   var maxPoints = 5 * cfg.collections.length;
 
@@ -146,7 +147,7 @@ var LDCollections = (() => {
   function later(p) {
     if (isFake(p)) return;
     var key = String(p.uuid);
-    if (pending[key] && Objects.equals(pending[key].player, p)) return;
+    if (pending[key] && samePlayer(pending[key].player, p)) return;
     // 新登录或重生的新对象有自己的令牌；旧回调不能清掉它的队列。
     var task = {player: p}, server = p.server, id = p.getGameProfile().getId();
     pending[key] = task;
@@ -154,7 +155,7 @@ var LDCollections = (() => {
       if (pending[key] !== task) return;
       delete pending[key];
       var current = server.getPlayerList().getPlayer(id);
-      if (current && Objects.equals(current, task.player)) check(current);
+      if (current && samePlayer(current, task.player)) check(current);
     });
   }
   function preview(p) {
@@ -244,9 +245,9 @@ var LDCollections = (() => {
   PlayerEvents.loggedOut(e => {
     var p = e.player, key = String(p.uuid);
     var current = p.server.getPlayerList().getPlayer(p.getGameProfile().getId());
-    if (current && !Objects.equals(current, p)) return;
+    if (current && !samePlayer(current, p)) return;
     delete customSeen[key];
-    if (pending[key] && Objects.equals(pending[key].player, p)) delete pending[key];
+    if (pending[key] && samePlayer(pending[key].player, p)) delete pending[key];
     delete warned[key];
   });
   // 鱼与繁殖没有合适的方块事件：每 200 tick 只读这两个自定义统计，涨了才查。

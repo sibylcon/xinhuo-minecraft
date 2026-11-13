@@ -1,0 +1,294 @@
+{
+  "性质": "同一玩家开凿阶梯与跳跃碰撞断点；本轮未完成采木和制作",
+  "源档": "test-server/xh12-stage8-20261114-034800",
+  "保留档": "test-server/xh12-stage9-20261114-040000",
+  "玩家UUID": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+  "世界种子": "Long(-6521183219356209939)",
+  "玩家存档SHA256": "a4483accd6dcd03e6953326fb6b163a61c7aef25f6edcda30fefe9f4a226c8c5",
+  "level.datSHA256": "02cf780470c705cabd85d5e0fdc93986c366277a449562bbf1b5d0575753d69a",
+  "原玩家SHA256不变": true,
+  "玩家最终状态": {
+    "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+    "dimension": "minecraft:overworld",
+    "x": -863.1,
+    "y": 84.16610928,
+    "z": 188.5,
+    "creative": false,
+    "online": true,
+    "level": 1,
+    "stage": 0,
+    "balance": 3,
+    "xp": 13,
+    "researchWater": false,
+    "researchMagic": false,
+    "inventory": [
+      {
+        "slot": 0,
+        "id": "tide:fishing_journal",
+        "count": 1
+      },
+      {
+        "slot": 1,
+        "id": "touhou_little_maid:smart_slab_init",
+        "count": 1
+      },
+      {
+        "slot": 2,
+        "id": "patchouli:guide_book",
+        "count": 1
+      },
+      {
+        "slot": 3,
+        "id": "supplementaries:fire_pit",
+        "count": 1
+      },
+      {
+        "slot": 4,
+        "id": "minecraft:white_bed",
+        "count": 1
+      },
+      {
+        "slot": 5,
+        "id": "ars_nouveau:worn_notebook",
+        "count": 1
+      },
+      {
+        "slot": 6,
+        "id": "lightmanscurrency:coin_copper",
+        "count": 3
+      },
+      {
+        "slot": 7,
+        "id": "minecraft:wooden_pickaxe",
+        "count": 1
+      },
+      {
+        "slot": 8,
+        "id": "kubejs:server_menu",
+        "count": 1
+      },
+      {
+        "slot": 9,
+        "id": "minecraft:cobblestone",
+        "count": 13
+      }
+    ],
+    "tick": 739,
+    "ms": 1794597915187
+  },
+  "木镐NBT损耗": 18,
+  "动作": [
+    {
+      "x": -863,
+      "y": 84,
+      "z": 188,
+      "startTick": 137,
+      "before": 11,
+      "brokenTick": 168,
+      "after": 12
+    },
+    {
+      "x": -863,
+      "y": 85,
+      "z": 188,
+      "startTick": 189,
+      "before": 12,
+      "brokenTick": 220,
+      "after": 13,
+      "jump": [
+        {
+          "requested": [
+            -863.4,
+            83.42,
+            188.5
+          ],
+          "actual": [
+            -863.4,
+            83.42,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -863.3,
+            83.7532,
+            188.5
+          ],
+          "actual": [
+            -863.3,
+            83.7532,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -863.2,
+            84.001336,
+            188.5
+          ],
+          "actual": [
+            -863.2,
+            84.001336,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -863.1,
+            84.16610928,
+            188.5
+          ],
+          "actual": [
+            -863.1,
+            84.16610928,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -863.0,
+            84.2491870944,
+            188.5
+          ],
+          "actual": [
+            -863.1,
+            84.16610928,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -862.9,
+            84.252203352512,
+            188.5
+          ],
+          "actual": [
+            -863.1,
+            84.16610928,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -862.8,
+            84.17675928546176,
+            188.5
+          ],
+          "actual": [
+            -863.1,
+            84.16610928,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -862.7,
+            84.02442409975252,
+            188.5
+          ],
+          "actual": [
+            -863.1,
+            84.16610928,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -862.6,
+            84.0,
+            188.5
+          ],
+          "actual": [
+            -863.1,
+            84.16610928,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -862.5,
+            84.0,
+            188.5
+          ],
+          "actual": [
+            -863.1,
+            84.16610928,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -862.5,
+            84.0,
+            188.5
+          ],
+          "actual": [
+            -863.1,
+            84.16610928,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -862.5,
+            84.0,
+            188.5
+          ],
+          "actual": [
+            -863.1,
+            84.16610928,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -862.5,
+            84.0,
+            188.5
+          ],
+          "actual": [
+            -863.1,
+            84.16610928,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -862.5,
+            84.0,
+            188.5
+          ],
+          "actual": [
+            -863.1,
+            84.16610928,
+            188.5
+          ]
+        },
+        {
+          "requested": [
+            -862.5,
+            84.0,
+            188.5
+          ],
+          "actual": [
+            -863.1,
+            84.16610928,
+            188.5
+          ]
+        }
+      ]
+    }
+  ],
+  "断点": {
+    "status": "阶梯跳跃停止",
+    "error": "Error: 自然跳跃未到达石阶",
+    "blocks": 0,
+    "cobble": 13,
+    "birchLog": 0,
+    "balance": 3
+  },
+  "判断": "两块原生石被挖并真实拾取，跳跃第5帧开始位置不再变化；目标头部上方(-863,86,188)是石，玩家跃起头顶越过86，支持头部空间不足的原因推断，待真实修复验证。",
+  "报告": "tools/reports/xh12/自然前段阶梯首跑.json",
+  "源快照": "tools/reports/xh12/自然前段阶梯续档源快照.json",
+  "下一步": "同UUID读盘后先正常落稳，真实射线挖除头顶石并逐tick移动到支撑石上；下一阶预留三格跳跃头部空间，继续自然寻木。"
+}

@@ -1,0 +1,12 @@
+{
+  "时间": "2026-11-14T06:26:02.407372",
+  "模型": "Sol/xhigh",
+  "初始SHA256": {
+    "pack/compat/xinhuo-region/build.sh": "0a317e1ffad2f068a157213231cd02d53ffa17b5fb76b7d3535717ab8c50a669",
+    "pack/compat/xinhuo-region/src/main/resources/META-INF/neoforge.mods.toml": "d2f9ac2eb89088eed5e06e5849048b3ed3a377f0c70d36784446710762527a1f",
+    "pack/compat/xinhuo-region/src/main/resources/xinhuo_region.mixins.json": "0a89d49fdf4b637389129eb464f9098ef7361a72f0e3ebd1cff6283d6a2cf700"
+  },
+  "旧jar": "ce71ac5e2996e244c24a075176467bd5ccbcfc6ce61437dfca4b82d253c842e4",
+  "新脚本": "原不存在；候选/tmp/xh_machine_access.js，Node已过",
+  "边界": "本地153兼容集成，当前远端快照不变。正式服/发布未动。"
+}

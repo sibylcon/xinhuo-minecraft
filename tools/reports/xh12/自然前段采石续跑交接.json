@@ -1,0 +1,97 @@
+{
+  "性质": "同玩家自然采石后的保存交接，首笔收入尚未取得",
+  "源档": "test-server/xh12-stage4-20261114-024122",
+  "保留档": "test-server/xh12-stage5-20261114-024649",
+  "世界精确种子": "-6521183219356209939",
+  "玩家UUID": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+  "玩家名": "XH12Natural",
+  "玩家存档SHA256": "4a2e0d4ff40bc02b89e42c55ceff731d1dd16678e90543dab6da7c7cad565cf2",
+  "level.datSHA256": "e6af1c88704f833f1c42ef935478871f69a16a912f82c3dd38bb56c767cab120",
+  "原档SHA256不变": true,
+  "游戏模式": 0,
+  "位置": [
+    -863.5,
+    89.0,
+    191.51
+  ],
+  "物品": [
+    {
+      "slot": 0,
+      "id": "tide:fishing_journal",
+      "count": 1
+    },
+    {
+      "slot": 1,
+      "id": "touhou_little_maid:smart_slab_init",
+      "count": 1
+    },
+    {
+      "slot": 2,
+      "id": "patchouli:guide_book",
+      "count": 1
+    },
+    {
+      "slot": 3,
+      "id": "supplementaries:fire_pit",
+      "count": 1
+    },
+    {
+      "slot": 4,
+      "id": "minecraft:white_bed",
+      "count": 1
+    },
+    {
+      "slot": 5,
+      "id": "ars_nouveau:worn_notebook",
+      "count": 1
+    },
+    {
+      "slot": 6,
+      "id": "minecraft:wooden_pickaxe",
+      "count": 1
+    },
+    {
+      "slot": 7,
+      "id": "minecraft:wooden_pickaxe",
+      "count": 1
+    },
+    {
+      "slot": 8,
+      "id": "kubejs:server_menu",
+      "count": 1
+    },
+    {
+      "slot": 9,
+      "id": "minecraft:cobblestone",
+      "count": 19
+    }
+  ],
+  "末次实测级阶余额经验": {
+    "level": 1,
+    "stage": 0,
+    "balance": 0,
+    "xp": 10,
+    "researchWater": false,
+    "researchMagic": false
+  },
+  "断点": {
+    "status": "掉落停止",
+    "error": "Error: 石头掉落未自然进入背包",
+    "blocks": 17,
+    "cobble": 19,
+    "balance": 0
+  },
+  "现存物品实体": {
+    "id": "minecraft:cobblestone",
+    "count": 1,
+    "position": [
+      -863.5664293246936,
+      89.5,
+      189.67293687304036
+    ],
+    "pickupDelay": 0,
+    "来源": "保存世界 entities/r.-2.0.mca 的原生NBT只读盘点"
+  },
+  "已证": "支撑检测改动后继续采石17次，其中16块自然拾取；背包19圆石、余额0。",
+  "后续": "只读复制保留档到唯一新目录，按同UUID原生读盘；先核原生物品实体仍在，通过正常碰撞与移动走近取回，再继续采石。"
+}

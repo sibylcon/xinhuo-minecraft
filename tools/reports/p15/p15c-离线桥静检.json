@@ -1,0 +1,34 @@
+{
+  "状态": "两份新增Java静态编译与纯哈希验证通过；未进jar、未接线、未起服，不代表离线鉴权通过",
+  "执行": "gpt-6.1-terra/xhigh，实际费用未知；Sol集成和独立复核",
+  "源SHA256": {
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/OfflineStageData.java": "df49bde371deea7f45ad57cd4520655df9428f04b4c0bc8030158c82051e96a7",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/PlayerSaveAccessMixin.java": "14ae12e406c4ca6eb7d70cf22e66e90e61ab55f17b1b22e01e50cfa115786fbb"
+  },
+  "指纹修正后": {
+    "OfflineStageData.java": "44b7261011e9e84ec194ec3efc4482fe5b28953e12a6eaf68984c4f51f448237",
+    "原因": "真实权限脚本首启以 JsonIO.readString 读取 JS 导致按JSON解析失败；Sol 请求桥提供受限固定文件读取。",
+    "接口": "ruleFingerprint(String configuration) 仅读服务端工作目录下 27_level.js 与 xh_machine_access.js UTF-8 原文，按 level + 换行 + 已加载配置 + 换行 + machine 计算 SHA256；路径固定，未提供任意文件读取。任一文件读取失败显式抛 IllegalStateException，不用空数据兜底。",
+    "静检": "Java21重新编译通过；隔离目录中两份实际脚本+{}配置，Java值 a836270668334d40e0e730d0bf4493632d4a978ebd120a591a62c555167a8f3e 与Python独立计算相同；固定路径缺失时抛异常。未装jar、未动态验证实际工作目录与脚本启动顺序。"
+  },
+  "接口": {
+    "saveOnline(ServerPlayer)": "仅主线程和当前列表中同一真实对象；通过 PlayerList.save invoker 单玩家原生保存，等待 NeoForge IOUtilities，再对唯一实际 dat 字节解压并取 SHA256。比较保存前后 KubeJS EntityKJS 原始持久数据与磁盘完整 KubeJSPersistentData，匹配返回 SAVE_MATCHED、UUID、sha256、独立 data 副本；不匹配和不可用返回明确状态。",
+    "readOffline(MinecraftServer,String)": "仅主线程、规范小写 UUID 且当前UUID离线；只读世界 playerdata 下该 UUID 的 .dat，不构造/加载玩家、不回退旧档，校验原生NBT UUID、KubeJS compound并返回其副本和同一份字节的SHA256。",
+    "sha256Text(String)": "UTF-8 SHA256，用于调用方构建明确规则指纹；abc 标准向量已验证。",
+    "业务边界": "桥只检查结构、身份和读写一致性；当前/未来文明、成长、迁移版本、规则重载、有效阶下界与证书撤销由同一KJS权威配置及上层事务校验，不在Java复制玩法政策。"
+  },
+  "失败状态": ["INVALID_SERVER", "WRONG_THREAD", "INVALID_UUID", "PLAYER_ONLINE", "INVALID_PLAYER", "SERVER_NOT_READY", "PLAYER_NOT_ONLINE", "KUBEJS_UNAVAILABLE", "KUBEJS_DATA_MISSING", "SAVE_INVOKER_UNAVAILABLE", "SAVE_OR_WAIT_ERROR", "MEMORY_CHANGED", "SAVE_MISMATCH", "FILE_MISSING", "FILE_READ_ERROR", "FILE_TOO_LARGE", "NBT_INVALID", "UUID_MISMATCH"],
+  "实际签名证据": [
+    "PlayerList.save(ServerPlayer) 为 protected，字节码依次调用 PlayerDataStorage.save、该UUID的统计与进度 save；这是单人保存但包含这三类文件。PlayerDataStorage.save 捕获并记录异常，因此等待后仅能报告读取的KubeJS内容与在线原始数据一致，不能证明必然发生了一次新的物理写入。",
+    "NeoForge 21.1.264 IOUtilities.waitUntilIOWorkerComplete 为 public static void 并 join 已排IO任务；不等于 fsync，不保证玩家、技能、账本多文件原子。",
+    "KubeJS EntityMixin 保存非空 KubeJSPersistentData，EntityKJS.kjs$getRawPersistentData 可取实际原始数据；桥在保存前复制、保存后复核当前内存和磁盘内容，异常与不一致失败关闭。",
+    "读取限制压缩输入16MiB、NBT解压预算64MiB，并禁跟随玩家数据文件符号链接；超过限制或不支持的IO返回失败，未测超限与平台差异。读取和哈希使用同一字节数组，但无法阻止外部进程在读取后改文件；调用方须在实际提交边界重新校验。"
+  ],
+  "编译和哈希": "Temurin Java21 javac --release 21 -proc:none，只编译两份源到系统临时目录；classpath 按现有build.sh先列NeoForge server/universal、Minecraft srg，再加固定 KubeJS mod jar及libraries，成功。jshell 的 sha256Text(abc) 输出 ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad。首次临时编译因未把 srg 放在错误类路径前而找不到MinecraftServer方法，已更正类路径，不是游戏运行失败。",
+  "集成清单": [
+    "在 xinhuo_region.mixins.json 注册 PlayerSaveAccessMixin；当前文件未改，未注册时 saveOnline 保守返回 SAVE_INVOKER_UNAVAILABLE。",
+    "build.sh 的 classpath 加现有 test-server/mods/kubejs-neoforge-2101.7.2-build.377.jar；neoforge.mods.toml 声明已安装的 kubejs 必需依赖并选择正确加载顺序。以上共享文件由 Sol 核实后集成。",
+    "异模型动态验证正常在线单人保存、离线只读、UUID在线/错误/缺档/NBT错误/数据缺失、版本未来由KJS拒绝、保存故障和内容不一致、返回副本不反写；检查目标外玩家/账本/技能文件及在线列表，再测规则重载、进程重启和日志差集。"
+  ],
+  "限制": "不复制 stage 算法，不实现权限证书/放置者/共有人/机器门；未动既有源码、资源、build、jar或正式数据。本次仅临时编译，两份class尚未进入当前可运行兼容包。"
+}

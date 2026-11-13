@@ -18,7 +18,8 @@
   "修正后复核": {
     "tools/scenarios/_lib.js": "91e5ef493b36c6e3a35d1f2ae35195e351f57ce2d0d2d4068b4d58e400b57af1",
     "tools/scenarios/lib.js": "dc658fc4c196a43405efab3b9dfbd634768da29aa7fe83a2e504c9a9b26c27a3",
-    "结果": "Sol 已调整为先记录新玩家再写 listener.player，赋值异常时已登记替身可进入既有清理路径；监听器对象断言改用 Objects.equals。两文件重新 node --check 通过；保留原生 tick 对照和连接注册/清理检查。静态无新增阻断，仍需 Sol 亲跑及后续独立动态复核。"
+    "结果": "Sol 已调整为先记录新玩家再写 listener.player，赋值异常时已登记替身可进入既有清理路径；监听器对象断言曾按本复核建议改用 Objects.equals。两文件重新 node --check 通过，原生 tick 对照和连接注册/清理检查保留。"
   },
+  "新证据更正": "Sol 的原生重生独立反例发现 NeoForge 复用实体ID，Entity.equals 对不同新旧对象可返回true；本复核先前建议将监听器断言改为 Objects.equals 不足以证明真实引用，是本人建议的遗漏。lib.js:17/54 及 xh9_review.js:93 须改 IdentityHashMap 真引用；Root 已获通知。此前 lib 的新实体实际tick增加、旧实体未增加是独立行为证据，但 listener 的 equals 断言本身不能单独证明指针已切换。",
   "边界": "此次不改代码、不占测试机；默认不注册连接的其他行为、长时keepalive、客户端以及失败清理尚待按对应场景验证。"
 }

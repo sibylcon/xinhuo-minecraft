@@ -1,0 +1,87 @@
+{
+  "性质": "同玩家自然采石后的暂停交接，首笔收入尚未获得",
+  "源档": "test-server/xh12-stage3-20261114-023317",
+  "保留档": "test-server/xh12-stage4-20261114-024122",
+  "世界精确种子": "-6521183219356209939",
+  "玩家UUID": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+  "玩家名": "XH12Natural",
+  "玩家存档SHA256": "5f14f5777fa0cae95673983306021a1607e252a187befa77328e93984e3aa449",
+  "level.datSHA256": "353c3f03103be1ba782bec700b77ad97661d16049e57459759128d0fef0e9014",
+  "原档SHA256不变": true,
+  "游戏模式": 0,
+  "位置": [
+    -853.854,
+    87.0,
+    196.5
+  ],
+  "物品": [
+    {
+      "slot": 0,
+      "id": "tide:fishing_journal",
+      "count": 1
+    },
+    {
+      "slot": 1,
+      "id": "touhou_little_maid:smart_slab_init",
+      "count": 1
+    },
+    {
+      "slot": 2,
+      "id": "patchouli:guide_book",
+      "count": 1
+    },
+    {
+      "slot": 3,
+      "id": "supplementaries:fire_pit",
+      "count": 1
+    },
+    {
+      "slot": 4,
+      "id": "minecraft:white_bed",
+      "count": 1
+    },
+    {
+      "slot": 5,
+      "id": "ars_nouveau:worn_notebook",
+      "count": 1
+    },
+    {
+      "slot": 6,
+      "id": "minecraft:wooden_pickaxe",
+      "count": 1
+    },
+    {
+      "slot": 7,
+      "id": "minecraft:wooden_pickaxe",
+      "count": 1
+    },
+    {
+      "slot": 8,
+      "id": "kubejs:server_menu",
+      "count": 1
+    },
+    {
+      "slot": 9,
+      "id": "minecraft:cobblestone",
+      "count": 3
+    }
+  ],
+  "末次实测级阶余额经验": {
+    "level": 1,
+    "stage": 0,
+    "balance": 0,
+    "xp": 10,
+    "researchWater": false,
+    "researchMagic": false
+  },
+  "断点": {
+    "status": "采石移动停止",
+    "error": "Error: 采石路径碰撞未到达第0格",
+    "blocks": 3,
+    "cobble": 3,
+    "balance": 0
+  },
+  "已证": "原生同档材料制成第二把木镐，3块自然石经真实破坏和自然拾取；余额0。",
+  "限制": "第4块路线碰撞未到达，移动计划错误与地形实际约束须诊断；未完成64圆石或系统收购。",
+  "后续": "仅复制本保留档到新唯一keep-world，按同UUID直接placeNewPlayer读盘，核seed、玩家哈希、工具与3圆石后继续；不得从旧档重新发放或制造材料。"
+}

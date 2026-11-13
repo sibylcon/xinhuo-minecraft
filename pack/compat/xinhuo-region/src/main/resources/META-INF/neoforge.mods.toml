@@ -5,7 +5,7 @@ license="All Rights Reserved"
 modId="xinhuo_region"
 version="0.1.0"
 displayName="薪火本地兼容"
-description='''固定神化区域来源，桥接服务端菜单并校验首段装备使用权限。'''
+description='''固定区域来源，桥接菜单与玩家文件，控制首段装备和压机权限。'''
 [[mixins]]
 config="xinhuo_region.mixins.json"
 [[dependencies.xinhuo_region]]
@@ -18,5 +18,17 @@ side="BOTH"
 modId="apotheosis"
 type="required"
 versionRange="[8.9.0,8.9.1)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.xinhuo_region]]
+modId="create"
+type="required"
+versionRange="[6.0.10,6.0.11)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.xinhuo_region]]
+modId="kubejs"
+type="required"
+versionRange="[2101.7.2-build.377]"
 ordering="AFTER"
 side="BOTH"
