@@ -68,7 +68,7 @@
     {"id": "tinder_300", "min_level": 150, "max_level": 9999, "item": "kubejs:tinder", "count": 300, "text": "火种跟得上就继续投炉", "page": "hearth", "icon": "kubejs:tinder"},
     {"id": "resonant_four", "min_level": 150, "max_level": 9999, "item": "kubejs:resonant_mechanism", "count": 4, "text": "终极电路再多备几块", "page": "epoch", "icon": "kubejs:resonant_mechanism"},
     {"id": "more_books", "min_level": 0, "max_level": 9, "text": "领一本魔艺笔记，照书做新手法术书", "page": "books", "icon": "ars_nouveau:worn_notebook"},
-    {"id": "more_skills", "min_level": 10, "max_level": 59, "text": "技能页找采矿或奥术，照提示涨技能", "page": "skills", "icon": "minecraft:iron_pickaxe"},
+    {"id": "more_skills", "min_level": 10, "max_level": 59, "text": "技能页找采矿、魔艺或法术，照提示涨技能", "page": "skills", "icon": "minecraft:iron_pickaxe"},
     {"id": "more_top", "min_level": 60, "max_level": 9999, "text": "排行榜找个接近的火候，定下追赶目标", "page": "top", "icon": "minecraft:golden_helmet"}
   ],
   "stage_goals": [

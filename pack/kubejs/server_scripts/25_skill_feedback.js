@@ -4,8 +4,8 @@
 var LDSkillFeedback = (() => {
   var Skills = Java.loadClass('net.puffish.skillsmod.api.SkillsAPI');
   var RL = Java.loadClass('net.minecraft.resources.ResourceLocation');
-  var CATS = ['combat', 'mining', 'farming', 'fishing', 'husbandry', 'engineering', 'arcane'];
-  var NAMES = {combat: '战斗', mining: '采矿', farming: '农耕', fishing: '垂钓', husbandry: '畜牧', engineering: '工程', arcane: '奥术'};
+  var CATS = LDSkills.CATS;
+  var NAMES = {}; CATS.forEach(id => { NAMES[id] = LDSkills.cfg.cats[id].name; });
   var BAR = 10;
   var seen = {}, last = {};
 
@@ -36,6 +36,7 @@ var LDSkillFeedback = (() => {
   }
   function check(p) {
     if (!p || !p.isPlayer()) return;
+    LDSkills.migrate(p);
     LDSkills.payPending(p);
     var key = String(p.uuid), old = seen[key], now = {};
     CATS.forEach(id => {
@@ -43,8 +44,13 @@ var LDSkillFeedback = (() => {
       var xp = c ? c.getExperience().orElse(null) : null;
       if (!xp) return;
       var total = xp.getTotal(p), lv = xp.getLevel(p);
-      now[id] = {total: total, level: lv};
+      var effective = LDSkills.effectiveLevel(p, id);
+      now[id] = {total: total, level: lv, effective: effective};
       if (old && old[id] && total > old[id].total) show(p, id, total - old[id].total, c, xp, lv > old[id].level, old[id].level);
+      else if (old && old[id] && effective !== old[id].effective) {
+        var reward = LDSkills.onLevel(p, id, old[id].level, lv);
+        if (effective > old[id].effective) p.tell(Text.green(NAMES[id] + ' 阶位收益已生效 · ' + reward));
+      }
     });
     seen[key] = now;
   }

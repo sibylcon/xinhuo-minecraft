@@ -271,7 +271,7 @@
       "min_level": 50,
       "count": 16,
       "pay": 120,
-      "skill": "arcane"
+      "skill": "spellcraft"
     }
   },
   "goods": {},
@@ -282,7 +282,8 @@
     "fishing": "垂钓",
     "husbandry": "畜牧",
     "engineering": "工程",
-    "arcane": "奥术"
+    "sorcery": "魔艺",
+    "spellcraft": "法术"
   },
   "system": {
     "buy": {

@@ -1,0 +1,13 @@
+{
+  "模型": "Sol/high",
+  "理由": "真实配方静审发现低成本首见100经验，扫同类修订",
+  "时间": "2026-11-13T15:14:32.350655",
+  "文件哈希": {
+    "pack/kubejs/config/liandong_level.json": "dfa411a9ae48d40f460fb951f94e057ad81bf7351fde89f5dc8db2c042875dc0",
+    "pack/kubejs/config/liandong_journey.json": "782abdbff3b57b18da4c3b1d03415a1dc7e811b35f230c5b3bfd4abb3309fc9f",
+    "tools/scripts/datacheck.py": "59490b67c3bc1d021fe6c4774dce5e1170cb1b2f227031cdba68e42349d74e68",
+    "tools/scenarios/g4.js": "e8c330f1adc929e367b0ee9827281eee8e49849e4abeb12e59977236612d29ac",
+    "tools/scenarios/g7a.js": "ebb3b8dde4756b1c49674127eb7dc243d333444a7b9d1131a0c65606f55364d0",
+    "tools/scripts/xh4_budget.py": "b10307943e47623fb04949dc65afc57ae6651c6b2ea5a8860a8015d1d3aadbb3"
+  }
+}

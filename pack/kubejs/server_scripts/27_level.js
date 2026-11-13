@@ -38,29 +38,48 @@ var LDLevel = (() => {
     var out = {}; Object.keys(cfg.directions).forEach(k => { out[k] = 0; }); return out;
   }
   function week(now) { return Math.floor((Number(now) + 3 * 86400000) / 604800000); }
-  function earnedParts(p) {
+  function earnedParts(p, previous) {
+    var old = cfg.growth.previous_pricing;
     var rows = {}, dirs = emptyDirections();
     Object.keys(cfg.sources).forEach(k => { rows[k] = {name: cfg.sources[k].name, got: 0, max: 0, how: cfg.sources[k].how}; });
     function add(source, dir, got, max) {
       rows[source].got += got; rows[source].max += max; dirs[dir] += got;
     }
+    var magic = 0;
     LDSkills.CATS.forEach(cat => {
-      add('skills', cfg.skill_directions[cat], Math.min(skillCaps[cat], integer(LDSkills.level(p, cat))) * cfg.sources.skills.per, skillCaps[cat] * cfg.sources.skills.per);
+      if (previous && (cat === 'sorcery' || cat === 'spellcraft')) return;
+      var cap = previous ? Math.min(20, skillCaps[cat]) : Math.min(cfg.sources.skills.implemented_level_limit, skillCaps[cat]);
+      var prices = cfg.sources.skills.levels.slice(0, cap).map(price => previous ? old.skill_per : price);
+      var n = Math.min(cap, integer(LDSkills.level(p, cat)));
+      add('skills', cfg.skill_directions[cat], prices.slice(0, n).reduce((sum, v) => sum + v, 0), prices.reduce((sum, v) => sum + v, 0));
+      if (cat === 'sorcery' || cat === 'spellcraft') magic += prices.slice(0, n).reduce((sum, v) => sum + v, 0);
     });
+    if (previous) {
+      var archived = pile(p, 'liandong_skill_split');
+      var oldArcane = archived.getBoolean('completed') ? archived.getInt('old_level') : LDSkills.level(p, 'arcane');
+      add('skills', 'magic', Math.min(20, oldArcane) * old.skill_per, 20 * old.skill_per);
+    } else {
+      var adjustment = Math.max(-magic, LDSkills.splitCredit(p, cfg.sources.skills.levels));
+      add('skills', 'magic', adjustment, Math.max(0, adjustment));
+    }
     var claimed = pile(p, 'liandong_col_claimed');
     LDCollections.cfg.collections.forEach(c => {
       var dir = cfg.collection_directions[c.id], n = Math.min(c.tiers.length, integer(claimed.getInt(c.id)));
       if (!dir) throw Error('收藏缺方向：' + c.id);
-      cfg.sources.collections.tiers.forEach((v, i) => add('collections', dir, i < n ? v : 0, v));
+      (previous ? old.collection_tiers : cfg.sources.collections.tiers).forEach((v, i) => add('collections', dir, i < n ? v : 0, v));
     });
     cfg.bosses.forEach(r => add('bosses', r.direction, killed(p, r.id) ? r.xp : 0, r.xp));
     cfg.gates.forEach(r => add('gates', r.direction, done(p, r.id) ? r.xp : 0, r.xp));
     // 个人原生完成记录兼作历史与去重凭证；迁移读同一份总额，不再用award补发。
-    journey.advancements.forEach(r => add(r.source, r.direction, done(p, r.id) ? r.xp : 0, r.xp));
+    journey.advancements.forEach(r => {
+      var price = previous ? (r.source === 'exploration' ? old.exploration : old.milestones[r.stage]) : r.xp;
+      add(r.source, r.direction, done(p, r.id) ? price : 0, price);
+    });
     var once = pile(p, 'ld_level_awards'), weekly = pile(p, 'ld_level_weekly_totals');
     Object.keys(cfg.awards).forEach(id => {
       var a = cfg.awards[id];
-      if (a.period !== 'week') add(a.source, a.source === 'research' ? (String(p.persistentData.getString('ld_level_research_direction')) || a.direction) : a.direction, once.getBoolean(id) ? a.xp : 0, a.xp);
+      var price = previous && (a.source === 'research' || a.source === 'museum') ? old[a.source] : a.xp;
+      if (a.period !== 'week') add(a.source, a.source === 'research' ? (String(p.persistentData.getString('ld_level_research_direction')) || a.direction) : a.direction, once.getBoolean(id) ? price : 0, price);
     });
     Object.keys(dirs).forEach(dir => add('commissions', dir, integer(weekly.getLong(dir)), 0));
     var activity = pile(p, 'ld_level_activity_totals');
@@ -68,37 +87,73 @@ var LDLevel = (() => {
     rows.commissions.max = null; rows.activity.max = null;
     return {rows: rows, directions: dirs};
   }
-  function rawXp(p) {
-    var rows = earnedParts(p).rows;
+  function rawXp(p, previous) {
+    var rows = earnedParts(p, previous).rows;
     return Object.keys(rows).reduce((n, k) => n + rows[k].got, 0);
   }
   function parts(p) {
     var rows = earnedParts(p).rows, out = Object.keys(rows).map(k => rows[k]).filter(r => r.got > 0 || r.max > 0);
     var legacy = integer(p.persistentData.getLong('ld_legacy_xp'));
     if (legacy > 0) out.push({name: '老玩家保留', got: legacy, max: legacy, how: '一次性补足旧等级，不计方向经验'});
+    var retained = integer(p.persistentData.getLong('ld_growth_retained_xp'));
+    if (retained > 0) out.push({name: '节奏改版保留', got: retained, max: retained, how: '补足既有累计，后续行为按新价继续增加'});
     return out;
   }
-  function maxXp() { return (cfg.max_level - 1) * cfg.xp_per_level; }
+  function requiredXp(lv) {
+    var n = Math.min(cfg.max_level, Math.max(1, integer(lv))) - 1;
+    return n * cfg.xp_curve.first + cfg.xp_curve.step * n * (n - 1) / 2;
+  }
+  function maxXp() { return requiredXp(cfg.max_level); }
   function creditedXp(p) {
     var rows = earnedParts(p).rows;
     var repeated = rows.commissions.got + rows.activity.got;
     var milestone = Object.keys(rows).reduce((total, key) => total + (key === 'commissions' || key === 'activity' ? 0 : rows[key].got), 0);
     return Math.min(maxXp(), Math.min(cfg.growth.milestone_cap, milestone) +
-      Math.min(cfg.growth.activity_cap, repeated) + integer(p.persistentData.getLong('ld_legacy_xp')));
+      Math.min(cfg.growth.activity_cap, repeated) + integer(p.persistentData.getLong('ld_legacy_xp')) + integer(p.persistentData.getLong('ld_growth_retained_xp')));
   }
   function xp(p) { return Math.min(maxXp(), Math.max(creditedXp(p), integer(p.persistentData.getLong('ld_growth_xp')))); }
-  function level(p) { return Math.min(cfg.max_level, 1 + Math.floor(xp(p) / cfg.xp_per_level)); }
-  function toNext(p) { return level(p) >= cfg.max_level ? 0 : cfg.xp_per_level - xp(p) % cfg.xp_per_level; }
+  function level(p) {
+    var total = xp(p), low = 1, high = cfg.max_level;
+    while (low < high) {
+      var middle = Math.ceil((low + high) / 2);
+      if (requiredXp(middle) <= total) low = middle;
+      else high = middle - 1;
+    }
+    return low;
+  }
+  function toNext(p) { return level(p) >= cfg.max_level ? 0 : requiredXp(level(p) + 1) - xp(p); }
   function migrateGrowth(p) {
     var version = integer(p.persistentData.getInt('ld_growth_version'));
     if (version > cfg.growth.version) throw Error('未知新版经验存档，禁止覆盖');
     if (version === cfg.growth.version) return false;
-    var old = rawXp(p) + integer(p.persistentData.getLong('ld_legacy_xp'));
+    var prior = cfg.growth.previous_pricing;
+    var historical = earnedParts(p, true), oldRows = historical.rows;
+    var oldRepeated = oldRows.commissions.got + oldRows.activity.got;
+    var oldMilestone = Object.keys(oldRows).reduce((sum, key) => sum + (key === 'commissions' || key === 'activity' ? 0 : oldRows[key].got), 0);
+    var legacy = integer(p.persistentData.getLong('ld_legacy_xp'));
+    var old = oldMilestone + oldRepeated + legacy;
+    var oldCredited = Math.min(prior.max_xp, Math.min(prior.milestone_cap, oldMilestone) + Math.min(prior.activity_cap, oldRepeated) + legacy);
+    var retained = version === 1 ? Math.min(prior.max_xp, Math.max(oldCredited, integer(p.persistentData.getLong('ld_growth_xp')))) : Math.min(prior.max_xp, old);
+    var previousLevel = version === 1 ? 1 + Math.floor(retained / prior.xp_per_level) : Math.floor(old / prior.xp_per_level);
     var audit = new (Java.loadClass('net.minecraft.nbt.CompoundTag'))();
-    audit.putLong('previous_xp', old); audit.putInt('previous_level', Math.floor(old / cfg.xp_per_level));
-    audit.putLong('retained_xp', Math.min(maxXp(), old)); audit.putLong('time', Date.now());
-    p.persistentData.put('ld_growth_migration', audit);
-    p.persistentData.putLong('ld_growth_xp', Math.min(maxXp(), old));
+    audit.putInt('previous_version', version); audit.putLong('previous_xp', old);
+    audit.putLong('previous_credited', oldCredited);
+    if (version === 1) {
+      var floors = pile(p, 'ld_dir_floor');
+      Object.keys(historical.directions).forEach(key => floors.putInt(key, Math.max(integer(floors.getInt(key)), Math.floor(historical.directions[key] / cfg.direction_xp_per_level))));
+      p.persistentData.put('ld_dir_floor', floors);
+    }
+    audit.putInt('previous_level', previousLevel); audit.putLong('retained_xp', retained);
+    audit.putLong('previous_high_water', integer(p.persistentData.getLong('ld_growth_xp')));
+    audit.putInt('previous_stage', pile(p, 'ld_civilization').getInt('stage'));
+    audit.putInt('previous_verified_max', pile(p, 'ld_civilization').getInt('verified_max'));
+    p.persistentData.putLong('ld_legacy_xp', Math.min(prior.max_xp, integer(p.persistentData.getLong('ld_legacy_xp')))); audit.putLong('time', Date.now());
+    // 原始G4/XH1审计保持原样，本次改价独立记账，补额只算一次。
+    if (!p.persistentData.contains('ld_growth_migration')) p.persistentData.put('ld_growth_migration', audit);
+    p.persistentData.put('ld_growth_balance_migration', audit);
+    var topUp = Math.max(0, retained - creditedXp(p));
+    p.persistentData.putLong('ld_growth_retained_xp', integer(p.persistentData.getLong('ld_growth_retained_xp')) + topUp);
+    p.persistentData.putLong('ld_growth_xp', Math.max(retained, creditedXp(p)));
     p.persistentData.putInt('ld_growth_version', cfg.growth.version);
     return true;
   }
@@ -116,7 +171,9 @@ var LDLevel = (() => {
   function verifiedStage(p) {
     var record = pile(p, 'ld_civilization');
     if (record.getInt('version') !== cfg.civilization.version) return 0;
-    return Math.min(cfg.stages.length - 1, integer(record.getInt('verified_max')));
+    var eligible = 0, currentLevel = level(p);
+    cfg.stages.forEach((threshold, index) => { if (currentLevel >= threshold) eligible = index; });
+    return Math.min(eligible, integer(record.getInt('verified_max')));
   }
   // 仅接受服务器为新版条件签发的持久记录；背包、旧阶、旧等级不补个人凭证。
   function validStageEvidence(p, target) {
@@ -160,7 +217,7 @@ var LDLevel = (() => {
   }
   function legacyLevel(p) {
     var c = cfg.migration.legacy, n = 0;
-    LDSkills.CATS.forEach(cat => { if (cat !== 'arcane') n += Math.min(20, integer(LDSkills.level(p, cat))) * c.skill_per; });
+    LDSkills.CATS.forEach(cat => { if (cat !== 'sorcery' && cat !== 'spellcraft') n += Math.min(20, integer(LDSkills.level(p, cat))) * c.skill_per; });
     n += LDCollections.points(p) * c.collection_per;
     c.bosses.forEach(id => { if (killed(p, id)) n += c.boss_per; });
     c.gates.forEach(id => { if (done(p, id)) n += c.gate_per; });
@@ -168,6 +225,7 @@ var LDLevel = (() => {
   }
   function migrate(p) {
     if (isFake(p)) return false;
+    LDSkills.migrate(p);
     if (integer(p.persistentData.getInt('ld_growth_version')) > cfg.growth.version) throw Error('未知新版经验存档，禁止覆盖');
     if (pile(p, 'ld_civilization').getInt('version') > cfg.civilization.version) throw Error('未知新版阶位存档，禁止覆盖');
     var id = String(p.uuid), row = snapshot.players[id];
@@ -185,7 +243,7 @@ var LDLevel = (() => {
     }
     if (!snapshot.ready) throw Error('迁移快照未就绪，禁止启用新等级');
     var old = Math.max(legacyLevel(p), integer(stored(p.server, p.getGameProfile().getName())), row ? integer(row.old_level) : 0);
-    p.persistentData.putLong('ld_legacy_xp', Math.max(0, old * cfg.xp_per_level - rawXp(p)));
+    p.persistentData.putLong('ld_legacy_xp', Math.max(0, old * cfg.growth.previous_pricing.xp_per_level - rawXp(p, true)));
     p.persistentData.putInt('ld_migration_version', cfg.migration.version);
     migrateGrowth(p); migrateCivilization(p);
     // 旧liandong_level_claimed等键原样保留。
@@ -253,7 +311,7 @@ var LDLevel = (() => {
     for (var i = 0; i < cfg.conveniences.homes.length; i++) {
       var r = cfg.conveniences.homes[i];
       if (r.level > state.level && r.max > state.homes) {
-        return {level: r.level, homes: r.max, xp: Math.max(0, (r.level - 1) * cfg.xp_per_level - total)};
+        return {level: r.level, homes: r.max, xp: Math.max(0, requiredXp(r.level) - total)};
       }
     }
     return null;
@@ -396,7 +454,7 @@ var LDLevel = (() => {
     var id = String(e.advancement.holder().id());
     if (gateIds[id] || journeyIds[id]) refresh(e.player);
   }
-  return {cfg: cfg, journey: journey, snapshot: snapshot, parts: parts, xp: xp, level: level, toNext: toNext, directions: directions, stage: stage,
+  return {requiredXp: requiredXp, maxXp: maxXp, cfg: cfg, journey: journey, snapshot: snapshot, parts: parts, xp: xp, level: level, toNext: toNext, directions: directions, stage: stage,
     stored: stored, refresh: refresh, setup: setup, migrate: migrate, legacyLevel: legacyLevel, apply: apply, award: award, week: week,
     verifiedStage: verifiedStage, validStageEvidence: validStageEvidence,
     conveniences: conveniences, nextConvenience: nextConvenience, homeLimit: homeLimit, refreshConveniences: refreshConveniences, isFake: isFake,

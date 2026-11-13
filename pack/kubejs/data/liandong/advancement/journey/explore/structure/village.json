@@ -5,7 +5,7 @@
       "id": "minecraft:map"
     },
     "title": "首达村庄",
-    "description": "一次性 +38 角色经验 · 探索。到达任一所列结构变体即完成，不要求战斗通关。",
+    "description": "一次性 +2 角色经验 · 探索。到达任一所列结构变体即完成，不要求战斗通关。",
     "show_toast": true,
     "announce_to_chat": false
   },

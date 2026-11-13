@@ -9,7 +9,7 @@ var LDShop = (() => {
   var Stack = Java.loadClass('net.minecraft.world.item.ItemStack');
   var Compound = Java.loadClass('net.minecraft.nbt.CompoundTag');
   var cfg = JsonIO.read('kubejs/config/liandong_economy.json');
-  var cats = ['combat','mining','farming','fishing','husbandry','engineering'];
+  var cats = Object.keys(JSON.parse(String(JsonIO.readString('kubejs/config/liandong_economy.json'))).skill_names);
   var coins = ['copper','iron','gold','emerald','diamond','netherite'].map(n=>'lightmanscurrency:coin_'+n);
   var ledger, file, generation=0;
   function copy(v) { return JSON.parse(JSON.stringify(v)); }

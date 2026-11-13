@@ -1,0 +1,42 @@
+{
+  "证据等级": "对，仅短场景",
+  "历史基线": "tools/reports/scenario/xh4-1113-1331.json",
+  "场景": {
+    "xh4_balance-1113-1449": {
+      "TPS": 20.0,
+      "阶段错误": [],
+      "相对历史新增签名": [
+        "\tat java.base/java.util.concurrent.CompletableFuture$UniExceptionally.tryFire(CompletableFuture.java:N) ~[?:?] {}",
+        "\tat java.base/java.util.concurrent.CompletableFuture.completeExceptionally(CompletableFuture.java:N) ~[?:?] {}",
+        "\tat java.base/java.util.concurrent.CompletableFuture.uniExceptionally(CompletableFuture.java:N) ~[?:?] {}",
+        "\tat java.net.http/jdk.internal.net.http.MultiExchange.getExceptionalCF(MultiExchange.java:N) ~[java.net.http:?] {}",
+        "\tat java.net.http/jdk.internal.net.http.MultiExchange.toTimeoutException(MultiExchange.java:N) ~[java.net.http:?] {}",
+        "Caused by: java.net.ConnectException: HTTP connect timed out",
+        "Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out",
+        "java.net.http.HttpConnectTimeoutException: HTTP connect timed out",
+        "java.net.http.HttpTimeoutException: request timed out"
+      ]
+    },
+    "xh4-1113-1451": {
+      "TPS": 20.0,
+      "阶段错误": [],
+      "相对历史新增签名": [
+        "Caused by: java.net.ConnectException: HTTP connect timed out",
+        "Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out",
+        "[SupplementariesCreditsFetcher/WARN] [Supplementaries/]: Failed to fetch contributors data from url https://raw.githubusercontent.com/MehVahdJukaar/Supplementar",
+        "java.net.http.HttpConnectTimeoutException: HTTP connect timed out"
+      ]
+    },
+    "g4-1113-1454": {
+      "TPS": 20.0,
+      "阶段错误": [],
+      "相对历史新增签名": [
+        "Caused by: java.net.ConnectException: HTTP connect timed out",
+        "Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out",
+        "[SupplementariesCreditsFetcher/WARN] [Supplementaries/]: Failed to fetch contributors data from url https://raw.githubusercontent.com/MehVahdJukaar/Supplementar",
+        "java.net.http.HttpConnectTimeoutException: HTTP connect timed out"
+      ]
+    }
+  },
+  "判读": "新增签名集中于HTTP请求/连接超时及其CompletableFuture堆栈。按原始差集保留，不据此宣称新增ERROR为零。场景阶段无脚本错误，QA负载/图形端/真人/长期体验待测。"
+}

@@ -3,7 +3,7 @@
 写入范围：`pack/kubejs/config/liandong_level.json`（晋升段）、`pack/kubejs/server_scripts/27_level.js`、`pack/kubejs/server_scripts/22_guild_ui.js`（晋升页）、对应中文语言文件、`tools/scenarios/xh7.js`、`tools/scenarios/g4.js`、`tools/scenarios/g7a.js`、`tools/reports/xh7/`；本卡；STATUS 自己那行；`docs/踩坑.md` 追加
 执行模型：gpt-6.1-sol ｜ 建议推理强度：high
 独立复核者：gpt-6.1-terra/high
-顾问复审：顾问已复审 [main@10c0035](https://github.com/sibylcon/xinhuo-minecraft/tree/10c00350027170e49086a1cd27d874ff2cc62053)（11-13用户转交原文），认可协作与M1首批本地研发；采纳本轮七项安排，技术验收及发布按各卡实际证据。
+顾问复审：11-13用户转交[main@06ff0f5](https://github.com/sibylcon/xinhuo-minecraft/tree/06ff0f57bb1d8bbd2e862558ec3a337959dcc049)真实回复，本次仅源码、差异及证据一致性复审，未重跑游戏场景。采纳继续承接玩家真实研究、本人凭证和首次晋升联动，理由为XH4已证范围是接口及去重，测试输入没有晋升效力。
 
 ## 目标
 一阶玩家亲自完成研究与试炼、备齐材料和金币后晋升开拓，立即有二阶设备与猎场可用。借鉴 SkyBlock 资格与内容解锁，落实对标第 2 节可见进度和联动用途。玩家口吻「四项都齐了，确认后能用风车和压制，去第二片猎场」。上线观察卡在哪项、晋升失败原因和二阶首次使用。

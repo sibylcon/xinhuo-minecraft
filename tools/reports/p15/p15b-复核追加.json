@@ -1,0 +1,100 @@
+{
+  "模型": "gpt-6.1-sol",
+  "强度": "high",
+  "时间": "2026-11-13T14:42:47.706371",
+  "状态": "已完成新增分项独立复核",
+  "认领哈希": {
+    "tools/scenarios/p15b_spell_survival.js": "eabcef0336b4d16f975d697cdd9a12850dbbbb2081a1dee617a7eb1f31ad7e5d",
+    "tools/scenarios/p15b_ars_packet.js": "471676a4f4b68cb93f5901ffa90dd25b8853310924691b4cfeb5054b8d47024d",
+    "tools/scenarios/_lib.js": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898",
+    "pack/kubejs/server_scripts/20_economy.js": "25ff59f39f479ed82548c4126a72f39605a6b76170715c01561ac9535ffe5256",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "547939a4b91781dd9aed7d0ecca94d58f162de108545f7bfff4749b685fb193b",
+    "pack/kubejs/server_scripts/24_skills.js": "222b84970e3acea78661cea84ef41d593367753c7cca7e440476f9b91fcff426",
+    "pack/kubejs/server_scripts/25_skill_feedback.js": "2ef36a95def391ff249d15bcf629c8a9ce5e4c1f59a49ad7b84a2620367ff748",
+    "pack/kubejs/server_scripts/26_collections.js": "f2fe24c0f8b3de6d98313c602b79e2519237f0fd51e9d9b297764baa5e829a77",
+    "pack/kubejs/server_scripts/27_level.js": "0d80b34cd43c553461ddf7b2c6f27b48bf0bdf9d8a022f58a7487ac7c364966d",
+    "pack/kubejs/server_scripts/28_arcane.js": "cd5518799f37a636d2ec48429366df660ad913bbc15f14ffaa338a48d420c9b5",
+    "pack/kubejs/config/liandong_level.json": "dfa411a9ae48d40f460fb951f94e057ad81bf7351fde89f5dc8db2c042875dc0",
+    "pack/kubejs/config/liandong_skills.json": "27ae5c6ec79074b7959fe9c04021c1c28bb998cbc7ea883b64e4b111e3349e7b",
+    "pack/kubejs/config/liandong_economy.json": "a205203416a4d9da67abd36f0897cf79be02cf64c34994aa462d0b57062c456e"
+  },
+  "费用": "未知",
+  "铁魔法": {
+    "命令": "tools/scripts/remote.sh scenario p15b_spell_survival",
+    "原报告": "tools/reports/scenario/p15b_spell_survival-1113-1442.json",
+    "通过": 4,
+    "失败": 0,
+    "测试源哈希": {
+      "tools/scenarios/p15b_spell_survival.js": "eabcef0336b4d16f975d697cdd9a12850dbbbb2081a1dee617a7eb1f31ad7e5d",
+      "tools/scenarios/p15b_ars_packet.js": "471676a4f4b68cb93f5901ffa90dd25b8853310924691b4cfeb5054b8d47024d",
+      "tools/scenarios/_lib.js": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898",
+      "pack/kubejs/server_scripts/20_economy.js": "25ff59f39f479ed82548c4126a72f39605a6b76170715c01561ac9535ffe5256",
+      "pack/kubejs/server_scripts/22_guild_ui.js": "547939a4b91781dd9aed7d0ecca94d58f162de108545f7bfff4749b685fb193b",
+      "pack/kubejs/server_scripts/24_skills.js": "222b84970e3acea78661cea84ef41d593367753c7cca7e440476f9b91fcff426",
+      "pack/kubejs/server_scripts/25_skill_feedback.js": "2ef36a95def391ff249d15bcf629c8a9ce5e4c1f59a49ad7b84a2620367ff748",
+      "pack/kubejs/server_scripts/26_collections.js": "f2fe24c0f8b3de6d98313c602b79e2519237f0fd51e9d9b297764baa5e829a77",
+      "pack/kubejs/server_scripts/27_level.js": "0d80b34cd43c553461ddf7b2c6f27b48bf0bdf9d8a022f58a7487ac7c364966d",
+      "pack/kubejs/server_scripts/28_arcane.js": "cd5518799f37a636d2ec48429366df660ad913bbc15f14ffaa338a48d420c9b5",
+      "pack/kubejs/config/liandong_level.json": "dfa411a9ae48d40f460fb951f94e057ad81bf7351fde89f5dc8db2c042875dc0",
+      "pack/kubejs/config/liandong_skills.json": "27ae5c6ec79074b7959fe9c04021c1c28bb998cbc7ea883b64e4b111e3349e7b",
+      "pack/kubejs/config/liandong_economy.json": "a205203416a4d9da67abd36f0897cf79be02cf64c34994aa462d0b57062c456e"
+    },
+    "观察": "取消生命1/法力100/卷轴1不变；放行生命1→6、卷轴1→0、creative=false、casting=false",
+    "证据等级": "对·原生世界tick与生存玩家真实右键",
+    "资源边界": "卷轴施法不扣法力，已证消耗卷轴；法书/法杖等未测",
+    "注释勘误": "场景说明的空连接过时，实际借用已协商在线连接；纯文字将在收工修正，断言与执行逻辑不变",
+    "日志异常签名数": 35,
+    "TPS": 20.0,
+    "原报告SHA256": "8a7197fbed224f5541d929a93c22dc5a6335a256c38154c36d1a8d743aa305d1"
+  },
+  "魔艺": {
+    "命令": "tools/scripts/remote.sh scenario p15b_ars_packet",
+    "原报告": "tools/reports/scenario/p15b_ars_packet-1113-1445.json",
+    "通过": 4,
+    "失败": 0,
+    "测试源哈希": {
+      "tools/scenarios/p15b_spell_survival.js": "eabcef0336b4d16f975d697cdd9a12850dbbbb2081a1dee617a7eb1f31ad7e5d",
+      "tools/scenarios/p15b_ars_packet.js": "471676a4f4b68cb93f5901ffa90dd25b8853310924691b4cfeb5054b8d47024d",
+      "tools/scenarios/_lib.js": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898",
+      "pack/kubejs/server_scripts/20_economy.js": "25ff59f39f479ed82548c4126a72f39605a6b76170715c01561ac9535ffe5256",
+      "pack/kubejs/server_scripts/22_guild_ui.js": "547939a4b91781dd9aed7d0ecca94d58f162de108545f7bfff4749b685fb193b",
+      "pack/kubejs/server_scripts/24_skills.js": "222b84970e3acea78661cea84ef41d593367753c7cca7e440476f9b91fcff426",
+      "pack/kubejs/server_scripts/25_skill_feedback.js": "2ef36a95def391ff249d15bcf629c8a9ce5e4c1f59a49ad7b84a2620367ff748",
+      "pack/kubejs/server_scripts/26_collections.js": "f2fe24c0f8b3de6d98313c602b79e2519237f0fd51e9d9b297764baa5e829a77",
+      "pack/kubejs/server_scripts/27_level.js": "0d80b34cd43c553461ddf7b2c6f27b48bf0bdf9d8a022f58a7487ac7c364966d",
+      "pack/kubejs/server_scripts/28_arcane.js": "cd5518799f37a636d2ec48429366df660ad913bbc15f14ffaa338a48d420c9b5",
+      "pack/kubejs/config/liandong_level.json": "dfa411a9ae48d40f460fb951f94e057ad81bf7351fde89f5dc8db2c042875dc0",
+      "pack/kubejs/config/liandong_skills.json": "27ae5c6ec79074b7959fe9c04021c1c28bb998cbc7ea883b64e4b111e3349e7b",
+      "pack/kubejs/config/liandong_economy.json": "a205203416a4d9da67abd36f0897cf79be02cf64c34994aa462d0b57062c456e"
+    },
+    "观察": "取消事件1、生命1/法力1000不变；放行事件2、生命1→4、法力1000→940",
+    "证据等级": "对·模拟原生收包路径",
+    "限制": "在线模拟玩家creative=true，手持法书、自我治疗；图形客户端与其他法术未测",
+    "日志异常签名数": 36,
+    "TPS": 20.0,
+    "原报告SHA256": "efc4068327254e986117e26b15d6f8516cac5d4b71469fc446978493154c8c96"
+  },
+  "静态反查": "Sol独立javap核PacketCastSpell.onServerReceived确由当前手持物/槽位取得法术并调用原生castSpell；MagicManager.tick(Level)确遍历世界玩家并推进施法、移除卷轴。",
+  "未测": [
+    "神化真实怪物属性、实际掉落、异档同场及跨区隔离",
+    "Create/AE2/Mekanism共享生产与持续失权/恢复",
+    "图形客户端、其他施法形式与绕过",
+    "日志ERROR差集与稳定性"
+  ],
+  "结论": "两项新增局部能力独立复核通过，母卡仍待补证。",
+  "结束时间": "2026-11-13T14:48:31.701520",
+  "说明文字勘误": {
+    "文件": "tools/scenarios/p15b_spell_survival.js",
+    "测试时SHA256": "eabcef0336b4d16f975d697cdd9a12850dbbbb2081a1dee617a7eb1f31ad7e5d",
+    "修订后SHA256": "b428dcfc12a78b195763887cc545a9433a432a2d360847e7bc96fd14bae85615",
+    "差异": "只更正注释及报告说明的空连接措辞，施法、断言与清理代码逐字保持。"
+  },
+  "最终文件哈希": {
+    "tools/scenarios/p15b_spell_survival.js": "b428dcfc12a78b195763887cc545a9433a432a2d360847e7bc96fd14bae85615",
+    "tools/scenarios/p15b_ars_packet.js": "471676a4f4b68cb93f5901ffa90dd25b8853310924691b4cfeb5054b8d47024d",
+    "tools/scenarios/_lib.js": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898",
+    "docs/任务/P15b-薪火拦截与生产实测.md": "b03533c8544799d44075f4b075badb47117c1b7a2978f227cc333ccd62043c23",
+    "tools/reports/p15/结论b.md": "8b7291348878319f10e13dc379d4bb4731f5ed645e0bd4261da5e0ca10eb31c0"
+  },
+  "收工核实": "ld-test无.remote/lock、无Java测试进程、无98/99临时场景脚本，STATUS仅删本轮P15b复核行，保留外部XH4认领。"
+}

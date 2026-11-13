@@ -30,6 +30,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       p.setGameMode(Java.loadClass('net.minecraft.world.level.GameType').SURVIVAL);
       p.initInventoryMenu();
       p.persistentData.putInt('ld_migration_version', LDLevel.cfg.migration.version);
+      LDLevel.refresh(p); // 先初始化新档版本，再触发首个进度，避免夹具误装成旧档。
       LDG7a.players.push(p); return p;
     }
     function holder(id) {
@@ -70,14 +71,14 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           var a = fresh('LDG7aA'), b = fresh('LDG7aB'); LDG7a.a = a; LDG7a.b = b;
           LDLevel.refresh(a); LDLevel.refresh(b);
           give(a, 'minecraft:stone_pickaxe');
-          checks['拿石镐原生完成并计25工程经验'] = done(a, 'minecraft:story/upgrade_tools') && LDLevel.xp(a) === 25 && dirs(a).engineering === 25;
+          checks['拿石镐原生完成并计3工程经验'] = done(a, 'minecraft:story/upgrade_tools') && LDLevel.xp(a) === 3 && dirs(a).engineering === 3;
           checks['另一玩家未获得进度和经验'] = !done(b, 'minecraft:story/upgrade_tools') && LDLevel.xp(b) === 0;
           give(a, 'ars_nouveau:novice_spell_book');
-          checks['模组背包进度加35魔法经验'] = done(a, 'ars_nouveau:novice_spell_book') && LDLevel.xp(a) === 60 && dirs(a).magic === 35;
+          checks['模组背包进度加8魔法经验'] = done(a, 'ars_nouveau:novice_spell_book') && LDLevel.xp(a) === 11 && dirs(a).magic === 8;
           give(a, 'minecraft:stone_pickaxe'); grant(a, 'minecraft:story/upgrade_tools'); grant(a, 'ars_nouveau:novice_spell_book');
-          checks['重复获得与重复grant不加分'] = LDLevel.xp(a) === 60;
+          checks['重复获得与重复grant不加分'] = LDLevel.xp(a) === 11;
           give(b, 'minecraft:stone_pickaxe');
-          checks['第二玩家单独完成只得本人25'] = LDLevel.xp(b) === 25 && LDLevel.xp(a) === 60;
+          checks['第二玩家单独完成只得本人3'] = LDLevel.xp(b) === 3 && LDLevel.xp(a) === 11;
           var before = LDLevel.xp(a), unknown = 'minecraft:adventure/fall_from_world_height';
           var board = server.getScoreboard(), obj = board.getObjective('ld_level');
           board.getOrCreatePlayerScore(Java.loadClass('net.minecraft.world.scores.ScoreHolder').forNameOnly('LDG7aA'), obj).set(7);
@@ -102,11 +103,11 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         run('地点接线与原生地点谓词', () => {
           var a = LDG7a.a, b = LDG7a.b, id = 'liandong:journey/explore/biome/minecraft/plains';
           grant(a, id);
-          checks['个人首达加38并刷新至1级'] = LDLevel.xp(a) === 98 && dirs(a).exploration === 38 && LDLevel.stored(server, 'LDG7aA') === 1;
+          checks['个人首达加2并刷新至1级'] = LDLevel.xp(a) === 13 && dirs(a).exploration === 2 && LDLevel.stored(server, 'LDG7aA') === 1;
           grant(a, id);
-          checks['同地点再次完成不加经验且另一人无记录'] = LDLevel.xp(a) === 98 && !done(b, id);
+          checks['同地点再次完成不加经验且另一人无记录'] = LDLevel.xp(a) === 13 && !done(b, id);
           give(b, 'ars_nouveau:novice_spell_book'); grant(b, id);
-          checks['第二玩家单独完成模组与地点不影响首人'] = LDLevel.xp(b) === 98 && dirs(b).magic === 35 && dirs(b).exploration === 38 && LDLevel.xp(a) === 98;
+          checks['第二玩家单独完成模组与地点不影响首人'] = LDLevel.xp(b) === 13 && dirs(b).magic === 8 && dirs(b).exploration === 2 && LDLevel.xp(a) === 13;
           var p = fresh('LDG7aLocation'), sp = world.getSharedSpawnPos(); p.teleportTo(sp.x + 0.5, sp.y, sp.z + 0.5);
           var biome = String(world.getBiome(p.blockPosition()).unwrapKey().get().location());
           var nativeId = 'liandong:journey/explore/biome/' + biome.replace(':', '/');
@@ -114,7 +115,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           checks['当前群系原生location谓词命中'] = done(p, nativeId);
           notes['原生地点样本'] = {biome: biome, advancement: nativeId, exploration: part(p, '探索')};
           give(a, 'minecraft:bread');
-          checks['跨100经验原生事件刷新计分板'] = LDLevel.xp(a) === 123 && LDLevel.stored(server, 'LDG7aA') === 2 && sumDirs(a) === 123;
+          checks['新进度原生事件刷新计分板'] = LDLevel.xp(a) === 16 && LDLevel.stored(server, 'LDG7aA') === 1 && sumDirs(a) === 16;
           notes['个人分账'] = {a: dirs(a), b: dirs(b)};
         });
         run('首杀与标准门复用G4单次计价', () => {
@@ -124,27 +125,28 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           p.getStats().add(key, 1); LDLevel.refresh(p);
           checks['第二次击杀不再加分'] = LDLevel.xp(p) === boss.xp;
           grant(p, 'liandong:gates/clear_bone_1'); grant(p, 'liandong:gates/clear_bone_1');
-          checks['标准门一份100且事件刷新'] = part(p, '讨伐门') === 100 && LDLevel.xp(p) === boss.xp + 100 && LDLevel.stored(server, 'LDG7aOldSources') === 1 + Math.floor((boss.xp + 100) / 100);
+          checks['标准门一份100且事件刷新'] = part(p, '讨伐门') === 100 && LDLevel.xp(p) === boss.xp + 100 && LDLevel.stored(server, 'LDG7aOldSources') === 1;
           notes['首杀样本'] = boss;
         });
         run('历史进度迁移与原生存读', () => {
           var p = fresh('LDG7aLegacy'), id = String(p.uuid), path = 'scenario-tmp/g7a-legacy.dat';
           // 先存原生历史，再清迁移标记模拟旧档；历史进度事件本身不冒充迁移测试。
           grant(p, 'minecraft:story/upgrade_tools'); grant(p, 'ars_nouveau:novice_spell_book');
-          p.persistentData.remove('ld_migration_version'); p.persistentData.remove('ld_civilization'); p.persistentData.putInt('liandong_level_claimed', 3);
+          p.persistentData.remove('ld_migration_version'); p.persistentData.remove('ld_growth_version');
+          p.persistentData.remove('ld_growth_xp'); p.persistentData.remove('ld_growth_retained_xp'); p.persistentData.remove('ld_civilization'); p.persistentData.putInt('liandong_level_claimed', 3);
           LDLevel.snapshot.players[id] = {old_level: 3, stage_floor: 1, dir_floor: {combat: 2}};
           try {
             checks['新首达未伪造历史'] = !done(p, 'liandong:journey/explore/biome/minecraft/plains');
             LDLevel.migrate(p);
-            checks['历史60只补240保留累计300和领奖键'] = LDLevel.xp(p) === 300 && Number(p.persistentData.getLong('ld_legacy_xp')) === 240 && p.persistentData.getInt('liandong_level_claimed') === 3;
-            checks['旧阶仅供审计且方向保底不伪造经验'] = LDLevel.stage(p) === 0 && LDLevel.verifiedStage(p) === 0 && p.persistentData.getCompound('ld_civilization').getInt('legacy_stage') === 1 && LDLevel.directions(p).combat.useLevel === 2 && sumDirs(p) === 60;
+            checks['历史60补240及改价49保留300和领奖键'] = LDLevel.xp(p) === 300 && Number(p.persistentData.getLong('ld_legacy_xp')) === 240 && p.persistentData.getInt('liandong_level_claimed') === 3;
+            checks['旧阶仅供审计且方向保底不伪造经验'] = LDLevel.stage(p) === 0 && LDLevel.verifiedStage(p) === 0 && p.persistentData.getCompound('ld_civilization').getInt('legacy_stage') === 1 && LDLevel.directions(p).combat.useLevel === 2 && sumDirs(p) === 11;
             grant(p, 'liandong:journey/explore/biome/minecraft/plains'); LDLevel.migrate(p); LDLevel.refresh(p);
-            checks['迁移后新完成加38不重算补偿'] = LDLevel.xp(p) === 338 && Number(p.persistentData.getLong('ld_legacy_xp')) === 240;
+            checks['迁移后新完成加2不重算补偿'] = LDLevel.xp(p) === 302 && Number(p.persistentData.getLong('ld_legacy_xp')) === 240;
             p.getAdvancements().save(); IO.writeCompressed(p.saveWithoutId(new NBT()), path);
             var q = fresh('LDG7aLegacy', p.getGameProfile()); q.load(IO.readCompressed(path, Acc.unlimitedHeap())); LDLevel.refresh(q); LDLevel.refresh(q);
-            checks['原生NBT和进度文件存读保留总额与凭证'] = LDLevel.xp(q) === 338 && done(q, 'minecraft:story/upgrade_tools') && done(q, 'ars_nouveau:novice_spell_book') && done(q, 'liandong:journey/explore/biome/minecraft/plains') && q.persistentData.getInt('liandong_level_claimed') === 3 && LDLevel.stage(q) === 0 && LDLevel.verifiedStage(q) === 0 && LDLevel.directions(q).combat.useLevel === 2;
+            checks['原生NBT和进度文件存读保留总额与凭证'] = LDLevel.xp(q) === 302 && done(q, 'minecraft:story/upgrade_tools') && done(q, 'ars_nouveau:novice_spell_book') && done(q, 'liandong:journey/explore/biome/minecraft/plains') && q.persistentData.getInt('liandong_level_claimed') === 3 && LDLevel.stage(q) === 0 && LDLevel.verifiedStage(q) === 0 && LDLevel.directions(q).combat.useLevel === 2;
             grant(q, 'liandong:journey/explore/biome/minecraft/plains');
-            checks['存读后重复完成无额外补偿'] = LDLevel.xp(q) === 338 && Number(q.persistentData.getLong('ld_legacy_xp')) === 240;
+            checks['存读后重复完成无额外补偿'] = LDLevel.xp(q) === 302 && Number(q.persistentData.getLong('ld_legacy_xp')) === 240;
             LDG7a.saved = q;
             notes['迁移数值'] = {raw: sumDirs(q), legacy: Number(q.persistentData.getLong('ld_legacy_xp')), total: LDLevel.xp(q), claimed: q.persistentData.getInt('liandong_level_claimed')};
           } finally { delete LDLevel.snapshot.players[id]; }
@@ -162,9 +164,9 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           p.load(IO.readCompressed('scenario-tmp/g7a-reload.dat', Acc.unlimitedHeap()));
           p.getAdvancements().reload(server.getAdvancements());
           LDLevel.migrate(p); LDLevel.refresh(p); LDLevel.refresh(p);
-          checks['重载后338经验240补偿及领奖键不变'] = LDLevel.xp(p) === 338 && Number(p.persistentData.getLong('ld_legacy_xp')) === 240 && p.persistentData.getInt('liandong_level_claimed') === 3;
+          checks['重载后302经验240补偿及领奖键不变'] = LDLevel.xp(p) === 302 && Number(p.persistentData.getLong('ld_legacy_xp')) === 240 && p.persistentData.getInt('liandong_level_claimed') === 3;
           give(p, 'minecraft:bread');
-          checks['重载后新原生进度仍加25'] = LDLevel.xp(p) === 363 && done(p, 'liandong:journey/bread');
+          checks['重载后新原生进度仍加3'] = LDLevel.xp(p) === 305 && done(p, 'liandong:journey/bread');
         });
       } else throw Error('未知阶段：' + phase);
     } catch (err) { error = String(err); }

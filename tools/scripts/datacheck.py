@@ -550,7 +550,16 @@ class Check:
         base = self.pack / 'kubejs/data/liandong/puffish_skills'
         config_path = self.pack / 'kubejs/config/liandong_skills.json'
         config = read(config_path)
-        cats = read(base / 'config.json')['categories']
+        registered = read(base / 'config.json')['categories']
+        cats = list(config['cats'])
+        legacy = config.get('legacy_categories', [])
+        if set(registered) != set(cats) | set(legacy) or set(cats) & set(legacy):
+            self.fail(config_path, '活跃与迁移分类必须互斥且覆盖注册分类')
+        for cat in legacy:
+            d = base / 'categories' / cat
+            exp = read(d / 'experience.json')
+            if read(d / 'category.json').get('unlocked_by_default') is not False or exp.get('sources') != [{'type': 'puffish_skills:mine_block', 'data': {'experience': '0'}}]:
+                self.fail(d, '旧分类必须锁定且没有有效经验来源')
         self.skill_config(config, cats, config_path)
         for tag in ('c:ores', 'minecraft:crops'):
             self.ref('blocks', '#' + tag, config_path)
@@ -562,9 +571,10 @@ class Check:
             defs, sk = read(d / 'definitions.json'), read(d / 'skills.json')
             extra = set(exp) - {'level_limit', 'experience_per_level', 'sources', 'reset_on_death'}
             if extra: self.fail(exp_path, '未知字段：' + '、'.join(sorted(extra)))
-            if exp.get('level_limit') != 20: self.fail(exp_path, '每系应为 20 级')
-            if exp.get('experience_per_level') != {'type': 'expression', 'data': {'expression': '50 + 10 * level ^ 2'}}:
-                self.fail(exp_path, '升级曲线与 T8 设计不符')
+            if exp.get('level_limit') != config['cats'][cat].get('max_level'):
+                self.fail(exp_path, '原生技能上限与配置不一致')
+            if exp.get('experience_per_level') != {'type': 'expression', 'data': {'expression': config['cats'][cat].get('curve')}}:
+                self.fail(exp_path, '原生升级曲线与配置不一致')
             if exp.get('reset_on_death') is not False: self.fail(exp_path, '死亡不应清空技能经验')
             if not exp.get('sources'): self.fail(exp_path, '没有经验来源')
             for src in exp.get('sources', []):
@@ -590,10 +600,18 @@ class Check:
                 self.fail(d / 'connections.json', '空技能树不应保留连线')
 
     def skill_config(self, config, cats, where):
-        if config.get('version') != 1: self.fail(where, '自然升级配置版本必须为 1')
+        if config.get('version') != 2: self.fail(where, '双魔法自然升级配置版本必须为 2')
         rows = config.get('cats', {})
         if set(rows) != set(cats): self.fail(where, '奖励分类与 Pufferfish 分类不一致')
+        economy_names = read(self.pack / 'kubejs/config/liandong_economy.json').get('skill_names', {})
+        if set(economy_names) != set(rows): self.fail(where, '交易端技能分类须与活跃技能一致')
+        expected = {'combat': 60, 'mining': 60, 'farming': 60, 'fishing': 50, 'husbandry': 50, 'engineering': 60, 'sorcery': 60, 'spellcraft': 60}
+        if {cat: row.get('max_level') for cat, row in rows.items()} != expected:
+            self.fail(where, '技能上限须对应22技能表，活跃分类中不得保留旧奥术')
+        if config.get('reward_level_caps') != [10, 20] or config.get('legacy_categories') != ['arcane']:
+            self.fail(where, '首段收益上限与迁移分类不一致')
         for cat, row in rows.items():
+            if row.get('curve') != '50 + 10 * level ^ 2': self.fail(where, cat + ' 经验曲线无效')
             for bonus in row.get('per_level', []) + row.get('per_five', []):
                 if bonus.get('attr') not in self.reg.get('attributes', set()) | APOTHIC_ATTRS:
                     self.fail(where, cat + ' 属性不存在：' + str(bonus.get('attr')))
@@ -606,7 +624,7 @@ class Check:
             if bounty is not None:
                 if bounty.get('kind') not in {'ores', 'crops'}: self.fail(where, cat + ' 丰收类型无效')
                 chance = bounty.get('chance')
-                if not isinstance(chance, (int, float)) or not 0 < chance * 20 <= 1:
+                if not isinstance(chance, (int, float)) or not 0 < chance * max(config.get('reward_level_caps', [20])) <= 1:
                     self.fail(where, cat + ' 满级丰收概率必须在 0 到 100% 之间')
 
     def level(self):
@@ -619,8 +637,14 @@ class Check:
         dirs = set(cfg.get('directions', {}))
         if dirs != {'combat', 'magic', 'engineering', 'agriculture', 'exploration'}:
             self.fail(path, '必须有五方向')
-        if cfg.get('xp_per_level') != 100 or cfg.get('max_level') != 300 or cfg.get('direction_xp_per_level') != 200:
-            self.fail(path, '角色从1级至300级，角色100/方向200经验一级')
+        if cfg.get('xp_curve') != {'first': 200, 'step': 1} or cfg.get('max_level') != 300 or cfg.get('direction_xp_per_level') != 200:
+            self.fail(path, 'XH4节奏候选应从200经验起，每级成本增加1；方向200经验一级')
+        curve = cfg.get('xp_curve', {})
+        def required_xp(level):
+            count = level - 1
+            return count * curve.get('first', 0) + curve.get('step', 0) * count * (count - 1) // 2
+        if cfg.get('xp_per_level') != 100:
+            self.fail(path, '历史迁移审计的100刻度须保留')
         if cfg.get('stages') != [1, 10, 25, 45, 70, 100, 130, 165, 200, 235]:
             self.fail(path, '十阶门槛与22第3.1节不一致')
         if cfg.get('stage_names') != ['安身', '开拓', '精工', '启灵', '远征', '御能', '破界', '化境', '登极', '薪传']:
@@ -653,9 +677,14 @@ class Check:
         for key in ('skill_directions', 'collection_directions'):
             if set(cfg.get(key, {}).values()) - dirs:
                 self.fail(path, key + '出现未知方向')
-        if cfg.get('sources', {}).get('skills', {}).get('per') != 30 or cfg.get('sources', {}).get('collections', {}).get('tiers') != [10, 14, 22, 34, 46]:
-            self.fail(path, '技能/收藏单价与G3不一致')
-        caps = {'skills': len(skills) * 20 * 30, 'collections': len(cols) * 126}
+        skill_prices = cfg.get('sources', {}).get('skills', {}).get('levels', [])
+        collection_prices = cfg.get('sources', {}).get('collections', {}).get('tiers', [])
+        implemented = cfg.get('sources', {}).get('skills', {}).get('implemented_level_limit', 0)
+        if implemented != 20 or len(skill_prices) != max(row['max_level'] for row in skills.values()) or any(not positive(v) for v in skill_prices[:implemented]) or skill_prices[:implemented] != sorted(skill_prices[:implemented]) or any(v is not None for v in skill_prices[implemented:]):
+            self.fail(path, '技能奖励表须覆盖设计上限，首段20项正数递增，后段未实现须空值')
+        if collection_prices != [2, 8, 40, 160, 750]:
+            self.fail(path, '收藏奖励须按XH4前小后大候选曲线')
+        caps = {'skills': sum(sum(skill_prices[:min(implemented, row['max_level'])]) for row in skills.values()), 'collections': len(cols) * sum(collection_prices)}
         seen = set()
         for source, registry in (('bosses', 'entities'), ('gates', 'advancement')):
             caps[source] = 0
@@ -694,7 +723,7 @@ class Check:
             seen.add(ident)
             if source not in ('milestones', 'exploration') or type(stage) is not int or stage not in (0, 1, 2):
                 self.fail(where, '首批仅里程碑/探索及建议阶0–2'); continue
-            expected = 38 if source == 'exploration' else (25, 35, 45)[stage]
+            expected = (2, 10, 30)[stage] if source == 'exploration' else (3, 8, 15)[stage]
             if type(r.get('xp')) is not int or r['xp'] != expected or r.get('direction') not in dirs or not r.get('name'):
                 self.fail(where, '来源名称/单价/方向无效')
             if source == 'exploration' and r.get('direction') != 'exploration': self.fail(where, '首达必须计探索方向')
@@ -750,12 +779,14 @@ class Check:
                 caps[source] = caps.get(source, 0) + award['xp']
         if cfg.get('weekly_cap') != 250: self.fail(path, '重复来源每周软额度必须250')
         growth = cfg.get('growth', {})
-        if growth.get('version') != 1 or growth.get('milestone_cap') != 23920 or growth.get('activity_cap') != 5980 or growth.get('soft_rate_denominator') != 5:
+        if growth.get('version') != 2 or growth.get('milestone_cap') != 83481 or growth.get('activity_cap') != 20870 or growth.get('soft_rate_denominator') != 5:
             self.fail(path, '综合经验两池预算或软递减系数不符合XH4')
-        if growth.get('milestone_cap', 0) + growth.get('activity_cap', 0) != (cfg['max_level'] - 1) * cfg['xp_per_level']:
+        if growth.get('milestone_cap', 0) + growth.get('activity_cap', 0) != required_xp(cfg['max_level']):
             self.fail(path, '综合经验池必须覆盖1至300级累计经验')
         if sum(caps.values()) < growth.get('milestone_cap', 0):
             self.fail(path, '当前来源标价不足以覆盖里程碑池')
+        if growth.get('previous_pricing') != {'xp_per_level': 100, 'max_xp': 29900, 'skill_per': 30, 'collection_tiers': [10, 14, 22, 34, 46], 'milestones': [25, 35, 45], 'exploration': 38, 'research': 100, 'milestone_cap': 23920, 'activity_cap': 5980, 'museum': 13}:
+            self.fail(path, '旧价格审计必须固定，不能套用新曲线')
         research = cfg.get('awards', {}).get(growth.get('research_award'), {})
         if research.get('source') != 'research' or research.get('period') != 'once' or research.get('xp') != growth.get('research_xp'):
             self.fail(path, '首次研究必须独立来源且一次性去重')
@@ -782,7 +813,7 @@ class Check:
             if type(row.get('stage_floor')) is not int or not 0 <= row['stage_floor'] <= 7: self.fail(path, '阶段保留值无效')
             if set(row.get('dir_floor', {})) != dirs or any(type(x) is not int or x < 0 for x in row.get('dir_floor', {}).values()): self.fail(path, '方向使用权保留值无效')
         if not migration.get('ready'): self.warnings.append('G4迁移快照尚未就绪，禁止发布；静态检查不代表可迁移')
-        self.level_summary = {'配置版本': 2, '每级经验': 100, '起点': 1, '终点': cfg['max_level'], '里程碑池': growth['milestone_cap'], '行为交付池': growth['activity_cap'], '当前实现来源满额': caps,
+        self.level_summary = {'配置版本': 2, '逐级经验曲线': curve, '满级累计': required_xp(cfg['max_level']), '起点': 1, '终点': cfg['max_level'], '里程碑池': growth['milestone_cap'], '行为交付池': growth['activity_cap'], '当前实现来源满额': caps,
                               '当前实现一次性经验': sum(caps.values()), '奖励档数': len(rewards),
                               '周软额度': cfg['weekly_cap'], '迁移就绪': bool(migration.get('ready')),
                               '首批进度': {source: [{'建议阶': s, '条数': counts.get((source, s), 0), '经验': staged.get((source, s), 0)} for s in range(3)] for source in ('milestones', 'exploration')},
@@ -1492,7 +1523,7 @@ class Check:
         for key, order in econ.get('orders', {}).items():
             if (order.get('min_level') or 0) >= 40:
                 high_by_skill.setdefault(order.get('skill'), []).append(key)
-        for skill in ('combat', 'farming', 'fishing', 'husbandry', 'arcane'):
+        for skill in ('combat', 'farming', 'fishing', 'husbandry', 'spellcraft'):
             if skill not in names:
                 self.fail(path, 'X5b：skill_names 缺技能显示名 ' + skill)
             if not high_by_skill.get(skill):

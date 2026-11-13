@@ -1,0 +1,420 @@
+{
+  "卡": "XH5",
+  "状态": "本地技术验收通过，候选数值与真实路线节奏待XH4/XH12定稿",
+  "执行及终审": "gpt-6.1-sol/high",
+  "独立复核": "gpt-6.1-terra/high",
+  "实际费用及缓存用量": "未知",
+  "时间": "2026-11-13T16:19:00.861824",
+  "顾问来源": {
+    "基准": "sibylcon/xinhuo-minecraft@06ff0f57bb1d8bbd2e862558ec3a337959dcc049",
+    "范围": "用户转交源码/差异/证据一致性复审，顾问当时未重跑游戏；真实采纳理由见相关卡",
+    "后续输入": "XH4节奏交接相关源核哈希后接续，候选节奏尚未验收"
+  },
+  "决策及理由": [
+    "奥术拆魔艺sorcery、法术spellcraft，原arcane保留锁定迁移槽。两系真实事件分账和独立冷却，自动施法/取消输入不记经验。",
+    "技能原生上限按设计60/50；首段候选一阶收益至10、二阶至20，两个魔法20级属性合计分别维持原1.2魔艺法强/20%铁魔法强度。后段收益和综合奖励明确未实现，经验可继续累计。",
+    "旧无法区分的奥术经验默认对半，奇数余1给法术。先存绝对目标后迁移，重复/中断重入保持原生总经验；旧综合技能贡献用版本化价差保留。",
+    "金币奖励用持久高水位防重复，收益封顶后仍刷新综合等级；旧订单键和使用次数保留，法术分类与交易白名单同步。",
+    "菜单用八格展示现有技能，隐藏旧奥术入口，当前玩家文案去内部XH7编号，满级准确显示奖励已解锁。"
+  ],
+  "首段技能及相关收藏": [
+    {
+      "技能ID": "combat",
+      "名称": "战斗",
+      "原生上限": 60,
+      "一阶候选有效等级": 10,
+      "二阶候选有效等级": 20,
+      "每级收益": [
+        {
+          "attr": "minecraft:generic.attack_damage",
+          "op": "add_multiplied_base",
+          "amount": 0.01,
+          "label": "攻击伤害",
+          "pct": true
+        }
+      ],
+      "五级里程碑": [
+        {
+          "attr": "apothic_attributes:crit_chance",
+          "op": "add_value",
+          "amount": 0.03,
+          "label": "暴击率",
+          "pct": true
+        }
+      ],
+      "来源": "打怪（首领给得多）",
+      "相关现有收藏": [
+        "arcane_essence",
+        "wilden_horn"
+      ]
+    },
+    {
+      "技能ID": "mining",
+      "名称": "采矿",
+      "原生上限": 60,
+      "一阶候选有效等级": 10,
+      "二阶候选有效等级": 20,
+      "每级收益": [
+        {
+          "attr": "apothic_attributes:mining_speed",
+          "op": "add_multiplied_base",
+          "amount": 0.02,
+          "label": "挖掘速度",
+          "pct": true
+        }
+      ],
+      "五级里程碑": [
+        {
+          "attr": "minecraft:generic.armor",
+          "op": "add_value",
+          "amount": 1,
+          "label": "护甲"
+        }
+      ],
+      "来源": "挖石头和矿石（精准采集不算）",
+      "相关现有收藏": [
+        "iron",
+        "zinc",
+        "mithril"
+      ]
+    },
+    {
+      "技能ID": "farming",
+      "名称": "农耕",
+      "原生上限": 60,
+      "一阶候选有效等级": 10,
+      "二阶候选有效等级": 20,
+      "每级收益": [
+        {
+          "attr": "minecraft:generic.max_health",
+          "op": "add_value",
+          "amount": 0.5,
+          "label": "生命"
+        }
+      ],
+      "五级里程碑": [
+        {
+          "attr": "minecraft:player.block_interaction_range",
+          "op": "add_value",
+          "amount": 0.5,
+          "label": "方块距离"
+        }
+      ],
+      "来源": "收熟了的庄稼",
+      "相关现有收藏": [
+        "wheat"
+      ]
+    },
+    {
+      "技能ID": "fishing",
+      "名称": "垂钓",
+      "原生上限": 50,
+      "一阶候选有效等级": 10,
+      "二阶候选有效等级": 20,
+      "每级收益": [
+        {
+          "attr": "minecraft:generic.luck",
+          "op": "add_value",
+          "amount": 0.1,
+          "label": "幸运"
+        }
+      ],
+      "五级里程碑": [
+        {
+          "attr": "minecraft:generic.oxygen_bonus",
+          "op": "add_value",
+          "amount": 1,
+          "label": "水下憋气"
+        }
+      ],
+      "来源": "钓鱼",
+      "相关现有收藏": [
+        "fish",
+        "bluegill",
+        "carp"
+      ]
+    },
+    {
+      "技能ID": "husbandry",
+      "名称": "畜牧",
+      "原生上限": 50,
+      "一阶候选有效等级": 10,
+      "二阶候选有效等级": 20,
+      "每级收益": [
+        {
+          "attr": "minecraft:generic.movement_speed",
+          "op": "add_multiplied_base",
+          "amount": 0.005,
+          "label": "移动速度",
+          "pct": true
+        }
+      ],
+      "五级里程碑": [
+        {
+          "attr": "minecraft:player.entity_interaction_range",
+          "op": "add_value",
+          "amount": 0.5,
+          "label": "够到生物的距离"
+        }
+      ],
+      "来源": "喂动物繁殖、驯服",
+      "相关现有收藏": [
+        "breed",
+        "honeycomb",
+        "honey_bucket"
+      ]
+    },
+    {
+      "技能ID": "engineering",
+      "名称": "工程",
+      "原生上限": 60,
+      "一阶候选有效等级": 10,
+      "二阶候选有效等级": 20,
+      "每级收益": [
+        {
+          "attr": "minecraft:player.block_interaction_range",
+          "op": "add_value",
+          "amount": 0.1,
+          "label": "方块距离"
+        }
+      ],
+      "五级里程碑": [
+        {
+          "attr": "minecraft:player.mining_efficiency",
+          "op": "add_value",
+          "amount": 1,
+          "label": "挖掘效率"
+        }
+      ],
+      "来源": "砍树、造机械动力零件和飞行器",
+      "相关现有收藏": [
+        "andesite_alloy"
+      ]
+    },
+    {
+      "技能ID": "sorcery",
+      "名称": "魔艺",
+      "原生上限": 60,
+      "一阶候选有效等级": 10,
+      "二阶候选有效等级": 20,
+      "每级收益": [
+        {
+          "attr": "ars_nouveau:ars_nouveau.perk.spell_damage",
+          "op": "add_value",
+          "amount": 0.04,
+          "label": "新生魔艺法术强度"
+        }
+      ],
+      "五级里程碑": [
+        {
+          "attr": "ars_nouveau:ars_nouveau.perk.spell_damage",
+          "op": "add_value",
+          "amount": 0.1,
+          "label": "魔艺里程碑法术强度"
+        }
+      ],
+      "来源": "亲自施放新生魔艺法术、手工制作魔艺书和设备",
+      "相关现有收藏": [
+        "source_gem",
+        "magebloom_fiber"
+      ]
+    },
+    {
+      "技能ID": "spellcraft",
+      "名称": "法术",
+      "原生上限": 60,
+      "一阶候选有效等级": 10,
+      "二阶候选有效等级": 20,
+      "每级收益": [
+        {
+          "attr": "irons_spellbooks:spell_power",
+          "op": "add_multiplied_base",
+          "amount": 0.0075,
+          "label": "铁魔法法术强度",
+          "pct": true
+        }
+      ],
+      "五级里程碑": [
+        {
+          "attr": "irons_spellbooks:spell_power",
+          "op": "add_multiplied_base",
+          "amount": 0.0125,
+          "label": "法术里程碑强度",
+          "pct": true
+        }
+      ],
+      "来源": "亲自施放铁魔法、手工制作卷轴锻造台和铭文台",
+      "相关现有收藏": [
+        "arcane_essence",
+        "mithril_ingot"
+      ]
+    }
+  ],
+  "收藏边界": "关联既有收藏，综合方向沿liandong_level映射；收藏生产/交付及真实研究联动由XH13/XH7承接，未将本卡手工制作签发为研究。",
+  "测试": {
+    "Terra完整实跑": {
+      "报告": "tools/reports/scenario/xh5-1113-1602.json",
+      "SHA256": "86bd76d65b510a02d70fd07773fad5bcabcf94ccf8077c2cd56a8b6474ac464b",
+      "唯一断言": 20,
+      "终态断言": 20,
+      "失败": 0,
+      "TPS": 20.0,
+      "异常签名数": 33
+    },
+    "Terra独立反例": {
+      "报告": "tools/reports/scenario/xh5_review-1113-1600.json",
+      "SHA256": "41e12ef5ec72f617d3fccabc178261c7c628c1dfb5a7becd89320175860d19da",
+      "唯一断言": 9,
+      "终态断言": 9,
+      "失败": 0,
+      "TPS": 20.0,
+      "异常签名数": 30
+    },
+    "Sol回归G4": {
+      "报告": "tools/reports/scenario/g4-1113-1553.json",
+      "SHA256": "18876d1d360fc69236282aeb39d4c63f09829b3d183080d5f8ccf2f9b384da1d",
+      "唯一断言": 50,
+      "终态断言": 50,
+      "失败": 0,
+      "TPS": 20.0,
+      "异常签名数": 33
+    },
+    "Sol回归F28": {
+      "报告": "tools/reports/scenario/f28-1113-1556.json",
+      "SHA256": "64ab5931b0761f0fcb8010557c4645896d8f9b73bd5898d2f5972e429cad2d1b",
+      "唯一断言": 23,
+      "终态断言": 22,
+      "失败": 0,
+      "TPS": 20.0,
+      "异常签名数": 30
+    },
+    "Sol跨Java写档": {
+      "报告": "tools/reports/scenario/xh5_persist-1113-1610.json",
+      "SHA256": "012d23f837d42e5295303aea229083ccdaf454bdbbebc42d010d49f0cabab01e",
+      "唯一断言": 1,
+      "终态断言": 1,
+      "失败": 0,
+      "TPS": 20.0,
+      "异常签名数": 34
+    },
+    "Sol跨Java读档": {
+      "报告": "tools/reports/scenario/xh5_persist-1113-1614.json",
+      "SHA256": "182f8ec154c334cea7f63bd47830d0b6ef54f1f76e45b785fa9437f2d8d45756",
+      "唯一断言": 4,
+      "终态断言": 4,
+      "失败": 0,
+      "TPS": 20.0,
+      "异常签名数": 30
+    }
+  },
+  "实测范围": [
+    "真实合成菜单取大齿轮＋6工程经验，原生铁矿破坏＋10采矿经验",
+    "铁魔法真实右键与世界tick完成治疗、消耗卷轴，仅法术＋4；Ars为模拟原生收包的自我治疗和耗蓝，仅魔艺＋4",
+    "旧奇数经验、旧满级及已存两系经验守恒，旧属性残留清理，双次真实重登及中断重入不重领",
+    "原生采矿60、一阶实际属性按10封顶，预设二阶按20；降阶恢复不重发铜币",
+    "真实普通石头使采矿10→11、有效仍10、综合199→244、计分板1→2",
+    "跨独立Java起停留存隔离世界，原生同UUID玩家读档保留688/689双系经验、3350采矿经验、110铜币及奖励高水位，属性不叠加"
+  ],
+  "静检": {
+    "报告": "tools/reports/xh5/静检.json",
+    "退出码": 0,
+    "引用数": 2156,
+    "问题": 0
+  },
+  "预算": {
+    "报告": "tools/reports/xh5/预算.json",
+    "名义来源": 108863,
+    "排除未知后": 88973,
+    "池总量": 104351,
+    "里程碑池": 83481,
+    "行为交付池": 20870,
+    "九晋升静态覆盖": true,
+    "删收藏反证": {
+      "删除": "collections整组",
+      "剩余里程碑": 40703,
+      "缺口": 42778,
+      "检测": "失败符合预期"
+    },
+    "后段技能奖励": "21至设计上限为null，预算不计入"
+  },
+  "历史失败及修复": [
+    "首轮菜单在22脚本加载时读24脚本对象导致LDGui缺失，已改初始化顺序并由最终完整场景复跑",
+    "Terra预审发现收益封顶后早退漏综合刷新，已修并由真实挖石跨级反例独立复跑",
+    "跨Java夹具首轮被JVM管理API类过滤，删除额外管理API依赖，用驱动两次独立起停留存档证明；经验/金币/属性断言保持"
+  ],
+  "证据等级": [
+    "静",
+    "对"
+  ],
+  "未测": [
+    "四路线15/30/60分钟及Lv10后真实晋升耗时，候选数值待共同定稿",
+    "21级后奖励及完整17技能的后续内容，归后续里程碑",
+    "完整研究、天然生产与生存材料通路，分别归XH7/XH13",
+    "图形客户端、真人多人、长期负载及ERROR差集",
+    "正式环境转换与发布"
+  ],
+  "独立复核报告": "tools/reports/xh5/独立复核.json",
+  "源哈希": {
+    "pack/kubejs/config/liandong_skills.json": "fcce160f9545bd84135db8541907bc59d4ce94ba11cfa3ceb356aa243836d8f5",
+    "pack/kubejs/config/liandong_level.json": "ead41607e634d4d9a4b221493c0414b4be2f93ef86ecbb6ccba273af124bac26",
+    "pack/kubejs/config/liandong_economy.json": "69edd292ec1e04a7de4bcb284162c107dcb8b7795da7a36177a76a7d28069fe6",
+    "pack/kubejs/server_scripts/24_skills.js": "f69d148bbf4d4639c264c3983a69f04ec4661368172f61eb202fe197ac835456",
+    "pack/kubejs/server_scripts/25_skill_feedback.js": "bd92cb7c398b5db3f857fa82954af5023c89403eb09898f4c8f39dbb183b75b2",
+    "pack/kubejs/server_scripts/27_level.js": "85471972eece7ee2ef291930c5334cd333aca257166ac3228a14b7c7c112a100",
+    "pack/kubejs/server_scripts/28_arcane.js": "1e497db40fcb7a3622d615203a99dcc926ff2d396ff82cb092bdc2e8480f55ca",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+    "tools/scripts/datacheck.py": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+    "tools/scripts/xh4_budget.py": "d15ac0e1cb2c8df4e89b22835132349df47c1c67af5003ee27bd8d686d2d021e",
+    "pack/kubejs/assets/liandong/lang/zh_cn.json": "4afc1b84dc64a2209af0c3b03019cf081fa02b86d8be05ad1e28ea204cd5d4ab",
+    "pack/kubejs/data/liandong/puffish_skills/config.json": "159573d74ae656068c29dbab12d598e32e86b4dd8fa2206ee49eec00d5cce499",
+    "pack/kubejs/data/liandong/puffish_skills/categories/fishing/connections.json": "a3bf045dee4906def68bb996c49cd913f171fa1ef666ee90705ea9f0f1bc5346",
+    "pack/kubejs/data/liandong/puffish_skills/categories/fishing/experience.json": "345851e0812909a1de387942036ffc77ffa16f47c1a19604d8160bf26a79b846",
+    "pack/kubejs/data/liandong/puffish_skills/categories/fishing/category.json": "87d8ef0f39303188fc3c32554ef08336b0542ff55a8b997bc5b3070d4ac91734",
+    "pack/kubejs/data/liandong/puffish_skills/categories/fishing/definitions.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "pack/kubejs/data/liandong/puffish_skills/categories/fishing/skills.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "pack/kubejs/data/liandong/puffish_skills/categories/combat/connections.json": "a3bf045dee4906def68bb996c49cd913f171fa1ef666ee90705ea9f0f1bc5346",
+    "pack/kubejs/data/liandong/puffish_skills/categories/combat/experience.json": "3d029bd38c63fdeb436a72aa3658c78367c1107c4427e4c4e36a5bd407a25806",
+    "pack/kubejs/data/liandong/puffish_skills/categories/combat/category.json": "755b092151d57fb2be28df489d845d0c4be74ab9e9a35d4d7cd9ae2182fa7027",
+    "pack/kubejs/data/liandong/puffish_skills/categories/combat/definitions.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "pack/kubejs/data/liandong/puffish_skills/categories/combat/skills.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "pack/kubejs/data/liandong/puffish_skills/categories/arcane/connections.json": "a3bf045dee4906def68bb996c49cd913f171fa1ef666ee90705ea9f0f1bc5346",
+    "pack/kubejs/data/liandong/puffish_skills/categories/arcane/experience.json": "a67df1009fc2a88ffb35306814ef3481c9d26c2a57d65cf78b5ae85d7e3adecf",
+    "pack/kubejs/data/liandong/puffish_skills/categories/arcane/category.json": "8fc69ed95c6352b43b145fe0bc35f6df54ad20b60db24f8c92daf7a5b1f909ea",
+    "pack/kubejs/data/liandong/puffish_skills/categories/arcane/definitions.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "pack/kubejs/data/liandong/puffish_skills/categories/arcane/skills.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "pack/kubejs/data/liandong/puffish_skills/categories/mining/connections.json": "a3bf045dee4906def68bb996c49cd913f171fa1ef666ee90705ea9f0f1bc5346",
+    "pack/kubejs/data/liandong/puffish_skills/categories/mining/experience.json": "2da0d68e4d1ee7ee90d720fa7b85212dbe4d761f4508a8ec0cdae459f15ad05f",
+    "pack/kubejs/data/liandong/puffish_skills/categories/mining/category.json": "08eeb7ecfc35960dbcd150dd1c6ed82cda1232265610b54cc1dde938cd992347",
+    "pack/kubejs/data/liandong/puffish_skills/categories/mining/definitions.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "pack/kubejs/data/liandong/puffish_skills/categories/mining/skills.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "pack/kubejs/data/liandong/puffish_skills/categories/farming/connections.json": "a3bf045dee4906def68bb996c49cd913f171fa1ef666ee90705ea9f0f1bc5346",
+    "pack/kubejs/data/liandong/puffish_skills/categories/farming/experience.json": "2da0d68e4d1ee7ee90d720fa7b85212dbe4d761f4508a8ec0cdae459f15ad05f",
+    "pack/kubejs/data/liandong/puffish_skills/categories/farming/category.json": "ad53bcedf19ae7a1886729786c89a6d59f0f3e5057efb1a9f3effdbf4ce22ece",
+    "pack/kubejs/data/liandong/puffish_skills/categories/farming/definitions.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "pack/kubejs/data/liandong/puffish_skills/categories/farming/skills.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "pack/kubejs/data/liandong/puffish_skills/categories/husbandry/connections.json": "a3bf045dee4906def68bb996c49cd913f171fa1ef666ee90705ea9f0f1bc5346",
+    "pack/kubejs/data/liandong/puffish_skills/categories/husbandry/experience.json": "9e87d58477764cd24ce1b89850606603f5d9f5ebd0bcacdfb0c3c0bd1c62a8a2",
+    "pack/kubejs/data/liandong/puffish_skills/categories/husbandry/category.json": "dcf39af6221968d947785d342308f6baeaca07274beb3eb162339a60586c99f8",
+    "pack/kubejs/data/liandong/puffish_skills/categories/husbandry/definitions.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "pack/kubejs/data/liandong/puffish_skills/categories/husbandry/skills.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "pack/kubejs/data/liandong/puffish_skills/categories/engineering/connections.json": "a3bf045dee4906def68bb996c49cd913f171fa1ef666ee90705ea9f0f1bc5346",
+    "pack/kubejs/data/liandong/puffish_skills/categories/engineering/experience.json": "6015123313badf4e3ad0d71c8ddef93e91fed2221624df7fc635e9782e7f2889",
+    "pack/kubejs/data/liandong/puffish_skills/categories/engineering/category.json": "026c060e9d6d17df6c6e2ab5b9f2b8e3932f4753d27981dd3f27a659cef64562",
+    "pack/kubejs/data/liandong/puffish_skills/categories/engineering/definitions.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "pack/kubejs/data/liandong/puffish_skills/categories/engineering/skills.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "pack/kubejs/data/liandong/puffish_skills/categories/sorcery/category.json": "d9c1dce0ebbd30590cd85145e6908c749bfd62e070b4c767c8fe2ad36edfc820",
+    "pack/kubejs/data/liandong/puffish_skills/categories/sorcery/experience.json": "3c18c485fbc3e9f2183851051328f80ccc859bf9d5fb77e42641150c3c323b5b",
+    "pack/kubejs/data/liandong/puffish_skills/categories/sorcery/skills.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "pack/kubejs/data/liandong/puffish_skills/categories/sorcery/definitions.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "pack/kubejs/data/liandong/puffish_skills/categories/sorcery/connections.json": "a3bf045dee4906def68bb996c49cd913f171fa1ef666ee90705ea9f0f1bc5346",
+    "pack/kubejs/data/liandong/puffish_skills/categories/spellcraft/category.json": "31d72e23841ee5ef96d2d0ebdf003837d28dba08470cf894fc60e7cd2df2feb2",
+    "pack/kubejs/data/liandong/puffish_skills/categories/spellcraft/experience.json": "9fb9553591bef14098df9087dae2e55ac7ec9f69fc54f9f1b123657c44e73af9",
+    "pack/kubejs/data/liandong/puffish_skills/categories/spellcraft/skills.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "pack/kubejs/data/liandong/puffish_skills/categories/spellcraft/definitions.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
+    "pack/kubejs/data/liandong/puffish_skills/categories/spellcraft/connections.json": "a3bf045dee4906def68bb996c49cd913f171fa1ef666ee90705ea9f0f1bc5346",
+    "pack/kubejs/server_scripts/20_economy.js": "5924dcd7577d589608dc45c7b38f743f96293a37a9d68aba28e736b81063eb63",
+    "pack/kubejs/config/liandong_menu.json": "19813f86d402f0ebf7ccdd0f80989ff149eee3fcd542e2a2b1771f186c27bf1d"
+  },
+  "回归源差异": "g4/f28实跑时20_economy为相同八类静态名单，最终改由相同配置skill_names派生；Terra最终xh5已亲测两类category。其它相关生产源与冻结哈希一致。",
+  "下一步": "XH8按当前功能接口接首段收支；XH4/XH12继续承接路线与节奏，XH7承接真实研究/晋升。"
+}

@@ -1,0 +1,1020 @@
+{
+  "证据等级": "静",
+  "核查范围": "全部160个首次目标",
+  "处置": "按0/1/2登记段分别3/8/15。高档收藏末档750补足长期经验，总量及两池维持104351、83481/20870。",
+  "低成本实例": {
+    "来源Jar": "test-server/mods/productivebees-1.21.1-13.14.0.jar",
+    "JarSHA256": "2a7ecbcebb8bb91eca141261addfcdbc112f0be160b618ed47960c3b20ff0bf4",
+    "原生配方": {
+      "bee_cage": {
+        "type": "minecraft:crafting_shaped",
+        "pattern": [
+          "WHW"
+        ],
+        "key": {
+          "W": {
+            "tag": "minecraft:planks"
+          },
+          "H": {
+            "item": "minecraft:honey_bottle"
+          }
+        },
+        "result": {
+          "id": "productivebees:bee_cage",
+          "count": 4
+        }
+      },
+      "centrifuge": {
+        "type": "minecraft:crafting_shaped",
+        "pattern": [
+          "I I",
+          "IGI",
+          "III"
+        ],
+        "key": {
+          "I": {
+            "tag": "c:ingots/iron"
+          },
+          "G": {
+            "item": "minecraft:grindstone"
+          }
+        },
+        "result": {
+          "id": "productivebees:centrifuge"
+        }
+      }
+    },
+    "覆盖检查": "本轮10_recipes.js与自有recipe未发现这两个成品配方替换，现行两个原生inventory_changed进度仅取得即可完成",
+    "调整前经验": [
+      100,
+      100
+    ],
+    "调整后经验": [
+      15,
+      15
+    ]
+  },
+  "目标": [
+    {
+      "id": "minecraft:story/upgrade_tools",
+      "目标": "获得石镐",
+      "原登记段": 0,
+      "第二候选经验": 3
+    },
+    {
+      "id": "minecraft:story/smelt_iron",
+      "目标": "获得铁锭",
+      "原登记段": 0,
+      "第二候选经验": 3
+    },
+    {
+      "id": "minecraft:story/iron_tools",
+      "目标": "获得铁镐",
+      "原登记段": 0,
+      "第二候选经验": 3
+    },
+    {
+      "id": "minecraft:story/obtain_armor",
+      "目标": "获得铁甲",
+      "原登记段": 0,
+      "第二候选经验": 3
+    },
+    {
+      "id": "minecraft:adventure/kill_a_mob",
+      "目标": "击败一只怪物",
+      "原登记段": 0,
+      "第二候选经验": 3
+    },
+    {
+      "id": "minecraft:story/deflect_arrow",
+      "目标": "用盾牌挡住弹射物",
+      "原登记段": 0,
+      "第二候选经验": 3
+    },
+    {
+      "id": "minecraft:husbandry/plant_seed",
+      "目标": "种下第一株作物",
+      "原登记段": 0,
+      "第二候选经验": 3
+    },
+    {
+      "id": "minecraft:husbandry/fishy_business",
+      "目标": "钓起一条鱼",
+      "原登记段": 0,
+      "第二候选经验": 3
+    },
+    {
+      "id": "minecraft:husbandry/tame_an_animal",
+      "目标": "驯服一只动物",
+      "原登记段": 0,
+      "第二候选经验": 3
+    },
+    {
+      "id": "minecraft:husbandry/breed_an_animal",
+      "目标": "繁殖一对动物",
+      "原登记段": 0,
+      "第二候选经验": 3
+    },
+    {
+      "id": "minecraft:husbandry/safely_harvest_honey",
+      "目标": "安全采收蜂蜜",
+      "原登记段": 0,
+      "第二候选经验": 3
+    },
+    {
+      "id": "minecraft:adventure/sleep_in_bed",
+      "目标": "在床上入睡",
+      "原登记段": 0,
+      "第二候选经验": 3
+    },
+    {
+      "id": "farmersdelight:main/craft_knife",
+      "目标": "获得一把厨刀",
+      "原登记段": 0,
+      "第二候选经验": 3
+    },
+    {
+      "id": "farmersdelight:main/place_campfire",
+      "目标": "放下营火",
+      "原登记段": 0,
+      "第二候选经验": 3
+    },
+    {
+      "id": "farmersdelight:main/place_cooking_pot",
+      "目标": "放下厨锅",
+      "原登记段": 0,
+      "第二候选经验": 3
+    },
+    {
+      "id": "farmersdelight:main/place_skillet",
+      "目标": "放下煎锅",
+      "原登记段": 0,
+      "第二候选经验": 3
+    },
+    {
+      "id": "farmersdelight:main/use_cutting_board",
+      "目标": "使用砧板",
+      "原登记段": 0,
+      "第二候选经验": 3
+    },
+    {
+      "id": "farmersdelight:main/use_skillet",
+      "目标": "吃一份煎锅料理",
+      "原登记段": 0,
+      "第二候选经验": 3
+    },
+    {
+      "id": "farmersdelight:main/harvest_straw",
+      "目标": "获得稻草",
+      "原登记段": 0,
+      "第二候选经验": 3
+    },
+    {
+      "id": "farmersdelight:main/get_fd_seed",
+      "目标": "获得农夫作物种子",
+      "原登记段": 0,
+      "第二候选经验": 3
+    },
+    {
+      "id": "farmersdelight:main/plant_rice",
+      "目标": "种下水稻",
+      "原登记段": 0,
+      "第二候选经验": 3
+    },
+    {
+      "id": "create:andesite_alloy",
+      "目标": "获得安山合金",
+      "原登记段": 0,
+      "第二候选经验": 3
+    },
+    {
+      "id": "create:water_wheel",
+      "目标": "使用水车供能",
+      "原登记段": 0,
+      "第二候选经验": 3
+    },
+    {
+      "id": "cold_sweat:insulate_armor",
+      "目标": "为衣物加装保温材料",
+      "原登记段": 0,
+      "第二候选经验": 3
+    },
+    {
+      "id": "liandong:journey/door",
+      "目标": "放下木门",
+      "原登记段": 0,
+      "第二候选经验": 3
+    },
+    {
+      "id": "liandong:journey/barrel",
+      "目标": "放下木桶",
+      "原登记段": 0,
+      "第二候选经验": 3
+    },
+    {
+      "id": "liandong:journey/furnace",
+      "目标": "放下熔炉",
+      "原登记段": 0,
+      "第二候选经验": 3
+    },
+    {
+      "id": "liandong:journey/backpack",
+      "目标": "获得基础背包",
+      "原登记段": 0,
+      "第二候选经验": 3
+    },
+    {
+      "id": "liandong:journey/waterskin",
+      "目标": "获得装水的水袋",
+      "原登记段": 0,
+      "第二候选经验": 3
+    },
+    {
+      "id": "liandong:journey/bread",
+      "目标": "获得面包",
+      "原登记段": 0,
+      "第二候选经验": 3
+    },
+    {
+      "id": "create:andesite_casing",
+      "目标": "制作安山机壳",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "create:hand_crank_000",
+      "目标": "转动手摇曲柄直至耗尽饥饿值",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "create:millstone",
+      "目标": "使用磨石",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "create:mechanical_press",
+      "目标": "使用机械压力机",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "create:mechanical_mixer",
+      "目标": "使用动力搅拌器",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "create:encased_fan",
+      "目标": "使用鼓风机",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "create:fan_processing",
+      "目标": "用气流加工物品",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "create:belt",
+      "目标": "建设传送带",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "create:chute",
+      "目标": "使用溜槽",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "create:funnel",
+      "目标": "使用漏斗",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "create:saw_processing",
+      "目标": "用锯加工材料",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "create:deployer",
+      "目标": "使用机械手",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "create:mechanical_pump_0",
+      "目标": "使用动力泵",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "create:glass_pipe",
+      "目标": "制作透明流体管道",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "create:water_supply",
+      "目标": "接入无限水源",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "create:spout",
+      "目标": "使用注液器",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "create:drain",
+      "目标": "使用分液池",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "create:windmill",
+      "目标": "使用风车",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "create:stressometer",
+      "目标": "查看应力网络",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "create:shifting_gears",
+      "目标": "调整传动齿轮",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "create:super_glue",
+      "目标": "用强力胶组装结构",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "create:copper_casing",
+      "目标": "制作铜机壳",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "create:wrench_goggles",
+      "目标": "获得扳手与工程师护目镜",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "create:rose_quartz",
+      "目标": "获得玫瑰石英",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "ars_nouveau:novice_spell_book",
+      "目标": "获得新手法术书",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "ars_nouveau:imbuement_chamber",
+      "目标": "获得灌注室",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "ars_nouveau:source_jar",
+      "目标": "获得魔源罐",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "ars_nouveau:magebloom_crop",
+      "目标": "获得魔艺花种子",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "ars_nouveau:ritual_brazier",
+      "目标": "获得仪式火盆",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "ars_nouveau:enchanting_apparatus",
+      "目标": "获得附魔装置",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "ars_nouveau:starby_charm",
+      "目标": "获得星宝石兽护符",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "ars_nouveau:whirlisprig_charm",
+      "目标": "获得旋风花护符",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "ars_nouveau:wixie_charm",
+      "目标": "获得维克精护符",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "ars_nouveau:amethyst_golem_charm",
+      "目标": "获得紫水晶魔像护符",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "ars_nouveau:potion_jar",
+      "目标": "获得药水罐",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "ars_nouveau:potion_flask",
+      "目标": "获得药水瓶",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "ars_nouveau:warp_scroll",
+      "目标": "获得传送卷轴",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "ars_nouveau:familiar",
+      "目标": "结契一位使魔",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "ars_nouveau:lesser_air_focus",
+      "目标": "获得初级风之焦点",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "ars_nouveau:lesser_earth_focus",
+      "目标": "获得初级地之焦点",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "ars_nouveau:lesser_fire_focus",
+      "目标": "获得初级火之焦点",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "ars_nouveau:lesser_water_focus",
+      "目标": "获得初级水之焦点",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "irons_spellbooks:irons_spellbooks/make_inscription_table",
+      "目标": "获得誊写台",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "irons_spellbooks:irons_spellbooks/ink_root",
+      "目标": "获得魔法墨水",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "irons_spellbooks:irons_spellbooks/spell_book_equip",
+      "目标": "装备法术书",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "irons_spellbooks:irons_spellbooks/spell_book_iron",
+      "目标": "获得铁质法术书",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "farmersdelight:main/place_organic_compost",
+      "目标": "放下有机堆肥",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "farmersdelight:main/get_rich_soil",
+      "目标": "获得沃土",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "farmersdelight:main/place_feast",
+      "目标": "放下盛宴",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "farmersdelight:main/eat_nourishing_food",
+      "目标": "获得滋养效果",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "herbalbrews:main/place_tea_kettle",
+      "目标": "放下茶壶",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "herbalbrews:main/let_it_dry",
+      "目标": "放下茶叶晾晒",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "herbalbrews:main/let_it_dry_2",
+      "目标": "获得干红茶",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "herbalbrews:main/drink_coffee",
+      "目标": "喝一杯咖啡",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "minecraft:story/lava_bucket",
+      "目标": "取得熔岩桶",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "minecraft:story/form_obsidian",
+      "目标": "获得黑曜石",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "minecraft:story/mine_diamond",
+      "目标": "获得钻石",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "minecraft:story/enchant_item",
+      "目标": "给物品附魔",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "cold_sweat:use_hearth",
+      "目标": "使用温控炉",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "brewinandchewin:main/brew_drink",
+      "目标": "获得发酵饮品",
+      "原登记段": 1,
+      "第二候选经验": 8
+    },
+    {
+      "id": "mekanism:metallurgic_infuser",
+      "目标": "获得冶金灌注机",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "mekanism:infused_alloy",
+      "目标": "获得灌注合金",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "mekanism:basic_control_circuit",
+      "目标": "获得基础控制电路",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "mekanism:steel_ingot",
+      "目标": "获得钢锭",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "mekanism:steel_casing",
+      "目标": "获得钢制机壳",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "mekanism:enricher",
+      "目标": "获得富集仓",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "mekanism:purification_chamber",
+      "目标": "获得净化仓",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "mekanism:factory",
+      "目标": "获得工厂",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "mekanism:energy_cube",
+      "目标": "获得能量立方",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "mekanism:energy_transport",
+      "目标": "获得通用线缆",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "mekanism:item_transport",
+      "目标": "获得物流管道",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "mekanism:fluid_transport",
+      "目标": "获得机械管道",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "mekanism:chemical_transport",
+      "目标": "获得加压管道",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "mekanism:fluid_tank",
+      "目标": "获得流体储罐",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "mekanism:chemical_tank",
+      "目标": "获得化学品储罐",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "mekanism:configurator",
+      "目标": "获得配置器",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "mekanism:pump",
+      "目标": "获得电动泵",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "mekanism:sawmill",
+      "目标": "获得精密锯木机",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "mekanism:logistical_sorter",
+      "目标": "获得物流分拣机",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "mekanism:advanced_control_circuit",
+      "目标": "获得高级控制电路",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "mekanism:reinforced_alloy",
+      "目标": "获得强化合金",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "mekanism:installer",
+      "目标": "获得工厂安装器",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "mekanism:infusing_efficiency",
+      "目标": "提高灌注利用率",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "mekanism:alloy_upgrading",
+      "目标": "升级传输网络",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "mekanism:personal_storage",
+      "目标": "获得个人储物箱",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "mekanism:simple_mass_storage",
+      "目标": "获得基础储物桶",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "mekanism:stone_generator",
+      "目标": "获得造石升级",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "mekanism:robit",
+      "目标": "激活机器小人",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "create:brass",
+      "目标": "获得黄铜",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "create:brass_casing",
+      "目标": "制作黄铜机壳",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "create:precision_mechanism",
+      "目标": "获得精密构件",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "create:burner",
+      "目标": "获得烈焰人燃烧室",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "create:mechanical_crafter",
+      "目标": "使用动力合成器",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "create:crushing_wheel",
+      "目标": "使用粉碎轮",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "create:mechanical_arm",
+      "目标": "使用机械臂",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "create:speed_controller",
+      "目标": "使用转速控制器",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "create:sturdy_sheet",
+      "目标": "获得坚固板",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "create:steam_engine",
+      "目标": "使用蒸汽机",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "create:track_0",
+      "目标": "获得铁轨",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "create:train",
+      "目标": "建造列车",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "create:portable_storage_interface",
+      "目标": "使用移动式存储接口",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "ars_nouveau:apprentice_spell_book",
+      "目标": "获得学徒法术书",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "ars_nouveau:alteration_table",
+      "目标": "获得改造台",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "ars_nouveau:drygmy_charm",
+      "目标": "获得德格米护符",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "ars_nouveau:basic_spell_turret",
+      "目标": "获得基础法术炮台",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "ars_nouveau:spell_prism",
+      "目标": "获得法术棱镜",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "ars_nouveau:potion_diffuser",
+      "目标": "获得药水扩散器",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "ars_nouveau:potion_melder",
+      "目标": "获得药水调配器",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "ars_nouveau:mob_jar",
+      "目标": "获得生物罐",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "ars_nouveau:caster_bag",
+      "目标": "获得施法者背包",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "ars_nouveau:curio_bag",
+      "目标": "获得饰品包",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "apothic_enchanting:enchanter",
+      "目标": "获得附魔台",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "apothic_enchanting:bookshelf",
+      "目标": "获得书架",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "apothic_enchanting:30ench",
+      "目标": "完成30级附魔",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "apothic_enchanting:seashelf",
+      "目标": "获得海晶书架",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "apothic_enchanting:hellshelf",
+      "目标": "获得地狱书架",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "apothic_enchanting:upgrade_seashelf",
+      "目标": "升级海晶书架",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "apothic_enchanting:upgrade_hellshelf",
+      "目标": "升级地狱书架",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "undergarden:undergarden/catalyst",
+      "目标": "获得地下世界催化剂",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "undergarden:undergarden/mine_ore",
+      "目标": "获得地下世界矿石",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "undergarden:undergarden/shard_torch",
+      "目标": "获得碎片火把",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "undergarden:undergarden/slingshot",
+      "目标": "获得弹弓",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "undergarden:undergarden/craft_infuser",
+      "目标": "获得地下灌注器",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "undergarden:undergarden/plant_gloomgourd",
+      "目标": "种下幽暗葫芦",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "irons_spellbooks:irons_spellbooks/make_arcane_anvil",
+      "目标": "获得奥术铁砧",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "irons_spellbooks:irons_spellbooks/make_scroll_forge",
+      "目标": "获得卷轴锻造台",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "irons_spellbooks:irons_spellbooks/spell_book_gold",
+      "目标": "获得金质法术书",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "irons_spellbooks:irons_spellbooks/spell_book_diamond",
+      "目标": "获得钻石法术书",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "liandong:journey/centrifuge",
+      "目标": "获得蜂巢离心机",
+      "原登记段": 2,
+      "第二候选经验": 15
+    },
+    {
+      "id": "liandong:journey/bee_cage",
+      "目标": "获得捕蜂笼",
+      "原登记段": 2,
+      "第二候选经验": 15
+    }
+  ],
+  "未测": "真实合成路线耗时、两个玩家转交与高阶物品借用，四路线15/30/60分钟仍待测"
+}

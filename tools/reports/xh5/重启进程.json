@@ -1,0 +1,9 @@
+{
+  "写入Java进程PID": "79407",
+  "采样时间": "2026-11-13T16:10:51.955497",
+  "范围": "ld-test隔离场景Java进程；JVM由scenario.py启动，脚本没有调用受限管理API",
+  "读档Java进程PID": null,
+  "读档PID说明": "取样时第二次场景已停服，未取得PID；不同Java启动以scenario.py两次独立启动及完整停服后保留/复制世界报告为证。",
+  "写入报告": "tools/reports/scenario/xh5_persist-1113-1610.json",
+  "读档报告": "tools/reports/scenario/xh5_persist-1113-1614.json"
+}

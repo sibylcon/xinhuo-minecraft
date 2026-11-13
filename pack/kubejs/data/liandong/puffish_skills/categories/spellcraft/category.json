@@ -1,0 +1,15 @@
+{
+  "title": "法术",
+  "description": "亲自施放铁魔法、手工制作卷轴锻造台和铭文台可获得经验，最高60级。一阶收益至10级，二阶至20级；后段收益待对应内容开放，经验继续保存。",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "irons_spellbooks:scroll_forge"
+    }
+  },
+  "background": "minecraft:textures/block/stone.png",
+  "unlocked_by_default": true,
+  "starting_points": 0,
+  "spent_points_limit": 0,
+  "exclusive_root": false
+}

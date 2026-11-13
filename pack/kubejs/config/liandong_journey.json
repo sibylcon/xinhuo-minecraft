@@ -7,7 +7,7 @@
       "name": "获得石镐",
       "source": "milestones",
       "stage": 0,
-      "xp": 25,
+      "xp": 3,
       "direction": "engineering"
     },
     {
@@ -15,7 +15,7 @@
       "name": "获得铁锭",
       "source": "milestones",
       "stage": 0,
-      "xp": 25,
+      "xp": 3,
       "direction": "engineering"
     },
     {
@@ -23,7 +23,7 @@
       "name": "获得铁镐",
       "source": "milestones",
       "stage": 0,
-      "xp": 25,
+      "xp": 3,
       "direction": "engineering"
     },
     {
@@ -31,7 +31,7 @@
       "name": "获得铁甲",
       "source": "milestones",
       "stage": 0,
-      "xp": 25,
+      "xp": 3,
       "direction": "engineering"
     },
     {
@@ -39,7 +39,7 @@
       "name": "击败一只怪物",
       "source": "milestones",
       "stage": 0,
-      "xp": 25,
+      "xp": 3,
       "direction": "combat"
     },
     {
@@ -47,7 +47,7 @@
       "name": "用盾牌挡住弹射物",
       "source": "milestones",
       "stage": 0,
-      "xp": 25,
+      "xp": 3,
       "direction": "combat"
     },
     {
@@ -55,7 +55,7 @@
       "name": "种下第一株作物",
       "source": "milestones",
       "stage": 0,
-      "xp": 25,
+      "xp": 3,
       "direction": "agriculture"
     },
     {
@@ -63,7 +63,7 @@
       "name": "钓起一条鱼",
       "source": "milestones",
       "stage": 0,
-      "xp": 25,
+      "xp": 3,
       "direction": "agriculture"
     },
     {
@@ -71,7 +71,7 @@
       "name": "驯服一只动物",
       "source": "milestones",
       "stage": 0,
-      "xp": 25,
+      "xp": 3,
       "direction": "agriculture"
     },
     {
@@ -79,7 +79,7 @@
       "name": "繁殖一对动物",
       "source": "milestones",
       "stage": 0,
-      "xp": 25,
+      "xp": 3,
       "direction": "agriculture"
     },
     {
@@ -87,7 +87,7 @@
       "name": "安全采收蜂蜜",
       "source": "milestones",
       "stage": 0,
-      "xp": 25,
+      "xp": 3,
       "direction": "agriculture"
     },
     {
@@ -95,7 +95,7 @@
       "name": "在床上入睡",
       "source": "milestones",
       "stage": 0,
-      "xp": 25,
+      "xp": 3,
       "direction": "agriculture"
     },
     {
@@ -103,7 +103,7 @@
       "name": "获得一把厨刀",
       "source": "milestones",
       "stage": 0,
-      "xp": 25,
+      "xp": 3,
       "direction": "agriculture"
     },
     {
@@ -111,7 +111,7 @@
       "name": "放下营火",
       "source": "milestones",
       "stage": 0,
-      "xp": 25,
+      "xp": 3,
       "direction": "agriculture"
     },
     {
@@ -119,7 +119,7 @@
       "name": "放下厨锅",
       "source": "milestones",
       "stage": 0,
-      "xp": 25,
+      "xp": 3,
       "direction": "agriculture"
     },
     {
@@ -127,7 +127,7 @@
       "name": "放下煎锅",
       "source": "milestones",
       "stage": 0,
-      "xp": 25,
+      "xp": 3,
       "direction": "agriculture"
     },
     {
@@ -135,7 +135,7 @@
       "name": "使用砧板",
       "source": "milestones",
       "stage": 0,
-      "xp": 25,
+      "xp": 3,
       "direction": "agriculture"
     },
     {
@@ -143,7 +143,7 @@
       "name": "吃一份煎锅料理",
       "source": "milestones",
       "stage": 0,
-      "xp": 25,
+      "xp": 3,
       "direction": "agriculture"
     },
     {
@@ -151,7 +151,7 @@
       "name": "获得稻草",
       "source": "milestones",
       "stage": 0,
-      "xp": 25,
+      "xp": 3,
       "direction": "agriculture"
     },
     {
@@ -159,7 +159,7 @@
       "name": "获得农夫作物种子",
       "source": "milestones",
       "stage": 0,
-      "xp": 25,
+      "xp": 3,
       "direction": "agriculture"
     },
     {
@@ -167,7 +167,7 @@
       "name": "种下水稻",
       "source": "milestones",
       "stage": 0,
-      "xp": 25,
+      "xp": 3,
       "direction": "agriculture"
     },
     {
@@ -175,7 +175,7 @@
       "name": "获得安山合金",
       "source": "milestones",
       "stage": 0,
-      "xp": 25,
+      "xp": 3,
       "direction": "engineering"
     },
     {
@@ -183,7 +183,7 @@
       "name": "使用水车供能",
       "source": "milestones",
       "stage": 0,
-      "xp": 25,
+      "xp": 3,
       "direction": "engineering"
     },
     {
@@ -191,7 +191,7 @@
       "name": "为衣物加装保温材料",
       "source": "milestones",
       "stage": 0,
-      "xp": 25,
+      "xp": 3,
       "direction": "agriculture"
     },
     {
@@ -199,7 +199,7 @@
       "name": "放下木门",
       "source": "milestones",
       "stage": 0,
-      "xp": 25,
+      "xp": 3,
       "direction": "engineering"
     },
     {
@@ -207,7 +207,7 @@
       "name": "放下木桶",
       "source": "milestones",
       "stage": 0,
-      "xp": 25,
+      "xp": 3,
       "direction": "engineering"
     },
     {
@@ -215,7 +215,7 @@
       "name": "放下熔炉",
       "source": "milestones",
       "stage": 0,
-      "xp": 25,
+      "xp": 3,
       "direction": "engineering"
     },
     {
@@ -223,7 +223,7 @@
       "name": "获得基础背包",
       "source": "milestones",
       "stage": 0,
-      "xp": 25,
+      "xp": 3,
       "direction": "engineering"
     },
     {
@@ -231,7 +231,7 @@
       "name": "获得装水的水袋",
       "source": "milestones",
       "stage": 0,
-      "xp": 25,
+      "xp": 3,
       "direction": "agriculture"
     },
     {
@@ -239,7 +239,7 @@
       "name": "获得面包",
       "source": "milestones",
       "stage": 0,
-      "xp": 25,
+      "xp": 3,
       "direction": "agriculture"
     },
     {
@@ -247,7 +247,7 @@
       "name": "制作安山机壳",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "engineering"
     },
     {
@@ -255,7 +255,7 @@
       "name": "转动手摇曲柄直至耗尽饥饿值",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "engineering"
     },
     {
@@ -263,7 +263,7 @@
       "name": "使用磨石",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "engineering"
     },
     {
@@ -271,7 +271,7 @@
       "name": "使用机械压力机",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "engineering"
     },
     {
@@ -279,7 +279,7 @@
       "name": "使用动力搅拌器",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "engineering"
     },
     {
@@ -287,7 +287,7 @@
       "name": "使用鼓风机",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "engineering"
     },
     {
@@ -295,7 +295,7 @@
       "name": "用气流加工物品",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "engineering"
     },
     {
@@ -303,7 +303,7 @@
       "name": "建设传送带",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "engineering"
     },
     {
@@ -311,7 +311,7 @@
       "name": "使用溜槽",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "engineering"
     },
     {
@@ -319,7 +319,7 @@
       "name": "使用漏斗",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "engineering"
     },
     {
@@ -327,7 +327,7 @@
       "name": "用锯加工材料",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "engineering"
     },
     {
@@ -335,7 +335,7 @@
       "name": "使用机械手",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "engineering"
     },
     {
@@ -343,7 +343,7 @@
       "name": "使用动力泵",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "engineering"
     },
     {
@@ -351,7 +351,7 @@
       "name": "制作透明流体管道",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "engineering"
     },
     {
@@ -359,7 +359,7 @@
       "name": "接入无限水源",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "engineering"
     },
     {
@@ -367,7 +367,7 @@
       "name": "使用注液器",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "engineering"
     },
     {
@@ -375,7 +375,7 @@
       "name": "使用分液池",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "engineering"
     },
     {
@@ -383,7 +383,7 @@
       "name": "使用风车",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "engineering"
     },
     {
@@ -391,7 +391,7 @@
       "name": "查看应力网络",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "engineering"
     },
     {
@@ -399,7 +399,7 @@
       "name": "调整传动齿轮",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "engineering"
     },
     {
@@ -407,7 +407,7 @@
       "name": "用强力胶组装结构",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "engineering"
     },
     {
@@ -415,7 +415,7 @@
       "name": "制作铜机壳",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "engineering"
     },
     {
@@ -423,7 +423,7 @@
       "name": "获得扳手与工程师护目镜",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "engineering"
     },
     {
@@ -431,7 +431,7 @@
       "name": "获得玫瑰石英",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "engineering"
     },
     {
@@ -439,7 +439,7 @@
       "name": "获得新手法术书",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "magic"
     },
     {
@@ -447,7 +447,7 @@
       "name": "获得灌注室",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "magic"
     },
     {
@@ -455,7 +455,7 @@
       "name": "获得魔源罐",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "magic"
     },
     {
@@ -463,7 +463,7 @@
       "name": "获得魔艺花种子",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "magic"
     },
     {
@@ -471,7 +471,7 @@
       "name": "获得仪式火盆",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "magic"
     },
     {
@@ -479,7 +479,7 @@
       "name": "获得附魔装置",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "magic"
     },
     {
@@ -487,7 +487,7 @@
       "name": "获得星宝石兽护符",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "magic"
     },
     {
@@ -495,7 +495,7 @@
       "name": "获得旋风花护符",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "magic"
     },
     {
@@ -503,7 +503,7 @@
       "name": "获得维克精护符",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "magic"
     },
     {
@@ -511,7 +511,7 @@
       "name": "获得紫水晶魔像护符",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "magic"
     },
     {
@@ -519,7 +519,7 @@
       "name": "获得药水罐",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "magic"
     },
     {
@@ -527,7 +527,7 @@
       "name": "获得药水瓶",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "magic"
     },
     {
@@ -535,7 +535,7 @@
       "name": "获得传送卷轴",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "magic"
     },
     {
@@ -543,7 +543,7 @@
       "name": "结契一位使魔",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "magic"
     },
     {
@@ -551,7 +551,7 @@
       "name": "获得初级风之焦点",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "magic"
     },
     {
@@ -559,7 +559,7 @@
       "name": "获得初级地之焦点",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "magic"
     },
     {
@@ -567,7 +567,7 @@
       "name": "获得初级火之焦点",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "magic"
     },
     {
@@ -575,7 +575,7 @@
       "name": "获得初级水之焦点",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "magic"
     },
     {
@@ -583,7 +583,7 @@
       "name": "获得誊写台",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "magic"
     },
     {
@@ -591,7 +591,7 @@
       "name": "获得魔法墨水",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "magic"
     },
     {
@@ -599,7 +599,7 @@
       "name": "装备法术书",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "magic"
     },
     {
@@ -607,7 +607,7 @@
       "name": "获得铁质法术书",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "magic"
     },
     {
@@ -615,7 +615,7 @@
       "name": "放下有机堆肥",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "agriculture"
     },
     {
@@ -623,7 +623,7 @@
       "name": "获得沃土",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "agriculture"
     },
     {
@@ -631,7 +631,7 @@
       "name": "放下盛宴",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "agriculture"
     },
     {
@@ -639,7 +639,7 @@
       "name": "获得滋养效果",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "agriculture"
     },
     {
@@ -647,7 +647,7 @@
       "name": "放下茶壶",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "agriculture"
     },
     {
@@ -655,7 +655,7 @@
       "name": "放下茶叶晾晒",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "agriculture"
     },
     {
@@ -663,7 +663,7 @@
       "name": "获得干红茶",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "agriculture"
     },
     {
@@ -671,7 +671,7 @@
       "name": "喝一杯咖啡",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "agriculture"
     },
     {
@@ -679,7 +679,7 @@
       "name": "取得熔岩桶",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "engineering"
     },
     {
@@ -687,7 +687,7 @@
       "name": "获得黑曜石",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "engineering"
     },
     {
@@ -695,7 +695,7 @@
       "name": "获得钻石",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "engineering"
     },
     {
@@ -703,7 +703,7 @@
       "name": "给物品附魔",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "magic"
     },
     {
@@ -711,7 +711,7 @@
       "name": "使用温控炉",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "agriculture"
     },
     {
@@ -719,7 +719,7 @@
       "name": "获得发酵饮品",
       "source": "milestones",
       "stage": 1,
-      "xp": 35,
+      "xp": 8,
       "direction": "agriculture"
     },
     {
@@ -727,7 +727,7 @@
       "name": "获得冶金灌注机",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -735,7 +735,7 @@
       "name": "获得灌注合金",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -743,7 +743,7 @@
       "name": "获得基础控制电路",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -751,7 +751,7 @@
       "name": "获得钢锭",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -759,7 +759,7 @@
       "name": "获得钢制机壳",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -767,7 +767,7 @@
       "name": "获得富集仓",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -775,7 +775,7 @@
       "name": "获得净化仓",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -783,7 +783,7 @@
       "name": "获得工厂",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -791,7 +791,7 @@
       "name": "获得能量立方",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -799,7 +799,7 @@
       "name": "获得通用线缆",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -807,7 +807,7 @@
       "name": "获得物流管道",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -815,7 +815,7 @@
       "name": "获得机械管道",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -823,7 +823,7 @@
       "name": "获得加压管道",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -831,7 +831,7 @@
       "name": "获得流体储罐",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -839,7 +839,7 @@
       "name": "获得化学品储罐",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -847,7 +847,7 @@
       "name": "获得配置器",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -855,7 +855,7 @@
       "name": "获得电动泵",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -863,7 +863,7 @@
       "name": "获得精密锯木机",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -871,7 +871,7 @@
       "name": "获得物流分拣机",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -879,7 +879,7 @@
       "name": "获得高级控制电路",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -887,7 +887,7 @@
       "name": "获得强化合金",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -895,7 +895,7 @@
       "name": "获得工厂安装器",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -903,7 +903,7 @@
       "name": "提高灌注利用率",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -911,7 +911,7 @@
       "name": "升级传输网络",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -919,7 +919,7 @@
       "name": "获得个人储物箱",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -927,7 +927,7 @@
       "name": "获得基础储物桶",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -935,7 +935,7 @@
       "name": "获得造石升级",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -943,7 +943,7 @@
       "name": "激活机器小人",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -951,7 +951,7 @@
       "name": "获得黄铜",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -959,7 +959,7 @@
       "name": "制作黄铜机壳",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -967,7 +967,7 @@
       "name": "获得精密构件",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -975,7 +975,7 @@
       "name": "获得烈焰人燃烧室",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -983,7 +983,7 @@
       "name": "使用动力合成器",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -991,7 +991,7 @@
       "name": "使用粉碎轮",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -999,7 +999,7 @@
       "name": "使用机械臂",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -1007,7 +1007,7 @@
       "name": "使用转速控制器",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -1015,7 +1015,7 @@
       "name": "获得坚固板",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -1023,7 +1023,7 @@
       "name": "使用蒸汽机",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -1031,7 +1031,7 @@
       "name": "获得铁轨",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -1039,7 +1039,7 @@
       "name": "建造列车",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -1047,7 +1047,7 @@
       "name": "使用移动式存储接口",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -1055,7 +1055,7 @@
       "name": "获得学徒法术书",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "magic"
     },
     {
@@ -1063,7 +1063,7 @@
       "name": "获得改造台",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "magic"
     },
     {
@@ -1071,7 +1071,7 @@
       "name": "获得德格米护符",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "magic"
     },
     {
@@ -1079,7 +1079,7 @@
       "name": "获得基础法术炮台",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "magic"
     },
     {
@@ -1087,7 +1087,7 @@
       "name": "获得法术棱镜",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "magic"
     },
     {
@@ -1095,7 +1095,7 @@
       "name": "获得药水扩散器",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "magic"
     },
     {
@@ -1103,7 +1103,7 @@
       "name": "获得药水调配器",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "magic"
     },
     {
@@ -1111,7 +1111,7 @@
       "name": "获得生物罐",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "magic"
     },
     {
@@ -1119,7 +1119,7 @@
       "name": "获得施法者背包",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "magic"
     },
     {
@@ -1127,7 +1127,7 @@
       "name": "获得饰品包",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "magic"
     },
     {
@@ -1135,7 +1135,7 @@
       "name": "获得附魔台",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "magic"
     },
     {
@@ -1143,7 +1143,7 @@
       "name": "获得书架",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "magic"
     },
     {
@@ -1151,7 +1151,7 @@
       "name": "完成30级附魔",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "magic"
     },
     {
@@ -1159,7 +1159,7 @@
       "name": "获得海晶书架",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "magic"
     },
     {
@@ -1167,7 +1167,7 @@
       "name": "获得地狱书架",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "magic"
     },
     {
@@ -1175,7 +1175,7 @@
       "name": "升级海晶书架",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "magic"
     },
     {
@@ -1183,7 +1183,7 @@
       "name": "升级地狱书架",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "magic"
     },
     {
@@ -1191,7 +1191,7 @@
       "name": "获得地下世界催化剂",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -1199,7 +1199,7 @@
       "name": "获得地下世界矿石",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -1207,7 +1207,7 @@
       "name": "获得碎片火把",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -1215,7 +1215,7 @@
       "name": "获得弹弓",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -1223,7 +1223,7 @@
       "name": "获得地下灌注器",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "engineering"
     },
     {
@@ -1231,7 +1231,7 @@
       "name": "种下幽暗葫芦",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "agriculture"
     },
     {
@@ -1239,7 +1239,7 @@
       "name": "获得奥术铁砧",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "magic"
     },
     {
@@ -1247,7 +1247,7 @@
       "name": "获得卷轴锻造台",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "magic"
     },
     {
@@ -1255,7 +1255,7 @@
       "name": "获得金质法术书",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "magic"
     },
     {
@@ -1263,7 +1263,7 @@
       "name": "获得钻石法术书",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "magic"
     },
     {
@@ -1271,7 +1271,7 @@
       "name": "获得蜂巢离心机",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "agriculture"
     },
     {
@@ -1279,7 +1279,7 @@
       "name": "获得捕蜂笼",
       "source": "milestones",
       "stage": 2,
-      "xp": 45,
+      "xp": 15,
       "direction": "agriculture"
     },
     {
@@ -1287,7 +1287,7 @@
       "name": "首达平原",
       "source": "exploration",
       "stage": 0,
-      "xp": 38,
+      "xp": 2,
       "direction": "exploration"
     },
     {
@@ -1295,7 +1295,7 @@
       "name": "首达森林",
       "source": "exploration",
       "stage": 0,
-      "xp": 38,
+      "xp": 2,
       "direction": "exploration"
     },
     {
@@ -1303,7 +1303,7 @@
       "name": "首达桦木林",
       "source": "exploration",
       "stage": 0,
-      "xp": 38,
+      "xp": 2,
       "direction": "exploration"
     },
     {
@@ -1311,7 +1311,7 @@
       "name": "首达针叶林",
       "source": "exploration",
       "stage": 0,
-      "xp": 38,
+      "xp": 2,
       "direction": "exploration"
     },
     {
@@ -1319,7 +1319,7 @@
       "name": "首达河流",
       "source": "exploration",
       "stage": 0,
-      "xp": 38,
+      "xp": 2,
       "direction": "exploration"
     },
     {
@@ -1327,7 +1327,7 @@
       "name": "首达沙滩",
       "source": "exploration",
       "stage": 0,
-      "xp": 38,
+      "xp": 2,
       "direction": "exploration"
     },
     {
@@ -1335,7 +1335,7 @@
       "name": "首达草甸",
       "source": "exploration",
       "stage": 0,
-      "xp": 38,
+      "xp": 2,
       "direction": "exploration"
     },
     {
@@ -1343,7 +1343,7 @@
       "name": "首达繁花森林",
       "source": "exploration",
       "stage": 0,
-      "xp": 38,
+      "xp": 2,
       "direction": "exploration"
     },
     {
@@ -1351,7 +1351,7 @@
       "name": "首达向日葵平原",
       "source": "exploration",
       "stage": 0,
-      "xp": 38,
+      "xp": 2,
       "direction": "exploration"
     },
     {
@@ -1359,7 +1359,7 @@
       "name": "首达沙漠",
       "source": "exploration",
       "stage": 0,
-      "xp": 38,
+      "xp": 2,
       "direction": "exploration"
     },
     {
@@ -1367,7 +1367,7 @@
       "name": "首达热带草原",
       "source": "exploration",
       "stage": 0,
-      "xp": 38,
+      "xp": 2,
       "direction": "exploration"
     },
     {
@@ -1375,7 +1375,7 @@
       "name": "首达沼泽",
       "source": "exploration",
       "stage": 0,
-      "xp": 38,
+      "xp": 2,
       "direction": "exploration"
     },
     {
@@ -1383,7 +1383,7 @@
       "name": "首达雪原",
       "source": "exploration",
       "stage": 0,
-      "xp": 38,
+      "xp": 2,
       "direction": "exploration"
     },
     {
@@ -1391,7 +1391,7 @@
       "name": "首达樱花林",
       "source": "exploration",
       "stage": 0,
-      "xp": 38,
+      "xp": 2,
       "direction": "exploration"
     },
     {
@@ -1399,7 +1399,7 @@
       "name": "首达小型废墟",
       "source": "exploration",
       "stage": 0,
-      "xp": 38,
+      "xp": 2,
       "direction": "exploration"
     },
     {
@@ -1407,7 +1407,7 @@
       "name": "首达村庄",
       "source": "exploration",
       "stage": 0,
-      "xp": 38,
+      "xp": 2,
       "direction": "exploration"
     },
     {
@@ -1415,7 +1415,7 @@
       "name": "首达矿井",
       "source": "exploration",
       "stage": 0,
-      "xp": 38,
+      "xp": 2,
       "direction": "exploration"
     },
     {
@@ -1423,7 +1423,7 @@
       "name": "首达法师塔或尖塔",
       "source": "exploration",
       "stage": 0,
-      "xp": 38,
+      "xp": 2,
       "direction": "exploration"
     },
     {
@@ -1431,7 +1431,7 @@
       "name": "首达冰屋或女巫小屋",
       "source": "exploration",
       "stage": 0,
-      "xp": 38,
+      "xp": 2,
       "direction": "exploration"
     },
     {
@@ -1439,7 +1439,7 @@
       "name": "首达地下小屋",
       "source": "exploration",
       "stage": 0,
-      "xp": 38,
+      "xp": 2,
       "direction": "exploration"
     },
     {
@@ -1447,7 +1447,7 @@
       "name": "首达丛林",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -1455,7 +1455,7 @@
       "name": "首达竹林",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -1463,7 +1463,7 @@
       "name": "首达红树林沼泽",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -1471,7 +1471,7 @@
       "name": "首达恶地",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -1479,7 +1479,7 @@
       "name": "首达黑森林",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -1487,7 +1487,7 @@
       "name": "首达繁茂洞穴",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -1495,7 +1495,7 @@
       "name": "首达溶洞",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -1503,7 +1503,7 @@
       "name": "首达原始桦木林",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -1511,7 +1511,7 @@
       "name": "首达原始松木针叶林",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -1519,7 +1519,7 @@
       "name": "首达蘑菇岛",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -1527,7 +1527,7 @@
       "name": "首达冰刺平原",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -1535,7 +1535,7 @@
       "name": "首达冰封山峰",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -1543,7 +1543,7 @@
       "name": "首达暮色森林",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -1551,7 +1551,7 @@
       "name": "首达暮色空地",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -1559,7 +1559,7 @@
       "name": "首达暮色橡树草原",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -1567,7 +1567,7 @@
       "name": "首达萤火虫森林",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -1575,7 +1575,7 @@
       "name": "首达暮色蘑菇森林",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -1583,7 +1583,7 @@
       "name": "首达暮色湖泊",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -1591,7 +1591,7 @@
       "name": "首达暮色溪流",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -1599,7 +1599,7 @@
       "name": "首达沉船",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -1607,7 +1607,7 @@
       "name": "首达海底废墟",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -1615,7 +1615,7 @@
       "name": "首达主世界废弃传送门",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -1623,7 +1623,7 @@
       "name": "首达沙漠神殿",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -1631,7 +1631,7 @@
       "name": "首达丛林神庙",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -1639,7 +1639,7 @@
       "name": "首达前哨站",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -1647,7 +1647,7 @@
       "name": "首达小型地牢",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -1655,7 +1655,7 @@
       "name": "首达魔艺林野生巢穴",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -1663,7 +1663,7 @@
       "name": "首达暮色小型空心山",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -1671,7 +1671,7 @@
       "name": "首达树篱迷宫",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -1679,7 +1679,7 @@
       "name": "首达娜迦庭院",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -1687,7 +1687,7 @@
       "name": "首达任务公羊树林",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -1695,7 +1695,7 @@
       "name": "首达魔艺木森林",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -1703,7 +1703,7 @@
       "name": "首达下界荒地",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1711,7 +1711,7 @@
       "name": "首达绯红森林",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1719,7 +1719,7 @@
       "name": "首达诡异森林",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1727,7 +1727,7 @@
       "name": "首达灵魂沙峡谷",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1735,7 +1735,7 @@
       "name": "首达玄武岩三角洲",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1743,7 +1743,7 @@
       "name": "首达烟梗森林",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1751,7 +1751,7 @@
       "name": "首达扭木森林",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1759,7 +1759,7 @@
       "name": "首达遗忘旷野",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1767,7 +1767,7 @@
       "name": "首达靛蓝蘑菇沼泽",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1775,7 +1775,7 @@
       "name": "首达霜原",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1783,7 +1783,7 @@
       "name": "首达地下密林",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1791,7 +1791,7 @@
       "name": "首达远古海洋",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1799,7 +1799,7 @@
       "name": "首达格朗勒林",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1807,7 +1807,7 @@
       "name": "首达蓬蘑菇林",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1815,7 +1815,7 @@
       "name": "首达血蘑菇沼泽",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1823,7 +1823,7 @@
       "name": "首达紫水晶峡谷",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1831,7 +1831,7 @@
       "name": "首达紫水晶雨林",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1839,7 +1839,7 @@
       "name": "首达远古沙原",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1847,7 +1847,7 @@
       "name": "首达沙漠绿洲",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1855,7 +1855,7 @@
       "name": "首达花繁山谷",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1863,7 +1863,7 @@
       "name": "首达薰衣草森林",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1871,7 +1871,7 @@
       "name": "首达樱花山谷",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1879,7 +1879,7 @@
       "name": "首达月光林地",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1887,7 +1887,7 @@
       "name": "首达兰花沼泽",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1895,7 +1895,7 @@
       "name": "首达火山口",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1903,7 +1903,7 @@
       "name": "首达黄石地貌",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1911,7 +1911,7 @@
       "name": "首达优胜美地峭壁",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1919,7 +1919,7 @@
       "name": "首达下界要塞",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1927,7 +1927,7 @@
       "name": "首达堡垒遗迹",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1935,7 +1935,7 @@
       "name": "首达地下陵墓",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1943,7 +1943,7 @@
       "name": "首达地居民营地",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1951,7 +1951,7 @@
       "name": "首达地下废弃矿井",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1959,7 +1959,7 @@
       "name": "首达遗忘遗址",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1967,7 +1967,7 @@
       "name": "首达巫妖塔",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1975,7 +1975,7 @@
       "name": "首达暮色迷宫",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1983,7 +1983,7 @@
       "name": "首达暮色中型空心山",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1991,7 +1991,7 @@
       "name": "首达暮色大型空心山",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -1999,7 +1999,7 @@
       "name": "首达林地府邸",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -2007,7 +2007,7 @@
       "name": "首达海底神殿",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -2015,7 +2015,7 @@
       "name": "首达试炼密室",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -2023,7 +2023,7 @@
       "name": "首达钢铁战魂密室",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -2031,7 +2031,7 @@
       "name": "首达霜颚栖息地",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -2039,7 +2039,7 @@
       "name": "首达乌姆塔纳树林",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -2047,7 +2047,7 @@
       "name": "首达莫氏寺院",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -2055,7 +2055,7 @@
       "name": "首达烈焰法师塔",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -2063,7 +2063,7 @@
       "name": "首达地下采矿哨站",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -2071,7 +2071,7 @@
       "name": "首达废弃精炼厂",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -2079,7 +2079,7 @@
       "name": "首达地下沉塔",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -2087,7 +2087,7 @@
       "name": "档0探访：混沌生灵",
       "source": "exploration",
       "stage": 0,
-      "xp": 38,
+      "xp": 2,
       "direction": "exploration"
     },
     {
@@ -2095,7 +2095,7 @@
       "name": "档0探访：混沌生灵（二）",
       "source": "exploration",
       "stage": 0,
-      "xp": 38,
+      "xp": 2,
       "direction": "exploration"
     },
     {
@@ -2103,7 +2103,7 @@
       "name": "档0探访：原版遗迹",
       "source": "exploration",
       "stage": 0,
-      "xp": 38,
+      "xp": 2,
       "direction": "exploration"
     },
     {
@@ -2111,7 +2111,7 @@
       "name": "档0探访：新生遗迹",
       "source": "exploration",
       "stage": 0,
-      "xp": 38,
+      "xp": 2,
       "direction": "exploration"
     },
     {
@@ -2119,7 +2119,7 @@
       "name": "档0探访：新生遗迹（二）",
       "source": "exploration",
       "stage": 0,
-      "xp": 38,
+      "xp": 2,
       "direction": "exploration"
     },
     {
@@ -2127,7 +2127,7 @@
       "name": "档0探访：锦致装饰",
       "source": "exploration",
       "stage": 0,
-      "xp": 38,
+      "xp": 2,
       "direction": "exploration"
     },
     {
@@ -2135,7 +2135,7 @@
       "name": "档0探访：大地新生",
       "source": "exploration",
       "stage": 0,
-      "xp": 38,
+      "xp": 2,
       "direction": "exploration"
     },
     {
@@ -2143,7 +2143,7 @@
       "name": "档0探访：大地新生（二）",
       "source": "exploration",
       "stage": 0,
-      "xp": 38,
+      "xp": 2,
       "direction": "exploration"
     },
     {
@@ -2151,7 +2151,7 @@
       "name": "档1探访：应用能源",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -2159,7 +2159,7 @@
       "name": "档1探访：更好的地牢",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -2167,7 +2167,7 @@
       "name": "档1探访：更好的女巫小屋",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -2175,7 +2175,7 @@
       "name": "档1探访：混沌生灵",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -2183,7 +2183,7 @@
       "name": "档1探访：混沌生灵（二）",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -2191,7 +2191,7 @@
       "name": "档1探访：屠宰工艺",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -2199,7 +2199,7 @@
       "name": "档1探访：地牢崛起",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -2207,7 +2207,7 @@
       "name": "档1探访：亦敌亦友",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -2215,7 +2215,7 @@
       "name": "档1探访：原版遗迹",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -2223,7 +2223,7 @@
       "name": "档1探访：新生遗迹",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -2231,7 +2231,7 @@
       "name": "档1探访：新生遗迹（二）",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -2239,7 +2239,7 @@
       "name": "档1探访：锦致装饰",
       "source": "exploration",
       "stage": 1,
-      "xp": 38,
+      "xp": 10,
       "direction": "exploration"
     },
     {
@@ -2247,7 +2247,7 @@
       "name": "档2探访：神化",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -2255,7 +2255,7 @@
       "name": "档2探访：神化（二）",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -2263,7 +2263,7 @@
       "name": "档2探访：魔艺增补",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -2271,7 +2271,7 @@
       "name": "档2探访：更好的要塞",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -2279,7 +2279,7 @@
       "name": "档2探访：铁魔法",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -2287,7 +2287,7 @@
       "name": "档2探访：铁魔法（二）",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -2295,7 +2295,7 @@
       "name": "档2探访：新生遗迹",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -2303,7 +2303,7 @@
       "name": "档2探访：新生遗迹（二）",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -2311,7 +2311,7 @@
       "name": "档3探访：混沌生灵",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -2319,7 +2319,7 @@
       "name": "档3探访：地牢崛起",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -2327,7 +2327,7 @@
       "name": "档3探访：地牢崛起（二）",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -2335,7 +2335,7 @@
       "name": "档3探访：新生遗迹",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -2343,7 +2343,7 @@
       "name": "档4探访：灾变",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -2351,7 +2351,7 @@
       "name": "档4探访：灾变（二）",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     },
     {
@@ -2359,7 +2359,7 @@
       "name": "档4探访：原版遗迹",
       "source": "exploration",
       "stage": 2,
-      "xp": 38,
+      "xp": 30,
       "direction": "exploration"
     }
   ]

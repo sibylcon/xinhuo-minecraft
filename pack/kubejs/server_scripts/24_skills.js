@@ -8,15 +8,22 @@ var LDSkills = (() => {
   var Collections = Java.loadClass('java.util.Collections');
   var FakePlayer = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayer');
   var cfg = JSON.parse(String(JsonIO.readString('kubejs/config/liandong_skills.json')));
-  var CATS = ['combat', 'mining', 'farming', 'fishing', 'husbandry', 'engineering', 'arcane'];
+  var CATS = Object.keys(cfg.cats);
   function category(cat) { return API.getCategory(RL.parse('liandong:' + cat)).get(); }
   function experience(cat) { return category(cat).getExperience().get(); }
   function level(p, cat) { return experience(cat).getLevel(p); }
+  function rewardLimit(p) {
+    var stage = typeof LDLevel === 'undefined' ? 0 : LDLevel.stage(p);
+    return cfg.reward_level_caps[Math.min(stage, cfg.reward_level_caps.length - 1)];
+  }
+  function effectiveLevel(p, cat) { return Math.min(level(p, cat), rewardLimit(p)); }
   function info(p, cat) {
     var xp = experience(cat), lv = xp.getLevel(p), c = cfg.cats[cat];
-    return {name: c.name, how: c.how, level: lv, cur: xp.getCurrent(p), need: xp.getRequired(p, lv), max: lv >= 20};
+    return {name: c.name, how: c.how, level: lv, cur: xp.getCurrent(p), need: xp.getRequired(p, lv),
+      max: lv >= c.max_level, limit: c.max_level, effective: effectiveLevel(p, cat), rewardLimit: rewardLimit(p)};
   }
-  function bonus(cat, lv) {
+  function bonus(cat, lv, p) {
+    lv = Math.min(lv, p ? rewardLimit(p) : cfg.reward_level_caps[cfg.reward_level_caps.length - 1]);
     var c = cfg.cats[cat], out = [];
     c.per_level.forEach(b => out.push({label: b.label, value: b.amount * lv, pct: !!b.pct}));
     c.per_five.forEach(b => out.push({label: b.label, value: b.amount * Math.floor(lv / 5), pct: !!b.pct}));
@@ -33,13 +40,22 @@ var LDSkills = (() => {
       .filter(b => b.value > 0).map(fmt);
   }
   function copper(oldLv, newLv) { return (newLv * (newLv + 1) - oldLv * (oldLv + 1)) / 2 * cfg.coins_per_level; }
-  function nextText(cat, lv) {
-    if (lv >= 20) return '已满级';
+  function nextText(cat, lv, p) {
+    if (lv >= cfg.cats[cat].max_level) return '已满级';
+    if (lv >= (p ? rewardLimit(p) : cfg.reward_level_caps[cfg.reward_level_caps.length - 1]))
+      return '经验继续累计；后续收益随文明阶位与对应内容开放';
     return rewards(cat, lv, lv + 1).concat(['+' + copper(lv, lv + 1) + ' 铜']).join(' · ');
   }
   function apply(p) {
+    cfg.arcane_migration.modifiers.forEach(row => {
+      var holder = Reg.ATTRIBUTE.getHolder(RL.parse(row.attr));
+      if (holder.isPresent()) {
+        var inst = p.getAttribute(holder.get());
+        if (inst) inst['removeModifier(net.minecraft.resources.ResourceLocation)'](RL.parse(row.id));
+      }
+    });
     CATS.forEach(cat => {
-      var lv = level(p, cat), c = cfg.cats[cat];
+      var lv = effectiveLevel(p, cat), c = cfg.cats[cat];
       function write(rows, count, prefix) {
         // JsonIO 列表的 Java forEach 只有值；先转原生数组，保证修饰 ID 索引稳定。
         var indexed = [];
@@ -77,25 +93,69 @@ var LDSkills = (() => {
   }
   function onLevel(p, cat, oldLv, newLv) {
     apply(p);
-    var n = copper(oldLv, newLv);
-    p.persistentData.putLong('liandong_skill_copper', Number(p.persistentData.getLong('liandong_skill_copper')) + n);
-    var paid = payPending(p);
     if (typeof LDLevel !== 'undefined') LDLevel.refresh(p);
-    return rewards(cat, oldLv, newLv).concat(['+' + n + ' 铜' + (paid ? '' : '（整理背包后发放）')]).join(' · ');
+    var paid = p.persistentData.getCompound('liandong_skill_reward_levels');
+    oldLv = paid.getInt(cat); newLv = Math.min(newLv, rewardLimit(p));
+    if (newLv <= oldLv) return '本阶收益已生效，经验继续保存';
+    var n = copper(oldLv, newLv);
+    paid.putInt(cat, newLv); p.persistentData.put('liandong_skill_reward_levels', paid);
+    p.persistentData.putLong('liandong_skill_copper', Number(p.persistentData.getLong('liandong_skill_copper')) + n);
+    var delivered = payPending(p);
+    return rewards(cat, oldLv, newLv).concat(['+' + n + ' 铜' + (delivered ? '' : '（整理背包后发放）')]).join(' · ');
   }
   function migrate(p) {
-    if (p.persistentData.getBoolean('liandong_skills_v1')) return;
+    var version = p.persistentData.getInt('liandong_skill_version');
+    if (version > cfg.arcane_migration.version) throw Error('未知新版技能存档，禁止覆盖');
+    if (version === cfg.arcane_migration.version) return;
+    var split = p.persistentData.getCompound('liandong_skill_split');
+    var legacy = experience(cfg.arcane_migration.category);
+    if (!split.contains('version')) {
+      split.putInt('version', cfg.arcane_migration.version);
+      split.putInt('old_total', legacy.getTotal(p)); split.putInt('old_level', legacy.getLevel(p));
+      ['sorcery', 'spellcraft'].forEach(cat => {
+        split.putInt(cat + '_before', experience(cat).getTotal(p));
+        split.putInt(cat + '_before_level', level(p, cat));
+      });
+      var half = Math.floor(Number(split.getInt('old_total')) / 2);
+      var sorcery = Number(split.getInt('sorcery_before')) + half;
+      var spellcraft = Number(split.getInt('spellcraft_before')) + Number(split.getInt('old_total')) - half;
+      if (sorcery > 2147483647 || spellcraft > 2147483647) throw Error('技能经验超过原生存储上限，保留原档待审计');
+      split.putInt('sorcery_target', sorcery); split.putInt('spellcraft_target', spellcraft);
+      p.persistentData.put('liandong_skill_split', split);
+    }
+    if (split.getInt('version') !== cfg.arcane_migration.version) throw Error('未知技能迁移记录，禁止覆盖');
+    // 先保存绝对目标再写经验，重复执行仍写同一总额。
+    ['sorcery', 'spellcraft'].forEach(cat => {
+      experience(cat).setTotal(p, split.getInt(cat + '_target'));
+      split.putInt(cat + '_after_level', level(p, cat));
+    });
+    legacy.setTotal(p, 0);
+    var oldCategory = category(cfg.arcane_migration.category);
+    if (oldCategory.getSpentPoints(p) > 0) oldCategory.resetSkills(p);
+    oldCategory.lock(p);
     CATS.forEach(cat => {
       var c = category(cat);
       if (c.getSpentPoints(p) > 0) c.resetSkills(p);
       c.setPointsSilently(p, RL.parse('liandong:practice'), 0);
       c.setPointsSilently(p, RL.parse('liandong:study'), 0);
     });
+    var paid = p.persistentData.getCompound('liandong_skill_reward_levels');
+    CATS.forEach(cat => paid.putInt(cat, Math.max(paid.getInt(cat), level(p, cat))));
+    p.persistentData.put('liandong_skill_reward_levels', paid);
+    split.putBoolean('completed', true); p.persistentData.put('liandong_skill_split', split);
+    p.persistentData.putInt('liandong_skill_version', cfg.arcane_migration.version);
     p.persistentData.putBoolean('liandong_skills_v1', true);
+  }
+  function splitCredit(p, prices) {
+    var split = p.persistentData.getCompound('liandong_skill_split');
+    if (!split.getBoolean('completed')) return 0;
+    function value(lv) { return prices.slice(0, lv).reduce((sum, n) => sum + Number(n || 0), 0); }
+    return value(split.getInt('old_level')) + value(split.getInt('sorcery_before_level')) +
+      value(split.getInt('spellcraft_before_level')) - value(split.getInt('sorcery_after_level')) - value(split.getInt('spellcraft_after_level'));
   }
   function orderXp(p, cat) {
     var xp = experience(cat), lv = xp.getLevel(p);
-    if (lv >= 20) return 0;
+    if (lv >= cfg.cats[cat].max_level) return 0;
     var n = Math.max(cfg.order_xp_min, Math.floor(xp.getRequired(p, lv) * cfg.order_xp_ratio));
     xp.addTotal(p, n);
     return n;
@@ -184,14 +244,15 @@ var LDSkills = (() => {
       if (!prop || Number(st.getValue(prop)) !== Number(Collections.max(prop.getPossibleValues()))) return;
       cat = 'farming';
     }
-    if (!cat || Math.random() >= cfg.cats[cat].bounty.chance * level(p, cat)) return;
+    if (!cat || Math.random() >= cfg.cats[cat].bounty.chance * effectiveLevel(p, cat)) return;
     e.block.getDrops(p, p.mainHandItem).forEach(stack => e.block.popItem(stack.copy()));
     p.server.runCommandSilent('playsound minecraft:entity.experience_orb.pickup player ' + p.username + ' ' + p.x + ' ' + p.y + ' ' + p.z + ' 0.5 1.4');
     p.setStatusMessage(Text.green('丰收！'));
     console.info('[技能] 丰收 ' + cat);
   }
   return {cfg: cfg, CATS: CATS, experience: experience, level: level, info: info, bonus: bonus, fmt: fmt, nextText: nextText,
-    apply: apply, onLevel: onLevel, migrate: migrate, orderXp: orderXp, harvest: harvest, payPending: payPending, markPlaced: markPlaced, wasPlaced: wasPlaced, forgetPlaced: forgetPlaced, breakXp: breakXp};
+    apply: apply, onLevel: onLevel, migrate: migrate, splitCredit: splitCredit, effectiveLevel: effectiveLevel,
+    rewardLimit: rewardLimit, orderXp: orderXp, harvest: harvest, payPending: payPending, markPlaced: markPlaced, wasPlaced: wasPlaced, forgetPlaced: forgetPlaced, breakXp: breakXp};
 })();
 PlayerEvents.loggedIn(e => { LDSkills.migrate(e.player); LDSkills.apply(e.player); });
 PlayerEvents.respawned(e => LDSkills.apply(e.player));

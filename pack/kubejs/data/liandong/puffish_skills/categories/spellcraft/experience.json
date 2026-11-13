@@ -1,0 +1,64 @@
+{
+  "level_limit": 60,
+  "experience_per_level": {
+    "type": "expression",
+    "data": {
+      "expression": "50 + 10 * level ^ 2"
+    }
+  },
+  "sources": [
+    {
+      "type": "puffish_skills:craft_item",
+      "data": {
+        "variables": {
+          "magic": {
+            "operations": [
+              {
+                "type": "puffish_skills:get_crafted_item_stack"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "item": "irons_spellbooks:scroll_forge"
+                }
+              }
+            ]
+          }
+        },
+        "experience": [
+          {
+            "condition": "magic",
+            "expression": "20"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puffish_skills:craft_item",
+      "data": {
+        "variables": {
+          "magic": {
+            "operations": [
+              {
+                "type": "puffish_skills:get_crafted_item_stack"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "item": "irons_spellbooks:inscription_table"
+                }
+              }
+            ]
+          }
+        },
+        "experience": [
+          {
+            "condition": "magic",
+            "expression": "20"
+          }
+        ]
+      }
+    }
+  ],
+  "reset_on_death": false
+}

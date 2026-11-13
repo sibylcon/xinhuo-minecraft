@@ -1,0 +1,168 @@
+{
+  "level_limit": 60,
+  "experience_per_level": {
+    "type": "expression",
+    "data": {
+      "expression": "50 + 10 * level ^ 2"
+    }
+  },
+  "sources": [
+    {
+      "type": "puffish_skills:craft_item",
+      "data": {
+        "variables": {
+          "magic": {
+            "operations": [
+              {
+                "type": "puffish_skills:get_crafted_item_stack"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "item": "ars_nouveau:novice_spell_book"
+                }
+              }
+            ]
+          }
+        },
+        "experience": [
+          {
+            "condition": "magic",
+            "expression": "20"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puffish_skills:craft_item",
+      "data": {
+        "variables": {
+          "magic": {
+            "operations": [
+              {
+                "type": "puffish_skills:get_crafted_item_stack"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "item": "ars_nouveau:apprentice_spell_book"
+                }
+              }
+            ]
+          }
+        },
+        "experience": [
+          {
+            "condition": "magic",
+            "expression": "20"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puffish_skills:craft_item",
+      "data": {
+        "variables": {
+          "magic": {
+            "operations": [
+              {
+                "type": "puffish_skills:get_crafted_item_stack"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "item": "ars_nouveau:archmage_spell_book"
+                }
+              }
+            ]
+          }
+        },
+        "experience": [
+          {
+            "condition": "magic",
+            "expression": "20"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puffish_skills:craft_item",
+      "data": {
+        "variables": {
+          "magic": {
+            "operations": [
+              {
+                "type": "puffish_skills:get_crafted_item_stack"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "item": "ars_nouveau:imbuement_chamber"
+                }
+              }
+            ]
+          }
+        },
+        "experience": [
+          {
+            "condition": "magic",
+            "expression": "20"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puffish_skills:craft_item",
+      "data": {
+        "variables": {
+          "magic": {
+            "operations": [
+              {
+                "type": "puffish_skills:get_crafted_item_stack"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "item": "ars_nouveau:enchanting_apparatus"
+                }
+              }
+            ]
+          }
+        },
+        "experience": [
+          {
+            "condition": "magic",
+            "expression": "20"
+          }
+        ]
+      }
+    },
+    {
+      "type": "puffish_skills:craft_item",
+      "data": {
+        "variables": {
+          "magic": {
+            "operations": [
+              {
+                "type": "puffish_skills:get_crafted_item_stack"
+              },
+              {
+                "type": "puffish_skills:test",
+                "data": {
+                  "item": "ars_nouveau:ritual_brazier"
+                }
+              }
+            ]
+          }
+        },
+        "experience": [
+          {
+            "condition": "magic",
+            "expression": "20"
+          }
+        ]
+      }
+    }
+  ],
+  "reset_on_death": false
+}

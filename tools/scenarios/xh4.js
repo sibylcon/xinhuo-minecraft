@@ -39,12 +39,12 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       if (phase === 'run') {
         run('初始刻度', () => {
           var p = fresh('LDXH4New');
-          checks['新档1级100到下级且安身'] = LDLevel.level(p) === 1 && LDLevel.toNext(p) === 100 && LDLevel.xp(p) === 0 && LDLevel.stage(p) === 0;
-          p.persistentData.putLong('ld_legacy_xp', 99); LDLevel.refresh(p);
-          checks['99经验仍1级'] = LDLevel.level(p) === 1 && LDLevel.toNext(p) === 1;
-          p.persistentData.putLong('ld_legacy_xp', 100); LDLevel.refresh(p);
-          checks['100经验2级'] = LDLevel.level(p) === 2 && LDLevel.toNext(p) === 100;
-          p.persistentData.putLong('ld_legacy_xp', 900); LDLevel.refresh(p);
+          checks['新档1级200到下级且安身'] = LDLevel.level(p) === 1 && LDLevel.toNext(p) === 200 && LDLevel.xp(p) === 0 && LDLevel.stage(p) === 0;
+          p.persistentData.putLong('ld_legacy_xp', 199); LDLevel.refresh(p);
+          checks['199经验仍1级'] = LDLevel.level(p) === 1 && LDLevel.toNext(p) === 1;
+          p.persistentData.putLong('ld_legacy_xp', 200); LDLevel.refresh(p);
+          checks['200经验2级'] = LDLevel.level(p) === 2 && LDLevel.toNext(p) === 201;
+          p.persistentData.putLong('ld_legacy_xp', 1836); LDLevel.refresh(p);
           checks['10级只给资格且无自动晋升'] = LDLevel.level(p) === 10 && LDLevel.stage(p) === 0 && !LDLevel.validStageEvidence(p, 1);
         });
         run('真实挖掘与放拆防刷', () => {
@@ -99,7 +99,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           var before = LDLevel.xp(p); menuClick(p);
           checks['菜单交付扣64并记收藏首档'] = inventory(p, 'create:andesite_alloy') === 0 &&
             p.persistentData.getCompound('liandong_col_deposit').getInt('andesite_alloy') === 64 &&
-            p.persistentData.getCompound('liandong_col_claimed').getInt('andesite_alloy') === 1 && LDLevel.xp(p) >= before + 10;
+            p.persistentData.getCompound('liandong_col_claimed').getInt('andesite_alloy') === 1 && LDLevel.xp(p) >= before + 2;
           var once = LDLevel.xp(p); menuClick(p);
           checks['重复点击不重复首档经验'] = LDLevel.xp(p) === once && p.persistentData.getCompound('liandong_col_claimed').getInt('andesite_alloy') === 1;
           notes['交付前后'] = {before: before, after: once, origin: '给予原料仅准备，菜单实际扣料为交付证据'};
@@ -119,9 +119,9 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
             checks['无效研究字段拒绝_' + field] = LDLevel.research(p, id) === 0;
           });
           researchProof(p, id);
-          checks['有效接口研究首次100且重复0'] = LDLevel.research(p, id) === LDLevel.cfg.growth.research_xp && LDLevel.research(p, id) === 0 && LDLevel.xp(p) === 100;
+          checks['有效接口研究首次15且重复0'] = LDLevel.research(p, id) === LDLevel.cfg.growth.research_xp && LDLevel.research(p, id) === 0 && LDLevel.xp(p) === 15;
           researchProof(p, second);
-          checks['另一研究路线不重复首次奖或改方向'] = LDLevel.research(p, second) === 0 && LDLevel.directions(p).engineering.xp === 100 && LDLevel.directions(p).magic.xp === 0;
+          checks['另一研究路线不重复首次奖或改方向'] = LDLevel.research(p, second) === 0 && LDLevel.directions(p).engineering.xp === 15 && LDLevel.directions(p).magic.xp === 0;
           checks['测试研究不签晋升凭证'] = !LDLevel.validStageEvidence(p, 1) && LDLevel.stage(p) === 0 && !p.persistentData.contains('ld_civilization_evidence');
           notes['研究证据范围'] = '本项为服务器接口与合成输入，完整玩家研究、自然签发与晋升联动未测，XH7承接。';
           LDXH4.research = p;
@@ -151,14 +151,14 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           delete LDLevel.cfg.awards['xh4:week']; LDXH4.week = p;
         });
         run('池上限与永久保存', () => {
-          var repeated = fresh('LDXH4Pool'), totals = new NBT(); totals.putLong('engineering', 5976); repeated.persistentData.put('ld_level_weekly_totals', totals);
-          checks['重复经验总池只补余4且继续提交不超额'] = LDLevel.award(repeated, 'liandong:commission_mining', 'near-cap') === 4 && LDLevel.award(repeated, 'liandong:commission_mining', 'after-cap') === 0 && LDLevel.xp(repeated) === 5980;
-          var p = fresh('LDXH4Cap'); p.persistentData.putLong('ld_legacy_xp', 29900); LDLevel.refresh(p);
+          var repeated = fresh('LDXH4Pool'), totals = new NBT(); totals.putLong('engineering', 20866); repeated.persistentData.put('ld_level_weekly_totals', totals);
+          checks['重复经验总池只补余4且继续提交不超额'] = LDLevel.award(repeated, 'liandong:commission_mining', 'near-cap') === 4 && LDLevel.award(repeated, 'liandong:commission_mining', 'after-cap') === 0 && LDLevel.xp(repeated) === 20870;
+          var p = fresh('LDXH4Cap'); p.persistentData.putLong('ld_legacy_xp', 104351); LDLevel.refresh(p);
           var claimed = p.persistentData.getInt('liandong_level_claimed');
-          p.persistentData.putLong('ld_legacy_xp', 45000); LDLevel.refresh(p);
-          checks['总经验29900封顶且不再发奖'] = LDLevel.xp(p) === 29900 && LDLevel.level(p) === 300 && LDLevel.toNext(p) === 0 && p.persistentData.getInt('liandong_level_claimed') === claimed;
+          p.persistentData.putLong('ld_legacy_xp', 120000); LDLevel.refresh(p);
+          checks['总经验104351封顶且不再发奖'] = LDLevel.xp(p) === 104351 && LDLevel.level(p) === 300 && LDLevel.toNext(p) === 0 && p.persistentData.getInt('liandong_level_claimed') === claimed;
           p.persistentData.putLong('ld_legacy_xp', 0); LDLevel.refresh(p);
-          checks['永久综合经验高水位不回退'] = LDLevel.xp(p) === 29900;
+          checks['永久综合经验高水位不回退'] = LDLevel.xp(p) === 104351;
           LDGui.open(p, 'profile'); var lore = p.containerMenu.data.getSlot(4, 1).getItem().get(Java.loadClass('net.minecraft.core.component.DataComponents').LORE);
           var lines = []; if (lore) lore.lines().forEach(line => lines.push(String(line.getString()))); p.doCloseContainer();
           checks['满级档案显示封顶且无310奖励预告'] = lines.some(line => line.indexOf('已满级') >= 0) && !lines.some(line => line.indexOf('310') >= 0);
@@ -170,14 +170,14 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         run('迁移审计及磁盘存读', () => {
           var p = fresh('LDXH4Old'); p.persistentData.putInt('ld_migration_version', 2); p.persistentData.remove('ld_growth_version');
           p.persistentData.putLong('ld_legacy_xp', 31050); p.persistentData.putInt('liandong_level_claimed', 300);
-          LDLevel.refresh(p); var audit = String(p.persistentData.getCompound('ld_growth_migration')); LDLevel.refresh(p);
-          checks['旧超额有审计且迁移幂等'] = p.persistentData.getCompound('ld_growth_migration').getLong('previous_xp') === 31050 &&
-            String(p.persistentData.getCompound('ld_growth_migration')) === audit && LDLevel.xp(p) === 29900 && p.persistentData.getInt('liandong_level_claimed') === 300;
+          LDLevel.refresh(p); var audit = String(p.persistentData.getCompound('ld_growth_balance_migration')); LDLevel.refresh(p);
+          checks['旧超额有审计且迁移幂等'] = p.persistentData.getCompound('ld_growth_balance_migration').getLong('previous_xp') === 31050 &&
+            String(p.persistentData.getCompound('ld_growth_balance_migration')) === audit && LDLevel.xp(p) === 29900 && p.persistentData.getInt('liandong_level_claimed') === 300;
           var IO = Java.loadClass('net.minecraft.nbt.NbtIo'), path = 'scenario-tmp/xh4.dat';
           IO.writeCompressed(LDXH4.research.saveWithoutId(new NBT()), path);
           var q = LDTest.player(server, 'LDXH4Research', LDXH4.research.getGameProfile());
           q.load(IO.readCompressed(path, Java.loadClass('net.minecraft.nbt.NbtAccounter').unlimitedHeap())); LDLevel.refresh(q);
-          checks['原生存读保留研究奖与拒绝重复'] = LDLevel.xp(q) === 100 && LDLevel.research(q, 'xh1:research_source_gem') === 0;
+          checks['原生存读保留研究奖与拒绝重复'] = LDLevel.xp(q) === 15 && LDLevel.research(q, 'xh1:research_source_gem') === 0;
           var online = LDTest.online(server, {stayInWorld: true});
           online.persistentData.putLong('ld_legacy_xp', 1234); LDLevel.refresh(online);
           LDXH4.online = online; LDXH4.beforeRelog = LDLevel.xp(online);

@@ -1,0 +1,14 @@
+{
+  "场景": "tools/scenarios/p15b_spell_survival_failed.js",
+  "结论": "夹具失败，未完成资源对照；不视为施法通过或产品缺陷",
+  "起服": "完成",
+  "错误": "隔离服 Ticking entity；AppleSkin SyncHandler 在 EntityTickEvent.Pre 调 NetworkRegistry.hasChannel，LDTest.player 的 Connection.channel() 为 null，产生 NullPointerException，服务端退出；scenario 驱动等待下一阶段命令超时，退出码1并还原。",
+  "远端崩溃报告": "ld-test:~/minecraft/test-server/crash-reports/crash-2026-11-13_14.38.12-server.txt",
+  "脚本SHA256": "e0ba1047f389ef543368276d12ada80bd2bb20e638c7900e8d60d8143078d81e",
+  "测试源SHA256": {
+    "22_guild_ui.js": "547939a4b91781dd9aed7d0ecca94d58f162de108545f7bfff4749b685fb193b",
+    "26_collections.js": "f2fe24c0f8b3de6d98313c602b79e2519237f0fd51e9d9b297764baa5e829a77",
+    "27_level.js": "fcf11e7db336661a0dd281e85439413249ae82e5d95feead9c7b62197c04925a",
+    "liandong_level.json": "38571f0621d95a1c0df9da83c04cc76ac94ed98a00cfa468d20b174b1b505404"
+  }
+}

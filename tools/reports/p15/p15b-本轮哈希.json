@@ -1,0 +1,59 @@
+{
+  "说明": "11-13 Terra领卡时旧文件哈希及本批场景、报告当前哈希；文件缺失表示当时尚未创建。",
+  "领卡旧文件": {
+    "_lib.js": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898",
+    "p15b_attack.js": "08fa722c486993b471d7ca30ee10231be5ce3ac7283a673d2e97a9ba8ef1d0c2",
+    "p15b_spell.js": "da8ba7dc361a105adf8a9b91e7e17e650e5293da8bd7cfd9a441bf066e5e7600",
+    "p15b_tier.js": "d31edcf5a3e41a4f7911c100247145de48b77fd492b454eee722f5c24b6fb0a0",
+    "p15b_use.js": "6cf8be9409c48cbc0fb3098242f6b17be9864ed3b8cea11962d5b9556f183a3d",
+    "结论b.md": "c65b1d2e095acb05a2bf2db8bc23644b66754da3d59aa4ed0f8d229f9be9d8d9",
+    "本卡": "deeb1bfa42b1536e0825167bc9cf9932bb813a4bb55cefbcb5ec03d374f2b0e9"
+  },
+  "文件哈希": {
+    "tools/scenarios/p15b_ars_packet.js": "471676a4f4b68cb93f5901ffa90dd25b8853310924691b4cfeb5054b8d47024d",
+    "tools/scenarios/p15b_spell.js": "da8ba7dc361a105adf8a9b91e7e17a650e5293da8bd7cfd9a441bf066e5e7600",
+    "tools/scenarios/p15b_spell_survival.js": "eabcef0336b4d16f975d697cdd9a12850dbbbb2081a1dee617a7eb1f31ad7e5d",
+    "tools/scenarios/p15b_spell_survival_failed.js": "e0ba1047f389ef543368276d12ada80bd2bb20e638c7900e8d60d8143078d81e",
+    "tools/scenarios/p15b_attack.js": "08fa722c486993b471d7ca30ee10231be5ce3ac7283a673d2e97a9ba8ef1d0c2",
+    "tools/scenarios/p15b_tier.js": "d31edcf5a3e41a4f7911c100247145de48b77fd492b454eee722f5c24b6fb0a0",
+    "tools/scenarios/p15b_spell_tick.js": "23cbfd45ad45df566bc6095af8fb42039430be049386582cf2d354d0b196ba1e",
+    "tools/scenarios/p15b_use.js": "6cf8be9409c48cbc0fb3098242f6b17be9864ed3b8cea11962d5b9556f183a3d",
+    "tools/scenarios/_lib.js": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898",
+    "tools/reports/p15/结论b.md": "592e34001143233a00b9c4cfa7d396af40e6e73c95db562cffac241fc2c80510",
+    "tools/reports/p15/p15b-哈希.json": "61cbd298cc2533b44fe08d60368f1a98701dc9d2a7c192af0747fe6b44c05f19",
+    "tools/reports/p15/p15b-survival-failure-1436.json": "a48cd9f037960eb44273304f3437930fcd4029ceff3b0a641be763784439e58c",
+    "tools/reports/p15/p15b-survival-1439.json": "9d78d76c41e095e60b7f6a49900aab22048c6a47f376509dab8f44a8632dd82a",
+    "tools/reports/p15/p15b-复核追加.json": "2d7d0a62d138fdcd07261ee56c8537a7cdedeebce56d54ec4675dc7bc5c28cbe",
+    "tools/reports/p15/p15b-tier-1307.json": "af7dc89e3ee6b2a0cc3ae2a7ca39914b4e1ede9917bb5925fe1704ef98d2aa35",
+    "tools/reports/p15/p15b-独立复核.json": "edf3299c70a9ed16da4ce27e86f73fc524297269e8d0116d6455795391c8a75c",
+    "tools/reports/p15/p15b-use-1300.json": "764fd7454ac79b1e10dc55d55a93a1a6de868ee71a70496aaf676d7aeee04dd2",
+    "tools/reports/p15/p15b-tier-1309.json": "7312423b5a52b1d9f2c01c5041407ca7091169e0ed249656126529d5bea7be00",
+    "tools/reports/p15/p15b-use-1303.json": "214ae3a0575b0324fa7d65ccd7d886fc40da972d426caa66ec2eaf06b5f650dd",
+    "tools/reports/p15/p15b-spell-1305.json": "01e721e39f3d717316b86aca25689d1200a349d5611d7e2ecfde1b4d6c611211",
+    "tools/reports/p15/p15b-ars-packet-1433.json": "0619047b4b14194ecc25d4a68ce7febfdd94dee0b1f6a79788db8add97b72619",
+    "tools/reports/p15/p15b-spell-tick-1429.json": "0a11b4ada5bb3f645ca9ff08c33df68fbce9c3d493ddb3c8836c3730206b4b5b",
+    "tools/reports/p15/p15b-spell-1314.json": "6638cac9c84c90f9e38cef6b54f4bd10df2f58ffc6feba16f9465a0a6300d4ae",
+    "tools/reports/p15/p15b-attack-1312.json": "72cc5797890e78d763f3a25608a5265f409a59b50e6b62358adc5627f2f98161",
+    "docs/任务/P15b-薪火拦截与生产实测.md": "5858e678de76590c14e35f24cc15409b9a98f53a8bbdffd236e9155ff3303368"
+  },
+  "实际测试源": {
+    "spell_tick及ars_packet": {
+      "22_guild_ui.js": "b05842c163c05e579961b6afbe348693e9c4f21c4fab6dbd5f203f7a7d06ea47",
+      "26_collections.js": "f2fe24c0f8b3de6d98313c602b79e2519237f0fd51e9d9b297764baa5e829a77",
+      "27_level.js": "77ed14bd61f49670c33e67bfb7ec8ed724ab1a14ba95fe02c7b6f1245560fb69",
+      "liandong_level.json": "936ae6843c144905d7643e85bed9cc6b33caf1640fccf24f4b529aae93161188"
+    },
+    "spell_survival_失败": {
+      "22_guild_ui.js": "547939a4b91781dd9aed7d0ecca94d58f162de108545f7bfff4749b685fb193b",
+      "26_collections.js": "f2fe24c0f8b3de6d98313c602b79e2519237f0fd51e9d9b297764baa5e829a77",
+      "27_level.js": "fcf11e7db336661a0dd281e85439413249ae82e5d95feead9c7b62197c04925a",
+      "liandong_level.json": "38571f0621d95a1c0df9da83c04cc76ac94ed98a00cfa468d20b174b1b505404"
+    },
+    "spell_survival_最终": {
+      "22_guild_ui.js": "547939a4b91781dd9aed7d0ecca94d58f162de108545f7bfff4749b685fb193b",
+      "26_collections.js": "f2fe24c0f8b3de6d98313c602b79e2519237f0fd51e9d9b297764baa5e829a77",
+      "27_level.js": "29761c28a039cd0fcb45d4e86f52f32d384aa15db71fe3a08d9fec34a53e6a51",
+      "liandong_level.json": "38571f0621d95a1c0df9da83c04cc76ac94ed98a00cfa468d20b174b1b505404"
+    }
+  }
+}

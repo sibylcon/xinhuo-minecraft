@@ -21,9 +21,10 @@ var LDGui = (() => {
   var FILLER = Item.of('minecraft:gray_stained_glass_pane').withCustomName(Text.of(' '));
   var CAT_ICON = {
     combat: 'minecraft:iron_sword', mining: 'minecraft:iron_pickaxe', farming: 'minecraft:wheat',
-    fishing: 'minecraft:fishing_rod', husbandry: 'minecraft:lead', engineering: 'minecraft:iron_axe', arcane: 'ars_nouveau:novice_spell_book'
+    fishing: 'minecraft:fishing_rod', husbandry: 'minecraft:lead', engineering: 'minecraft:iron_axe',
+    sorcery: 'ars_nouveau:novice_spell_book', spellcraft: 'irons_spellbooks:scroll_forge'
   };
-  var CAT_ORDER = ['combat', 'mining', 'farming', 'fishing', 'husbandry', 'engineering', 'arcane'];
+  var CAT_ORDER = ['combat', 'mining', 'farming', 'fishing', 'husbandry', 'engineering', 'sorcery', 'spellcraft'];
   // 按钮与场景共用这些模板，场景不得另抄一份命令。
   var COMMANDS = {
     home: 'home {home}', sethome: 'sethome {home}', back: 'back', rtp: 'rtp',
@@ -255,8 +256,9 @@ var LDGui = (() => {
       lines.push('晋升还须完成新版研究、个人试炼、材料与金币交付');
     }
     if (next) lines.push('下一便利：Lv' + next.level + ' 可保存' + next.homes + '个家 · 还差 ' + next.xp + ' 经验');
-    else lines.push('首批家数量便利已覆盖；后续等级继续给材料和属性');
-    lines.push('综合经验 ' + LDLevel.xp(p) + ' / ' + ((LDLevel.cfg.max_level - 1) * LDLevel.cfg.xp_per_level));
+    else lines.push(state.level >= LDLevel.cfg.max_level ? '等级奖励已全部解锁' : '首批家数量便利已覆盖；后续等级继续给材料和属性');
+    if (state.level < LDLevel.cfg.max_level) lines.push('当前升级需 ' + (LDLevel.requiredXp(state.level + 1) - LDLevel.requiredXp(state.level)) + ' 经验（逐级增加）');
+    lines.push('综合经验 ' + LDLevel.xp(p) + ' / ' + LDLevel.maxXp());
     lines.push('里程碑经验池上限' + LDLevel.cfg.growth.milestone_cap + '，行为与交付池上限' + LDLevel.cfg.growth.activity_cap);
     lines.push('本阶研究方向 · ' + detail.research_direction);
     lines.push('本阶个人试炼方向 · ' + detail.trial_direction);
@@ -585,19 +587,20 @@ var LDGui = (() => {
   }
   function skills(gui, st, p) {
     var rows = skillsData(p);
-    var xs = [1, 2, 3, 4, 5, 6, 7];
+    var xs = [1, 3, 5, 7];
     CAT_ORDER.forEach(function (cat, i) {
-      var r = rows[i];
-      if (!r) { put(gui, xs[i], 3, Item.of(CAT_ICON[cat]), gold(LDSkills.cfg.cats[cat].name), [gray('暂时读不到')]); return; }
+      var r = rows[i], x = xs[i % xs.length], y = 3 + Math.floor(i / xs.length);
+      if (!r) { put(gui, x, y, Item.of(CAT_ICON[cat]), gold(LDSkills.cfg.cats[cat].name), [gray('暂时读不到')]); return; }
       var lines = safe('技能奖励 ' + cat, function () {
         var filled = r.max ? 10 : Math.max(0, Math.min(10, Math.floor(Number(r.cur) * 10 / Math.max(1, Number(r.need)))));
         var bar = green('▮'.repeat(filled)).append(gray('▮'.repeat(10 - filled)));
         bar.append(gray(r.max ? ' 已满级' : ' ' + r.cur + '/' + r.need));
         var a = [bar, gray('怎么涨：' + r.how)];
-        a.push(Text.of('现在：' + (r.level === 0 ? '还没有加成' : LDSkills.bonus(cat, r.level).map(LDSkills.fmt).join(' · '))));
-        a.push(yellow('下一级：' + LDSkills.nextText(cat, r.level)));
+        a.push(Text.of('现在：' + (r.effective === 0 ? '还没有加成' : LDSkills.bonus(cat, r.level, p).map(LDSkills.fmt).join(' · '))));
+        a.push(gray('本阶收益生效至 ' + r.rewardLimit + ' 级 · 当前生效 ' + r.effective + ' 级'));
+        a.push(yellow('下一级：' + LDSkills.nextText(cat, r.level, p)));
         var milestone = (Math.floor(r.level / 5) + 1) * 5;
-        if (milestone <= 20 && milestone !== r.level + 1 && LDSkills.cfg.cats[cat].per_five.length > 0) {
+        if (milestone <= r.rewardLimit && milestone !== r.level + 1 && LDSkills.cfg.cats[cat].per_five.length > 0) {
           var bonuses = LDSkills.cfg.cats[cat].per_five.map(function (b) {
             return LDSkills.fmt({label: b.label, value: b.amount, pct: !!b.pct});
           });
@@ -605,7 +608,7 @@ var LDGui = (() => {
         }
         return a;
       }, [gray('暂时读不到')]);
-      put(gui, xs[i], 3, Item.of(CAT_ICON[cat]), gold(r.name + ' Lv.' + r.level + (r.max ? ' · 满级' : '')), lines);
+      put(gui, x, y, Item.of(CAT_ICON[cat]), gold(r.name + ' Lv.' + r.level + '/' + r.limit + (r.max ? ' · 满级' : '')), lines);
     });
     put(gui, 4, 2, Item.of('minecraft:experience_bottle'), gold('技能平均 Lv.' + skillAverage(rows)), [gray('升级奖励自动生效，不用加点')]);
   }

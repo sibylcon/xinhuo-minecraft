@@ -3,7 +3,7 @@
 写入范围：`pack/kubejs/data/liandong/dimension/` 与 `dimension_type/`（新增猎场）、`pack/kubejs/data/liandong/worldgen/`（猎场设置）、`pack/kubejs/config/liandong_hunting.json`（新）、`pack/kubejs/server_scripts/xh_hunting.js`（新）、`pack/kubejs/config/liandong_menu.json`、`pack/kubejs/server_scripts/22_guild_ui.js`（猎场入口）、`pack/kubejs/data/`（猎场相关刷怪与掉落覆盖）、对应中文语言文件、`tools/scenarios/xh6.js`、`tools/reports/xh6/`、`tools/reports/costaudit/`；本卡；STATUS 自己那行；`docs/踩坑.md` 追加
 执行模型：gpt-6.1-sol ｜ 建议推理强度：high
 独立复核者：gpt-6.1-terra/high
-顾问复审：11-13用户转交[main@10c0035](https://github.com/sibylcon/xinhuo-minecraft/tree/10c00350027170e49086a1cd27d874ff2cc62053)顾问认可M1，采纳按能力取证，重大替代另审。
+顾问复审：11-13用户转交[main@06ff0f5](https://github.com/sibylcon/xinhuo-minecraft/tree/06ff0f57bb1d8bbd2e862558ec3a337959dcc049)真实回复，本次仅源码、差异及证据一致性复审，未重跑游戏场景。采纳仅使用P15b对应已证能力，神化真实生成、属性、掉落及跨区须补证，理由为探针自算档位不能证明区域隔离。
 
 ## 目标
 新玩家能去猎场 I 真打怪、拿本阶装备与收入，二阶进入机制不同的猎场 II。借鉴 SkyBlock 分区冒险和可重复战斗，落实对标第 2 节进度、联动和重复可刷。玩家口吻「第一片猎场打熟了，升二阶后去第二片找新装备」。上线观察首次入场、死亡、撤离与回访。

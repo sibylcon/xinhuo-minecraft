@@ -5,7 +5,7 @@
       "id": "minecraft:bread"
     },
     "title": "获得面包",
-    "description": "一次性 +25 角色经验 · 农业。原生进度记录完成；可从各方向自由推进。",
+    "description": "一次性 +3 角色经验 · 农业。原生进度记录完成；可从各方向自由推进。",
     "show_toast": true,
     "announce_to_chat": false
   },

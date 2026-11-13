@@ -1,14 +1,15 @@
 # XH8 首段收入与服务费用
-状态：⬜ 11-12 Codex 总监按薪火新设计写卡 ｜ 档位：独立 ｜ 推荐：主程 ｜ 依赖：XH4 ｜ 要起测试服：是
+状态：⬜ 11-12 Codex 总监按薪火新设计写卡 ｜ 档位：独立 ｜ 推荐：主程 ｜ 依赖：XH4、XH5 ｜ 要起测试服：是
 写入范围：`pack/kubejs/config/liandong_economy.json`（首段订单与收购）、`pack/kubejs/config/liandong_services.json`（新）、`pack/kubejs/server_scripts/20_economy.js`（统一扣费与恢复接口）、`pack/kubejs/server_scripts/xh_services.js`（新）、`pack/kubejs/server_scripts/22_guild_ui.js`（首段交易与报价）、对应中文语言文件、`tools/scenarios/xh8.js`、`tools/reports/xh8/`；本卡；STATUS 自己那行；`docs/踩坑.md` 追加
 执行模型：gpt-6.1-sol ｜ 建议推理强度：high
 独立复核者：gpt-6.1-terra/high
-顾问复审：关键卡，GitHub材料待Sol整理，未收到顾问复审
+顾问复审：11-13用户转交[main@06ff0f5](https://github.com/sibylcon/xinhuo-minecraft/tree/06ff0f57bb1d8bbd2e862558ec3a337959dcc049)真实回复，本次仅源码、差异及证据一致性复审，未重跑游戏场景。采纳在XH5后由Sol/high执行、Terra/high复核，理由为共享22_guild_ui及经济配置须整文件串行，首段收入使用最终技能ID。
 
 ## 目标
 一阶玩家通过采集、生产或料理赚到第一笔钱，负担猎场往返和首次晋升；零余额时仍能继续玩。借鉴 SkyBlock 的保底经济，落实对标第 2 节钱有进出与双方向产物用途。玩家口吻「先交一单赚路费，回来补齐晋升费」。上线观察首笔收入、交通支出和余额不足拒绝率。
 
 ## 约束
+- 11-13新增成长节奏要求由XH4 Sol/high调整、Terra/high独立复核。本卡可沿已复核接口联调，数值定稿须回填XH4四路线证据，联核技能/收藏/订单叠加与Lv10晋升前可用内容。首60分钟约Lv1→Lv2，真实路线耗时缺证保留待测。
 - 金币/Coins统一折算现有Lightman实体币，计价基准读20_economy币制校验，沿用同一事务和恢复账本。首段支持主背包现有结算范围，钱包、银行、末影箱边界在报价页说明，不增独立余额。
 - 首段订单复用现有经济入口与账本，至少覆盖生产和生活两条自给路线；定价按正常一人产能和 O10 周账校，关键资源有单人生存或有限NPC兜底，不能依赖3–5人同时在线或玩家挂单。
 - 服务基础价和等级折扣读取 22a 第 6.2 节，本卡仅接首段公共旅行与猎场 I–II。旅行先用隔离目的地核服务与支付，XH6集成正式猎场，XH12核真实往返，避免反向依赖。后续世界、飞行与复活服务沿同一折扣口扩展。
