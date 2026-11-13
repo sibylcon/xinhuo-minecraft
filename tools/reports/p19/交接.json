@@ -1,0 +1,104 @@
+{
+  "交付性质": "本地有界批次，P19静级自检收口；XH11/XH13按实际分项取证。",
+  "实际分工": {
+    "统筹及XH11": "gpt-6.1-sol/xhigh",
+    "XH13初始实现": "gpt-6.1-sol/high",
+    "XH13压制夹具接手": "gpt-6.1-sol/xhigh",
+    "P15c及XH13独立复核": "gpt-6.1-terra/xhigh独立窗口",
+    "P15d及XH11独立复核": "另一gpt-6.1-terra/xhigh独立窗口"
+  },
+  "结果": {
+    "P15c/P15d": "真实产出前控制与三处原生上下文技术定案，静级；核心能力待证。",
+    "XH11": "原生18/18，Terra独立9/9。使用端局部技术终核，整卡剩余入口待证。",
+    "XH13": "最终29项不同断言全过，累计70为阶段重复。Terra独立9项灌注/收藏通过，压制自检真实自然产出，独立压制留待XH12。",
+    "静检": "node、JSON、git diff --check及本批cardcheck通过。XH11/XH7/XH8正文超过4KB目标且低于8KB硬上限。datacheck退出0，通道50132行问题0，阶段119偏差均有记录。",
+    "环境": "ld-test/ld-win均空闲，上次退出0。"
+  },
+  "本批实施裁定": [
+    "两系治疗作为开拓辅助局部受控项，依据现行文明表与Ars原生TWO。",
+    "魔源宝石后续收藏技能奖励归魔艺sorcery，原领取账本继续核算。",
+    "收藏按晋升配置给留料指引，亲采和上交型规则分别核验，本人研究由XH7签发。"
+  ],
+  "剩余验收": [
+    "XH11背包穿戴/已穿效果、挖掘远程被动与其他施法/自动入口",
+    "持续共享生产、合法共有人、全体失权及真实区块/Java重启",
+    "神化原生区域档位、精英/入侵者及原生装备宝石隔离",
+    "XH8异常travelling维护恢复与保存时延/p95",
+    "XH13 F28/T11整场、本人研究及自然资源路线",
+    "自然首笔钱/首次路费/冒险净收支、材料竞争和首次晋升总耗时",
+    "真实晋升、猎场I/II及完整M1，端/人/久/QA-001-M1"
+  ],
+  "接续": [
+    "先体检核本报告和各卡最终哈希，测试机排他。",
+    "Sol先接XH8异常维护和XH11余入口，P15c按单压机有界验证推进。",
+    "神化最小兼容候选按相应授权接续，新增方案待固定SHA顾问复审。",
+    "XH7/XH9/XH12按分项依赖串入真实旅程，首次晋升单独计时。"
+  ],
+  "Git状态": "代码、文档和证据已落盘，当前工作区未提交。",
+  "保留外部修改": [
+    "docs/项目管理/data.json",
+    "docs/项目管理/index.html"
+  ],
+  "成本": "实际token、缓存与费用未知。候选技术工时为未标定估计。",
+  "完成时间": "2026-11-13T23:09:46",
+  "基准HEAD": "1b549fb3cbe449fed8768125d8a93ac557b8ee90",
+  "最终SHA256": {
+    "源与场景": {
+      "pack/kubejs/config/liandong_access.json": "800a26eb6f77dda3fc864e52e81bcbc546064c62600f7e7783943df009b3677f",
+      "pack/kubejs/server_scripts/xh_access.js": "b0ed38a9d151c6ba2b4e7b9176f883db6820506724df73357e97419fa8760016",
+      "pack/kubejs/config/liandong_collections.json": "2485f6a583cdcf6bd2a9ad54a29f001881adce575011eaa39f902eee840c0d0c",
+      "pack/kubejs/server_scripts/26_collections.js": "8ec31aab6fa312782b7d4f39875b8031e8a23073adb9005947495f3aad2c17a4",
+      "pack/kubejs/server_scripts/22_guild_ui.js": "cc5e5db3ffd86ece7158de879ef7ff85f33b7cccbb3fceec84ea01fad6b707d4",
+      "tools/scenarios/xh11.js": "78415965693bb5dd6f0c7865b2d68458b7c0a91e14904006f0e498388e8aa8e9",
+      "tools/scenarios/xh11_review.js": "29ed7ff7da4ac84ed882dba9c70f139e2bffc0eedbe34db27590a6b18496749b",
+      "tools/scenarios/xh13.js": "1fbd4788a355fa97a9940060890804ddb563028119d99556bb8e56a6ce53f6ae",
+      "tools/scenarios/xh13_review.js": "6ace1758e4e8f42458face22f4e0c1aca3e89a183699465b1b1d1b502458a386",
+      "tools/scenarios/_lib.js": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898"
+    },
+    "卡与规划": {
+      "STATUS.md": "3ac516cb45fefeefd61a103f30ecaf75fa39dc3fa775c83f1b2c2c191ef89dac",
+      "docs/任务/P19-首段技术定案与分项推进.md": "6397fc3fb7ca6c0a7ee4820ccba503df5c9002749dd4444f09cf86925e7ee63e",
+      "docs/任务/P15c-生产持续授权挂钩补证.md": "806285fef7aa5506aef3006454cea335fd5bd1577314c692eec818d1f3ac898e",
+      "docs/任务/P15d-神化固定区域挂钩补证.md": "0ceef6d56fef635dfafdd33244d6870703fadb5fec9d513ecaa0f367521190ff",
+      "docs/任务/XH11-首段阶位使用封口.md": "72f1d7ef8363ab73268319dcaa7b5ef4fa583c5abdeae9ab3436c6b162b2edf0",
+      "docs/任务/XH13-首段收藏与生产通路.md": "34837eada3ce86f0d6462a58c7726202cfdb6f289fd64c8c1b4fb1690f193be0",
+      "docs/任务/XH7-首次晋升四件套.md": "79f8c9c9cdb96035aa29ee7775c34d34ff4954d67bdb36f5d25dce7df9a1f31f",
+      "docs/任务/XH8-首段收入与服务费用.md": "b3a5de5683e3dfff5e127eb0fce49584da53042f3a2c083db92f34c5c8613b1f",
+      "docs/任务/XH12-首段闭环独立验收.md": "4cd0e76d2eba5c957c56d64959c7f3aa9868edc22c397674ca7c5e1f945496a3",
+      "docs/任务/README.md": "adb4fb8ccefce01281b836a6a1c7cd1ad7a6a5c52663608b130742eea4ec2b02",
+      "docs/任务/历史任务板.md": "24a77b8894f2de2aa9d6863576c94239797d66e69653399e197e285e3892672e",
+      "docs/验收矩阵.md": "b2264223985a9d003684a28e442ae28b900225dc46e267975a3e33899d477bb1",
+      "docs/审阅/11-13-1b549fb顾问采纳.md": "137f2bb3b7498b0ba5a8fadacb8a51260db066c39fb28f9379566798304a60f8",
+      "docs/审阅/11-13-1b549fb-顾问原文.txt": "065c4c736d086448bea9fed813fc11d3a7331f75f695ce954642423d813c1b44"
+    },
+    "技术结论": {
+      "tools/reports/p15/p15c-技术定案.json": "fea2cd4f8720eb167137ec7761e24ef53e3c542fc82b17e626f1f1ebe9a55b53",
+      "tools/reports/p15/p15d-技术定案.json": "2eb59bfe76f3a02ed9c3ae50cf584ae9b6300f2967e1f2a9178ea7095ec7a4ad",
+      "tools/reports/xh11/使用端分项结论.json": "8594901a9721db930a4610bcf3eb351c04892756575dc3aa6ecd0511b8f265fe",
+      "tools/reports/xh11/分项独立复核.json": "f3e58350756d858223c910217a1226073a33872f0364fef4e93273cfce574390",
+      "tools/reports/xh13/首段实施认领.json": "d1ccbe789c7c42b759c40fdeaa714878508320f90a321932cd32a323ec855332",
+      "tools/reports/xh13/首段实施结论.json": "a9b2fac3038d94f39489a6677bd758b91a23ae9692c138a5923c10a26ddb2fb6",
+      "tools/reports/xh13/首段补证认领.json": "3668ec827af4151aed0d007480f550a0a509500b7d858b579bb44a79ca1a0e73",
+      "tools/reports/xh13/首段补证结论.json": "6f0f78677142593699957dce46d6e0635d855fba1815943980757b03c3e225f0",
+      "tools/reports/xh13/首段独立复核.json": "a2ae27e69f488378120d18eb185c95403668edb3e1c926aeea679b47513d314f",
+      "tools/reports/p19/认领.json": "658fd0d6ff1d45ad8e87c79484cf4af9ce3e041485d3ab5c8f50fbb11b11d92e",
+      "tools/reports/p19/测试快照.json": "1ffd7a37455d76f90d064bc8e725ab578c39a2dd7756ede1d2f2ccdbd296b36b"
+    },
+    "底账": {
+      "tools/scripts/combat_ledger.json": "4559e6e5a87d50ac6ea1a61e65b90ee9ab6c88b1cec08687689ba36d7e6ea627",
+      "tools/scripts/economy_ledger.json": "26d47c9cafc599a07a7e4a6e0e15613f627cb8e9535747bbae2d2b2b3088300c"
+    },
+    "原始场景": {
+      "tools/reports/scenario/xh11-1113-2247.json": "ba2061eb483efb8b46b2c99ddc76aa6760fb8fa2e0f62e11cc554aca8dd6cfdb",
+      "tools/reports/scenario/xh11-1113-2250.json": "355d6a3a63b2b10fc1ff30a6742f9f2a20cb60eed5a6db6d9dac1b76977d0078",
+      "tools/reports/scenario/xh11-1113-2254.json": "951cb0851c1d87f02cc5019e1a96f5703d74b5cb8ae73c3d1df8dbcf9de0c7b9",
+      "tools/reports/scenario/xh11_review-1113-2257.json": "6d9f339146256611a91a1e3cc0fdfe2d9ae5826441a04925745ceb201292919b",
+      "tools/reports/scenario/xh11_review-1113-2259.json": "44eb85c89134853fd696ce61bf48a79b357bd85a898145a3b0f93e1dbbae1d72",
+      "tools/reports/scenario/xh13-1113-2247.json": "65a4468a476211e54aeb048410e43d539660279b562f3ce5412725d86efc155c",
+      "tools/reports/scenario/xh13-1113-2248.json": "5b7cf8c244b4d525004891cee4586fe2a57ad3483c44384ba1566a3301351d8e",
+      "tools/reports/scenario/xh13-1113-2252.json": "ba5d44b15ebba3ad28311b8c249f7803723559858d1e15d4c0dd1e0feaa75c37",
+      "tools/reports/scenario/xh13-1113-2300.json": "54cc4d5e81805b782942866b273663f1ed4ff0edb95b185a4016d8bdbd70bfd9",
+      "tools/reports/scenario/xh13_review-1113-2255.json": "34ef57e43efb03503b7b1b33c881328d8da9f7f61b0f596ef07dedcf4847798e"
+    }
+  }
+}

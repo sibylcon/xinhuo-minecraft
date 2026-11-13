@@ -1,0 +1,111 @@
+{
+  "任务": "XH13 本批集成独立复核",
+  "复核者": "gpt-6.1-terra/xhigh",
+  "主源作者": "gpt-6.1-sol",
+  "运行": "LD_TEST_HOST=ld-test tools/scripts/remote.sh scenario xh13",
+  "结果": "修源后本批集成场景通过，待Sol终核",
+  "退出码": 0,
+  "原始报告": "tools/reports/scenario/xh13-1113-2354.json",
+  "阶段计数": {
+    "setup": {
+      "总数": 19,
+      "通过": 19,
+      "失败": 0
+    },
+    "start": {
+      "总数": 22,
+      "通过": 22,
+      "失败": 0
+    },
+    "finish": {
+      "总数": 29,
+      "通过": 29,
+      "失败": 0
+    }
+  },
+  "阶段重复累计": {
+    "通过": 70,
+    "失败": 0
+  },
+  "不同断言": {
+    "总数": 29,
+    "通过": 29,
+    "失败": []
+  },
+  "实证": "自然1617 tick，水轮与压机-8rpm、铁锭加工成create:iron_sheet；灌注产ars_nouveau:source_gem。同场完成合金手工制作、采集和真实菜单收藏，原有研究组合断言通过。二阶资格预设，原料由夹具准备；不证明自然晋升和取得材料耗时。",
+  "边界": "XH7本人研究由Sol独立验收；本次不替代该专项。自然资源、实际晋升、多人持续授权、客户端/真人/长期、完整M1未测。",
+  "日志": "31种ERROR/异常签名，与历史xh13-1113-2300.json相比新增0；历史差集非完整性能验收。",
+  "证据级别": "对（仅通过的分项）",
+  "成本": "未知",
+  "pack树SHA256": "b638a56f0642069dfc79af7bacdc1cc0b8fdf5a4cb863629bc99ecf787233c53",
+  "pack树算法": "相对路径排序，输入每文件相对路径UTF-8、NUL和该文件SHA256原始32字节，再求SHA256。",
+  "SHA256": {
+    "pack/kubejs/config/liandong_collections.json": "2485f6a583cdcf6bd2a9ad54a29f001881adce575011eaa39f902eee840c0d0c",
+    "pack/kubejs/server_scripts/26_collections.js": "8ec31aab6fa312782b7d4f39875b8031e8a23073adb9005947495f3aad2c17a4",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
+    "pack/kubejs/server_scripts/xh_research.js": "2e6de0630aff6502b550ff2a1893dda45686eaa89631640a5ac76915f594f847",
+    "pack/kubejs/server_scripts/20_economy.js": "402f11b50e50f89faa2ca7d86273e134288625a8ee905b647cce4d42b6c38ab7",
+    "pack/kubejs/server_scripts/27_level.js": "85471972eece7ee2ef291930c5334cd333aca257166ac3228a14b7c7c112a100",
+    "tools/scenarios/xh13.js": "fc57b03d99ef6bf77305464a81ed666a36d1d387b00e537d31482b8d7fa2683c",
+    "tools/scenarios/_lib.js": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898",
+    "tools/reports/scenario/xh13-1113-2354.json": "64185ed8f21d406ba2e85482c63312eb062dc6f3296534da161625d76c151a24"
+  },
+  "首轮失败及修复": "首轮finish本人灌注签研究且科技未签合取断言失败；作者修改xh_research同tick归属后，不改场景和断言重跑通过。首轮详保留报告与下方快照。",
+  "首轮快照": {
+    "任务": "XH13 本批集成独立复核",
+    "复核者": "gpt-6.1-terra/xhigh",
+    "主源作者": "gpt-6.1-sol",
+    "运行": "LD_TEST_HOST=ld-test tools/scripts/remote.sh scenario xh13",
+    "结果": "未通过；待修后复验",
+    "退出码": 1,
+    "原始报告": "tools/reports/scenario/xh13-1113-2347.json",
+    "阶段计数": {
+      "setup": {
+        "总数": 19,
+        "通过": 19,
+        "失败": 0
+      },
+      "start": {
+        "总数": 22,
+        "通过": 22,
+        "失败": 0
+      },
+      "finish": {
+        "总数": 29,
+        "通过": 28,
+        "失败": 1
+      }
+    },
+    "阶段重复累计": {
+      "通过": 69,
+      "失败": 1
+    },
+    "不同断言": {
+      "总数": 29,
+      "通过": 28,
+      "失败": [
+        "本人灌注签研究且未检查动力的科技未签"
+      ]
+    },
+    "实证": "自然1621 tick，水轮与压机-8rpm、铁锭加工成create:iron_sheet；灌注产ars_nouveau:source_gem。二阶资格预设，原料由夹具准备；不证明自然晋升和取得材料耗时。",
+    "失败": "finish 本人灌注签研究且未检查动力的科技未签，断言为两个条件合取，输出不足以断定哪一侧；不判集成通过。",
+    "静态线索": "场景同一个setup阶段放灌注室后即右键投入；xh_research.js 将放置者归属安排下一tick写入，而clicked先校验归属。可能为动作早于标记，尚待实测确认。",
+    "边界": "XH7本人研究由Sol独立验收；本次不替代该专项。自然资源、实际晋升、多人持续授权、客户端/真人/长期、完整M1未测。",
+    "日志": "36种ERROR/异常签名；相对上次xh13-1113-2300.json新增5种，均为联网连接超时/贡献者数据拉取失败；版本检查超时记录7次。该对比只描述历史场景差集，非完整性能验收。",
+    "证据级别": "对（仅通过的分项）",
+    "成本": "未知",
+    "pack树SHA256": "c5d945cdf71cf54e9e47491337c51927c79d5ccd49728e5f2402194b96928811",
+    "pack树算法": "相对路径排序，输入每文件相对路径UTF-8、NUL和该文件SHA256原始32字节，再求SHA256。",
+    "SHA256": {
+      "pack/kubejs/config/liandong_collections.json": "2485f6a583cdcf6bd2a9ad54a29f001881adce575011eaa39f902eee840c0d0c",
+      "pack/kubejs/server_scripts/26_collections.js": "8ec31aab6fa312782b7d4f39875b8031e8a23073adb9005947495f3aad2c17a4",
+      "pack/kubejs/server_scripts/22_guild_ui.js": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
+      "pack/kubejs/server_scripts/xh_research.js": "6387a8e8f03e834d7a1abdb205e7cf9c0e3c730faeb245f40d39425e06d3a6db",
+      "pack/kubejs/server_scripts/20_economy.js": "402f11b50e50f89faa2ca7d86273e134288625a8ee905b647cce4d42b6c38ab7",
+      "pack/kubejs/server_scripts/27_level.js": "85471972eece7ee2ef291930c5334cd333aca257166ac3228a14b7c7c112a100",
+      "tools/scenarios/xh13.js": "fc57b03d99ef6bf77305464a81ed666a36d1d387b00e537d31482b8d7fa2683c",
+      "tools/scenarios/_lib.js": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898",
+      "tools/reports/scenario/xh13-1113-2347.json": "7ce998f8e84035b6e67e5d2ca87b8cd27a04c7d28b663fb0cfb90c9ca3086335"
+    }
+  }
+}

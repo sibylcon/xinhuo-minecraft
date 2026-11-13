@@ -1,0 +1,10 @@
+{
+  "时间": "2026-11-13T23:35:47.632915+08:00",
+  "指派": "Sol 同意仅修改 XH13 研究相关断言与证据边界文案",
+  "认领哈希": {
+    "docs/任务/XH7-首次晋升四件套.md": "44cdb7eef0aae2d46b522c8dd5e1e88283ae4e545e2f9bf8a157b991ce50ebdb",
+    "tools/scenarios/xh13.js": "1fbd4788a355fa97a9940060890804ddb563028119d99556bb8e56a6ce53f6ae",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
+    "pack/kubejs/server_scripts/xh_research.js": "f4a6f807b8a79e1b8d2b871f98a95a6a3b43bbcc1207e238e0290e29fe604560"
+  }
+}

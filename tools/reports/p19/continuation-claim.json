@@ -1,0 +1,22 @@
+{
+  "base": "1b549fb3cbe449fed8768125d8a93ac557b8ee90",
+  "model": "gpt-6.1-sol/xhigh",
+  "time": "2026-11-13T23:25:58.429107+08:00",
+  "sha256": {
+    "pack/kubejs/server_scripts/xh_services.js": "712e81a4906707e4af8ff37f2e91c2602893e37665114f12830bb079b6eb8fb0",
+    "pack/kubejs/server_scripts/20_economy.js": "402f11b50e50f89faa2ca7d86273e134288625a8ee905b647cce4d42b6c38ab7",
+    "tools/scenarios/xh8_recovery.js": null,
+    "tools/scenarios/xh8_recovery_review.js": null,
+    "pack/kubejs/server_scripts/xh_research.js": null,
+    "pack/kubejs/server_scripts/22_guild_ui.js": "cc5e5db3ffd86ece7158de879ef7ff85f33b7cccbb3fceec84ea01fad6b707d4",
+    "tools/scenarios/xh7_research.js": null,
+    "tools/scenarios/xh7_research_review.js": null,
+    "tools/scenarios/p15c_press_gate.js": null,
+    "docs/任务/XH7-首次晋升四件套.md": "44cdb7eef0aae2d46b522c8dd5e1e88283ae4e545e2f9bf8a157b991ce50ebdb",
+    "docs/任务/XH8-首段收入与服务费用.md": "b87a6f2113f9e2096c7846613a9c1544b308b2a6b57b7354fe8a172082c06b67",
+    "docs/任务/P15c-生产持续授权挂钩补证.md": "c327726c93aa107be7fa14c7f27a25e866fd2b9686f534463a08ba7f922eba04",
+    "STATUS.md": "3ac516cb45fefeefd61a103f30ecaf75fa39dc3fa775c83f1b2c2c191ef89dac",
+    "tools/scripts/datacheck.py": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+    "tools/scripts/permissions_ledger.json": "a6ffe3a5b5a9f3ad8e0b6ac54dfdfb93c7584a97d451836b2394c8c5579d3a64"
+  }
+}

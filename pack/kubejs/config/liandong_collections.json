@@ -6,7 +6,8 @@
     "farming": "农耕",
     "fishing": "垂钓",
     "husbandry": "畜牧",
-    "engineering": "工程"
+    "engineering": "工程",
+    "sorcery": "魔艺"
   },
   "tier_names": [
     "Ⅰ",
@@ -175,6 +176,11 @@
         "minecraft:granite",
         "minecraft:tuff"
       ],
+      "first_segment": {
+        "source": "亲自挖掘自然石材累计；买入和放拆不计",
+        "use": "安山岩可手工制作安山合金，合金用于传动杆、水轮与晋升",
+        "reserve": "先留安山岩与铁粒做设备"
+      },
       "tiers": [
         100,
         500,
@@ -397,6 +403,11 @@
         "minecraft:wheat"
       ],
       "age": 7,
+      "first_segment": {
+        "source": "亲自收割成熟小麦；买入和未熟作物不计",
+        "use": "小麦可交农产订单挣路费，也能留作口粮",
+        "reserve": "留种续种，食物与订单按需分配"
+      },
       "tiers": [
         50,
         250,
@@ -732,6 +743,11 @@
       "targets": [
         "create:andesite_alloy"
       ],
+      "first_segment": {
+        "source": "主背包上交消耗；手工、机器、购入或他人代制均可交",
+        "use": "工作台用安山岩和铁粒制作，先造传动杆与水轮",
+        "reserve": "造好设备后，把晋升用料移出主背包再上交"
+      },
       "tiers": [
         64,
         256,
@@ -845,12 +861,17 @@
     {
       "id": "source_gem",
       "name": "魔源宝石",
-      "skill": "engineering",
+      "skill": "sorcery",
       "icon": "ars_nouveau:source_gem",
       "kind": "deposit",
       "targets": [
         "ars_nouveau:source_gem"
       ],
+      "first_segment": {
+        "source": "主背包上交消耗；自制、购入或他人代制均可交",
+        "use": "灌注室放青金石或紫水晶碎片，无外部魔源也可缓慢完成",
+        "reserve": "把晋升用料移出主背包再上交；本人灌注另记研究"
+      },
       "tiers": [
         16,
         64,

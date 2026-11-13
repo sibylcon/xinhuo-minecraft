@@ -1,0 +1,92 @@
+{
+  "性质": "P15c 本批静态技术定案；执行 gpt-6.1-terra/xhigh，成本未知。未起服、未实施补丁；不是共享生产验收。",
+  "明确推荐": "沿现有152模组及服务端同一权限口先做受控压机+原生离合的有界反证，验证能否在机器和传送带的提交路径之前同步失权关断；不得预设成功或让玩家负责手动门禁。若先后顺序、动力绕路或恢复完整性无法证明，则保留P15c门槛，不发布持续授权；由Sol按本报告裁决是否向用户申请新增最小兼容补丁授权。允许基础原料路线与已证使用端独立推进。",
+  "当前对象": {
+    "规划依据": "pack/kubejs/config/liandong_level.json:2782-2802 和 tools/reports/xh1/十阶表.md:9-10：一阶基础手工/水轮，二阶风车、研磨、压制、农机。",
+    "本批明确候选": "主窗口XH11 Sol指定二阶放置候选：create:mechanical_press、millstone、crushing_wheel、windmill_bearing、mechanical_harvester/planter；完整ID、注册表及最终配置待XH11落盘核实。机械压机为本报告主核对象。",
+    "锁表状态": "新配置由XH11并行实现，报告截点尚未落盘；以上为本批负责人指定候选，必须复核最终配置与受控具体路径。旧迁移锁表仅审计参考，不是当前新权限名单。搅拌器为此前已证过滤反例的辅助对象，不能代替压机证据。"
+  },
+  "部署与哈希": {
+    "实际jar": "test-server/mods/create-1.21.1-6.0.10.jar",
+    "sha256": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a",
+    "sha512": "11cc8fc049d2f67f6548c7abfada6b82a3adb5c7ca410a742de04bbca76e03862c518721b88d806f6e6d768a4d68531fdb903a85859b25d1484d550cc7bafd4b，与pack/mods/create.pw.toml一致；只代表本地测试服部署，不代表线上。",
+    "pack/mods/create.pw.toml": "dcaf5f2e28db0b9a127d0167456832341045ddc9aec058c3d9fcf53f618d2404",
+    "pack/kubejs/config/liandong_level.json": "ead41607e634d4d9a4b221493c0414b4be2f93ef86ecbb6ccba273af124bac26",
+    "tools/reports/xh1/十阶表.md": "f6e71b9d7f26c56605ff41152026686d2cb2c9a32f24f7ee3f634a4511706451",
+    "tools/scenarios/p15b_create_auth.js": "a278e7963fb0bb75b6cbe0c924962281cbf54830cf5e438ecea7d27e8aab1e11",
+    "tools/reports/p15/p15c-结论.json": "99aaad82a4a5c62cd5223c3210fee2fbc57aa84089f595d4f5eddc5788a5f509",
+    "tools/reports/p15/p15c-复核.json": "72f1eb9a39f507369fa5efadddead5d4234eea634e5fcdd0a6e865069d07f174",
+    "本批写前卡SHA256": "7a4621a53fe730efdf5adb031468342abb4ec103e083626ff7f2a06ce813bd15，包含Sol新增派工；原始认领SHA见tools/reports/p19/认领.json。"
+  },
+  "命令": "tools/temurin-21/jdk-21.0.13+9/Contents/Home/bin/javap -p -c -classpath test-server/mods/create-1.21.1-6.0.10.jar 类全名；用同目录jar tf枚举类。对照 shasum -a 256 / -a 512。",
+  "静态调用链": [
+    {
+      "对象": "com.simibubi.create.content.kinetics.press.PressingBehaviour.tick()",
+      "发现": "runningTicks=120 且 getKineticSpeed()!=0 时分别调用 applyInWorld()/applyOnBasin()；getRunningTickSpeed() 零速返回0，其他速度才推进。静态支持断动力前已稳定零速时阻止对应次提交，不证失权时同步到达零速。"
+    },
+    {
+      "对象": "com.simibubi.create.content.kinetics.press.MechanicalPressBlockEntity.tryProcessInWorld(ItemEntity, boolean)",
+      "发现": "false为执行路径，找配方后调用 RecipeApplier.applyRecipeOn，单件分支还生成ItemEntity和shrink。执行前必须门控，产物后清理不可替代。"
+    },
+    {
+      "对象": "PressingBehaviour.applyOnBasin() → MechanicalPressBlockEntity.tryProcessInBasin(boolean) → com.simibubi.create.content.processing.basin.BasinOperatingBlockEntity.applyBasinRecipe()",
+      "发现": "applyBasinRecipe 对 currentRecipe 直接 BasinRecipe.apply，之后才 matchBasinRecipe；门点必须在apply前，对当前配方和设备资格均核。"
+    },
+    {
+      "对象": "com.simibubi.create.content.kinetics.press.BeltPressingCallbacks.whenItemHeld(...) → MechanicalPressBlockEntity.tryProcessOnBelt(..., false)",
+      "发现": "皮带回调独立完成 RecipeApplier.applyRecipeOn 后 handleProcessingOnItem；0速度返回 PASS 而非 HOLD，输入可能被皮带运走。不能假定断转后位置、缓存不变或恢复时自动结算一次。"
+    },
+    {
+      "对象": "PressingBehaviour.read/write、getRunningTickSpeed；BasinOperatingBlockEntity.currentRecipe；MechanicalMixerBlockEntity.read/write/tick",
+      "发现": "压机保存 Running、Mode、Finished、Ticks。盆工作类声明 protected currentRecipe，所查本类未声明read/write重载；不能假定该引用重启重建或保持原值。搅拌器写Running/Ticks，所查自身write未写processingTicks；其tick在零速/速度不足时令runningTicks离开20并跳过处理提交。保存字段与世界装载顺序不证明两种设备完整生命周期，须真实重启实测。"
+    },
+    {
+      "对象": "com.simibubi.create.content.kinetics.transmission.ClutchBlock.neighborChanged、ClutchBlockEntity.getRotationSpeedModifier",
+      "发现": "服务端邻接信号变化时切POWERED并调用detachKinetics；有来源时已通电向非来源侧返回0倍率。动力图重连、旁路、多源、区块载入、设备tick与信号更新先后及防玩家绕路均未证。"
+    },
+    {
+      "对象": "com.simibubi.create.api.event.BlockEntityBehaviourEvent 与 SmartBlockEntity.initialize/read/tick",
+      "发现": "事件提供attach/remove行为而非可取消的配方提交事件；SmartBlockEntity tick遍历行为、搅拌器在super.tick之后继续自身tick。能否从现有Rhino构造、注册可靠行为，以及压机行为与皮带单独tick的顺序均未知；不能声称通用前置门或宣称全包没有任何可能API。"
+    }
+  ],
+  "准确缺口": "缺失已证的服务端、逐实际受控设备的原料消耗/成品提交之前同步鉴权入口；已有标记不是权限账本，需持久记录设备与合法共有人、统一有效阶读取、权限撤销与恢复的事务时序，拒绝未知/读失败，以及区块加载/Java重启时先授权后生产。未证明当前KubeJS/事件能原子覆盖压机世界、盆、皮带三路径，更未证明其他设备。",
+  "已排除或限定入口": [
+    "Create Advancement Owner 可被清除，离线设备仍加工，不能作为长期授权。",
+    "改变 Basin FilteringBehaviour 只能筛后续匹配；原搅拌盆在剩46 tick改过滤后仍产1，Terra与Sol各9/9反例成立，勿重跑；并非压机全模式实测。",
+    "放置/右键取消只证该动作，不阻止已放机器、自动化、失权后的自然tick。",
+    "通用后处理删成品或每tick清仓不属于提交前控制，会损料或错删；逐tick改内部状态/速度不是已确认方案。",
+    "BlockEntityBehaviourEvent 是附行为并非可取消提交事件；作为可能接入的线索未排除，需验证顺序、生命周期及真实脚本可用性。"
+  ],
+  "现有152模组候选": {
+    "方案": "服务器权威维护设备身份与共有人；仅在能证明唯一受控动力边界的专用测试工位，用服务器驱动原生离合红石信号，缺账本默认关闭；权限同步变更、区块载入、服务启动先关后核权，再使能。测实际设备speed与提交先后，任何侧路/多个动力来源/篡改隔断使设计失败，禁止把专用布置当普适覆盖。",
+    "未解决": "当前未有机制证明所有玩家搭建、改造、机器搬迁和加载路径都无法绕过，读失败或停机初始化竞态不能保证；关动力可能影响同动力网其他合法原料加工，必须限定拓扑，不得破坏物流。皮带PASS使物品可能离开，需证明不会丢料和恢复只加工一次。不可凭其他网络的权限变更后定时轮询声称提交前有效。",
+    "估算": "此前8–18人日是缺少可靠分解的保守猜测，撤回。仅单台压机的有界验证、单机完备及发布维护分阶段粗估见下方；候选失败可能直接作废此路线。"
+  },
+  "最小兼容候选": {
+    "方案": "未获额外授权前不实施。若原生隔断验证不能覆盖，考虑独立NeoForge小型兼容模组，针对固定Create 6.0.10在机械压机世界、盆、皮带各执行分支，在任何输入变动/成品提交前同步读取同一服务端设备账本及有效阶，缺身份或读失败拒绝；禁止仅在配方查询或产物生成后拦截。保留原生输入与未完成动作，明确如何唤醒/retry，原料线与无关设备不受影响。对设备放拆、移动、复用位置、破坏、共有人变化及跨区块存档设计稳定身份和操作授权；不可将Mixin或字节码插桩假称公开API。",
+    "边界": "最小候选需覆盖压机三路径；其他受控研磨、风车、农机、附属机械逐类审计且并非自动覆盖。生产端按现行规则仅对可识别的少数关键成品核授权；受控机器持续使用规则另行适配，别把一台停机推广为原料/零件全面封禁。实施增加补丁模组须用户另行明确授权，固定152及不改jar边界当前有效。",
+    "估算": "此前13–26人日混合了完整身份账本、适配与发布前复核，缺少计时依据，撤回。兼容补丁若另获授权，按下方单机阶段重新估算；设计若需新增平台或其他设备须另评。"
+  },
+  "单台压机分阶段工作量": {
+    "单位与局限": "有效工作小时是强模型进行实质调查、实现、验证、复核与必要修复的工作量估计，不是Token或墙钟时长；约6有效小时折算1工作日，仅用于沟通。实际模型调用、启动/排队/测试机锁、重启及独立复核等待耗时未知；并发只能缩短无冲突工作的墙钟时间，不减少合计有效工作量，且锁定同一机器不能并发。这里是无历史工时标定的数量级判断，不是承诺、报价或上限；金额、Token用量未知。",
+    "有界验证": "约6–20有效小时：假设同一有效阶读取口可供测试，围绕一台压机先做最短真实授权自然生产/临界失权、共有人、恢复及基础区块/Java进程恢复探针，再覆盖世界、盆、皮带三模式中的关键分叉与动力旁路。准备场景、测试机启动、失败调查及一次独立反例复核均算入；若动态入口、状态生命周期或测试环境有障碍，超出估计且应先记录阻塞。该阶段是可行性证据，不代表已经实现玩家可用方案。",
+    "单机完备": "若有界验证找到可行路线，在前一阶段之外约24–80有效小时：实现并验证一类 mechanical_press 三模式的持久设备身份、共有人、同一权限口/失权及时序、加载失败关闭、恢复、旁路与物料守恒，并作独立复核和必要修复。假定已有可复用的有效阶读取口；不假定现有持久共有人账本已完成，需在单机范围内补齐。若只能依赖补丁，需先获明确授权；工作量因Mixin与加载兼容性不确定。包括多台同类压机所需的基本存储隔离，但不含其他机种/自动请求平台。",
+    "发布与维护": "单机完备之外的发布准备与首次维护约8–24有效小时：版本固定及启动漏挂检查、权限/存档回归、错误日志差集、性能抽样、迁移与回退方案核查、独立发布复核材料；正式发布须单独批准。每次上游升级或冲突修复另计，端、人、久和全服压测没有可靠工时依据，不包含在本估计。",
+    "阶段合计": "若上述阶段均成功且无额外阻塞，单台压机从验证至首次发布准备合计约38–124有效小时，约6–21个6有效小时工作日；各阶段是递增工作，不重复相加。原生离合与兼容补丁为备选路线，不能将两者估算直接相加；失败、重做或扩展范围会显著增加时间。",
+    "范围": "只覆盖一类首段 mechanical_press 的世界、盆与皮带模式及其必要身份/共享验证，不含全部受控设备、跨模组全权限平台、AE2/Mekanism自动请求、长期真人游玩或正式服操作。以上估算不意味着现有方案已能满足验收。"
+  },
+  "维护风险": [
+    "版本专属注入点/签名和其他模组Mixin顺序在升级后变动；启动自检及漏挂时拒绝使用须实测。",
+    "旁路、动力变更、轮询与加载先后、权限更新与提交同tick竞态均可能漏产；缺省不授权并做同权限口重新核验。",
+    "盆缓存、压机动作状态、皮带输入移动和世界掉落实体存档各异；单独测试保存/恢复与物料守恒，不能自行回滚或复制。",
+    "玩家离线或重启时资格读取、共有人变更、方块复制/移动及失效条目清理需明确定义和安全日志；自动请求身份缺失不能推定合法。",
+    "停动力误伤普通生产、连锁负载与性能；大规模共享工厂做QA性能和长测。"
+  ],
+  "最短动态验证★": [
+    "先以压机最短世界物品模式、真实玩家放置及真实同一服务端有效阶口构造A/B：A合法自然产出对照；运行至提交前控制时刻撤去最后一名有效资格，证明该次及跨多tick原料数量保持、产物为0；保留B合法则连续自然加工；恢复同一权限口后只消耗一份并产出一次。记录权限操作发生和压机原生提交前后的服务端时序与speed，不由探针伪造结论。",
+    "同一隔离场景覆盖盆与皮带各一次：失权后观察盆库存、皮带及相邻容器/落地全部物品总量；皮带持续运转要验证PASS导致离开时可安全恢复且无需手动最后一步；无法做到即否决该方案。换动力侧路、多源及离合拆除各做反例，要求受控设备不能无权限工作且不误停合法普通线。",
+    "分别在加工中和失权后真实卸载/重载区块；另经scenario.py两次独立Java进程停止和启动并复用同一隔离世界。启动瞬间以同一真实权限口先读取资格，采样任何提交、状态和物料；再恢复权限完成一次，重复重启核不重发。不是NBT手工重建或脚本reload。",
+    "自动请求、无身份拒绝、掉电/崩溃恢复与多玩家长期安全、其他二阶设备需逐项追加；另一模型独立重跑一个失权时最后一刻反例并核源哈希，所有条件为原卡完整门槛。"
+  ],
+  "动态状态": "本批无启动、无候选动态试验。既有搅拌盆Owner/过滤局部与独立反例据tools/reports/p15/p15c-结论.json、p15c-复核.json；区块卸载、Java重启、真实账本/共有人和压机实际生产均未证。P15c维持待补证。"
+}

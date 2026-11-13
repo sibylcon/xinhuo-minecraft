@@ -43,7 +43,7 @@ var LDGui = (() => {
     bosses: '首领录', gates: '讨伐门', books: '指南书', hints: '提示记录', calendar: '日历', top: '排行榜',
     collections: '收藏', col_mining: '收藏 · 采矿', col_engineering: '收藏 · 工程',
     col_farming: '收藏 · 农耕', col_combat: '收藏 · 战斗', col_fishing: '收藏 · 垂钓',
-    col_husbandry: '收藏 · 畜牧', col_points: '收藏点', museum: '典藏',
+    col_husbandry: '收藏 · 畜牧', col_sorcery: '收藏 · 魔艺', col_points: '收藏点', museum: '典藏',
     museum_food: '典藏 · 料理', museum_fish: '典藏 · 鱼', museum_spell: '典藏 · 法术',
     museum_relic: '典藏 · 遗物', museum_creature: '典藏 · 生物', epoch: '纪元 · 终极门', hearth: '心火炉',
     isle_fishing: '渔夫 · 渔港专卖',
@@ -254,6 +254,7 @@ var LDGui = (() => {
         (state.level >= LDLevel.cfg.stages[target] ? ' 等级资格已满足' : ' 还差 ' + (LDLevel.cfg.stages[target] - state.level) + ' 级'));
       lines.push('下一阶能力 · ' + ability.technology + ' · ' + ability.magic + ' · ' + ability.adventure);
       lines.push('晋升还须完成新版研究、个人试炼、材料与金币交付');
+      if (current === 0) lines = lines.concat(XHResearch.lines(p));
     }
     if (next) lines.push('下一便利：Lv' + next.level + ' 可保存' + next.homes + '个家 · 还差 ' + next.xp + ' 经验');
     else lines.push(state.level >= LDLevel.cfg.max_level ? '等级奖励已全部解锁' : '首批家数量便利已覆盖；后续等级继续给材料和属性');
@@ -1198,7 +1199,8 @@ var LDGui = (() => {
     {skill: 'farming', x: 3, y: 1, icon: 'minecraft:wheat'},
     {skill: 'combat', x: 4, y: 1, icon: 'minecraft:iron_sword'},
     {skill: 'fishing', x: 5, y: 1, icon: 'minecraft:fishing_rod'},
-    {skill: 'husbandry', x: 6, y: 1, icon: 'minecraft:lead'}
+    {skill: 'husbandry', x: 6, y: 1, icon: 'minecraft:lead'},
+    {skill: 'sorcery', x: 7, y: 1, icon: 'ars_nouveau:source_gem'}
   ];
   function rewardLine(r, skill) {
     if (!r) return Text.gray('已满');
@@ -1212,9 +1214,15 @@ var LDGui = (() => {
       var list = rows.filter(function (r) { return r.skill === c.skill; });
       var got = list.reduce(function (n, r) { return n + Number(r.tier); }, 0);
       var opened = list.filter(function (r) { return r.tier > 0; }).length;
+      var lines = [gray('已到 ' + got + '/' + (list.length * 5) + ' 级 · ' + opened + '/' + list.length + ' 种入门')];
+      list.filter(function (r) { return r.first_segment; }).forEach(function (r) {
+        lines.push(yellow('首段 · ' + r.name + ' ' + r.count + (r.next ? '/' + r.next : ' · 已满档')));
+        lines.push(rewardLine(r.reward, LDCollections.skillName(r.skill)));
+        LDCollections.guidance(r).forEach(function (line) { lines.push(gray(line)); });
+      });
       nav(gui, st, p, 'col_' + c.skill, c.x, c.y, c.icon,
         safe('收藏系名', function () { return LDCollections.skillName(c.skill); }, c.skill),
-        [gray('已到 ' + got + '/' + (list.length * 5) + ' 级 · ' + opened + '/' + list.length + ' 种入门')]);
+        lines);
     });
     var offer = LDCollections.preview(p), signature = JSON.stringify(offer);
     var depositLines = [gray(y14.deposit_intro)];
@@ -1223,6 +1231,10 @@ var LDGui = (() => {
     });
     if (!offer.length) depositLines.push(gray(y14.deposit_empty));
     if (offer.length > 6) depositLines.push(gray(String(y14.deposit_more).replace('{count}', offer.length - 6).replace('{total}', offer.length)));
+    rows.filter(function (r) { return r.first_segment && r.kind === 'deposit'; }).forEach(function (r) {
+      if (offer.some(function (o) { return o.id === r.id; }))
+        LDCollections.guidance(r).slice(2).forEach(function (line) { depositLines.push(yellow(line)); });
+    });
     depositLines.push(red(y14.deposit_warn));
     put(gui, 1, 2, Item.of('minecraft:hopper'), gold('上交'), depositLines,
       function () { act(gui, st, p, function () {
@@ -1231,7 +1243,7 @@ var LDGui = (() => {
       }); });
     var pts = safe('收藏点', function () { return LDCollections.points(p); }, 0);
     var got = safe('收藏里程碑', function () { return LDCollections.claimedMilestones(p); }, 0);
-    nav(gui, st, p, 'col_points', 7, 1, 'minecraft:nether_star', '收藏点',
+    nav(gui, st, p, 'col_points', 7, 2, 'minecraft:nether_star', '收藏点',
       [gray(pts + '/' + safe('收藏上限', function () { return LDCollections.maxPoints; }, 350) + ' 点'),
         gray('已领 ' + got + ' 个里程碑'), yellow('点击看全部里程碑')]);
   }
@@ -1250,6 +1262,7 @@ var LDGui = (() => {
         lines.push(gray('已满 · ' + r.count));
       }
       if (r.kind === 'deposit') lines.push(yellow('在收藏页点上交'));
+      LDCollections.guidance(r).forEach(function (line) { lines.push(gray(line)); });
       put(gui, xy[0], xy[1], Item.of(r.icon), r.tier > 0 ? gold(title) : gray(title), lines);
     });
   }
@@ -1350,6 +1363,7 @@ var LDGui = (() => {
     col_combat: (g, s, p) => collection(g, s, p, 'combat'),
     col_fishing: (g, s, p) => collection(g, s, p, 'fishing'),
     col_husbandry: (g, s, p) => collection(g, s, p, 'husbandry'),
+    col_sorcery: (g, s, p) => collection(g, s, p, 'sorcery'),
     col_points: colPoints, museum: museum,
     museum_food: (g, s, p) => museumMissing(g, s, p, 'food'),
     museum_fish: (g, s, p) => museumMissing(g, s, p, 'fish'),

@@ -1,0 +1,49 @@
+{
+  "基准": "1b549fb3cbe449fed8768125d8a93ac557b8ee90",
+  "认领时间": "11-13 22:38",
+  "实际主模型": "gpt-6.1-sol/xhigh",
+  "范围": {
+    "协调": {
+      "docs/审阅/11-13-1b549fb顾问采纳.md": null,
+      "docs/审阅/11-13-1b549fb-顾问原文.txt": null,
+      "docs/任务/P19-首段技术定案与分项推进.md": null,
+      "docs/任务/README.md": "3222c34ee5553ef376880b8a2150a4b48164819a68f7a3dbafd6eea13927da89",
+      "docs/任务/XH7-首次晋升四件套.md": "cc9dfcef5311e3b6edba65886507549e8e01361cab89df61c5ee885678687dad",
+      "docs/任务/XH8-首段收入与服务费用.md": "e634f138b60091990ce2cbd5ac5a4273f37ef27373a544c4a056ab95b1a9e473",
+      "docs/任务/XH12-首段闭环独立验收.md": "bdd35c5e5d3f26e1736e9eacfc3427aaefc9fe52d19b0f4da7d9a4d0d04c208b"
+    },
+    "XH11": {
+      "docs/任务/XH11-首段阶位使用封口.md": "09551b7745066e17386e4e4cdf087fad08640f9f55607b114637f3aa8ae31a89",
+      "pack/kubejs/config/liandong_access.json": null,
+      "pack/kubejs/server_scripts/xh_access.js": null,
+      "pack/kubejs/server_scripts/28_arcane.js": "1e497db40fcb7a3622d615203a99dcc926ff2d396ff82cb092bdc2e8480f55ca",
+      "pack/kubejs/server_scripts/24_skills.js": "f69d148bbf4d4639c264c3983a69f04ec4661368172f61eb202fe197ac835456",
+      "tools/scenarios/xh11.js": null
+    },
+    "XH13": {
+      "docs/任务/XH13-首段收藏与生产通路.md": "507edbb5e3fc2ac94b6b7ee3ce5bb5096fba29d72b7c1ba2a9cf6d482a7316db",
+      "pack/kubejs/config/liandong_collections.json": "65ac8a27623c05fa241215b7f95312d0074a3b30f20fab66ad2109cf7f55c010",
+      "pack/kubejs/server_scripts/26_collections.js": "f2fe24c0f8b3de6d98313c602b79e2519237f0fd51e9d9b297764baa5e829a77",
+      "pack/kubejs/server_scripts/22_guild_ui.js": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+      "tools/scenarios/xh13.js": null
+    },
+    "P15c": {
+      "docs/任务/P15c-生产持续授权挂钩补证.md": "c165c5176ee7e3fdab4ed8444897e768bff4ff9f8e6cb77d3eaea3045ed627f5",
+      "tools/reports/p15/p15c-技术定案.json": null
+    },
+    "P15d": {
+      "docs/任务/P15d-神化固定区域挂钩补证.md": "a466dc3abd003dc6af159aada0352774443a75e8287fe8543f6e17df3590afd9",
+      "tools/reports/p15/p15d-技术定案.json": null
+    }
+  },
+  "保留外部改动": [
+    "docs/项目管理/data.json",
+    "docs/项目管理/index.html"
+  ],
+  "补充底账范围": {
+    "tools/scripts/combat_ledger.json": "50aff6e9b34f244885e36ccf4ac4d563e611fb50a6da5f353f01d20aff3eeddc",
+    "tools/scripts/economy_ledger.json": "c9a21b14d4e254febab4b34a13a8b9d24efeda510a38c0cda3f9e8ea677427d0",
+    "docs/验收矩阵.md": "be9ecb0101507df9a9010e3cd7f2006ab256d430f526c2a9b425a640cd5e4f2e",
+    "docs/任务/历史任务板.md": "7330d9a4ac2ad072bddd41a5d5ab9aee517a148c3515797b1246e12aa8f8decc"
+  }
+}

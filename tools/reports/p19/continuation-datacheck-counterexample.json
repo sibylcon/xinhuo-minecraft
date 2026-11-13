@@ -1,0 +1,8 @@
+{
+  "accepted": [
+    "xh1:research_source_gem",
+    "xh1:research_water_wheel"
+  ],
+  "rejected": "xh1:research_typo",
+  "passed": true
+}

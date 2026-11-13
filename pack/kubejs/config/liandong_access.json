@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "说明": "XH11首段已证使用端分项；required_stage为LDLevel.stage的零基索引。持续机器、背包换装和未列高阶通道仍待补证。",
+  "items": [
+    {
+      "required_stage": 1,
+      "ids": [
+        "create:mechanical_press",
+        "create:millstone",
+        "create:crushing_wheel",
+        "create:windmill_bearing",
+        "create:mechanical_harvester",
+        "create:mechanical_plough",
+        "create:mechanical_saw"
+      ],
+      "依据": "XH1现行文明表开拓的风车、研磨、压制与农机；持有和原料零件仍允许"
+    },
+    {
+      "required_stage": 1,
+      "ids": [
+        "minecraft:diamond_helmet",
+        "minecraft:diamond_chestplate",
+        "minecraft:diamond_leggings",
+        "minecraft:diamond_boots",
+        "minecraft:diamond_sword",
+        "minecraft:diamond_axe",
+        "minecraft:diamond_pickaxe",
+        "minecraft:diamond_shovel",
+        "minecraft:diamond_hoe"
+      ],
+      "依据": "XH1现行文明表开拓的钻石类装备；本批只证手持穿戴与近战入口"
+    }
+  ],
+  "iron_spells": {
+    "irons_spellbooks:heal": {
+      "required_stage": 1,
+      "依据": "开拓基础辅助法术；本批治疗卷轴局部入口"
+    }
+  },
+  "ars_parts": {
+    "ars_nouveau:glyph_heal": {
+      "required_stage": 1,
+      "依据": "开拓基础组合/辅助；Ars原生治疗为TWO，本批自我治疗收包路径"
+    }
+  },
+  "unproven": [
+    "背包换装与已穿效果",
+    "远程与被动伤害",
+    "其他法术及自动施法",
+    "持续生产/缓存/共享/自动请求",
+    "区域原生生成与掉落"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "实际模型": "gpt-6.1-sol",
+  "推理强度": "high",
+  "认领依据": "tools/reports/p19/认领.json",
+  "初始源哈希": {
+    "docs/任务/XH13-首段收藏与生产通路.md": "507edbb5e3fc2ac94b6b7ee3ce5bb5096fba29d72b7c1ba2a9cf6d482a7316db",
+    "pack/kubejs/config/liandong_collections.json": "65ac8a27623c05fa241215b7f95312d0074a3b30f20fab66ad2109cf7f55c010",
+    "pack/kubejs/server_scripts/26_collections.js": "f2fe24c0f8b3de6d98313c602b79e2519237f0fd51e9d9b297764baa5e829a77",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+    "tools/scenarios/xh13.js": null
+  },
+  "本窗口写前任务卡哈希": "eb5aa7ae77aebfb2df2e963a50c54123697c3a387b9c3cfd16a8b7ee5f74378d",
+  "说明": "任务卡已含主窗口授权补充的本批段，未回退。STATUS主窗口维护。",
+  "待测源哈希": {
+    "docs/任务/XH13-首段收藏与生产通路.md": "a2da4548af68287c7acce2ec1dc9b961b7431692a3913c01d3294b50d8ffcda2",
+    "pack/kubejs/config/liandong_collections.json": "2485f6a583cdcf6bd2a9ad54a29f001881adce575011eaa39f902eee840c0d0c",
+    "pack/kubejs/server_scripts/26_collections.js": "8ec31aab6fa312782b7d4f39875b8031e8a23073adb9005947495f3aad2c17a4",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "f5999746e1572cd0d6029bfd2bb4038bd2b5543f1669ec8d332788e1f8cb060f",
+    "tools/scenarios/xh13.js": "7cc3fb21458283a5e87a9741b76dfd623edb8dae4ba6da7ee9aee5abe93677e9"
+  },
+  "测试": "三跑真实记录见首段实施结论，最后28/29通过，夹具压板2轮失败停线交Sol，ld-win交Terra",
+  "成本": "未知",
+  "最终哈希": {
+    "docs/任务/XH13-首段收藏与生产通路.md": "feff44623fd4bdf4cf0fef1f4df9f3e3b370d9c28399323d890087cbb5887f10",
+    "pack/kubejs/config/liandong_collections.json": "2485f6a583cdcf6bd2a9ad54a29f001881adce575011eaa39f902eee840c0d0c",
+    "pack/kubejs/server_scripts/26_collections.js": "8ec31aab6fa312782b7d4f39875b8031e8a23073adb9005947495f3aad2c17a4",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "cc5e5db3ffd86ece7158de879ef7ff85f33b7cccbb3fceec84ea01fad6b707d4",
+    "tools/scenarios/xh13.js": "9dafc95fb4f23c22177773740055fea9cc8fe3141b589448594865d31da683a2"
+  }
+}

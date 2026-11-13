@@ -194,6 +194,10 @@ class Check:
         known |= {k for table in self.tags.values() for k in table}
         # 原版自定义统计（Stats.CUSTOM）不在注册表快照里；T11 收藏与统计脚本直接写这两个 ID。
         known |= {'minecraft:fish_caught', 'minecraft:animals_bred'}
+        # 本人研究凭证由晋升配置声明，属于内部标识，不是注册物品。
+        level_config = read(self.pack / 'kubejs/config/liandong_level.json')
+        for promotion in level_config.get('civilization', {}).get('promotions', {}).values():
+            known.update(promotion.get('research_any', []))
         # playsound 使用声音事件 ID；从资源声明核对，不能把它们误当物品或写进白名单。
         for _, inner, reader in registry_static.iter_files(('assets/',)):
             parts = inner.split('/')

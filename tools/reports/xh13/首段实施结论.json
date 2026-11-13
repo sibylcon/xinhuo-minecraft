@@ -1,0 +1,105 @@
+{
+  "状态": "本批28项真实分项通过，压板自然生产夹具2轮失败停止，整卡未验收",
+  "实际模型": "gpt-6.1-sol/high",
+  "成本": "未知",
+  "决策": {
+    "source_gem": "后续收藏技能奖励归sorcery，既有已领档保留，依据liandong_skills.json cats.sorcery与liandong_level.json成长magic映射",
+    "四组": "cobblestone/wheat/andesite_alloy/source_gem，沿用现有阈值和来源判据",
+    "晋升": "不增加收藏前置，留料直接读civilization.promotions.1.items",
+    "设备": "一阶手工合金/轴/水轮与灌注室，压制预设有效二阶，仅证能力"
+  },
+  "静态": {
+    "语法": "node --check通过26/22/xh13三脚本",
+    "卡片": "cardcheck.py docs/任务/XH13-首段收藏与生产通路.md通过",
+    "完整datacheck": {
+      "命令": "python3 tools/scripts/datacheck.py",
+      "退出码": 1,
+      "基础": "tools/reports/t5/datacheck.json，0问题",
+      "通道": "tools/reports/v4/扫描结果.json，5条新片段未入账与1条旧片段过期，主窗口补范围处理",
+      "其余": "叠加、阶段119跳阶与数值各层无未记录问题，测试服配置一致"
+    }
+  },
+  "动态": {
+    "命令": "LD_TEST_HOST=ld-win tools/scripts/remote.sh scenario xh13",
+    "冻结依据": "tools/reports/p19/测试快照.json，5份源与3份脚本/夹具启动前哈希一致",
+    "状态": "已释放ld-win给Terra独立亲跑",
+    "首跑": {
+      "报告": "tools/reports/scenario/xh13-1113-2247.json",
+      "退出码": 1,
+      "结果": "setup16过1失败，后续自然tick阶段跳过",
+      "失败": "非联网LDTest.player不在PlayerList，商店交易原生存档缺.dat",
+      "修复": "复用既有saveAdapter写原生NBT并由交易读回核验，未改pack，第二跑中"
+    },
+    "第二跑": {
+      "报告": "tools/reports/scenario/xh13-1113-2248.json",
+      "退出码": 1,
+      "结果": "setup/start全过，累计64过3失败",
+      "已证": "一阶水轮自然流水8rpm/flowScore2，无外部魔源1595tick自然灌注宝石",
+      "失败": [
+        {
+          "项": "压板无动力",
+          "原因": "夹具将horizontal_axis当实际状态键，javap证现装Create用facing轴",
+          "修复": "facing:east，待第三跑"
+        },
+        {
+          "项": "灌注取件与后续首档",
+          "原因": "Ars右键以玩家坐标掉落实体，非tick夹具未拾取造成仅15宝石",
+          "修复": "对真实掉落实体调用原生playerTouch，待第三跑"
+        }
+      ]
+    },
+    "第三跑": {
+      "命令": "LD_TEST_HOST=ld-win tools/scripts/remote.sh scenario xh13",
+      "冻结依据": "tools/reports/p19/测试快照.json 最终待测快照 11-13 22:52",
+      "状态": "结束",
+      "核验顺序瑕疵": "快照对象键更名导致首条核验脚本KeyError，同shell后续启动remote，随后立即按实际源/场景键补核5源/2场景完全一致。冻结期间源未变化。",
+      "报告": "tools/reports/scenario/xh13-1113-2252.json",
+      "退出码": 1,
+      "最终不重复检查": {
+        "通过": 28,
+        "失败": 1
+      },
+      "阶段累计": {
+        "通过": 69,
+        "失败": 1
+      },
+      "失败项": "预设二阶水轮压板原生tick产铁片",
+      "自然生产": {
+        "ticks": 1592,
+        "wheelSpeed": 8,
+        "flowScore": 2,
+        "pressSpeed": 0,
+        "pressProduct": "minecraft:iron_ingot",
+        "chamberProduct": "ars_nouveau:source_gem"
+      },
+      "异常签名": "31种，与第二跑签名差集见下",
+      "第二跑至第三跑新增异常签名": []
+    }
+  },
+  "未测": [
+    "XH7本人研究签发",
+    "完整自然生存资源、经济与首次晋升总耗时",
+    "多人持续生产权限",
+    "端/人/久",
+    "整卡技术验收与Terra亲跑",
+    "F28/T11本批回归",
+    "预设二阶压板自然产出成功"
+  ],
+  "代码复核调整": "首段进度/奖励/指引合入已有分类，保留分类明细与上交留料",
+  "压板停止线": {
+    "具体失败次数": 2,
+    "来源": [
+      "tools/reports/scenario/xh13-1113-2248.json",
+      "tools/reports/scenario/xh13-1113-2252.json"
+    ],
+    "静态根因": "现装WaterWheelBlock#getRotationAxis/hasShaftTowards均读FACING，夹具axis:x被忽略。压板facing:east已修，水轮真实放置实际朝向仍未记录，疑为Y轴。",
+    "诊断命令": "tools/temurin-21/jdk-21.0.13+9/Contents/Home/bin/javap -classpath test-server/mods/create-1.21.1-6.0.10.jar -c com.simibubi.create.content.kinetics.waterwheel.WaterWheelBlock",
+    "交接": "按同项夹具2轮失败停止，交主窗口Sol评估并接手。不放宽断言、不代填加工成功。"
+  },
+  "最终源哈希": {
+    "pack/kubejs/config/liandong_collections.json": "2485f6a583cdcf6bd2a9ad54a29f001881adce575011eaa39f902eee840c0d0c",
+    "pack/kubejs/server_scripts/26_collections.js": "8ec31aab6fa312782b7d4f39875b8031e8a23073adb9005947495f3aad2c17a4",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "cc5e5db3ffd86ece7158de879ef7ff85f33b7cccbb3fceec84ea01fad6b707d4",
+    "tools/scenarios/xh13.js": "9dafc95fb4f23c22177773740055fea9cc8fe3141b589448594865d31da683a2"
+  }
+}

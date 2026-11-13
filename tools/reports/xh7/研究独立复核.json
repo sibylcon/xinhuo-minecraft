@@ -1,0 +1,40 @@
+{
+  "复核者": "gpt-6.1-sol/xhigh",
+  "实现者": "gpt-6.1-terra/xhigh",
+  "用量成本": "Token、缓存与费用未知",
+  "最终源码": "2e6de0630aff6502b550ff2a1893dda45686eaa89631640a5ac76915f594f847",
+  "最终独立亲跑": {
+    "命令": "LD_TEST_HOST=ld-win tools/scripts/remote.sh scenario xh7_research",
+    "报告": "tools/reports/scenario/xh7_research-1113-2359.json",
+    "不同断言": 29,
+    "通过": 29,
+    "失败": 0,
+    "阶段重复累计": 93,
+    "退出码": 0,
+    "观察": "水轮-8RPM/flow -1；本人真实合成与搭建、自然灌注分别签本人凭证，首次奖励恰为配置经验且方向正确。同tick放置后投料成立，取消放置/替换BE/外来物与漏斗转移均保持未完成。真实重登去重及故障后实际右键补发成立。"
+  },
+  "独立另选反例": {
+    "命令": "LD_TEST_HOST=ld-win tools/scripts/remote.sh scenario xh7_research_review",
+    "报告": "tools/reports/scenario/xh7_research_review-1113-2352.json",
+    "通过": 7,
+    "失败": 0,
+    "观察": "未来版迁移异常后保留本人凭证，恢复版本并真实重登，总经验及工程方向均6→21；第二次重登不重发。另注入写奖后家权益刷新异常，恢复后两次真实右键只补刷新一次，经验不重发。",
+    "首轮反例修正": "xh7_research_review-1113-2349.json为5过1失败，原断言误把已有6工程经验算入首次研究预期；改为实际前后差值15并追加诊断，重跑通过。没有修改奖励标准。",
+    "源码范围": "该7项亲跑时源码为6387a8e，后续2e6de063只补放置/交互归属时序；奖励恢复函数保持，证据按该范围沿用。"
+  },
+  "集成证据": "tools/reports/xh13/本批集成独立复核.json：Terra29项全过，实际水流压制产铁片与本人灌注/收藏联动已证。",
+  "日志": "最终独立亲跑31类ERROR/异常签名，与同组研究自测签名集合一致；已有RecipeBookCategories类加载问题保留。故障注入的XH7警告为预期，完整运行期差集及性能待QA-001-M1。",
+  "结论": "本人科技/魔法研究分项本地技术验收通过，证据等级对；Sol核实际原生重跑、反证和最终源哈希。XH7整卡继续待试炼与晋升联动。",
+  "未测": "真实区块卸载中断、跨Java/断电恢复、真实商店购买研究反证、自然材料获取/首次晋升耗时、个人试炼/四项原子晋升及端/人/久。",
+  "SHA256": {
+    "pack/kubejs/server_scripts/xh_research.js": "2e6de0630aff6502b550ff2a1893dda45686eaa89631640a5ac76915f594f847",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
+    "pack/kubejs/server_scripts/27_level.js": "85471972eece7ee2ef291930c5334cd333aca257166ac3228a14b7c7c112a100",
+    "pack/kubejs/config/liandong_level.json": "ead41607e634d4d9a4b221493c0414b4be2f93ef86ecbb6ccba273af124bac26",
+    "tools/scenarios/xh7_research.js": "757b7d5b0b20258fb9a33b7be189d0dc366cbe61583d9298beadb74f22998579",
+    "tools/scenarios/xh7_research_review.js": "d48a04e47a9714d27a73475f219cc2c5d6ce35d971fbf1f532841d7624330c18",
+    "tools/scenarios/_lib.js": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898",
+    "tools/reports/scenario/xh7_research-1113-2359.json": "64b8619e64714da86c34ef8de26b72f8be32ba34630a8f5266b36694c1124cad",
+    "tools/reports/scenario/xh7_research_review-1113-2352.json": "bbec89072ef30d2d265aa89b0d76ea8793646b5a464938698006cca55ba6b4b1"
+  }
+}

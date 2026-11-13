@@ -1,0 +1,52 @@
+{
+  "任务": "XH8 异常行程恢复独立复核",
+  "复核者": "gpt-6.1-terra",
+  "推理强度": "xhigh",
+  "成本": "未知",
+  "执行者": "gpt-6.1-sol/xhigh",
+  "运行": "LD_TEST_HOST=ld-test tools/scripts/remote.sh scenario xh8_recovery_review",
+  "场景报告": "tools/reports/scenario/xh8_recovery_review-1113-2338.json",
+  "场景报告SHA256": "d959d9ad859aa9e36add2103b528693357ad8f1cdd135a704e7dcc0f0711138f",
+  "结果": {
+    "通过": 21,
+    "失败": 0,
+    "退出码": 0,
+    "TPS": 20.0,
+    "检查": {
+      "在线玩家与隔离安全落点": true,
+      "paid不可人工收尾且费用不变": true,
+      "无权限无法查看或维护": true,
+      "权限二能查看凭证": true,
+      "控制字符理由拒绝": true,
+      "paid原价退款及重放": true,
+      "错令牌与未到达完成均拒绝": true,
+      "英文数字理由续行至原落点": true,
+      "完成后重放和退款不改变凭证余额": true,
+      "真实正常重登保留完成与费用": true,
+      "失效旧路续行及退款拒绝": true,
+      "收尾写前异常保留内存占用": true,
+      "实际磁盘重载仍是原派发和原金额": true,
+      "路线失效有核据收尾": true,
+      "收尾可新报价且同令牌重放不增费": true,
+      "写后异常内存继续锁定报价": true,
+      "实际磁盘已完成并保留核据金额": true,
+      "旧落点补完成不依赖已失效路线": true,
+      "完成后原生存档凭证一致": true,
+      "完成正常重登后重放不重复扣费": true,
+      "清理": true
+    }
+  },
+  "证据级别": "对",
+  "测试方法": "在线原生玩家、Brigadier命令、真实.dat保存与直接加载隔离玩家对象；另测正常下线与重登。通过saveAdapter注入保存前后故障，非实际断电。",
+  "误报更正": "曾因工具输出转义误读理由正则，直接从源码提取执行后确认英文数字可通过、控制字符被拒绝，原生场景通过。",
+  "日志": "30种ERROR/异常签名；与实现者xh8_recovery-1113-2334.json比较新增签名0，性能与长期观察另在QA-001-M1核实。",
+  "未测": "真实断电、跨Java重启、图形客户端、真人多人、长期体验及保存操作时延与p95 MSPT。",
+  "SHA256": {
+    "pack/kubejs/server_scripts/xh_services.js": "b348b9626ec9edb6334032e2605498c0c3df44c8fa82c72e7bcbd236f994f993",
+    "pack/kubejs/server_scripts/20_economy.js": "402f11b50e50f89faa2ca7d86273e134288625a8ee905b647cce4d42b6c38ab7",
+    "tools/scenarios/xh8_recovery_review.js": "0e9f550fbe4fad2def30bcc7d2962e3d07b9b0e45097427fcd5397afda4e10a6",
+    "tools/scenarios/_lib.js": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898"
+  },
+  "pack树SHA256": "a46049c82ec709105c371d28b79fdfb1c41ba6e143fd36bd2fca91db0744635c",
+  "pack树算法": "按相对路径排序各普通文件，依次输入UTF-8相对路径、NUL及文件SHA256原始32字节，再计算SHA256；运行前后相同。"
+}

@@ -1,20 +1,20 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-13T19:18:48+08:00",
+  "generated_at": "2026-11-14T00:12:06+08:00",
   "root": "/Users/tirn/Documents/minecraft",
   "summary": {
     "parents": 71,
     "children": 33,
     "full_verified_parents": 0,
     "source_pending": 71,
-    "task_count": 356,
+    "task_count": 359,
     "task_states": {
-      "已验收": 208,
+      "已验收": 209,
       "阻塞": 29,
       "待核验": 25,
-      "未开发": 40,
+      "未开发": 37,
       "自检通过": 33,
-      "待验收": 7,
+      "待验收": 12,
       "失败退回": 10,
       "开发中": 4
     },
@@ -22,55 +22,56 @@
       "待验证": 104
     },
     "requirements_states": {
-      "开发中": 20,
-      "未开发": 51
+      "开发中": 24,
+      "未开发": 47
     },
     "stale_task_evidence": 3
   },
   "git": {
-    "head": "f82e212a6689b776cca989dad65f65e2fa4a004a",
+    "head": "1b549fb3cbe449fed8768125d8a93ac557b8ee90",
     "branch": "main",
-    "commits": "349",
+    "commits": "351",
     "changes": [
-      "M  STATUS.md",
-      "M  docs/任务/P15b-薪火拦截与生产实测.md",
-      "M  docs/任务/README.md",
-      "M  docs/任务/XH10-永久家园与世界分工.md",
-      "M  docs/任务/XH4-综合经验与首段成长.md",
-      "M  docs/任务/XH5-前期技能与双魔法成长.md",
-      "M  docs/任务/XH8-首段收入与服务费用.md",
-      "M  docs/任务/XH9-文明手册首段.md",
-      "M  docs/审阅/11-13-XH4-XH5顾问复审.md",
-      "M  docs/踩坑.md",
-      "M  docs/运维手册.md",
-      "MM docs/项目管理/data.json",
-      "MM docs/项目管理/index.html",
-      "M  docs/验收矩阵.md",
-      "M  pack/kubejs/config/liandong_economy.json",
-      "A  pack/kubejs/config/liandong_services.json",
-      "A  pack/kubejs/config/liandong_worlds.json",
-      "M  pack/kubejs/server_scripts/20_economy.js",
-      "M  pack/kubejs/server_scripts/22_guild_ui.js",
-      "M  pack/kubejs/server_scripts/25_skill_feedback.js",
-      "A  pack/kubejs/server_scripts/xh_services.js",
-      "A  pack/kubejs/server_scripts/xh_world_rules.js",
-      "M  tools/reports/p15/结论b.md",
-      "M  tools/reports/xh4/节奏结论.json",
-      "M  tools/reports/xh4/节奏路线.json",
-      "A  tools/scenarios/p15b_create_owner.js",
-      "A  tools/scenarios/p15b_tier_native.js",
-      "A  tools/scenarios/xh10.js",
-      "A  tools/scenarios/xh10_review.js",
-      "A  tools/scenarios/xh5_refresh_review.js",
-      "A  tools/scenarios/xh8.js",
-      "A  tools/scenarios/xh8_persist.js",
-      "A  tools/scenarios/xh8_review.js",
-      "M  tools/scripts/combat_ledger.json",
-      "M  tools/scripts/economy_ledger.json",
-      "M  tools/scripts/item_ledger.json",
-      "M  tools/scripts/mobility_ledger.json"
+      "M STATUS.md",
+      " M docs/任务/P15c-生产持续授权挂钩补证.md",
+      " M docs/任务/P15d-神化固定区域挂钩补证.md",
+      " M docs/任务/README.md",
+      " M docs/任务/XH11-首段阶位使用封口.md",
+      " M docs/任务/XH12-首段闭环独立验收.md",
+      " M docs/任务/XH13-首段收藏与生产通路.md",
+      " M docs/任务/XH7-首次晋升四件套.md",
+      " M docs/任务/XH8-首段收入与服务费用.md",
+      " M docs/任务/历史任务板.md",
+      " M docs/项目管理/data.json",
+      " M docs/项目管理/index.html",
+      " M docs/验收矩阵.md",
+      " M pack/kubejs/config/liandong_collections.json",
+      " M pack/kubejs/server_scripts/22_guild_ui.js",
+      " M pack/kubejs/server_scripts/26_collections.js",
+      " M pack/kubejs/server_scripts/xh_services.js",
+      " M tools/scripts/combat_ledger.json",
+      " M tools/scripts/datacheck.py",
+      " M tools/scripts/economy_ledger.json",
+      " M tools/scripts/permissions_ledger.json",
+      "?? docs/任务/P19-首段技术定案与分项推进.md",
+      "?? docs/审阅/11-13-1b549fb-顾问原文.txt",
+      "?? docs/审阅/11-13-1b549fb顾问采纳.md",
+      "?? pack/kubejs/config/liandong_access.json",
+      "?? pack/kubejs/server_scripts/xh_access.js",
+      "?? pack/kubejs/server_scripts/xh_research.js",
+      "?? tools/scenarios/p15c_press_gate.js",
+      "?? tools/scenarios/xh11.js",
+      "?? tools/scenarios/xh11_review.js",
+      "?? tools/scenarios/xh13.js",
+      "?? tools/scenarios/xh13_review.js",
+      "?? tools/scenarios/xh7_research.js",
+      "?? tools/scenarios/xh7_research_review.js",
+      "?? tools/scenarios/xh8_recovery.js",
+      "?? tools/scenarios/xh8_recovery_review.js"
     ],
     "recent": [
+      "1b549fb 2026-11-13T22:19:49+08:00 XH8/P15c/P15d/XH13：补修旅行与晋升前收入边界并保存挂钩补证",
+      "c2c3c85 2026-11-13T19:19:10+08:00 XH5/XH8/XH10/P15b：保存首段服务、家园安全与并行补证",
       "f82e212 2026-11-13T16:27:41+08:00 XH4/XH5/P15b：保存成长候选、双魔法及顾问复审材料",
       "06ff0f5 2026-11-13T13:52:23+08:00 XH4/P15b/P16/R1：落地首批成长并保存分项复核证据",
       "10c0035 2026-11-13T12:41:34+08:00 P18/P16：保存推送认证修复记录并同步项目管理快照",
@@ -80,14 +81,12 @@
       "f107bd5 2026-11-12T15:44:06+08:00 P15 并入《薪火》总设计为最上层目标（改造/22、22a、22b）＋开 M0 可行性审计卡；ChatGPT 列为顾问",
       "67eecde 2026-11-12T00:42:54+08:00 K30 发布 1.0.22 上线：高阶委托与每周悬赏（X5/X5b）＋F43/F45/F40/F42/O10/Y21 等修复批",
       "ff0ef47 2026-11-12T00:37:36+08:00 规划 21 锻造体系＋开 G13/G14a/G14b/G14c（用户 11-12 定：最大限度联动、每件都用上、有难度、不出漏洞）",
-      "126e525 2026-11-12T00:26:10+08:00 K30 五卡复核收口：F40/F42/Y21/O10/F43 ✅（Codex 独立★复核，Claude 最终把关）",
-      "39cbe81 2026-11-11T23:58:10+08:00 K30 合并复核：19 张 ☑→✅；F43 与 Y19 出生保护冲突返修",
-      "a0fe12a 2026-11-11T23:27:38+08:00 F43 ✅、F45 ✅ 最终把关；O10 ☑ 回归过；F40/F44 ☑ 入库；开 K30 发布 1.0.22"
+      "126e525 2026-11-12T00:26:10+08:00 K30 五卡复核收口：F40/F42/Y21/O10/F43 ✅（Codex 独立★复核，Claude 最终把关）"
     ]
   },
   "versions": {
     "local_label": "1.0.22",
-    "production_record": "- 环境：F46见tools/reports/f46/，XH3静级；测试机使用前重查。线上1.0.22历史73d62889，当前未查询。",
+    "production_record": "未找到线上历史记录",
     "production_verified_now": false,
     "note": "本轮未连正式服。版本号相同不代表源内容相同；新十阶本地源与1.0.22旧包不同。"
   },
@@ -115,8 +114,8 @@
       "children": 7,
       "full_verified": 0,
       "states": {
-        "开发中": 13,
-        "未开发": 11
+        "开发中": 18,
+        "未开发": 6
       },
       "requirement_ids": [
         "GRO-001",
@@ -153,8 +152,8 @@
       "children": 6,
       "full_verified": 0,
       "states": {
-        "开发中": 7,
-        "未开发": 24
+        "开发中": 9,
+        "未开发": 22
       },
       "requirement_ids": [
         "TIER-005",
@@ -198,8 +197,8 @@
       "children": 6,
       "full_verified": 0,
       "states": {
-        "未开发": 14,
-        "开发中": 2
+        "未开发": 13,
+        "开发中": 3
       },
       "requirement_ids": [
         "WORLD-010",
@@ -359,7 +358,8 @@
       },
       "partial_evidence": [
         "XH4",
-        "XH5"
+        "XH5",
+        "XH13"
       ],
       "implementation": [
         "pack/kubejs/assets/liandong/lang/zh_cn.json",
@@ -380,6 +380,7 @@
         "tools/scenarios/g4.js",
         "tools/scenarios/g7a.js",
         "tools/scenarios/xh13.js",
+        "tools/scenarios/xh13_review.js",
         "tools/scenarios/xh4.js",
         "tools/scenarios/xh4_balance.js",
         "tools/scenarios/xh4_balance_review.js",
@@ -394,6 +395,14 @@
         "tools/scripts/xh4_budget.py"
       ],
       "reports": [
+        "tools/reports/p19/测试快照.json",
+        "tools/reports/xh13/本批集成独立复核.json",
+        "tools/reports/xh13/首段实施结论.json",
+        "tools/reports/xh13/首段实施认领.json",
+        "tools/reports/xh13/首段独立复核.json",
+        "tools/reports/xh13/首段补证结论.json",
+        "tools/reports/xh13/首段补证认领.json",
+        "tools/reports/xh13/首段预查.json",
         "tools/reports/xh4/低成本核查.json",
         "tools/reports/xh4/前置核实.json",
         "tools/reports/xh4/独立复核.json",
@@ -434,7 +443,8 @@
         "line": 4
       },
       "partial_evidence": [
-        "XH4"
+        "XH4",
+        "XH13"
       ],
       "implementation": [
         "pack/kubejs/config/liandong_collections.json",
@@ -447,6 +457,7 @@
         "tools/scenarios/g4.js",
         "tools/scenarios/g7a.js",
         "tools/scenarios/xh13.js",
+        "tools/scenarios/xh13_review.js",
         "tools/scenarios/xh4.js",
         "tools/scenarios/xh4_balance.js",
         "tools/scenarios/xh4_balance_review.js",
@@ -457,6 +468,14 @@
         "tools/scripts/xh4_budget.py"
       ],
       "reports": [
+        "tools/reports/p19/测试快照.json",
+        "tools/reports/xh13/本批集成独立复核.json",
+        "tools/reports/xh13/首段实施结论.json",
+        "tools/reports/xh13/首段实施认领.json",
+        "tools/reports/xh13/首段独立复核.json",
+        "tools/reports/xh13/首段补证结论.json",
+        "tools/reports/xh13/首段补证认领.json",
+        "tools/reports/xh13/首段预查.json",
         "tools/reports/xh4/低成本核查.json",
         "tools/reports/xh4/前置核实.json",
         "tools/reports/xh4/独立复核.json",
@@ -601,7 +620,7 @@
       "title": "收藏按材料分层并提供解锁和奖励",
       "acceptance": "采集计数正确；市场购买不冒充亲手采集",
       "source_status": "待验证",
-      "status": "未开发",
+      "status": "开发中",
       "full_verified": false,
       "milestone": "M1",
       "assignment": "M1 XH13；M4 11类收藏扩展",
@@ -615,17 +634,30 @@
         "path": "docs/改造/22-需求矩阵.csv",
         "line": 7
       },
-      "partial_evidence": [],
+      "partial_evidence": [
+        "XH13"
+      ],
       "implementation": [
         "pack/kubejs/config/liandong_collections.json",
         "pack/kubejs/server_scripts/10_recipes.js",
+        "pack/kubejs/server_scripts/22_guild_ui.js",
         "pack/kubejs/server_scripts/26_collections.js",
         "tools/scenarios/xh13.js",
+        "tools/scenarios/xh13_review.js",
         "tools/scripts/datacheck.py",
         "tools/scripts/progression_anchors.json",
         "tools/scripts/remote.sh"
       ],
-      "reports": [],
+      "reports": [
+        "tools/reports/p19/测试快照.json",
+        "tools/reports/xh13/本批集成独立复核.json",
+        "tools/reports/xh13/首段实施结论.json",
+        "tools/reports/xh13/首段实施认领.json",
+        "tools/reports/xh13/首段独立复核.json",
+        "tools/reports/xh13/首段补证结论.json",
+        "tools/reports/xh13/首段补证认领.json",
+        "tools/reports/xh13/首段预查.json"
+      ],
       "version": "本地新设计；未认定已上线",
       "children": []
     },
@@ -842,7 +874,8 @@
         "line": 13
       },
       "partial_evidence": [
-        "XH1"
+        "XH1",
+        "XH7"
       ],
       "implementation": [
         "pack/kubejs/config/liandong_level.json",
@@ -852,7 +885,9 @@
         "tools/scenarios/g4.js",
         "tools/scenarios/g7a.js",
         "tools/scenarios/t14.js",
+        "tools/scenarios/xh13.js",
         "tools/scenarios/xh7.js",
+        "tools/scenarios/xh7_research.js",
         "tools/scripts/datacheck.py",
         "tools/scripts/num_combat.py",
         "tools/scripts/num_energy.py",
@@ -867,7 +902,11 @@
         "tools/reports/scenario/g4-1112-2243.json",
         "tools/reports/scenario/xh1_migration-1112-2240.json",
         "tools/reports/xh1/十阶表.md",
-        "tools/reports/xh1/独立复核.json"
+        "tools/reports/xh1/独立复核.json",
+        "tools/reports/xh13/本批集成独立复核.json",
+        "tools/reports/xh7/研究实施结论.json",
+        "tools/reports/xh7/研究扩围认领.json",
+        "tools/reports/xh7/研究独立复核.json"
       ],
       "version": "本地新设计；未认定已上线",
       "children": []
@@ -880,7 +919,7 @@
       "title": "晋升需要研究试炼材料及金币",
       "acceptance": "条件正确且失败不误扣款或物品",
       "source_status": "待验证",
-      "status": "未开发",
+      "status": "开发中",
       "full_verified": false,
       "milestone": "M1",
       "assignment": "M1 XH7；M2/M3 后八阶",
@@ -894,18 +933,27 @@
         "path": "docs/改造/22-需求矩阵.csv",
         "line": 14
       },
-      "partial_evidence": [],
+      "partial_evidence": [
+        "XH7"
+      ],
       "implementation": [
         "pack/kubejs/config/liandong_level.json",
         "pack/kubejs/server_scripts/22_guild_ui.js",
         "pack/kubejs/server_scripts/27_level.js",
         "tools/scenarios/g4.js",
         "tools/scenarios/g7a.js",
+        "tools/scenarios/xh13.js",
         "tools/scenarios/xh7.js",
+        "tools/scenarios/xh7_research.js",
         "tools/scripts/datacheck.py",
         "tools/scripts/remote.sh"
       ],
-      "reports": [],
+      "reports": [
+        "tools/reports/xh13/本批集成独立复核.json",
+        "tools/reports/xh7/研究实施结论.json",
+        "tools/reports/xh7/研究扩围认领.json",
+        "tools/reports/xh7/研究独立复核.json"
+      ],
       "version": "本地新设计；未认定已上线",
       "children": []
     },
@@ -917,7 +965,7 @@
       "title": "科技装备法术强化石门及猎场统一阶位",
       "acceptance": "低阶使用高阶内容被拒绝；合法使用不受阻",
       "source_status": "待验证",
-      "status": "未开发",
+      "status": "开发中",
       "full_verified": false,
       "milestone": "M1",
       "assignment": "M1 XH11；M2/M3 全受控对象",
@@ -940,11 +988,15 @@
         "pack/kubejs/server_scripts/28_arcane.js",
         "pack/kubejs/server_scripts/xh_access.js",
         "tools/scenarios/xh11.js",
+        "tools/scenarios/xh11_review.js",
         "tools/scripts/datacheck.py",
         "tools/scripts/remote.sh"
       ],
       "reports": [
-        "tools/reports/p15/结论b.md"
+        "tools/reports/p15/p15b-复核追加.json",
+        "tools/reports/p15/结论b.md",
+        "tools/reports/xh11/使用端分项结论.json",
+        "tools/reports/xh11/分项独立复核.json"
       ],
       "version": "本地新设计；未认定已上线",
       "children": [
@@ -991,14 +1043,18 @@
         "pack/kubejs/server_scripts/xh_access.js",
         "tools/scenarios/_lib.js",
         "tools/scenarios/xh11.js",
+        "tools/scenarios/xh11_review.js",
         "tools/scripts/datacheck.py",
         "tools/scripts/remote.sh"
       ],
       "reports": [
         "tools/reports/p15/p15b-复核追加.json",
         "tools/reports/p15/p15b-独立复核.json",
+        "tools/reports/p15/p15c-复核.json",
         "tools/reports/p15/探测失败.json",
-        "tools/reports/p15/结论b.md"
+        "tools/reports/p15/结论b.md",
+        "tools/reports/xh11/使用端分项结论.json",
+        "tools/reports/xh11/分项独立复核.json"
       ],
       "version": "本地新设计；未认定已上线",
       "children": []
@@ -1089,7 +1145,7 @@
       "title": "晋升存在非单一职业研究路线",
       "acceptance": "玩家偏科技或魔法仍能完成晋升替代路径",
       "source_status": "待验证",
-      "status": "未开发",
+      "status": "开发中",
       "full_verified": false,
       "milestone": "M2",
       "assignment": "M1 XH7；M2/M3 多路晋升扩展",
@@ -1103,18 +1159,27 @@
         "path": "docs/改造/22-需求矩阵.csv",
         "line": 20
       },
-      "partial_evidence": [],
+      "partial_evidence": [
+        "XH7"
+      ],
       "implementation": [
         "pack/kubejs/config/liandong_level.json",
         "pack/kubejs/server_scripts/22_guild_ui.js",
         "pack/kubejs/server_scripts/27_level.js",
         "tools/scenarios/g4.js",
         "tools/scenarios/g7a.js",
+        "tools/scenarios/xh13.js",
         "tools/scenarios/xh7.js",
+        "tools/scenarios/xh7_research.js",
         "tools/scripts/datacheck.py",
         "tools/scripts/remote.sh"
       ],
-      "reports": [],
+      "reports": [
+        "tools/reports/xh13/本批集成独立复核.json",
+        "tools/reports/xh7/研究实施结论.json",
+        "tools/reports/xh7/研究扩围认领.json",
+        "tools/reports/xh7/研究独立复核.json"
+      ],
       "version": "本地新设计；未认定已上线",
       "children": []
     },
@@ -1630,6 +1695,7 @@
       "reports": [
         "tools/reports/p15/p15b-复核追加.json",
         "tools/reports/p15/p15b-独立复核.json",
+        "tools/reports/p15/p15c-复核.json",
         "tools/reports/p15/探测失败.json",
         "tools/reports/p15/结论b.md"
       ],
@@ -1874,7 +1940,8 @@
         "line": 44
       },
       "partial_evidence": [
-        "XH5"
+        "XH5",
+        "XH13"
       ],
       "implementation": [
         "pack/kubejs/assets/liandong/lang/zh_cn.json",
@@ -1893,6 +1960,7 @@
         "pack/kubejs/server_scripts/28_arcane.js",
         "tools/scenarios/g4.js",
         "tools/scenarios/xh13.js",
+        "tools/scenarios/xh13_review.js",
         "tools/scenarios/xh5.js",
         "tools/scenarios/xh5_persist.js",
         "tools/scenarios/xh5_refresh_review.js",
@@ -1903,6 +1971,14 @@
         "tools/scripts/xh4_budget.py"
       ],
       "reports": [
+        "tools/reports/p19/测试快照.json",
+        "tools/reports/xh13/本批集成独立复核.json",
+        "tools/reports/xh13/首段实施结论.json",
+        "tools/reports/xh13/首段实施认领.json",
+        "tools/reports/xh13/首段独立复核.json",
+        "tools/reports/xh13/首段补证结论.json",
+        "tools/reports/xh13/首段补证认领.json",
+        "tools/reports/xh13/首段预查.json",
         "tools/reports/xh5/技能刷新复核.json",
         "tools/reports/xh5/接续认领.json",
         "tools/reports/xh5/断点.json",
@@ -2261,6 +2337,8 @@
         "pack/kubejs/server_scripts/22_guild_ui.js",
         "pack/kubejs/server_scripts/xh_services.js",
         "tools/scenarios/xh8.js",
+        "tools/scenarios/xh8_boundary.js",
+        "tools/scenarios/xh8_boundary_review.js",
         "tools/scenarios/xh8_persist.js",
         "tools/scenarios/xh8_review.js",
         "tools/scripts/datacheck.py",
@@ -2269,9 +2347,11 @@
       ],
       "reports": [
         "tools/reports/xh8/交接.json",
+        "tools/reports/xh8/异常恢复独立复核.json",
+        "tools/reports/xh8/异常恢复结论.json",
         "tools/reports/xh8/独立复核.json",
-        "tools/reports/xh8/结论.json",
         "tools/reports/xh8/认领.json",
+        "tools/reports/xh8/边界结论.json",
         "tools/reports/xh8/首段收支.md"
       ],
       "version": "本地新设计；未认定已上线",
@@ -2309,6 +2389,8 @@
         "pack/kubejs/server_scripts/22_guild_ui.js",
         "pack/kubejs/server_scripts/xh_services.js",
         "tools/scenarios/xh8.js",
+        "tools/scenarios/xh8_boundary.js",
+        "tools/scenarios/xh8_boundary_review.js",
         "tools/scenarios/xh8_persist.js",
         "tools/scenarios/xh8_review.js",
         "tools/scripts/datacheck.py",
@@ -2317,9 +2399,11 @@
       ],
       "reports": [
         "tools/reports/xh8/交接.json",
+        "tools/reports/xh8/异常恢复独立复核.json",
+        "tools/reports/xh8/异常恢复结论.json",
         "tools/reports/xh8/独立复核.json",
-        "tools/reports/xh8/结论.json",
         "tools/reports/xh8/认领.json",
+        "tools/reports/xh8/边界结论.json",
         "tools/reports/xh8/首段收支.md"
       ],
       "version": "本地新设计；未认定已上线",
@@ -2357,6 +2441,8 @@
         "pack/kubejs/server_scripts/22_guild_ui.js",
         "pack/kubejs/server_scripts/xh_services.js",
         "tools/scenarios/xh8.js",
+        "tools/scenarios/xh8_boundary.js",
+        "tools/scenarios/xh8_boundary_review.js",
         "tools/scenarios/xh8_persist.js",
         "tools/scenarios/xh8_review.js",
         "tools/scripts/datacheck.py",
@@ -2365,9 +2451,11 @@
       ],
       "reports": [
         "tools/reports/xh8/交接.json",
+        "tools/reports/xh8/异常恢复独立复核.json",
+        "tools/reports/xh8/异常恢复结论.json",
         "tools/reports/xh8/独立复核.json",
-        "tools/reports/xh8/结论.json",
         "tools/reports/xh8/认领.json",
+        "tools/reports/xh8/边界结论.json",
         "tools/reports/xh8/首段收支.md"
       ],
       "version": "本地新设计；未认定已上线",
@@ -2405,6 +2493,8 @@
         "pack/kubejs/server_scripts/22_guild_ui.js",
         "pack/kubejs/server_scripts/xh_services.js",
         "tools/scenarios/xh8.js",
+        "tools/scenarios/xh8_boundary.js",
+        "tools/scenarios/xh8_boundary_review.js",
         "tools/scenarios/xh8_persist.js",
         "tools/scenarios/xh8_review.js",
         "tools/scripts/datacheck.py",
@@ -2413,9 +2503,11 @@
       ],
       "reports": [
         "tools/reports/xh8/交接.json",
+        "tools/reports/xh8/异常恢复独立复核.json",
+        "tools/reports/xh8/异常恢复结论.json",
         "tools/reports/xh8/独立复核.json",
-        "tools/reports/xh8/结论.json",
         "tools/reports/xh8/认领.json",
+        "tools/reports/xh8/边界结论.json",
         "tools/reports/xh8/首段收支.md"
       ],
       "version": "本地新设计；未认定已上线",
@@ -2453,6 +2545,8 @@
         "pack/kubejs/server_scripts/22_guild_ui.js",
         "pack/kubejs/server_scripts/xh_services.js",
         "tools/scenarios/xh8.js",
+        "tools/scenarios/xh8_boundary.js",
+        "tools/scenarios/xh8_boundary_review.js",
         "tools/scenarios/xh8_persist.js",
         "tools/scenarios/xh8_review.js",
         "tools/scripts/datacheck.py",
@@ -2461,9 +2555,11 @@
       ],
       "reports": [
         "tools/reports/xh8/交接.json",
+        "tools/reports/xh8/异常恢复独立复核.json",
+        "tools/reports/xh8/异常恢复结论.json",
         "tools/reports/xh8/独立复核.json",
-        "tools/reports/xh8/结论.json",
         "tools/reports/xh8/认领.json",
+        "tools/reports/xh8/边界结论.json",
         "tools/reports/xh8/首段收支.md"
       ],
       "version": "本地新设计；未认定已上线",
@@ -2493,6 +2589,7 @@
         "line": 61
       },
       "partial_evidence": [
+        "XH7",
         "XH8"
       ],
       "implementation": [
@@ -2505,8 +2602,12 @@
         "pack/kubejs/server_scripts/xh_services.js",
         "tools/scenarios/g4.js",
         "tools/scenarios/g7a.js",
+        "tools/scenarios/xh13.js",
         "tools/scenarios/xh7.js",
+        "tools/scenarios/xh7_research.js",
         "tools/scenarios/xh8.js",
+        "tools/scenarios/xh8_boundary.js",
+        "tools/scenarios/xh8_boundary_review.js",
         "tools/scenarios/xh8_persist.js",
         "tools/scenarios/xh8_review.js",
         "tools/scripts/datacheck.py",
@@ -2514,10 +2615,16 @@
         "tools/scripts/remote.sh"
       ],
       "reports": [
+        "tools/reports/xh13/本批集成独立复核.json",
+        "tools/reports/xh7/研究实施结论.json",
+        "tools/reports/xh7/研究扩围认领.json",
+        "tools/reports/xh7/研究独立复核.json",
         "tools/reports/xh8/交接.json",
+        "tools/reports/xh8/异常恢复独立复核.json",
+        "tools/reports/xh8/异常恢复结论.json",
         "tools/reports/xh8/独立复核.json",
-        "tools/reports/xh8/结论.json",
         "tools/reports/xh8/认领.json",
+        "tools/reports/xh8/边界结论.json",
         "tools/reports/xh8/首段收支.md"
       ],
       "version": "本地新设计；未认定已上线",
@@ -2825,6 +2932,7 @@
         "tools/reports/costaudit/full.json",
         "tools/reports/p15/p15b-复核追加.json",
         "tools/reports/p15/p15b-独立复核.json",
+        "tools/reports/p15/p15c-复核.json",
         "tools/reports/p15/探测失败.json",
         "tools/reports/p15/材料复算.md",
         "tools/reports/p15/结论.md",
@@ -3089,14 +3197,18 @@
         "pack/kubejs/server_scripts/xh_access.js",
         "tools/scenarios/_lib.js",
         "tools/scenarios/xh11.js",
+        "tools/scenarios/xh11_review.js",
         "tools/scripts/datacheck.py",
         "tools/scripts/remote.sh"
       ],
       "reports": [
         "tools/reports/p15/p15b-复核追加.json",
         "tools/reports/p15/p15b-独立复核.json",
+        "tools/reports/p15/p15c-复核.json",
         "tools/reports/p15/探测失败.json",
-        "tools/reports/p15/结论b.md"
+        "tools/reports/p15/结论b.md",
+        "tools/reports/xh11/使用端分项结论.json",
+        "tools/reports/xh11/分项独立复核.json"
       ],
       "version": "本地新设计；未认定已上线",
       "children": []
@@ -3109,7 +3221,7 @@
       "title": "制作放置与交互",
       "acceptance": "关键成品制作、放置、GUI、仪式、强化镶嵌按当前权限拒绝或放行，物品不丢",
       "source_status": "待验证",
-      "status": "未开发",
+      "status": "开发中",
       "full_verified": false,
       "milestone": "M1",
       "assignment": "XH11首段；M2/M3扩展",
@@ -3132,11 +3244,15 @@
         "pack/kubejs/server_scripts/28_arcane.js",
         "pack/kubejs/server_scripts/xh_access.js",
         "tools/scenarios/xh11.js",
+        "tools/scenarios/xh11_review.js",
         "tools/scripts/datacheck.py",
         "tools/scripts/remote.sh"
       ],
       "reports": [
-        "tools/reports/p15/结论b.md"
+        "tools/reports/p15/p15b-复核追加.json",
+        "tools/reports/p15/结论b.md",
+        "tools/reports/xh11/使用端分项结论.json",
+        "tools/reports/xh11/分项独立复核.json"
       ],
       "version": "本地新设计；未认定已上线",
       "children": []
@@ -3175,14 +3291,18 @@
         "pack/kubejs/server_scripts/xh_access.js",
         "tools/scenarios/_lib.js",
         "tools/scenarios/xh11.js",
+        "tools/scenarios/xh11_review.js",
         "tools/scripts/datacheck.py",
         "tools/scripts/remote.sh"
       ],
       "reports": [
         "tools/reports/p15/p15b-复核追加.json",
         "tools/reports/p15/p15b-独立复核.json",
+        "tools/reports/p15/p15c-复核.json",
         "tools/reports/p15/探测失败.json",
-        "tools/reports/p15/结论b.md"
+        "tools/reports/p15/结论b.md",
+        "tools/reports/xh11/使用端分项结论.json",
+        "tools/reports/xh11/分项独立复核.json"
       ],
       "version": "本地新设计；未认定已上线",
       "children": []
@@ -3221,14 +3341,18 @@
         "pack/kubejs/server_scripts/xh_access.js",
         "tools/scenarios/_lib.js",
         "tools/scenarios/xh11.js",
+        "tools/scenarios/xh11_review.js",
         "tools/scripts/datacheck.py",
         "tools/scripts/remote.sh"
       ],
       "reports": [
         "tools/reports/p15/p15b-复核追加.json",
         "tools/reports/p15/p15b-独立复核.json",
+        "tools/reports/p15/p15c-复核.json",
         "tools/reports/p15/探测失败.json",
-        "tools/reports/p15/结论b.md"
+        "tools/reports/p15/结论b.md",
+        "tools/reports/xh11/使用端分项结论.json",
+        "tools/reports/xh11/分项独立复核.json"
       ],
       "version": "本地新设计；未认定已上线",
       "children": []
@@ -3241,7 +3365,7 @@
       "title": "降阶封印与恢复",
       "acceptance": "全体失权暂停受控效果和机器，恢复只结算一次，库存能量保留",
       "source_status": "待验证",
-      "status": "未开发",
+      "status": "开发中",
       "full_verified": false,
       "milestone": "M2",
       "assignment": "XH11预设状态；M2真实维护降阶恢复",
@@ -3264,11 +3388,15 @@
         "pack/kubejs/server_scripts/28_arcane.js",
         "pack/kubejs/server_scripts/xh_access.js",
         "tools/scenarios/xh11.js",
+        "tools/scenarios/xh11_review.js",
         "tools/scripts/datacheck.py",
         "tools/scripts/remote.sh"
       ],
       "reports": [
-        "tools/reports/p15/结论b.md"
+        "tools/reports/p15/p15b-复核追加.json",
+        "tools/reports/p15/结论b.md",
+        "tools/reports/xh11/使用端分项结论.json",
+        "tools/reports/xh11/分项独立复核.json"
       ],
       "version": "本地新设计；未认定已上线",
       "children": []
@@ -3281,7 +3409,7 @@
       "title": "门和区域访问",
       "acceptance": "普通精英首领门及猎场、维度服务端统一核权限，低阶不能启动或越界",
       "source_status": "待验证",
-      "status": "未开发",
+      "status": "开发中",
       "full_verified": false,
       "milestone": "M3",
       "assignment": "XH6/XH11首段；M2/M3全阶",
@@ -3309,12 +3437,16 @@
         "pack/kubejs/server_scripts/xh_access.js",
         "pack/kubejs/server_scripts/xh_hunting.js",
         "tools/scenarios/xh11.js",
+        "tools/scenarios/xh11_review.js",
         "tools/scenarios/xh6.js",
         "tools/scripts/datacheck.py",
         "tools/scripts/remote.sh"
       ],
       "reports": [
-        "tools/reports/p15/结论b.md"
+        "tools/reports/p15/p15b-复核追加.json",
+        "tools/reports/p15/结论b.md",
+        "tools/reports/xh11/使用端分项结论.json",
+        "tools/reports/xh11/分项独立复核.json"
       ],
       "version": "本地新设计；未认定已上线",
       "children": []
@@ -3327,7 +3459,7 @@
       "title": "物料流通与个人证明",
       "acceptance": "普通物料可储存交易自动加工，高阶产物使用受限，代购物不补个人证明",
       "source_status": "待验证",
-      "status": "未开发",
+      "status": "开发中",
       "full_verified": false,
       "milestone": "M1",
       "assignment": "XH11/XH7；M2/M3扩展",
@@ -3343,7 +3475,8 @@
         "line": 84
       },
       "partial_evidence": [
-        "XH11"
+        "XH11",
+        "XH7"
       ],
       "implementation": [
         "pack/kubejs/config/liandong_access.json",
@@ -3356,12 +3489,22 @@
         "tools/scenarios/g4.js",
         "tools/scenarios/g7a.js",
         "tools/scenarios/xh11.js",
+        "tools/scenarios/xh11_review.js",
+        "tools/scenarios/xh13.js",
         "tools/scenarios/xh7.js",
+        "tools/scenarios/xh7_research.js",
         "tools/scripts/datacheck.py",
         "tools/scripts/remote.sh"
       ],
       "reports": [
-        "tools/reports/p15/结论b.md"
+        "tools/reports/p15/p15b-复核追加.json",
+        "tools/reports/p15/结论b.md",
+        "tools/reports/xh11/使用端分项结论.json",
+        "tools/reports/xh11/分项独立复核.json",
+        "tools/reports/xh13/本批集成独立复核.json",
+        "tools/reports/xh7/研究实施结论.json",
+        "tools/reports/xh7/研究扩围认领.json",
+        "tools/reports/xh7/研究独立复核.json"
       ],
       "version": "本地新设计；未认定已上线",
       "children": []
@@ -4010,7 +4153,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -4064,7 +4207,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -4101,7 +4244,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -4148,7 +4291,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -4216,7 +4359,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -4284,7 +4427,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -4334,7 +4477,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -4365,7 +4508,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -4432,13 +4575,13 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -4505,7 +4648,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -4555,7 +4698,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -4612,7 +4755,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -4673,7 +4816,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -4711,7 +4854,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -4758,7 +4901,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -4793,7 +4936,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -4858,7 +5001,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -4901,7 +5044,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -5456,7 +5599,7 @@
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
+          "sha256": "402f11b50e50f89faa2ca7d86273e134288625a8ee905b647cce4d42b6c38ab7",
           "line": null
         },
         {
@@ -5656,7 +5799,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
@@ -6321,7 +6464,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
@@ -6627,7 +6770,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -6680,7 +6823,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -6775,7 +6918,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -6828,7 +6971,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -6898,7 +7041,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -6984,7 +7127,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -7123,7 +7266,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -7197,7 +7340,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -7261,7 +7404,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -7288,7 +7431,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
+          "sha256": "02426dd7fd5bd49594d384d457ff349d770508aa7ad91826448e8ac684e7cc47",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -7329,13 +7472,13 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -7582,7 +7725,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -7632,7 +7775,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -7703,7 +7846,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -7724,7 +7867,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
+          "sha256": "02426dd7fd5bd49594d384d457ff349d770508aa7ad91826448e8ac684e7cc47",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -7777,7 +7920,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -7865,7 +8008,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
+          "sha256": "02426dd7fd5bd49594d384d457ff349d770508aa7ad91826448e8ac684e7cc47",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -7991,7 +8134,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -8181,7 +8324,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -8236,7 +8379,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
@@ -8248,7 +8391,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -8362,7 +8505,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -8436,7 +8579,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -8501,7 +8644,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -8595,7 +8738,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -8632,7 +8775,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
+          "sha256": "02426dd7fd5bd49594d384d457ff349d770508aa7ad91826448e8ac684e7cc47",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -8707,7 +8850,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -8774,7 +8917,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
+          "sha256": "02426dd7fd5bd49594d384d457ff349d770508aa7ad91826448e8ac684e7cc47",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -8815,7 +8958,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
@@ -8889,7 +9032,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -9049,7 +9192,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -9131,7 +9274,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -9224,7 +9367,7 @@
         {
           "path": "tools/scripts/combat_ledger.json",
           "exists": true,
-          "sha256": "50aff6e9b34f244885e36ccf4ac4d563e611fb50a6da5f353f01d20aff3eeddc",
+          "sha256": "4559e6e5a87d50ac6ea1a61e65b90ee9ab6c88b1cec08687689ba36d7e6ea627",
           "line": null
         },
         {
@@ -9236,7 +9379,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -9372,7 +9515,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -9422,7 +9565,7 @@
         {
           "path": "tools/scripts/permissions_ledger.json",
           "exists": true,
-          "sha256": "a6ffe3a5b5a9f3ad8e0b6ac54dfdfb93c7584a97d451836b2394c8c5579d3a64",
+          "sha256": "05c3c2d91fbd285826898699aab24808e26bfc21053dea22af7ea92a0841c5bf",
           "line": null
         },
         {
@@ -9440,7 +9583,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -9500,7 +9643,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
+          "sha256": "02426dd7fd5bd49594d384d457ff349d770508aa7ad91826448e8ac684e7cc47",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -9584,7 +9727,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -9973,13 +10116,13 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
           "path": "pack/kubejs/server_scripts/26_collections.js",
           "exists": true,
-          "sha256": "f2fe24c0f8b3de6d98313c602b79e2519237f0fd51e9d9b297764baa5e829a77",
+          "sha256": "8ec31aab6fa312782b7d4f39875b8031e8a23073adb9005947495f3aad2c17a4",
           "line": null
         },
         {
@@ -10003,7 +10146,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -10056,19 +10199,19 @@
         {
           "path": "pack/kubejs/config/liandong_collections.json",
           "exists": true,
-          "sha256": "65ac8a27623c05fa241215b7f95312d0074a3b30f20fab66ad2109cf7f55c010",
+          "sha256": "2485f6a583cdcf6bd2a9ad54a29f001881adce575011eaa39f902eee840c0d0c",
           "line": null
         },
         {
           "path": "pack/kubejs/server_scripts/26_collections.js",
           "exists": true,
-          "sha256": "f2fe24c0f8b3de6d98313c602b79e2519237f0fd51e9d9b297764baa5e829a77",
+          "sha256": "8ec31aab6fa312782b7d4f39875b8031e8a23073adb9005947495f3aad2c17a4",
           "line": null
         },
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
@@ -10086,7 +10229,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -10200,7 +10343,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -10580,7 +10723,7 @@
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
+          "sha256": "402f11b50e50f89faa2ca7d86273e134288625a8ee905b647cce4d42b6c38ab7",
           "line": null
         },
         {
@@ -10652,7 +10795,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
@@ -10718,7 +10861,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -10798,7 +10941,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -10871,7 +11014,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -10908,7 +11051,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -10999,7 +11142,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -11048,7 +11191,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -11149,7 +11292,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -11217,7 +11360,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -11273,7 +11416,7 @@
         {
           "path": "pack/kubejs/config/liandong_collections.json",
           "exists": true,
-          "sha256": "65ac8a27623c05fa241215b7f95312d0074a3b30f20fab66ad2109cf7f55c010",
+          "sha256": "2485f6a583cdcf6bd2a9ad54a29f001881adce575011eaa39f902eee840c0d0c",
           "line": null
         },
         {
@@ -11297,7 +11440,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -11547,7 +11690,7 @@
         {
           "path": "pack/kubejs/config/liandong_collections.json",
           "exists": true,
-          "sha256": "65ac8a27623c05fa241215b7f95312d0074a3b30f20fab66ad2109cf7f55c010",
+          "sha256": "2485f6a583cdcf6bd2a9ad54a29f001881adce575011eaa39f902eee840c0d0c",
           "line": null
         },
         {
@@ -11652,7 +11795,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -11812,7 +11955,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -11973,7 +12116,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
@@ -12009,7 +12152,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -12084,7 +12227,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -12153,7 +12296,7 @@
             {
               "path": "tools/scripts/datacheck.py",
               "expected": "59a17a2191a17208384770c6b816fa63428e90fac0fbcc0c744a970b883ec617",
-              "actual": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+              "actual": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
               "matches": false
             },
             {
@@ -12909,7 +13052,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "expected": "59a17a2191a17208384770c6b816fa63428e90fac0fbcc0c744a970b883ec617",
-          "actual": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "actual": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "matches": false
         },
         {
@@ -13638,7 +13781,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -13699,7 +13842,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -13811,7 +13954,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -13861,7 +14004,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -14110,7 +14253,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
@@ -14146,7 +14289,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -14196,7 +14339,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -14266,7 +14409,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -14429,13 +14572,13 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -14479,7 +14622,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
+          "sha256": "02426dd7fd5bd49594d384d457ff349d770508aa7ad91826448e8ac684e7cc47",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -14633,7 +14776,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -14722,7 +14865,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -14748,7 +14891,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
+          "sha256": "02426dd7fd5bd49594d384d457ff349d770508aa7ad91826448e8ac684e7cc47",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -14842,7 +14985,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -14850,7 +14993,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
+          "sha256": "02426dd7fd5bd49594d384d457ff349d770508aa7ad91826448e8ac684e7cc47",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -14897,7 +15040,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -14917,7 +15060,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
+          "sha256": "02426dd7fd5bd49594d384d457ff349d770508aa7ad91826448e8ac684e7cc47",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -15028,7 +15171,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -15067,7 +15210,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
+          "sha256": "02426dd7fd5bd49594d384d457ff349d770508aa7ad91826448e8ac684e7cc47",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -15108,13 +15251,13 @@
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
+          "sha256": "402f11b50e50f89faa2ca7d86273e134288625a8ee905b647cce4d42b6c38ab7",
           "line": null
         },
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
@@ -15144,7 +15287,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -15300,7 +15443,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -15760,7 +15903,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
+          "sha256": "02426dd7fd5bd49594d384d457ff349d770508aa7ad91826448e8ac684e7cc47",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -16209,7 +16352,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -16367,7 +16510,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -16526,7 +16669,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -16886,7 +17029,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -17069,7 +17212,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -17202,7 +17345,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -17269,7 +17412,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
+          "sha256": "02426dd7fd5bd49594d384d457ff349d770508aa7ad91826448e8ac684e7cc47",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -17370,7 +17513,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -17433,7 +17576,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -17494,7 +17637,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -17566,7 +17709,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -17614,7 +17757,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -17628,7 +17771,7 @@
         {
           "path": "tools/reports/numbers/economy.json",
           "exists": true,
-          "sha256": "eedd62b97a023cd8f157ce6c3e4b48616761b8c61f95506a4fecd0d81a4e8ff1",
+          "sha256": "81c6c7d20f3a0c2a3540777b311e67d3323c692ba45c7a4d4b57e629adf3e683",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -17700,7 +17843,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -17749,7 +17892,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -17763,7 +17906,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
+          "sha256": "02426dd7fd5bd49594d384d457ff349d770508aa7ad91826448e8ac684e7cc47",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -17964,7 +18107,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
@@ -17982,7 +18125,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -18266,7 +18409,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -18284,7 +18427,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
@@ -18302,7 +18445,7 @@
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
+          "sha256": "402f11b50e50f89faa2ca7d86273e134288625a8ee905b647cce4d42b6c38ab7",
           "line": null
         },
         {
@@ -18516,7 +18659,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -18707,7 +18850,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -18719,7 +18862,7 @@
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
+          "sha256": "402f11b50e50f89faa2ca7d86273e134288625a8ee905b647cce4d42b6c38ab7",
           "line": null
         },
         {
@@ -18915,7 +19058,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -19045,7 +19188,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -19174,7 +19317,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -19379,7 +19522,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -19445,7 +19588,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -19504,7 +19647,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -20435,7 +20578,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
@@ -20535,7 +20678,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -21132,7 +21275,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -21605,12 +21748,12 @@
       "id": "P15b",
       "title": "P15b 薪火拦截与生产实测",
       "path": "docs/任务/P15b-薪火拦截与生产实测.md",
-      "sha256": "2aab02c352d6274bf3380d787917540579793d64da7e7d3c3af3b06220e351a5",
+      "sha256": "6c949f3cd5805bee77fc4300219551750e7880c6549e65682aa541ee41dc938a",
       "declared_status": "待验收",
       "history_archives": [],
-      "effective_sha256": "2aab02c352d6274bf3380d787917540579793d64da7e7d3c3af3b06220e351a5",
-      "declared_text": "🔍 11-13 Create局部已独立复核，神化夹具止线，整卡待补证",
-      "header": "状态：🔍 11-13 Create局部已独立复核，神化夹具止线，整卡待补证 ｜ 档位：独立 ｜ 推荐：主程 ｜ 依赖：P15 ✅静 ｜ 要起测试服：是",
+      "effective_sha256": "6c949f3cd5805bee77fc4300219551750e7880c6549e65682aa541ee41dc938a",
+      "declared_text": "🔍 11-13 P15c/P15d局部已独立复核，持续授权及原生隔离待补证",
+      "header": "状态：🔍 11-13 P15c/P15d局部已独立复核，持续授权及原生隔离待补证 ｜ 档位：独立 ｜ 推荐：主程 ｜ 依赖：P15 ✅静 ｜ 要起测试服：是",
       "evidence_status": "未测",
       "implementation": [
         {
@@ -21676,12 +21819,30 @@
           "checks_verified": false,
           "requirement_coverage": {},
           "time": "2026-11-13T14:42:47.706371"
+        },
+        {
+          "path": "tools/reports/p15/p15c-复核.json",
+          "exists": true,
+          "sha256": "72f1eb9a39f507369fa5efadddead5d4234eea634e5fcdd0a6e865069d07f174",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "未标明",
+          "unverified": [
+            "真实区块卸载和服务端重启",
+            "完整授权生命周期",
+            "其他Create设备及AE2/Mekanism自然链",
+            "端人久"
+          ],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": "2026-11-13T21:56:13.031418+08:00"
         }
       ],
       "hash_checks": [],
       "stale": false,
       "historical_failures": [],
-      "updated_at": "2026-11-13T18:00:15+08:00",
+      "updated_at": "2026-11-13T22:01:06+08:00",
       "has_execution": true,
       "missing_references": [],
       "queue": null,
@@ -21693,6 +21854,374 @@
         "TIER-004-03",
         "TIER-004-04"
       ]
+    },
+    {
+      "id": "P15c",
+      "title": "P15c 生产持续授权挂钩补证",
+      "path": "docs/任务/P15c-生产持续授权挂钩补证.md",
+      "sha256": "e3e4523e06e03d9dfbdc1e68cedcf28388b1f1bef83df0b5dc617dad39aeb255",
+      "declared_status": "待验收",
+      "history_archives": [],
+      "effective_sha256": "e3e4523e06e03d9dfbdc1e68cedcf28388b1f1bef83df0b5dc617dad39aeb255",
+      "declared_text": "🔍 局部已独立复核，持续授权待补证",
+      "header": "状态：🔍 局部已独立复核，持续授权待补证 ｜ 档位：独立 ｜ 推荐：主程 ｜ 依赖：P15b已证Create单链 ｜ 要起测试服：是",
+      "evidence_status": "实测通过（局部历史）",
+      "implementation": [
+        {
+          "path": "tools/scenarios/p15b_create_auth.js",
+          "exists": true,
+          "sha256": "a278e7963fb0bb75b6cbe0c924962281cbf54830cf5e438ecea7d27e8aab1e11",
+          "line": null
+        },
+        {
+          "path": "tools/scenarios/p15b_create_owner.js",
+          "exists": true,
+          "sha256": "799aae2be01f958e7f9d90faa903688527b6e85d1d341e1214dff0946ed53277",
+          "line": null
+        },
+        {
+          "path": "tools/scripts/remote.sh",
+          "exists": true,
+          "sha256": "52d86b74170ed15269e3a4ffeb9ea729562014b538e2cc5aa0668c6cae6c749d",
+          "line": null
+        }
+      ],
+      "reports": [
+        {
+          "path": "tools/reports/p15/p15c-认领.json",
+          "exists": true,
+          "sha256": "5893d6d8e2debab4c3f9361d68b119dbf0a88a8bfb529e36a5f4c608fc1806c0",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "未标明",
+          "unverified": [],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": "2026-11-13T21:46:04.704948+08:00"
+        },
+        {
+          "path": "tools/reports/p15/p15c-结论.json",
+          "exists": true,
+          "sha256": "99aaad82a4a5c62cd5223c3210fee2fbc57aa84089f595d4f5eddc5788a5f509",
+          "outcome": "局部证据待独立复核；持续授权未通过",
+          "evidence_level": "未标明",
+          "unverified": [
+            "真实持久归属账本及放置事件全覆盖",
+            "全体失权产出前暂停、不丢料不重复、合法共有人维持、恢复只结算一次",
+            "真实区块卸载和服务端重启、缓存重建及玩家重登",
+            "其他Create机器、AE2/Mekanism自然链、客户端、多人和长期运行",
+            "异常签名差集和性能"
+          ],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": ""
+        },
+        {
+          "path": "tools/reports/p15/p15c-复核.json",
+          "exists": true,
+          "sha256": "72f1eb9a39f507369fa5efadddead5d4234eea634e5fcdd0a6e865069d07f174",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "未标明",
+          "unverified": [
+            "真实区块卸载和服务端重启",
+            "完整授权生命周期",
+            "其他Create设备及AE2/Mekanism自然链",
+            "端人久"
+          ],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": "2026-11-13T21:56:13.031418+08:00"
+        },
+        {
+          "path": "tools/reports/p15/p15b-神化生产补证.json",
+          "exists": true,
+          "sha256": "e435f41c910ca372928631a5d2035b64714e72b8c18956416ab657fde640bd04",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "未标明",
+          "unverified": [],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": ""
+        },
+        {
+          "path": "tools/reports/p15/结论b.md",
+          "exists": true,
+          "outcome": "原始记录（未自动判定）",
+          "hashes": []
+        },
+        {
+          "path": "tools/reports/scenario/p15b_create_auth-1113-2152.json",
+          "exists": true,
+          "sha256": "b647f5cd11a9bba5c7fb2dbedf9be6c8c8b093cfdae642ee7f56784d53615c76",
+          "outcome": "通过",
+          "evidence_level": "对（场景局部）",
+          "unverified": [],
+          "hashes": [],
+          "scenario": {
+            "outcome": "通过",
+            "assertions": 9,
+            "failures": 0
+          },
+          "checks_verified": true,
+          "requirement_coverage": {},
+          "time": "1113-2152"
+        },
+        {
+          "path": "tools/reports/scenario/p15b_create_auth-1113-2149.json",
+          "exists": true,
+          "sha256": "70e02bcd59a89b658118988c9ad875bc9aa7a9df14e5ea9d314c41bce6843183",
+          "outcome": "失败",
+          "evidence_level": "对（场景局部）",
+          "unverified": [],
+          "hashes": [],
+          "scenario": {
+            "outcome": "失败",
+            "assertions": 5,
+            "failures": 2
+          },
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": "1113-2149"
+        },
+        {
+          "path": "tools/reports/p15/P15c-技术定案.json",
+          "exists": true,
+          "sha256": "fea2cd4f8720eb167137ec7761e24ef53e3c542fc82b17e626f1f1ebe9a55b53",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "未标明",
+          "unverified": [],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": ""
+        },
+        {
+          "path": "tools/reports/p19/认领.json",
+          "exists": true,
+          "sha256": "658fd0d6ff1d45ad8e87c79484cf4af9ce3e041485d3ab5c8f50fbb11b11d92e",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "未标明",
+          "unverified": [],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": ""
+        },
+        {
+          "path": "tools/reports/p15/p15c-技术定案.json",
+          "exists": true,
+          "sha256": "fea2cd4f8720eb167137ec7761e24ef53e3c542fc82b17e626f1f1ebe9a55b53",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "未标明",
+          "unverified": [],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": ""
+        },
+        {
+          "path": "tools/reports/p15/p15c-压机独立复核.json",
+          "exists": true,
+          "sha256": "aff4a0e5c9ada07c38564f3367df82af1e62a7a35a42ef739787c5e29523e9f0",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "对，隔离动力工位反例",
+          "unverified": [],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": ""
+        },
+        {
+          "path": "tools/reports/p15/p15c-压机结论.json",
+          "exists": true,
+          "sha256": "9bd140847e98d6a690839e67eb00449b030ec36edddd9a9c97c5d71a44281f6e",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "未标明",
+          "unverified": "实际持久设备/共有人权限账本、真实失权事件、同tick提交顺序、玩家真实绕接及生存模式动力源、无权和合法共有人、非探针恢复唯一结算、物品实体/盆/移动皮带、区块卸载和Java重启、其他设备、端/人/久。Sol独立亲跑反例待完成。",
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": ""
+        }
+      ],
+      "hash_checks": [],
+      "stale": false,
+      "historical_failures": [
+        "tools/reports/scenario/p15b_create_auth-1113-2149.json"
+      ],
+      "updated_at": "2026-11-13T23:45:07+08:00",
+      "has_execution": true,
+      "missing_references": [],
+      "queue": null,
+      "requirements": []
+    },
+    {
+      "id": "P15d",
+      "title": "P15d 神化固定区域挂钩补证",
+      "path": "docs/任务/P15d-神化固定区域挂钩补证.md",
+      "sha256": "0ceef6d56fef635dfafdd33244d6870703fadb5fec9d513ecaa0f367521190ff",
+      "declared_status": "待验收",
+      "history_archives": [],
+      "effective_sha256": "0ceef6d56fef635dfafdd33244d6870703fadb5fec9d513ecaa0f367521190ff",
+      "declared_text": "🔍 局部已独立复核，完整隔离待补证",
+      "header": "状态：🔍 局部已独立复核，完整隔离待补证 ｜ 档位：独立 ｜ 推荐：主程 ｜ 依赖：P15b神化静态线索 ｜ 要起测试服：是",
+      "evidence_status": "未测",
+      "implementation": [
+        {
+          "path": "tools/scenarios/p15b_region_auth.js",
+          "exists": true,
+          "sha256": "c97d671535ba9a42bf2085f43639a1feff42b3b2e477671acd7316c982e9d265",
+          "line": null
+        },
+        {
+          "path": "tools/scenarios/p15b_tier_native.js",
+          "exists": true,
+          "sha256": "ffd80e575c5a1d4015f28ca7609584dfb3c023bb22113ae18568cea6a511cd5c",
+          "line": null
+        },
+        {
+          "path": "tools/scripts/remote.sh",
+          "exists": true,
+          "sha256": "52d86b74170ed15269e3a4ffeb9ea729562014b538e2cc5aa0668c6cae6c749d",
+          "line": null
+        }
+      ],
+      "reports": [
+        {
+          "path": "tools/reports/p15/p15d-认领.json",
+          "exists": true,
+          "sha256": "9a358468837711d44d22d4f727e3fb11b8dddd7af346590f522b92988124c10f",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "未标明",
+          "unverified": [],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": "2026-11-13T21:46:29.947460"
+        },
+        {
+          "path": "tools/reports/p15/p15d-结论.json",
+          "exists": true,
+          "sha256": "0ecd31a1dffc6c5a04c396aebc87e490e9f727775668039ca7ded02fac5a67ee",
+          "outcome": "未通过；局部属性和低区死亡事件已观察，待总工程师接续",
+          "evidence_level": "对·普通僵尸生成属性、低区跨区后真实玩家击杀及死亡事件；静·神化原生上下文；不构成全区域验收",
+          "unverified": [
+            "高区真实击杀及事件产物",
+            "地面实体实际出现",
+            "自然引怪跨区",
+            "神化入侵者、精英、随机增强的区域隔离",
+            "神化原生词缀、宝石、稀有度按出生区选档",
+            "掉率概率分布",
+            "独立模型★重跑",
+            "图形端、真人多人、长期体验"
+          ],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": "2026-11-13T21:50:45.142988"
+        },
+        {
+          "path": "tools/reports/p15/p15d-复核.json",
+          "exists": true,
+          "sha256": "a53fef3b546b0804c1f264efc658f1659412aa9d70f7d9ce99c6b61362ba5257",
+          "outcome": "失败",
+          "evidence_level": "未标明",
+          "unverified": [
+            "高区击杀与地面产物",
+            "自然引怪跨区",
+            "原生精英和入侵者及词缀宝石稀有度固定区域",
+            "端人久"
+          ],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": "2026-11-13T21:54:42.696358+08:00"
+        },
+        {
+          "path": "tools/reports/p15/p15b-神化生产补证.json",
+          "exists": true,
+          "sha256": "e435f41c910ca372928631a5d2035b64714e72b8c18956416ab657fde640bd04",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "未标明",
+          "unverified": [],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": ""
+        },
+        {
+          "path": "tools/reports/p15/结论b.md",
+          "exists": true,
+          "outcome": "原始记录（未自动判定）",
+          "hashes": []
+        },
+        {
+          "path": "tools/reports/p15/P15d-技术定案.json",
+          "exists": true,
+          "sha256": "2eb59bfe76f3a02ed9c3ae50cf584ae9b6300f2967e1f2a9178ea7095ec7a4ad",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "未标明",
+          "unverified": [
+            "脚本桥接直接调用 standalone 与公开生成方法",
+            "替换三个原生上下文的实现可行性与兼容方法",
+            "低高区真实跨区地面神化装备及宝石",
+            "精英延迟、入侵者替身、重入和存读恢复",
+            "受影响其他模组、非猎场回归及概率分布",
+            "本批未起测试服、未独立动态复核，端/人/久未测"
+          ],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": "2026-11-13"
+        },
+        {
+          "path": "tools/reports/p15/p15d-技术定案.json",
+          "exists": true,
+          "sha256": "2eb59bfe76f3a02ed9c3ae50cf584ae9b6300f2967e1f2a9178ea7095ec7a4ad",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "未标明",
+          "unverified": [
+            "脚本桥接直接调用 standalone 与公开生成方法",
+            "替换三个原生上下文的实现可行性与兼容方法",
+            "低高区真实跨区地面神化装备及宝石",
+            "精英延迟、入侵者替身、重入和存读恢复",
+            "受影响其他模组、非猎场回归及概率分布",
+            "本批未起测试服、未独立动态复核，端/人/久未测"
+          ],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": "2026-11-13"
+        }
+      ],
+      "hash_checks": [],
+      "stale": false,
+      "historical_failures": [
+        "tools/reports/p15/p15d-复核.json"
+      ],
+      "updated_at": "2026-11-13T22:42:47+08:00",
+      "has_execution": true,
+      "missing_references": [],
+      "queue": null,
+      "requirements": []
     },
     {
       "id": "P16",
@@ -21882,6 +22411,87 @@
       "requirements": []
     },
     {
+      "id": "P19",
+      "title": "P19 首段技术定案与分项推进",
+      "path": "docs/任务/P19-首段技术定案与分项推进.md",
+      "sha256": "63fff018bef359324d3bc4e08ba3d58eab35bd4ad05be2f02129d7d8315413e4",
+      "declared_status": "已验收",
+      "history_archives": [],
+      "effective_sha256": "63fff018bef359324d3bc4e08ba3d58eab35bd4ad05be2f02129d7d8315413e4",
+      "declared_text": "✅ 11-13 Sol自检",
+      "header": "状态：✅ 11-13 Sol自检 ｜ 档位：只自检 ｜ 推荐：主程 ｜ 依赖：用户转交1b549fb真实顾问意见 ｜ 要起测试服：否",
+      "evidence_status": "未测",
+      "implementation": [
+        {
+          "path": "tools/scripts/combat_ledger.json",
+          "exists": true,
+          "sha256": "4559e6e5a87d50ac6ea1a61e65b90ee9ab6c88b1cec08687689ba36d7e6ea627",
+          "line": null
+        },
+        {
+          "path": "tools/scripts/economy_ledger.json",
+          "exists": true,
+          "sha256": "26d47c9cafc599a07a7e4a6e0e15613f627cb8e9535747bbae2d2b2b3088300c",
+          "line": null
+        },
+        {
+          "path": "tools/scripts/cardcheck.py",
+          "exists": true,
+          "sha256": "6db250f1c91423b73681cb4a9bb055c2a177482ddea4eeb42637a9daebd69140",
+          "line": null
+        }
+      ],
+      "reports": [
+        {
+          "path": "tools/reports/p19/认领.json",
+          "exists": true,
+          "sha256": "658fd0d6ff1d45ad8e87c79484cf4af9ce3e041485d3ab5c8f50fbb11b11d92e",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "未标明",
+          "unverified": [],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": ""
+        },
+        {
+          "path": "tools/reports/p19/交接.json",
+          "exists": true,
+          "sha256": "d431850789c4b68a41810bd190700951c4333067671ad88efcdc419525e8b227",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "未标明",
+          "unverified": [],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": ""
+        },
+        {
+          "path": "tools/reports/p19/continuation-handoff.json",
+          "exists": true,
+          "sha256": "7654bd87180901a6a9c11295e9e971f6d94faa98e7ac80cc564531fafdd26381",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "未标明",
+          "unverified": [],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": ""
+        }
+      ],
+      "hash_checks": [],
+      "stale": false,
+      "historical_failures": [],
+      "updated_at": "2026-11-14T00:03:43+08:00",
+      "has_execution": true,
+      "missing_references": [],
+      "queue": null,
+      "requirements": []
+    },
+    {
       "id": "P5",
       "title": "P5 阶段5规划：中文任务书分卡",
       "path": "docs/任务/P5-阶段5规划.md",
@@ -22043,7 +22653,7 @@
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
+          "sha256": "402f11b50e50f89faa2ca7d86273e134288625a8ee905b647cce4d42b6c38ab7",
           "line": null
         },
         {
@@ -22101,7 +22711,7 @@
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
+          "sha256": "402f11b50e50f89faa2ca7d86273e134288625a8ee905b647cce4d42b6c38ab7",
           "line": null
         },
         {
@@ -22297,7 +22907,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -22332,7 +22942,7 @@
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
+          "sha256": "402f11b50e50f89faa2ca7d86273e134288625a8ee905b647cce4d42b6c38ab7",
           "line": null
         },
         {
@@ -22476,7 +23086,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
@@ -22535,7 +23145,7 @@
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
+          "sha256": "402f11b50e50f89faa2ca7d86273e134288625a8ee905b647cce4d42b6c38ab7",
           "line": null
         },
         {
@@ -22608,7 +23218,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
@@ -22969,7 +23579,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -23015,7 +23625,7 @@
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
+          "sha256": "402f11b50e50f89faa2ca7d86273e134288625a8ee905b647cce4d42b6c38ab7",
           "line": null
         },
         {
@@ -23144,7 +23754,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -23256,25 +23866,25 @@
         {
           "path": "pack/kubejs/config/liandong_collections.json",
           "exists": true,
-          "sha256": "65ac8a27623c05fa241215b7f95312d0074a3b30f20fab66ad2109cf7f55c010",
+          "sha256": "2485f6a583cdcf6bd2a9ad54a29f001881adce575011eaa39f902eee840c0d0c",
           "line": null
         },
         {
           "path": "pack/kubejs/server_scripts/26_collections.js",
           "exists": true,
-          "sha256": "f2fe24c0f8b3de6d98313c602b79e2519237f0fd51e9d9b297764baa5e829a77",
+          "sha256": "8ec31aab6fa312782b7d4f39875b8031e8a23073adb9005947495f3aad2c17a4",
           "line": null
         },
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -23358,7 +23968,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
@@ -23370,7 +23980,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -23403,7 +24013,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
+          "sha256": "02426dd7fd5bd49594d384d457ff349d770508aa7ad91826448e8ac684e7cc47",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -23510,7 +24120,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -23601,7 +24211,7 @@
         {
           "path": "pack/kubejs/server_scripts/26_collections.js",
           "exists": true,
-          "sha256": "f2fe24c0f8b3de6d98313c602b79e2519237f0fd51e9d9b297764baa5e829a77",
+          "sha256": "8ec31aab6fa312782b7d4f39875b8031e8a23073adb9005947495f3aad2c17a4",
           "line": null
         }
       ],
@@ -23679,13 +24289,13 @@
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
+          "sha256": "402f11b50e50f89faa2ca7d86273e134288625a8ee905b647cce4d42b6c38ab7",
           "line": null
         },
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -23827,7 +24437,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -23990,7 +24600,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -24516,7 +25126,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -24586,7 +25196,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
+          "sha256": "02426dd7fd5bd49594d384d457ff349d770508aa7ad91826448e8ac684e7cc47",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -24660,7 +25270,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -24839,7 +25449,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -24956,7 +25566,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -25039,7 +25649,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -25069,7 +25679,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         }
       ],
@@ -25177,7 +25787,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -25286,7 +25896,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -25362,7 +25972,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -25419,13 +26029,13 @@
         {
           "path": "tools/scripts/combat_ledger.json",
           "exists": true,
-          "sha256": "50aff6e9b34f244885e36ccf4ac4d563e611fb50a6da5f353f01d20aff3eeddc",
+          "sha256": "4559e6e5a87d50ac6ea1a61e65b90ee9ab6c88b1cec08687689ba36d7e6ea627",
           "line": null
         },
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -25559,7 +26169,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -25644,7 +26254,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
+          "sha256": "02426dd7fd5bd49594d384d457ff349d770508aa7ad91826448e8ac684e7cc47",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -25685,7 +26295,7 @@
         {
           "path": "tools/scripts/economy_ledger.json",
           "exists": true,
-          "sha256": "c9a21b14d4e254febab4b34a13a8b9d24efeda510a38c0cda3f9e8ea677427d0",
+          "sha256": "26d47c9cafc599a07a7e4a6e0e15613f627cb8e9535747bbae2d2b2b3088300c",
           "line": null
         },
         {
@@ -25697,7 +26307,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -25758,7 +26368,7 @@
         {
           "path": "tools/scripts/permissions_ledger.json",
           "exists": true,
-          "sha256": "a6ffe3a5b5a9f3ad8e0b6ac54dfdfb93c7584a97d451836b2394c8c5579d3a64",
+          "sha256": "05c3c2d91fbd285826898699aab24808e26bfc21053dea22af7ea92a0841c5bf",
           "line": null
         },
         {
@@ -25782,7 +26392,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -25855,7 +26465,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -26089,7 +26699,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -26196,7 +26806,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -26296,7 +26906,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         }
       ],
@@ -26386,7 +26996,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -26394,7 +27004,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
+          "sha256": "02426dd7fd5bd49594d384d457ff349d770508aa7ad91826448e8ac684e7cc47",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -26533,7 +27143,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -26545,7 +27155,7 @@
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
+          "sha256": "402f11b50e50f89faa2ca7d86273e134288625a8ee905b647cce4d42b6c38ab7",
           "line": null
         }
       ],
@@ -26616,7 +27226,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -26679,7 +27289,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -26734,7 +27344,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -26796,7 +27406,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -26903,7 +27513,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -26941,7 +27551,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
@@ -26989,7 +27599,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -27003,7 +27613,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
+          "sha256": "02426dd7fd5bd49594d384d457ff349d770508aa7ad91826448e8ac684e7cc47",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -27071,7 +27681,7 @@
         {
           "path": "pack/kubejs/config/liandong_collections.json",
           "exists": true,
-          "sha256": "65ac8a27623c05fa241215b7f95312d0074a3b30f20fab66ad2109cf7f55c010",
+          "sha256": "2485f6a583cdcf6bd2a9ad54a29f001881adce575011eaa39f902eee840c0d0c",
           "line": null
         }
       ],
@@ -27145,19 +27755,19 @@
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
+          "sha256": "402f11b50e50f89faa2ca7d86273e134288625a8ee905b647cce4d42b6c38ab7",
           "line": null
         },
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -27358,7 +27968,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -27477,7 +28087,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -27531,7 +28141,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -27591,7 +28201,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -27635,7 +28245,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -27683,7 +28293,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -27756,7 +28366,7 @@
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
+          "sha256": "402f11b50e50f89faa2ca7d86273e134288625a8ee905b647cce4d42b6c38ab7",
           "line": null
         },
         {
@@ -27768,7 +28378,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
@@ -27780,7 +28390,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -27836,7 +28446,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
@@ -27860,7 +28470,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -28057,7 +28667,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -28126,24 +28736,24 @@
       "id": "XH11",
       "title": "XH11 首段阶位使用封口",
       "path": "docs/任务/XH11-首段阶位使用封口.md",
-      "sha256": "19e327ac254da8d63f9cead9901fc724299eed1727e46214389ed7902a99982f",
-      "declared_status": "未开发",
+      "sha256": "72f1d7ef8363ab73268319dcaa7b5ef4fa583c5abdeae9ab3436c6b162b2edf0",
+      "declared_status": "待验收",
       "history_archives": [],
-      "effective_sha256": "19e327ac254da8d63f9cead9901fc724299eed1727e46214389ed7902a99982f",
-      "declared_text": "⬜ 11-12 Codex 总监按薪火新设计写卡",
-      "header": "状态：⬜ 11-12 Codex 总监按薪火新设计写卡 ｜ 档位：独立 ｜ 推荐：主程 ｜ 依赖：P15b、XH1 ｜ 要起测试服：是",
+      "effective_sha256": "72f1d7ef8363ab73268319dcaa7b5ef4fa583c5abdeae9ab3436c6b162b2edf0",
+      "declared_text": "🔍 11-13 使用端分项已独立复核；整卡剩余入口待证",
+      "header": "状态：🔍 11-13 使用端分项已独立复核；整卡剩余入口待证 ｜ 档位：独立 ｜ 推荐：主程 ｜ 依赖：P15b、XH1 ｜ 要起测试服：是",
       "evidence_status": "未测",
       "implementation": [
         {
           "path": "pack/kubejs/config/liandong_access.json",
-          "exists": false,
-          "sha256": null,
+          "exists": true,
+          "sha256": "800a26eb6f77dda3fc864e52e81bcbc546064c62600f7e7783943df009b3677f",
           "line": null
         },
         {
           "path": "pack/kubejs/server_scripts/xh_access.js",
-          "exists": false,
-          "sha256": null,
+          "exists": true,
+          "sha256": "b0ed38a9d151c6ba2b4e7b9176f883db6820506724df73357e97419fa8760016",
           "line": null
         },
         {
@@ -28160,8 +28770,14 @@
         },
         {
           "path": "tools/scenarios/xh11.js",
-          "exists": false,
-          "sha256": null,
+          "exists": true,
+          "sha256": "78415965693bb5dd6f0c7865b2d68458b7c0a91e14904006f0e498388e8aa8e9",
+          "line": null
+        },
+        {
+          "path": "tools/scenarios/xh11_review.js",
+          "exists": true,
+          "sha256": "29ed7ff7da4ac84ed882dba9c70f139e2bffc0eedbe34db27590a6b18496749b",
           "line": null
         },
         {
@@ -28173,7 +28789,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -28183,18 +28799,74 @@
           "exists": true,
           "outcome": "原始记录（未自动判定）",
           "hashes": []
+        },
+        {
+          "path": "tools/reports/xh11/使用端分项结论.json",
+          "exists": true,
+          "sha256": "8594901a9721db930a4610bcf3eb351c04892756575dc3aa6ecd0511b8f265fe",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "对，真实服务端右键/近战/收包、自然施法tick和真实重登",
+          "unverified": [
+            "背包槽换装/已穿效果",
+            "挖掘/远程/被动伤害",
+            "其他法术及自动施法",
+            "界面全面封口",
+            "持续共享生产/缓存/重载重启",
+            "区域原生隔离",
+            "真实晋升和自然路线耗时",
+            "端/人/久/QA-001-M1"
+          ],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": ""
+        },
+        {
+          "path": "tools/reports/xh11/分项独立复核.json",
+          "exists": true,
+          "sha256": "f3e58350756d858223c910217a1226073a33872f0364fef4e93273cfce574390",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "未标明",
+          "unverified": [
+            "独立施法真实动作及其他法术",
+            "FakePlayer、非玩家生物和自动施法动态回归",
+            "钻石工具破坏、背包换装、已穿效果",
+            "机器界面、持续生产、共享、缓存和自动请求",
+            "神化区域隔离与真实晋升",
+            "真人多人、图形端和长期体验；独立验收的机器运行失权星项未完成"
+          ],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": ""
+        },
+        {
+          "path": "tools/reports/p15/p15b-复核追加.json",
+          "exists": true,
+          "sha256": "4f4b56ff5b04b009a6194fb4196bcaba0accc2bdbd120f9d387e8f8b86c15b49",
+          "outcome": "已完成新增分项独立复核",
+          "evidence_level": "未标明",
+          "unverified": [
+            "神化真实怪物属性、实际掉落、异档同场及跨区隔离",
+            "Create/AE2/Mekanism共享生产与持续失权/恢复",
+            "图形客户端、其他施法形式与绕过",
+            "日志ERROR差集与稳定性"
+          ],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": "2026-11-13T14:42:47.706371"
         }
       ],
       "hash_checks": [],
       "stale": false,
       "historical_failures": [],
-      "updated_at": "2026-11-13T14:27:20+08:00",
+      "updated_at": "2026-11-13T23:04:46+08:00",
       "has_execution": true,
-      "missing_references": [
-        "pack/kubejs/config/liandong_access.json",
-        "pack/kubejs/server_scripts/xh_access.js",
-        "tools/scenarios/xh11.js"
-      ],
+      "missing_references": [],
       "queue": null,
       "requirements": [
         "TIER-004",
@@ -28212,10 +28884,10 @@
       "id": "XH12",
       "title": "XH12 首段闭环独立验收",
       "path": "docs/任务/XH12-首段闭环独立验收.md",
-      "sha256": "4ea26385c3f7c275271f50f7ff7072cfae139c3af17ffc815747f858fb685980",
+      "sha256": "4cd0e76d2eba5c957c56d64959c7f3aa9868edc22c397674ca7c5e1f945496a3",
       "declared_status": "未开发",
       "history_archives": [],
-      "effective_sha256": "4ea26385c3f7c275271f50f7ff7072cfae139c3af17ffc815747f858fb685980",
+      "effective_sha256": "4cd0e76d2eba5c957c56d64959c7f3aa9868edc22c397674ca7c5e1f945496a3",
       "declared_text": "⬜ 11-12 Codex 总监按薪火新设计写卡",
       "header": "状态：⬜ 11-12 Codex 总监按薪火新设计写卡 ｜ 档位：独立 ｜ 推荐：复核模型执行、总监终审 ｜ 依赖：XH4–XH11、XH13 均自检完成；独立卡已获另一模型复核 ｜ 要起测试服：是",
       "evidence_status": "未测",
@@ -28235,7 +28907,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -28250,7 +28922,7 @@
       "hash_checks": [],
       "stale": false,
       "historical_failures": [],
-      "updated_at": "2026-11-13T14:27:20+08:00",
+      "updated_at": "2026-11-13T22:52:17+08:00",
       "has_execution": true,
       "missing_references": [
         "tools/scenarios/xh12.js",
@@ -28272,24 +28944,24 @@
       "id": "XH13",
       "title": "XH13 首段收藏与生产通路",
       "path": "docs/任务/XH13-首段收藏与生产通路.md",
-      "sha256": "1fb6c26e0ddaffd172576ba29c7ba28c806c0f8f9c9695161d0b53d30165bc42",
-      "declared_status": "未开发",
+      "sha256": "276dcde51216621df85a7e2f6269b93a04af90d13e7d618494630738d411d347",
+      "declared_status": "待验收",
       "history_archives": [],
-      "effective_sha256": "1fb6c26e0ddaffd172576ba29c7ba28c806c0f8f9c9695161d0b53d30165bc42",
-      "declared_text": "⬜ 11-12 Codex 总监按薪火新设计写卡",
-      "header": "状态：⬜ 11-12 Codex 总监按薪火新设计写卡 ｜ 档位：合并 ｜ 推荐：数据 ｜ 依赖：XH4、XH5、XH11 ｜ 要起测试服：是",
+      "effective_sha256": "276dcde51216621df85a7e2f6269b93a04af90d13e7d618494630738d411d347",
+      "declared_text": "🔍 11-13 首段分项实测及独立局部已证；整卡验收待补",
+      "header": "状态：🔍 11-13 首段分项实测及独立局部已证；整卡验收待补 ｜ 档位：合并 ｜ 推荐：数据 ｜ 依赖：XH4、XH5、XH11 ｜ 要起测试服：是",
       "evidence_status": "未测",
       "implementation": [
         {
           "path": "pack/kubejs/config/liandong_collections.json",
           "exists": true,
-          "sha256": "65ac8a27623c05fa241215b7f95312d0074a3b30f20fab66ad2109cf7f55c010",
+          "sha256": "2485f6a583cdcf6bd2a9ad54a29f001881adce575011eaa39f902eee840c0d0c",
           "line": null
         },
         {
           "path": "pack/kubejs/server_scripts/26_collections.js",
           "exists": true,
-          "sha256": "f2fe24c0f8b3de6d98313c602b79e2519237f0fd51e9d9b297764baa5e829a77",
+          "sha256": "8ec31aab6fa312782b7d4f39875b8031e8a23073adb9005947495f3aad2c17a4",
           "line": null
         },
         {
@@ -28306,8 +28978,20 @@
         },
         {
           "path": "tools/scenarios/xh13.js",
-          "exists": false,
-          "sha256": null,
+          "exists": true,
+          "sha256": "fc57b03d99ef6bf77305464a81ed666a36d1d387b00e537d31482b8d7fa2683c",
+          "line": null
+        },
+        {
+          "path": "pack/kubejs/server_scripts/22_guild_ui.js",
+          "exists": true,
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
+          "line": null
+        },
+        {
+          "path": "tools/scenarios/xh13_review.js",
+          "exists": true,
+          "sha256": "6ace1758e4e8f42458face22f4e0c1aca3e89a183699465b1b1d1b502458a386",
           "line": null
         },
         {
@@ -28319,19 +29003,136 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
-      "reports": [],
+      "reports": [
+        {
+          "path": "tools/reports/xh13/首段实施认领.json",
+          "exists": true,
+          "sha256": "d1ccbe789c7c42b759c40fdeaa714878508320f90a321932cd32a323ec855332",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "未标明",
+          "unverified": [],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": ""
+        },
+        {
+          "path": "tools/reports/p19/测试快照.json",
+          "exists": true,
+          "sha256": "1ffd7a37455d76f90d064bc8e725ab578c39a2dd7756ede1d2f2ccdbd296b36b",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "未标明",
+          "unverified": [],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": ""
+        },
+        {
+          "path": "tools/reports/xh13/首段补证结论.json",
+          "exists": true,
+          "sha256": "6f0f78677142593699957dce46d6e0635d855fba1815943980757b03c3e225f0",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "对；自然流水与原生机器tick",
+          "unverified": [
+            "自然资源获取与首段经济/晋升总耗时",
+            "本人研究签发与真实晋升",
+            "完整受控共享生产",
+            "F28/T11整场回归",
+            "端/人/久/完整M1"
+          ],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": "11-13 23:04"
+        },
+        {
+          "path": "tools/reports/xh13/首段实施结论.json",
+          "exists": true,
+          "sha256": "a9b2fac3038d94f39489a6677bd758b91a23ae9692c138a5923c10a26ddb2fb6",
+          "outcome": "本批28项真实分项通过，压板自然生产夹具2轮失败停止，整卡未验收",
+          "evidence_level": "未标明",
+          "unverified": [
+            "XH7本人研究签发",
+            "完整自然生存资源、经济与首次晋升总耗时",
+            "多人持续生产权限",
+            "端/人/久",
+            "整卡技术验收与Terra亲跑",
+            "F28/T11本批回归",
+            "预设二阶压板自然产出成功"
+          ],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": ""
+        },
+        {
+          "path": "tools/reports/xh13/首段独立复核.json",
+          "exists": true,
+          "sha256": "a2ae27e69f488378120d18eb185c95403668edb3e1c926aeea679b47513d314f",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "未标明",
+          "unverified": [],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": ""
+        },
+        {
+          "path": "tools/reports/xh13/首段预查.json",
+          "exists": true,
+          "sha256": "2a21d6ddb757bd5f61d443a9e95e9d254250d53afeec69f881059605c082c085",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "未标明",
+          "unverified": [],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": ""
+        },
+        {
+          "path": "tools/reports/xh13/首段补证认领.json",
+          "exists": true,
+          "sha256": "3668ec827af4151aed0d007480f550a0a509500b7d858b579bb44a79ca1a0e73",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "未标明",
+          "unverified": [],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": "11-13 22:58"
+        },
+        {
+          "path": "tools/reports/xh13/本批集成独立复核.json",
+          "exists": true,
+          "sha256": "403163da3a6917137cb6d881256bcbb24ab58436bcb4f733dd49ca6832cb3d4b",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "未标明",
+          "unverified": [],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": ""
+        }
+      ],
       "hash_checks": [],
       "stale": false,
       "historical_failures": [],
-      "updated_at": "2026-11-13T01:51:18+08:00",
+      "updated_at": "2026-11-14T00:03:43+08:00",
       "has_execution": true,
-      "missing_references": [
-        "tools/scenarios/xh13.js"
-      ],
+      "missing_references": [],
       "queue": null,
       "requirements": [
         "GRO-002",
@@ -28475,7 +29276,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
@@ -28505,13 +29306,13 @@
         {
           "path": "pack/kubejs/server_scripts/26_collections.js",
           "exists": true,
-          "sha256": "f2fe24c0f8b3de6d98313c602b79e2519237f0fd51e9d9b297764baa5e829a77",
+          "sha256": "8ec31aab6fa312782b7d4f39875b8031e8a23073adb9005947495f3aad2c17a4",
           "line": null
         },
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -28673,7 +29474,7 @@
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
+          "sha256": "402f11b50e50f89faa2ca7d86273e134288625a8ee905b647cce4d42b6c38ab7",
           "line": null
         },
         {
@@ -28685,7 +29486,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -28697,7 +29498,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
@@ -28894,7 +29695,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
@@ -28912,7 +29713,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -28946,12 +29747,12 @@
       "id": "XH7",
       "title": "XH7 首次晋升四件套",
       "path": "docs/任务/XH7-首次晋升四件套.md",
-      "sha256": "cc9dfcef5311e3b6edba65886507549e8e01361cab89df61c5ee885678687dad",
-      "declared_status": "未开发",
+      "sha256": "1288c8cd55da454ccfed5bcaa4b20c02be0e05a61f763cc404b9b41d19adfd3a",
+      "declared_status": "待验收",
       "history_archives": [],
-      "effective_sha256": "cc9dfcef5311e3b6edba65886507549e8e01361cab89df61c5ee885678687dad",
-      "declared_text": "⬜ 11-12 Codex 总监按薪火新设计写卡",
-      "header": "状态：⬜ 11-12 Codex 总监按薪火新设计写卡 ｜ 档位：独立 ｜ 推荐：主程 ｜ 依赖：XH1、XH4、XH5、XH6、XH8、XH13 ｜ 要起测试服：是",
+      "effective_sha256": "1288c8cd55da454ccfed5bcaa4b20c02be0e05a61f763cc404b9b41d19adfd3a",
+      "declared_text": "🔍 本人研究分项本地技术已证；完整晋升待依赖",
+      "header": "状态：🔍 本人研究分项本地技术已证；完整晋升待依赖 ｜ 档位：独立 ｜ 推荐：主程 ｜ 依赖：XH1、XH4、XH5、XH6、XH8、XH13 ｜ 要起测试服：是",
       "evidence_status": "未测",
       "implementation": [
         {
@@ -28969,7 +29770,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
@@ -28991,6 +29792,12 @@
           "line": null
         },
         {
+          "path": "tools/scenarios/xh13.js",
+          "exists": true,
+          "sha256": "fc57b03d99ef6bf77305464a81ed666a36d1d387b00e537d31482b8d7fa2683c",
+          "line": null
+        },
+        {
           "path": "tools/scripts/remote.sh",
           "exists": true,
           "sha256": "52d86b74170ed15269e3a4ffeb9ea729562014b538e2cc5aa0668c6cae6c749d",
@@ -28999,15 +29806,79 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
+          "line": null
+        },
+        {
+          "path": "tools/scenarios/xh7_research.js",
+          "exists": true,
+          "sha256": "757b7d5b0b20258fb9a33b7be189d0dc366cbe61583d9298beadb74f22998579",
           "line": null
         }
       ],
-      "reports": [],
+      "reports": [
+        {
+          "path": "tools/reports/xh7/研究独立复核.json",
+          "exists": true,
+          "sha256": "f8c48333bf48020c405c2eceae6129158c3a53fabc001a9fc2daf1555627be88",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "未标明",
+          "unverified": "真实区块卸载中断、跨Java/断电恢复、真实商店购买研究反证、自然材料获取/首次晋升耗时、个人试炼/四项原子晋升及端/人/久。",
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": ""
+        },
+        {
+          "path": "tools/reports/xh7/研究扩围认领.json",
+          "exists": true,
+          "sha256": "a32af2acb20b8ed961a811ac975c298cd7e30769a8733e8d52110c74f3683391",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "未标明",
+          "unverified": [],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": "2026-11-13T23:35:47.632915+08:00"
+        },
+        {
+          "path": "tools/reports/xh7/研究实施结论.json",
+          "exists": true,
+          "sha256": "41e270eb402bfa2717331cb2b2b4e91fbd3a3a13ef34ae72267743eafe76948d",
+          "outcome": "本人研究分项自测，待独立复核；不构成整卡验收",
+          "evidence_level": "未标明",
+          "unverified": [
+            "Sol独立复核最终同tick源码进行中",
+            "区块卸载中断未注入实测",
+            "真实购买交易未用于反证；已以外来物入包和原生漏斗转移反证",
+            "完整晋升、个人试炼、自然获取与首次晋升耗时、图形客户端、真人多人及长期体验未测"
+          ],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": ""
+        },
+        {
+          "path": "tools/reports/xh13/本批集成独立复核.json",
+          "exists": true,
+          "sha256": "403163da3a6917137cb6d881256bcbb24ab58436bcb4f733dd49ca6832cb3d4b",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "未标明",
+          "unverified": [],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": ""
+        }
+      ],
       "hash_checks": [],
       "stale": false,
       "historical_failures": [],
-      "updated_at": "2026-11-13T14:27:20+08:00",
+      "updated_at": "2026-11-14T00:03:43+08:00",
       "has_execution": true,
       "missing_references": [
         "tools/scenarios/xh7.js"
@@ -29025,12 +29896,12 @@
       "id": "XH8",
       "title": "XH8 首段收入与服务费用",
       "path": "docs/任务/XH8-首段收入与服务费用.md",
-      "sha256": "a3ca17b8621a51550f629ac28d88ad026e7765f6d6eb3de030fba950fff983fa",
+      "sha256": "87966b975930f018ff918577a4f05fa466d8ab82cbc9e8071579f1c4857cad45",
       "declared_status": "待验收",
       "history_archives": [],
-      "effective_sha256": "a3ca17b8621a51550f629ac28d88ad026e7765f6d6eb3de030fba950fff983fa",
-      "declared_text": "🔍 11-13 18:17 本地功能/事务已独立复核及终核；候选收支待自然路线",
-      "header": "状态：🔍 11-13 18:17 本地功能/事务已独立复核及终核；候选收支待自然路线 ｜ 档位：独立 ｜ 推荐：主程 ｜ 依赖：XH4、XH5 ｜ 要起测试服：是",
+      "effective_sha256": "87966b975930f018ff918577a4f05fa466d8ab82cbc9e8071579f1c4857cad45",
+      "declared_text": "🔍 11-13 本地功能/事务及顾问边界补修已独立复核终核；自然收支待路线",
+      "header": "状态：🔍 11-13 本地功能/事务及顾问边界补修已独立复核终核；自然收支待路线 ｜ 档位：独立 ｜ 推荐：主程 ｜ 依赖：XH4、XH5 ｜ 要起测试服：是",
       "evidence_status": "未测",
       "implementation": [
         {
@@ -29048,19 +29919,31 @@
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
+          "sha256": "402f11b50e50f89faa2ca7d86273e134288625a8ee905b647cce4d42b6c38ab7",
           "line": null
         },
         {
           "path": "pack/kubejs/server_scripts/xh_services.js",
           "exists": true,
-          "sha256": "b555ac9d7c47e791b944f26f2d929f4adb4cc8b05fc1723477ebc621d62dc92a",
+          "sha256": "b348b9626ec9edb6334032e2605498c0c3df44c8fa82c72e7bcbd236f994f993",
           "line": null
         },
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
+          "line": null
+        },
+        {
+          "path": "tools/scenarios/xh8_boundary.js",
+          "exists": true,
+          "sha256": "bdd95186f85714475b3b5e845cb7f84c25c9bc84739a3fc3156280b2318bdcb2",
+          "line": null
+        },
+        {
+          "path": "tools/scenarios/xh8_boundary_review.js",
+          "exists": true,
+          "sha256": "24990f0a6606593c8951a54cf1df23ebeb7885faa59e04c16f76f23bcf63fd74",
           "line": null
         },
         {
@@ -29096,7 +29979,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -29108,26 +29991,25 @@
           "hashes": []
         },
         {
-          "path": "tools/reports/xh8/结论.json",
+          "path": "tools/reports/xh8/边界结论.json",
           "exists": true,
-          "sha256": "f624a7b1a5921efb9b965806e85861f196ffc3e9b385bbcd893b8c1e624ace48",
-          "outcome": "本地功能及事务技术验收完成，收支候选/自然路线和正式猎场接线待对应卡",
-          "evidence_level": [
-            "静",
-            "对"
-          ],
+          "sha256": "afcb49368fbf4c6f997fa3a2b40b9b34245f0f4d979b9ad5724392f3388ad741",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "未标明",
           "unverified": [
-            "自然收入15/30/60分钟及首次完整晋升总耗时",
-            "正式猎场I/II接线、真实二阶旅程",
-            "已派发行程遇路线/权限变化后的自动恢复，当前需维护恢复",
-            "钱包/银行实物提取流程、图形客户端、真人及长期负载",
-            "真实异常断电，当前故障注入与跨Java正常起停不代替断电"
+            "自然路线收入路费与经验联校",
+            "真实首次晋升及总耗时",
+            "正式猎场往返",
+            "本批跨Java重启及断电",
+            "travelling遇路线或权限失效的维护处置",
+            "服务保存性能",
+            "端人久"
           ],
           "hashes": [],
           "scenario": null,
           "checks_verified": false,
           "requirement_coverage": {},
-          "time": "11-13 18:16"
+          "time": ""
         },
         {
           "path": "tools/reports/xh8/交接.json",
@@ -29167,12 +30049,38 @@
           "checks_verified": false,
           "requirement_coverage": {},
           "time": "11-13 17:30"
+        },
+        {
+          "path": "tools/reports/xh8/异常恢复结论.json",
+          "exists": true,
+          "sha256": "7a4172b578747d29ee0992f88ac280b8989f78dae03661bf491774350b7deb43",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "对，Sol核源哈希与Terra实际重跑后局部技术终核通过。",
+          "unverified": "本次真实断电、跨Java重启、保存操作时延与p95 MSPT、正式猎场往返、自然收支、端/人/久及完整M1。旧有未改订单和定价证据沿用。",
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": ""
+        },
+        {
+          "path": "tools/reports/xh8/异常恢复独立复核.json",
+          "exists": true,
+          "sha256": "21e15e1e759b245f8e98b1b33036808124977be86680f977b650f6968d3b0932",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "未标明",
+          "unverified": "真实断电、跨Java重启、图形客户端、真人多人、长期体验及保存操作时延与p95 MSPT。",
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": ""
         }
       ],
       "hash_checks": [],
       "stale": false,
       "historical_failures": [],
-      "updated_at": "2026-11-13T18:17:45+08:00",
+      "updated_at": "2026-11-13T23:45:51+08:00",
       "has_execution": true,
       "missing_references": [],
       "queue": null,
@@ -29189,10 +30097,10 @@
       "id": "XH9",
       "title": "XH9 文明手册首段",
       "path": "docs/任务/XH9-文明手册首段.md",
-      "sha256": "a27d2a8ed16b880c51bbd7debbb0d4d99651a368a312d2e987b3498f63fa7fbc",
+      "sha256": "1ad363ed4dedbcbf278680a096ea5d4661ccf6ba89b4a96f30c7a4e00635bd05",
       "declared_status": "未开发",
       "history_archives": [],
-      "effective_sha256": "a27d2a8ed16b880c51bbd7debbb0d4d99651a368a312d2e987b3498f63fa7fbc",
+      "effective_sha256": "1ad363ed4dedbcbf278680a096ea5d4661ccf6ba89b4a96f30c7a4e00635bd05",
       "declared_text": "⬜ 11-12 Codex 总监按薪火新设计写卡",
       "header": "状态：⬜ 11-12 Codex 总监按薪火新设计写卡 ｜ 档位：合并 ｜ 推荐：主程 ｜ 依赖：XH5、XH6、XH7、XH8、XH13 ｜ 要起测试服：是",
       "evidence_status": "未测",
@@ -29212,7 +30120,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
@@ -29248,7 +30156,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -29256,7 +30164,7 @@
       "hash_checks": [],
       "stale": false,
       "historical_failures": [],
-      "updated_at": "2026-11-13T17:18:27+08:00",
+      "updated_at": "2026-11-13T21:48:35+08:00",
       "has_execution": true,
       "missing_references": [
         "pack/kubejs/config/liandong_handbook.json",
@@ -29356,19 +30264,19 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
+          "sha256": "402f11b50e50f89faa2ca7d86273e134288625a8ee905b647cce4d42b6c38ab7",
           "line": null
         },
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -29467,7 +30375,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -29504,7 +30412,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -29533,7 +30441,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
@@ -29587,7 +30495,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -29595,7 +30503,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
+          "sha256": "02426dd7fd5bd49594d384d457ff349d770508aa7ad91826448e8ac684e7cc47",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -29735,7 +30643,7 @@
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
+          "sha256": "402f11b50e50f89faa2ca7d86273e134288625a8ee905b647cce4d42b6c38ab7",
           "line": null
         },
         {
@@ -29753,7 +30661,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -29761,7 +30669,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
+          "sha256": "02426dd7fd5bd49594d384d457ff349d770508aa7ad91826448e8ac684e7cc47",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -29842,7 +30750,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
@@ -29854,7 +30762,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -29889,7 +30797,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
@@ -29919,7 +30827,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -30487,7 +31395,7 @@
         {
           "path": "tools/reports/numbers/economy.json",
           "exists": true,
-          "sha256": "eedd62b97a023cd8f157ce6c3e4b48616761b8c61f95506a4fecd0d81a4e8ff1",
+          "sha256": "81c6c7d20f3a0c2a3540777b311e67d3323c692ba45c7a4d4b57e629adf3e683",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -30528,7 +31436,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
@@ -30540,7 +31448,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -30599,7 +31507,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -30664,7 +31572,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -30701,7 +31609,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
@@ -30713,7 +31621,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -30834,7 +31742,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
@@ -30846,7 +31754,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -30907,13 +31815,13 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -30968,7 +31876,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
@@ -30986,7 +31894,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -31029,7 +31937,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+          "sha256": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
           "line": null
         },
         {
@@ -31041,7 +31949,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         },
         {
@@ -31102,7 +32010,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -31179,7 +32087,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -31244,7 +32152,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -31252,7 +32160,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
+          "sha256": "02426dd7fd5bd49594d384d457ff349d770508aa7ad91826448e8ac684e7cc47",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -31299,7 +32207,7 @@
         {
           "path": "tools/scripts/datacheck.py",
           "exists": true,
-          "sha256": "e21f92a20a554d50d411ea59fc5e81366ccf8b3c4269b094d830a34ef93e57c8",
+          "sha256": "3d57f5b16a4e6a20efabe26eaaad34f396577e8473cf2b1fa789eb93ec0e3c55",
           "line": null
         }
       ],
@@ -31307,7 +32215,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
+          "sha256": "02426dd7fd5bd49594d384d457ff349d770508aa7ad91826448e8ac684e7cc47",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -41136,8 +42044,8 @@
   ],
   "scenario_history": {
     "counts": {
-      "失败": 277,
-      "通过": 370,
+      "失败": 291,
+      "通过": 391,
       "无断言": 3
     },
     "records": [
@@ -44630,6 +45538,38 @@
         "scenario": "p15b_attack"
       },
       {
+        "path": "tools/reports/scenario/p15b_create_auth-1113-2146.json",
+        "outcome": "通过",
+        "assertions": 7,
+        "failures": 0,
+        "time": "1113-2146",
+        "scenario": "p15b_create_auth"
+      },
+      {
+        "path": "tools/reports/scenario/p15b_create_auth-1113-2149.json",
+        "outcome": "失败",
+        "assertions": 5,
+        "failures": 2,
+        "time": "1113-2149",
+        "scenario": "p15b_create_auth"
+      },
+      {
+        "path": "tools/reports/scenario/p15b_create_auth-1113-2152.json",
+        "outcome": "通过",
+        "assertions": 9,
+        "failures": 0,
+        "time": "1113-2152",
+        "scenario": "p15b_create_auth"
+      },
+      {
+        "path": "tools/reports/scenario/p15b_create_auth-1113-2156.json",
+        "outcome": "通过",
+        "assertions": 9,
+        "failures": 0,
+        "time": "1113-2156",
+        "scenario": "p15b_create_auth"
+      },
+      {
         "path": "tools/reports/scenario/p15b_create_owner-1113-1752.json",
         "outcome": "通过",
         "assertions": 3,
@@ -44644,6 +45584,30 @@
         "failures": 0,
         "time": "1113-1756",
         "scenario": "p15b_create_owner"
+      },
+      {
+        "path": "tools/reports/scenario/p15b_region_auth-1113-2146.json",
+        "outcome": "失败",
+        "assertions": 4,
+        "failures": 1,
+        "time": "1113-2146",
+        "scenario": "p15b_region_auth"
+      },
+      {
+        "path": "tools/reports/scenario/p15b_region_auth-1113-2148.json",
+        "outcome": "失败",
+        "assertions": 8,
+        "failures": 2,
+        "time": "1113-2148",
+        "scenario": "p15b_region_auth"
+      },
+      {
+        "path": "tools/reports/scenario/p15b_region_auth-1113-2154.json",
+        "outcome": "失败",
+        "assertions": 8,
+        "failures": 2,
+        "time": "1113-2154",
+        "scenario": "p15b_region_auth"
       },
       {
         "path": "tools/reports/scenario/p15b_spell-1113-1305.json",
@@ -44740,6 +45704,30 @@
         "failures": 0,
         "time": "1113-1303",
         "scenario": "p15b_use"
+      },
+      {
+        "path": "tools/reports/scenario/p15c_press_gate-1113-2329.json",
+        "outcome": "失败",
+        "assertions": 4,
+        "failures": 2,
+        "time": "1113-2329",
+        "scenario": "p15c_press_gate"
+      },
+      {
+        "path": "tools/reports/scenario/p15c_press_gate-1113-2334.json",
+        "outcome": "通过",
+        "assertions": 8,
+        "failures": 0,
+        "time": "1113-2334",
+        "scenario": "p15c_press_gate"
+      },
+      {
+        "path": "tools/reports/scenario/p15c_press_gate-1113-2340.json",
+        "outcome": "通过",
+        "assertions": 8,
+        "failures": 0,
+        "time": "1113-2340",
+        "scenario": "p15c_press_gate"
       },
       {
         "path": "tools/reports/scenario/probe-skills-1030-1733.json",
@@ -45774,6 +46762,102 @@
         "scenario": "xh10_review"
       },
       {
+        "path": "tools/reports/scenario/xh11-1113-2247.json",
+        "outcome": "失败",
+        "assertions": 11,
+        "failures": 1,
+        "time": "1113-2247",
+        "scenario": "xh11"
+      },
+      {
+        "path": "tools/reports/scenario/xh11-1113-2250.json",
+        "outcome": "失败",
+        "assertions": 16,
+        "failures": 1,
+        "time": "1113-2250",
+        "scenario": "xh11"
+      },
+      {
+        "path": "tools/reports/scenario/xh11-1113-2254.json",
+        "outcome": "通过",
+        "assertions": 18,
+        "failures": 0,
+        "time": "1113-2254",
+        "scenario": "xh11"
+      },
+      {
+        "path": "tools/reports/scenario/xh11_review-1113-2257.json",
+        "outcome": "失败",
+        "assertions": 3,
+        "failures": 2,
+        "time": "1113-2257",
+        "scenario": "xh11_review"
+      },
+      {
+        "path": "tools/reports/scenario/xh11_review-1113-2259.json",
+        "outcome": "通过",
+        "assertions": 9,
+        "failures": 0,
+        "time": "1113-2259",
+        "scenario": "xh11_review"
+      },
+      {
+        "path": "tools/reports/scenario/xh13-1113-2247.json",
+        "outcome": "失败",
+        "assertions": 17,
+        "failures": 1,
+        "time": "1113-2247",
+        "scenario": "xh13"
+      },
+      {
+        "path": "tools/reports/scenario/xh13-1113-2248.json",
+        "outcome": "失败",
+        "assertions": 67,
+        "failures": 3,
+        "time": "1113-2248",
+        "scenario": "xh13"
+      },
+      {
+        "path": "tools/reports/scenario/xh13-1113-2252.json",
+        "outcome": "失败",
+        "assertions": 70,
+        "failures": 1,
+        "time": "1113-2252",
+        "scenario": "xh13"
+      },
+      {
+        "path": "tools/reports/scenario/xh13-1113-2300.json",
+        "outcome": "通过",
+        "assertions": 70,
+        "failures": 0,
+        "time": "1113-2300",
+        "scenario": "xh13"
+      },
+      {
+        "path": "tools/reports/scenario/xh13-1113-2347.json",
+        "outcome": "失败",
+        "assertions": 70,
+        "failures": 1,
+        "time": "1113-2347",
+        "scenario": "xh13"
+      },
+      {
+        "path": "tools/reports/scenario/xh13-1113-2354.json",
+        "outcome": "通过",
+        "assertions": 70,
+        "failures": 0,
+        "time": "1113-2354",
+        "scenario": "xh13"
+      },
+      {
+        "path": "tools/reports/scenario/xh13_review-1113-2255.json",
+        "outcome": "通过",
+        "assertions": 17,
+        "failures": 0,
+        "time": "1113-2255",
+        "scenario": "xh13_review"
+      },
+      {
         "path": "tools/reports/scenario/xh1_migration-1112-2233.json",
         "outcome": "失败",
         "assertions": 7,
@@ -45950,6 +47034,70 @@
         "scenario": "xh5_review"
       },
       {
+        "path": "tools/reports/scenario/xh7_research-1113-2336.json",
+        "outcome": "通过",
+        "assertions": 54,
+        "failures": 0,
+        "time": "1113-2336",
+        "scenario": "xh7_research"
+      },
+      {
+        "path": "tools/reports/scenario/xh7_research-1113-2339.json",
+        "outcome": "通过",
+        "assertions": 54,
+        "failures": 0,
+        "time": "1113-2339",
+        "scenario": "xh7_research"
+      },
+      {
+        "path": "tools/reports/scenario/xh7_research-1113-2343.json",
+        "outcome": "通过",
+        "assertions": 76,
+        "failures": 0,
+        "time": "1113-2343",
+        "scenario": "xh7_research"
+      },
+      {
+        "path": "tools/reports/scenario/xh7_research-1113-2346.json",
+        "outcome": "通过",
+        "assertions": 76,
+        "failures": 0,
+        "time": "1113-2346",
+        "scenario": "xh7_research"
+      },
+      {
+        "path": "tools/reports/scenario/xh7_research-1113-2355.json",
+        "outcome": "通过",
+        "assertions": 93,
+        "failures": 0,
+        "time": "1113-2355",
+        "scenario": "xh7_research"
+      },
+      {
+        "path": "tools/reports/scenario/xh7_research-1113-2359.json",
+        "outcome": "通过",
+        "assertions": 93,
+        "failures": 0,
+        "time": "1113-2359",
+        "scenario": "xh7_research"
+      },
+      {
+        "path": "tools/reports/scenario/xh7_research_review-1113-2349.json",
+        "outcome": "失败",
+        "assertions": 6,
+        "failures": 1,
+        "time": "1113-2349",
+        "scenario": "xh7_research_review"
+      },
+      {
+        "path": "tools/reports/scenario/xh7_research_review-1113-2352.json",
+        "outcome": "通过",
+        "assertions": 7,
+        "failures": 0,
+        "time": "1113-2352",
+        "scenario": "xh7_research_review"
+      },
+      {
         "path": "tools/reports/scenario/xh8-1113-1748.json",
         "outcome": "失败",
         "assertions": 12,
@@ -45998,6 +47146,22 @@
         "scenario": "xh8"
       },
       {
+        "path": "tools/reports/scenario/xh8_boundary-1113-2152.json",
+        "outcome": "通过",
+        "assertions": 16,
+        "failures": 0,
+        "time": "1113-2152",
+        "scenario": "xh8_boundary"
+      },
+      {
+        "path": "tools/reports/scenario/xh8_boundary_review-1113-2151.json",
+        "outcome": "通过",
+        "assertions": 15,
+        "failures": 0,
+        "time": "1113-2151",
+        "scenario": "xh8_boundary_review"
+      },
+      {
         "path": "tools/reports/scenario/xh8_persist-1113-1809.json",
         "outcome": "通过",
         "assertions": 2,
@@ -46012,6 +47176,30 @@
         "failures": 0,
         "time": "1113-1811",
         "scenario": "xh8_persist"
+      },
+      {
+        "path": "tools/reports/scenario/xh8_recovery-1113-2331.json",
+        "outcome": "失败",
+        "assertions": 19,
+        "failures": 2,
+        "time": "1113-2331",
+        "scenario": "xh8_recovery"
+      },
+      {
+        "path": "tools/reports/scenario/xh8_recovery-1113-2334.json",
+        "outcome": "通过",
+        "assertions": 24,
+        "failures": 0,
+        "time": "1113-2334",
+        "scenario": "xh8_recovery"
+      },
+      {
+        "path": "tools/reports/scenario/xh8_recovery_review-1113-2338.json",
+        "outcome": "通过",
+        "assertions": 21,
+        "failures": 0,
+        "time": "1113-2338",
+        "scenario": "xh8_recovery_review"
       },
       {
         "path": "tools/reports/scenario/xh8_review-1113-1800.json",
@@ -46377,7 +47565,7 @@
     ],
     "not_semantically_verified": "全文件枚举不等于逐行语义验收；实现判断仅引用可定位源与真实测试"
   },
-  "status_source": "# STATUS · 薪火新主线\n\n- 阶段：22/22a/22b的M1一阶→二阶闭环，固定MC1.21.1/NeoForge/Java21/152模组。\n- 职责：Sol统筹与终审，ChatGPT复审规划，执行/独立复核按卡。\n- 执行者（卡号 模型 时间 范围；做完删）：\n- 断点：11-13 18:17三窗口本批收口。XH8技术21/17/2/4通过，XH10安全19+15及重启，P15b Create各3/3。最终哈希见tools/reports/xh8/交接.json，下一批XH11已证入口。\n  - P15b-17:58 Create执行/复核各3/3，ld-win已释放；神化两轮夹具止线，详本卡。\n- 授权：V1.0本地研发/测试/技术验收；正式发布/正式服/重大玩法成本/不可逆另批。\n- 可接的卡（测试机各限一窗口，先体检核锁）：\n  - Sol：XH11按已证入口实施，XH13准备首段收藏/生产；XH8数值随XH4自然路线校准。\n  - Terra：P15b未知入口补证及后续指定复核；XH2在M1后，XH12等依赖齐备。\n  - Luna/DeepSeek：R1低风险题待Sol逐题写明对象/范围/验收后接，不自行领复杂卡。\n- 依赖：XH1本地技术验收见tools/reports/xh1/结论.json。XH4/XH5及XH8功能事务已复核；P15b仅已证能力供XH11，共享生产、Ars其他形态及神化隔离先补证；XH11→XH13/XH6→XH7→XH9→XH12及QA-001-M1；XH10来源切换等XH6实证。XH2无G13依赖。\n- 防覆盖：共享配置/脚本/_lib整文件互斥；认领核哈希，写前查他改，只删自己锁。\n- 待验收：XH4/XH5/XH8自然四路线与候选数值待测；XH10来源迁移待XH6；P15b两系局部已Sol独立复跑各4/4，见p15b-复核追加.json；神化隔离、共享生产授权仍未证。K30本地六包与固定发布源核验通过，线上★3仍未核。P16已收口。\n- 调度：F47/dispatch停用，历史源码与证据保留；本轮仅有界多窗口。\n- 规划：优先现有模组与M1完整旅程，简明菜单指引，升级慢一些；常驻/批跑/热重载待净收益评估。71父项/33子项与QA逐段验。\n- 派生网页：观察程序自动更新，保留其变化。\n- 环境：F46见tools/reports/f46/，XH3静级；测试机使用前重查。线上1.0.22历史73d62889，当前未查询。\n",
+  "status_source": "# STATUS · 薪火新主线\n\n- 阶段：M1一阶→二阶闭环，固定MC1.21.1/NeoForge/Java21/152模组。\n- 职责：Sol统筹终审，ChatGPT复审规划，执行/独立复核按卡。\n- 执行者（卡号 模型 时间 范围；做完删）：\n- 断点：11-14 00:04 续批已落盘。本人研究自测/独立各29项＋恢复7项，XH13集成独立29项；旅行恢复24＋独立21项，压机旁路4＋独立4项。最终哈希见tools/reports/p19/continuation-handoff.json。\n- 授权：V1.0本地研发/测试/技术验收；正式发布/正式服/重大玩法成本/不可逆另批。\n- 可接的卡（先体检核锁，测试机每台限一窗口）：\n  - Sol：接XH11背包穿戴/已穿效果及其他使用入口；按已证能力补XH7试炼/真实晋升派工，XH6按P15d原生实证接续。\n  - Terra：按Sol指定补独立★；XH12等首段依赖齐备，XH2在M1后。\n  - Luna/DeepSeek：R1低风险题等Sol逐题指定对象/范围/验收。\n- 依赖：XH1及XH4/XH5已证接口沿用；XH8异常恢复、XH7本人研究及XH13基础生产/收藏集成局部已终核。XH11余入口逐项补证；XH6原生隔离待P15d，XH7完整晋升待真实试炼/交付，再接XH9/XH12与QA-001-M1。\n- 待验收：自然四路线、收入路费、材料竞争、首次晋升耗时及保存性能；真实试炼/晋升交付、区块与新异常路径跨Java。持续授权/共有人未证，单离合候选已排除；P15d原生上下文候选静级，依现行授权接续。F28/T11整场、完整M1、端/人/久待测。\n- 防覆盖：共享文件整文件互斥，核认领/最终哈希，保留外部改动。\n- 顾问：1b549fb真实意见已采纳，见docs/审阅/11-13-1b549fb顾问采纳.md；新增技术决策候选待固定SHA复审。\n- 调度：F47/dispatch持续停用，仅本轮有界派工。\n- 规划：首笔钱→有用收藏/生产→猎场I合法战利品→安全返回→晋升缺口，再接真实晋升和二阶设备/猎场II；首次晋升单独计时。\n- 环境：两测试机均空闲且末次退出0，源静检/cardcheck/datacheck通过；卡正文目标长度提示保留。派生网页外部改动保留。\n",
   "stale_task_ids": [
     "F46",
     "F48",
@@ -46429,7 +47617,7 @@
     {
       "path": "STATUS.md",
       "exists": true,
-      "sha256": "3516b6dfb59b11c347c216d26a7355c84d34b593263c3bd04a9bc3896d284826",
+      "sha256": "8dfdd5a689a54fb2b37421c115903abc9c9ed8484f155d1ede41dc5aeb9fa3ce",
       "line": null
     },
     {
@@ -46441,7 +47629,7 @@
     {
       "path": "docs/任务/README.md",
       "exists": true,
-      "sha256": "3ce8867937d04cf7c0c18ff393fa6513946a83ba166341f40ad7bb85ccbaa67f",
+      "sha256": "4a86341e2ac9739f2e6abe8590863803d26eb7afceb79cb19d89f7b3111d0141",
       "line": null
     },
     {

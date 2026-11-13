@@ -1,0 +1,90 @@
+{
+  "任务": "XH11已证使用端分项独立复核，非整卡验收",
+  "实际复核模型": "gpt-6.1-terra/xhigh；实现模型gpt-6.1-sol/xhigh",
+  "成本": "未知",
+  "运行命令": "LD_TEST_HOST=ld-test tools/scripts/remote.sh scenario xh11_review",
+  "冻结来源": "tools/reports/p19/测试快照.json 最终待测快照；运行前后5项源哈希均一致",
+  "冻结包摘要SHA256": "e2baab31eca1dd7f5ebd38674c6e7bdcf9662b464876983101fd2be68805d6d3",
+  "被审源SHA256": {
+    "pack/kubejs/config/liandong_access.json": "800a26eb6f77dda3fc864e52e81bcbc546064c62600f7e7783943df009b3677f",
+    "pack/kubejs/server_scripts/xh_access.js": "b0ed38a9d151c6ba2b4e7b9176f883db6820506724df73357e97419fa8760016",
+    "pack/kubejs/config/liandong_collections.json": "2485f6a583cdcf6bd2a9ad54a29f001881adce575011eaa39f902eee840c0d0c",
+    "pack/kubejs/server_scripts/26_collections.js": "8ec31aab6fa312782b7d4f39875b8031e8a23073adb9005947495f3aad2c17a4",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "cc5e5db3ffd86ece7158de879ef7ff85f33b7cccbb3fceec84ea01fad6b707d4"
+  },
+  "独立场景SHA256": "29ed7ff7da4ac84ed882dba9c70f139e2bffc0eedbe34db27590a6b18496749b",
+  "共享夹具SHA256": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898",
+  "部署Ars jar SHA256": "45c1b6022d8e63464177c1f822bda22c3d6fb66970857fd7677e4e3ccffd259f",
+  "轮次": [
+    {
+      "报告": "tools/reports/scenario/xh11_review-1113-2257.json",
+      "sha256": "6d9f339146256611a91a1e3cc0fdfe2d9ae5826441a04925745ceb201292919b",
+      "结果": "2通过2失败；场景try块内stage函数未绑定，物品反例未执行；Ars原生键核对通过。改独立夹具为var函数，未改产品源。"
+    },
+    {
+      "报告": "tools/reports/scenario/xh11_review-1113-2259.json",
+      "sha256": "44eb85c89134853fd696ce61bf48a79b357bd85a898145a3b0f93e1dbbae1d72",
+      "结果": "9通过0失败，退出码0；启动87秒，TPS20；setup一项、run八项。",
+      "实际观测": {
+        "checks": {
+          "配置全部Ars部件匹配已查治疗原生键": true,
+          "低阶真实右键压板拒绝且保留物品": true,
+          "预设二阶真实右键压板成功且扣一件": true,
+          "降阶再次拒绝且余量不变": true,
+          "恢复阶位后再次真实放置且扣一件": true,
+          "低阶换副手真实右键拒绝穿戴且胸甲保留": true,
+          "恢复阶位同副手真实右键穿戴": true,
+          "测试前后无关铁锭无损": true
+        },
+        "notes": {
+          "Ars配置与原生键": {
+            "configured": [
+              "ars_nouveau:glyph_heal"
+            ],
+            "nativeHeal": "ars_nouveau:glyph_heal"
+          },
+          "实际观测": [
+            {
+              "stage": 0,
+              "action": "低阶放置",
+              "result": "PASS",
+              "block": "minecraft:air",
+              "count": 3
+            },
+            {
+              "stage": 1,
+              "action": "允许放置",
+              "result": "CONSUME",
+              "block": "create:mechanical_press",
+              "count": 2
+            }
+          ],
+          "边界": "服务器玩家 gameMode.useItemOn/useItem 真实动作；等级及新版已证阶上限仅夹具预设。换手为副手入口，不代表背包拖装、自动化、机器持续运转、施法或整卡通过。压板成功后清理为测试场地行为。"
+        },
+        "error": ""
+      }
+    }
+  ],
+  "独立星项": "真实服务端玩家调用gameMode.useItemOn：低阶持3个压板拒放且不耗；预设开拓放行消耗1个，降阶再拒绝，恢复再次放置；副手胸甲低阶拒绝保留、恢复后同物穿戴；另8铁锭无损。等级与已证上限为隔离预设，不证明真实晋升。",
+  "Ars注册键反查": "实际jar的EffectHeal构造取GlyphLib.EffectHealID；静态段对heal调用prependGlyph，javap -v显示连接模板添加glyph_前缀；AbstractSpellPart字符串构造调用ArsNouveau.prefix，getRegistryName返回该字段。最终唯一配置键为ars_nouveau:glyph_heal，独立运行中与EffectHeal.INSTANCE.getRegistryName相等。以后新增键须逐项核实例。",
+  "主窗口历史": "首跑10通过1失败，Ars配置误用ars_nouveau:heal导致漏拦，主窗口修为glyph_heal；二跑16通过后重登触发FTB借连接夹具异常，移除借连接生存夹具后第三跑18通过。证据tools/reports/scenario/xh11-1113-2254.json，SHA256 951cb0851c1d87f02cc5019e1a96f5703d74b5cb8ae73c3d1df8dbcf9de0c7b9；两系治疗动态仅引用主窗口结果，本独立场景未重跑施法。",
+  "静态结论": "读取有效LDLevel.stage；名单对应XH1开拓风车、压制、研磨、农机及钻石装备的指定入口，治疗仅选定基础辅助局部。施法端排除FakePlayer、Ars castingTile和非ServerPlayer，自动施法动态未测；钻石工具破坏、背包穿戴、已穿效果不属已证能力。",
+  "日志边界": {
+    "同场景两轮签名数": [
+      30,
+      30
+    ],
+    "新增": {},
+    "计数变化": {},
+    "说明": "30类既有WARN/ERROR仍在，包括客户端类与战利品表解析；同签名不代表全包无问题。"
+  },
+  "未测": [
+    "独立施法真实动作及其他法术",
+    "FakePlayer、非玩家生物和自动施法动态回归",
+    "钻石工具破坏、背包换装、已穿效果",
+    "机器界面、持续生产、共享、缓存和自动请求",
+    "神化区域隔离与真实晋升",
+    "真人多人、图形端和长期体验；独立验收的机器运行失权星项未完成"
+  ],
+  "收工": "LD_TEST_HOST=ld-test tools/scripts/remote.sh status显示测试服空闲且无锁，上次退出0；场景finally清理测试场地与强制区块。整卡独立验收未完成，本次仅证所列分项。"
+}

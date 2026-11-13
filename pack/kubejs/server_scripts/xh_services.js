@@ -13,7 +13,7 @@ var LDServices = (() => {
     var raw = String(p.getPersistentData().getString(RECEIPT));
     if (!raw) return null;
     var value = JSON.parse(raw);
-    if (value.version !== 1 || ['paid', 'travelling', 'delivered', 'refunded'].indexOf(value.state) < 0)
+    if (value.version !== 1 || ['paid', 'travelling', 'delivered', 'refunded', 'closed'].indexOf(value.state) < 0)
       throw Error('行程存档版本无效，请联系维护者');
     return value;
   }
@@ -107,27 +107,42 @@ var LDServices = (() => {
     return value;
   }
   function refunded(p, value) { value.state = 'refunded'; record(p, value); }
-  function finish(p, value, saveAdapter) {
+  function saveCompleted(p, value, saveAdapter, checkPosition) {
+    var before = String(p.getPersistentData().getString(RECEIPT));
+    record(p, value);
+    try {
+      var saved = LDShop.savePlayer(p.server, p, saveAdapter);
+      if (checkPosition) {
+        var position = saved.getList('Pos', 6);
+        if (!arrived(String(saved.getString('Dimension')), position.getDouble(0),
+            position.getDouble(1), position.getDouble(2), value.destination))
+          throw Error('行程位置存档未确认，请重连后继续行程');
+      }
+    } catch (err) {
+      // 保存结果不明时保留内存占用，重试或重登核盘后再释放报价。
+      p.getPersistentData().putString(RECEIPT, before);
+      throw err;
+    }
+    delete quotes[String(p.uuid)];
+  }
+  function finish(p, value, saveAdapter, maintenance) {
     // 若上次已传送、尚未来得及确认存盘，则只补存完成标记。
     if (!at(p, value.destination)) {
       var service = row(p, value.key), point = destination(p, service);
       if (JSON.stringify(point) !== JSON.stringify(value.destination)) throw Error(value.state === 'paid' ? '目的地已变化，可退回原行程费用' : '已派发行程的目的地已变化，请稍后继续或联系维护者');
       var level = findLevel(p.server, point.dim);
-      value.state = 'travelling'; record(p, value);
+      value.state = 'travelling';
+      if (maintenance) value.maintenance = maintenance;
+      record(p, value);
       LDShop.savePlayer(p.server, p, saveAdapter);
       var facing = new TeleportPos(p).write();
       p['teleportTo(net.minecraft.server.level.ServerLevel,double,double,double,float,float)'](
         level, point.x, point.y, point.z, facing.getFloat('yRot'), facing.getFloat('xRot'));
       if (!at(p, point)) throw Error('传送尚未完成，可重试已付款行程');
     }
-    value.state = 'delivered'; record(p, value);
-    {
-      var saved = LDShop.savePlayer(p.server, p, saveAdapter), position = saved.getList('Pos', 6);
-      if (!arrived(String(saved.getString('Dimension')), position.getDouble(0),
-          position.getDouble(1), position.getDouble(2), value.destination))
-        throw Error('行程位置存档未确认，请重连后继续行程');
-    }
-    delete quotes[String(p.uuid)];
+    value.state = 'delivered';
+    if (maintenance) value.maintenance = maintenance;
+    saveCompleted(p, value, saveAdapter, true);
     return '已到达' + value.name + '，费用 ' + value.cost + ' 铜。';
   }
   function confirm(p, token, saveAdapter) {
@@ -139,6 +154,7 @@ var LDServices = (() => {
         return '这趟行程已完成，没有重复扣费。';
       }
       if (value.state === 'refunded') return '这趟行程已退款，请重新选择路线。';
+      if (value.state === 'closed') return '这趟行程已由维护者收尾，原费用已结算，可重新选择路线。';
     } else {
       LDShop.transact(p.server, p, 'service', token, null, saveAdapter);
       value = receipt(p);
@@ -151,10 +167,64 @@ var LDServices = (() => {
     if (value && value.id === token && value.state === 'refunded') return '这趟行程已退款，没有重复返还。';
     return LDShop.transact(p.server, p, 'service_refund', token, null, saveAdapter);
   }
+  function maintain(source, p, token, action, reason, saveAdapter) {
+    if (!source.hasPermission(2)) throw Error('需要旅行维护权限');
+    if (LDShop.getLedger().pending[String(p.uuid)]) throw Error('有待恢复交易，请重新连接后再维护行程');
+    var value = receipt(p);
+    if (!value || value.id !== token) throw Error('行程令牌不匹配，请先核对当前凭证');
+    if (['complete', 'resume', 'close'].indexOf(action) < 0) throw Error('维护动作应为 complete、resume 或 close');
+    reason = String(reason).trim();
+    if (!reason || reason.length > 240 || /[\u0000-\u001f\u007f]/.test(reason)) throw Error('请填写有效核据理由，长度不超过240字');
+    if (value.state === 'delivered' || value.state === 'refunded' || value.state === 'closed')
+      return '此令牌已结算，维持现有凭证与费用。';
+    var audit = {action: action, actor: String(source.getTextName()), reason: reason, time: Date.now()};
+    var message;
+    if (action === 'close') {
+      if (value.state !== 'travelling') throw Error('未派发行程请继续或按原流程退款');
+      if (at(p, value.destination)) throw Error('玩家已到达原落点，请使用 complete 补完成');
+      value.state = 'closed'; value.maintenance = audit;
+      saveCompleted(p, value, saveAdapter, false);
+      message = '异常行程已按核据理由收尾，保留原费用，可重新选择路线。';
+    } else {
+      if (action === 'complete' && !at(p, value.destination)) throw Error('当前位置无法证明已到达原落点');
+      message = finish(p, value, saveAdapter, audit);
+    }
+    console.info('[旅行维护] ' + JSON.stringify({player: String(p.uuid), token: token, audit: audit, state: receipt(p).state}));
+    p.tell(message);
+    return message;
+  }
   return {cfg: cfg, cost: cost, preview: preview, quote: quote, validate: validate, receipt: receipt,
     paid: paid, refundable: refundable, refunded: refunded, confirm: confirm, refund: refund,
+    maintain: maintain,
     forget: p => { delete quotes[String(p.uuid)]; }};
 })();
 
 // 重登保留已付款行程，由传送页继续或退款，避免自动移动刚上线的玩家。
 PlayerEvents.loggedOut(e => LDServices.forget(e.player));
+
+ServerEvents.commandRegistry(e => {
+  var StringArg = Java.loadClass('com.mojang.brigadier.arguments.StringArgumentType');
+  var Players = Java.loadClass('net.minecraft.commands.arguments.EntityArgument');
+  var commands = e.commands;
+  var inspect = commands.literal('inspect').then(commands.argument('player', Players.player()).executes(ctx => {
+    var p = Players.getPlayer(ctx, 'player');
+    ctx.source.sendSystemMessage(Text.of(JSON.stringify(LDServices.receipt(p))));
+    return 1;
+  }));
+  var resolve = commands.literal('resolve').then(commands.argument('player', Players.player())
+    .then(commands.argument('token', StringArg.word())
+      .then(commands.argument('action', StringArg.word())
+        .then(commands.argument('reason', StringArg.greedyString()).executes(ctx => {
+          try {
+            var message = LDServices.maintain(ctx.source, Players.getPlayer(ctx, 'player'),
+              String(StringArg.getString(ctx, 'token')), String(StringArg.getString(ctx, 'action')),
+              String(StringArg.getString(ctx, 'reason')));
+            ctx.source.sendSystemMessage(Text.of(message));
+            return 1;
+          } catch (err) {
+            ctx.source.sendFailure(Text.of(String(err.message || err)));
+            return 0;
+          }
+        })))));
+  e.register(commands.literal('ld-travel').requires(source => source.hasPermission(2)).then(inspect).then(resolve));
+});

@@ -1,0 +1,35 @@
+{
+  "任务": "XH8 异常行程恢复",
+  "实现": "gpt-6.1-sol/xhigh",
+  "独立复核": "gpt-6.1-terra/xhigh，21/21",
+  "成本": "Token、缓存、费用未知",
+  "交付": "权限2维护命令ld-travel inspect及resolve，沿原令牌complete/resume/close；已到达可按原落点补完成，原路线仍合法安全可续行，已派发且结果无法确认可核据收尾。收尾保留费用、操作者、理由和时间，落盘确认后解除新报价占用。",
+  "决策": "无法确认到达的已派发行程采用维护核据收尾并保留原费用，避免重复执行和费用复制。原paid退款沿现有账房事务。",
+  "运行命令": "LD_TEST_HOST=ld-win tools/scripts/remote.sh scenario xh8_recovery",
+  "首轮": {
+    "报告": "tools/reports/scenario/xh8_recovery-1113-2331.json",
+    "通过": 17,
+    "失败": 2,
+    "原因": "场景将正常下线重登等同写后崩溃读取，PlayerList.remove会保存内存覆盖故障快照，后续场景被未完成行程阻断。",
+    "修正": "直接读取实际.dat并加载隔离原生玩家，另验正常重登；源码保持冻结。"
+  },
+  "最终自测": {
+    "报告": "tools/reports/scenario/xh8_recovery-1113-2334.json",
+    "通过": 24,
+    "失败": 0,
+    "退出码": 0,
+    "TPS": 20,
+    "覆盖": "原生命令权限/令牌/理由、到达小偏移与一格边界、已失效旧落点补完成、合法续行、核据收尾、保存前后故障、磁盘直接加载、正常重登、原费用与重复操作、普通完成保存故障定向回归。"
+  },
+  "独立证据": "tools/reports/xh8/异常恢复独立复核.json",
+  "日志": "自测两轮及独立复核各30类ERROR/异常签名，独立相对最终自测新增0；完整QA-001-M1性能与运行期差集待测。",
+  "证据等级": "对，Sol核源哈希与Terra实际重跑后局部技术终核通过。",
+  "未测": "本次真实断电、跨Java重启、保存操作时延与p95 MSPT、正式猎场往返、自然收支、端/人/久及完整M1。旧有未改订单和定价证据沿用。",
+  "SHA256": {
+    "pack/kubejs/server_scripts/xh_services.js": "b348b9626ec9edb6334032e2605498c0c3df44c8fa82c72e7bcbd236f994f993",
+    "pack/kubejs/server_scripts/20_economy.js": "402f11b50e50f89faa2ca7d86273e134288625a8ee905b647cce4d42b6c38ab7",
+    "tools/scenarios/xh8_recovery.js": "aacf35dfc7bb6be0ae13160fe76ae70dd822ae52cbb8ab44fd25cb8a1deb66d7",
+    "tools/scenarios/xh8_recovery_review.js": "0e9f550fbe4fad2def30bcc7d2962e3d07b9b0e45097427fcd5397afda4e10a6",
+    "tools/scenarios/_lib.js": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898"
+  }
+}

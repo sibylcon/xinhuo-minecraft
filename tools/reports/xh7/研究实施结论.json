@@ -1,0 +1,34 @@
+{
+  "执行模型": "gpt-6.1-terra/xhigh",
+  "用量": "未知",
+  "领卡哈希": "tools/reports/p19/continuation-claim.json",
+  "扩围认领哈希": "tools/reports/xh7/研究扩围认领.json",
+  "测试": {
+    "命令": "LD_TEST_HOST=ld-win tools/scripts/remote.sh scenario xh7_research",
+    "报告": "tools/reports/scenario/xh7_research-1113-2355.json",
+    "退出码": 0,
+    "最终独立断言": 29,
+    "失败": 0,
+    "证据级别": "对",
+    "说明": "服务器玩家对象真实合成、放置、右键与原生tick，原料和场地由夹具准备。同tick放置并投入的自然灌注签发；原生放置事件取消、同tick拆机换实体均不冒签。科技与魔法首次各得配置的15经验且方向正确；原生重登去重。未来版本故障排除后真实右键只补发一次。原生漏斗取出青金石及转入魔源宝石而未签研究；未由真人操作。",
+    "日志差集": "相对首次研究场景无新增异常签名；XH7未来版本警告为主动故障注入。旧基线已有的RecipeBookCategories加载错误不计为本次新增。"
+  },
+  "已有独立复核": "Sol xhigh的旧归属时序源码 6387a8e8 版本在 tools/reports/scenario/xh7_research_review-1113-2352.json 获7/7，登录故障恢复前后经验和方向均6→21，写奖后的refresh异常由真实右键恢复一次且不重发；首次复核把既有6经验当作0导致误判，修正夹具为实际增量后重跑通过。本次2e6de063仅改归属时序，最终同tick源码独立复核尚在接续。",
+  "XH13集成回归": "Terra/xhigh使用同一最终研究源在ld-test原样重跑XH13，29个不同断言全部通过，原始报告tools/reports/scenario/xh13-1113-2354.json，复核记录tools/reports/xh13/本批集成独立复核.json；仅证XH13集成，不代替Sol对XH7专项独立复核。",
+  "静检": "xh_research.js、22_guild_ui.js、xh7_research.js、xh13.js的node --check通过；已跟踪相关文件git diff --check通过。",
+  "源码及场景哈希": {
+    "pack/kubejs/server_scripts/xh_research.js": "2e6de0630aff6502b550ff2a1893dda45686eaa89631640a5ac76915f594f847",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "a436fd6ba9abe39e34779566e97c285c4ead35553ad7db3e045774b644e1a4b7",
+    "tools/scenarios/xh7_research.js": "757b7d5b0b20258fb9a33b7be189d0dc366cbe61583d9298beadb74f22998579",
+    "tools/scenarios/xh13.js": "fc57b03d99ef6bf77305464a81ed666a36d1d387b00e537d31482b8d7fa2683c",
+    "pack/kubejs/server_scripts/27_level.js": "85471972eece7ee2ef291930c5334cd333aca257166ac3228a14b7c7c112a100",
+    "pack/kubejs/config/liandong_level.json": "ead41607e634d4d9a4b221493c0414b4be2f93ef86ecbb6ccba273af124bac26"
+  },
+  "未测": [
+    "Sol独立复核最终同tick源码进行中",
+    "区块卸载中断未注入实测",
+    "真实购买交易未用于反证；已以外来物入包和原生漏斗转移反证",
+    "完整晋升、个人试炼、自然获取与首次晋升耗时、图形客户端、真人多人及长期体验未测"
+  ],
+  "状态": "本人研究分项自测，待独立复核；不构成整卡验收"
+}

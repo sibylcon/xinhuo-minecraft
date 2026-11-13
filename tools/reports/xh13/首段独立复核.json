@@ -1,0 +1,37 @@
+{
+  "任务": "XH13 首段分项独立复核",
+  "实际模型": "gpt-6.1-terra/xhigh；实现者为另一会话 gpt-6.1-sol/high",
+  "复核结论": "受测魔源收藏与一阶灌注分项通过；不代表XH13整卡或M1通过。独立复核时所见执行者第三跑压板0rpm失败，其后主窗口已补证，见后续主窗口补证。",
+  "命令": "LD_TEST_HOST=ld-win tools/scripts/remote.sh scenario xh13_review",
+  "运行结果": "退出码0；报告累计17通过0失败，其中setup的8项在finish重复输出，实为9项不同断言；测试服TPS 20，启动26秒。",
+  "独立证据": {
+    "自然生产": "真实玩家右键放一阶灌注室并投入青金石，无外部魔源，经1796原生tick为魔源宝石。物品、场地为夹具准备；只观察产出，不冒充自然资源获取或整段耗时。",
+    "首档": "真实菜单上交16个宝石：5铜、10 sorcery经验，engineering不变；副手保留4个；重复上交和检查不重发；不签本人研究。",
+    "旧记录": "以玩家内存NBT模拟source_gem已上交16、已领取1档及既有10工程经验；检查不回补或修改既有工程经验，再上交48个后2档发15铜、30魔艺经验。此项不等于真实旧档磁盘迁移与重启。",
+    "留料": "收藏魔艺分类显示晋升留魔源宝石4与主背包上交扣光提示；另测副手4个保留。"
+  },
+  "静态核对": "五个冻结源哈希与tools/reports/p19/测试快照.json的22:52最终待测快照一致；收藏上交、奖励类别及GUI指导按冻结源只读审查。并行实现期间发现二阶夹具缺版本及成长等级，已反馈实现者修正；本次不把夹具静态修正当压板实测通过。",
+  "原始报告": "tools/reports/scenario/xh13_review-1113-2255.json",
+  "sha256": {
+    "tools/scenarios/xh13_review.js": "6ace1758e4e8f42458face22f4e0c1aca3e89a183699465b1b1d1b502458a386",
+    "tools/reports/scenario/xh13_review-1113-2255.json": "34ef57e43efb03503b7b1b33c881328d8da9f7f61b0f596ef07dedcf4847798e",
+    "tools/reports/scenario/xh13-1113-2252.json": "ba5d44b15ebba3ad28311b8c249f7803723559858d1e15d4c0dd1e0feaa75c37",
+    "tools/reports/p19/测试快照.json": "eb0f63c2a5a373845cbc4e1c93530cacbe216c6053a18e8ce52c63eda0f29271",
+    "tools/scenarios/_lib.js": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898",
+    "pack/kubejs/config/liandong_access.json": "800a26eb6f77dda3fc864e52e81bcbc546064c62600f7e7783943df009b3677f",
+    "pack/kubejs/server_scripts/xh_access.js": "b0ed38a9d151c6ba2b4e7b9176f883db6820506724df73357e97419fa8760016",
+    "pack/kubejs/config/liandong_collections.json": "2485f6a583cdcf6bd2a9ad54a29f001881adce575011eaa39f902eee840c0d0c",
+    "pack/kubejs/server_scripts/26_collections.js": "8ec31aab6fa312782b7d4f39875b8031e8a23073adb9005947495f3aad2c17a4",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "cc5e5db3ffd86ece7158de879ef7ff85f33b7cccbb3fceec84ea01fad6b707d4"
+  },
+  "异常签名": "31种；与同测试机执行者第三跑 xh13-1113-2252.json 比较，签名及次数差集均为空；保留既有异常，不代表全面无错误。",
+  "后续主窗口补证": {
+    "来源与范围": "Sol/xhigh依据水轮朝向新证据调整场景夹具后亲跑；本独立复核窗口只读核报告及当前源哈希，未亲跑压制。",
+    "报告": "tools/reports/scenario/xh13-1113-2300.json",
+    "报告SHA256": "54cc4d5e81805b782942866b273663f1ed4ff0edb95b185a4016d8bdbd70bfd9",
+    "当前补证场景SHA256": "1fbd4788a355fa97a9940060890804ddb563028119d99556bb8e56a6ce53f6ae",
+    "核对结果": "最终finish为29项不同断言全部通过，setup/start/finish累计70项含重复；TPS 20。自然生产记录水轮-8rpm、压机-8rpm、压出create:iron_sheet且灌注宝石，1586 tick。当前场景水轮与压机均设facing east；五游戏源当前哈希与本独立复核冻结源一致。该补证是Sol自检，不是Terra独立亲跑压制。"
+  },
+  "未测与依赖": ["压板预设二阶自然加工已由Sol后续自检证明，本独立复核窗口未亲跑压制", "真实旧档经磁盘重载及Java重启的经验迁移", "自然采集、自然经济、首次晋升总时长与本人研究签发", "受控机器持续授权及共有人、端/人/久和整卡验收"],
+  "隔离与成本": "ld-win运行完成退出，场景释放区块强加载及夹具；未修改游戏源或STATUS。实际模型用量及费用未知。"
+}

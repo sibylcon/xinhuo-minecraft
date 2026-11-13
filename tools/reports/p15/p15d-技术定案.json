@@ -1,0 +1,118 @@
+{
+  "时间": "2026-11-13",
+  "执行": "gpt-6.1-terra/xhigh，Sol有界派工",
+  "任务": "P15d 静态技术定案；不是实现或验收通过",
+  "成本": "实际模型用量与费用未知",
+  "基准": {
+    "顾问所审提交": "1b549fb3cbe449fed8768125d8a93ac557b8ee90",
+    "认领记录": "tools/reports/p19/认领.json",
+    "认领卡哈希": "a466dc3abd003dc6af159aada0352774443a75e8287fe8543f6e17df3590afd9",
+    "主窗口追加派工后写前卡哈希": "326b2ff658d8085cb8ebd67f71603f45f250b4374487876655cb3b2a05e61872",
+    "神化jar": "test-server/mods/Apotheosis-1.21.1-8.9.0.jar",
+    "神化jar_sha256": "23a8b4a21d0d8744f097c77c8a96fcba14c4b95f3b1bb542412f40dab272872e",
+    "NeoForge21.1.264_sha256": "dd8680641ad05f3d796a77829c682ee999e3907e3dae77074c39ee804dc33411",
+    "KubeJS2101.7.2-build.377_sha256": "df9a8458b1f83fed06ba54684977911795a5153a462b81a610895f5b1f2f0cbf",
+    "局部探针_sha256": "c97d671535ba9a42bf2085f43639a1feff42b3b2e477671acd7316c982e9d265",
+    "执行结论_sha256": "0ecd31a1dffc6c5a04c396aebc87e490e9f727775668039ca7ded02fac5a67ee",
+    "独立复核_sha256": "a53fef3b546b0804c1f264efc658f1659412aa9d70f7d9ce99c6b61362ba5257",
+    "顾问原文_sha256": "065c4c736d086448bea9fed813fc11d3a7331f75f695ce954642423d813c1b44"
+  },
+  "方法与实际命令": [
+    "bash tools/scripts/handoff_check.sh（只读，模型 gpt-6.1-terra/xhigh；未连线上）",
+    "shasum -a 256 对以上本地文件核哈希；认领后主窗口追加派工段，已确认并保留",
+    "tools/temurin-21/jdk-21.0.13+9/Contents/Home/bin/javap -c -p -classpath test-server/mods/Apotheosis-1.21.1-8.9.0.jar <类名>；类包括 GenContext、ApothMobEvents、Elite、Invader、EliteRegistry、InvaderRegistry、AugmentRegistry、ContextualLootModifier、AffixLootModifier、AffixConvertLootModifier、GemLootModifier、AffixHookLootModifier、WorldTier",
+    "同一 javap 对 ApothMobEvents 使用 -v -p 读取 SubscribeEvent 注解；对 NeoForge universal jar 读取 FinalizeSpawnEvent 签名与字节码",
+    "python3 zipfile 读取实际神化 jar 内 global_loot_modifiers.json 与各 loot_modifiers JSON；rg 查项目已有 NativeEvents 与场景",
+    "本批不起服、不重探针、不改游戏源或jar；引用既有 p15d-结论.json 与 p15d-复核.json 的独立实测"
+  ],
+  "已证边界": {
+    "先前动态": "普通僵尸仅TierAugment：低区两种最近玩家护甲2，高区均22；低区两次跨区真实攻击击杀时死亡事件将腐肉替换为测试铁锭。原场景及独立复跑均6过2失败，高区未被杀死；地面掉落未证。此为局部对级，不证明精英、入侵者、原生装备宝石隔离或概率。",
+    "本批": "静态字节码与资源核查；完整隔离仍未通过，XH6依赖不得放行。"
+  },
+  "实际调用链": [
+    {
+      "环节": "生成",
+      "证据": "ApothMobEvents.finalizeMobSpawns 为 LOW。检查 isCanceled/isSpawnCancelled；找最近玩家，无玩家直接返回；forPlayerAtPos(rand,player,mob.blockPosition) 从该玩家读 WorldTier、luck、GameStages，维度与生物群系由位置提供。随后 trySpawnInvader，成功则直接返回，否则 tryAugmentations（先 TierAugment，再随机 Augmentation）后 trySpawnElite。",
+      "推论": "同区不同最近玩家可影响最初的档位与其他上下文；末端撤 TierAugment 无法撤销前面入侵者或其他随机结果。"
+    },
+    {
+      "环节": "入侵者",
+      "证据": "trySpawnInvader 对 NATURAL/CHUNK_GENERATION 的 Monster 按上下文档位、维度类型 spawn rules、玩家 cooldown、概率、地表和 BasicBossData 条件选择 InvaderRegistry.getRandomItem(ctx)，createBoss(level,pos,ctx)，addFreshEntityWithPassengers 后对原实体事件 setCanceled(true) 与 setSpawnCancelled(true)，并按上下文玩家及档位设冷却。",
+      "推论": "替代实体不能只给原普通怪打出生区标签；需要在入侵者实际加入世界前将来源区传递给新实体，同时保留冷却/通知/仇恨和成功后不再执行增强/精英的原有语义。"
+    },
+    {
+      "环节": "精英",
+      "证据": "trySpawnElite 先 EliteRegistry.getRandomItem(ctx,entity)，条件与概率通过后写 apoth.miniboss 和 apoth.miniboss.player；EntityJoinLevelEvent 上 LOWEST 的 delayedEliteMobs 按 UUID 找原玩家、失败找最近玩家，再用 forPlayerAtPos 构造新上下文，取 registry 并 transformMiniboss；initElite 使用 ctx 配置装备/词缀、属性等。",
+      "推论": "出生时固定首个上下文不足：加入世界延迟初始化也必须使用同一出生区档；验证需观察已初始化后的装备/属性且覆盖区块重载避免重复。"
+    },
+    {
+      "环节": "掉落",
+      "证据": "ContextualLootModifier.doApply 的双参数版本调用 GenContext.forLoot，再调用受保护的三参数实现。forLoot 按 THIS_ENTITY、ATTACKING_ENTITY、DIRECT_ATTACKING_ENTITY、LAST_DAMAGE_PLAYER 顺序找玩家，无玩家返回 null；其档位取玩家 WorldTier，luck 来自 LootContext，biome 取玩家位置，stages 取玩家。AffixConvert 以该上下文转换现有物品；AffixLootModifier 选择词缀装备及稀有度；GemLootModifier 选择纯度及宝石。AffixHook 是另一路词缀回调，不能盲目禁用。",
+      "推论": "出生区标记本身不会改变原生选档；死亡后 LivingDropsEvent 改列表已晚于这些选择，不能作为原生装备/宝石隔离证据。"
+    },
+    {
+      "环节": "实际内置掉落资源",
+      "证据": "jar 中 affix_loot_injection 以 chests.*、twilightforest structures.* 为主，不应笼统声称其给所有怪增加装备；affix_conversion 的通配条目可处理原有装备。gem_entity_drops 与 gem_entity_drops_from_real_players 分别有 killed_by_player 与 killed_by_real_player 条件，默认机会 0.005 与 0.04；具体叠加及实际覆盖须动态验证。精英装备亦可来自生成期。",
+      "推论": "必须分别核装备产生来源、宝石两个修改器、其他模组及已有词缀物品；切勿全清掉落或重复再生成。"
+    }
+  ],
+  "显式上下文与现有能力": {
+    "签名": "public static GenContext.standalone(RandomSource, WorldTier, float, ServerLevel, BlockPos)，实际8.9.0 jar已存在；public record 构造器亦存在。standalone 固定 stages=空集，dim/biome取 level/pos，不能误称与玩家上下文完全等价。",
+    "可表达": "KubeJS/NativeEvents 已实证监听 FinalizeSpawnEvent、LivingDropsEvent、可读写实体状态和调用 TierAugment；静态存在公开 EliteRegistry.getRandomItem(ctx,entity)、Elite.transformMiniboss、InvaderRegistry.getRandomItem(ctx)、Invader.createBoss(level,pos,ctx)。Java 签名存在不等于脚本桥接与全流程已实测。",
+    "缺口": "原生 FinalizeSpawnEvent 无 GenContext setter，神化监听器内部自己选玩家并存为局部变量；延迟精英及 forLoot 也独立构造。该事件支持取消，但 setSpawnCancelled 作用于实体是否生成，setCanceled 也影响原版 finalize；不能证明可仅禁神化监听并保留正常原版/其他模组。神化私有 trySpawnInvader/tryAugmentations/trySpawnElite 封装了分支及副作用；没有发现可直接按区域替换其局部上下文的现成 KubeJS 入口。此为所查公开入口和现有实测的缺口，不宣称数学上证明所有脚本技巧不可能。",
+    "数据条件": "全局 loot modifier 可通过数据配置条件/范围，维度类型也有入侵规则，但同一维度不同位置/出生区实体不自动成为 GenContext 档位。仅按维度覆盖无法实现一维度分区；全局关闭或改全服权重会影响其他地区。"
+  },
+  "方案对比": [
+    {
+      "方案": "现有152模组脚本和数据",
+      "范围": "可做出生标记、普通怪指定 TierAugment 局部能力及自定义掉落事件；可手工调用公开生成器作隔离实验，必须证明脚本访问、正确条件和原生默认路径不重复。",
+      "缺点": "当前没有已证方式仅按区域让神化完整原生事件及死亡 GLM 提前读取出生档；自行复制整个神化调度/副作用或禁用功能再重写有漂移、遗漏、重复和更改其他区风险。只把范围缩为普通怪/自定义物品不满足现卡原生隔离目标，不能作为正式完整方案。",
+      "风险": "高，未测"
+    },
+    {
+      "方案": "最小兼容适配（概念设计，尚无授权实施）",
+      "范围": "同一维度区块坐标到区域映射；在受控怪首次生成确定并持久记录来源区/版本/档位，并在入侵者替代和相关伴随实体链上显式传播。把神化生成 forPlayerAtPos、精英 delayedEliteMobs 构造、死亡相关 ContextualLootModifier.forLoot 的上下文构造分别针对已标记来源实体替换为区域上下文，其他实体保留原有路径；尽量在原调用点仅替换上下文而非复制默认流程。",
+      "关键语义": "保留真实玩家、运气、GameStages、随机数、维度及生物群系等非档位语义；仅覆写 tier，必要时用公开构造器复制原上下文而不是直接用 stages 为空的 standalone。明确生物群系沿用原实现或固定出生点，不静默更改；无玩家时原逻辑返回 null 的条件须保留，不能凭出生标记扩大掉落资格。怪物、投射物/击杀、入侵者装备和宝石均按声明的来源区；其他世界/无标记怪按原逻辑。",
+      "防重复": "优先保留神化现有一次调用并只换其区域上下文；不得同时调用旧默认和自建生成路径。为实体写入来源和初始化状态，处理重入、区块重载/重启、精英延迟一次性和入侵者替身继承。死亡时仅替换该次合格怪物的相关上下文，保留其他 loot modifiers 和条件，普通掉落不得清空；检查同时适用的宝石 GLM 仍遵守其原生规则。",
+      "风险": "可能需兼容模组或受控字节码注入；具体技术形式、KubeJS与其他模组互操作和注入点稳定性未证，版本升级需按方法签名与字节码重新核验；记录 provenance 及旧实体无标签策略。当前固定152模组且禁止未授权补丁，因此只作候选、不实施。"
+    }
+  ],
+  "推荐": "保持一维度分区、原生怪物装备宝石与出生区跨区归属；短期仅沿已证分项推进不依赖 XH6 的工作，原依赖继续阻塞。推荐在有相应授权和独立复核后优先评估最小兼容适配，先证明三个上下文替换与替身传播的可行性，再实施；不要把改玩家 WorldTier、末端重置属性、重写全量生成或替换铁锭视作完整方案。现有152模组路线若无法证明原生隔离就如实保留缺口，不擅改玩法或冒充通过。",
+  "工作量估计": {
+    "范围": "技术估计而非已耗工时；覆盖最小设计、实现、隔离验证、修复、独立复核及交接，不含发布和长期运营。",
+    "人时": "约24–48强模型工程人时，含设计与确认4–8、接口及持久/替身实现8–16、场景与修复8–16、独立复核/交接4–8；仅粗估，测试机冷启动和随机/版本兼容可能使其翻倍或阻塞。",
+    "费用": "模型费用、用量及外部服务成本未知；不可由人时换算为实际费用。",
+    "维护": "中高：依赖神化8.9.0内部调用与事件顺序、NeoForge/KubeJS版本；升级需重验调用点、条件、GLM、精英重入、入侵者副作用及非猎场回归。"
+  },
+  "最短动态★验证矩阵": [
+    {
+      "项": "生成固定档与对照",
+      "要求": "隔离低/高区，低/高档真实玩家交叉作最近玩家；自然生成普通怪比较真实属性、随机增强与同条件高区对照；核未标记区仍走原版，事件只执行一次。"
+    },
+    {
+      "项": "出生区、跨区、真实击杀及地面产物",
+      "要求": "至少低区出生引至高区及高区出生引至低区，由异档真实玩家攻击击杀；观察实际死亡与地面原生装备组件/稀有度和宝石组件/纯度，记录实用断言与非神化掉落保留；可控配置使独立原生路径触发但不把概率样本当分布；含无合格玩家不产出资格回归。"
+    },
+    {
+      "项": "精英延迟",
+      "要求": "控制精英可触发且记录第一次来源区，生成与加入世界之间切换最近玩家/档位；观察实体加入后实际精英词缀装备及属性仍按出生档；区块卸载/重载及服务端重启后核不重复初始化。"
+    },
+    {
+      "项": "入侵者替身",
+      "要求": "控制触发低/高区入侵者，检查原普通怪取消、替代实体来源区传递、实际装备与属性、冷却及只生成一次；跨区真实击杀核地面产物。"
+    },
+    {
+      "项": "独立复核和概率边界",
+      "要求": "另一模型至少独立重跑低区高档近邻或跨区真击杀★反例，核运行前源哈希、环境与日志；单次强制触发不代表自然概率，分布、端/人/久另测。"
+    }
+  ],
+  "未测": [
+    "脚本桥接直接调用 standalone 与公开生成方法",
+    "替换三个原生上下文的实现可行性与兼容方法",
+    "低高区真实跨区地面神化装备及宝石",
+    "精英延迟、入侵者替身、重入和存读恢复",
+    "受影响其他模组、非猎场回归及概率分布",
+    "本批未起测试服、未独立动态复核，端/人/久未测"
+  ],
+  "下一步": "Sol核对本定案并保留原卡独立验收；若要实施兼容补丁或更改模组清单，依项目授权边界先取得相应授权，先做范围最小的验证，不重跑未变的旧失败。"
+}

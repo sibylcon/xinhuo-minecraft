@@ -1,0 +1,41 @@
+{
+  "冻结时间": "11-13 22:46",
+  "pack文件数": 873,
+  "pack内容摘要SHA256": "c2ddd7e45b5044ddf4c2ded66a2cd690717ad2582e7826e8ba8aa91d86fc7c44",
+  "本批源": {
+    "pack/kubejs/config/liandong_access.json": "ff3aed70912c8842e58d5e666ce92c65de042eaafe510a5a15e8a08f4ef8fad8",
+    "pack/kubejs/server_scripts/xh_access.js": "b0ed38a9d151c6ba2b4e7b9176f883db6820506724df73357e97419fa8760016",
+    "pack/kubejs/config/liandong_collections.json": "2485f6a583cdcf6bd2a9ad54a29f001881adce575011eaa39f902eee840c0d0c",
+    "pack/kubejs/server_scripts/26_collections.js": "8ec31aab6fa312782b7d4f39875b8031e8a23073adb9005947495f3aad2c17a4",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "f5999746e1572cd0d6029bfd2bb4038bd2b5543f1669ec8d332788e1f8cb060f"
+  },
+  "脚本": {
+    "tools/scenarios/xh11.js": "ca0a01892d0658546ab5153f13dd3132dedb311468ba1a6b26494efd89d6156d",
+    "tools/scenarios/xh13.js": "7cc3fb21458283a5e87a9741b76dfd623edb8dae4ba6da7ee9aee5abe93677e9",
+    "tools/scenarios/_lib.js": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898"
+  },
+  "测试机": {
+    "ld-test": "Sol原生xh11后Terra独立xh11_review",
+    "ld-win": "Sol原生xh13后Terra独立xh13_review"
+  },
+  "更正": {
+    "时间": "11-13 22:50",
+    "原因": "首跑Ars实际注册名含glyph_前缀，修配置键",
+    "pack/kubejs/config/liandong_access.json": "800a26eb6f77dda3fc864e52e81bcbc546064c62600f7e7783943df009b3677f"
+  },
+  "最终待测快照": {
+    "时间": "11-13 22:52",
+    "pack内容摘要SHA256": "e2baab31eca1dd7f5ebd38674c6e7bdcf9662b464876983101fd2be68805d6d3",
+    "源": {
+      "pack/kubejs/config/liandong_access.json": "800a26eb6f77dda3fc864e52e81bcbc546064c62600f7e7783943df009b3677f",
+      "pack/kubejs/server_scripts/xh_access.js": "b0ed38a9d151c6ba2b4e7b9176f883db6820506724df73357e97419fa8760016",
+      "pack/kubejs/config/liandong_collections.json": "2485f6a583cdcf6bd2a9ad54a29f001881adce575011eaa39f902eee840c0d0c",
+      "pack/kubejs/server_scripts/26_collections.js": "8ec31aab6fa312782b7d4f39875b8031e8a23073adb9005947495f3aad2c17a4",
+      "pack/kubejs/server_scripts/22_guild_ui.js": "cc5e5db3ffd86ece7158de879ef7ff85f33b7cccbb3fceec84ea01fad6b707d4"
+    },
+    "场景": {
+      "tools/scenarios/xh11.js": "78415965693bb5dd6f0c7865b2d68458b7c0a91e14904006f0e498388e8aa8e9",
+      "tools/scenarios/xh13.js": "1fbd4788a355fa97a9940060890804ddb563028119d99556bb8e56a6ce53f6ae"
+    }
+  }
+}

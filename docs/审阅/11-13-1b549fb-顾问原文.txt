@@ -1,0 +1,256 @@
+薪火顾问意见｜1b549fb｜下一步建议
+日期：2026-11-13（北京时间）
+审阅提交：1b549fb3cbe449fed8768125d8a93ac557b8ee90
+对照提交：c2c3c85adf5a114287a9882b1b60f1a6f68ec9cc
+
+一、总体结论
+
+本次可以认可为“完成两处边界修复，并补清两项关键能力的限制”。现有证据边界写得清楚，失败与未测没有冒充通过；但共享生产授权、神化固定区域、正式猎场和真实晋升仍未完成，M1尚未形成完整可玩体验。
+
+本次相对父提交只有一个提交，涉及42个文件；正式游戏源修改集中在20_economy.js和xh_services.js两个脚本，其余主要为场景、记录和规划材料。这个分布说明本轮交付主要是修复与技术调查，不能由文件数推算工作耗时、模型效率或完成比例。[S1][S2]
+
+我的下一步推荐：让两个关键接口尽快形成有证据的技术定案，同时把已具备条件的首段内容实施出来。下轮应争取同时交付“明确的阻塞去向”和“新增可玩的一段旅程”。具体架构、排期、模型分工由Codex判断。
+
+复审方式：核对固定SHA差异、源代码、场景、原始JSON与结论，并交叉查阅相关模组官方源码。本次未启动Minecraft测试服，未查询线上状态，不能替代项目要求的原生场景独立验收。下文的运行结果均明确来自仓库已提交证据。
+
+二、本次成果如何认定
+
+1. XH8旅行到达口径：本次修复成立。
+实时位置与保存后NBT位置都使用同一arrived()：同维度、三维距离平方小于1。原来的“实时小于1格、落盘各轴误差不超过0.01格”冲突已消除。执行报告16/16、独立报告15/15，覆盖小幅偏移、恰好1格、真实重登及重复确认。可以沿用，不必在代码没有相关变化时重复整套验证。[S3][S5][S26][S27]
+
+2. XH8晋升前固定收入：本次修复成立。
+固定新手订单由等级小于10改为有效文明阶位小于1。Lv10尚未晋升时继续有粮仓与建设订单，真正开拓后退出固定安排，降回安身恢复，领取账本仍去重。测试中的等级和阶位是隔离准备，不能据此宣称真实晋升已经实现。[S4][S5]
+
+3. P15c持续生产授权：调查有进展，功能未通过。
+已证独立设备标记能在NBT写盘重建及脚本重载样本中保留；清除Create原有Owner后，无人时仍能自然生产。
+关键反例是：加工还剩46 tick时改过滤，过滤明确拒绝合金，缓存配方仍产出1个安山合金；独立复跑一致。因此“换过滤就能撤销正在加工的授权”应从候选中排除。
+9/9是探针断言通过，其中包含反例复现成功。它不等于共享机器持续授权通过。真实权限账本、全体失权暂停、合法共有人维持、恢复一次结算、区块卸载和整服重启仍未证。[S6][S7][S23][S24]
+
+4. P15d固定区域：普通属性局部成立，完整原生隔离未通过。
+普通僵尸低区护甲2、高区22在异档玩家靠近时保持一致；低区怪跨区后进入了死亡事件，事件中的腐肉被替换成测试铁锭。
+这不能证明神化精英、入侵者、原生词缀装备、宝石和稀有度已经按区域固定，也没有证明实际地面掉落与拾取。
+6过2失败包含两个区域加载准备项，不能换算成“完成75%”。两只高区怪剩0.04475血，是当前夹具单次攻击没有完成击杀；不是正式怪物无敌的证据，也不是区域方案不可行的证据。修好这一夹具只会补齐局部测试，核心上下文问题仍在。[S8][S9][S25]
+
+5. XH13：静态准备有用，尚未交付首段收藏和生产体验。
+四组候选、科技与魔法材料链、灌注室自充字节码已有预查。研究凭证、完整权限下的真实生产、自然获取耗时仍待实施和实测。猎场I/II的服务配置也仍为enabled:false、destination:null，正式进出尚未完成。[S10][S14]
+
+三、当前最值得处理的问题
+
+A. M1开放前的实际缺口：异常travelling需要可恢复
+
+这属于已有缺口，本次没有引入新回归。当前控制流如下：
+- 行程已经保存为travelling，但没有形成已保存的delivered；
+- 玩家不在原目的地，且路线关闭、目的地改变/不安全，或资格失效；
+- confirm重新校验而失败；
+- refundable只接受paid，不能退款；
+- quote拒绝存在travelling的新请求。
+
+结果是该玩家后续收费旅行服务可能持续被占住；不等于整个游戏或免费回程都被封锁。[S3]
+
+建议在M1开放前有一个可验证的维护收尾路径，恢复后能够重新使用旅行服务，重复执行不多扣、不重复退款。具体采用续行、受控撤销或维护补偿，由Codex根据事务证据选择；不要直接给所有travelling无条件退款。
+
+保存性能另列观察项即可：savePlayer调用saveAll、等待IO并回读NBT，一次正常新旅行涉及付款、travelling、delivered三次保存。这是测量依据，不是已经卡服的结论。现有TPS20不能替代操作时延和p95 MSPT；随M1实际联调记录一次即可，确有问题再调整保存粒度。[S3][S4][S26][S27]
+
+B. P15c下一轮应验证真正的产出前控制
+
+现有反例已足以排除Owner和改过滤作为持续授权方案。Create 6.0.10官方源码显示，缓存配方提交与重新匹配是分开的；搅拌器也存在失速/转速要求不满足时离开加工阶段的原生逻辑。[S28][S29]
+
+这提供了可研究的原生停机线索，但还不能证明现有脚本能可靠接入，也不能直接把修改转速、每tick改内部字段定为方案。应围绕一个实际属于M1受控清单的设备形成完整样例：
+- 有合法所有者时自然生产；
+- 开工后撤销最后一位合法所有者资格，阻止产物提交；
+- 仍有合法共有人时继续生产；
+- 恢复后原料、能量、产物无损且不重复；
+- 真实区块重载与服务端重启后仍按同一权限口工作。
+
+调查对象应贴近首段真正要开放的受控设备；搅拌盆证据不能自动代表压制机、研磨机或其他模组。无需为M1顺手铺开全包通用权限平台。
+
+C. P15d需要把区域档位接进原生选择过程
+
+实际8.9.0字节码报告已经指出：原生生成先按最近玩家构造上下文，再处理入侵者、增强与精英；最后改TierAugment不能撤销前面已经做出的选择。死亡战利品又从玩家上下文取档，出生区标签不会自动生效。[S8]
+
+下一次实验应回答：在不改变既定“一维度分区”玩法的前提下，现有脚本/数据接口能否在原生选档前传入区域上下文，并避免原生默认路径重复执行。
+
+官方1.21分支中GenContext.standalone提供显式档位入口，原生精英还存在稍后加入世界时再次取玩家上下文的过程。它们是值得核对的候选线索，并非部署版本8.9.0已完成兼容的证明。[S30][S31]
+
+建议继续复用神化原生怪物、装备与宝石生成。把腐肉整批清掉换成铁锭的测试只能证明事件可改，不能当正式战利品方案；临时改玩家WorldTier再改回，也没有覆盖延迟初始化和死亡上下文。
+
+若当前152模组与脚本接口确实无法覆盖，合理下一交付是一份短技术决策材料：准确缺口、排除过的入口、现有能力方案、最小兼容方案、预计总成本与维护风险、明确推荐。现行AGENTS禁止未经授权增减模组和增加兼容补丁，所以不能直接开做补丁，也不必现在让用户凭抽象名词选底层技术。[S21]
+
+D. 首段收藏、收入与晋升材料需要一起校准
+
+当前可核对的配置事实：
+- 固定新手订单：32小麦换20铜、64石砖换16铜，合计36铜；
+- 猎场I基础费用50铜，现有折扣和向上取整下Lv1至Lv10仍为50铜；
+- 首次晋升另需100铜及铁锭16、铜锭16、安山合金8、魔源宝石4；
+- 每日基础订单名额4、铜币上限200，另有轮值订单、收藏等来源。因此“固定两单不够第一次路费”成立，“经济必然死锁”尚不成立。[S13][S14][S15]
+
+下一轮应记录真实新玩家第一次赚钱、第一次付路费、冒险后净收入和首次晋升总耗时，不能只以测试注资验证交易成功。需要包含第一次死亡、零余额回家和继续目标的路线；沿现有XH12要求即可。[S20]
+
+工程收藏首档为上交64安山合金，魔法收藏首档为上交16魔源宝石；这两种材料还用于晋升。deposit会扣主背包内所有符合上交规则的物品，已有数量预览、库存变化检查与红字警告，因此这里不是“完全没有提示”的新漏洞。[S10][S11][S12][S22]
+
+我的产品建议是：首段指引先让玩家明确“留多少做设备/晋升、哪些可交收藏”，评估现有整批上交是否适合首段；不要把四组首档全完成擅自增加为首次晋升门槛。阈值和奖励应随自然路线测，不要仅凭静态数量改一轮数字。
+
+购买或代制产品可以按已定义规则用于上交型收藏，但不能充当“本人生产”的研究凭证。真实制造/灌注动作应为XH7提供独立证明，避免把两种规则混成一个全局溯源系统。[S10][S19]
+
+另有一个可在XH13顺带核对的小项：source_gem当前技能奖励仍指向engineering，综合成长方向映射为magic。先确认这是不是要保留的规则，再配合首段反馈处理；不能直接当作本提交新Bug，也不值得独立开一轮大整理。[S12][S15]
+
+四、对下一步工作的推荐顺序
+
+第一步：把两个技术阻塞变成有明确出口的决策。
+P15c围绕自然提交前控制，P15d围绕原生生成/掉落上下文，各保留一个小而关键的验证目标。已经被独立证明失败的同一机制，无新证据就不再重复。既不能把未证能力放行，也不应该只增加相同性质的探针和卡片。
+
+第二步：按真实依赖推进已有能力的首段实装。
+XH11已证的使用端入口可以形成可独立验收的分项；采集收藏、允许的原料加工和基础指引按所需分项推进。受控共享生产与神化原生隔离继续保留对应门槛。这样既维护验收标准，也避免一个尚未完成的通用能力把所有首段内容一起挂住。[S16][S17]
+
+建议近期面向玩家的结果保持为：
+赚到第一笔钱 → 完成一个有用途的收藏或真实生产 → 付费进入猎场I → 得到合法战利品并安全回来 → 看清晋升还缺什么。
+工程与魔法两条研究路线应逐步有真实可用实例，不只停在材料表。简明菜单/现有手册足够，不引入可视化任务树或FTB Quests。
+
+第三步：把真实晋升与二阶内容接成同一次体验。
+沿XH7完成两种可选研究路线的本人凭证、猎场试炼、材料与金币扣付；晋升后立即实际使用新增设备并进入猎场II。预设阶位可用于前置接口测试，但最终旅程必须由真实动作获得晋升证据。双击、重登、重启仍保持扣付与凭证一致。[S19][S20]
+
+第四步：用真实耗时校准慢成长和经济。
+继续保留升级慢一些的要求，以及首小时约Lv1到Lv2的候选方向，具体按实际路线调整。首小时通过技能、收藏、设备、研究和装备获得小进展；首次晋升总耗时单独记录，不强行要求首小时升到二阶。
+四路线逐步补证，正式M1仍需要覆盖完整范围。避免每次只调经验公式，却没有一条新玩家自然路线可以检验。
+
+五、对开发速度的具体意见
+
+这轮已经有多窗口并行，进一步增加窗口不一定解除关键接口阻塞。现有记录全部写成本未知，所以不能可靠判断哪种模型更省，或声称某个环节占掉了多少总时间。[S2]
+
+目前可量化的一点是：P15c最后两轮原始报告的boot_seconds为88和90秒。减少不必要的冷启动有潜在收益，但这两个样本不足以解释整个项目的速度。[S23][S24]
+
+建议沿既有执行器评估三种组合：
+1. 不涉及冷启动语义的兼容场景，尽量同进程批跑；
+2. 日常联调按机器负载评估常驻是否划算；
+3. 存档恢复、区块生命周期和真实重启仍安排必要冷启动。
+
+无需为了这件事恢复F47、另造调度平台或增加管理文档。可以用现有报告简单记录启动、执行、等待锁、重试耗时；新增一段玩家能完成的流程，比并行窗口数更适合作为近期交付指标。
+
+本次已通过的XH8边界、XH5旧修复和XH10安全证据继续沿用。新代码影响到对应路径才做定向回归；交易、权限和恢复的关键验证保留。
+
+六、本次顾问认可与保留
+
+认可：
+- XH8两处修复及其证据范围；
+- P15c持久标记局部能力和过滤缓存反例；
+- P15d普通属性/低区死亡事件的局部证据；
+- XH13预查作为实现输入；
+- 仓库对失败、未测、自然节奏未完成的如实记录。
+
+继续保留：
+- 完整共享机器持续授权；
+- 神化精英、入侵者、原生装备宝石的固定区域隔离；
+- 正式猎场I/II与材料迁移；
+- 本人研究、真实首次晋升和晋升后的二阶可用性；
+- travelling异常维护收尾；
+- 自然四路线成长、经济耗时、保存性能及端/人/久证据。
+
+这些保留项应随实际影响推进，不等于要求现在把整个后期系统全做完。当前最有价值的下一交付，是关键技术路径不再含糊，并有一段新的首段玩法真正走通。
+
+七、可直接转交的简版
+
+顾问复审基准：1b549fb3cbe449fed8768125d8a93ac557b8ee90。
+认可XH8旅行容差统一和按有效阶位保留新手订单，两项无需重复重做。
+P15c的9/9证明持久标记及“过滤挡不住缓存产物”的反例；P15d的6过2失败只支持局部普通属性与测试掉落事件，二者都未完成核心能力。
+建议下一轮围绕“真实产出前控制”和“神化原生选档上下文”形成有证据的技术定案，同时推进已具备条件的XH11分项和XH13首段内容；对应未证能力仍保留门槛。
+近期玩家交付目标：首笔钱→有用收藏/真实生产→猎场I合法战利品→安全返家→明确晋升缺口，再接真实晋升及二阶设备/猎场II。
+自然路线重点校准36铜固定双单与50铜首次路费、100铜晋升费，以及收藏上交与晋升材料的竞争；保留慢升级，首次晋升另记总耗时。
+M1开放前补travelling异常恢复，保存性能随真实联调测；已有通过项按变化回归。
+继续优先复用现有模组能力。若确有接口缺口，先给具体方案、成本风险和推荐；固定152模组与补丁授权边界仍有效。以上为顾问建议，实施方案、排期和分工由Codex判断。
+
+八、证据索引
+
+所有项目链接固定到本次审阅SHA。上游Create链接固定到6.0.10标签；Apotheosis的1.21分支仅作为候选接口线索，部署版本8.9.0行为仍以本项目实际jar证据为准。
+
+[S1] 本次提交
+https://github.com/sibylcon/xinhuo-minecraft/commit/1b549fb3cbe449fed8768125d8a93ac557b8ee90
+
+[S2] 本批交接
+https://github.com/sibylcon/xinhuo-minecraft/blob/1b549fb3cbe449fed8768125d8a93ac557b8ee90/tools/reports/xh8/边界交接.json
+
+[S3] XH8旅行代码
+https://github.com/sibylcon/xinhuo-minecraft/blob/1b549fb3cbe449fed8768125d8a93ac557b8ee90/pack/kubejs/server_scripts/xh_services.js
+
+[S4] 经济与保存代码
+https://github.com/sibylcon/xinhuo-minecraft/blob/1b549fb3cbe449fed8768125d8a93ac557b8ee90/pack/kubejs/server_scripts/20_economy.js
+
+[S5] XH8独立复核
+https://github.com/sibylcon/xinhuo-minecraft/blob/1b549fb3cbe449fed8768125d8a93ac557b8ee90/tools/reports/xh8/边界复核.json
+
+[S6] P15c独立复核
+https://github.com/sibylcon/xinhuo-minecraft/blob/1b549fb3cbe449fed8768125d8a93ac557b8ee90/tools/reports/p15/p15c-复核.json
+
+[S7] P15c场景
+https://github.com/sibylcon/xinhuo-minecraft/blob/1b549fb3cbe449fed8768125d8a93ac557b8ee90/tools/scenarios/p15b_create_auth.js
+
+[S8] P15d独立复核
+https://github.com/sibylcon/xinhuo-minecraft/blob/1b549fb3cbe449fed8768125d8a93ac557b8ee90/tools/reports/p15/p15d-复核.json
+
+[S9] P15d场景
+https://github.com/sibylcon/xinhuo-minecraft/blob/1b549fb3cbe449fed8768125d8a93ac557b8ee90/tools/scenarios/p15b_region_auth.js
+
+[S10] XH13静态预查
+https://github.com/sibylcon/xinhuo-minecraft/blob/1b549fb3cbe449fed8768125d8a93ac557b8ee90/tools/reports/xh13/首段预查.json
+
+[S11] 收藏代码与上交行为
+https://github.com/sibylcon/xinhuo-minecraft/blob/1b549fb3cbe449fed8768125d8a93ac557b8ee90/pack/kubejs/server_scripts/26_collections.js
+
+[S12] 收藏配置
+https://github.com/sibylcon/xinhuo-minecraft/blob/1b549fb3cbe449fed8768125d8a93ac557b8ee90/pack/kubejs/config/liandong_collections.json
+
+[S13] 经济配置
+https://github.com/sibylcon/xinhuo-minecraft/blob/1b549fb3cbe449fed8768125d8a93ac557b8ee90/pack/kubejs/config/liandong_economy.json
+
+[S14] 服务配置
+https://github.com/sibylcon/xinhuo-minecraft/blob/1b549fb3cbe449fed8768125d8a93ac557b8ee90/pack/kubejs/config/liandong_services.json
+
+[S15] 阶位、晋升及成长配置
+https://github.com/sibylcon/xinhuo-minecraft/blob/1b549fb3cbe449fed8768125d8a93ac557b8ee90/pack/kubejs/config/liandong_level.json
+
+[S16] 当前任务板
+https://github.com/sibylcon/xinhuo-minecraft/blob/1b549fb3cbe449fed8768125d8a93ac557b8ee90/docs/任务/README.md
+
+[S17] XH11受控使用范围
+https://github.com/sibylcon/xinhuo-minecraft/blob/1b549fb3cbe449fed8768125d8a93ac557b8ee90/docs/任务/XH11-首段阶位使用封口.md
+
+[S18] XH6猎场范围
+https://github.com/sibylcon/xinhuo-minecraft/blob/1b549fb3cbe449fed8768125d8a93ac557b8ee90/docs/任务/XH6-猎场首两区.md
+
+[S19] XH7首次晋升
+https://github.com/sibylcon/xinhuo-minecraft/blob/1b549fb3cbe449fed8768125d8a93ac557b8ee90/docs/任务/XH7-首次晋升四件套.md
+
+[S20] XH12完整旅程验收
+https://github.com/sibylcon/xinhuo-minecraft/blob/1b549fb3cbe449fed8768125d8a93ac557b8ee90/docs/任务/XH12-首段闭环独立验收.md
+
+[S21] 当前授权与角色边界
+https://github.com/sibylcon/xinhuo-minecraft/blob/1b549fb3cbe449fed8768125d8a93ac557b8ee90/AGENTS.md
+
+[S22] 收藏菜单已有预览和警告
+https://github.com/sibylcon/xinhuo-minecraft/blob/1b549fb3cbe449fed8768125d8a93ac557b8ee90/pack/kubejs/server_scripts/22_guild_ui.js
+
+[S23] P15c执行原始报告
+https://github.com/sibylcon/xinhuo-minecraft/blob/1b549fb3cbe449fed8768125d8a93ac557b8ee90/tools/reports/scenario/p15b_create_auth-1113-2152.json
+
+[S24] P15c复核原始报告
+https://github.com/sibylcon/xinhuo-minecraft/blob/1b549fb3cbe449fed8768125d8a93ac557b8ee90/tools/reports/scenario/p15b_create_auth-1113-2156.json
+
+[S25] P15d复核原始报告
+https://github.com/sibylcon/xinhuo-minecraft/blob/1b549fb3cbe449fed8768125d8a93ac557b8ee90/tools/reports/scenario/p15b_region_auth-1113-2154.json
+
+[S26] XH8执行原始报告
+https://github.com/sibylcon/xinhuo-minecraft/blob/1b549fb3cbe449fed8768125d8a93ac557b8ee90/tools/reports/scenario/xh8_boundary-1113-2152.json
+
+[S27] XH8复核原始报告
+https://github.com/sibylcon/xinhuo-minecraft/blob/1b549fb3cbe449fed8768125d8a93ac557b8ee90/tools/reports/scenario/xh8_boundary_review-1113-2151.json
+
+[S28] Create 6.0.10原生搅拌器
+https://github.com/Creators-of-Create/Create/blob/mc1.21.1-6.0.10/src/main/java/com/simibubi/create/content/kinetics/mixer/MechanicalMixerBlockEntity.java
+
+[S29] Create 6.0.10盆配方提交
+https://github.com/Creators-of-Create/Create/blob/mc1.21.1-6.0.10/src/main/java/com/simibubi/create/content/processing/basin/BasinOperatingBlockEntity.java
+
+[S30] Apotheosis官方1.21分支上下文（仅候选线索）
+https://github.com/Shadows-of-Fire/Apotheosis/blob/1.21/src/main/java/dev/shadowsoffire/apotheosis/tiers/GenContext.java
+
+[S31] Apotheosis官方1.21分支生成事件（仅候选线索）
+https://github.com/Shadows-of-Fire/Apotheosis/blob/1.21/src/main/java/dev/shadowsoffire/apotheosis/mobs/ApothMobEvents.java

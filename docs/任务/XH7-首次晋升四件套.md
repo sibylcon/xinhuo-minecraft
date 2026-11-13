@@ -1,8 +1,8 @@
 # XH7 首次晋升四件套
-状态：⬜ 11-12 Codex 总监按薪火新设计写卡 ｜ 档位：独立 ｜ 推荐：主程 ｜ 依赖：XH1、XH4、XH5、XH6、XH8、XH13 ｜ 要起测试服：是
+状态：🔍 本人研究分项本地技术已证；完整晋升待依赖 ｜ 档位：独立 ｜ 推荐：主程 ｜ 依赖：XH1、XH4、XH5、XH6、XH8、XH13 ｜ 要起测试服：是
 写入范围：`pack/kubejs/config/liandong_level.json`（晋升段）、`pack/kubejs/server_scripts/27_level.js`、`pack/kubejs/server_scripts/22_guild_ui.js`（晋升页）、对应中文语言文件、`tools/scenarios/xh7.js`、`tools/scenarios/g4.js`、`tools/scenarios/g7a.js`、`tools/reports/xh7/`；本卡；STATUS 自己那行；`docs/踩坑.md` 追加
-执行模型：gpt-6.1-sol ｜ 建议推理强度：high
-独立复核者：gpt-6.1-terra/high
+执行模型：gpt-6.1-terra ｜ 建议推理强度：xhigh（本人研究分项）；整段由Sol统筹
+独立复核者：gpt-6.1-sol/xhigh（本人研究分项）
 顾问复审：11-13用户转交[main@06ff0f5](https://github.com/sibylcon/xinhuo-minecraft/tree/06ff0f57bb1d8bbd2e862558ec3a337959dcc049)真实回复，本次仅源码、差异及证据一致性复审，未重跑游戏场景。采纳继续承接玩家真实研究、本人凭证和首次晋升联动，理由为XH4已证范围是接口及去重，测试输入没有晋升效力。
 
 ## 目标
@@ -39,3 +39,19 @@
 ## 顺手发现
 
 ## 验收记录
+
+- 11-14 Sol/xhigh核最终研究源2e6de063及实际报告，独立亲跑最终29项全过，另选登录补奖/写奖后刷新恢复7项全过；两路本人真实制造/搭建/自然完成与反证到对级，分项技术终核。原料由夹具准备，完整晋升继续待试炼、材料金币交付与自然路线。证据`tools/reports/xh7/研究独立复核.json`，成本未知。
+
+## 1b549fb顾问接续
+
+XH13首段采集/上交及允许生产按所需权限分项先行。个人研究须连接真实手工/动力或灌注动作与本人记录，购入和代制上交仅按收藏既定规则计数。科技及魔法两路分别核设备和晋升留料，四组收藏的首档进度作为可选成长内容。
+
+## 首次本人研究分项续批
+
+Sol指派Terra/xhigh正式实现，Sol/xhigh独立复核，当前激活本人科技/魔法研究分项，实现依赖为XH1四项配置、XH4有效研究经验接口及XH13原生基础生产已证范围。完整晋升等待XH6合法猎场及个人试炼。本批写入完整文件为pack/kubejs/server_scripts/xh_research.js（新）、22_guild_ui.js（研究/当前缺口入口）、tools/scenarios/xh7_research.js、tools/reports/xh7/研究*.json、本卡；配置与27_level.js只读，确有必要扩范围先交Sol核实。Sol独立场景为tools/scenarios/xh7_research_review.js。
+
+沿现行research_any/research_details，本人真实搭建与自然运行、真实制造或基础灌注须有服务器动作证据，购入/拾取/代制上交须保持未完成。不增加逐tick全世界扫描。★科技与魔法各一名新玩家亲手完成，缺动作及他人产物反证，重复/重登只获一次经验，旧接口夹具记录无法成为有效研究。玩家可从菜单看到已完成和具体缺口、收藏留料和下步指引。证据只覆盖本分项，完整四件套、自然耗时、端/人/久继续保留。ld-win专用测试，起服前与Sol确认pack冻结。
+
+- 11-13 Sol补充授权 `tools/scenarios/xh13.js` 仅研究相关断言与证据边界文案，认领哈希见 `tools/reports/xh7/研究扩围认领.json`；收藏来源、留料和其他断言保持。
+- 11-13 Terra/xhigh：本人研究、菜单和异常恢复接线；修同tick放置后投料，`LD_TEST_HOST=ld-win tools/scripts/remote.sh scenario xh7_research` 退出0，最终29项不同断言通过，真实对象与原生tick到对级；放置取消、同tick拆换、漏斗转移与重登去重已证。Sol先前独立亲跑旧归属时序版本的登录补奖和写奖后刷新恢复7/7，最终同tick版本待复核；哈希、日志差集及用量未知见 `tools/reports/xh7/研究实施结论.json`。
+- XH13使用最终研究源原场景回归29/29，见 `tools/reports/xh13/本批集成独立复核.json`；不代替Sol对XH7专项独立复核。区块卸载中断及真实购买交易未测；完整晋升、个人试炼、自然耗时及端/人/久仍未测，不将本分项标为整卡验收。

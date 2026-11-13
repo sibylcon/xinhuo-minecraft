@@ -1,0 +1,74 @@
+{
+  "实际模型": "gpt-6.1-sol/xhigh",
+  "时间": "11-13 23:04",
+  "范围": "接手XH13压制夹具及原首段分项单次补证",
+  "结果": "最终29项不同断言全过；输出累计70通过包括阶段重复",
+  "证据等级": "对；自然流水与原生机器tick",
+  "依据": "独立核实际Create WaterWheelBlock.hasShaftTowards/getRotationAxis读取FACING，将原夹具axis改facing east；源与原断言沿用。",
+  "运行命令": "LD_TEST_HOST=ld-win tools/scripts/remote.sh scenario xh13",
+  "原始报告": "tools/reports/scenario/xh13-1113-2300.json",
+  "原始报告sha256": "54cc4d5e81805b782942866b273663f1ed4ff0edb95b185a4016d8bdbd70bfd9",
+  "最终检查": {
+    "真实采石100计首档": true,
+    "cobblestone首档实发5铜与10本系经验": true,
+    "cobblestone重复检查不重发": true,
+    "未熟小麦不计": true,
+    "真实收熟麦50计首档": true,
+    "wheat首档实发5铜与10本系经验": true,
+    "wheat重复检查不重发": true,
+    "真实商店买原木不增加亲采收藏": true,
+    "背包取得石材小麦不伪装亲采": true,
+    "一阶合金轴水轮均真实合成": true,
+    "合金真实菜单上交64发首档并留副手晋升8": true,
+    "重复菜单上交不重发": true,
+    "一阶真实右键放置水轮": true,
+    "一阶真实右键放置灌注室": true,
+    "真实右键青金石进入灌注室": true,
+    "四组分类首段信息齐备": true,
+    "分类入口无重复快捷格": true,
+    "明确晋升留料8和4及上交消耗": true,
+    "魔源归魔艺且页面可见": true,
+    "预设二阶真实放机械压板": true,
+    "预设二阶真实放置物台": true,
+    "真实右键铁锭进入置物台": true,
+    "一阶水轮自然流水产生动力": true,
+    "预设二阶水轮压板原生tick产铁片": true,
+    "一阶无外部魔源原生tick灌注宝石": true,
+    "真实右键取出灌注产物": true,
+    "魔源真实菜单上交16发魔艺首档并留副手晋升4": true,
+    "魔源重复检查交付不重发": true,
+    "收藏生产不签本人研究凭证": true
+  },
+  "自然生产": {
+    "ticks": 1586,
+    "wheelSpeed": -8,
+    "flowScore": -1,
+    "pressSpeed": -8,
+    "pressProduct": "create:iron_sheet",
+    "chamberProduct": "ars_nouveau:source_gem"
+  },
+  "动力状态": {
+    "waterWheel": "Block{create:water_wheel}[facing=east]",
+    "press": "Block{create:mechanical_press}[facing=east]"
+  },
+  "异常签名类数": 31,
+  "异常差集": {
+    "比上轮新增": [],
+    "比上轮消失": []
+  },
+  "sha256": {
+    "tools/scenarios/xh13.js": "1fbd4788a355fa97a9940060890804ddb563028119d99556bb8e56a6ce53f6ae",
+    "pack/kubejs/config/liandong_collections.json": "2485f6a583cdcf6bd2a9ad54a29f001881adce575011eaa39f902eee840c0d0c",
+    "pack/kubejs/server_scripts/26_collections.js": "8ec31aab6fa312782b7d4f39875b8031e8a23073adb9005947495f3aad2c17a4",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "cc5e5db3ffd86ece7158de879ef7ff85f33b7cccbb3fceec84ea01fad6b707d4"
+  },
+  "独立复核": "Terra/xhigh已亲跑灌注/收藏9项不同断言；二阶压制本补证尚未被独立亲跑，合并验收由XH12承接。",
+  "未测": [
+    "自然资源获取与首段经济/晋升总耗时",
+    "本人研究签发与真实晋升",
+    "完整受控共享生产",
+    "F28/T11整场回归",
+    "端/人/久/完整M1"
+  ],
+  "成本": "费用、token和缓存用量未知；本接手一次原生补证已记录"
+}

@@ -189,8 +189,20 @@ var LDCollections = (() => {
     return cfg.collections.map(c => {
       var n = count(p, c), t = tier(c, n);
       return {id: c.id, name: c.name, skill: c.skill, icon: c.icon, kind: c.kind,
-        count: n, tier: t, next: t < 5 ? Number(c.tiers[t]) : null, reward: t < 5 ? cfg.tier_rewards[t] : null};
+        count: n, tier: t, next: t < 5 ? Number(c.tiers[t]) : null, reward: t < 5 ? cfg.tier_rewards[t] : null,
+        first_segment: c.first_segment || null};
     });
+  }
+  function guidance(row) {
+    if (!row.first_segment) return [];
+    var hint = row.first_segment, lines = [hint.source, hint.use, hint.reserve];
+    if (row.kind === 'deposit') {
+      var promotion = LDLevel.cfg.civilization.promotions['1'];
+      var reserve = promotion.items.filter(it => it.id === row.icon)[0];
+      if (reserve) lines.push('首次晋升另留 ' + row.name + '×' + reserve.count + '，上交会扣光主背包同类物品');
+      lines.push('上交累计与本人研究分别记录');
+    }
+    return lines;
   }
   // 破坏：作物自己数成熟株，矿物/原木/南瓜交给原版统计（下一 tick 才加 1）。
   BlockEvents.broken(e => {
@@ -237,7 +249,7 @@ var LDCollections = (() => {
     });
   });
   return {
-    cfg: cfg, info: info, check: check, later: later, deposit: deposit, preview: preview, points: points, isFake: isFake,
+    cfg: cfg, info: info, guidance: guidance, check: check, later: later, deposit: deposit, preview: preview, points: points, isFake: isFake,
     maxPoints: maxPoints, milestones: () => cfg.milestones,
     claimedMilestones: p => Number(p.persistentData.getInt('liandong_col_points_claimed')),
     skillName: skill => cfg.skill_names[skill],
