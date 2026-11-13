@@ -145,51 +145,11 @@ ARR 下，作者没有明确允许就不能再分发 jar。本项目的 1.0.8 �
 - 步骤 9：`ls test-server/mods | grep -i progressive` 无输出。
 - 中断在 3–8 之间，先确认测试服未运行，再决定续做或清理。
 
+<!-- task-record-archive path="历史记录/G1-ProgressiveStages验证.md" sha256="103d691eb0a06134375ab8bbdc4beea696eca1a87d635dabd22b3e76d2b93d0a" -->
 ## 执行记录
 
-- 10-31 22:17 Codex：步骤 1 完成，jar 仅在 `tools/reports/g1/jar/`，SHA-512 与卡片一致；元数据见 `tools/reports/g1/meta.txt`（ARR、NeoForge/Minecraft 必需，四个 Mixin 配置）。
-- 步骤 2 完成：`g1base-1031-2211.json`，启动 40 秒、TPS 20.0，setup/check 均通过，签名去重见 `tools/reports/g1/base-errors.txt`。首次因场景括号遗漏失败，修复后重跑通过；失败报告 `g1base-1031-2210.json` 不作基线。
-- 测试服已停；`server.properties` SHA-256 与运行前一致，模组尚未装入测试服。步骤 3–10 未执行，技术结论和端测均未验证。下一会话先核验步骤 2 报告，写检查点后从步骤 3 继续；按大卡规则分会话。
-
-- 10-31 22:28 Codex：步骤 3 首次装载场景 `g1base-1031-2220.json` 启动 41 秒、TPS 20.0；首次自动生成大量 showcase 阶段，已移至 `tools/reports/g1/generated-showcase-stages/`，避免干扰测试。实际采用 schema 4 三文件，阶段 ID 使用 `liandong:` 命名空间；主配置已按卡设置。
-- 首次 `g1validate-1031-2226` 虽有恒真项通过，但命令返回 `undefined` 且日志有 `Invalid stage scope. player`，因此不能算校验成功。已按作者文档修正为 `scope = "team"`、`team_stage = false`，队伍探针加 `team_stage = true`，修正尚未运行；下一会话重跑校验并查日志，确认三个阶段均实际加载，再执行后续场景。测试服停，jar 和配置仍留待续测。
-
-- 10-31 22:30 Codex：步骤 3 复测完成；`g1validate-1031-2229.log` 显示加载 3 阶段、`validate` 逐项成功且 3/3 通过，无 scope 解析错误。静默调用的 `g1validate-1031-2228.json` 仅证明加载，不作为校验结果；控制台命令源的输出才是证据。阶段仍需行为测试。
-
-- 10-31 22:31 Codex：`g1a-1031-2230.json` 初步场景用 `LDTest.player` 验证 a1：初始 false、首次授予 true、之后 has true、重复授予 false；a12 未定义阶段 add/has 均 false，日志记录一条不存在阶段的警告。a1 尚未证明同队个人归属；a2–a11 尚未测试，不能把本轮 2/2 当作完整场景通过。`g1a.js` 目前只有 API 探针，后续须补完。
-- 测试服已停，`server.properties` SHA-256 与 `tools/reports/g1/server-properties-before.sha256` 一致；jar 和阶段配置保留续测。当前全局 `team_mode = "solo"`，队伍探针须先核实该模式与 `team_stage = true` 的实际语义，再设计同队测试，不能把两名未组队玩家当同队。步骤 5–10、技术选型与客户端仍未验证。
-
-- 10-31 22:38 Codex：作者 master 文档 §2.2、§4.29 写明 `team_stage` 可覆盖全局 `solo`，但 3.1.1 行为仍须实测。`g1team-1031-2233.json` 第一轮因夹具 `getUUID` 不可见失败，`g1team-1031-2234.json` 第二轮因假玩家连接 channel 为空失败；a2、a3 未测，未实际完成组队或执行 scope 命令。按夹具两轮规则暂停该探针。
-- `g1safe-1031-2235.json`：a4 两个玩家初始无全服阶段，向 A 授予后 A、B 均可见；a9 在线夹具预放控制器和胸甲，等待 11 秒后两者各 1，报告 TPS 20.0，但未记录实际 tick 数，200 tick 严格要求仍需补证。没有验证拾取或重启。
-- `g1interact-1031-2236.json` 首轮在创造模式运行，`allow_creative_bypass=true`，结果无效；`g1interact-1031-2237.json` 设为 SURVIVAL、阶段 has=false 后，胸甲仍穿上、机械合成器和普通木板均放出，胸甲同时留在主手。由于夹具切换后仍有异常物品表现，尚不能断言真实玩家绕锁；a7/a8 标未验证，下一会话先核实夹具能力和模组锁判断，不再以此报告判通过或失败。a8 拾取、a10 未测。
-- 本轮测试服已停，`server.properties` 散列与卡前一致；jar 和配置留作续测。a5、a6、a11 与步骤 5–10 未做，整体技术选型未定。下一会话从步骤 4 继续；a2/a3 保持未测，避免再次消耗两轮在同一假连接上。
-
-- 10-31 22:52 Codex：补测 a9。`g1safe-1031-2249.json` 等 11 秒仅经过 55 tick，物品保留但不满足 200 tick；延长等待后 `g1safe-1031-2250.json` 实际经过 1228 tick，控制器和胸甲各 1，a9 对当前在线夹具与配置通过。a4 再次通过；拾取、重启及真人客户端未覆盖。测试服已停，配置散列一致。
-
-- 10-31 22:55 Codex：a6 命令跨维度探针：`g1dimension-1031-2252.json` 因维度属性误作函数而无效；修正后 `g1dimension-1031-2253.json` 中无阶段在线夹具执行 `execute in minecraft:the_nether run tp`，等待后在下界，说明该命令路径未被拦回。指令排队执行，调用后立刻读到主世界不代表最终结果。自然传送门及 `changeDimension` 尚未测，暂不扩大成所有入口都失效的结论；a6 整项未完成。测试服已停，配置散列一致。
-
-- 10-31 23:00 Codex：`g1transition-1031-2257` 因 `getLevel` 重载歧义无效；改为遍历维度后 `g1transition-1031-2258.json` 显示无阶段在线夹具直接调用原生 `changeDimension` 后仍在下界，a6 两个指定路径均未拦住，传送门未测。首次授予触发 1 次 `StageChangeEvent`，其后十次返回 false，三类阶段事件计数均不增加、阶段仍在；a11 在此夹具及无奖励阶段的重复调用范围内通过，登录路径未测。测试服已停、配置散列一致。
-
-- 10-31 23:05 Codex：a5 首轮 `g1craft-1031-2300` 菜单缺世界上下文，无有效产出；第二轮 `g1craft-1031-2301` 无阶段可见产物且 mayPickup 为真，但没有实际点击，不能判取出。第三轮 `g1craft-1031-2303` 原生菜单点击：无阶段手持为空，有阶段手持 `ae2:controller`，a5 在此夹具及配方路径达到对级；无阶段产物仍可见，显示与取出是两件事。工作台场景日志出现服务端加载客户端 `RecipeBookCategories` 的 ERROR，尚须未装模组对照归因；短时 TPS 不作性能结论。
-
-- 10-31 23:09 Codex：b1 首轮 `g1b1-1031-2305` 控制器材料未消耗、无掉落，不能区分拦截和机器未触发；第二轮 `g1b1-1031-2307` 普通箱子配方对照也未消耗木板，说明夹具/触发未证实有效。依夹具两轮规则暂停 b1，标未测，不把无产物算拦住；后续转 b2–b6。测试服已停、`server.properties` 散列一致；测试 jar 和配置仍留续测。G1 尚未完成：a2/a3、a7/a8、a10、b1–b6、重启重载、性能及回归、客户端、清理与结论仍待处理；a6 两条路径未拦，传送门未测；a11 登录路径未测。
-
-- 10-31 23:24 Codex：b2 动力合成器两轮夹具均未触发机器：`g1b2-1031-2322.json` 在 setup 中通过命令放块后立即读取为空，无法成立；`g1b2-1031-2323.json` 改用直接放块，但场景内块作用域函数 `place` 未被识别，setup 失败。两轮均未证明对照运转，按夹具降级规则 b2 标未测，不能算拦住，也不再续试该项。`tools/scenarios/g1b2.js` 是失败场景，不能作为可运行范例。
-- 静态检索确认包内有 AE2 无线合成终端（`ae2:wireless_crafting_terminal`）及 Mekanism 无线 QIO 合成入口；其合成需关联网络，尚未验证能否取出锁定物，b6 不能记“无”。测试服已停，`server.properties` 散列一致；测试 jar 和配置暂留。下一会话从 b3–b6 继续；b1、b2 保持未测。步骤 6–10 仍未完成，G1 未到验收。
-
-- 11-01 00:04 Codex：装模组性能对照 `g1base-1031-2354.json`：TPS 20.0，与未装时相同；启动 45 秒对 40 秒，增幅 12.5%；ERROR/异常签名差集为 0，见 `tools/reports/g1/new-errors.txt`。只代表这次短时对照，不代表长期性能。t9/t6 回归尚未执行。
-- b3 静态检查：测试服模组 jar 的 `create:deploying` 配方中未发现以 `ae2:controller` 或 `mekanism:steel_casing` 为产物的配方；pack 数据及服务端脚本文本中也未发现这两项覆盖。机械手实际运行未测，不据此判断能否绕过。
-- b4 使用富集仓，将 `mekanism:enriched_redstone` 暂加锁，煤炭富集为对照；`g1b4-1101-0001.json`、`g1b4-1101-0002.json` 两轮两组机器均为 0 能量、无产物，第二轮已调整能量立方朝向但仍无效。夹具两轮不通过，b4 标未测，不能算拦住；`tools/scenarios/g1b4.js` 仅为失败场景。临时富集红石锁已撤回。
-- 测试服已停，`server.properties` 散列一致；测试 jar 和原三阶段配置保留。下一会话从 b3、b5、b6 及步骤 6–10 续做；b1、b2、b4 按夹具规则保持未测。a2/a3、a7/a8、a10 等仍未完成，整体选型未定。
-
-
-- 11-01 00:11 Codex：步骤 7 补回归对照：t9 装模组 `t9-1101-0006.json` 与未装 `t9-1101-0009.json` 均 25/25、20 TPS，范围内未见回归。装模组多出两条签名为 Mojang 会话服务读取超时及其 SocketTimeoutException，不是崩溃；此前 g1base 短时性能差集仍为零。
-- t6 装模组 `t6-1101-0007.json`、未装 `t6-1101-0008.json` 均 11/13，均为真实右键强化耗料和一级增伤失败，右键返回 PASS、伤害 7→7；不能归因于本模组，也不能算回归通过。t9 已覆盖当前淬炼成功与耗材，但不是独立的第二条基线：后续按卡要求换当前包能通过的另一场景，先跑无模组对照，再跑装模组。
-- 测试服已停，测试 jar 已恢复，`server.properties` 散列与卡前一致；未修改 pack 或线上。G1 仍未完成：b3、b5、b6、阶段存档及重载、第二条有效回归、客户端、清理和结论待续；a2/a3、a7/a8、a10 等仍未验证。前述未测不作通过处理。
-
-- 11-01 00:18 Codex：步骤 7 第二条有效回归完成：F10 无模组 `f10-1101-0015.json`、装模组 `f10-1101-0016.json` 均 16/16、20 TPS；ERROR/异常签名集合一致。本轮覆盖潜行者属性与状态效果，范围内未见回归；不改变 t6 两边均失败的记录。测试服已停，jar 已恢复，`server.properties` 散列一致。
-- G1 尚未完成：b3、b5、b6，步骤 6、8–10，以及 a2/a3、a7/a8、a10 等仍需处理；b1/b2/b4 按夹具降级保持未测。下一会话从未完成机器场景续做，不把未测视为拦住。
-
+此前的执行、失败、修订与复核过程保存在[完整历史记录](历史记录/G1-ProgressiveStages验证.md)，原文及证据不删。下方保留后续结论及其未测/适用限制；卡头状态原样保留，旧记录不构成当前施工授权。
+<!-- /task-record-archive -->
 ## 验收记录
 
 - 11-01 00:20 Codex：接手核实测试服当前停服，步骤3的 jar/config 仍在。b3/b5/b6 场景文件均不存在；不把缺少脚本视为测试结论。b3 此前已有静态检查：测试服 Create jar 未发现 `ae2:controller` 或 `mekanism:steel_casing` 产物的 `create:deploying` 配方，见本卡 11-01 00:04 记录；这只排除了直接部署配方，FakePlayer 对工作台操作仍未测。b5 的 `appliedenergistics2-19.2.18.jar` 含 `assets/ae2/models/block/molecular_assembler.json`，确认目标机器存在，供电/网络场景仍未测。b6 的 `sophisticatedbackpacks-1.21.1-3.26.14.2222.jar` 中文语言文件列有 `item.sophisticatedbackpacks.crafting_upgrade`（英文名 Crafting Upgrade，说明为背包升级页内的工作台），所以不能记“无”；背包 GUI 合成实际绕锁尚未测。以上均为静态 jar 证据，不替代步骤5机器结果。本轮未启测试服、未改 pack；步骤5继续待办。

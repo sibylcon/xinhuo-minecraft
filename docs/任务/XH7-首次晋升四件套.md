@@ -1,6 +1,9 @@
 # XH7 首次晋升四件套
 状态：⬜ 11-12 Codex 总监按薪火新设计写卡 ｜ 档位：独立 ｜ 推荐：主程 ｜ 依赖：XH1、XH4、XH5、XH6、XH8、XH13 ｜ 要起测试服：是
-写入范围：`pack/kubejs/config/liandong_level.json`（晋升段）、`pack/kubejs/server_scripts/27_level.js`、`pack/kubejs/server_scripts/22_guild_ui.js`（晋升页）、对应中文语言文件、`tools/scenarios/xh7.js`、`tools/scenarios/g4.js`、`tools/scenarios/g7a.js`、`tools/scenarios/t14.js`、`tools/reports/xh7/`；本卡；STATUS 自己那行；`docs/踩坑.md` 追加
+写入范围：`pack/kubejs/config/liandong_level.json`（晋升段）、`pack/kubejs/server_scripts/27_level.js`、`pack/kubejs/server_scripts/22_guild_ui.js`（晋升页）、对应中文语言文件、`tools/scenarios/xh7.js`、`tools/scenarios/g4.js`、`tools/scenarios/g7a.js`、`tools/reports/xh7/`；本卡；STATUS 自己那行；`docs/踩坑.md` 追加
+执行模型：gpt-6.1-sol ｜ 建议推理强度：high
+独立复核者：gpt-6.1-terra/high
+顾问复审：关键卡，GitHub材料待Sol整理，未收到顾问复审
 
 ## 目标
 一阶玩家亲自完成研究与试炼、备齐材料和金币后晋升开拓，立即有二阶设备与猎场可用。借鉴 SkyBlock 资格与内容解锁，落实对标第 2 节可见进度和联动用途。玩家口吻「四项都齐了，确认后能用风车和压制，去第二片猎场」。上线观察卡在哪项、晋升失败原因和二阶首次使用。
@@ -11,11 +14,11 @@
 - 试炼必须证明本人有效参与，真实生产、攻击或探索至少各有对应证据，队友击杀或买到证明物不能代替本人记录。用料设备均在晋升前可用。
 - 提交前展示缺口和费用；扣料扣钱、阶位改变与凭证一致落账。双击、重登和失败重试不重复扣费发奖。迁移按XH1核新版四项证明，旧阶不作豁免。恢复仅限新版已证最高阶，维护恢复归M2。
 - 等级够不自动升阶；神化难度按猎场区规则生效。旧 A2 的首领任选与自选世界档位方案退出主线。
-- 旧 g4/g7a/t14 仅允许把「按等级自动阶位」与旧阶映射预期改成独立阶位，保存与去重断言保持。
+- 旧 g4/g7a 仅允许把「按等级自动阶位」与旧阶映射预期改成独立阶位，保存与去重断言保持。
 
 ## 线索
 - 本次读 22 第 3.2 节，晋升要求四件且个人试炼不可全买；22c Q3 规定研究多路选择。
-- `27_level.js` 当前 stage 仍按等级计算；XH1 提供独立读取，XH11 读取同一结果控制使用。
+- 写卡时旧 `27_level.js` 的 stage 按等级计算；XH1 已提供基于 `ld_civilization` 的独立读取，接续核现状，XH11 读取同一结果控制使用。
 
 ## 交付
 - 首次晋升配置、亲自参与凭证、原子交付、拒绝原因和二阶解锁反馈。
@@ -24,7 +27,7 @@
 ## 验收
 1. ★`tools/scripts/remote.sh scenario xh7` → 分别缺少四项之一均被拒绝且无扣物；科技、魔法两种研究路线分别用独立新玩家真实完成研究、猎场试炼与交付后晋升，立即生产并进二区，报告对照路线、用料与权限。
 2. ★同场景 → 纯购买试炼材料不能晋升；双击、掉线重进与重复提交只扣一份费用、只升一次。
-3. `python3 tools/scripts/datacheck.py` → 晋升料可达；回归 g4、g7a、t14，按约束处理新旧行为差异。
+3. `python3 tools/scripts/datacheck.py` → 晋升料可达；回归 g4、g7a，按约束处理新旧行为差异。`t14.js` 首行已于11-02声明被g4取代；沿XH1验收第5项由g4承接有效等级回归目标，不运行废弃场景，不放宽存读与去重断言。
 
 ## 断点核实
 核对本卡交付文件、执行记录和场景结论；已写源而无结果时先核现状再继续，沿用已有改动。

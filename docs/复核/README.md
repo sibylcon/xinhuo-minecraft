@@ -20,12 +20,11 @@
 | 丙-liandong_hub.json | DeepSeek V4.1 Flash | 11-11 | 45 | 1 | [丙-liandong_hub.json.md](丙-liandong_hub.json.md) |
 | 甲-A0 | DeepSeek V4.1 Flash | 11-11 | 17 | 2 | [甲-A0.md](甲-A0.md) |
 | 甲-F35 | DeepSeek V4.1 Flash | 11-11 | 24 | 1 | [甲-F35.md](甲-F35.md) |
+| 甲-F30 | Codex | 11-11 | 5 | 0 | [甲-F30.md](甲-F30.md) |
+| 丙-liandong_journey.json | Codex | 11-11 | 295 | 0（未核152） | [丙-liandong_journey.json.md](丙-liandong_journey.json.md) |
 
 ## 需修处理（11-09 Claude 整理）
 - 甲-F35 需修 1（激流漏封）：11-11 Claude 翻原版 jar 裁定不成立（伤害固定 8，等级只加冲刺速度），转 V6 机动底账；F35 ✅。
 - 甲-K23 需修 1、甲-K25 需修 1/2：已在原卡订正；乙-Y0/乙-Y6 的「已过期」：走查表头已加注指向本复核，不逐行改原表。
 - 乙-Y6-1-10 需修 2（主城提示不提摆渡/师傅）→ Y15；乙-Y6-11-14 需修 3（D16）→ Y9；丙 需修 1（丰收只对矿石/作物）→ Y11b。
 - 其余「建议」类（行号偏、数字随包增长、采矿给护甲）不开卡。
-| 甲-F30 | Codex | 11-11 | 5 | 0 | [甲-F30.md](甲-F30.md) |
-
-| 丙-liandong_journey.json | Codex | 11-11 | 295 | 0（未核152） | [丙-liandong_journey.json.md](丙-liandong_journey.json.md) |

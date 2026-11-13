@@ -1,6 +1,9 @@
 # XH6 猎场首两区
 状态：⬜ 11-12 Codex 总监按薪火新设计写卡 ｜ 档位：合并 ｜ 推荐：主程 ｜ 依赖：P15b、XH1、XH3、XH8、XH11 ｜ 要起测试服：是
 写入范围：`pack/kubejs/data/liandong/dimension/` 与 `dimension_type/`（新增猎场）、`pack/kubejs/data/liandong/worldgen/`（猎场设置）、`pack/kubejs/config/liandong_hunting.json`（新）、`pack/kubejs/server_scripts/xh_hunting.js`（新）、`pack/kubejs/config/liandong_menu.json`、`pack/kubejs/server_scripts/22_guild_ui.js`（猎场入口）、`pack/kubejs/data/`（猎场相关刷怪与掉落覆盖）、对应中文语言文件、`tools/scenarios/xh6.js`、`tools/reports/xh6/`、`tools/reports/costaudit/`；本卡；STATUS 自己那行；`docs/踩坑.md` 追加
+执行模型：gpt-6.1-sol ｜ 建议推理强度：high
+独立复核者：gpt-6.1-terra/high
+顾问复审：关键卡，GitHub材料待Sol整理，未收到顾问复审
 
 ## 目标
 新玩家能去猎场 I 真打怪、拿本阶装备与收入，二阶进入机制不同的猎场 II。借鉴 SkyBlock 分区冒险和可重复战斗，落实对标第 2 节进度、联动和重复可刷。玩家口吻「第一片猎场打熟了，升二阶后去第二片找新装备」。上线观察首次入场、死亡、撤离与回访。

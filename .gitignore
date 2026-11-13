@@ -10,6 +10,7 @@ __pycache__/
 /tools/*
 !/tools/ai
 !/tools/scripts
+!/tools/project
 !/tools/scenarios
 !/tools/balance
 !/tools/quests

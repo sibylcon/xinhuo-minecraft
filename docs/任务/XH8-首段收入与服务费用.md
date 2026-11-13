@@ -1,6 +1,9 @@
 # XH8 首段收入与服务费用
 状态：⬜ 11-12 Codex 总监按薪火新设计写卡 ｜ 档位：独立 ｜ 推荐：主程 ｜ 依赖：XH4 ｜ 要起测试服：是
 写入范围：`pack/kubejs/config/liandong_economy.json`（首段订单与收购）、`pack/kubejs/config/liandong_services.json`（新）、`pack/kubejs/server_scripts/20_economy.js`（统一扣费与恢复接口）、`pack/kubejs/server_scripts/xh_services.js`（新）、`pack/kubejs/server_scripts/22_guild_ui.js`（首段交易与报价）、对应中文语言文件、`tools/scenarios/xh8.js`、`tools/reports/xh8/`；本卡；STATUS 自己那行；`docs/踩坑.md` 追加
+执行模型：gpt-6.1-sol ｜ 建议推理强度：high
+独立复核者：gpt-6.1-terra/high
+顾问复审：关键卡，GitHub材料待Sol整理，未收到顾问复审
 
 ## 目标
 一阶玩家通过采集、生产或料理赚到第一笔钱，负担猎场往返和首次晋升；零余额时仍能继续玩。借鉴 SkyBlock 的保底经济，落实对标第 2 节钱有进出与双方向产物用途。玩家口吻「先交一单赚路费，回来补齐晋升费」。上线观察首笔收入、交通支出和余额不足拒绝率。

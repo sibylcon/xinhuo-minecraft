@@ -53,7 +53,7 @@
 | `irons_spellbooks:arcane_essence` | mob/chest_0/1 | 交订单（16 个 40 币，min_level 10，线上可达） | — | 无 |
 | 门珍珠 `liandong:bone_1/rot_1/void_1`★ | chest_1/2 | 空地对方块右键开门，bone_1 四波（骷髅→流浪→药水怪→变异骷髅首），奖励 2 件词缀装＋精华＋宝石粉（本包 `gateways/bone_1.json` 逐项核）；珍珠是消耗品（专题08:129,147） | ✅「找块空地对着方块右键，打完几波拿装备。带够吃的」（带食物合理：战斗窗口 5 分钟） | 无 |
 | `create:hand_crank`★ | chest_0/1 | 右键按住摇即产动力，零门槛试转 | ✅「右键按住摇，先用它试转」 | 无 |
-| `create:mechanical_press` | chest_1/2 | 需动力＋轴才开工 | —（无 lore） | **轻断档**：无 lore 提示要动力。见建议⑤ |
+| `create:mechanical_press` | chest_1/2 | 需动力＋轴才开工 | —（无 lore） | **轻断档**：无 lore 提示要动力。见建议③ |
 | `mekanism:steel_casing` | chest_1/2 | Mek 机器框架；钢链需灌注机（jar：富集铁＋碳 10→钢粉→烧锭），新玩家无 Mek 设备时是纯材料 | — | **断档**：无回收出口。见建议② |
 | `ars_nouveau:novice_spell_book` | chest_2 | 拿来就能施法，见下 | —（无 lore） | 无 |
 | `create:precision_mechanism` | chest_2 | 阶梯材料：共振构件/燃烧灰烬/深层无尽门；订单 min_level 20 | — | 轻断档，属阶梯设计，不建议改 |

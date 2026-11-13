@@ -1,6 +1,9 @@
 # XH9 文明手册首段
 状态：⬜ 11-12 Codex 总监按薪火新设计写卡 ｜ 档位：合并 ｜ 推荐：主程 ｜ 依赖：XH5、XH6、XH7、XH8、XH13 ｜ 要起测试服：是
 写入范围：`pack/kubejs/config/liandong_handbook.json`（新）、`pack/kubejs/config/liandong_menu.json`、`pack/kubejs/server_scripts/22_guild_ui.js`、对应中文语言文件、`tools/scenarios/xh9.js`、`tools/scenarios/h2.js`、`tools/scenarios/y5.js`、`tools/scenarios/y11b.js`、`tools/reports/xh9/`；本卡；STATUS 自己那行；`docs/踩坑.md` 追加
+执行模型：gpt-6.1-sol ｜ 建议推理强度：high
+独立复核者：gpt-6.1-terra/high
+顾问复审：沿已定玩法实现，重大设计变化再送审
 
 ## 目标
 新玩家能从同一手册找到下一步、晋升缺口、材料来路与可去的猎场，选自己喜欢的研究方向。借鉴 SkyBlock 可见目标与对标第 2 节进度项，首段目标为不知道做什么的连续空档不超过五分钟，仍须实测。玩家口吻「点缺的材料就知道在哪拿，我选魔法这条」。上线观察手册点击、实际行动及重复求助。

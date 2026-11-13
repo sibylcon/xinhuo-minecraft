@@ -3,6 +3,27 @@
 # 用法：bash tools/scripts/handoff_check.sh [--remote]   # --remote 额外只读查看线上
 cd "$(dirname "$0")/../.." || exit 1
 REMOTE=0; [ "${1:-}" = "--remote" ] && REMOTE=1
+# 只查询当前会话的模型字段，供无旧聊天的新会话识别职责。
+python3 -I -c '
+import os, sqlite3
+from pathlib import Path
+thread_id = os.environ.get("CODEX_THREAD_ID")
+database = Path.home() / ".codex/state_5.sqlite"
+if thread_id and database.is_file():
+    try:
+        with sqlite3.connect(database.as_uri() + "?mode=ro", uri=True, timeout=1) as connection:
+            row = connection.execute(
+                "SELECT model, reasoning_effort FROM threads WHERE id = ?", (thread_id,)
+            ).fetchone()
+        if row and row[0]:
+            print("[本会话模型] " + row[0] + " · 推理强度 " + str(row[1] or "未知"))
+        else:
+            print("[本会话模型] 当前会话元数据未落盘，按运行入口核实")
+    except (sqlite3.Error, OSError):
+        print("[本会话模型] 元数据不可读，按运行入口核实")
+else:
+    print("[本会话模型] 本入口未提供Codex会话元数据，按实际入口核实")
+'
 PAT='(^|[ /])(java|rsync) |packwiz|(^|[ /])ssh .*mc-node|deploy\.sh|build_release|verify_release|prepare_client_test'
 
 echo "== 接手体检 $(date '+%m-%d %H:%M')（STATUS 修改于 $(stat -f '%Sm' -t '%m-%d %H:%M' STATUS.md 2>/dev/null)）"
