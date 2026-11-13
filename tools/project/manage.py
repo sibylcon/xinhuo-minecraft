@@ -501,7 +501,9 @@ def build(root=ROOT, census=False):
         task['queue'] = queue.get(task['id'])
         task['requirements'] = [r['id'] for r in reqs if task['id'] in r['task_ids']]
     local_version = re.search(r'^version\s*=\s*"([^"]+)"', read(root / 'pack/pack.toml'), re.M)
-    release_line = next((x for x in status.splitlines() if x.startswith('| 线上')), '未找到线上历史记录')
+    release_line = next((x for x in status.splitlines() if x.startswith('| 线上')), None)
+    if release_line is None:
+        release_line = next((x for x in status.splitlines() if x.startswith('- 环境：') and '线上' in x), '未找到线上历史记录')
     risks = evidence.get('risks', []) + design.get('conflicts', [])
     _, ambiguous = index_tasks(tasks)
     for identifier, paths in ambiguous.items():

@@ -1,0 +1,34 @@
+{
+  "schema": "project-management-state-change-v1",
+  "outcome": "通过",
+  "tested_at": "2026-11-13T00:44:54+08:00",
+  "task": "P16",
+  "change": {
+    "before": {
+      "status": "开发中",
+      "value": "状态：🔄 Codex 11-13 ｜ 档位：只自检 ｜ 推荐：主程 ｜ 依赖：— ｜ 要起测试服：否",
+      "sha256": "d1af4a19aa41c2157077b7b2de793177c3d454e077b5f5f4b05ead66847074c4",
+      "hash_scope": "任务卡状态行（首轮快照未覆盖整卡）"
+    },
+    "after": {
+      "status": "自检通过",
+      "value": "状态：☑ Codex 11-13 ｜ 档位：只自检 ｜ 推荐：主程 ｜ 依赖：— ｜ 要起测试服：否",
+      "sha256": "de4a2b07c944df5c4704eae44db00f3af40f1f0901769c9b37374beae2765a7d",
+      "full_file_sha256": "92a447a6a177844d5f32f3077a895bd32aa9e17f724fb6b7144f4583be4c4d7e"
+    }
+  },
+  "watch": {
+    "status": "自动更新中",
+    "pid": 63739,
+    "detected_at": "2026-11-13T00:44:54+08:00",
+    "watch_file_sha256": "c5d60c624f4356c3c022496bce66a622e3187fb989945b3fabe237d3528b1392",
+    "generated_data_sha256": "3b212acdffb62208bb3c23ebe092497b457e78a59904436f19fc7f4b11e6ebe0",
+    "generated_status": "P16 自检通过",
+    "source": "work/management/watch.json"
+  },
+  "verification": {
+    "command": "python3 tools/project/manage.py start; 修改真实任务卡状态；观察程序自动重建 data.json/index.html",
+    "browser_check": "tools/reports/management/browser-check.json",
+    "unverified": ["游戏客户端、真人多人、长期体验；这只是项目工具状态传播测试"]
+  }
+}

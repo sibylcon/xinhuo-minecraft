@@ -64,7 +64,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           var rows = LDLevel.journey.advancements, custom = rows.filter(r => r.id.indexOf('liandong:journey/') === 0);
           checks['295个现行计价进度均原生加载'] = rows.length === 295 && rows.every(r => !!holder(r.id));
           checks['143个现行自有目标与3展示根均加载'] = custom.length === 143 && [0, 1, 2].every(n => !!holder('liandong:journey/root_' + n));
-          checks['首杀与门未重复登记'] = rows.every(r => !LDLevel.cfg.gates.some(g => g.id === r.id)) && Object.keys(LDLevel.cfg.awards).length === 334 && Object.keys(LDLevel.cfg.awards).every(id => !rows.some(r => r.id === id) && !LDLevel.cfg.gates.some(g => g.id === id));
+          checks['首杀与门未重复登记'] = rows.every(r => !LDLevel.cfg.gates.some(g => g.id === r.id)) && Object.keys(LDLevel.cfg.awards).length === 335 && Object.keys(LDLevel.cfg.awards).every(id => !rows.some(r => r.id === id) && !LDLevel.cfg.gates.some(g => g.id === id));
         });
         run('原生背包事件与个人隔离', () => {
           var a = fresh('LDG7aA'), b = fresh('LDG7aB'); LDG7a.a = a; LDG7a.b = b;
@@ -102,7 +102,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         run('地点接线与原生地点谓词', () => {
           var a = LDG7a.a, b = LDG7a.b, id = 'liandong:journey/explore/biome/minecraft/plains';
           grant(a, id);
-          checks['个人首达加38并刷新至0级'] = LDLevel.xp(a) === 98 && dirs(a).exploration === 38 && LDLevel.stored(server, 'LDG7aA') === 0;
+          checks['个人首达加38并刷新至1级'] = LDLevel.xp(a) === 98 && dirs(a).exploration === 38 && LDLevel.stored(server, 'LDG7aA') === 1;
           grant(a, id);
           checks['同地点再次完成不加经验且另一人无记录'] = LDLevel.xp(a) === 98 && !done(b, id);
           give(b, 'ars_nouveau:novice_spell_book'); grant(b, id);
@@ -114,7 +114,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           checks['当前群系原生location谓词命中'] = done(p, nativeId);
           notes['原生地点样本'] = {biome: biome, advancement: nativeId, exploration: part(p, '探索')};
           give(a, 'minecraft:bread');
-          checks['跨100经验原生事件刷新计分板'] = LDLevel.xp(a) === 123 && LDLevel.stored(server, 'LDG7aA') === 1 && sumDirs(a) === 123;
+          checks['跨100经验原生事件刷新计分板'] = LDLevel.xp(a) === 123 && LDLevel.stored(server, 'LDG7aA') === 2 && sumDirs(a) === 123;
           notes['个人分账'] = {a: dirs(a), b: dirs(b)};
         });
         run('首杀与标准门复用G4单次计价', () => {
@@ -124,7 +124,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           p.getStats().add(key, 1); LDLevel.refresh(p);
           checks['第二次击杀不再加分'] = LDLevel.xp(p) === boss.xp;
           grant(p, 'liandong:gates/clear_bone_1'); grant(p, 'liandong:gates/clear_bone_1');
-          checks['标准门一份100且事件刷新'] = part(p, '讨伐门') === 100 && LDLevel.xp(p) === boss.xp + 100 && LDLevel.stored(server, 'LDG7aOldSources') === Math.floor((boss.xp + 100) / 100);
+          checks['标准门一份100且事件刷新'] = part(p, '讨伐门') === 100 && LDLevel.xp(p) === boss.xp + 100 && LDLevel.stored(server, 'LDG7aOldSources') === 1 + Math.floor((boss.xp + 100) / 100);
           notes['首杀样本'] = boss;
         });
         run('历史进度迁移与原生存读', () => {
@@ -136,7 +136,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           try {
             checks['新首达未伪造历史'] = !done(p, 'liandong:journey/explore/biome/minecraft/plains');
             LDLevel.migrate(p);
-            checks['历史60只补240保留旧Lv3和领奖键'] = LDLevel.xp(p) === 300 && Number(p.persistentData.getLong('ld_legacy_xp')) === 240 && p.persistentData.getInt('liandong_level_claimed') === 3;
+            checks['历史60只补240保留累计300和领奖键'] = LDLevel.xp(p) === 300 && Number(p.persistentData.getLong('ld_legacy_xp')) === 240 && p.persistentData.getInt('liandong_level_claimed') === 3;
             checks['旧阶仅供审计且方向保底不伪造经验'] = LDLevel.stage(p) === 0 && LDLevel.verifiedStage(p) === 0 && p.persistentData.getCompound('ld_civilization').getInt('legacy_stage') === 1 && LDLevel.directions(p).combat.useLevel === 2 && sumDirs(p) === 60;
             grant(p, 'liandong:journey/explore/biome/minecraft/plains'); LDLevel.migrate(p); LDLevel.refresh(p);
             checks['迁移后新完成加38不重算补偿'] = LDLevel.xp(p) === 338 && Number(p.persistentData.getLong('ld_legacy_xp')) === 240;

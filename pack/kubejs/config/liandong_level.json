@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "xp_per_level": 100,
-  "max_level": null,
+  "max_level": 300,
   "conveniences": {
     "homes": [
       {
@@ -102,7 +102,15 @@
     },
     "commissions": {
       "name": "委托",
-      "how": "每周最多150角色经验"
+      "how": "实际交付，材料可来自交易或自动化；与亲手行为共用周软额度"
+    },
+    "activity": {
+      "name": "亲手行为",
+      "how": "自然矿石与成熟作物；每周前250全额，之后20%"
+    },
+    "research": {
+      "name": "首次研究",
+      "how": "本人有效研究记录首次完成，真实签发由XH7承接"
     }
   },
   "collection_directions": {
@@ -2460,9 +2468,15 @@
       "direction": "exploration",
       "xp": 10,
       "period": "once"
+    },
+    "liandong:research_first": {
+      "source": "research",
+      "direction": "engineering",
+      "xp": 100,
+      "period": "once"
     }
   },
-  "weekly_cap": 150,
+  "weekly_cap": 250,
   "attributes": [
     {
       "attr": "minecraft:generic.max_health",
@@ -2885,6 +2899,21 @@
         },
         "trial_details": "本人进入猎场I并完成一次有效探索，在该区击败3只自然僵尸；每只均由本人实际攻击且有效伤害占比至少25%。购买掉落、机械击杀、队友独杀不计。XH6/XH7签发与核验，正式接线修改判据时必须更换rule.id。"
       }
+    }
+  },
+  "growth": {
+    "version": 1,
+    "milestone_cap": 23920,
+    "activity_cap": 5980,
+    "soft_rate_denominator": 5,
+    "mining_xp": 1,
+    "harvest_xp": 1,
+    "research_xp": 100,
+    "research_award": "liandong:research_first",
+    "evidence_kind": "xh4:research-complete-v1",
+    "research_directions": {
+      "xh1:research_water_wheel": "engineering",
+      "xh1:research_source_gem": "magic"
     }
   }
 }

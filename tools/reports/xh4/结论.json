@@ -1,0 +1,97 @@
+{
+  "卡": "XH4",
+  "状态": "本地技术验收通过",
+  "顾问基准": "10c00350027170e49086a1cd27d874ff2cc62053",
+  "执行模型": "gpt-6.1-sol/high",
+  "独立复核模型": "gpt-6.1-terra/high",
+  "实际成本及缓存用量": "未知",
+  "实现": [
+    "1级起始，29900经验至300级封顶",
+    "里程碑23920与行为交付5980两池",
+    "每周250后20%，小额零头持久化和旧周凭证兼容",
+    "真实自然矿石/成熟作物行为，复用放拆账本",
+    "首次研究服务器接口和个人凭证去重，真实签发归XH7",
+    "动态读取原生技能等级上限，永久经验高水位与迁移审计",
+    "菜单下一等级、经验来源和封顶反馈"
+  ],
+  "实施决定": [
+    "旧累计经验保留至新上限，相同经验在新起点等级加1，旧超额原值保留审计",
+    "交付与亲手行为分列，交付材料可交易或自动化，共用重复经验池",
+    "预算为选择池逐条候选，未知187项3468标价排除前阶覆盖，生存可达留待当期卡",
+    "删源反证按journey来源类别，删除该组后满行为池仍缺480"
+  ],
+  "证据等级": [
+    "静",
+    "对"
+  ],
+  "自检": {
+    "xh4自检": {
+      "报告": "tools/reports/scenario/xh4-1113-1319.json",
+      "最终唯一检查": 34,
+      "失败": 0,
+      "阶段错误": [],
+      "TPS": 20.0
+    },
+    "g4": {
+      "报告": "tools/reports/scenario/g4-1113-1323.json",
+      "最终唯一检查": 50,
+      "失败": 0,
+      "阶段错误": [],
+      "TPS": 20.0
+    },
+    "g7a": {
+      "报告": "tools/reports/scenario/g7a-1113-1325.json",
+      "最终唯一检查": 38,
+      "失败": 0,
+      "阶段错误": [],
+      "TPS": 20.0
+    }
+  },
+  "完整静检": "tools/reports/xh4/静检.json",
+  "预算": "tools/reports/xh4/预算.json",
+  "独立复核": "tools/reports/xh4/独立复核.json",
+  "日志差集": "tools/reports/xh4/日志差集.json",
+  "当前文件SHA256": {
+    "pack/kubejs/config/liandong_level.json": "936ae6843c144905d7643e85bed9cc6b33caf1640fccf24f4b529aae93161188",
+    "pack/kubejs/server_scripts/27_level.js": "77ed14bd61f49670c33e67bfb7ec8ed724ab1a14ba95fe02c7b6f1245560fb69",
+    "pack/kubejs/server_scripts/26_collections.js": "f2fe24c0f8b3de6d98313c602b79e2519237f0fd51e9d9b297764baa5e829a77",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "b05842c163c05e579961b6afbe348693e9c4f21c4fab6dbd5f203f7a7d06ea47",
+    "tools/scripts/datacheck.py": "c2c060d4656f3b68a938380fcfaa872c4f80e40036b459a189b931d51bd09cf4",
+    "tools/scenarios/xh4.js": "1017432062ee0af37d4544fa21dc2db9c8e62f16c62fc978530f5ad85c82a1f9",
+    "tools/scenarios/g4.js": "f0dcb5baebaea9cee59fa238e575a92b7bff6073ac18737d9d029d9e0b7e275c",
+    "tools/scenarios/g7a.js": "c5d008a8edb955b777718fb06ea06989cffe5241e9debf23c1425186dd21f265",
+    "tools/scenarios/xh4_review.js": "bf9c4d4f4a92ebd67a2679e895153b5bef1b7baba8cad39b3092554f6694bd9c"
+  },
+  "未测": [
+    "完整玩家研究与晋升联动（XH7）",
+    "各阶段自然生产与来源、真实旅程耗时（当期卡/XH12）",
+    "QA-001负载、图形客户端、真人多人和长期体验",
+    "正式环境数据转换"
+  ],
+  "修复记录": [
+    "首轮数组字符串格式比较失败，改严格逐项数值断言后100/100/60/20均通过",
+    "独立复核发现未知收藏来源误算安身，修为null并排除覆盖，Terra复算九门槛一致"
+  ],
+  "范围核实": {
+    "模组清单": 152,
+    "F47状态": "已停止，进程只读核验为空",
+    "任务范围": "本地源与隔离测试，按已有母卡保存"
+  },
+  "终审模型": "gpt-6.1-sol/high",
+  "终审时间": "2026-11-13T13:38:35.229908+08:00",
+  "独立实跑": {
+    "主场景": {
+      "报告": "tools/reports/scenario/xh4-1113-1331.json",
+      "最终唯一断言": 36,
+      "失败": 0
+    },
+    "自定周249跨阈值": {
+      "报告": "tools/reports/scenario/xh4_review-1113-1334.json",
+      "断言": 4,
+      "失败": 0
+    },
+    "源与结果绑定": "tools/reports/xh4/独立复核哈希.json",
+    "动作准备边界": "矿石及成熟age为准备，播种/破坏/交付走原生玩家动作，等级为对，完整自然旅程未测"
+  },
+  "交接": "tools/reports/xh4/交接.json"
+}

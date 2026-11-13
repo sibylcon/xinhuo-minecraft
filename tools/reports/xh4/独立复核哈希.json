@@ -1,0 +1,21 @@
+{
+  "时间": "11-13 Terra独立复核收口",
+  "卡写前哈希": "769d63a697ee409aba8aec022a9daf492dbe9a4fc75266b75f9c69180bc9f65c",
+  "最终文件SHA256": {
+    "pack/kubejs/config/liandong_level.json": "936ae6843c144905d7643e85bed9cc6b33caf1640fccf24f4b529aae93161188",
+    "pack/kubejs/config/liandong_journey.json": "e0c671d711502ed04bbf6bc66ed78de3ab57cab9b3f429f75594f42f86d18259",
+    "pack/kubejs/server_scripts/27_level.js": "77ed14bd61f49670c33e67bfb7ec8ed724ab1a14ba95fe02c7b6f1245560fb69",
+    "pack/kubejs/server_scripts/26_collections.js": "f2fe24c0f8b3de6d98313c602b79e2519237f0fd51e9d9b297764baa5e829a77",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "b05842c163c05e579961b6afbe348693e9c4f21c4fab6dbd5f203f7a7d06ea47",
+    "tools/scenarios/xh4.js": "1017432062ee0af37d4544fa21dc2db9c8e62f16c62fc978530f5ad85c82a1f9",
+    "tools/scenarios/xh4_review.js": "bf9c4d4f4a92ebd67a2679e895153b5bef1b7baba8cad39b3092554f6694bd9c",
+    "tools/reports/xh4/预算.json": "bf551967fdcb915f91c9fc08c3993b47f27a52febad85076c0e380351032dde3",
+    "tools/reports/xh4/独立复核.json": "c8c0a130e4a3158fbbc10c5cf3654836c3f0a159968b6ddde7a732deca912644",
+    "tools/reports/scenario/xh4-1113-1331.json": "4b7328c44c70648080878aadee63675da4bdd67c8b580bbf85edb61d06e3c12d",
+    "tools/reports/scenario/xh4_review-1113-1334.json": "5a3b836b5cdf52b4db0b3bdfdd41c705fd3e730cc78bdabdc5dd722ce2ab0a68",
+    "docs/任务/XH4-综合经验与首段成长.md": "ee83dc131bb66329e00064241379b0e8769972fc99a1c31155d1ad74096946fd"
+  },
+  "源树聚合前后": "ff16e8c470115b16c8365eed9e947e89e5a0c4d0e54e9a20681553b867a68317",
+  "模型": "gpt-6.1-terra/high",
+  "成本": "未知"
+}

@@ -1,0 +1,20 @@
+{
+  "HEAD": "10c00350027170e49086a1cd27d874ff2cc62053",
+  "XH1验收源与领卡哈希一致": {
+    "pack/kubejs/config/liandong_level.json": true,
+    "pack/kubejs/server_scripts/27_level.js": true,
+    "pack/kubejs/server_scripts/22_guild_ui.js": true,
+    "tools/scenarios/g4.js": true,
+    "tools/scenarios/g7a.js": true
+  },
+  "未完成边界": [
+    "自然生产与首段收支",
+    "真实研究试炼签发及晋升扣料扣币",
+    "装备机器法术猎场的越阶使用限制",
+    "图形客户端",
+    "真人多人",
+    "长期体验",
+    "正式环境转换"
+  ],
+  "新接口独立验收安排": "Terra/high独立重跑XH4，XH7单列真实研究证据"
+}

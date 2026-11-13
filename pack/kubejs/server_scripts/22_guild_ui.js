@@ -244,7 +244,7 @@ var LDGui = (() => {
   function levelData(p) {
     var state = LDLevel.conveniences(p), next = LDLevel.nextConvenience(p), current = LDLevel.stage(p);
     var names = LDLevel.cfg.stage_names, detail = LDLevel.cfg.civilization.details[current];
-    var lines = ['火候 ' + state.level + ' · 下一级还差 ' + LDLevel.toNext(p) + ' 经验',
+    var lines = ['火候 ' + state.level + (state.level >= LDLevel.cfg.max_level ? ' · 已满级' : ' · 下一级还差 ' + LDLevel.toNext(p) + ' 经验'),
       '当前阶位 ' + (current + 1) + '阶 · ' + names[current] + ' · 可保存 ' + state.homes + ' 个家',
       '本阶能力 · ' + detail.technology + ' · ' + detail.magic + ' · ' + detail.adventure];
     if (current + 1 < names.length) {
@@ -256,6 +256,8 @@ var LDGui = (() => {
     }
     if (next) lines.push('下一便利：Lv' + next.level + ' 可保存' + next.homes + '个家 · 还差 ' + next.xp + ' 经验');
     else lines.push('首批家数量便利已覆盖；后续等级继续给材料和属性');
+    lines.push('综合经验 ' + LDLevel.xp(p) + ' / ' + ((LDLevel.cfg.max_level - 1) * LDLevel.cfg.xp_per_level));
+    lines.push('里程碑经验池上限' + LDLevel.cfg.growth.milestone_cap + '，行为与交付池上限' + LDLevel.cfg.growth.activity_cap);
     lines.push('本阶研究方向 · ' + detail.research_direction);
     lines.push('本阶个人试炼方向 · ' + detail.trial_direction);
     return {level: state.level, homes: state.homes, next: next, stage: current, retainedStage: LDLevel.verifiedStage(p), lines: lines};
@@ -547,10 +549,10 @@ var LDGui = (() => {
   function profile(gui, st, p) {
     var rows = skillsData(p);
     var next = LDLevel.cfg.rewards.filter(r => r.level > LDLevel.level(p))[0];
-    if (!next) next = {level: (Math.floor(LDLevel.level(p) / 10) + 1) * 10, items: LDLevel.cfg.repeat_reward.items};
+    if (!next && LDLevel.level(p) < LDLevel.cfg.max_level) next = {level: (Math.floor(LDLevel.level(p) / 10) + 1) * 10, items: LDLevel.cfg.repeat_reward.items};
     var reward = next ? Text.gray(Text.of('下档奖励 ' + next.level + ' 级：')).append(Text.gray(itemsText(next.items))) : gray('等级奖励已全部解锁');
     put(gui, 4, 1, head(nameOf(p)), gold(nameOf(p)), profileLines(p, rows).concat(LDLevel.parts(p).map(s =>
-      gray(s.name + ' ' + s.got + (s.max === null ? '（每周最多150）' : '/' + s.max) + ' · ' + s.how)), [reward, gray(footprints(p))]));
+      gray(s.name + ' ' + s.got + (s.max === null ? '（每周前' + LDLevel.cfg.weekly_cap + '全额，之后20%）' : '/' + s.max) + ' · ' + s.how)), [reward, gray(footprints(p))]));
     [['HEAD', '头盔'], ['CHEST', '胸甲'], ['LEGS', '护腿'], ['FEET', '靴子']].forEach(function (a, i) {
       safe('装备 ' + a[0], function () {
         var s = p.getItemBySlot(ES[a[0]]);

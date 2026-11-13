@@ -1,0 +1,23 @@
+{
+  "模型": "gpt-6.1-terra/high",
+  "日期": "2026-11-13",
+  "结论": "发现问题并自修，待其他模型复核修订",
+  "领卡哈希": {
+    "manage.py": "6a6954da6da8dd15d488421dfc2547f4dfeb557602a9706837e23e51e51acdd8",
+    "test_manage.py": "d7c60d175b81d36c01d3f4d0e10de83ea703cfead66a07b4d2e73f875242d8fc",
+    "template.html": "04450359c1104290a6c19fb8e53f68c9ebabcbeaa662023e5620778f42a39f89",
+    "P16卡": "cdcdc6c9dc91a5e2134ef579e3ec46b364fdbca23871671f77812605ded224d1",
+    "data.json": "23e1ab4cf72ada3da9b82a52eb6373ea7269e61b42f32e735ddd09daaeb0b7cc",
+    "index.html": "0013567072ce1e3e0b917e6057454191e10d73c343d5002d8e9ce868b901ae25"
+  },
+  "修后manage.py": "716cbb2ab7515c57a80c1eadf7d128acfeab10189394b00d4435715c978b879e",
+  "检查": [
+    "build 71父33子，全部待验证，0完整通过",
+    "test_manage.py 44项通过；覆盖否认词、虚假部署和跨报告拼接等旧反例",
+    "Chromium本轮71行、筛选1、104含子项、详情可见、390宽无横向溢出，详见 browser-check.json",
+    "历史真实P16状态变化报告 state-change.json：观察记录为原执行者证据，本次未重复状态转换",
+    "F47状态显示停止；后台观察网页更新独立于F47调度"
+  ],
+  "问题与自修": "STATUS原线上表格改为环境段，build只认旧格式导致历史版本显示未找到；增加环境段回退，仍明确未实时核验。重启既有网页观察进程加载修订并build；须异模型复核此修订。",
+  "限制": "未测游戏客户端、真人多人、长期体验；原报告的真实状态变化非本轮重演，费用未知。"
+}

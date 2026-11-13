@@ -1,0 +1,74 @@
+{
+  "命令": "python3 tools/scripts/datacheck.py",
+  "退出码": 0,
+  "静态通过": true,
+  "错误": [],
+  "引用数": 2155,
+  "等级汇总": {
+    "配置版本": 2,
+    "每级经验": 100,
+    "起点": 1,
+    "终点": 300,
+    "里程碑池": 23920,
+    "行为交付池": 5980,
+    "当前实现来源满额": {
+      "skills": 4200,
+      "collections": 8946,
+      "bosses": 4240,
+      "gates": 1800,
+      "milestones": 6000,
+      "exploration": 5540,
+      "museum": 3744,
+      "research": 100
+    },
+    "当前实现一次性经验": 34570,
+    "奖励档数": 10,
+    "周软额度": 250,
+    "迁移就绪": true,
+    "首批进度": {
+      "milestones": [
+        {
+          "建议阶": 0,
+          "条数": 30,
+          "经验": 750
+        },
+        {
+          "建议阶": 1,
+          "条数": 60,
+          "经验": 2100
+        },
+        {
+          "建议阶": 2,
+          "条数": 70,
+          "经验": 3150
+        }
+      ],
+      "exploration": [
+        {
+          "建议阶": 0,
+          "条数": 28,
+          "经验": 1064
+        },
+        {
+          "建议阶": 1,
+          "条数": 44,
+          "经验": 1672
+        },
+        {
+          "建议阶": 2,
+          "条数": 63,
+          "经验": 2394
+        }
+      ]
+    },
+    "说明": "来源标价保留历史审计，实际综合经验受两池与总量限制；真实研究归XH7，未来来源保持待验证"
+  },
+  "完整日志": "work/xh4/datacheck-final.txt",
+  "源哈希": {
+    "tools/scripts/datacheck.py": "c2c060d4656f3b68a938380fcfaa872c4f80e40036b459a189b931d51bd09cf4",
+    "pack/kubejs/config/liandong_level.json": "936ae6843c144905d7643e85bed9cc6b33caf1640fccf24f4b529aae93161188",
+    "pack/kubejs/server_scripts/27_level.js": "77ed14bd61f49670c33e67bfb7ec8ed724ab1a14ba95fe02c7b6f1245560fb69",
+    "pack/kubejs/server_scripts/26_collections.js": "f2fe24c0f8b3de6d98313c602b79e2519237f0fd51e9d9b297764baa5e829a77",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "b05842c163c05e579961b6afbe348693e9c4f21c4fab6dbd5f203f7a7d06ea47"
+  }
+}

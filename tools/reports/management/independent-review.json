@@ -1,0 +1,110 @@
+{
+  "generated_at": "2026-11-13T00:29:51+08:00",
+  "reviewer": "独立子会话，只读审阅",
+  "outcome": "需修复后复验",
+  "tests": {
+    "command": "python3 tools/project/test_manage.py",
+    "returncode": 0,
+    "passed": 22,
+    "note": "既有测试全过，但独立反例发现误判；测试绿灯不等于验收通过"
+  },
+  "sources": [
+    {
+      "path": "tools/project/manage.py",
+      "sha256": "715b22c4ecdb4576c05a84e9c975cb43a540ceda1facfa0f3daf4e83f88b6d64"
+    },
+    {
+      "path": "tools/project/test_manage.py",
+      "sha256": "6f4899dbd1ee50e91f367aefb7b4d7f0c4b245056cad1acb06df1c7bc5f71dd2"
+    },
+    {
+      "path": "tools/project/template.html",
+      "sha256": "6101e1344b3c4f7fa51591b942e59f38b6d92289a4aaf643362e21a5445f1b87"
+    },
+    {
+      "path": "docs/项目管理/data.json",
+      "sha256": "b8f3de7c26e1fdd3ab0f0adb59cacb7e04d9b74004bb8e9233e0237f52b88dc3"
+    }
+  ],
+  "checks": [
+    {
+      "name": "需求完整性",
+      "outcome": "通过",
+      "observed": "104唯一ID，71父项/33子项，0父项完整验证；M0至M5归属不混入运维M1卡"
+    },
+    {
+      "name": "HTML内容注入",
+      "outcome": "通过（静）",
+      "observed": "嵌入JSON尖括号转义，动态正文使用textContent；未发现innerHTML/eval。未做浏览器渲染验证"
+    },
+    {
+      "name": "实际敏感值扫描",
+      "outcome": "通过（局部静检）",
+      "observed": "data.json未出现api_key/Bearer/password/private_key等标记；sk-仅文件名且不符合token形状；不代表任意未来日志天然安全"
+    },
+    {
+      "name": "自动更新pack配置覆盖",
+      "outcome": "修复已观察，待批次回归",
+      "observed": "初审遗漏cfg/properties/yml等，主代理已改为pack全文件；cfg变化现在会改变fingerprint"
+    },
+    {
+      "name": "否认词不应命中通过",
+      "outcome": "失败",
+      "observed": "outcome=未通过且full proof使requirement_state返回实测通过/True；原因是子串判断"
+    },
+    {
+      "name": "上线证据绑定",
+      "outcome": "失败",
+      "observed": "deployment_evidence=missing.json及deployed_source_hash=fake，仍可返回已上线/True；只核非空而未核实际部署证据与源一致"
+    },
+    {
+      "name": "同一报告绑定等级与结果",
+      "outcome": "失败",
+      "observed": "同卡静级通过＋对级失败被scan_tasks拼成实测通过（局部）"
+    },
+    {
+      "name": "报告根checks失败解释",
+      "outcome": "失败",
+      "observed": "checks为字典布尔假或列表passed:false均会保留root outcome=通过；建议支持规范schema或降待核验"
+    }
+  ],
+  "findings": [
+    {
+      "id": "R01",
+      "severity": "P1",
+      "path": "tools/project/manage.py",
+      "function": "requirement_state",
+      "issue": "通过子串误认未通过",
+      "recommendation": "正向结论白名单或明确result布尔字段；拒绝未通过/不通过/失败等否认词，增加反例"
+    },
+    {
+      "id": "R02",
+      "severity": "P1",
+      "path": "tools/project/manage.py",
+      "function": "requirement_state",
+      "issue": "已上线仅凭非空部署字段",
+      "recommendation": "实际部署报告存在、结果为通过，版本与受验源hash绑定；不能只核字符串非空"
+    },
+    {
+      "id": "R03",
+      "severity": "P1",
+      "path": "tools/project/manage.py",
+      "function": "scan_tasks",
+      "issue": "跨报告拼接证据等级和通过结果",
+      "recommendation": "同一真实成功报告才赋对应等级；历史失败保留，当前源哈希漂移不能标当前通过"
+    },
+    {
+      "id": "R04",
+      "severity": "P2",
+      "path": "tools/project/manage.py",
+      "function": "report_info",
+      "issue": "根checks多种失败格式未处理",
+      "recommendation": "规范报告解析、非规范声明保守降待核验，不以未知schema正向宣称通过"
+    }
+  ],
+  "limitations": [
+    "本轮只读工具与派生数据，不修改游戏、STATUS或原始卡",
+    "未执行新玩法场景、未连正式服",
+    "主代理正在并行修复；此报告记录初审事实，修复后须对新源哈希复验"
+  ]
+}

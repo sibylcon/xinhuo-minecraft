@@ -619,8 +619,8 @@ class Check:
         dirs = set(cfg.get('directions', {}))
         if dirs != {'combat', 'magic', 'engineering', 'agriculture', 'exploration'}:
             self.fail(path, '必须有五方向')
-        if cfg.get('xp_per_level') != 100 or cfg.get('max_level') is not None or cfg.get('direction_xp_per_level') != 200:
-            self.fail(path, '角色100/方向200经验一级且角色不封顶')
+        if cfg.get('xp_per_level') != 100 or cfg.get('max_level') != 300 or cfg.get('direction_xp_per_level') != 200:
+            self.fail(path, '角色从1级至300级，角色100/方向200经验一级')
         if cfg.get('stages') != [1, 10, 25, 45, 70, 100, 130, 165, 200, 235]:
             self.fail(path, '十阶门槛与22第3.1节不一致')
         if cfg.get('stage_names') != ['安身', '开拓', '精工', '启灵', '远征', '御能', '破界', '化境', '登极', '薪传']:
@@ -678,7 +678,7 @@ class Check:
         for ident, a in cfg.get('awards', {}).items():
             if not ID.fullmatch(ident) or a.get('direction') not in dirs or not positive(a.get('xp')):
                 self.fail(path, '额外经验条目无效：' + str(ident))
-            if a.get('source') not in {'milestones','exploration','world_tiers','museum','commissions'}: self.fail(path, '额外经验来源无效：' + str(ident))
+            if a.get('source') not in {'milestones','exploration','world_tiers','museum','commissions','research'}: self.fail(path, '额外经验来源无效：' + str(ident))
             if (a.get('period') == 'week') != (a.get('source') == 'commissions') or a.get('period') not in {'once', 'week'}:
                 self.fail(path, '仅委托能周期给经验：' + str(ident))
         journey_path = self.pack / cfg.get('journey', 'kubejs/config/liandong_journey.json')
@@ -744,7 +744,23 @@ class Check:
             got = tuple(counts.get((source, s), 0) for s in range(3))
             if got != expected_counts and not (source == 'exploration' and sum(got) <= 240 and all(g >= e for g, e in zip(got, expected_counts))):
                 self.fail(journey_path, '首批分阶条数与G7a不一致：' + source)
-        if cfg.get('weekly_cap') != 150: self.fail(path, '委托每周上限必须150')
+        for award in cfg.get('awards', {}).values():
+            if award.get('period') == 'once':
+                source = award['source']
+                caps[source] = caps.get(source, 0) + award['xp']
+        if cfg.get('weekly_cap') != 250: self.fail(path, '重复来源每周软额度必须250')
+        growth = cfg.get('growth', {})
+        if growth.get('version') != 1 or growth.get('milestone_cap') != 23920 or growth.get('activity_cap') != 5980 or growth.get('soft_rate_denominator') != 5:
+            self.fail(path, '综合经验两池预算或软递减系数不符合XH4')
+        if growth.get('milestone_cap', 0) + growth.get('activity_cap', 0) != (cfg['max_level'] - 1) * cfg['xp_per_level']:
+            self.fail(path, '综合经验池必须覆盖1至300级累计经验')
+        if sum(caps.values()) < growth.get('milestone_cap', 0):
+            self.fail(path, '当前来源标价不足以覆盖里程碑池')
+        research = cfg.get('awards', {}).get(growth.get('research_award'), {})
+        if research.get('source') != 'research' or research.get('period') != 'once' or research.get('xp') != growth.get('research_xp'):
+            self.fail(path, '首次研究必须独立来源且一次性去重')
+        if set(growth.get('research_directions', {})) != set(rule.get('research_any', [])) or set(growth.get('research_directions', {}).values()) - dirs:
+            self.fail(path, '真实研究路线的经验方向缺项')
         rewards = cfg.get('rewards', [])
         if [r.get('level') for r in rewards] != list(range(10, 101, 10)): self.fail(path, '旧10–100领奖档必须保留')
         repeat = cfg.get('repeat_reward', {})
@@ -766,11 +782,11 @@ class Check:
             if type(row.get('stage_floor')) is not int or not 0 <= row['stage_floor'] <= 7: self.fail(path, '阶段保留值无效')
             if set(row.get('dir_floor', {})) != dirs or any(type(x) is not int or x < 0 for x in row.get('dir_floor', {}).values()): self.fail(path, '方向使用权保留值无效')
         if not migration.get('ready'): self.warnings.append('G4迁移快照尚未就绪，禁止发布；静态检查不代表可迁移')
-        self.level_summary = {'配置版本': 2, '每级经验': 100, '终点': None, '当前实现来源满额': caps,
+        self.level_summary = {'配置版本': 2, '每级经验': 100, '起点': 1, '终点': cfg['max_level'], '里程碑池': growth['milestone_cap'], '行为交付池': growth['activity_cap'], '当前实现来源满额': caps,
                               '当前实现一次性经验': sum(caps.values()), '奖励档数': len(rewards),
-                              '周上限': 150, '迁移就绪': bool(migration.get('ready')),
+                              '周软额度': cfg['weekly_cap'], '迁移就绪': bool(migration.get('ready')),
                               '首批进度': {source: [{'建议阶': s, '条数': counts.get((source, s), 0), '经验': staged.get((source, s), 0)} for s in range(3)] for source in ('milestones', 'exploration')},
-                              '说明': '已纳入G7a阶0–2里程碑/首达；未计后续图鉴/典藏/世界升档/计划收藏。不作耗时或发布可达证明'}
+                              '说明': '来源标价保留历史审计，实际综合经验受两池与总量限制；真实研究归XH7，未来来源保持待验证'}
 
     def level_v1(self):
         """T14：奖励与来源完整、进度存在，现有系统总经验足以到达终点。"""

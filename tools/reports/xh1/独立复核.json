@@ -1,0 +1,109 @@
+{
+  "时间": "2026-11-12T22:46:01+08:00",
+  "复核者": "Codex独立子会话 progression_prereqs",
+  "范围": "XH1独立只读审查及两项真实重跑",
+  "结论": "核心数据层、隔离公平迁移与回归独立复核通过。整卡收口仍需根会话汇合datacheck、其他指定回归与已知偏差记录。",
+  "证据等级": [
+    "静",
+    "对"
+  ],
+  "源与夹具执行前后哈希一致": true,
+  "文件SHA256": {
+    "pack/kubejs/server_scripts/27_level.js": "41a0a32ffe8795306eee91567a28d16bb06293f21f6e0b1107dbf350aabb9ac3",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "974ac216fbc34d52ab6b28493befe953ca2ca3b3b0656fe96ab6a21e08aac079",
+    "pack/kubejs/server_scripts/29_museum.js": "8517380dcf340e37869f79f5e63bbf010ddbeef4b3c8f8220bfcb9bade88f11c",
+    "pack/kubejs/config/liandong_level.json": "fc97a92f2138881e04cb26ed7e47909e10375209ce8ead76707d80bd7dbd21a7",
+    "tools/scenarios/xh1_migration.js": "5d45bc93b93436866ccbda6cbfacadeca8364ca66d6889673b0edf1afc557552",
+    "tools/scripts/datacheck.py": "a9c996bf668865b45d78b954c2006969a2081daa21b4fe40eb07e4f0971391ae",
+    "tools/scripts/progression.py": "0085a3a632144c3c87ae0da08a72231545deb3e2dfceec9a80d2d4d796370aae",
+    "tools/scripts/progression_anchors.json": "6b5719d9a57c3f8f570410207c37a94ade25ec1e577bc52e96dfb81a7f4fdd5c",
+    "tools/scenarios/g4.js": "562f375ba0423e93eaadf857a85821c87bc71d35701c42a90053b4237f8ce1c1",
+    "tools/scripts/num_combat.py": "8951d42704720ff59a7ceee78cbb33bdc455dd9f225f8d71a1124f2df9e922bd",
+    "tools/scripts/num_energy.py": "7297913a49c22633aedf45fb561ac0b828cb3879deea7f7e64ab7383784e205f",
+    "tools/scripts/progression_known.json": "5258b3d9912cd2dccea2ca4978eebfccf38939fa847e72671d782f145cb1ab5f"
+  },
+  "实跑": [
+    {
+      "命令": "LD_TEST_HOST=ld-test tools/scripts/remote.sh scenario xh1_migration",
+      "报告": "tools/reports/scenario/xh1_migration-1112-2240.json",
+      "退出码": 0,
+      "累计通过": 136,
+      "累计失败": 0,
+      "最终唯一断言": 48,
+      "TPS": 20.0,
+      "日志签名数": 30
+    },
+    {
+      "命令": "LD_TEST_HOST=ld-test tools/scripts/remote.sh scenario g4",
+      "报告": "tools/reports/scenario/g4-1112-2243.json",
+      "退出码": 0,
+      "累计通过": 95,
+      "累计失败": 0,
+      "最终唯一断言": 50,
+      "TPS": 20.0,
+      "日志签名数": 30
+    }
+  ],
+  "亲证重点": [
+    "旧八阶8个样本无新版证据均安身且恢复上限0，原物品/等级/领奖键保留",
+    "缺少四件、错误研究/试炼/rule、跨玩家凭证、实际等级不足均拒绝",
+    "完整服务器侧schema凭证只确认开拓，同版幂等、磁盘存读及原生重登一致",
+    "未来文明版本在任何XP/方向/floor写入前拒绝，persistentData完全不变",
+    "真实玩家挖钻石矿，技能经验49→78、综合等级9→10、阶位保持安身，菜单只显示等级资格",
+    "g4原等级保留/方向保底/经验去重/领奖/NBT保存断言通过，旧阶与新阶预期按新规则更改"
+  ],
+  "初审问题处理": [
+    "未来版本入口保护前置",
+    "等级奖励取得阶不再按等级推文明阶",
+    "首领source_stage单列，三个求解读取使用新来源阶，原stage仅留经验审计；首领建议等级沿旧审计表保留",
+    "菜单根据当前独立阶位显示研究与试炼方向",
+    "首次试炼定猎场I探索与3只自然僵尸、本人逐只有效伤害至少25%，改变判据须更换rule.id；真实签发归XH6/XH7"
+  ],
+  "已知偏差意见": "允许按物品逐项记录来源早于设计阶，须保留实际路线/实际阶/设计阶及后续使用封口责任卡。允许持有交易符合22设计；当前AE2/MekaSuit/SPS等使用限制仍待XH11及M2/M3实证。known不构成使用端已通过或可发布依据。",
+  "日志差集": {
+    "对照": "tools/reports/scenario/xh1_migration-1112-2237.json",
+    "xh1新增签名": [],
+    "g4相对xh1新增签名": [],
+    "限制": "仅本轮报告间比较，正式QA基线和长期负载仍归发布卡。"
+  },
+  "未测": [
+    "真实晋升动作、研究签发和扣款事务（XH7）",
+    "使用端封口与高阶来源实际开放",
+    "图形客户端、真人多人和长期体验",
+    "正式服转换与发布"
+  ],
+  "备注": "本复核只读游戏源与场景，报告由正常remote工具拉回；测试服已正常结束。",
+  "工具追加复核": {
+    "结论": "通过",
+    "方法": "只读差异，亲跑AST语法解析、五档十阶映射及103条known与当前报告逐项对应反证",
+    "num_combat": "新版文明使用原五档有序去重后每档重复两次，数组精确10项；两个首领展示入口使用source_stage。判定逻辑未放宽。",
+    "num_energy": "阶段循环按len(stages)，当前为10行；供需与问题判定未放宽。",
+    "known": {
+      "新增": 103,
+      "原16项逐值保留": true,
+      "103项实际阶设计阶与首条来源均吻合报告": true,
+      "每项明确当前使用限制未证及后续卡": true,
+      "报告保留完整警告": 119,
+      "未记录": 0,
+      "结论": "符合当前允许持有交易、使用权限另证边界，不代表使用端完成，也不构成发布批准。"
+    }
+  },
+  "g7a夹具追加复核": {
+    "结论": "修改合理，第二轮实际结果由根会话记录，当前未将其判为通过。",
+    "首次报告": "tools/reports/scenario/g7a-1112-2245.json",
+    "首次结果": {
+      "通过": 30,
+      "失败": 5
+    },
+    "独立核实": [
+      "开工备份liandong_level.json已有334个award。",
+      "HEAD的liandong_journey.json已有295进度与143自有目标。",
+      "HEAD的liandong_level_migration.json已有ready:true。",
+      "295/143/334仍为精确数量，保留全量加载，新增award与journey/gates互不重复检查。",
+      "ready同时核结束恢复原值与磁盘配置一致。",
+      "准备grant会先触发文明迁移，准备后清除文明及旧迁移标记用于模拟旧档合理。",
+      "实际背包事件、个人隔离、经验去重、补偿240、总额338和原生存读断言保持强度。"
+    ],
+    "文件SHA256": "50ad8efc24618121deba645636608e01ce605c04afe24248b1ea14b5b3b06675"
+  }
+}

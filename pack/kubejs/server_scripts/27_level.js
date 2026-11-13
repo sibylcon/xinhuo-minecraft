@@ -11,6 +11,10 @@ var LDLevel = (() => {
   var Ranks = Java.loadClass('dev.ftb.mods.ftbranks.api.FTBRanksAPI');
   var Essentials = Java.loadClass('dev.ftb.mods.ftbessentials.config.FTBEConfig');
   var FakePlayer = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayer');
+  var skillCaps = {};
+  LDSkills.CATS.forEach(cat => {
+    skillCaps[cat] = integer(JSON.parse(String(JsonIO.readString('kubejs/data/liandong/puffish_skills/categories/' + cat + '/experience.json'))).level_limit);
+  });
   var HOME_PERMISSION = 'ftbessentials.home.max';
   var homeRanksReady = false;
   var gateIds = {}, bossIds = {}, journeyIds = {};
@@ -41,7 +45,7 @@ var LDLevel = (() => {
       rows[source].got += got; rows[source].max += max; dirs[dir] += got;
     }
     LDSkills.CATS.forEach(cat => {
-      add('skills', cfg.skill_directions[cat], Math.min(20, integer(LDSkills.level(p, cat))) * cfg.sources.skills.per, 20 * cfg.sources.skills.per);
+      add('skills', cfg.skill_directions[cat], Math.min(skillCaps[cat], integer(LDSkills.level(p, cat))) * cfg.sources.skills.per, skillCaps[cat] * cfg.sources.skills.per);
     });
     var claimed = pile(p, 'liandong_col_claimed');
     LDCollections.cfg.collections.forEach(c => {
@@ -56,10 +60,12 @@ var LDLevel = (() => {
     var once = pile(p, 'ld_level_awards'), weekly = pile(p, 'ld_level_weekly_totals');
     Object.keys(cfg.awards).forEach(id => {
       var a = cfg.awards[id];
-      if (a.period !== 'week') add(a.source, a.direction, once.getBoolean(id) ? a.xp : 0, a.xp);
+      if (a.period !== 'week') add(a.source, a.source === 'research' ? (String(p.persistentData.getString('ld_level_research_direction')) || a.direction) : a.direction, once.getBoolean(id) ? a.xp : 0, a.xp);
     });
     Object.keys(dirs).forEach(dir => add('commissions', dir, integer(weekly.getLong(dir)), 0));
-    rows.commissions.max = null;
+    var activity = pile(p, 'ld_level_activity_totals');
+    Object.keys(dirs).forEach(dir => add('activity', dir, integer(activity.getLong(dir)), 0));
+    rows.commissions.max = null; rows.activity.max = null;
     return {rows: rows, directions: dirs};
   }
   function rawXp(p) {
@@ -72,9 +78,30 @@ var LDLevel = (() => {
     if (legacy > 0) out.push({name: '老玩家保留', got: legacy, max: legacy, how: '一次性补足旧等级，不计方向经验'});
     return out;
   }
-  function xp(p) { return rawXp(p) + integer(p.persistentData.getLong('ld_legacy_xp')); }
-  function level(p) { return Math.floor(xp(p) / cfg.xp_per_level); }
-  function toNext(p) { return cfg.xp_per_level - xp(p) % cfg.xp_per_level; }
+  function maxXp() { return (cfg.max_level - 1) * cfg.xp_per_level; }
+  function creditedXp(p) {
+    var rows = earnedParts(p).rows;
+    var repeated = rows.commissions.got + rows.activity.got;
+    var milestone = Object.keys(rows).reduce((total, key) => total + (key === 'commissions' || key === 'activity' ? 0 : rows[key].got), 0);
+    return Math.min(maxXp(), Math.min(cfg.growth.milestone_cap, milestone) +
+      Math.min(cfg.growth.activity_cap, repeated) + integer(p.persistentData.getLong('ld_legacy_xp')));
+  }
+  function xp(p) { return Math.min(maxXp(), Math.max(creditedXp(p), integer(p.persistentData.getLong('ld_growth_xp')))); }
+  function level(p) { return Math.min(cfg.max_level, 1 + Math.floor(xp(p) / cfg.xp_per_level)); }
+  function toNext(p) { return level(p) >= cfg.max_level ? 0 : cfg.xp_per_level - xp(p) % cfg.xp_per_level; }
+  function migrateGrowth(p) {
+    var version = integer(p.persistentData.getInt('ld_growth_version'));
+    if (version > cfg.growth.version) throw Error('未知新版经验存档，禁止覆盖');
+    if (version === cfg.growth.version) return false;
+    var old = rawXp(p) + integer(p.persistentData.getLong('ld_legacy_xp'));
+    var audit = new (Java.loadClass('net.minecraft.nbt.CompoundTag'))();
+    audit.putLong('previous_xp', old); audit.putInt('previous_level', Math.floor(old / cfg.xp_per_level));
+    audit.putLong('retained_xp', Math.min(maxXp(), old)); audit.putLong('time', Date.now());
+    p.persistentData.put('ld_growth_migration', audit);
+    p.persistentData.putLong('ld_growth_xp', Math.min(maxXp(), old));
+    p.persistentData.putInt('ld_growth_version', cfg.growth.version);
+    return true;
+  }
   function directions(p) {
     var dirs = earnedParts(p).directions, floors = pile(p, 'ld_dir_floor'), out = {};
     Object.keys(dirs).forEach(k => { var lv = Math.floor(dirs[k] / cfg.direction_xp_per_level);
@@ -111,7 +138,7 @@ var LDLevel = (() => {
     var previous = pile(p, 'ld_civilization'), version = previous.getInt('version');
     if (version > cfg.civilization.version) throw Error('未知新版阶位存档，禁止覆盖');
     if (version === cfg.civilization.version) return false;
-    var row = snapshot.players[String(p.uuid)], oldLevel = level(p), oldStage = 0;
+    var row = snapshot.players[String(p.uuid)], oldLevel = pile(p, 'ld_growth_migration').getInt('previous_level'), oldStage = 0;
     cfg.civilization.legacy_stages.forEach((n, i) => { if (oldLevel >= n) oldStage = i; });
     oldStage = Math.max(oldStage, integer(p.persistentData.getInt('ld_stage_floor')), row ? integer(row.stage_floor) : 0);
     var confirmed = 0;
@@ -141,6 +168,7 @@ var LDLevel = (() => {
   }
   function migrate(p) {
     if (isFake(p)) return false;
+    if (integer(p.persistentData.getInt('ld_growth_version')) > cfg.growth.version) throw Error('未知新版经验存档，禁止覆盖');
     if (pile(p, 'ld_civilization').getInt('version') > cfg.civilization.version) throw Error('未知新版阶位存档，禁止覆盖');
     var id = String(p.uuid), row = snapshot.players[id];
     // G2/G5的锁表定稿后可刷新快照：只抬高floor，不重算补偿、不重发奖励。
@@ -151,12 +179,15 @@ var LDLevel = (() => {
       Object.keys(cfg.directions).forEach(k => floors.putInt(k, Math.max(integer(floors.getInt(k)), integer(row.dir_floor[k]))));
       p.persistentData.put('ld_dir_floor', floors);
     }
-    if (integer(p.persistentData.getInt('ld_migration_version')) >= cfg.migration.version) return migrateCivilization(p);
+    if (integer(p.persistentData.getInt('ld_migration_version')) >= cfg.migration.version) {
+      var changed = migrateGrowth(p);
+      return migrateCivilization(p) || changed;
+    }
     if (!snapshot.ready) throw Error('迁移快照未就绪，禁止启用新等级');
     var old = Math.max(legacyLevel(p), integer(stored(p.server, p.getGameProfile().getName())), row ? integer(row.old_level) : 0);
     p.persistentData.putLong('ld_legacy_xp', Math.max(0, old * cfg.xp_per_level - rawXp(p)));
     p.persistentData.putInt('ld_migration_version', cfg.migration.version);
-    migrateCivilization(p);
+    migrateGrowth(p); migrateCivilization(p);
     // 旧liandong_level_claimed等键原样保留。
     return true;
   }
@@ -222,7 +253,7 @@ var LDLevel = (() => {
     for (var i = 0; i < cfg.conveniences.homes.length; i++) {
       var r = cfg.conveniences.homes[i];
       if (r.level > state.level && r.max > state.homes) {
-        return {level: r.level, homes: r.max, xp: Math.max(0, r.level * cfg.xp_per_level - total)};
+        return {level: r.level, homes: r.max, xp: Math.max(0, (r.level - 1) * cfg.xp_per_level - total)};
       }
     }
     return null;
@@ -266,6 +297,7 @@ var LDLevel = (() => {
   function refresh(p) {
     if (isFake(p)) return;
     migrate(p);
+    p.persistentData.putLong('ld_growth_xp', xp(p));
     var server = p.server, board = server.getScoreboard(), name = String(p.getGameProfile().getName());
     var obj = board.getObjective('ld_level');
     if (!obj) { setup(server); obj = board.getObjective('ld_level'); }
@@ -283,28 +315,82 @@ var LDLevel = (() => {
     }
     return {old: old, level: lv};
   }
-  // 后续卡只登记配置并提交稳定凭证。未知id不计；一次性凭证不清除；周凭证与总经验分存。
+  function grantOnce(p, id) {
+    var once = pile(p, 'ld_level_awards'), a = cfg.awards[id];
+    if (once.getBoolean(id)) return 0;
+    once.putBoolean(id, true); p.persistentData.put('ld_level_awards', once);
+    refresh(p); return a.xp;
+  }
+  // 周计数按原始经验累计，零头持久保存；每周软递减不丢小额行为。
+  function repeatXp(p, amount, direction, token, source) {
+    if (isFake(p) || p.isCreative() || p.isSpectator() || !token ||
+        !/^[a-zA-Z0-9_.:/-]{1,160}$/.test(String(token))) return 0;
+    migrate(p);
+    var w = pile(p, 'ld_level_week'), current = week(Date.now());
+    if (current > Number(w.getLong('week'))) {
+      w = new (Java.loadClass('net.minecraft.nbt.CompoundTag'))(); w.putLong('week', current);
+    }
+    var key = source + '/' + token;
+    if (source === 'activity' ? String(w.getString('last_activity')) === String(token) : w.getBoolean(key) || w.getBoolean(String(token))) return 0;
+    var used = integer(w.getInt('used')), full = Math.min(amount, Math.max(0, cfg.weekly_cap - used));
+    var denominator = cfg.growth.soft_rate_denominator;
+    var units = full * denominator + (amount - full) + integer(w.getInt('remainder'));
+    var contracts = pile(p, 'ld_level_weekly_totals'), actions = pile(p, 'ld_level_activity_totals');
+    var earned = Object.keys(cfg.directions).reduce((total, dir) => total + integer(contracts.getLong(dir)) + integer(actions.getLong(dir)), 0);
+    var left = Math.max(0, cfg.growth.activity_cap - earned);
+    var grant = Math.min(Math.floor(units / denominator), left);
+    if (source === 'activity') w.putString('last_activity', String(token));
+    else w.putBoolean(key, true);
+    w.putInt('used', used + amount); w.putInt('remainder', units % denominator);
+    p.persistentData.put('ld_level_week', w);
+    if (!grant) return 0;
+    var totalsKey = source === 'activity' ? 'ld_level_activity_totals' : 'ld_level_weekly_totals';
+    var totals = pile(p, totalsKey);
+    totals.putLong(direction, integer(totals.getLong(direction)) + grant); p.persistentData.put(totalsKey, totals);
+    refresh(p); return grant;
+  }
+  // 现有交付链使用稳定订单凭证。交付记录不证明材料由本人生产。
   function award(p, id, token) {
     var a = cfg.awards[String(id)];
-    if (!a || isFake(p)) return 0;
+    if (!a || isFake(p) || a.source === 'research') return 0;
     migrate(p);
-    if (a.period !== 'week') {
-      var once = pile(p, 'ld_level_awards');
-      if (once.getBoolean(String(id))) return 0;
-      once.putBoolean(String(id), true); p.persistentData.put('ld_level_awards', once);
-      refresh(p); return a.xp;
-    }
+    if (a.period !== 'week') return grantOnce(p, String(id));
     if (!token || !/^[a-zA-Z0-9_.:/-]{1,120}$/.test(String(token))) return 0;
-    var w = pile(p, 'ld_level_week'), current = week(Date.now()), key = String(id) + '/' + String(token);
-    // 时钟倒拨不能重开旧周额度。
-    if (current > Number(w.getLong('week'))) { w = pile(p, 'ld_level_empty_week'); w.putLong('week', current); }
-    if (w.getBoolean(key)) return 0;
-    var grant = Math.min(a.xp, Math.max(0, cfg.weekly_cap - integer(w.getInt('used'))));
-    w.putBoolean(key, true); w.putInt('used', integer(w.getInt('used')) + grant); p.persistentData.put('ld_level_week', w);
-    if (!grant) return 0;
-    var totals = pile(p, 'ld_level_weekly_totals');
-    totals.putLong(a.direction, integer(totals.getLong(a.direction)) + grant); p.persistentData.put('ld_level_weekly_totals', totals);
-    refresh(p); return grant;
+    return repeatXp(p, a.xp, a.direction, String(id) + '/' + String(token), 'commissions');
+  }
+  function research(p, id) {
+    if (isFake(p)) return 0;
+    var rule = cfg.civilization.promotions['1'];
+    if (rule.research_any.indexOf(String(id)) < 0) return 0;
+    var proof = pile(p, 'ld_research').getCompound(String(id));
+    if (proof.getInt('version') !== cfg.civilization.version || !proof.getBoolean('completed') ||
+        String(proof.getString('player')) !== String(p.uuid) || String(proof.getString('research')) !== String(id) ||
+        String(proof.getString('kind')) !== cfg.growth.evidence_kind ||
+        !/^[a-zA-Z0-9_.:/-]{1,120}$/.test(String(proof.getString('receipt')))) return 0;
+    migrate(p);
+    if (pile(p, 'ld_level_awards').getBoolean(cfg.growth.research_award)) return 0;
+    p.persistentData.putString('ld_level_research_direction', cfg.growth.research_directions[String(id)]);
+    return grantOnce(p, cfg.growth.research_award);
+  }
+  // 26_collections在清理共用放置账本前传入已核的放拆结果，无新增tick扫描。
+  function onBreak(e, placed) {
+    var p = e.player;
+    if (isFake(p) || p.isCreative() || p.isSpectator() || placed) return;
+    var block = e.block, direction = '', amount = 0;
+    if (block.hasTag('c:ores')) {
+      var it = p.mainHandItem.getEnchantments().keySet().iterator();
+      while (it.hasNext()) if (String(it.next().getRegisteredName()) === 'minecraft:silk_touch') return;
+      if (String(block.id) === 'minecraft:ancient_debris') return;
+      direction = 'engineering'; amount = cfg.growth.mining_xp;
+    } else if (block.hasTag('minecraft:crops')) {
+      var prop = block.blockState.getBlock().getStateDefinition().getProperty('age');
+      if (!prop || Number(block.blockState.getValue(prop)) !==
+          Number(Java.loadClass('java.util.Collections').max(prop.getPossibleValues()))) return;
+      direction = 'agriculture'; amount = cfg.growth.harvest_xp;
+    }
+    if (!amount) return;
+    var token = String(block.level.dimension) + '/' + block.x + '/' + block.y + '/' + block.z + '/' + block.level.gameTime;
+    repeatXp(p, amount, direction, token, 'activity');
   }
   function onAdvancement(e) {
     var id = String(e.advancement.holder().id());
@@ -314,7 +400,7 @@ var LDLevel = (() => {
     stored: stored, refresh: refresh, setup: setup, migrate: migrate, legacyLevel: legacyLevel, apply: apply, award: award, week: week,
     verifiedStage: verifiedStage, validStageEvidence: validStageEvidence,
     conveniences: conveniences, nextConvenience: nextConvenience, homeLimit: homeLimit, refreshConveniences: refreshConveniences, isFake: isFake,
-    onAdvancement: onAdvancement, isBoss: entity => !!bossIds[String(entity.type)]};
+    research: research, onBreak: onBreak, creditedXp: creditedXp, onAdvancement: onAdvancement, isBoss: entity => !!bossIds[String(entity.type)]};
 })();
 ServerEvents.loaded(e => LDLevel.setup(e.server));
 PlayerEvents.loggedIn(e => LDLevel.refresh(e.player));

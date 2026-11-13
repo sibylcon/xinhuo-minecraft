@@ -1,0 +1,20 @@
+{
+  "历史基线": "tools/reports/scenario/g4-1112-2243.json",
+  "场景差集": {
+    "tools/reports/scenario/xh4-1113-1319.json": {
+      "TPS": 20.0,
+      "新增签名": [
+        "Caused by: java.net.ConnectException: HTTP connect timed out",
+        "Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out",
+        "[SupplementariesCreditsFetcher/WARN] [Supplementaries/]: Failed to fetch contributors data from url https://raw.githubusercontent.com/MehVahdJukaar/Supplementar",
+        "java.net.http.HttpConnectTimeoutException: HTTP connect timed out",
+        "java.net.http.HttpTimeoutException: request timed out"
+      ]
+    },
+    "tools/reports/scenario/g4-1113-1323.json": {
+      "TPS": 20.0,
+      "新增签名": []
+    }
+  },
+  "范围": "仅短场景日志与TPS，QA-001负载、人/久仍未测"
+}

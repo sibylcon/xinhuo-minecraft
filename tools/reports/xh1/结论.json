@@ -1,0 +1,129 @@
+{
+  "卡": "XH1",
+  "状态": "本地技术验收通过",
+  "时间": "11-12 22:58",
+  "证据等级": [
+    "静",
+    "对"
+  ],
+  "源文件SHA256": {
+    "pack/kubejs/config/liandong_level.json": "fc97a92f2138881e04cb26ed7e47909e10375209ce8ead76707d80bd7dbd21a7",
+    "pack/kubejs/server_scripts/27_level.js": "41a0a32ffe8795306eee91567a28d16bb06293f21f6e0b1107dbf350aabb9ac3",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "974ac216fbc34d52ab6b28493befe953ca2ca3b3b0656fe96ab6a21e08aac079",
+    "pack/kubejs/server_scripts/29_museum.js": "8517380dcf340e37869f79f5e63bbf010ddbeef4b3c8f8220bfcb9bade88f11c",
+    "tools/scripts/progression.py": "0085a3a632144c3c87ae0da08a72231545deb3e2dfceec9a80d2d4d796370aae",
+    "tools/scripts/progression_anchors.json": "6b5719d9a57c3f8f570410207c37a94ade25ec1e577bc52e96dfb81a7f4fdd5c",
+    "tools/scripts/progression_known.json": "5258b3d9912cd2dccea2ca4978eebfccf38939fa847e72671d782f145cb1ab5f",
+    "tools/scripts/datacheck.py": "a9c996bf668865b45d78b954c2006969a2081daa21b4fe40eb07e4f0971391ae",
+    "tools/scripts/num_energy.py": "7297913a49c22633aedf45fb561ac0b828cb3879deea7f7e64ab7383784e205f",
+    "tools/scripts/num_combat.py": "8951d42704720ff59a7ceee78cbb33bdc455dd9f225f8d71a1124f2df9e922bd",
+    "tools/scenarios/xh1_migration.js": "5d45bc93b93436866ccbda6cbfacadeca8364ca66d6889673b0edf1afc557552",
+    "tools/scenarios/g4.js": "562f375ba0423e93eaadf857a85821c87bc71d35701c42a90053b4237f8ce1c1",
+    "tools/scenarios/g7a.js": "50ad8efc24618121deba645636608e01ce605c04afe24248b1ea14b5b3b06675",
+    "tools/scenarios/t14.js": "6c923aa3568983adf63ce45abfc6b68c2f47f2bf9496b07a961f19b6c6b65128"
+  },
+  "场景": {
+    "xh1_migration": {
+      "证据": "tools/reports/scenario/xh1_migration-1112-2240.json",
+      "最终唯一断言": 48,
+      "累计通过": 136,
+      "失败": 0,
+      "TPS": 20.0
+    },
+    "g4": {
+      "证据": "tools/reports/scenario/g4-1112-2243.json",
+      "最终唯一断言": 50,
+      "累计通过": 95,
+      "失败": 0,
+      "TPS": 20.0
+    },
+    "g7a": {
+      "证据": "tools/reports/scenario/g7a-1112-2248.json",
+      "最终唯一断言": 38,
+      "累计通过": 108,
+      "失败": 0,
+      "TPS": 20.0
+    },
+    "k21": {
+      "证据": "tools/reports/scenario/k21-1112-2251.json",
+      "最终唯一断言": 13,
+      "累计通过": 13,
+      "失败": 0,
+      "TPS": 20.0
+    },
+    "k28": {
+      "证据": "tools/reports/scenario/k28-1112-2254.json",
+      "最终唯一断言": 3,
+      "累计通过": 4,
+      "失败": 0,
+      "TPS": 20.0
+    }
+  },
+  "全包静检": {
+    "命令": "python3 tools/scripts/datacheck.py",
+    "退出码": 0,
+    "静态引用": 2155,
+    "通道问题": 0,
+    "阶段警告": 119,
+    "阶段未记录": 0,
+    "阶段已知说明": "103新增逐项允许提前取得，仍待后续使用限制验证；16旧项原值保留",
+    "能源阶段行": 10,
+    "日志": "work/xh1-1112-2226/datacheck-final.txt"
+  },
+  "工具反例": {
+    "命令": "/usr/bin/python3 -I tools/scripts/verify_progression_tasks.py all",
+    "通过": 12,
+    "失败": 0
+  },
+  "未测": [
+    "自然生产与首段收支",
+    "真实研究试炼签发及晋升扣料扣币",
+    "装备机器法术猎场的越阶使用限制",
+    "图形客户端",
+    "真人多人",
+    "长期体验",
+    "正式环境转换"
+  ],
+  "衔接": [
+    "XH4综合经验",
+    "XH10安全项",
+    "P15b使用端补证后接XH11",
+    "XH2材料底账按主线优先级接续"
+  ],
+  "技术基线": "首次晋升材料/金币及试炼在civilization.promotions中，待所属卡真实生产、收支和试炼联测校准",
+  "日志差集": {
+    "g7a": {
+      "同场景历史基线": "g7a-1102-1212.json",
+      "新增签名": [
+        "Caused by: java.net.ConnectException: HTTP connect timed out",
+        "Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out",
+        "[SupplementariesCreditsFetcher/WARN] [Supplementaries/]: Failed to fetch contributors data from url https://raw.githubusercontent.com/MehVahdJukaar/Supplementar",
+        "java.net.http.HttpConnectTimeoutException: HTTP connect timed out"
+      ],
+      "判读": "新增均外部HTTP超时或贡献者名单请求失败；原有签名保留，不能宣称日志零错误"
+    },
+    "k21": {
+      "同场景历史基线": "k21-1107-1606.json",
+      "新增签名": [],
+      "判读": "新增均外部HTTP超时或贡献者名单请求失败；原有签名保留，不能宣称日志零错误"
+    },
+    "k28": {
+      "同场景历史基线": "k28-1109-1433.json",
+      "新增签名": [
+        "Caused by: java.net.ConnectException: HTTP connect timed out",
+        "Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out",
+        "[SupplementariesCreditsFetcher/WARN] [Supplementaries/]: Failed to fetch contributors data from url https://raw.githubusercontent.com/MehVahdJukaar/Supplementar",
+        "java.net.http.HttpConnectTimeoutException: HTTP connect timed out",
+        "java.net.http.HttpTimeoutException: request timed out"
+      ],
+      "判读": "新增均外部HTTP超时或贡献者名单请求失败；原有签名保留，不能宣称日志零错误"
+    }
+  },
+  "后台写入核实": {
+    "发现": "收尾发现后台runner pid54359重复领取F49，启动来源未核实",
+    "处理命令": "python3 tools/ai/continuous/runner.py stop",
+    "结果": "已停止，进程及模型子进程退出，任务中断现场保留",
+    "源哈希核实": "final-hashes.json所有14个文件完全一致",
+    "后续": "F47核人工收口状态接续与主目录认领识别，避免重复执行"
+  }
+}

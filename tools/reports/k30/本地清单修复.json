@@ -1,0 +1,20 @@
+{
+  "卡": "K30",
+  "修复": "本地校验清单移除已不存在的1.0.20三行，六个现存包逐个SHA256吻合",
+  "移除条目": [
+    "2ac14653307d9dc19bbff1fae0ca7f83d2aee85409fec4c80159c4d4e0be147c  liandong-1.0.20-offline.mrpack",
+    "1712a4b04da38e7340ef2eebb9a1e45f061bb52d4fe719270d8849e7ebcbdc48  liandong-1.0.20-server.tar.gz",
+    "80f58537e5e6420fb47c57479eba3f1b394fb0892b0e299d4301bcb6da643106  liandong-1.0.20.mrpack"
+  ],
+  "认领哈希": "111f9112c4e48da1720910f5f3da0ee01e608b95f302f1c48c62e57ed1f4de5c",
+  "最终哈希": "cbff6f8db0d3e58ec276dac4faaa1e02e39e16d4e5440f8e90b8f70daa64103c",
+  "包内容修改": false,
+  "线上各项": "未核，保持原缺口",
+  "固定发布源": "67eecde",
+  "实际重跑": {
+    "命令": "LIANDONG_PACK=work/xh4/k30-published-source/pack python3 tools/scripts/verify_release.py",
+    "退出码": 0,
+    "输出": "{\n  \"version\": \"1.0.22\",\n  \"packwiz_entries\": 854,\n  \"content_files\": 702,\n  \"client_mods\": 130,\n  \"server_mods\": 144,\n  \"result\": \"全部通过\"\n}\n",
+    "日志": "work/xh4/k30-verify.txt"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "说明": "Terra收工文件哈希；动态网页由已有观察进程持续更新，不作为静态最终哈希；K30卡Sol并行追加，不纳入本次最终哈希。",
+  "认领哈希": {
+    "docs/任务/P15b-薪火拦截与生产实测.md": "382e4b153616b64a34cd92a04e39a04404589c84db8d9ce5052e20c5d7353de4",
+    "docs/任务/P16-项目盘点与管理网页.md": "cdcdc6c9dc91a5e2134ef579e3ec46b364fdbca23871671f77812605ded224d1",
+    "docs/任务/R1-常驻复核.md": "e8481df25fd4608d6aaacb37faddb9d9efed2a56038dae02f93a56d063490b68",
+    "docs/任务/K30-发布1.0.22.md": "0e6dfee6f7f138d2476c428624249d8f59489cee919690b610e529e475fa76db",
+    "tools/scenarios/_lib.js": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898",
+    "tools/project/manage.py": "6a6954da6da8dd15d488421dfc2547f4dfeb557602a9706837e23e51e51acdd8"
+  },
+  "最终哈希": {
+    "docs/任务/P15b-薪火拦截与生产实测.md": "338f192a4d061bbc6fb4426fdf66f344e284a3bd93c6d8228908c407c3b1ba1b",
+    "docs/任务/P16-项目盘点与管理网页.md": "902a0095d74759fb8754eeba7396c8bf958656f9c4f10452cc06d4a25e90656c",
+    "docs/任务/R1-常驻复核.md": "4da0bcb6f18b2bf7af2714d1be109ebdae49b33df22421552f96c188d135db54",
+    "docs/复核/甲-K30-★3.md": "c30aebb98a1752054722decf8f5428b471f8c774ae71844fdb702fc599984879",
+    "docs/复核/README.md": "b07e505ba6678687c76500964e8471de132e4a60984a16c24e61ba3315a485a9",
+    "tools/project/manage.py": "716cbb2ab7515c57a80c1eadf7d128acfeab10189394b00d4435715c978b879e",
+    "tools/project/test_manage.py": "d7c60d175b81d36c01d3f4d0e10de83ea703cfead66a07b4d2e73f875242d8fc",
+    "tools/project/template.html": "04450359c1104290a6c19fb8e53f68c9ebabcbeaa662023e5620778f42a39f89",
+    "tools/scenarios/_lib.js": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898",
+    "tools/scenarios/p15b_use.js": "6cf8be9409c48cbc0fb3098242f6b17be9864ed3b8cea11962d5b9556f183a3d",
+    "tools/scenarios/p15b_spell.js": "da8ba7dc361a105adf8a9b91e7e17a650e5293da8bd7cfd9a441bf066e5e7600",
+    "tools/scenarios/p15b_tier.js": "d31edcf5a3e41a4f7911c100247145de48b77fd492b454eee722f5c24b6fb0a0",
+    "tools/scenarios/p15b_attack.js": "08fa722c486993b471d7ca30ee10231be5ce3ac7283a673d2e97a9ba8ef1d0c2",
+    "tools/reports/p15/结论b.md": "7b0ec996249c26caf46ccf1d1bbb6f84649bffc90005bd839b17c3a8a752d6eb"
+  },
+  "P15b四个场景领卡时": "不存在",
+  "依赖": "P15静级，P15b报告待Sol独立复核；未证项不放行XH11/XH6",
+  "模型": "gpt-6.1-terra/high",
+  "成本": "未知",
+  "格式整理": "四个场景只经 Prettier 3.6.2 重新排版；格式化远端同步前版本后逐文件与最终版 cmp 一致，node --check 全通过；历史运行报告对应排版前版本，最终版实跑由Sol接续。"
+}

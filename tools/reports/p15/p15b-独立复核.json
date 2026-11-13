@@ -1,0 +1,49 @@
+{
+  "复核者": "gpt-6.1-sol/high",
+  "实现者": "gpt-6.1-terra/high",
+  "状态": "已证分项独立复核完成，整卡待补证",
+  "静态亲跑": [
+    {
+      "JAR": "test-server/libraries/net/neoforged/neoforge/21.1.264/neoforge-21.1.264-universal.jar",
+      "SHA256": "dd8680641ad05f3d796a77829c682ee999e3907e3dae77074c39ee804dc33411",
+      "类": "net.neoforged.neoforge.event.entity.player.AttackEntityEvent",
+      "退出码": 0,
+      "实际签名": "Compiled from \"AttackEntityEvent.java\"\npublic class net.neoforged.neoforge.event.entity.player.AttackEntityEvent extends net.neoforged.neoforge.event.entity.player.PlayerEvent implements net.neoforged.bus.api.ICancellableEvent {\n  public net.neoforged.neoforge.event.entity.player.AttackEntityEvent(net.minecraft.world.entity.player.Player, net.minecraft.world.entity.Entity);\n  public net.minecraft.world.entity.Entity getTarget();\n}\n"
+    },
+    {
+      "JAR": "test-server/mods/irons_spellbooks-1.21.1-3.16.3.jar",
+      "SHA256": "55a290db9b966e0c5d2f5c051d50775f3db6375cdb52730c4da528bcf5d5daa0",
+      "类": "io.redspace.ironsspellbooks.api.events.SpellPreCastEvent",
+      "退出码": 0,
+      "实际签名": "Compiled from \"SpellPreCastEvent.java\"\npublic class io.redspace.ironsspellbooks.api.events.SpellPreCastEvent extends net.neoforged.neoforge.event.entity.player.PlayerEvent implements net.neoforged.bus.api.ICancellableEvent {\n  public io.redspace.ironsspellbooks.api.events.SpellPreCastEvent(net.minecraft.world.entity.player.Player, java.lang.String, int, io.redspace.ironsspellbooks.api.spells.SchoolType, io.redspace.ironsspellbooks.api.spells.CastSource);\n  public java.lang.String getSpellId();\n  public io.redspace.ironsspellbooks.api.spells.SchoolType getSchoolType();\n  public int getSpellLevel();\n  public io.redspace.ironsspellbooks.api.spells.CastSource getCastSource();\n}\n"
+    }
+  ],
+  "范围": "签名反查与两项声称的局部作用核验，未证明整包封口或其它能力",
+  "模型成本": "未知",
+  "整卡通过": false,
+  "实际重跑": {
+    "命令": "LD_TEST_HOST=ld-test tools/scripts/remote.sh scenario p15b_spell",
+    "报告": "tools/reports/scenario/p15b_spell-1113-1328.json",
+    "退出码": 0,
+    "最终检查": 4,
+    "TPS": 20.0,
+    "脚本SHA256": "da8ba7dc361a105adf8a9b91e7e17a650e5293da8bd7cfd9a441bf066e5e7600",
+    "实际作用": "原生治疗卷轴右键的取消与放行对照"
+  },
+  "复核结论": {
+    "铁魔法治疗卷轴": "对级局部入口已独立亲跑",
+    "近战取消事件": "静级签名独立反查，自检真实攻击证据已审查",
+    "机器放置和手持穿戴": "原报告与探针一致，局部入口自检对级，未独立重跑",
+    "神化验收2": "两轮探针失败，生成/掉落/跨区隔离未证",
+    "其它": "Ars、生产归属/持续失权/恢复与绕过路径保持未测",
+    "后续": "XH11/XH6按已证分项采用，重大替代另送顾问"
+  },
+  "最终复核文件SHA256": {
+    "docs/任务/P15b-薪火拦截与生产实测.md": "6db0a75eec18d4da2e135c19bb66b84ec0528b681ed82db1b8358e1a3dbf42e0",
+    "tools/reports/p15/结论b.md": "c65b1d2e095acb05a2bf2db8bc23644b66754da3d59aa4ed0f8d229f9be9d8d9",
+    "tools/scenarios/p15b_use.js": "6cf8be9409c48cbc0fb3098242f6b17be9864ed3b8cea11962d5b9556f183a3d",
+    "tools/scenarios/p15b_attack.js": "08fa722c486993b471d7ca30ee10231be5ce3ac7283a673d2e97a9ba8ef1d0c2",
+    "tools/scenarios/p15b_spell.js": "da8ba7dc361a105adf8a9b91e7e17a650e5293da8bd7cfd9a441bf066e5e7600",
+    "tools/scenarios/p15b_tier.js": "d31edcf5a3e41a4f7911c100247145de48b77fd492b454eee722f5c24b6fb0a0"
+  }
+}

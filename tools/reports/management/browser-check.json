@@ -1,0 +1,20 @@
+{
+  "at": "2026-11-13T04:57:56.201Z",
+  "outcome": "通过",
+  "desktopRows": 71,
+  "filtered": 1,
+  "withChildren": 104,
+  "detailVisible": true,
+  "mobileOverflow": {
+    "scroll": 390,
+    "viewport": 390
+  },
+  "clickableLinks": 3356,
+  "errors": [],
+  "environment": "本地Chromium，无端口、无网络",
+  "unverified": [
+    "游戏图形客户端",
+    "真人多人",
+    "长期运行"
+  ]
+}

@@ -64,9 +64,9 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         LDLevel.snapshot.ready = true;
         run('新档与新刻度', () => {
           var p = fresh('LDG4New'); LDLevel.refresh(p); LDG4.first = p;
-          checks['新档0级下一档100'] = LDLevel.level(p) === 0 && LDLevel.toNext(p) === 100 && LDLevel.stage(p) === 0;
+          checks['新档1级下一档100'] = LDLevel.level(p) === 1 && LDLevel.toNext(p) === 100 && LDLevel.stage(p) === 0;
           LDLevel.cfg.awards['g4:hundred'] = {xp: 100, source: 'milestones', direction: 'engineering', period: 'once'};
-          checks['100经验恰为1级'] = LDLevel.award(p, 'g4:hundred') === 100 && LDLevel.level(p) === 1 && LDLevel.toNext(p) === 100;
+          checks['100经验恰为2级'] = LDLevel.award(p, 'g4:hundred') === 100 && LDLevel.level(p) === 2 && LDLevel.toNext(p) === 100;
           checks['重复及未知凭证无奖励'] = LDLevel.award(p, 'g4:hundred') === 0 && LDLevel.award(p, 'g4:unknown') === 0 && LDLevel.xp(p) === 100;
           checks['纯来源方向合计等于总经验'] = sumDirs(p) === LDLevel.xp(p) && LDLevel.directions(p).engineering.xp === 100;
         });
@@ -91,7 +91,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           checks['第二次击杀总价不变'] = part(p, '首领').got === 4240;
           var a = fresh('LDG4Gate'); LDLevel.migrate(a);
           grant(a, 'liandong:gates/clear_bone_1'); grant(a, 'liandong:gates/clear_boss_frostmaw'); grant(a, 'liandong:gates/deep_10');
-          checks['原生进度事件100加150加60'] = part(a, '讨伐门').got === 310 && LDLevel.stored(server, 'LDG4Gate') === 3;
+          checks['原生进度事件100加150加60'] = part(a, '讨伐门').got === 310 && LDLevel.stored(server, 'LDG4Gate') === 4;
           grant(a, 'liandong:gates/deep_10'); checks['同进度不重复计价'] = part(a, '讨伐门').got === 310;
           LDLevel.cfg.gates.forEach(r => grant(a, r.id));
           checks['现存17门进度合计1800'] = part(a, '讨伐门').got === 1800;
@@ -103,9 +103,9 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
             checks['一次性方向' + d] = LDLevel.award(p, 'g4:once_' + d) === 25 && LDLevel.award(p, 'g4:once_' + d) === 0;
           });
           LDLevel.cfg.awards['g4:order'] = {xp: 100, source: 'commissions', direction: 'agriculture', period: 'week'};
-          checks['周凭证去重与150总上限'] = LDLevel.award(p, 'g4:order', 'a') === 100 && LDLevel.award(p, 'g4:order', 'a') === 0 && LDLevel.award(p, 'g4:order', 'b') === 50 && LDLevel.award(p, 'g4:order', 'c') === 0;
+          checks['周凭证去重与250后软递减'] = LDLevel.award(p, 'g4:order', 'a') === 100 && LDLevel.award(p, 'g4:order', 'a') === 0 && LDLevel.award(p, 'g4:order', 'b') === 100 && LDLevel.award(p, 'g4:order', 'c') === 60 && LDLevel.award(p, 'g4:order', 'd') === 20;
           var w = p.persistentData.getCompound('ld_level_week'); w.putLong('week', LDLevel.week(Date.now()) - 1); p.persistentData.put('ld_level_week', w);
-          checks['换周保留历史累计'] = LDLevel.award(p, 'g4:order', 'a') === 100 && part(p, '委托').got === 250 && sumDirs(p) === LDLevel.xp(p);
+          checks['换周保留历史累计'] = LDLevel.award(p, 'g4:order', 'a') === 100 && part(p, '委托').got === 380 && sumDirs(p) === LDLevel.xp(p);
           w = p.persistentData.getCompound('ld_level_week'); w.putLong('week', LDLevel.week(Date.now()) + 1); p.persistentData.put('ld_level_week', w);
           checks['时钟倒拨不重开已用凭证'] = LDLevel.award(p, 'g4:order', 'a') === 0;
         });
@@ -114,7 +114,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           LDLevel.snapshot.players[pid] = {old_level: 13, stage_floor: 4, dir_floor: {combat: 25, magic: 12}};
           p.persistentData.putInt('liandong_level_claimed', 10);
           LDLevel.migrate(p); var keep = Number(p.persistentData.getLong('ld_legacy_xp'));
-          checks['旧13级与已领10键保留'] = LDLevel.level(p) === 13 && p.persistentData.getInt('liandong_level_claimed') === 10;
+          checks['旧1300经验按新起点14级且已领10键保留'] = LDLevel.level(p) === 14 && p.persistentData.getInt('liandong_level_claimed') === 10;
           xp('arcane').setLevel(p, 1); LDLevel.migrate(p);
           checks['二次迁移不重算legacy'] = p.persistentData.getLong('ld_legacy_xp') === keep && LDLevel.xp(p) === 1330;
           checks['旧floor仅供审计且不伪造经验分账'] = LDLevel.stage(p) === 0 && LDLevel.verifiedStage(p) === 0 && p.persistentData.getCompound('ld_civilization').getInt('legacy_stage') === 4 && LDLevel.directions(p).combat.useLevel === 25 && sumDirs(p) === 30 && part(p, '老玩家保留').got === 1300;
@@ -122,17 +122,17 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           checks['同版本快照不授予新阶且方向保底不降'] = LDLevel.stage(p) === 0 && LDLevel.directions(p).combat.useLevel === 25;
           var path = 'scenario-tmp/g4-legacy.dat'; IO.writeCompressed(p.saveWithoutId(new CT()), path);
           var q = fresh('LDG4Legacy', p.getGameProfile()); q.load(IO.readCompressed(path, Acc.unlimitedHeap())); LDLevel.refresh(q); LDLevel.refresh(q);
-          checks['原生二进制存读后等级floor领取键保留'] = LDLevel.level(q) === 13 && LDLevel.stage(q) === 0 && LDLevel.verifiedStage(q) === 0 && LDLevel.directions(q).combat.useLevel === 25 && q.persistentData.getInt('liandong_level_claimed') === 10 && count(q, 'apotheosis:gem_dust') === 0;
+          checks['原生二进制存读后等级floor领取键保留'] = LDLevel.level(q) === 14 && LDLevel.stage(q) === 0 && LDLevel.verifiedStage(q) === 0 && LDLevel.directions(q).combat.useLevel === 25 && q.persistentData.getInt('liandong_level_claimed') === 10 && count(q, 'apotheosis:gem_dust') === 0;
           LDG4.saved = q;
           var team = Object.keys(LDLevel.snapshot.players).filter(id => id === '6f4bb992-ccf1-4493-a220-91343ce39d6a' || id === 'bf8d35e7-7736-40cc-9a19-ce5987980bae');
           var values = team.map(id => { var t = fresh('LDG4Team', new GP(UUID.fromString(id), 'LDG4Team')); LDLevel.migrate(t); return {stage: LDLevel.stage(t), combat: LDLevel.directions(t).combat.useLevel}; });
           checks['实际两成员缺新版凭证均从安身且方向保底保留'] = values.length === 2 && values.every(v => v.stage === 0) && values[0].combat === values[1].combat;
         });
-        run('无上限与奖励属性', () => {
+        run('封顶与奖励属性', () => {
           var p = fresh('LDG4High'); p.persistentData.putInt('ld_migration_version', 2); p.persistentData.putLong('ld_legacy_xp', 31050); p.persistentData.putInt('liandong_level_claimed', 300);
           LDLevel.refresh(p); var dust = count(p, 'apotheosis:gem_dust'); LDLevel.refresh(p);
-          checks['超过300仍为310且下一档50'] = LDLevel.level(p) === 310 && LDLevel.toNext(p) === 50;
-          checks['310奖励只发一次'] = dust > 0 && count(p, 'apotheosis:gem_dust') === dust && p.persistentData.getInt('liandong_level_claimed') === 310;
+          checks['超过300封顶且下一档0'] = LDLevel.level(p) === 300 && LDLevel.toNext(p) === 0 && LDLevel.xp(p) === 29900;
+          checks['封顶不再发310奖励'] = dust === 0 && count(p, 'apotheosis:gem_dust') === 0 && p.persistentData.getInt('liandong_level_claimed') === 300;
           var a = fresh('LDG4Attr'); a.persistentData.putInt('ld_migration_version', 2); a.persistentData.putLong('ld_legacy_xp', 2500); a.persistentData.putInt('liandong_level_claimed', 20);
           LDLevel.refresh(a); LDLevel.apply(a); LDLevel.apply(a);
           var h = modifier(a, 'minecraft:generic.max_health', 'liandong:level_0'), atk = modifier(a, 'minecraft:generic.attack_damage', 'liandong:level_1'), spell = modifier(a, 'irons_spellbooks:spell_power', 'liandong:level_2');

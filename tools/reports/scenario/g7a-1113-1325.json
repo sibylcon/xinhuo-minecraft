@@ -1,0 +1,377 @@
+{
+  "scenario": "g7a",
+  "world": "t1-new-20261027",
+  "time": "1113-1325",
+  "boot_seconds": 89,
+  "kept_world": null,
+  "datapack": null,
+  "dim": null,
+  "kept_dim": null,
+  "synced_from_pack": [
+    "server_scripts/20_economy.js",
+    "server_scripts/22_guild_ui.js",
+    "server_scripts/24_skills.js",
+    "server_scripts/26_collections.js",
+    "server_scripts/27_level.js",
+    "server_scripts/29_museum.js",
+    "server_scripts/40_station_intro.js",
+    "server_scripts/44_spawn_safety.js",
+    "server_scripts/45_quench.js",
+    "server_scripts/50_hub.js",
+    "server_scripts/52_training_dummy.js",
+    "server_scripts/53_legacy_charm.js",
+    "server_scripts/54_effect_guard.js",
+    "startup_scripts/00_components.js",
+    "config/common.json",
+    "config/liandong_dummy.json",
+    "config/liandong_economy.json",
+    "config/liandong_hints.json",
+    "config/liandong_hub.json",
+    "config/liandong_level.json",
+    "config/liandong_menu.json",
+    "config/liandong_project.json",
+    "config/liandong_skills.json",
+    "config/liandong_spawn_safety.json",
+    "config/liandong_y14_text.json",
+    "config/web_server.json",
+    "data/apotheosis/purity_weights/weights.json",
+    "data/apotheosis/rarities/mythic.json",
+    "data/apotheosis/recipe/salvaging/affix_item/mythic.json",
+    "data/apotheosis/tags/potion/potion_charm_blacklist.json",
+    "data/enhancedcelestials/enhancedcelestials/lunar/event/blood_moon.json",
+    "data/enhancedcelestials/enhancedcelestials/lunar/event/super_blood_moon.json",
+    "data/liandong/gateways/boss_harbinger.json",
+    "data/liandong/gateways/boss_remnant.json",
+    "data/liandong/gateways/epoch_1.json",
+    "data/liandong/loot_table/tier/tier_1.json",
+    "data/liandong/loot_table/tier/tier_2.json",
+    "data/liandong/loot_table/tier/tier_3.json",
+    "data/liandong/loot_table/tier/tier_4.json",
+    "data/liandong/neoforge/biome_modifier/wild_rice_waterside.json",
+    "data/liandong/puffish_skills/categories/arcane/category.json",
+    "data/liandong/puffish_skills/categories/engineering/experience.json",
+    "data/liandong/puffish_skills/categories/farming/experience.json",
+    "data/liandong/puffish_skills/categories/mining/experience.json",
+    "data/liandong/worldgen/configured_feature/patch_wild_rice_waterside.json",
+    "data/liandong/worldgen/placed_feature/patch_wild_rice_waterside.json",
+    "assets/kubejs/textures/block/hearth.png",
+    "assets/kubejs/textures/item/epoch_relic_1.png",
+    "assets/kubejs/textures/item/mark_bone.png",
+    "assets/kubejs/textures/item/mark_rot.png",
+    "assets/kubejs/textures/item/mark_void.png",
+    "assets/kubejs/textures/item/resonant_mechanism.png",
+    "assets/kubejs/textures/item/sealed_component.png",
+    "assets/kubejs/textures/item/server_menu.png",
+    "assets/kubejs/textures/item/tinder.png",
+    "assets/kubejs/textures/item/token_bone.png",
+    "assets/kubejs/textures/item/token_rot.png",
+    "assets/kubejs/textures/item/token_void.png",
+    "assets/puffish_skills/lang/zh_cn.json"
+  ],
+  "phases": {
+    "run": {
+      "checks": {
+        "295个现行计价进度均原生加载": true,
+        "143个现行自有目标与3展示根均加载": true,
+        "首杀与门未重复登记": true,
+        "拿石镐原生完成并计25工程经验": true,
+        "另一玩家未获得进度和经验": true,
+        "模组背包进度加35魔法经验": true,
+        "重复获得与重复grant不加分": true,
+        "第二玩家单独完成只得本人25": true,
+        "未登记进度起始未完成": true,
+        "未登记进度确实完成且不加经验或刷新": true,
+        "自有获得动作原生触发_backpack": true,
+        "自有获得动作原生触发_waterskin": true,
+        "自有获得动作原生触发_bread": true,
+        "自有获得动作原生触发_centrifuge": true,
+        "自有获得动作原生触发_bee_cage": true,
+        "真实右键放置触发_door": true,
+        "真实右键放置触发_furnace": true,
+        "真实右键放置触发_barrel": true,
+        "另一木门变体不重复给经验": true,
+        "动作分账合计一致": true,
+        "个人首达加38并刷新至1级": true,
+        "同地点再次完成不加经验且另一人无记录": true,
+        "第二玩家单独完成模组与地点不影响首人": true,
+        "当前群系原生location谓词命中": true,
+        "跨100经验原生事件刷新计分板": true,
+        "首杀只走原统计一份": true,
+        "第二次击杀不再加分": true,
+        "标准门一份100且事件刷新": true,
+        "新首达未伪造历史": true,
+        "历史60只补240保留累计300和领奖键": true,
+        "旧阶仅供审计且方向保底不伪造经验": true,
+        "迁移后新完成加38不重算补偿": true,
+        "原生NBT和进度文件存读保留总额与凭证": true,
+        "存读后重复完成无额外补偿": true,
+        "生产ready在命令结束恢复": true
+      },
+      "notes": {
+        "放置_door": {
+          "result": "CONSUME",
+          "block": "minecraft:oak_door"
+        },
+        "放置_furnace": {
+          "result": "CONSUME",
+          "block": "minecraft:furnace"
+        },
+        "放置_barrel": {
+          "result": "CONSUME",
+          "block": "minecraft:barrel"
+        },
+        "原生地点样本": {
+          "biome": "minecraft:plains",
+          "advancement": "liandong:journey/explore/biome/minecraft/plains",
+          "exploration": 38
+        },
+        "个人分账": {
+          "a": {
+            "combat": 0,
+            "magic": 35,
+            "engineering": 25,
+            "agriculture": 25,
+            "exploration": 38
+          },
+          "b": {
+            "combat": 0,
+            "magic": 35,
+            "engineering": 25,
+            "agriculture": 0,
+            "exploration": 38
+          }
+        },
+        "首杀样本": {
+          "id": "twilightforest:naga",
+          "stage": 1,
+          "xp": 40,
+          "direction": "combat",
+          "source_stage": 3
+        },
+        "迁移数值": {
+          "raw": 98,
+          "legacy": 240,
+          "total": 338,
+          "claimed": 3
+        }
+      },
+      "error": ""
+    },
+    "reload": {
+      "checks": {
+        "295个现行计价进度均原生加载": true,
+        "143个现行自有目标与3展示根均加载": true,
+        "首杀与门未重复登记": true,
+        "拿石镐原生完成并计25工程经验": true,
+        "另一玩家未获得进度和经验": true,
+        "模组背包进度加35魔法经验": true,
+        "重复获得与重复grant不加分": true,
+        "第二玩家单独完成只得本人25": true,
+        "未登记进度起始未完成": true,
+        "未登记进度确实完成且不加经验或刷新": true,
+        "自有获得动作原生触发_backpack": true,
+        "自有获得动作原生触发_waterskin": true,
+        "自有获得动作原生触发_bread": true,
+        "自有获得动作原生触发_centrifuge": true,
+        "自有获得动作原生触发_bee_cage": true,
+        "真实右键放置触发_door": true,
+        "真实右键放置触发_furnace": true,
+        "真实右键放置触发_barrel": true,
+        "另一木门变体不重复给经验": true,
+        "动作分账合计一致": true,
+        "个人首达加38并刷新至1级": true,
+        "同地点再次完成不加经验且另一人无记录": true,
+        "第二玩家单独完成模组与地点不影响首人": true,
+        "当前群系原生location谓词命中": true,
+        "跨100经验原生事件刷新计分板": true,
+        "首杀只走原统计一份": true,
+        "第二次击杀不再加分": true,
+        "标准门一份100且事件刷新": true,
+        "新首达未伪造历史": true,
+        "历史60只补240保留累计300和领奖键": true,
+        "旧阶仅供审计且方向保底不伪造经验": true,
+        "迁移后新完成加38不重算补偿": true,
+        "原生NBT和进度文件存读保留总额与凭证": true,
+        "存读后重复完成无额外补偿": true,
+        "生产ready在命令结束恢复": true
+      },
+      "notes": {
+        "放置_door": {
+          "result": "CONSUME",
+          "block": "minecraft:oak_door"
+        },
+        "放置_furnace": {
+          "result": "CONSUME",
+          "block": "minecraft:furnace"
+        },
+        "放置_barrel": {
+          "result": "CONSUME",
+          "block": "minecraft:barrel"
+        },
+        "原生地点样本": {
+          "biome": "minecraft:plains",
+          "advancement": "liandong:journey/explore/biome/minecraft/plains",
+          "exploration": 38
+        },
+        "个人分账": {
+          "a": {
+            "combat": 0,
+            "magic": 35,
+            "engineering": 25,
+            "agriculture": 25,
+            "exploration": 38
+          },
+          "b": {
+            "combat": 0,
+            "magic": 35,
+            "engineering": 25,
+            "agriculture": 0,
+            "exploration": 38
+          }
+        },
+        "首杀样本": {
+          "id": "twilightforest:naga",
+          "stage": 1,
+          "xp": 40,
+          "direction": "combat",
+          "source_stage": 3
+        },
+        "迁移数值": {
+          "raw": 98,
+          "legacy": 240,
+          "total": 338,
+          "claimed": 3
+        }
+      },
+      "error": ""
+    },
+    "check": {
+      "checks": {
+        "295个现行计价进度均原生加载": true,
+        "143个现行自有目标与3展示根均加载": true,
+        "首杀与门未重复登记": true,
+        "拿石镐原生完成并计25工程经验": true,
+        "另一玩家未获得进度和经验": true,
+        "模组背包进度加35魔法经验": true,
+        "重复获得与重复grant不加分": true,
+        "第二玩家单独完成只得本人25": true,
+        "未登记进度起始未完成": true,
+        "未登记进度确实完成且不加经验或刷新": true,
+        "自有获得动作原生触发_backpack": true,
+        "自有获得动作原生触发_waterskin": true,
+        "自有获得动作原生触发_bread": true,
+        "自有获得动作原生触发_centrifuge": true,
+        "自有获得动作原生触发_bee_cage": true,
+        "真实右键放置触发_door": true,
+        "真实右键放置触发_furnace": true,
+        "真实右键放置触发_barrel": true,
+        "另一木门变体不重复给经验": true,
+        "动作分账合计一致": true,
+        "个人首达加38并刷新至1级": true,
+        "同地点再次完成不加经验且另一人无记录": true,
+        "第二玩家单独完成模组与地点不影响首人": true,
+        "当前群系原生location谓词命中": true,
+        "跨100经验原生事件刷新计分板": true,
+        "首杀只走原统计一份": true,
+        "第二次击杀不再加分": true,
+        "标准门一份100且事件刷新": true,
+        "新首达未伪造历史": true,
+        "历史60只补240保留累计300和领奖键": true,
+        "旧阶仅供审计且方向保底不伪造经验": true,
+        "迁移后新完成加38不重算补偿": true,
+        "原生NBT和进度文件存读保留总额与凭证": true,
+        "存读后重复完成无额外补偿": true,
+        "生产ready在命令结束恢复": true,
+        "数据包重载已重新加载脚本": true,
+        "重载后338经验240补偿及领奖键不变": true,
+        "重载后新原生进度仍加25": true
+      },
+      "notes": {
+        "放置_door": {
+          "result": "CONSUME",
+          "block": "minecraft:oak_door"
+        },
+        "放置_furnace": {
+          "result": "CONSUME",
+          "block": "minecraft:furnace"
+        },
+        "放置_barrel": {
+          "result": "CONSUME",
+          "block": "minecraft:barrel"
+        },
+        "原生地点样本": {
+          "biome": "minecraft:plains",
+          "advancement": "liandong:journey/explore/biome/minecraft/plains",
+          "exploration": 38
+        },
+        "个人分账": {
+          "a": {
+            "combat": 0,
+            "magic": 35,
+            "engineering": 25,
+            "agriculture": 25,
+            "exploration": 38
+          },
+          "b": {
+            "combat": 0,
+            "magic": 35,
+            "engineering": 25,
+            "agriculture": 0,
+            "exploration": 38
+          }
+        },
+        "首杀样本": {
+          "id": "twilightforest:naga",
+          "stage": 1,
+          "xp": 40,
+          "direction": "combat",
+          "source_stage": 3
+        },
+        "迁移数值": {
+          "raw": 98,
+          "legacy": 240,
+          "total": 338,
+          "claimed": 3
+        },
+        "清理": []
+      },
+      "error": ""
+    }
+  },
+  "overworld_tps": 20.0,
+  "error_signatures": {
+    "ain/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER ": 1,
+    "ain/WARN] ixin/]: Error loading class: net/minecraft/client/gui/screens/Screen (java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/scr": 1,
+    "ain/WARN] ixin/]: Error loading class: me/jellysquid/mods/lithium/common/ai/pathing/PathNodeDefaults (java.lang.ClassNotFoundException: me.jellysquid.mods.lithi": 2,
+    "ain/WARN] ixin/]: Error loading class: dev/simulated_team/simulated/content/blocks/throttle_lever/ThrottleLeverBlock (java.lang.ClassNotFoundException: dev.simu": 1,
+    "ain/WARN] ixin/]: Error loading class: org/violetmoon/quark/content/tweaks/module/GoldToolsHaveFortuneModule (java.lang.ClassNotFoundException: org.violetmoon.q": 2,
+    "ain/WARN] ixin/]: Error loading class: com/bonker/stardewfishing/common/FishingHookLogic (java.lang.ClassNotFoundException: com.bonker.stardewfishing.common.Fis": 1,
+    "ain/WARN] ixin/]: Error loading class: io/github/cotrinN/cem/content/block/harvester/EnchantableHarvesterMovementBehaviour (java.lang.ClassNotFoundException: io": 1,
+    "ain/WARN] ixin/]: Error loading class: mezz/jei/common/network/packets/PacketRecipeTransfer (java.lang.ClassNotFoundException: mezz.jei.common.network.packets.P": 1,
+    "ain/WARN] ixin/]: Error loading class: com/mrbysco/spoiled/config/SpoiledConfigCache (java.lang.ClassNotFoundException: com.mrbysco.spoiled.config.SpoiledConfig": 1,
+    "ain/WARN] ixin/]: Error loading class: dev/simulated_team/simulated/content/blocks/docking_connector/DockingConnectorBlockEntity (java.lang.ClassNotFoundExcepti": 1,
+    "ain/WARN] ixin/]: Error loading class: dev/ryanhcode/sable/api/SubLevelAssemblyHelper (java.lang.ClassNotFoundException: dev.ryanhcode.sable.api.SubLevelAssembl": 1,
+    "ain/WARN] ixin/]: Error loading class: com/mojang/blazeNd/platform/InputConstants$Key (java.lang.ClassNotFoundException: com.mojang.blazeNd.platform.InputConsta": 1,
+    "ain/WARN] ixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$ScheduledForRemoval (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiS": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_amber_fa": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_slate_fa": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_rose_fan": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_mint_fan": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_tan_fan_": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_indigo_f": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_navy_fan": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_coral_fa": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_forest_f": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_aqua_fan": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_ginger_f": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:createdieselgenerators:blocks/andesite_gir": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_maroon_f": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_olive_fa": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_verdant_": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_beige_fa": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_teal_fan": 1,
+    "[Server thread/ERROR] [ne.ne.fm.co.as.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/RecipeBookCategories for invalid dist DEDICATE": 1,
+    "[Worker-ResourceReload-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depo": 16,
+    "[Worker-ResourceReload-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:createdieselgenerators:blocks/an": 1
+  }
+}

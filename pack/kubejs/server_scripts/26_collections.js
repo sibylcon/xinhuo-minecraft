@@ -197,6 +197,7 @@ var LDCollections = (() => {
     var p = e.player;
     if (!p || !p.isPlayer() || !e.block) return;
     var id = String(e.block.id), h = harvestByBlock[id], placed = LDSkills.wasPlaced(e);
+    if (typeof LDLevel !== 'undefined') LDLevel.onBreak(e, placed);
     LDSkills.forgetPlaced(e);
     if (isFake(p)) return;
     if (placed) {

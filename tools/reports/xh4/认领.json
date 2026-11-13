@@ -1,0 +1,18 @@
+{
+  "时间": "2026-11-13T12:55:45.107040+08:00",
+  "模型": "gpt-6.1-sol",
+  "强度": "high",
+  "顾问基准": "10c00350027170e49086a1cd27d874ff2cc62053",
+  "文件哈希": {
+    "pack/kubejs/config/liandong_level.json": "fc97a92f2138881e04cb26ed7e47909e10375209ce8ead76707d80bd7dbd21a7",
+    "pack/kubejs/config/liandong_journey.json": "e0c671d711502ed04bbf6bc66ed78de3ab57cab9b3f429f75594f42f86d18259",
+    "pack/kubejs/server_scripts/27_level.js": "41a0a32ffe8795306eee91567a28d16bb06293f21f6e0b1107dbf350aabb9ac3",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "974ac216fbc34d52ab6b28493befe953ca2ca3b3b0656fe96ab6a21e08aac079",
+    "tools/scenarios/xh4.js": null,
+    "tools/scenarios/g4.js": "562f375ba0423e93eaadf857a85821c87bc71d35701c42a90053b4237f8ce1c1",
+    "tools/scenarios/g7a.js": "50ad8efc24618121deba645636608e01ce605c04afe24248b1ea14b5b3b06675",
+    "pack/kubejs/server_scripts/26_collections.js": "23ed6523f17b9dcd52b7de7c1267e3a65a0715e60276e8715bccf6004df1f194",
+    "tools/scripts/datacheck.py": "a9c996bf668865b45d78b954c2006969a2081daa21b4fe40eb07e4f0971391ae"
+  },
+  "顾问记录文件": "docs/改造/22b-差距与落地.md"
+}
