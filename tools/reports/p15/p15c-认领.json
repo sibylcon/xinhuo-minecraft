@@ -1,0 +1,35 @@
+{
+  "执行": "gpt-6.1-terra/xhigh",
+  "时间": "2026-11-13T21:46:04.704948+08:00",
+  "主窗口确认": "pack冻结，ld-test独占",
+  "命令": "LD_TEST_HOST=ld-test tools/scripts/remote.sh scenario p15b_create_auth",
+  "认领前不存在": [
+    "tools/scenarios/p15b_create_auth.js",
+    "tools/reports/p15/p15c-认领.json",
+    "tools/reports/p15/p15c-结论.json"
+  ],
+  "运行前哈希": {
+    "tools/scenarios/p15b_create_auth.js": "f032f13f9bdf332c9d57d20a7e92ece458f7993b136e1857718a6a8e21b06817",
+    "tools/scenarios/_lib.js": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898",
+    "test-server/mods/create-1.21.1-6.0.10.jar": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a",
+    "pack/kubejs/server_scripts/20_economy.js": "402f11b50e50f89faa2ca7d86273e134288625a8ee905b647cce4d42b6c38ab7",
+    "pack/kubejs/server_scripts/xh_services.js": "712e81a4906707e4af8ff37f2e91c2602893e37665114f12830bb079b6eb8fb0",
+    "docs/任务/P15c-生产持续授权挂钩补证.md": "f55f3be6c68873c485854e8a5b1962c2ca7c94241036008c40e6efdd62d3879a"
+  },
+  "pack/kubejs路径及逐文件SHA256清单摘要": "b7b5228fe16148fc70b9fa12e28f619b04ee6ac2a282793606f6e87091585428",
+  "摘要算法": "排序后的路径、TAB、sha256、LF；仅常规文件",
+  "第二轮": {
+    "时间": "2026-11-13T21:49:33.638207+08:00",
+    "目标": "进行中单次换过滤的自然产出反例",
+    "场景SHA256": "1d22e424a20861b5d3411178ef3375ffce6d17ab323d9e5f9b7f97cecb7b0fd1",
+    "pack/kubejs摘要": "b7b5228fe16148fc70b9fa12e28f619b04ee6ac2a282793606f6e87091585428",
+    "首轮报告SHA256": "4a12ba56acdd122c200cf872155cb7925e6d6323c3656b6781bb0ca1e9e3d195"
+  },
+  "第三轮": {
+    "时间": "2026-11-13T21:52:46.451449+08:00",
+    "目标": "第二轮夹具重载歧义的唯一针对性重试",
+    "场景SHA256": "a278e7963fb0bb75b6cbe0c924962281cbf54830cf5e438ecea7d27e8aab1e11",
+    "pack/kubejs摘要": "b7b5228fe16148fc70b9fa12e28f619b04ee6ac2a282793606f6e87091585428",
+    "第二轮失败报告SHA256": "70e02bcd59a89b658118988c9ad875bc9aa7a9df14e5ea9d314c41bce6843183"
+  }
+}

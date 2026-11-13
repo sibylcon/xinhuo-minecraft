@@ -1,0 +1,112 @@
+{
+  "实际模型": "gpt-6.1-sol/xhigh",
+  "时间": "2026-11-13T21:54:42.696358+08:00",
+  "命令": "LD_TEST_HOST=ld-win tools/scripts/remote.sh scenario p15b_region_auth",
+  "目的": "独立重跑原场景核已证局部及未过断言，不修改夹具或放宽断言，不重新尝试修复两轮止线项",
+  "运行前SHA256": {
+    "tools/scenarios/p15b_region_auth.js": "c97d671535ba9a42bf2085f43639a1feff42b3b2e477671acd7316c982e9d265",
+    "tools/scenarios/_lib.js": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898",
+    "test-server/mods/Apotheosis-1.21.1-8.9.0.jar": "23a8b4a21d0d8744f097c77c8a96fcba14c4b95f3b1bb542412f40dab272872e",
+    "pack/kubejs/server_scripts/20_economy.js": "402f11b50e50f89faa2ca7d86273e134288625a8ee905b647cce4d42b6c38ab7",
+    "pack/kubejs/server_scripts/xh_services.js": "712e81a4906707e4af8ff37f2e91c2602893e37665114f12830bb079b6eb8fb0"
+  },
+  "报告": "tools/reports/scenario/p15b_region_auth-1113-2154.json",
+  "报告SHA256": "d9ebd73f01b2d4e9a59fee5e1e95e8ccb36ec36c2f75a5a3351b8cb3c92871eb",
+  "退出码": 1,
+  "结果": "6项通过、2项失败，固定区域完整隔离未通过，局部与Terra一致",
+  "TPS": 20,
+  "实测": {
+    "checks": {
+      "两区已加载": true,
+      "异档玩家同场": true,
+      "四只原生怪物生成且双人交叉攻击击杀": false,
+      "低区异档靠近强度一致": true,
+      "高区异档靠近强度一致且不同于低区": true,
+      "跨区击杀奖励按出生区替换": false
+    },
+    "notes": {
+      "按出生区固定并跨区击杀": [
+        {
+          "spawned": true,
+          "nearest": "LDP15Low",
+          "region": "low",
+          "armor": 2,
+          "maxHealth": 20,
+          "healthAfter": 0
+        },
+        {
+          "spawned": true,
+          "nearest": "LDP15High",
+          "region": "low",
+          "armor": 2,
+          "maxHealth": 20,
+          "healthAfter": 0
+        },
+        {
+          "spawned": true,
+          "nearest": "LDP15Low",
+          "region": "high",
+          "armor": 22,
+          "maxHealth": 20,
+          "healthAfter": 0.044749997556209564
+        },
+        {
+          "spawned": true,
+          "nearest": "LDP15High",
+          "region": "high",
+          "armor": 22,
+          "maxHealth": 20,
+          "healthAfter": 0.044749997556209564
+        }
+      ],
+      "原生掉落事件替换前后": [
+        {
+          "region": "low",
+          "killer": "LDP15High",
+          "before": [
+            "minecraft:rotten_flesh:1"
+          ],
+          "after": [
+            "minecraft:iron_ingot:1"
+          ]
+        },
+        {
+          "region": "low",
+          "killer": "LDP15Low",
+          "before": [
+            "minecraft:rotten_flesh:1"
+          ],
+          "after": [
+            "minecraft:iron_ingot:1"
+          ]
+        }
+      ],
+      "范围": "仅普通僵尸固定TierAugment及测试品替换；不证明神化精英、入侵者、词缀、其他属性或掉率分布；死亡事件列表不自动证明地面掉落实体。"
+    },
+    "error": ""
+  },
+  "ERROR差集": {
+    "比较": "同场景Terra第二轮2148",
+    "新增": {
+      "[Yggdrasil Key Fetcher/ERROR] ojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key": 1,
+      "com.mojang.authlib.exceptions.MinecraftClientException: Failed to read from https://api.minecraftservices.com/publickeys due to Read timed out": 1,
+      "Caused by: java.net.SocketTimeoutException: Read timed out": 1
+    },
+    "判断": "新增三类为Yggdrasil公钥获取网络超时，其余签名集合一致"
+  },
+  "独立字节码反查": {
+    "命令": "仓库Java21的javap -c -p，读取实际Apotheosis jar的ApothMobEvents、GenContext与三种loot modifier",
+    "结果": [
+      "FinalizeSpawn先选最近玩家构造GenContext，随后处理入侵者、增强及精英。重置TierAugment无法撤销此前原生选择。",
+      "GenContext.forLoot先findPlayer再WorldTier.getTier，原生词缀和宝石选档未绑定出生区。"
+    ]
+  },
+  "终核裁定": "认可普通僵尸属性和低区死亡事件的局部证据。原生隔离及正式猎场依赖保留，本批不修两轮止线夹具，后续针对原生上下文另拟实验。",
+  "未测": [
+    "高区击杀与地面产物",
+    "自然引怪跨区",
+    "原生精英和入侵者及词缀宝石稀有度固定区域",
+    "端人久"
+  ],
+  "成本": "未知"
+}

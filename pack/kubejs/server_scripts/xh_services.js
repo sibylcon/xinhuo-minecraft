@@ -57,9 +57,12 @@ var LDServices = (() => {
       throw Error('目的地落脚点不安全，请稍后再试');
     return {dim: point.dim, x: x + 0.5, y: y, z: z + 0.5};
   }
+  function arrived(dimension, x, y, z, point) {
+    return dimension === point.dim &&
+      Math.pow(x - point.x, 2) + Math.pow(y - point.y, 2) + Math.pow(z - point.z, 2) < 1;
+  }
   function at(p, point) {
-    return String(p.serverLevel().dimension) === point.dim &&
-      Math.pow(p.getX() - point.x, 2) + Math.pow(p.getY() - point.y, 2) + Math.pow(p.getZ() - point.z, 2) < 1;
+    return arrived(String(p.serverLevel().dimension), p.getX(), p.getY(), p.getZ(), point);
   }
   function preview(p, key) {
     var service = cfg.services[key];
@@ -120,10 +123,8 @@ var LDServices = (() => {
     value.state = 'delivered'; record(p, value);
     {
       var saved = LDShop.savePlayer(p.server, p, saveAdapter), position = saved.getList('Pos', 6);
-      if (String(saved.getString('Dimension')) !== value.destination.dim ||
-          Math.abs(position.getDouble(0) - value.destination.x) > 0.01 ||
-          Math.abs(position.getDouble(1) - value.destination.y) > 0.01 ||
-          Math.abs(position.getDouble(2) - value.destination.z) > 0.01)
+      if (!arrived(String(saved.getString('Dimension')), position.getDouble(0),
+          position.getDouble(1), position.getDouble(2), value.destination))
         throw Error('行程位置存档未确认，请重连后继续行程');
     }
     delete quotes[String(p.uuid)];

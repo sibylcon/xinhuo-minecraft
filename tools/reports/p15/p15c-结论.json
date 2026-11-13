@@ -1,0 +1,33 @@
+{
+  "卡": "P15c",
+  "状态": "局部证据待独立复核；持续授权未通过",
+  "实际执行": "gpt-6.1-terra/xhigh",
+  "成本": "未知",
+  "命令": "LD_TEST_HOST=ld-test tools/scripts/remote.sh scenario p15b_create_auth",
+  "运行前哈希": "tools/reports/p15/p15c-认领.json",
+  "首轮": "tools/reports/scenario/p15b_create_auth-1113-2146.json：7/7。真实玩家放置后将其UUID写入方块实体独立持久数据；磁盘NBT去除Create Owner并重建实际设备，标记保留，64 RPM无人自然产出合金1。脚本reload后从磁盘NBT重建仍有标记。未测真实区块卸载或服务端重启。",
+  "第二轮失败": "tools/reports/scenario/p15b_create_auth-1113-2149.json：4项通过，2项失败；过滤test存在物品和流体重载，Rhino选方法歧义。",
+  "第三轮": "tools/reports/scenario/p15b_create_auth-1113-2152.json：显式物品方法签名后9/9。加工剩余46 tick时一次将过滤器设为钻石且证实拒绝安山合金，当前缓存配方仍自然产出1；脚本reload后过滤仍拒绝。没有实施真实授权变更。",
+  "字节码": {
+    "jar": "test-server/mods/create-1.21.1-6.0.10.jar",
+    "jar_SHA256": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a",
+    "复现": "tools/temurin-21/jdk-21.0.13+9/Contents/Home/bin/javap -p -c -classpath test-server/mods/create-1.21.1-6.0.10.jar com.simibubi.create.content.processing.basin.BasinRecipe com.simibubi.create.content.processing.basin.BasinOperatingBlockEntity com.simibubi.create.content.kinetics.mixer.MechanicalMixerBlockEntity com.simibubi.create.foundation.blockEntity.behaviour.filtering.FilteringBehaviour",
+    "结论": "BasinRecipe.match先用过滤测试配方结果；updateBasin选中currentRecipe开工；MechanicalMixerBlockEntity.tick倒计时结束调用applyBasinRecipe，后者直接BasinRecipe.apply，成功后才matchBasinRecipe决定是否继续。已查盆加工提交路径未见可取消事件。FilteringBehaviour.withPredicate仅供setFilter校验，test调用FilterItemStack，不使用该predicate。结论限定已查盆配方，不代表查尽全部模组。",
+    "其他": "AE2 CraftingService.submitJob含IActionSource，CraftingCpuLogic.trySubmitJob调用player()返回Optional；Mekanism CachedRecipe.process使用canHolderFunction BooleanSupplier。脚本接入、自然生产及缓存生命周期均未测。"
+  },
+  "未测": ["真实持久归属账本及放置事件全覆盖", "全体失权产出前暂停、不丢料不重复、合法共有人维持、恢复只结算一次", "真实区块卸载和服务端重启、缓存重建及玩家重登", "其他Create机器、AE2/Mekanism自然链、客户端、多人和长期运行", "异常签名差集和性能"],
+  "下一步": "Sol独立亲跑当前反例并复核字节码；持续授权缺少已证入口，由Sol决定后续方案。不能用Owner、替换过滤器或每tick清产物冒充授权。",
+  "运行及最终哈希": {
+    "首轮场景": "f032f13f9bdf332c9d57d20a7e92ece458f7993b136e1857718a6a8e21b06817",
+    "第二轮场景": "1d22e424a20861b5d3411178ef3375ffce6d17ab323d9e5f9b7f97cecb7b0fd1",
+    "第三轮及最终场景": "a278e7963fb0bb75b6cbe0c924962281cbf54830cf5e438ecea7d27e8aab1e11",
+    "共享夹具": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898",
+    "首轮报告": "4a12ba56acdd122c200cf872155cb7925e6d6323c3656b6781bb0ca1e9e3d195",
+    "第二轮报告": "70e02bcd59a89b658118988c9ad875bc9aa7a9df14e5ea9d314c41bce6843183",
+    "第三轮报告": "b647f5cd11a9bba5c7fb2dbedf9be6c8c8b093cfdae642ee7f56784d53615c76",
+    "认领": "5893d6d8e2debab4c3f9361d68b119dbf0a88a8bfb529e36a5f4c608fc1806c0"
+  },
+  "日志": "三轮异常签名37、36、41类，未做差集；TPS均20，仅隔离测试。",
+  "测试机": "Terra运行结束时ld-test停服空闲，随后由Sol接手独立复核；未使用ld-win。",
+  "写入边界": "Terra未修改pack、ops及共享夹具；pack中既有Sol未提交改动保留。"
+}

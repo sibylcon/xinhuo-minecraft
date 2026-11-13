@@ -1,0 +1,22 @@
+{
+  "时间": "2026-11-13T21:46:29.947460",
+  "执行模型": "gpt-6.1-terra/xhigh（主窗口有界派工）",
+  "机器": "ld-win",
+  "认领时文件": {
+    "docs/任务/P15d-神化固定区域挂钩补证.md": "4361df85972c2dbcd5b881d04780845c79aaef344655fbc9415f9a7e1b315149",
+    "tools/scenarios/p15b_region_auth.js": "7b42e00cfd41f1d3a058e06052973c7dcf98d6bc6391340c8abe375eb2652d8f",
+    "tools/scenarios/_lib.js": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898",
+    "tools/scenarios/p15b_tier_native.js": "ffd80e575c5a1d4015f28ca7609584dfb3c023bb22113ae18568cea6a511cd5c",
+    "test-server/mods/Apotheosis-1.21.1-8.9.0.jar": "23a8b4a21d0d8744f097c77c8a96fcba14c4b95f3b1bb542412f40dab272872e",
+    "pack/kubejs/server_scripts/20_economy.js": "402f11b50e50f89faa2ca7d86273e134288625a8ee905b647cce4d42b6c38ab7",
+    "pack/kubejs/server_scripts/xh_services.js": "712e81a4906707e4af8ff37f2e91c2602893e37665114f12830bb079b6eb8fb0"
+  },
+  "pack全文件路径和SHA256清单摘要": "7be9c54c0b95bee5ec9f04a5a7457f746aaa5ed2c98240637385ba0528ceddca",
+  "说明": "P15d场景及专属报告此前不存在；卡sha为开工哈希。pack冻结后、运行前快照。",
+  "第二次运行前": {
+    "时间": "2026-11-13T21:48:06.436213",
+    "场景SHA256": "c97d671535ba9a42bf2085f43639a1feff42b3b2e477671acd7316c982e9d265",
+    "pack摘要": "7be9c54c0b95bee5ec9f04a5a7457f746aaa5ed2c98240637385ba0528ceddca",
+    "修复": "首轮Rhino不暴露DamageSource.getEntity，按docs/踩坑.md改用.actual；同项夹具第二轮。"
+  }
+}

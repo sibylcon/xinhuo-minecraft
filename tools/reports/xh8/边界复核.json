@@ -1,0 +1,53 @@
+{
+  "批次": "c2c3c85 顾问复审补修独立复核",
+  "复核者": "gpt-6.1-terra/high（Sol有界派工）",
+  "执行模型": "Sol/xhigh",
+  "结果": "对级边界复核 15/15，供 Sol 终核",
+  "命令": "LD_TEST_HOST=ld-win tools/scripts/remote.sh scenario xh8_boundary_review",
+  "退出码": 0,
+  "测试服": "ld-win，隔离世界 t1-new-20261027",
+  "TPS": 20.0,
+  "检查": {
+    "setup": {
+      "隔离在线玩家与落点准备": true
+    },
+    "run": {
+      "Lv10无晋升记录有效阶0且两固定单可见": true,
+      "菜单交单grain收入及额度各一次": true,
+      "菜单重复grain不增币不增额度": true,
+      "菜单交单building收入及额度各一次": true,
+      "菜单重复building不增币不增额度": true,
+      "有效开拓阶退出固定兜底并继续轮值": true,
+      "有效降回安身阶固定两单恢复": true,
+      "无有效晋升上限时仍按安身固定": true,
+      "小偏移paid退款被拒且无增币": true,
+      "小偏移paid续行落盘完成无增扣": true,
+      "真实重登保持小偏移完成凭证和余额": true,
+      "重登后重复确认不增扣": true,
+      "恰好一格未到达可退款且重复不增币": true
+    },
+    "finish": {
+      "场景清理": true
+    }
+  },
+  "运行报告": "tools/reports/scenario/xh8_boundary_review-1113-2151.json",
+  "哈希_SHA256": {
+    "tools/scenarios/xh8_boundary_review.js": "24990f0a6606593c8951a54cf1df23ebeb7885faa59e04c16f76f23bcf63fd74",
+    "pack/kubejs/server_scripts/20_economy.js": "402f11b50e50f89faa2ca7d86273e134288625a8ee905b647cce4d42b6c38ab7",
+    "pack/kubejs/server_scripts/xh_services.js": "712e81a4906707e4af8ff37f2e91c2602893e37665114f12830bb079b6eb8fb0",
+    "tools/reports/scenario/xh8_boundary_review-1113-2151.json": "a8c78e53e27ae0ac1ff0e1bccc1fe6c225c322fc514d861775d3b6c1603cc8c5"
+  },
+  "错误签名": {
+    "本次种数": 30,
+    "对照": "tools/reports/scenario/xh8-1113-1806.json",
+    "对照种数": 30,
+    "新增": []
+  },
+  "说明": [
+    "真实菜单交付 grain、building 各一次并重复，检查余额与额度；等级与有效阶位记录由夹具准备，不证明真实晋升过程。",
+    "小偏移 0.3、0.4 格在已付款状态续行，原生重登保留完成凭证、位置与 80 铜；重复确认不增扣。恰好 1 格退款及重复退款通过。",
+    "本次未覆盖跨 Java 进程重启、真实断电、图形客户端、真人多人、自然收支与长期体验；已有跨 Java 历史证据不是本次新增重跑。",
+    "独立复核针对两处补修，正式发布与完整 M1 仍待既定验收。"
+  ],
+  "成本": "未知"
+}

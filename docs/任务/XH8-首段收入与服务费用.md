@@ -1,7 +1,7 @@
 # XH8 首段收入与服务费用
-状态：🔍 11-13 18:17 本地功能/事务已独立复核及终核；候选收支待自然路线 ｜ 档位：独立 ｜ 推荐：主程 ｜ 依赖：XH4、XH5 ｜ 要起测试服：是
-写入范围：`pack/kubejs/config/liandong_economy.json`（首段订单与收购）、`pack/kubejs/config/liandong_services.json`（新）、`pack/kubejs/server_scripts/20_economy.js`（统一扣费与恢复接口）、`pack/kubejs/server_scripts/xh_services.js`（新）、`pack/kubejs/server_scripts/22_guild_ui.js`（首段交易与报价）、对应中文语言文件、`tools/scenarios/xh8.js`、`tools/scenarios/xh8_review.js`（Terra独立复核）、`tools/scenarios/xh8_persist.js`（跨Java存读）、`tools/reports/xh8/`；本卡；STATUS 自己那行；`docs/踩坑.md` 追加
-执行模型：gpt-6.1-sol ｜ 建议推理强度：high
+状态：🔍 11-13 本地功能/事务及顾问边界补修已独立复核终核；自然收支待路线 ｜ 档位：独立 ｜ 推荐：主程 ｜ 依赖：XH4、XH5 ｜ 要起测试服：是
+写入范围：`pack/kubejs/config/liandong_economy.json`（首段订单与收购）、`pack/kubejs/config/liandong_services.json`（新）、`pack/kubejs/server_scripts/20_economy.js`（统一扣费与恢复接口）、`pack/kubejs/server_scripts/xh_services.js`（新）、`pack/kubejs/server_scripts/22_guild_ui.js`（首段交易与报价）、对应中文语言文件、`tools/scenarios/xh8_boundary.js`（本批边界）、`tools/scenarios/xh8_boundary_review.js`（独立边界复核）、`tools/scenarios/xh8.js`、`tools/scenarios/xh8_review.js`（Terra独立复核）、`tools/scenarios/xh8_persist.js`（跨Java存读）、`tools/reports/xh8/`；本卡；STATUS 自己那行；`docs/踩坑.md` 追加
+执行模型：gpt-6.1-sol ｜ 建议推理强度：high；本批实际xhigh，沿当前总工程师会话完成边界核验
 独立复核者：gpt-6.1-terra/high
 顾问复审：11-13用户转交[main@06ff0f5](https://github.com/sibylcon/xinhuo-minecraft/tree/06ff0f57bb1d8bbd2e862558ec3a337959dcc049)真实回复，本次仅源码、差异及证据一致性复审，未重跑游戏场景。此前实施分工为Sol判断，理由为共享22_guild_ui及经济配置须整文件串行，首段收入使用最终技能ID。11-13新版f82e212顾问意见撤回派工指令，Sol继续选择Sol/high执行、Terra/high独立复核，先接本卡功能，数值随自然路线校准。
 
@@ -31,7 +31,7 @@
 3. `python3 tools/scripts/datacheck.py` → 新人买卖无套利；首段收入可覆盖往返与晋升，删一条收入路线后另一专精仍可推进。仅一人在线、无挂单仍能备齐关键资源与首次晋升费。
 
 ## 断点核实
-核`tools/reports/xh8/结论.json`及`交接.json`最终哈希；本地原生21/21、独立17/17、独立菜单写档2/2、跨Java读档4/4。正式猎场目的地及自然路线未测，依对应卡补证，不重跑已通过项。
+最新边界补修先核`tools/reports/xh8/边界结论.json`及`边界交接.json`，原功能核`结论.json`及`交接.json`历史哈希；本地原生21/21、独立17/17、独立菜单写档2/2、跨Java读档4/4。正式猎场目的地及自然路线未测，依对应卡补证，不重跑已通过项。
 
 ## 执行记录
 
@@ -59,3 +59,9 @@ Terra先只读检查方案及交易恢复风险，冻结后自行写`xh8_review.
 - 独立预审补充已采纳派发前原生持久化travelling，传送成功后保存delivered；异常保留已派发状态，同令牌只续行。未派发paid可原价退款；已派发后权限或目的地异常保留凭证并交维护恢复，严禁通过退款获得免费已执行服务。场景注入保存前/后故障核此边界。
 
 - 新增通道需同步已有底账，Sol整文件独占`tools/scripts/item_ledger.json`、`combat_ledger.json`、`mobility_ledger.json`、`economy_ledger.json`，仅更本卡变更行的通道/理由；不新增扫描框架。四份领卡哈希已写认领。
+
+## c2c3c85顾问补修批次
+
+本批Sol/xhigh执行，Terra/high独立复核，源范围限20_economy.js与xh_services.js。采纳统一旅行到达与存盘容差；新手固定订单覆盖有效阶位仍为安身的玩家，Lv10只解锁等级资格，实际晋升开拓后退出固定兜底，若有效阶位恢复为安身则兜底恢复。额度、价格及防重复领取沿现有账本。★边界场景验证小幅偏移paid续行与重登、重复确认，以及Lv10缺晋升证据时真实交单、晋升/降阶边界。已有事务、重启证据沿用，按改动选择补回归。自然收支及完整M1仍未测。
+
+- 11-13 Sol/xhigh完成共享到达/落盘容差、有效阶位兜底。ld-win原生边界16/16，Terra/high独立15/15；真实菜单交单、paid多维偏移续行、重登防重与一格边界通过，12000组合轮值反证0失败，datacheck退出0。证据`tools/reports/xh8/边界结论.json`；自然路线、真实晋升及本批跨Java重启未测，原历史证据保留，成本未知。

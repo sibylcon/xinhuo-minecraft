@@ -1,0 +1,118 @@
+{
+  "性质": "Terra/high 有界只读预查；仅静态输入，不是 XH13 技术验收；不取消 XH11 依赖；成本未知。",
+  "共同奖励": {
+    "条件": "首档自动检查；背包无足够币位会停止整档，之后重试；假玩家拒绝。",
+    "收益": "5 铜 + 10 对应技能经验，收藏已领取档计入综合成长配置首档 2 XP，受成长里程碑上限约束；无首档物品或研究解锁。技能经验发放异常会记录警告，不能静态保证实际到账。",
+    "来源": [
+      "pack/kubejs/config/liandong_collections.json:18",
+      "pack/kubejs/server_scripts/26_collections.js:94",
+      "pack/kubejs/server_scripts/26_collections.js:124",
+      "pack/kubejs/config/liandong_level.json:131",
+      "pack/kubejs/server_scripts/27_level.js:65"
+    ]
+  },
+  "四组候选": [
+    {
+      "id": "cobblestone",
+      "类别": "基础矿物",
+      "首档": 100,
+      "来源规则": "原版挖掘统计合计配置内石头、深板岩、安山岩等八种方块，扣除放置记录；不以买入物品计数。",
+      "首档用途": "采矿技能经验、币及综合成长；安山岩亦是合金手工材料。",
+      "来源": "pack/kubejs/config/liandong_collections.json:163"
+    },
+    {
+      "id": "wheat",
+      "类别": "农业",
+      "首档": 50,
+      "来源规则": "本人破坏 minecraft:wheat 且 age=7 才计收获；假玩家和已记录放置项排除；买入小麦不计成熟收获。",
+      "首档用途": "农耕技能经验、币及综合成长；小麦可用于农产订单。",
+      "来源": "pack/kubejs/config/liandong_collections.json:391"
+    },
+    {
+      "id": "andesite_alloy",
+      "类别": "工程",
+      "首档": 64,
+      "来源规则": "上交主背包 create:andesite_alloy，消耗全部该物并计累计数量；没有生产来源认证，购入、代制或机器产物同样可上交，不能当本人生产凭证。",
+      "首档用途": "工程技能经验、币及综合成长；合金同时是轴和晋升料，需额外留料。",
+      "来源": "pack/kubejs/config/liandong_collections.json:727"
+    },
+    {
+      "id": "source_gem",
+      "类别": "魔法",
+      "首档": 16,
+      "来源规则": "上交主背包 ars_nouveau:source_gem 并消耗，无法区分自制/购入/代制；不得当本人灌注凭证。",
+      "首档用途": "现有首档发 engineering 技能经验，综合成长方向映射 magic；宝石亦为晋升料，要额外留 4 个。",
+      "来源": [
+        "pack/kubejs/config/liandong_collections.json:846",
+        "pack/kubejs/config/liandong_level.json:218"
+      ]
+    }
+  ],
+  "来源入口实现": "pack/kubejs/server_scripts/26_collections.js:36、153、163、196；放拆记录依 LDSkills.wasPlaced，历史账本准确性及真实玩家动作仍待 F28/T11 回归。",
+  "晋升条件": {
+    "来源": "pack/kubejs/config/liandong_level.json:2930",
+    "所需": "Lv10、两研究任选其一、本人猎场 I 试炼、100 铜，以及铁锭16、铜锭16、安山合金8、魔源宝石4；两路线都需交两类跨系统材料。"
+  },
+  "科技路线": {
+    "静态链": "Create jar 工作台安山合金=安山岩与铁粒；轴=2 合金出8；水轮=8 木板+轴。配方ID未出现在 pack 删除表；自然资源与工作台静态没有要求二阶机器。本人有水推动并制造合金与轴的研究凭证仍待 XH7/XH13 实现。",
+    "来源": [
+      "test-server/mods/create-1.21.1-6.0.10.jar!/data/create/recipe/crafting/materials/andesite_alloy.json",
+      "test-server/mods/create-1.21.1-6.0.10.jar!/data/create/recipe/crafting/kinetics/shaft.json",
+      "test-server/mods/create-1.21.1-6.0.10.jar!/data/create/recipe/crafting/kinetics/water_wheel.json",
+      "pack/kubejs/config/liandong_recipes.json",
+      "pack/kubejs/config/liandong_level.json:2960"
+    ]
+  },
+  "魔法路线": {
+    "静态链": "现装 Ars jar 灌注室配方为奥术木板及金锭；青金石或紫水晶碎片灌注出魔源宝石，每个需500 source，无台座配料。对应原配方ID不在删除表。",
+    "首个魔源": "本轮用仓库 tools/temurin-21/jdk-21.0.13+9/Contents/Home/bin/javap 独立核现装 Ars jar 的 ImbuementTile.tick：服务端物品非空且配方匹配，gameTime 每20 tick、库存 source 未达配方费用且 canAcceptSource 时，takeSourceMultiple 返回 null 跳至偏移639，加 source 10；达到费用且 craftTicks 不大于0时 assemble 并扣配方费用。入门配方 500 source；静态支持无源瓶缓慢启动，非机器自然实测或权限验收。",
+    "参考": "tools/reports/xh1/十阶表.md:32、40、42",
+    "来源": [
+      "test-server/mods/ars_nouveau-1.21.1-5.13.3.jar!/data/ars_nouveau/recipe/imbuement_chamber.json",
+      "test-server/mods/ars_nouveau-1.21.1-5.13.3.jar!/data/ars_nouveau/recipe/imbuement_lapis.json",
+      "test-server/mods/ars_nouveau-1.21.1-5.13.3.jar!/data/ars_nouveau/recipe/imbuement_amethyst.json"
+    ],
+    "字节码核查命令": "tools/temurin-21/jdk-21.0.13+9/Contents/Home/bin/javap -classpath test-server/mods/ars_nouveau-1.21.1-5.13.3.jar -c com.hollingsworth.arsnouveau.common.block.tile.ImbuementTile"
+  },
+  "依赖结论": "上述手工配方及本轮独立复核的自充字节码共同提供无二阶设备候选链；本轮没有证实现行/未来完整权限下的可达性，不能排除死锁。旧迁移参考表的 stage 1 包含水轮/轴/灌注室、stage 2 包含 *sourcelink，但其自身注明非最终锁表；XH11 尚未完成，不能把旧数字直接当新版当前权限，也不能据此断言死锁。铁/铜自然开采与熔炼、奥术木来源与生物群落、金币自然收支、猎场与本人凭证、灌注自充和设备使用均待实际验证。",
+  "具体待核": [
+    {
+      "id": "ars_nouveau:imbuement_chamber",
+      "事项": "无外部魔源时能否真实累计、完成灌注及新权限下一阶可用；不能自行消除此待验风险。"
+    },
+    {
+      "id": "ars_nouveau:*sourcelink",
+      "事项": "旧参考归 stage 2；不可把它当唯一魔源来源或现行最终权限。"
+    },
+    {
+      "id": "andesite_alloy / source_gem",
+      "事项": "deposit 不区分来源，若用于个人研究须另有真实动作凭证；上交消耗材料，留足晋升8/4。"
+    },
+    {
+      "id": "xh1:research_water_wheel / xh1:research_source_gem",
+      "事项": "现为晋升配置键及动作文字，真实签发归 XH7 与 XH13，XH4 接口测试输入不能冒充。"
+    }
+  ],
+  "校验边界": "对照 packwiz 两个模组下载 SHA-512，本机 test-server 两个 jar 内容匹配；本轮用仓库 Java 21 独立核自充字节码与配方。未起服，未实测动作、自然耗时、真人/客户端、受控权限和端到端晋升。",
+  "sha256": {
+    "docs/任务/XH13-首段收藏与生产通路.md": "48fa14d294e13e78c0b463f2046b759785224503d413fbdc16349734466db9cd",
+    "docs/任务/XH11-首段阶位使用封口.md": "09551b7745066e17386e4e4cdf087fad08640f9f55607b114637f3aa8ae31a89",
+    "docs/任务/XH7-首次晋升四件套.md": "cc9dfcef5311e3b6edba65886507549e8e01361cab89df61c5ee885678687dad",
+    "docs/改造/22-薪火总设计.md": "2bc4477a32dab9736b0fbc9c3489181422c7dbe0799b731163634378414d4bcd",
+    "docs/踩坑.md": "f0b711fbed234ed80c7e428fa263daf6cd3fc6e70458c55baf1df85a1f934421",
+    "pack/kubejs/config/liandong_collections.json": "65ac8a27623c05fa241215b7f95312d0074a3b30f20fab66ad2109cf7f55c010",
+    "pack/kubejs/server_scripts/26_collections.js": "f2fe24c0f8b3de6d98313c602b79e2519237f0fd51e9d9b297764baa5e829a77",
+    "pack/kubejs/config/liandong_level.json": "ead41607e634d4d9a4b221493c0414b4be2f93ef86ecbb6ccba273af124bac26",
+    "pack/kubejs/server_scripts/27_level.js": "85471972eece7ee2ef291930c5334cd333aca257166ac3228a14b7c7c112a100",
+    "pack/kubejs/config/liandong_level_migration_rules.json": "8e22508ad5f57b4ccf3b550724ba9c3a0b27a5b21228d69214d060ece7c1097f",
+    "pack/kubejs/config/liandong_recipes.json": "0c4106ffbe94077880579f937e3f06244091206645a47df5a1ff93f836e8a177",
+    "pack/kubejs/server_scripts/10_recipes.js": "7d06f793ca9b333a32fab4395572cd885487ef10ce8f5a7832f10ac0ad220c09",
+    "pack/kubejs/config/liandong_menu.json": "19813f86d402f0ebf7ccdd0f80989ff149eee3fcd542e2a2b1771f186c27bf1d",
+    "pack/kubejs/config/liandong_economy.json": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
+    "tools/reports/xh1/十阶表.md": "f6e71b9d7f26c56605ff41152026686d2cb2c9a32f24f7ee3f634a4511706451",
+    "pack/mods/create.pw.toml": "dcaf5f2e28db0b9a127d0167456832341045ddc9aec058c3d9fcf53f618d2404",
+    "pack/mods/ars-nouveau.pw.toml": "9645a2d42361e38b0747c43f5e82a7f74cd4f06940cad02d6591e7c81835f733",
+    "test-server/mods/create-1.21.1-6.0.10.jar": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a",
+    "test-server/mods/ars_nouveau-1.21.1-5.13.3.jar": "45c1b6022d8e63464177c1f822bda22c3d6fb66970857fd7677e4e3ccffd259f"
+  }
+}

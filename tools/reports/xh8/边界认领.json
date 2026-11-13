@@ -1,0 +1,31 @@
+{
+  "时间": "11-13 21:43",
+  "模型": "gpt-6.1-sol/xhigh",
+  "顾问审阅SHA": "c2c3c85adf5a114287a9882b1b60f1a6f68ec9cc",
+  "认领SHA256": {
+    "pack/kubejs/server_scripts/20_economy.js": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
+    "pack/kubejs/server_scripts/xh_services.js": "b555ac9d7c47e791b944f26f2d929f4adb4cc8b05fc1723477ebc621d62dc92a",
+    "tools/scenarios/xh8_boundary.js": null,
+    "tools/scenarios/_lib.js": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898",
+    "docs/任务/XH8-首段收入与服务费用.md": "a3ca17b8621a51550f629ac28d88ad026e7765f6d6eb3de030fba950fff983fa"
+  },
+  "协调文档认领SHA256": {
+    "docs/任务/README.md": "3ce8867937d04cf7c0c18ff393fa6513946a83ba166341f40ad7bb85ccbaa67f",
+    "docs/任务/XH11-首段阶位使用封口.md": "19e327ac254da8d63f9cead9901fc724299eed1727e46214389ed7902a99982f",
+    "docs/任务/XH13-首段收藏与生产通路.md": "1fb6c26e0ddaffd172576ba29c7ba28c806c0f8f9c9695161d0b53d30165bc42",
+    "docs/任务/XH9-文明手册首段.md": "a27d2a8ed16b880c51bbd7debbb0d4d99651a368a312d2e987b3498f63fa7fbc",
+    "docs/任务/XH12-首段闭环独立验收.md": "4ea26385c3f7c275271f50f7ff7072cfae139c3af17ffc815747f858fb685980",
+    "docs/验收矩阵.md": "452172a58886fc34a22a38a6aefa6b816980029873669ca4fbdb0eb957654973",
+    "tools/reports/xh8/首段收支.md": "99fed74b76c613ae60ddc9b46593dace7b2c63fe2e8fc07a06ac91096a4cd009"
+  },
+  "原生运行前": {
+    "时间": "2026-11-13T21:52:56.403670+08:00",
+    "命令": "LD_TEST_HOST=ld-win tools/scripts/remote.sh scenario xh8_boundary",
+    "SHA256": {
+      "tools/scenarios/xh8_boundary.js": "bdd95186f85714475b3b5e845cb7f84c25c9bc84739a3fc3156280b2318bdcb2",
+      "tools/scenarios/_lib.js": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898",
+      "pack/kubejs/server_scripts/20_economy.js": "402f11b50e50f89faa2ca7d86273e134288625a8ee905b647cce4d42b6c38ab7",
+      "pack/kubejs/server_scripts/xh_services.js": "712e81a4906707e4af8ff37f2e91c2602893e37665114f12830bb079b6eb8fb0"
+    }
+  }
+}

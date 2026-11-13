@@ -1,0 +1,155 @@
+{
+  "时间": "2026-11-13T21:50:45.142988",
+  "模型": "gpt-6.1-terra/xhigh（主窗口有界派工）",
+  "成本": "未知",
+  "状态": "未通过；局部属性和低区死亡事件已观察，待总工程师接续",
+  "证据等级": "对·普通僵尸生成属性、低区跨区后真实玩家击杀及死亡事件；静·神化原生上下文；不构成全区域验收",
+  "认领": "tools/reports/p15/p15d-认领.json",
+  "运行命令": "LD_TEST_HOST=ld-win tools/scripts/remote.sh scenario p15b_region_auth",
+  "轮次": [
+    {
+      "轮次": 1,
+      "报告": "tools/reports/scenario/p15b_region_auth-1113-2146.json",
+      "sha256": "bdf3b2a9b174909b96b24d3f82a42e74c0168b5f579b898d5495bb155f87b42e",
+      "场景sha256": "7b42e00cfd41f1d3a058e06052973c7dcf98d6bc6391340c8abe375eb2652d8f",
+      "退出码": 1,
+      "结果": "死亡事件DamageSource.getEntity被KubeJS重映射而报错；现场报告4项通过、1项异常。"
+    },
+    {
+      "轮次": 2,
+      "报告": "tools/reports/scenario/p15b_region_auth-1113-2148.json",
+      "sha256": "97c0de1998b0098d2190f1c7eb46209e44435bdc4c614c1a2f1f431d1583d055",
+      "场景sha256": "c97d671535ba9a42bf2085f43639a1feff42b3b2e477671acd7316c982e9d265",
+      "退出码": 1,
+      "结果": "6项通过2项失败；高区两怪被真实攻击后仍存活。",
+      "阶段": {
+        "setup": {
+          "checks": {
+            "请求加载区域": true
+          },
+          "notes": {},
+          "error": ""
+        },
+        "load2": {
+          "checks": {
+            "请求加载区域": true
+          },
+          "notes": {},
+          "error": ""
+        },
+        "run": {
+          "checks": {
+            "两区已加载": true,
+            "异档玩家同场": true,
+            "四只原生怪物生成且双人交叉攻击击杀": false,
+            "低区异档靠近强度一致": true,
+            "高区异档靠近强度一致且不同于低区": true,
+            "跨区击杀奖励按出生区替换": false
+          },
+          "notes": {
+            "按出生区固定并跨区击杀": [
+              {
+                "spawned": true,
+                "nearest": "LDP15Low",
+                "region": "low",
+                "armor": 2,
+                "maxHealth": 20,
+                "healthAfter": 0
+              },
+              {
+                "spawned": true,
+                "nearest": "LDP15High",
+                "region": "low",
+                "armor": 2,
+                "maxHealth": 20,
+                "healthAfter": 0
+              },
+              {
+                "spawned": true,
+                "nearest": "LDP15Low",
+                "region": "high",
+                "armor": 22,
+                "maxHealth": 20,
+                "healthAfter": 0.044749997556209564
+              },
+              {
+                "spawned": true,
+                "nearest": "LDP15High",
+                "region": "high",
+                "armor": 22,
+                "maxHealth": 20,
+                "healthAfter": 0.044749997556209564
+              }
+            ],
+            "原生掉落事件替换前后": [
+              {
+                "region": "low",
+                "killer": "LDP15High",
+                "before": [
+                  "minecraft:rotten_flesh:1"
+                ],
+                "after": [
+                  "minecraft:iron_ingot:1"
+                ]
+              },
+              {
+                "region": "low",
+                "killer": "LDP15Low",
+                "before": [
+                  "minecraft:rotten_flesh:1"
+                ],
+                "after": [
+                  "minecraft:iron_ingot:1"
+                ]
+              }
+            ],
+            "范围": "仅普通僵尸固定TierAugment及测试品替换；不证明神化精英、入侵者、词缀、其他属性或掉率分布；死亡事件列表不自动证明地面掉落实体。"
+          },
+          "error": ""
+        }
+      }
+    }
+  ],
+  "出生与战斗边界": "四只以NATURAL实体生成入口创建，最低优先级FinalizeSpawn将测试区内普通僵尸全部神化TierAugment remove后按出生区apply；低区最近低/高玩家护甲均2，高区最近低/高玩家均22，各1只；不代表自然生态和所有怪的固定强度。通过setPos跨区，非自然引怪。高区样本分别受攻击后生命0.044749997556209564，故未死亡。",
+  "产物边界": "仅低区两只跨区后分别被高/低档玩家真实攻击击杀：LivingDropsEvent最低优先级事件列表中的腐肉1替换为测试铁锭1。高区替换与地面掉落实体未测；自有固定测试品不等于神化原生词缀、宝石、稀有度隔离，单次不能证明概率分布。",
+  "实际jar静态反查": {
+    "jar_sha256": "23a8b4a21d0d8744f097c77c8a96fcba14c4b95f3b1bb542412f40dab272872e",
+    "命令": "ssh ld-win 在 minecraft 下以 /home/wsluser/jdk21/bin/javap -c -p -classpath test-server/mods/Apotheosis-1.21.1-8.9.0.jar 查看 ApothMobEvents、GenContext、TierAugmentRegistry、AttributeAugment、ContextualLootModifier、AffixLootModifier、GemLootModifier",
+    "生成": "ApothMobEvents.finalizeMobSpawns选最近玩家构造GenContext；先尝试入侵者，再执行TierAugment和随机Augmentation，再选精英。本探针仅重置TierAugment，不重选或撤销已产生的其他结果。",
+    "掉落": "ContextualLootModifier.doApply调用GenContext.forLoot；findPlayer按THIS_ENTITY、ATTACKING_ENTITY、DIRECT_ATTACKING_ENTITY、LAST_DAMAGE_PLAYER查玩家，forLoot调用WorldTier.getTier。AffixLootModifier用context生成稀有度与词缀物品，GemLootModifier用context选宝石权重。出生区标记未改变此选人，已有探针未找到在实际原生选档前注入出生区的能力。"
+  },
+  "停止原因": "本批同项夹具两轮止线：第一轮伤害来源映射报错；第二轮准备的0.1血经高护甲减伤后不足以击杀。保留失败和原始断言；是否、如何重开由Sol判断。",
+  "未测": [
+    "高区真实击杀及事件产物",
+    "地面实体实际出现",
+    "自然引怪跨区",
+    "神化入侵者、精英、随机增强的区域隔离",
+    "神化原生词缀、宝石、稀有度按出生区选档",
+    "掉率概率分布",
+    "独立模型★重跑",
+    "图形端、真人多人、长期体验"
+  ],
+  "ERROR边界": {
+    "比较基线": "tools/reports/scenario/p15b_create_owner-1113-1756.json（不同场景，仅粗略环境对照）",
+    "首轮签名数": 32,
+    "第二轮签名数": 30,
+    "基线签名数": 30,
+    "第二轮新增": {},
+    "计数差": {},
+    "限制": "既有30类警告和ERROR仍在；跨场景同签名不证明全包无新增问题。"
+  },
+  "执行中远端哈希核实": {
+    "99_scenario.js": "c97d671535ba9a42bf2085f43639a1feff42b3b2e477671acd7316c982e9d265",
+    "98_scenario_lib.js": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898",
+    "20_economy.js": "402f11b50e50f89faa2ca7d86273e134288625a8ee905b647cce4d42b6c38ab7",
+    "xh_services.js": "712e81a4906707e4af8ff37f2e91c2602893e37665114f12830bb079b6eb8fb0"
+  },
+  "收工": {
+    "ld-win": "无锁、无测试服进程、临时98/99脚本不存在",
+    "共享夹具sha256": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898",
+    "最终场景sha256": "c97d671535ba9a42bf2085f43639a1feff42b3b2e477671acd7316c982e9d265",
+    "卡片sha256": "3eab3b174b5b279fb5997e3827188368c191cb06fb6a26e043df8d361c08683b",
+    "静检": "node --check 成功；git diff --check 成功；本卡与探针为未跟踪文件，diff --check不检查其内容。",
+    "后续": "Sol核对部分结论与止线，决定后续验证；原依赖不放行。"
+  }
+}

@@ -47,7 +47,7 @@ var LDShop = (() => {
     keys.sort(ranked(id+'/'));
     // 首次晋升前保留生活与建设两个自给入口，其余名额沿原轮值。
     var starter = [];
-    if (lv < 10) (cfg.starter_orders || []).forEach(key => {
+    if (LDLevel.stage(p) < 1) (cfg.starter_orders || []).forEach(key => {
       var id = String(key);
       if (keys.indexOf(id) >= 0) starter.push(id);
     });

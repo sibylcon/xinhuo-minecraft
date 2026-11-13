@@ -1,0 +1,87 @@
+{
+  "实际模型": "gpt-6.1-sol/xhigh",
+  "时间": "2026-11-13T21:56:13.031418+08:00",
+  "命令": "LD_TEST_HOST=ld-test tools/scripts/remote.sh scenario p15b_create_auth",
+  "目的": "独立复跑设备标记持久存取和运行中换过滤仍完成缓存配方的反例",
+  "运行前SHA256": {
+    "tools/scenarios/p15b_create_auth.js": "a278e7963fb0bb75b6cbe0c924962281cbf54830cf5e438ecea7d27e8aab1e11",
+    "tools/scenarios/_lib.js": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898",
+    "test-server/mods/create-1.21.1-6.0.10.jar": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a",
+    "pack/kubejs/server_scripts/20_economy.js": "402f11b50e50f89faa2ca7d86273e134288625a8ee905b647cce4d42b6c38ab7",
+    "pack/kubejs/server_scripts/xh_services.js": "712e81a4906707e4af8ff37f2e91c2602893e37665114f12830bb079b6eb8fb0"
+  },
+  "报告": "tools/reports/scenario/p15b_create_auth-1113-2156.json",
+  "报告SHA256": "41202883013a1c73d980d0b5b6516be08e94bc1001b6519d55fcc23f7f3d7323",
+  "退出码": 0,
+  "结果": "9/9，设备标记存取与过滤缓存反例均复现，持续授权未实现",
+  "TPS": 20,
+  "实测": {
+    "setup": {
+      "checks": {
+        "玩家真实放置": true,
+        "原Owner是放置者": true,
+        "实际设备重建后Owner已清除": true,
+        "设备重建后独立标记保留": true
+      },
+      "notes": {
+        "操作": {
+          "placer": "90e3bc01-63ce-42f6-8cf5-cb349c1a717b",
+          "useItemOn": "CONSUME",
+          "ownerRemovedInSerializedNBT": true
+        }
+      },
+      "error": ""
+    },
+    "reload": {
+      "checks": {},
+      "notes": {
+        "操作": "重载数据包和服务器脚本；设备磁盘样本在重载前已经写入。"
+      },
+      "error": ""
+    },
+    "check": {
+      "checks": {
+        "加工中已换过滤且拒绝产物": true,
+        "重载后原过滤仍拒绝产物": true,
+        "脚本重载后从磁盘重建设备标记": true,
+        "实际设备Owner仍为空且标记仍在": true,
+        "清Owner后无人自然加工": true
+      },
+      "notes": {
+        "加工中换过滤": {
+          "changed": true,
+          "denied": true,
+          "remaining": 46,
+          "error": ""
+        },
+        "产物和速度": {
+          "contents": [
+            "create:andesite_alloy:1"
+          ],
+          "speed": 64
+        },
+        "证据边界": "磁盘文件中原生方块实体NBT重建和脚本reload，不等于区块卸载或服务端重启；归属仅测试自定义标记，没有生产权限挂钩。"
+      },
+      "error": ""
+    }
+  },
+  "ERROR差集": {
+    "对照": "同场景Terra末轮2152",
+    "新增": {
+      "java.net.http.HttpTimeoutException: request timed out": 5
+    },
+    "判断": "新增一类为HTTP请求超时，原有reload配方解析等异常仍在，本次未消除。"
+  },
+  "独立字节码反查": {
+    "命令": "仓库Java21的javap -c -p，反查实际Create jar中BasinOperatingBlockEntity、BasinRecipe、FilteringBehaviour",
+    "结果": "applyBasinRecipe对currentRecipe直接调用BasinRecipe.apply，成功后才matchBasinRecipe；match的产物过滤不等于提交前复核。FilteringBehaviour.test调用FilterItemStack，不读取withPredicate提供的设置谓词。"
+  },
+  "裁定": "独立标记持久存取可作后续线索，过滤方案因已缓存配方会产出而无法承担当次提交前权限封口。共享持续授权仍缺真实账本、全体失权暂停、合法共有人维持及恢复实证。",
+  "未测": [
+    "真实区块卸载和服务端重启",
+    "完整授权生命周期",
+    "其他Create设备及AE2/Mekanism自然链",
+    "端人久"
+  ],
+  "成本": "未知"
+}
