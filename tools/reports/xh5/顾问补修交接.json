@@ -1,0 +1,36 @@
+{
+  "时间": "11-13 17:25",
+  "HEAD仍为": "f82e212a6689b776cca989dad65f65e2fa4a004a",
+  "执行": "gpt-6.1-sol/high",
+  "独立复核": "gpt-6.1-terra/high",
+  "状态": "本地技术补修完成，代码与规划已落盘",
+  "最终SHA256": {
+    "pack/kubejs/server_scripts/25_skill_feedback.js": "c8fa62591123334a97aff44a8ebf5e7388763e92baed64634b2b277ab303f7bc",
+    "docs/任务/XH5-前期技能与双魔法成长.md": "5e00b7c9956bd3b3c124a7ed3833f81f35d45c371fdab4bdff6daf0c150d4e01",
+    "docs/任务/XH4-综合经验与首段成长.md": "132b567145cab3a1d887ace0d1f3677c9eba5725055ef601a8f6276ca6c51000",
+    "docs/任务/XH8-首段收入与服务费用.md": "5c23b4a9ace6c63522938483e734e9fcc04e040e0ec63b36605c83b3a91dd405",
+    "docs/任务/XH9-文明手册首段.md": "a27d2a8ed16b880c51bbd7debbb0d4d99651a368a312d2e987b3498f63fa7fbc",
+    "docs/任务/README.md": "1062665428823cb3b7e8b663e2f4b5366aa580a1acf2efc5e79761f498059c83",
+    "docs/审阅/11-13-XH4-XH5顾问复审.md": "3baaeb11ca1ce389488cab84a172c2acd6d2ee0b6025754ae18564b73bf51011",
+    "docs/验收矩阵.md": "bd150d318992d6ef793073b8d5cd2a212eb044dd7951b10c842d15a75b8ba3ea",
+    "tools/scenarios/xh5_refresh_review.js": "f42951eca4b72f62ccfea8f8455f1050e57ccc331dbfef9df4a899384509fb56",
+    "tools/reports/xh5/技能刷新复核.json": "5a8190f9bab228f850aeb8f4b00bd785f73e0f82877a7857b195cc33bf66b670",
+    "tools/reports/xh5/顾问补修结论.json": "923b25c0b40a0519ce0c55699a6b2a244bca3e15a8499ef3296efcea6d75b934",
+    "tools/reports/xh4/节奏路线.json": "1d6afec6023a8d76b928884e781741b9c941e38e8efd51ce88fdf86ae2bcc215",
+    "tools/reports/xh4/节奏结论.json": "dcb106fb7a56b0e6a9ba78147fff553df6d4f1719aaeb40aaff1a5102999d41b",
+    "STATUS.md": "a0e09c65d5bcb0360448229b72840ae53597b78f3272d80d4b39bf7433433337",
+    "tools/reports/xh5/顾问补修认领.json": "019f51e584e354fa586330819700afb0e75a5848b509446de379611755131067",
+    "tools/reports/scenario/xh5_refresh_review-1113-1721.json": "ed3328ceb7ffc3b050b93ce8c969ed3c31a519334d770d206e1b89b42d1c9d5c"
+  },
+  "下一步": "XH8首笔收入、报价扣费和服务联调，按卡和当前锁接手",
+  "断点核实": "核最终SHA256及技能刷新复核的原生动作、余额、属性、调用次数与报告，接XH8前查STATUS及机器锁",
+  "保留改动": "用户原有项目管理data.json/index.html变化保留",
+  "未测": [
+    "满包待发本轮未重跑",
+    "迁移本轮未重跑",
+    "跨 Java 重启持久化本轮未重跑",
+    "真实晋升、机、端、人、久及阶段长负载未测；阶位和综合经验为预设"
+  ],
+  "后续顾问复审": "f82e212后本轮差异待收到ChatGPT真实回复",
+  "提交状态": "本轮尚未创建提交"
+}

@@ -1,0 +1,7 @@
+{
+  "enabled": true,
+  "home_dimensions": ["minecraft:overworld"],
+  "protect_explosion_blocks": true,
+  "prevent_raids": true,
+  "raid_check_ticks": 20
+}

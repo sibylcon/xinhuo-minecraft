@@ -1,0 +1,63 @@
+{
+  "复核者": "gpt-6.1-terra",
+  "推理强度": "high",
+  "成本": "未知",
+  "执行者": "gpt-6.1-sol/high",
+  "源及场景SHA256": {
+    "pack/kubejs/server_scripts/xh_world_rules.js": "83483e563742cb104a2420d9517eeed4f152dfb7b5c1eeedd56a264add40a390",
+    "pack/kubejs/config/liandong_worlds.json": "7de00c9fa7b0365e3ee8c753fb9bafba5162129a8da94824dcc144eb1d19d116",
+    "pack/kubejs/server_scripts/44_spawn_safety.js": "71ac8d1f8e4213c67e96dfe85c82cd7b2c4d3ecde9a773ad27ad60d7878e6cd6",
+    "tools/scenarios/xh10_review.js": "3b69e519bdfa89b8d39b3aa80ae78ee50d65e20b56b201d0ab0948068d71b530"
+  },
+  "命令": "LD_TEST_HOST=ld-test tools/scripts/remote.sh scenario xh10_review --world xh10-home-1113-b",
+  "原始证据": "tools/reports/scenario/xh10_review-1113-1752.json",
+  "对照日志": "tools/reports/scenario/xh10-1113-1745.json",
+  "ERROR异常签名新增或次数增加": {
+    "[SupplementariesCreditsFetcher/WARN] [Supplementaries/]: Failed to fetch contributors data from url https://raw.githubusercontent.com/MehVahdJukaar/Supplementar": 1,
+    "java.net.http.HttpConnectTimeoutException: HTTP connect timed out": 5,
+    "Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out": 5,
+    "Caused by: java.net.ConnectException: HTTP connect timed out": 5
+  },
+  "差集解释": "新增网络连接超时及模组拉取贡献者列表警告；场景阶段 error 均为空，未观察到本卡脚本错误。仅比较报告签名，不等于所有日志逐行审查。",
+  "检查": {
+    "setup": {
+      "前次停服前建筑持久标记保留": true,
+      "跨Java重启建筑与入门机器保留": true,
+      "规则开启": true,
+      "家园规则开启时阻止袭击前兆": true,
+      "关闭袭击规则时允许袭击前兆": true,
+      "恢复规则后清除已有袭击前兆": true,
+      "其他维度袭击前兆保留": true,
+      "真实袭击对象创建且未停止": true,
+      "关闭袭击规则时处理器保留袭击": true,
+      "开启袭击规则后处理器立即停止袭击": true
+    },
+    "protected": {
+      "开启时真实右键点燃": true
+    },
+    "control": {
+      "爆炸后保护邻近方块": true,
+      "保护方块时爆炸仍伤害实体": true,
+      "关闭时真实右键点燃": true
+    },
+    "finish": {
+      "关闭后爆炸摧毁邻近方块": true
+    }
+  },
+  "通过数": 15,
+  "失败数": 0,
+  "TPS": 20.0,
+  "证据级别": "对：独立真实服务端右键点燃TNT，原生tick，真实对象袭击处理器反证；跨Java进程重启保留建筑",
+  "关键结果": [
+    "保护开启真实点燃TNT，邻近方块保留，铁傀儡生命100至55.7354",
+    "关闭保护真实点燃TNT，邻近方块被毁",
+    "袭击对象在关闭规则时经处理器保留，恢复规则同tick停止；前兆禁用放行、恢复清除及下界保留",
+    "前次停服持久标记、金块与Create摇把跨Java重启保留"
+  ],
+  "限制": [
+    "袭击因果测试直接调用处理器，不证明实际村庄自然触发或重启时既有袭击生命周期",
+    "下界真实爆炸未测；维度隔离本次仅测袭击前兆",
+    "完整来源迁移仍待XH6等证据，客户端、真人多人与长期体验未测",
+    "仅判本次安全子项独立复核，待Sol终审，非整卡与发布通过"
+  ]
+}

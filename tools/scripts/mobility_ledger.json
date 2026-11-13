@@ -2121,6 +2121,26 @@
    "结论": "不需管",
    "审查组": "waystones/飞行/residual",
    "理由": "扫描只见 getAbilities 读取或词库/怪物 flying 常量（12 行），无写 mayfly/creative_flight；真正的飞行写入点已逐条精确入账"
+  },
+  {
+   "模组": "liandong",
+   "通道": "传送",
+   "来源": "pack/kubejs/server_scripts/xh_services.js#46dc8b80168c8246",
+   "域": [
+    "C",
+    "D"
+   ],
+   "证据": [
+    "p['teleportTo(net.minecraft.server.level.ServerLevel,double,double,double,float,float)']("
+   ],
+   "物品": [],
+   "源指纹": "",
+   "指纹": "4bea0f5cfa73c4b4d4fd5667f8862e56d817197937b8f8fb789a3694f0b44e6f",
+   "审查组": "liandong/传送",
+   "侧": "玩家",
+   "结论": "正常",
+   "理由": "XH8原生定点服务；服务启用/个人阶位/安全落点与报价复验，同账房事务扣费，派发前持久化travelling，完成后存位置与delivered；免费安全回程沿原入口。",
+   "审查依据": "XH8源码与独立故障回归，运行证据待本卡收口"
   }
  ],
  "补充": [

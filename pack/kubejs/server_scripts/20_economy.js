@@ -45,15 +45,22 @@ var LDShop = (() => {
     var keys=Object.keys(cfg.orders).filter(k=>(cfg.orders[k].min_level||0)<=lv);
     function ranked(seed) {return (a,b)=>{var diff=hash(seed+a)-hash(seed+b);return diff||a.localeCompare(b);};}
     keys.sort(ranked(id+'/'));
-    var limit=quota(p).daily_orders;
-    if(keys.length<=limit)return keys;
-    // 今天必含轮值项、排除明天的轮值项：同等级相邻两天一定换单，其余随机排。
+    // 首次晋升前保留生活与建设两个自给入口，其余名额沿原轮值。
+    var starter = [];
+    if (lv < 10) (cfg.starter_orders || []).forEach(key => {
+      var id = String(key);
+      if (keys.indexOf(id) >= 0) starter.push(id);
+    });
+    keys = keys.filter(k => starter.indexOf(k) < 0);
+    var limit=quota(p).daily_orders-starter.length;
+    if(keys.length<=limit)return starter.concat(keys);
+    // 非固定项今天含轮值项且排除明天轮值项，保证新人相邻两天也有换单。
     var epoch=Number(LocalDate.parse(d).toEpochDay()), at=((epoch%keys.length)+keys.length)%keys.length;
     var anchor=keys[at], tomorrow=keys[(at+1)%keys.length];
     var result=[anchor].concat(keys.filter(k=>k!==anchor&&k!==tomorrow).sort(ranked(d+'/'+id+'/')).slice(0,limit-1));
     var high=keys.filter(k=>cfg.orders[k].min_level>=40);
     if(high.length&&!result.some(k=>cfg.orders[k].min_level>=40))result[result.length-1]=high[at%high.length];
-    return result;
+    return starter.concat(result);
   }
   // 五个奖励键沿用技能名，方向在等级配置中映射；垂钓共用农耕奖励，仍按委托键去重。
   function commissionId(o) {return 'liandong:commission_'+(o.skill==='fishing'?'farming':o.skill);}
@@ -172,6 +179,18 @@ var LDShop = (() => {
     }
     console.info('[公会] 恢复事务 '+pending.tx);
   }
+  function savePlayer(server, p, saveAdapter) {
+    if (saveAdapter) saveAdapter(p); else server.getPlayerList().saveAll();
+    Java.loadClass('net.neoforged.neoforge.common.IOUtilities').waitUntilIOWorkerComplete();
+    var saved = NbtIo.readCompressed(String(server.getWorldPath(LevelResource.PLAYER_DATA_DIR)) + '/' + p.uuid + '.dat', NbtSize.unlimitedHeap());
+    var tx = String(p.getPersistentData().getString('liandong_shop_tx'));
+    // WithPersistentData 将 JS getPersistentData 映射到 KubeJS 独立存档。
+    var data = saved.getCompound('KubeJSPersistentData');
+    if (!tx || String(data.getString('liandong_shop_tx')) !== tx ||
+        String(data.getString('liandong_service_receipt')) !== String(p.getPersistentData().getString('liandong_service_receipt')))
+      throw Error('玩家存档未确认；已锁定交易，请重连恢复');
+    return saved;
+  }
   function transact(server,p,kind,key,date,saveAdapter) {
     if(!ledger)load(server);
     var id=String(p.uuid);if(ledger.pending[id])throw Error('有待恢复事务，请重新连接后再交易');
@@ -180,7 +199,7 @@ var LDShop = (() => {
     var next=copy(before), today=date||day();
     // 时钟回拨不重复刷新；时间仅允许单调前进，睡觉/游戏时间不能刷新。
     if(today>next.day){next.day=today;next.earned=0;next.orders=0;next.used={};next.trained={};}
-    var a=snapshot(p), original=snapshot(p);var cat=null, reward=null, o=null, g=null, got=0;
+    var a=snapshot(p), original=snapshot(p);var cat=null, reward=null, o=null, g=null, got=0, service=null;
     if(kind==='sell') {
       o=cfg.orders[key];if(!o)throw Error('未知订单');
       if(todayOrders(p,today).indexOf(key)<0)throw Error('这单今天没有');
@@ -205,6 +224,12 @@ var LDShop = (() => {
       g=isle&&isle.goods[ik[1]];if(!g)throw Error('没有这件货');
       if(typeof LDHub==='undefined'||!LDHub.isHub(p))throw Error('只有在主城的岛上才能找师傅买');
       money(a,-g.cost);add(a,g.item,g.count);
+    } else if(kind==='service') {
+      service = LDServices.validate(p, key);
+      money(a, -service.cost);
+    } else if(kind==='service_refund') {
+      service = LDServices.refundable(p, key);
+      money(a, service.cost);
     } else if(kind==='syssell') {
       o=cfg.system.sell[key];if(!o)throw Error('未知收购物品');
       got=price(key,today);
@@ -225,6 +250,8 @@ var LDShop = (() => {
       applied=true;apply(p,a);
       if(reward==='practice')gained=LDSkills.orderXp(p,o.skill);
       if(kind==='sell')LDLevel.award(p,commissionId(o),today+key);
+      if(kind==='service')LDServices.paid(p, service);
+      if(kind==='service_refund')LDServices.refunded(p, service);
       p.getPersistentData().putString('liandong_shop_tx',tx);
     } catch(e) {
       if(applied){
@@ -243,12 +270,13 @@ var LDShop = (() => {
     // Skills保存在独立SavedData；先落盘，再保存库存提交标记。
     // 若库存未提交，重连以日志中的beforeSkills恢复，避免订单经验与技能存档脱节。
     flushSkills(server,p);
-    if(saveAdapter)saveAdapter(p);else server.getPlayerList().saveAll();
-    Java.loadClass('net.neoforged.neoforge.common.IOUtilities').waitUntilIOWorkerComplete();
-    var saved=NbtIo.readCompressed(String(server.getWorldPath(LevelResource.PLAYER_DATA_DIR))+'/'+id+'.dat',NbtSize.unlimitedHeap());
-    if(String(saved).indexOf(tx)<0)throw Error('玩家存档未确认；已锁定交易，请联系维护者或重连恢复');
+    savePlayer(server, p, saveAdapter);
     delete ledger.pending[id];persist();
-    console.info('[ldtel] trade '+String(p.getGameProfile().getName())+' '+kind+' '+key+' '+(kind==='syssell'?got:(kind==='sell'?o.pay:(kind==='bounty'?0:-g.cost))));
+    var delta = service ? (kind === 'service' ? -service.cost : service.cost) :
+      kind === 'syssell' ? got : kind === 'sell' ? o.pay : kind === 'bounty' ? 0 : -g.cost;
+    console.info('[ldtel] trade '+String(p.getGameProfile().getName())+' '+kind+' '+key+' '+delta);
+    if(kind==='service')return '行程已付款：'+service.name+'，'+service.cost+' 铜。';
+    if(kind==='service_refund')return '行程已退款，返还 '+service.cost+' 铜。';
     if(kind==='bounty')return '本周悬赏奖励已领取：骸骨印记 ×'+g.count+'。';
     if(kind==='syssell')return '成交，得 '+got+' 铜。现价 '+price(key,today)+' 铜。';
     if(kind==='sysbuy'||kind==='islebuy')return '购买成功。';
@@ -266,7 +294,7 @@ var LDShop = (() => {
     } catch (err) { console.error('[公会] 图形菜单打开失败，回退聊天菜单：'+err); }
     textMenu(p);
   }
-  return {quota:quota,bountyWeek:bountyWeek,bounties:bounties,bountyState:bountyState,bountyLocation:bountyLocation,load:load,recover:recover,transact:transact,menu:menu,textMenu:textMenu,today:day,todayOrders:todayOrders,category:category,cfg:cfg,cats:cats,snapshot:snapshot,apply:apply,balance:balance,money:money,price:price,featured:featured,getLedger:()=>ledger,persist:persist};
+  return {quota:quota,bountyWeek:bountyWeek,bounties:bounties,bountyState:bountyState,bountyLocation:bountyLocation,load:load,recover:recover,transact:transact,menu:menu,textMenu:textMenu,today:day,todayOrders:todayOrders,category:category,cfg:cfg,cats:cats,snapshot:snapshot,apply:apply,savePlayer:savePlayer,balance:balance,money:money,price:price,featured:featured,getLedger:()=>ledger,persist:persist};
 })();
 ServerEvents.loaded(e=>{LDShop.load(e.server);console.info('[公会] 账本已加载；订单与六系技能接口就绪');});
 PlayerEvents.loggedIn(e=>{LDShop.recover(e.player);});

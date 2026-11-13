@@ -1,0 +1,48 @@
+{
+  "执行": "gpt-6.1-terra/high",
+  "成本": "未知",
+  "神化": {
+    "结论": "未测真实属性、死亡掉落及跨区隔离。原生怪物生成步骤未触发。",
+    "历史原因": "44_spawn_safety.js保护圈内取消NATURAL；保护配置未更改。",
+    "首轮": "tools/reports/scenario/p15b_tier_native-1113-1736.json：保护圈外未发现已加载区块。",
+    "次轮": "tools/reports/scenario/p15b_tier_native-1113-1739.json：两区加载及双玩家同场通过，但Rhino块内函数未绑定；生成未发生。",
+    "修复": "sample改函数表达式，node --check通过；遵守两轮夹具停止线，修复未复跑。",
+    "候选": "原生按最近玩家取生成上下文、战利品另取击杀上下文是静态线索，不证明按区隔离；分实例或自有区档控制须后续评估并实测。",
+    "运行脚本哈希": "首轮及第二轮运行前未保存实际同步脚本哈希，均未知。最终源包含修复，和最后实跑版本不同。"
+  },
+  "Create": {
+    "状态": "对·局部：ld-win 场景3/3，真实玩家放置、离线后无人自然加工已观察。",
+    "静态线索": "BasinBlock 固体物品右键非投入路径；BasinOperatingBlockEntity.applyBasinRecipe 和 BasinBlockEntity.acceptOutputs 不携带玩家参数。AdvancementBehaviour Owner 用于进度，可能清除；不能当作持久生产授权。",
+    "预运行源哈希": {
+      "tools/scenarios/p15b_create_owner.js": "799aae2be01f958e7f9d90faa903688527b6e85d1d341e1214dff0946ed53277",
+      "tools/scenarios/_lib.js": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898",
+      "pack/kubejs/config/liandong_recipes.json": "0c4106ffbe94077880579f937e3f06244091206645a47df5a1ff93f836e8a177",
+      "test-server/mods/create-1.21.1-6.0.10.jar": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a",
+      "pack/kubejs全文件路径与SHA256清单整体摘要": "15cdb5065a429fcbdbfe7e286548d77e6ccd14a6f4ab7de2e552b8a98fdc08e5"
+    },
+    "动力修正": "马达向下驱动Y轴齿轮并与搅拌器啮合，实跑记录64 RPM自然加工。",
+    "实测证据": "tools/reports/scenario/p15b_create_owner-1113-1752.json",
+    "实测": {
+      "放置": "LDTest.online 真实 useItemOn 返回 CONSUME，实际方块 create:mechanical_mixer。",
+      "放置者UUID": "38991524-0b2f-4743-9137-e88b07bfa081",
+      "放置后Owner": "38991524-0b2f-4743-9137-e88b07bfa081",
+      "加工后Owner": "38991524-0b2f-4743-9137-e88b07bfa081",
+      "投入": "玩家离开后由测试夹具通过盆输入接口放入安山石与铁粒；该次输入无玩家身份。",
+      "自然加工": "64 RPM、等待30秒后输出 create:andesite_alloy ×1。",
+      "TPS": 20,
+      "异常": "30类ERROR/警告签名，未做差集。"
+    },
+    "未测": "另一玩家真实投入或共有人、自动请求者身份、全体失权暂停、合法共有人维持、缓存、重载与恢复均未测。该场景不证明权限控制已实现。",
+    "可实施候选": "设备持久归属与合法共有人账本，限制成品在实际提交前复核授权；自动输入无身份不能默认授权。须先证实现有挂钩可接入及完整生命周期，不能依赖可能清除的进度Owner；不要求手动最后一步。",
+    "预运行源哈希说明": "本地运行前计算并核对；非远端执行时逐文件校验证明，pack/kubejs摘要为当时路径+逐文件SHA256清单整体摘要。"
+  },
+  "报告哈希": {
+    "tools/reports/scenario/p15b_tier_native-1113-1736.json": "536dfb1c039e2eab1dd393e170e0f3d8d877a57eed423dd5e7754c29557b64b4",
+    "tools/reports/scenario/p15b_tier_native-1113-1739.json": "2ffc268ca8747b23aaaad807f69754f13caed47eab65c05cc0bc44ce1831708c",
+    "tools/reports/scenario/p15b_create_owner-1113-1752.json": "147678c235ac631d168cbe4c50c46e06300d0d5b17ca22e157001f48966e0e2e"
+  },
+  "最终脚本哈希": {
+    "tools/scenarios/p15b_tier_native.js": "ffd80e575c5a1d4015f28ca7609584dfb3c023bb22113ae18568cea6a511cd5c",
+    "tools/scenarios/p15b_create_owner.js": "799aae2be01f958e7f9d90faa903688527b6e85d1d341e1214dff0946ed53277"
+  }
+}

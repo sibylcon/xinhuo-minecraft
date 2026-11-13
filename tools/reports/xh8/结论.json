@@ -1,0 +1,96 @@
+{
+  "卡": "XH8",
+  "时间": "11-13 18:16",
+  "执行及终核": "gpt-6.1-sol/high",
+  "独立复核": "gpt-6.1-terra/high",
+  "用量/缓存/返工/复核成本": "未知",
+  "状态": "本地功能及事务技术验收完成，收支候选/自然路线和正式猎场接线待对应卡",
+  "证据等级": [
+    "静",
+    "对"
+  ],
+  "变更": [
+    "晋升前稳定保留生活/建设两自给日单，其余名额轮值，保留价格、限额及Lv10以上原机制",
+    "旅行先报价再确认，主背包实体币及原账本事务结算，按等级折扣，最低六折",
+    "paid/travelling/delivered/refunded与付款标记同KubeJS玩家存档，派发前核读，重连续行不重扣",
+    "未派发行程可原价退款，已派发行程保留续行凭证，异常目的地或权限需维护恢复",
+    "默认公共驿站20铜，猎场I/II50/75铜暂未启用，沿原免费安全回程"
+  ],
+  "真实测试": [
+    {
+      "报告": "tools/reports/scenario/xh8-1113-1806.json",
+      "SHA256": "88e5eef001b1c81d8618f9515492290a6e3dc8346b5beabfa485e6faf9de5d81",
+      "独立通过项": 21,
+      "失败": 0,
+      "TPS": 20.0,
+      "启动秒": 25
+    },
+    {
+      "报告": "tools/reports/scenario/xh8_review-1113-1806.json",
+      "SHA256": "3ae1fb8506989f4bb8958b50c8a7363e81511e1d22a79208ebec78f1827ce61d",
+      "独立通过项": 17,
+      "失败": 0,
+      "TPS": 20.0,
+      "启动秒": 91
+    },
+    {
+      "报告": "tools/reports/scenario/xh8_persist-1113-1809.json",
+      "SHA256": "88b290262351ccf16e9d8941fa8caf4796cda6470c26f7593ac8a0dd72baae87",
+      "独立通过项": 2,
+      "失败": 0,
+      "TPS": 20.0,
+      "启动秒": 27
+    },
+    {
+      "报告": "tools/reports/scenario/xh8_persist-1113-1811.json",
+      "SHA256": "1db0d99e650a38eb0b8fd271008e612074e09f4a8c7b53a352bb9da35b23e125",
+      "独立通过项": 4,
+      "失败": 0,
+      "TPS": 20.0,
+      "启动秒": 26
+    }
+  ],
+  "静检": {
+    "命令": "python3 tools/scripts/datacheck.py",
+    "退出码": 0,
+    "引用": 2157,
+    "数据问题": 0,
+    "通道行": 50128,
+    "通道问题": 0,
+    "未记录问题": 0,
+    "日志": "/tmp/xinhuo-xh8-final-datacheck.log",
+    "说明": "已知叠加/阶段/经济偏差按现有known保留，未称全量零偏差"
+  },
+  "轮值反证": "tools/reports/xh8/轮值反证.json，9882组合/0失败",
+  "收支候选": "tools/reports/xh8/首段收支.md，农耕190/工程186铜静态覆盖170铜组合，时长未知",
+  "独立材料": "tools/reports/xh8/独立复核.json",
+  "关键存档": "实际build.377的WithPersistentData有RemapForJS注解，JS getter与property同映射KubeJSPersistentData，EntityMixin.saveKJS及原生读盘均证实",
+  "过程问题": [
+    "首跑Java列表索引及WorldBorder重载已修复",
+    "严格存盘误读NeoForgeData，经实际RemapForJS注解与存盘改KubeJSPersistentData",
+    "补丁写入失败后误起旧快照xh8-1113-1757，SIGINT被nohup继承忽略，最终正常停服还原，原失败保留",
+    "旅行getYRot在JS不可用，改复用现有FTB TeleportPos.write朝向"
+  ],
+  "失败报告": [
+    "tools/reports/scenario/xh8-1113-1748.json",
+    "tools/reports/scenario/xh8-1113-1754.json",
+    "tools/reports/scenario/xh8-1113-1757.json",
+    "tools/reports/scenario/xh8-1113-1759.json",
+    "tools/reports/scenario/xh8-1113-1803.json",
+    "tools/reports/scenario/xh8_review-1113-1800.json"
+  ],
+  "日志": {
+    "同机基线": "tools/reports/scenario/xh8-1113-1759.json",
+    "当前报告": "tools/reports/scenario/xh8-1113-1806.json",
+    "新增签名": {},
+    "说明": "仅同批同机签名差集，不是发布基线、逐行审计或长期稳定性验收"
+  },
+  "未测": [
+    "自然收入15/30/60分钟及首次完整晋升总耗时",
+    "正式猎场I/II接线、真实二阶旅程",
+    "已派发行程遇路线/权限变化后的自动恢复，当前需维护恢复",
+    "钱包/银行实物提取流程、图形客户端、真人及长期负载",
+    "真实异常断电，当前故障注入与跨Java正常起停不代替断电"
+  ],
+  "下一步": "XH11按已证入口实施首段使用封口，XH13接收藏生产，XH6核神化方案与猎场，随后XH7/XH9/XH12"
+}

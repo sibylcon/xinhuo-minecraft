@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-13T16:27:37+08:00",
+  "generated_at": "2026-11-13T19:18:48+08:00",
   "root": "/Users/tirn/Documents/minecraft",
   "summary": {
     "parents": 71,
@@ -12,9 +12,9 @@
       "已验收": 208,
       "阻塞": 29,
       "待核验": 25,
-      "未开发": 42,
-      "自检通过": 32,
-      "待验收": 6,
+      "未开发": 40,
+      "自检通过": 33,
+      "待验收": 7,
       "失败退回": 10,
       "开发中": 4
     },
@@ -22,232 +22,56 @@
       "待验证": 104
     },
     "requirements_states": {
-      "开发中": 12,
-      "未开发": 59
+      "开发中": 20,
+      "未开发": 51
     },
     "stale_task_evidence": 3
   },
   "git": {
-    "head": "06ff0f57bb1d8bbd2e862558ec3a337959dcc049",
+    "head": "f82e212a6689b776cca989dad65f65e2fa4a004a",
     "branch": "main",
-    "commits": "348",
+    "commits": "349",
     "changes": [
       "M  STATUS.md",
-      "M  docs/任务/K30-发布1.0.22.md",
       "M  docs/任务/P15b-薪火拦截与生产实测.md",
-      "M  docs/任务/P16-项目盘点与管理网页.md",
       "M  docs/任务/README.md",
-      "M  docs/任务/XH11-首段阶位使用封口.md",
-      "M  docs/任务/XH12-首段闭环独立验收.md",
+      "M  docs/任务/XH10-永久家园与世界分工.md",
       "M  docs/任务/XH4-综合经验与首段成长.md",
       "M  docs/任务/XH5-前期技能与双魔法成长.md",
-      "M  docs/任务/XH6-猎场首两区.md",
-      "M  docs/任务/XH7-首次晋升四件套.md",
       "M  docs/任务/XH8-首段收入与服务费用.md",
-      "M  docs/任务/历史任务板.md",
-      "A  docs/审阅/11-13-XH4-XH5顾问复审.md",
-      "M  docs/改造/22-需求矩阵.csv",
+      "M  docs/任务/XH9-文明手册首段.md",
+      "M  docs/审阅/11-13-XH4-XH5顾问复审.md",
       "M  docs/踩坑.md",
+      "M  docs/运维手册.md",
       "MM docs/项目管理/data.json",
       "MM docs/项目管理/index.html",
       "M  docs/验收矩阵.md",
       "M  pack/kubejs/config/liandong_economy.json",
-      "M  pack/kubejs/config/liandong_journey.json",
-      "M  pack/kubejs/config/liandong_level.json",
-      "M  pack/kubejs/config/liandong_menu.json",
-      "M  pack/kubejs/config/liandong_skills.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/backpack.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/barrel.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/bee_cage.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/bread.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/centrifuge.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/door.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/ars_nouveau/archwood_forest.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/minecraft/badlands.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/minecraft/bamboo_jungle.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/minecraft/basalt_deltas.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/minecraft/beach.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/minecraft/birch_forest.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/minecraft/cherry_grove.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/minecraft/crimson_forest.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/minecraft/dark_forest.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/minecraft/desert.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/minecraft/dripstone_caves.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/minecraft/flower_forest.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/minecraft/forest.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/minecraft/frozen_peaks.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/minecraft/ice_spikes.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/minecraft/jungle.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/minecraft/lush_caves.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/minecraft/mangrove_swamp.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/minecraft/meadow.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/minecraft/mushroom_fields.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/minecraft/nether_wastes.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/minecraft/old_growth_birch_forest.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/minecraft/old_growth_pine_taiga.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/minecraft/plains.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/minecraft/river.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/minecraft/savanna.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/minecraft/snowy_plains.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/minecraft/soul_sand_valley.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/minecraft/sunflower_plains.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/minecraft/swamp.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/minecraft/taiga.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/minecraft/warped_forest.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/terralith/amethyst_canyon.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/terralith/amethyst_rainforest.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/terralith/ancient_sands.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/terralith/blooming_valley.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/terralith/desert_oasis.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/terralith/lavender_forest.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/terralith/moonlight_grove.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/terralith/orchid_swamp.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/terralith/sakura_valley.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/terralith/volcanic_crater.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/terralith/yellowstone.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/terralith/yosemite_cliffs.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/twilightforest/clearing.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/twilightforest/firefly_forest.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/twilightforest/forest.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/twilightforest/lake.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/twilightforest/mushroom_forest.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/twilightforest/oak_savannah.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/twilightforest/stream.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/undergarden/ancient_sea.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/undergarden/blood_mushroom_bog.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/undergarden/dense_forest.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/undergarden/forgotten_field.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/undergarden/frostfields.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/undergarden/gronglegrowth.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/undergarden/indigo_mushroom_bog.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/undergarden/puff_mushroom_forest.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/undergarden/smogstem_forest.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/biome/undergarden/wigglewood_forest.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/archwood.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/bastion.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/cabin.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/desert_temple.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/fortress.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/frostmaw.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/grove.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/hedge.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/hut.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/jungle_temple.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/labyrinth.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/large_hill.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/lich_tower.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/mage_tower.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/manor.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/medium_hill.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/mineshaft.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/mining_outpost.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/monastery.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/monument.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/naga_courtyard.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/ocean_ruin.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/outpost.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/portal.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/pyromancer.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/quest_grove.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/refinery.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/ruins.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/shipwreck.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/small_dungeon.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/sunken_tower.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/trial.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/twilight_hill.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/ug_camp.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/ug_catacombs.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/ug_mine.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/ug_vestige.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/village.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore/structure/wrought.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_0_born_in_chaos_v1.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_0_born_in_chaos_v1_part_2.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_0_minecraft.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_0_nova_structures.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_0_nova_structures_part_2.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_0_supplementaries.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_0_terralith.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_0_terralith_part_2.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_1_ae2.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_1_betterdungeons.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_1_betterwitchhuts.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_1_born_in_chaos_v1.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_1_born_in_chaos_v1_part_2.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_1_butchery.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_1_dungeons_arise.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_1_friendsandfoes.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_1_minecraft.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_1_nova_structures.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_1_nova_structures_part_2.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_1_supplementaries.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_2_apotheosis.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_2_apotheosis_part_2.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_2_ars_additions.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_2_betterstrongholds.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_2_irons_spellbooks.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_2_irons_spellbooks_part_2.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_2_nova_structures.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_2_nova_structures_part_2.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_3_born_in_chaos_v1.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_3_dungeons_arise.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_3_dungeons_arise_part_2.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_3_nova_structures.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_4_cataclysm.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_4_cataclysm_part_2.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/explore_tier_4_minecraft.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/furnace.json",
-      "M  pack/kubejs/data/liandong/advancement/journey/waterskin.json",
-      "M  pack/kubejs/data/liandong/puffish_skills/categories/arcane/category.json",
-      "M  pack/kubejs/data/liandong/puffish_skills/categories/arcane/experience.json",
-      "M  pack/kubejs/data/liandong/puffish_skills/categories/combat/category.json",
-      "M  pack/kubejs/data/liandong/puffish_skills/categories/combat/experience.json",
-      "M  pack/kubejs/data/liandong/puffish_skills/categories/engineering/category.json",
-      "M  pack/kubejs/data/liandong/puffish_skills/categories/engineering/experience.json",
-      "M  pack/kubejs/data/liandong/puffish_skills/categories/farming/category.json",
-      "M  pack/kubejs/data/liandong/puffish_skills/categories/farming/experience.json",
-      "M  pack/kubejs/data/liandong/puffish_skills/categories/fishing/category.json",
-      "M  pack/kubejs/data/liandong/puffish_skills/categories/fishing/experience.json",
-      "M  pack/kubejs/data/liandong/puffish_skills/categories/husbandry/category.json",
-      "M  pack/kubejs/data/liandong/puffish_skills/categories/husbandry/experience.json",
-      "M  pack/kubejs/data/liandong/puffish_skills/categories/mining/category.json",
-      "M  pack/kubejs/data/liandong/puffish_skills/categories/mining/experience.json",
-      "A  pack/kubejs/data/liandong/puffish_skills/categories/sorcery/category.json",
-      "A  pack/kubejs/data/liandong/puffish_skills/categories/sorcery/connections.json",
-      "A  pack/kubejs/data/liandong/puffish_skills/categories/sorcery/definitions.json",
-      "A  pack/kubejs/data/liandong/puffish_skills/categories/sorcery/experience.json",
-      "A  pack/kubejs/data/liandong/puffish_skills/categories/sorcery/skills.json",
-      "A  pack/kubejs/data/liandong/puffish_skills/categories/spellcraft/category.json",
-      "A  pack/kubejs/data/liandong/puffish_skills/categories/spellcraft/connections.json",
-      "A  pack/kubejs/data/liandong/puffish_skills/categories/spellcraft/definitions.json",
-      "A  pack/kubejs/data/liandong/puffish_skills/categories/spellcraft/experience.json",
-      "A  pack/kubejs/data/liandong/puffish_skills/categories/spellcraft/skills.json",
-      "M  pack/kubejs/data/liandong/puffish_skills/config.json",
+      "A  pack/kubejs/config/liandong_services.json",
+      "A  pack/kubejs/config/liandong_worlds.json",
       "M  pack/kubejs/server_scripts/20_economy.js",
       "M  pack/kubejs/server_scripts/22_guild_ui.js",
-      "M  pack/kubejs/server_scripts/24_skills.js",
       "M  pack/kubejs/server_scripts/25_skill_feedback.js",
-      "M  pack/kubejs/server_scripts/27_level.js",
-      "M  pack/kubejs/server_scripts/28_arcane.js",
+      "A  pack/kubejs/server_scripts/xh_services.js",
+      "A  pack/kubejs/server_scripts/xh_world_rules.js",
       "M  tools/reports/p15/结论b.md",
-      "M  tools/reports/xh4/结论.json",
-      "M  tools/scenarios/g4.js",
-      "M  tools/scenarios/g7a.js",
-      "A  tools/scenarios/p15b_ars_packet.js",
-      "A  tools/scenarios/p15b_spell_survival.js",
-      "A  tools/scenarios/p15b_spell_survival_failed.js",
-      "A  tools/scenarios/p15b_spell_tick.js",
-      "M  tools/scenarios/xh4.js",
-      "A  tools/scenarios/xh4_balance.js",
-      "A  tools/scenarios/xh4_balance_review.js",
-      "A  tools/scenarios/xh5.js",
-      "A  tools/scenarios/xh5_persist.js",
-      "A  tools/scenarios/xh5_review.js",
-      "M  tools/scripts/datacheck.py",
-      "A  tools/scripts/xh4_budget.py"
+      "M  tools/reports/xh4/节奏结论.json",
+      "M  tools/reports/xh4/节奏路线.json",
+      "A  tools/scenarios/p15b_create_owner.js",
+      "A  tools/scenarios/p15b_tier_native.js",
+      "A  tools/scenarios/xh10.js",
+      "A  tools/scenarios/xh10_review.js",
+      "A  tools/scenarios/xh5_refresh_review.js",
+      "A  tools/scenarios/xh8.js",
+      "A  tools/scenarios/xh8_persist.js",
+      "A  tools/scenarios/xh8_review.js",
+      "M  tools/scripts/combat_ledger.json",
+      "M  tools/scripts/economy_ledger.json",
+      "M  tools/scripts/item_ledger.json",
+      "M  tools/scripts/mobility_ledger.json"
     ],
     "recent": [
+      "f82e212 2026-11-13T16:27:41+08:00 XH4/XH5/P15b：保存成长候选、双魔法及顾问复审材料",
       "06ff0f5 2026-11-13T13:52:23+08:00 XH4/P15b/P16/R1：落地首批成长并保存分项复核证据",
       "10c0035 2026-11-13T12:41:34+08:00 P18/P16：保存推送认证修复记录并同步项目管理快照",
       "c0ff854 2026-11-13T12:26:55+08:00 P16/P17/Y7/L2：保存文档整理、历史归档与管理工具校验修复",
@@ -258,8 +82,7 @@
       "ff0ef47 2026-11-12T00:37:36+08:00 规划 21 锻造体系＋开 G13/G14a/G14b/G14c（用户 11-12 定：最大限度联动、每件都用上、有难度、不出漏洞）",
       "126e525 2026-11-12T00:26:10+08:00 K30 五卡复核收口：F40/F42/Y21/O10/F43 ✅（Codex 独立★复核，Claude 最终把关）",
       "39cbe81 2026-11-11T23:58:10+08:00 K30 合并复核：19 张 ☑→✅；F43 与 Y19 出生保护冲突返修",
-      "a0fe12a 2026-11-11T23:27:38+08:00 F43 ✅、F45 ✅ 最终把关；O10 ☑ 回归过；F40/F44 ☑ 入库；开 K30 发布 1.0.22",
-      "f25a3c5 2026-11-11T19:22:36+08:00 F39 ✅、V5 ✅、V6/V7 ✅自检收口；V6/V7 疑似裁定，开 F45 命令堵口、F44 图标卡"
+      "a0fe12a 2026-11-11T23:27:38+08:00 F43 ✅、F45 ✅ 最终把关；O10 ☑ 回归过；F40/F44 ☑ 入库；开 K30 发布 1.0.22"
     ]
   },
   "versions": {
@@ -292,8 +115,8 @@
       "children": 7,
       "full_verified": 0,
       "states": {
-        "开发中": 10,
-        "未开发": 14
+        "开发中": 13,
+        "未开发": 11
       },
       "requirement_ids": [
         "GRO-001",
@@ -330,8 +153,8 @@
       "children": 6,
       "full_verified": 0,
       "states": {
-        "开发中": 3,
-        "未开发": 28
+        "开发中": 7,
+        "未开发": 24
       },
       "requirement_ids": [
         "TIER-005",
@@ -375,7 +198,8 @@
       "children": 6,
       "full_verified": 0,
       "states": {
-        "未开发": 16
+        "未开发": 14,
+        "开发中": 2
       },
       "requirement_ids": [
         "WORLD-010",
@@ -562,6 +386,7 @@
         "tools/scenarios/xh4_review.js",
         "tools/scenarios/xh5.js",
         "tools/scenarios/xh5_persist.js",
+        "tools/scenarios/xh5_refresh_review.js",
         "tools/scenarios/xh5_review.js",
         "tools/scripts/datacheck.py",
         "tools/scripts/progression_anchors.json",
@@ -575,10 +400,12 @@
         "tools/reports/xh4/结论.json",
         "tools/reports/xh4/节奏预算.md",
         "tools/reports/xh4/静检.json",
+        "tools/reports/xh5/技能刷新复核.json",
         "tools/reports/xh5/接续认领.json",
         "tools/reports/xh5/断点.json",
         "tools/reports/xh5/独立复核.json",
-        "tools/reports/xh5/结论.json"
+        "tools/reports/xh5/结论.json",
+        "tools/reports/xh5/顾问补修认领.json"
       ],
       "version": "本地新设计；未认定已上线",
       "children": []
@@ -683,6 +510,7 @@
         "tools/scenarios/h2.js",
         "tools/scenarios/xh5.js",
         "tools/scenarios/xh5_persist.js",
+        "tools/scenarios/xh5_refresh_review.js",
         "tools/scenarios/xh5_review.js",
         "tools/scenarios/xh9.js",
         "tools/scenarios/y11b.js",
@@ -692,10 +520,12 @@
         "tools/scripts/xh4_budget.py"
       ],
       "reports": [
+        "tools/reports/xh5/技能刷新复核.json",
         "tools/reports/xh5/接续认领.json",
         "tools/reports/xh5/断点.json",
         "tools/reports/xh5/独立复核.json",
-        "tools/reports/xh5/结论.json"
+        "tools/reports/xh5/结论.json",
+        "tools/reports/xh5/顾问补修认领.json"
       ],
       "version": "本地新设计；未认定已上线",
       "children": []
@@ -740,16 +570,19 @@
         "tools/scenarios/g4.js",
         "tools/scenarios/xh5.js",
         "tools/scenarios/xh5_persist.js",
+        "tools/scenarios/xh5_refresh_review.js",
         "tools/scenarios/xh5_review.js",
         "tools/scripts/datacheck.py",
         "tools/scripts/remote.sh",
         "tools/scripts/xh4_budget.py"
       ],
       "reports": [
+        "tools/reports/xh5/技能刷新复核.json",
         "tools/reports/xh5/接续认领.json",
         "tools/reports/xh5/断点.json",
         "tools/reports/xh5/独立复核.json",
-        "tools/reports/xh5/结论.json"
+        "tools/reports/xh5/结论.json",
+        "tools/reports/xh5/顾问补修认领.json"
       ],
       "version": "本地新设计；未认定已上线",
       "children": [
@@ -1329,7 +1162,7 @@
       "title": "生存世界永久保留家园和机器",
       "acceptance": "更新和重启不丢存档建筑容器和玩家资产",
       "source_status": "待验证",
-      "status": "未开发",
+      "status": "开发中",
       "full_verified": false,
       "milestone": "M1",
       "assignment": "M1 XH10/XH12；M5 恢复长测",
@@ -1345,6 +1178,7 @@
         "line": 22
       },
       "partial_evidence": [
+        "XH10",
         "XH12"
       ],
       "implementation": [
@@ -1353,11 +1187,15 @@
         "pack/kubejs/server_scripts/44_spawn_safety.js",
         "pack/kubejs/server_scripts/xh_world_rules.js",
         "tools/scenarios/xh10.js",
+        "tools/scenarios/xh10_review.js",
         "tools/scenarios/xh12.js",
         "tools/scripts/datacheck.py",
         "tools/scripts/remote.sh"
       ],
       "reports": [
+        "tools/reports/xh10/复核结论.json",
+        "tools/reports/xh10/结论.json",
+        "tools/reports/xh10/认领.json",
         "tools/reports/xh12/首段验收.md"
       ],
       "version": "本地新设计；未认定已上线",
@@ -1371,7 +1209,7 @@
       "title": "生存世界只允许约定原版自然怪且无血月",
       "acceptance": "实测没有禁止的模组怪或血月",
       "source_status": "待验证",
-      "status": "未开发",
+      "status": "开发中",
       "full_verified": false,
       "milestone": "M1",
       "assignment": "M1 XH10",
@@ -1385,17 +1223,24 @@
         "path": "docs/改造/22-需求矩阵.csv",
         "line": 23
       },
-      "partial_evidence": [],
+      "partial_evidence": [
+        "XH10"
+      ],
       "implementation": [
         "pack/kubejs/config/liandong_spawn_safety.json",
         "pack/kubejs/config/liandong_worlds.json",
         "pack/kubejs/server_scripts/44_spawn_safety.js",
         "pack/kubejs/server_scripts/xh_world_rules.js",
         "tools/scenarios/xh10.js",
+        "tools/scenarios/xh10_review.js",
         "tools/scripts/datacheck.py",
         "tools/scripts/remote.sh"
       ],
-      "reports": [],
+      "reports": [
+        "tools/reports/xh10/复核结论.json",
+        "tools/reports/xh10/结论.json",
+        "tools/reports/xh10/认领.json"
+      ],
       "version": "本地新设计；未认定已上线",
       "children": []
     },
@@ -2050,6 +1895,7 @@
         "tools/scenarios/xh13.js",
         "tools/scenarios/xh5.js",
         "tools/scenarios/xh5_persist.js",
+        "tools/scenarios/xh5_refresh_review.js",
         "tools/scenarios/xh5_review.js",
         "tools/scripts/datacheck.py",
         "tools/scripts/progression_anchors.json",
@@ -2057,10 +1903,12 @@
         "tools/scripts/xh4_budget.py"
       ],
       "reports": [
+        "tools/reports/xh5/技能刷新复核.json",
         "tools/reports/xh5/接续认领.json",
         "tools/reports/xh5/断点.json",
         "tools/reports/xh5/独立复核.json",
-        "tools/reports/xh5/结论.json"
+        "tools/reports/xh5/结论.json",
+        "tools/reports/xh5/顾问补修认领.json"
       ],
       "version": "本地新设计；未认定已上线",
       "children": []
@@ -2389,7 +2237,7 @@
       "title": "全世界统一Coins并可审计收支",
       "acceptance": "跨维度余额一致；每笔收入支出可追溯",
       "source_status": "待验证",
-      "status": "未开发",
+      "status": "开发中",
       "full_verified": false,
       "milestone": "M1",
       "assignment": "M1 XH8统一Lightman实体币与事务账本；后续服务复用",
@@ -2413,10 +2261,17 @@
         "pack/kubejs/server_scripts/22_guild_ui.js",
         "pack/kubejs/server_scripts/xh_services.js",
         "tools/scenarios/xh8.js",
+        "tools/scenarios/xh8_persist.js",
+        "tools/scenarios/xh8_review.js",
         "tools/scripts/datacheck.py",
+        "tools/scripts/item_ledger.json",
         "tools/scripts/remote.sh"
       ],
       "reports": [
+        "tools/reports/xh8/交接.json",
+        "tools/reports/xh8/独立复核.json",
+        "tools/reports/xh8/结论.json",
+        "tools/reports/xh8/认领.json",
         "tools/reports/xh8/首段收支.md"
       ],
       "version": "本地新设计；未认定已上线",
@@ -2430,7 +2285,7 @@
       "title": "传送飞行便捷复活门维护消耗金币",
       "acceptance": "服务价格正确且不导致没钱无法继续游戏",
       "source_status": "待验证",
-      "status": "未开发",
+      "status": "开发中",
       "full_verified": false,
       "milestone": "M2",
       "assignment": "M1 XH8 首段；M2 全服务与维护",
@@ -2454,10 +2309,17 @@
         "pack/kubejs/server_scripts/22_guild_ui.js",
         "pack/kubejs/server_scripts/xh_services.js",
         "tools/scenarios/xh8.js",
+        "tools/scenarios/xh8_persist.js",
+        "tools/scenarios/xh8_review.js",
         "tools/scripts/datacheck.py",
+        "tools/scripts/item_ledger.json",
         "tools/scripts/remote.sh"
       ],
       "reports": [
+        "tools/reports/xh8/交接.json",
+        "tools/reports/xh8/独立复核.json",
+        "tools/reports/xh8/结论.json",
+        "tools/reports/xh8/认领.json",
         "tools/reports/xh8/首段收支.md"
       ],
       "version": "本地新设计；未认定已上线",
@@ -2471,7 +2333,7 @@
       "title": "综合等级为常规费用提供折扣",
       "acceptance": "给定等级算出正确费用且有最低收费边界",
       "source_status": "待验证",
-      "status": "未开发",
+      "status": "开发中",
       "full_verified": false,
       "milestone": "M2",
       "assignment": "M1 XH8；M2 全服务报价",
@@ -2495,10 +2357,17 @@
         "pack/kubejs/server_scripts/22_guild_ui.js",
         "pack/kubejs/server_scripts/xh_services.js",
         "tools/scenarios/xh8.js",
+        "tools/scenarios/xh8_persist.js",
+        "tools/scenarios/xh8_review.js",
         "tools/scripts/datacheck.py",
+        "tools/scripts/item_ledger.json",
         "tools/scripts/remote.sh"
       ],
       "reports": [
+        "tools/reports/xh8/交接.json",
+        "tools/reports/xh8/独立复核.json",
+        "tools/reports/xh8/结论.json",
+        "tools/reports/xh8/认领.json",
         "tools/reports/xh8/首段收支.md"
       ],
       "version": "本地新设计；未认定已上线",
@@ -2512,7 +2381,7 @@
       "title": "采矿科技魔法生活战斗均有可持续收入",
       "acceptance": "单人不战斗专精可合法赚到服务与维护费",
       "source_status": "待验证",
-      "status": "未开发",
+      "status": "开发中",
       "full_verified": false,
       "milestone": "M2",
       "assignment": "M1 XH8；M2 各专精收入",
@@ -2536,10 +2405,17 @@
         "pack/kubejs/server_scripts/22_guild_ui.js",
         "pack/kubejs/server_scripts/xh_services.js",
         "tools/scenarios/xh8.js",
+        "tools/scenarios/xh8_persist.js",
+        "tools/scenarios/xh8_review.js",
         "tools/scripts/datacheck.py",
+        "tools/scripts/item_ledger.json",
         "tools/scripts/remote.sh"
       ],
       "reports": [
+        "tools/reports/xh8/交接.json",
+        "tools/reports/xh8/独立复核.json",
+        "tools/reports/xh8/结论.json",
+        "tools/reports/xh8/认领.json",
         "tools/reports/xh8/首段收支.md"
       ],
       "version": "本地新设计；未认定已上线",
@@ -2553,7 +2429,7 @@
       "title": "经济不依赖活跃大市场且有有限NPC兜底",
       "acceptance": "玩家不足或无人出售时主线不会断供",
       "source_status": "待验证",
-      "status": "未开发",
+      "status": "开发中",
       "full_verified": false,
       "milestone": "M2",
       "assignment": "M1 XH8；M2 NPC保底与经济校准",
@@ -2577,10 +2453,17 @@
         "pack/kubejs/server_scripts/22_guild_ui.js",
         "pack/kubejs/server_scripts/xh_services.js",
         "tools/scenarios/xh8.js",
+        "tools/scenarios/xh8_persist.js",
+        "tools/scenarios/xh8_review.js",
         "tools/scripts/datacheck.py",
+        "tools/scripts/item_ledger.json",
         "tools/scripts/remote.sh"
       ],
       "reports": [
+        "tools/reports/xh8/交接.json",
+        "tools/reports/xh8/独立复核.json",
+        "tools/reports/xh8/结论.json",
+        "tools/reports/xh8/认领.json",
         "tools/reports/xh8/首段收支.md"
       ],
       "version": "本地新设计；未认定已上线",
@@ -2594,7 +2477,7 @@
       "title": "交易购买与奖励不丢币不复制",
       "acceptance": "余额不足并发点击断线重启测试通过",
       "source_status": "待验证",
-      "status": "未开发",
+      "status": "开发中",
       "full_verified": false,
       "milestone": "M3",
       "assignment": "M1 XH7/XH8；M3 全交易异常",
@@ -2624,10 +2507,17 @@
         "tools/scenarios/g7a.js",
         "tools/scenarios/xh7.js",
         "tools/scenarios/xh8.js",
+        "tools/scenarios/xh8_persist.js",
+        "tools/scenarios/xh8_review.js",
         "tools/scripts/datacheck.py",
+        "tools/scripts/item_ledger.json",
         "tools/scripts/remote.sh"
       ],
       "reports": [
+        "tools/reports/xh8/交接.json",
+        "tools/reports/xh8/独立复核.json",
+        "tools/reports/xh8/结论.json",
+        "tools/reports/xh8/认领.json",
         "tools/reports/xh8/首段收支.md"
       ],
       "version": "本地新设计；未认定已上线",
@@ -3044,16 +2934,19 @@
         "tools/scenarios/g4.js",
         "tools/scenarios/xh5.js",
         "tools/scenarios/xh5_persist.js",
+        "tools/scenarios/xh5_refresh_review.js",
         "tools/scenarios/xh5_review.js",
         "tools/scripts/datacheck.py",
         "tools/scripts/remote.sh",
         "tools/scripts/xh4_budget.py"
       ],
       "reports": [
+        "tools/reports/xh5/技能刷新复核.json",
         "tools/reports/xh5/接续认领.json",
         "tools/reports/xh5/断点.json",
         "tools/reports/xh5/独立复核.json",
-        "tools/reports/xh5/结论.json"
+        "tools/reports/xh5/结论.json",
+        "tools/reports/xh5/顾问补修认领.json"
       ],
       "version": "本地新设计；未认定已上线",
       "children": []
@@ -3595,7 +3488,7 @@
       "title": "血月与来源隔离",
       "acceptance": "血月只在猎场且随区阶，材料迁移有新来源实证，旧来源关闭不造成断供",
       "source_status": "待验证",
-      "status": "未开发",
+      "status": "开发中",
       "full_verified": false,
       "milestone": "M3",
       "assignment": "XH6/XH10；M2/M3全区来源",
@@ -3610,7 +3503,9 @@
         "path": "docs/改造/22-需求矩阵.csv",
         "line": 88
       },
-      "partial_evidence": [],
+      "partial_evidence": [
+        "XH10"
+      ],
       "implementation": [
         "pack/kubejs/config/liandong_hunting.json",
         "pack/kubejs/config/liandong_menu.json",
@@ -3621,11 +3516,16 @@
         "pack/kubejs/server_scripts/xh_hunting.js",
         "pack/kubejs/server_scripts/xh_world_rules.js",
         "tools/scenarios/xh10.js",
+        "tools/scenarios/xh10_review.js",
         "tools/scenarios/xh6.js",
         "tools/scripts/datacheck.py",
         "tools/scripts/remote.sh"
       ],
-      "reports": [],
+      "reports": [
+        "tools/reports/xh10/复核结论.json",
+        "tools/reports/xh10/结论.json",
+        "tools/reports/xh10/认领.json"
+      ],
       "version": "本地新设计；未认定已上线",
       "children": []
     },
@@ -4532,7 +4432,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -5556,7 +5456,7 @@
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "5924dcd7577d589608dc45c7b38f743f96293a37a9d68aba28e736b81063eb63",
+          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
           "line": null
         },
         {
@@ -5756,7 +5656,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -6421,7 +6321,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -7388,7 +7288,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "2dd6c42245d9dc476f7c5c7352726de6ab9888bb945dde5eb46a8a97ac018567",
+          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -7429,7 +7329,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -7824,7 +7724,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "2dd6c42245d9dc476f7c5c7352726de6ab9888bb945dde5eb46a8a97ac018567",
+          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -7965,7 +7865,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "2dd6c42245d9dc476f7c5c7352726de6ab9888bb945dde5eb46a8a97ac018567",
+          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -8073,7 +7973,7 @@
         {
           "path": "pack/kubejs/config/liandong_economy.json",
           "exists": true,
-          "sha256": "69edd292ec1e04a7de4bcb284162c107dcb8b7795da7a36177a76a7d28069fe6",
+          "sha256": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
           "line": null
         },
         {
@@ -8336,7 +8236,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -8732,7 +8632,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "2dd6c42245d9dc476f7c5c7352726de6ab9888bb945dde5eb46a8a97ac018567",
+          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -8874,7 +8774,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "2dd6c42245d9dc476f7c5c7352726de6ab9888bb945dde5eb46a8a97ac018567",
+          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -8915,7 +8815,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -9324,7 +9224,7 @@
         {
           "path": "tools/scripts/combat_ledger.json",
           "exists": true,
-          "sha256": "7f1f3104468a2e1ab84b25dea7c182c1a83851144ce6158a79627d876543ce6e",
+          "sha256": "50aff6e9b34f244885e36ccf4ac4d563e611fb50a6da5f353f01d20aff3eeddc",
           "line": null
         },
         {
@@ -9600,7 +9500,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "2dd6c42245d9dc476f7c5c7352726de6ab9888bb945dde5eb46a8a97ac018567",
+          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -10073,7 +9973,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -10168,7 +10068,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -10680,7 +10580,7 @@
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "5924dcd7577d589608dc45c7b38f743f96293a37a9d68aba28e736b81063eb63",
+          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
           "line": null
         },
         {
@@ -10752,7 +10652,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -11367,7 +11267,7 @@
         {
           "path": "pack/kubejs/config/liandong_economy.json",
           "exists": true,
-          "sha256": "69edd292ec1e04a7de4bcb284162c107dcb8b7795da7a36177a76a7d28069fe6",
+          "sha256": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
           "line": null
         },
         {
@@ -12073,7 +11973,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -14210,7 +14110,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -14529,7 +14429,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -14579,7 +14479,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "2dd6c42245d9dc476f7c5c7352726de6ab9888bb945dde5eb46a8a97ac018567",
+          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -14848,7 +14748,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "2dd6c42245d9dc476f7c5c7352726de6ab9888bb945dde5eb46a8a97ac018567",
+          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -14950,7 +14850,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "2dd6c42245d9dc476f7c5c7352726de6ab9888bb945dde5eb46a8a97ac018567",
+          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -15017,7 +14917,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "2dd6c42245d9dc476f7c5c7352726de6ab9888bb945dde5eb46a8a97ac018567",
+          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -15122,7 +15022,7 @@
         {
           "path": "pack/kubejs/config/liandong_economy.json",
           "exists": true,
-          "sha256": "69edd292ec1e04a7de4bcb284162c107dcb8b7795da7a36177a76a7d28069fe6",
+          "sha256": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
           "line": null
         },
         {
@@ -15167,7 +15067,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "2dd6c42245d9dc476f7c5c7352726de6ab9888bb945dde5eb46a8a97ac018567",
+          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -15208,13 +15108,13 @@
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "5924dcd7577d589608dc45c7b38f743f96293a37a9d68aba28e736b81063eb63",
+          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
           "line": null
         },
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -15860,7 +15760,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "2dd6c42245d9dc476f7c5c7352726de6ab9888bb945dde5eb46a8a97ac018567",
+          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -16620,7 +16520,7 @@
         {
           "path": "pack/kubejs/server_scripts/25_skill_feedback.js",
           "exists": true,
-          "sha256": "bd92cb7c398b5db3f857fa82954af5023c89403eb09898f4c8f39dbb183b75b2",
+          "sha256": "c8fa62591123334a97aff44a8ebf5e7388763e92baed64634b2b277ab303f7bc",
           "line": null
         },
         {
@@ -16811,7 +16711,7 @@
         {
           "path": "pack/kubejs/config/liandong_economy.json",
           "exists": true,
-          "sha256": "69edd292ec1e04a7de4bcb284162c107dcb8b7795da7a36177a76a7d28069fe6",
+          "sha256": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
           "line": null
         },
         {
@@ -17062,7 +16962,7 @@
         {
           "path": "pack/kubejs/config/liandong_economy.json",
           "exists": true,
-          "sha256": "69edd292ec1e04a7de4bcb284162c107dcb8b7795da7a36177a76a7d28069fe6",
+          "sha256": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
           "line": null
         },
         {
@@ -17369,7 +17269,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "2dd6c42245d9dc476f7c5c7352726de6ab9888bb945dde5eb46a8a97ac018567",
+          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -17588,7 +17488,7 @@
         {
           "path": "pack/kubejs/config/liandong_economy.json",
           "exists": true,
-          "sha256": "69edd292ec1e04a7de4bcb284162c107dcb8b7795da7a36177a76a7d28069fe6",
+          "sha256": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
           "line": null
         },
         {
@@ -17708,7 +17608,7 @@
         {
           "path": "pack/kubejs/config/liandong_economy.json",
           "exists": true,
-          "sha256": "69edd292ec1e04a7de4bcb284162c107dcb8b7795da7a36177a76a7d28069fe6",
+          "sha256": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
           "line": null
         },
         {
@@ -17776,7 +17676,7 @@
         {
           "path": "pack/kubejs/config/liandong_economy.json",
           "exists": true,
-          "sha256": "69edd292ec1e04a7de4bcb284162c107dcb8b7795da7a36177a76a7d28069fe6",
+          "sha256": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
           "line": null
         },
         {
@@ -17863,7 +17763,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "2dd6c42245d9dc476f7c5c7352726de6ab9888bb945dde5eb46a8a97ac018567",
+          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -18064,7 +17964,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -18076,7 +17976,7 @@
         {
           "path": "pack/kubejs/config/liandong_economy.json",
           "exists": true,
-          "sha256": "69edd292ec1e04a7de4bcb284162c107dcb8b7795da7a36177a76a7d28069fe6",
+          "sha256": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
           "line": null
         },
         {
@@ -18360,7 +18260,7 @@
         {
           "path": "pack/kubejs/server_scripts/25_skill_feedback.js",
           "exists": true,
-          "sha256": "bd92cb7c398b5db3f857fa82954af5023c89403eb09898f4c8f39dbb183b75b2",
+          "sha256": "c8fa62591123334a97aff44a8ebf5e7388763e92baed64634b2b277ab303f7bc",
           "line": null
         },
         {
@@ -18372,7 +18272,7 @@
         {
           "path": "pack/kubejs/config/liandong_economy.json",
           "exists": true,
-          "sha256": "69edd292ec1e04a7de4bcb284162c107dcb8b7795da7a36177a76a7d28069fe6",
+          "sha256": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
           "line": null
         },
         {
@@ -18384,7 +18284,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -18402,7 +18302,7 @@
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "5924dcd7577d589608dc45c7b38f743f96293a37a9d68aba28e736b81063eb63",
+          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
           "line": null
         },
         {
@@ -18819,7 +18719,7 @@
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "5924dcd7577d589608dc45c7b38f743f96293a37a9d68aba28e736b81063eb63",
+          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
           "line": null
         },
         {
@@ -20535,7 +20435,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -21705,12 +21605,12 @@
       "id": "P15b",
       "title": "P15b 薪火拦截与生产实测",
       "path": "docs/任务/P15b-薪火拦截与生产实测.md",
-      "sha256": "b03533c8544799d44075f4b075badb47117c1b7a2978f227cc333ccd62043c23",
+      "sha256": "2aab02c352d6274bf3380d787917540579793d64da7e7d3c3af3b06220e351a5",
       "declared_status": "待验收",
       "history_archives": [],
-      "effective_sha256": "b03533c8544799d44075f4b075badb47117c1b7a2978f227cc333ccd62043c23",
-      "declared_text": "🔍 11-13 新分项待Sol独立复核，整卡待补证",
-      "header": "状态：🔍 11-13 新分项待Sol独立复核，整卡待补证 ｜ 档位：独立 ｜ 推荐：主程 ｜ 依赖：P15 ✅静 ｜ 要起测试服：是",
+      "effective_sha256": "2aab02c352d6274bf3380d787917540579793d64da7e7d3c3af3b06220e351a5",
+      "declared_text": "🔍 11-13 Create局部已独立复核，神化夹具止线，整卡待补证",
+      "header": "状态：🔍 11-13 Create局部已独立复核，神化夹具止线，整卡待补证 ｜ 档位：独立 ｜ 推荐：主程 ｜ 依赖：P15 ✅静 ｜ 要起测试服：是",
       "evidence_status": "未测",
       "implementation": [
         {
@@ -21781,7 +21681,7 @@
       "hash_checks": [],
       "stale": false,
       "historical_failures": [],
-      "updated_at": "2026-11-13T14:48:31+08:00",
+      "updated_at": "2026-11-13T18:00:15+08:00",
       "has_execution": true,
       "missing_references": [],
       "queue": null,
@@ -22143,7 +22043,7 @@
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "5924dcd7577d589608dc45c7b38f743f96293a37a9d68aba28e736b81063eb63",
+          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
           "line": null
         },
         {
@@ -22201,7 +22101,7 @@
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "5924dcd7577d589608dc45c7b38f743f96293a37a9d68aba28e736b81063eb63",
+          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
           "line": null
         },
         {
@@ -22432,7 +22332,7 @@
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "5924dcd7577d589608dc45c7b38f743f96293a37a9d68aba28e736b81063eb63",
+          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
           "line": null
         },
         {
@@ -22576,7 +22476,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -22635,13 +22535,13 @@
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "5924dcd7577d589608dc45c7b38f743f96293a37a9d68aba28e736b81063eb63",
+          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
           "line": null
         },
         {
           "path": "pack/kubejs/config/liandong_economy.json",
           "exists": true,
-          "sha256": "69edd292ec1e04a7de4bcb284162c107dcb8b7795da7a36177a76a7d28069fe6",
+          "sha256": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
           "line": null
         }
       ],
@@ -22708,7 +22608,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -23115,7 +23015,7 @@
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "5924dcd7577d589608dc45c7b38f743f96293a37a9d68aba28e736b81063eb63",
+          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
           "line": null
         },
         {
@@ -23368,7 +23268,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -23458,7 +23358,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -23503,7 +23403,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "2dd6c42245d9dc476f7c5c7352726de6ab9888bb945dde5eb46a8a97ac018567",
+          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -23779,7 +23679,7 @@
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "5924dcd7577d589608dc45c7b38f743f96293a37a9d68aba28e736b81063eb63",
+          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
           "line": null
         },
         {
@@ -23791,7 +23691,7 @@
         {
           "path": "pack/kubejs/config/liandong_economy.json",
           "exists": true,
-          "sha256": "69edd292ec1e04a7de4bcb284162c107dcb8b7795da7a36177a76a7d28069fe6",
+          "sha256": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
           "line": null
         },
         {
@@ -24686,7 +24586,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "2dd6c42245d9dc476f7c5c7352726de6ab9888bb945dde5eb46a8a97ac018567",
+          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -25062,7 +24962,7 @@
         {
           "path": "pack/kubejs/config/liandong_economy.json",
           "exists": true,
-          "sha256": "69edd292ec1e04a7de4bcb284162c107dcb8b7795da7a36177a76a7d28069fe6",
+          "sha256": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
           "line": null
         },
         {
@@ -25163,13 +25063,13 @@
         {
           "path": "pack/kubejs/config/liandong_economy.json",
           "exists": true,
-          "sha256": "69edd292ec1e04a7de4bcb284162c107dcb8b7795da7a36177a76a7d28069fe6",
+          "sha256": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
           "line": null
         },
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         }
       ],
@@ -25519,7 +25419,7 @@
         {
           "path": "tools/scripts/combat_ledger.json",
           "exists": true,
-          "sha256": "7f1f3104468a2e1ab84b25dea7c182c1a83851144ce6158a79627d876543ce6e",
+          "sha256": "50aff6e9b34f244885e36ccf4ac4d563e611fb50a6da5f353f01d20aff3eeddc",
           "line": null
         },
         {
@@ -25617,7 +25517,7 @@
         {
           "path": "tools/scripts/item_ledger.json",
           "exists": true,
-          "sha256": "10040675a0c963e28ca833833d509ee3bc052721912915c2818539c7c93dc594",
+          "sha256": "cec0d64ea28f8e4dce8de5d380193037c45e3c726c4433f0da43c9ba417b6374",
           "line": null
         },
         {
@@ -25744,7 +25644,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "2dd6c42245d9dc476f7c5c7352726de6ab9888bb945dde5eb46a8a97ac018567",
+          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -25779,13 +25679,13 @@
         {
           "path": "tools/scripts/mobility_ledger.json",
           "exists": true,
-          "sha256": "22e980a1843e399e8416ed58cc2f8f735248c270c45ab312c084340497329ae2",
+          "sha256": "c2ff79df753843b592cac69ac6de2b88813263c3e19e1ad6833de5c0c9a79cb1",
           "line": null
         },
         {
           "path": "tools/scripts/economy_ledger.json",
           "exists": true,
-          "sha256": "a9ccc43351ac9cff0dfbdad01e8ca1411fcdc25f798bbb6589a7d0c656b0ccae",
+          "sha256": "c9a21b14d4e254febab4b34a13a8b9d24efeda510a38c0cda3f9e8ea677427d0",
           "line": null
         },
         {
@@ -26141,7 +26041,7 @@
         {
           "path": "pack/kubejs/config/liandong_economy.json",
           "exists": true,
-          "sha256": "69edd292ec1e04a7de4bcb284162c107dcb8b7795da7a36177a76a7d28069fe6",
+          "sha256": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
           "line": null
         },
         {
@@ -26396,7 +26296,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         }
       ],
@@ -26474,7 +26374,7 @@
         {
           "path": "pack/kubejs/config/liandong_economy.json",
           "exists": true,
-          "sha256": "69edd292ec1e04a7de4bcb284162c107dcb8b7795da7a36177a76a7d28069fe6",
+          "sha256": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
           "line": null
         },
         {
@@ -26494,7 +26394,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "2dd6c42245d9dc476f7c5c7352726de6ab9888bb945dde5eb46a8a97ac018567",
+          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -26621,7 +26521,7 @@
         {
           "path": "pack/kubejs/config/liandong_economy.json",
           "exists": true,
-          "sha256": "69edd292ec1e04a7de4bcb284162c107dcb8b7795da7a36177a76a7d28069fe6",
+          "sha256": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
           "line": null
         },
         {
@@ -26645,7 +26545,7 @@
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "5924dcd7577d589608dc45c7b38f743f96293a37a9d68aba28e736b81063eb63",
+          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
           "line": null
         }
       ],
@@ -26686,7 +26586,7 @@
         {
           "path": "pack/kubejs/config/liandong_economy.json",
           "exists": true,
-          "sha256": "69edd292ec1e04a7de4bcb284162c107dcb8b7795da7a36177a76a7d28069fe6",
+          "sha256": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
           "line": null
         },
         {
@@ -26704,7 +26604,7 @@
         {
           "path": "tools/scripts/mobility_ledger.json",
           "exists": true,
-          "sha256": "22e980a1843e399e8416ed58cc2f8f735248c270c45ab312c084340497329ae2",
+          "sha256": "c2ff79df753843b592cac69ac6de2b88813263c3e19e1ad6833de5c0c9a79cb1",
           "line": null
         },
         {
@@ -26755,7 +26655,7 @@
         {
           "path": "pack/kubejs/config/liandong_economy.json",
           "exists": true,
-          "sha256": "69edd292ec1e04a7de4bcb284162c107dcb8b7795da7a36177a76a7d28069fe6",
+          "sha256": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
           "line": null
         },
         {
@@ -26816,7 +26716,7 @@
         {
           "path": "pack/kubejs/config/liandong_economy.json",
           "exists": true,
-          "sha256": "69edd292ec1e04a7de4bcb284162c107dcb8b7795da7a36177a76a7d28069fe6",
+          "sha256": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
           "line": null
         },
         {
@@ -26884,7 +26784,7 @@
         {
           "path": "pack/kubejs/config/liandong_economy.json",
           "exists": true,
-          "sha256": "69edd292ec1e04a7de4bcb284162c107dcb8b7795da7a36177a76a7d28069fe6",
+          "sha256": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
           "line": null
         },
         {
@@ -27041,7 +26941,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -27103,7 +27003,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "2dd6c42245d9dc476f7c5c7352726de6ab9888bb945dde5eb46a8a97ac018567",
+          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -27233,7 +27133,7 @@
         {
           "path": "pack/kubejs/config/liandong_economy.json",
           "exists": true,
-          "sha256": "69edd292ec1e04a7de4bcb284162c107dcb8b7795da7a36177a76a7d28069fe6",
+          "sha256": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
           "line": null
         },
         {
@@ -27245,13 +27145,13 @@
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "5924dcd7577d589608dc45c7b38f743f96293a37a9d68aba28e736b81063eb63",
+          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
           "line": null
         },
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -27452,7 +27352,7 @@
         {
           "path": "pack/kubejs/config/liandong_economy.json",
           "exists": true,
-          "sha256": "69edd292ec1e04a7de4bcb284162c107dcb8b7795da7a36177a76a7d28069fe6",
+          "sha256": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
           "line": null
         },
         {
@@ -27619,7 +27519,7 @@
         {
           "path": "pack/kubejs/config/liandong_economy.json",
           "exists": true,
-          "sha256": "69edd292ec1e04a7de4bcb284162c107dcb8b7795da7a36177a76a7d28069fe6",
+          "sha256": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
           "line": null
         },
         {
@@ -27729,7 +27629,7 @@
         {
           "path": "pack/kubejs/config/liandong_economy.json",
           "exists": true,
-          "sha256": "69edd292ec1e04a7de4bcb284162c107dcb8b7795da7a36177a76a7d28069fe6",
+          "sha256": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
           "line": null
         },
         {
@@ -27771,7 +27671,7 @@
         {
           "path": "pack/kubejs/config/liandong_economy.json",
           "exists": true,
-          "sha256": "69edd292ec1e04a7de4bcb284162c107dcb8b7795da7a36177a76a7d28069fe6",
+          "sha256": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
           "line": null
         },
         {
@@ -27844,7 +27744,7 @@
         {
           "path": "pack/kubejs/config/liandong_economy.json",
           "exists": true,
-          "sha256": "69edd292ec1e04a7de4bcb284162c107dcb8b7795da7a36177a76a7d28069fe6",
+          "sha256": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
           "line": null
         },
         {
@@ -27856,7 +27756,7 @@
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "5924dcd7577d589608dc45c7b38f743f96293a37a9d68aba28e736b81063eb63",
+          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
           "line": null
         },
         {
@@ -27868,7 +27768,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -27936,7 +27836,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -28104,12 +28004,12 @@
       "id": "XH10",
       "title": "XH10 永久家园与世界分工",
       "path": "docs/任务/XH10-永久家园与世界分工.md",
-      "sha256": "21b4751148e8a38dfdbe4189afc404cd94c3b88a81890d70c2f487a41499d88b",
-      "declared_status": "未开发",
+      "sha256": "c605a793d5491120a50f222f94fece659f67620dfb69cd5c84ef5a76efb68e7c",
+      "declared_status": "自检通过",
       "history_archives": [],
-      "effective_sha256": "21b4751148e8a38dfdbe4189afc404cd94c3b88a81890d70c2f487a41499d88b",
-      "declared_text": "⬜ 11-12 Codex 总监按薪火新设计写卡",
-      "header": "状态：⬜ 11-12 Codex 总监按薪火新设计写卡 ｜ 档位：合并 ｜ 推荐：主程 ｜ 依赖：P15、XH1；来源切换收口需XH6 ｜ 要起测试服：是",
+      "effective_sha256": "c605a793d5491120a50f222f94fece659f67620dfb69cd5c84ef5a76efb68e7c",
+      "declared_text": "☑ 11-13安全子项对级，Terra独立复核及Sol终核通过；整卡来源迁移待XH6",
+      "header": "状态：☑ 11-13安全子项对级，Terra独立复核及Sol终核通过；整卡来源迁移待XH6 ｜ 档位：合并 ｜ 推荐：主程 ｜ 依赖：P15、XH1；来源切换收口需XH6 ｜ 要起测试服：是",
       "evidence_status": "未测",
       "implementation": [
         {
@@ -28126,20 +28026,26 @@
         },
         {
           "path": "pack/kubejs/server_scripts/xh_world_rules.js",
-          "exists": false,
-          "sha256": null,
+          "exists": true,
+          "sha256": "83483e563742cb104a2420d9517eeed4f152dfb7b5c1eeedd56a264add40a390",
           "line": null
         },
         {
           "path": "pack/kubejs/config/liandong_worlds.json",
-          "exists": false,
-          "sha256": null,
+          "exists": true,
+          "sha256": "7de00c9fa7b0365e3ee8c753fb9bafba5162129a8da94824dcc144eb1d19d116",
           "line": null
         },
         {
           "path": "tools/scenarios/xh10.js",
-          "exists": false,
-          "sha256": null,
+          "exists": true,
+          "sha256": "043eb5c833aee41f0870f5a32e546e5f400dfeca0320e1aef192f44695a7f56f",
+          "line": null
+        },
+        {
+          "path": "tools/scenarios/xh10_review.js",
+          "exists": true,
+          "sha256": "3b69e519bdfa89b8d39b3aa80ae78ee50d65e20b56b201d0ab0948068d71b530",
           "line": null
         },
         {
@@ -28155,17 +28061,60 @@
           "line": null
         }
       ],
-      "reports": [],
+      "reports": [
+        {
+          "path": "tools/reports/xh10/认领.json",
+          "exists": true,
+          "sha256": "85c6bf4936694a597eb39e26edc6891a4ec717d4865360f69cad5de4d5e0da65",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "未标明",
+          "unverified": [],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": "2026-11-13T17:34:55.052354"
+        },
+        {
+          "path": "tools/reports/xh10/结论.json",
+          "exists": true,
+          "sha256": "c03beb8b0d6942029d6e83ec1b2821762a053c6634ebac2e30cfc4512e051341",
+          "outcome": "安全子项对级自检19项及Terra独立15项通过，Sol终核可合并；整卡来源切换待XH6",
+          "evidence_level": "对",
+          "unverified": [
+            "模组自然怪/随机首领/神化掉落迁移待XH6",
+            "完整自然材料链和魔法入门待XH12",
+            "自然村庄触发袭击与开服既有袭击生命周期",
+            "下界真实爆炸",
+            "端/人/久",
+            "首段迁移完成后的spawndump（本批无生物生成覆盖变更）"
+          ],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": true,
+          "requirement_coverage": {},
+          "time": ""
+        },
+        {
+          "path": "tools/reports/xh10/复核结论.json",
+          "exists": true,
+          "sha256": "fe0854afc47cbcbb7ae643bb316225157e0e8ce0670a4dbf84650e2e2269b28e",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "未标明",
+          "unverified": [],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": ""
+        }
+      ],
       "hash_checks": [],
       "stale": false,
       "historical_failures": [],
-      "updated_at": "2026-11-13T01:51:18+08:00",
+      "updated_at": "2026-11-13T17:56:45+08:00",
       "has_execution": true,
-      "missing_references": [
-        "pack/kubejs/server_scripts/xh_world_rules.js",
-        "pack/kubejs/config/liandong_worlds.json",
-        "tools/scenarios/xh10.js"
-      ],
+      "missing_references": [],
       "queue": null,
       "requirements": [
         "WORLD-001",
@@ -28479,10 +28428,10 @@
       "id": "XH4",
       "title": "XH4 综合经验与首段成长",
       "path": "docs/任务/XH4-综合经验与首段成长.md",
-      "sha256": "fab13f325792f29ca7a420300ed5072c7cf10dd56d8451ee56b94be3edc30dca",
+      "sha256": "132b567145cab3a1d887ace0d1f3677c9eba5725055ef601a8f6276ca6c51000",
       "declared_status": "待验收",
       "history_archives": [],
-      "effective_sha256": "fab13f325792f29ca7a420300ed5072c7cf10dd56d8451ee56b94be3edc30dca",
+      "effective_sha256": "132b567145cab3a1d887ace0d1f3677c9eba5725055ef601a8f6276ca6c51000",
       "declared_text": "🔍 11-13 第二候选功能与预算已独立复核，真实路线节奏待测",
       "header": "状态：🔍 11-13 第二候选功能与预算已独立复核，真实路线节奏待测 ｜ 档位：独立 ｜ 推荐：主程 ｜ 依赖：XH1 ｜ 要起测试服：是",
       "evidence_status": "实测通过（局部历史）",
@@ -28526,7 +28475,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -28656,7 +28605,7 @@
       "hash_checks": [],
       "stale": false,
       "historical_failures": [],
-      "updated_at": "2026-11-13T15:32:00+08:00",
+      "updated_at": "2026-11-13T17:23:00+08:00",
       "has_execution": true,
       "missing_references": [],
       "queue": null,
@@ -28671,12 +28620,12 @@
       "id": "XH5",
       "title": "XH5 前期技能与双魔法成长",
       "path": "docs/任务/XH5-前期技能与双魔法成长.md",
-      "sha256": "c338b14386752a7dd61dc3c1c0427dcb637cd34f93e4a511f9ab304bd5d68155",
+      "sha256": "5e00b7c9956bd3b3c124a7ed3833f81f35d45c371fdab4bdff6daf0c150d4e01",
       "declared_status": "已验收",
       "history_archives": [],
-      "effective_sha256": "c338b14386752a7dd61dc3c1c0427dcb637cd34f93e4a511f9ab304bd5d68155",
-      "declared_text": "✅ 11-13 16:20 本地技术验收；候选数值与路线节奏待XH4定稿",
-      "header": "状态：✅ 11-13 16:20 本地技术验收；候选数值与路线节奏待XH4定稿 ｜ 档位：独立 ｜ 推荐：主程 ｜ 依赖：XH4功能与预算独立复核 ｜ 要起测试服：是",
+      "effective_sha256": "5e00b7c9956bd3b3c124a7ed3833f81f35d45c371fdab4bdff6daf0c150d4e01",
+      "declared_text": "✅ 11-13 17:25 顾问补修独立复核及Sol终核；候选节奏待实录",
+      "header": "状态：✅ 11-13 17:25 顾问补修独立复核及Sol终核；候选节奏待实录 ｜ 档位：独立 ｜ 推荐：主程 ｜ 依赖：XH4功能与预算独立复核 ｜ 要起测试服：是",
       "evidence_status": "未测",
       "implementation": [
         {
@@ -28694,7 +28643,7 @@
         {
           "path": "pack/kubejs/server_scripts/25_skill_feedback.js",
           "exists": true,
-          "sha256": "bd92cb7c398b5db3f857fa82954af5023c89403eb09898f4c8f39dbb183b75b2",
+          "sha256": "c8fa62591123334a97aff44a8ebf5e7388763e92baed64634b2b277ab303f7bc",
           "line": null
         },
         {
@@ -28718,13 +28667,13 @@
         {
           "path": "pack/kubejs/config/liandong_economy.json",
           "exists": true,
-          "sha256": "69edd292ec1e04a7de4bcb284162c107dcb8b7795da7a36177a76a7d28069fe6",
+          "sha256": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
           "line": null
         },
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "5924dcd7577d589608dc45c7b38f743f96293a37a9d68aba28e736b81063eb63",
+          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
           "line": null
         },
         {
@@ -28748,7 +28697,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -28779,6 +28728,12 @@
           "path": "tools/scenarios/g4.js",
           "exists": true,
           "sha256": "b24a0dc3f03427c3a7b12b6ac618c1cf9f44968a537fd333e44e5c4cf9f1572c",
+          "line": null
+        },
+        {
+          "path": "tools/scenarios/xh5_refresh_review.js",
+          "exists": true,
+          "sha256": "f42951eca4b72f62ccfea8f8455f1050e57ccc331dbfef9df4a899384509fb56",
           "line": null
         },
         {
@@ -28858,12 +28813,43 @@
           "checks_verified": false,
           "requirement_coverage": {},
           "time": "2026-11-13T16:06:13.428390+08:00"
+        },
+        {
+          "path": "tools/reports/xh5/顾问补修认领.json",
+          "exists": true,
+          "sha256": "019f51e584e354fa586330819700afb0e75a5848b509446de379611755131067",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "未标明",
+          "unverified": [],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": "2026-11-13T17:16:09.177655+08:00"
+        },
+        {
+          "path": "tools/reports/xh5/技能刷新复核.json",
+          "exists": true,
+          "sha256": "5a8190f9bab228f850aeb8f4b00bd785f73e0f82877a7857b195cc33bf66b670",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "未标明",
+          "unverified": [
+            "满包待发本轮未重跑",
+            "迁移本轮未重跑",
+            "跨 Java 重启持久化本轮未重跑",
+            "真实晋升、机、端、人、久及阶段长负载未测；阶位和综合经验为预设"
+          ],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": "2026-11-13"
         }
       ],
       "hash_checks": [],
       "stale": false,
       "historical_failures": [],
-      "updated_at": "2026-11-13T16:20:49+08:00",
+      "updated_at": "2026-11-13T17:25:11+08:00",
       "has_execution": true,
       "missing_references": [],
       "queue": null,
@@ -28908,7 +28894,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -28983,7 +28969,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -29039,48 +29025,66 @@
       "id": "XH8",
       "title": "XH8 首段收入与服务费用",
       "path": "docs/任务/XH8-首段收入与服务费用.md",
-      "sha256": "4dd00a03adeaeeb8c18e882eac63eb77e82ae60d3ee676af007e51cf3d4b73f5",
-      "declared_status": "未开发",
+      "sha256": "a3ca17b8621a51550f629ac28d88ad026e7765f6d6eb3de030fba950fff983fa",
+      "declared_status": "待验收",
       "history_archives": [],
-      "effective_sha256": "4dd00a03adeaeeb8c18e882eac63eb77e82ae60d3ee676af007e51cf3d4b73f5",
-      "declared_text": "⬜ 11-12 Codex 总监按薪火新设计写卡",
-      "header": "状态：⬜ 11-12 Codex 总监按薪火新设计写卡 ｜ 档位：独立 ｜ 推荐：主程 ｜ 依赖：XH4、XH5 ｜ 要起测试服：是",
+      "effective_sha256": "a3ca17b8621a51550f629ac28d88ad026e7765f6d6eb3de030fba950fff983fa",
+      "declared_text": "🔍 11-13 18:17 本地功能/事务已独立复核及终核；候选收支待自然路线",
+      "header": "状态：🔍 11-13 18:17 本地功能/事务已独立复核及终核；候选收支待自然路线 ｜ 档位：独立 ｜ 推荐：主程 ｜ 依赖：XH4、XH5 ｜ 要起测试服：是",
       "evidence_status": "未测",
       "implementation": [
         {
           "path": "pack/kubejs/config/liandong_economy.json",
           "exists": true,
-          "sha256": "69edd292ec1e04a7de4bcb284162c107dcb8b7795da7a36177a76a7d28069fe6",
+          "sha256": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
           "line": null
         },
         {
           "path": "pack/kubejs/config/liandong_services.json",
-          "exists": false,
-          "sha256": null,
+          "exists": true,
+          "sha256": "c7a2616afd52ff1e561df3fcbf81bdeb85cf9c02ba3fe593aa22c0a555217a4d",
           "line": null
         },
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "5924dcd7577d589608dc45c7b38f743f96293a37a9d68aba28e736b81063eb63",
+          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
           "line": null
         },
         {
           "path": "pack/kubejs/server_scripts/xh_services.js",
-          "exists": false,
-          "sha256": null,
+          "exists": true,
+          "sha256": "b555ac9d7c47e791b944f26f2d929f4adb4cc8b05fc1723477ebc621d62dc92a",
           "line": null
         },
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
           "path": "tools/scenarios/xh8.js",
-          "exists": false,
-          "sha256": null,
+          "exists": true,
+          "sha256": "46d09ae60023e026eec918319e464e29d51ca93a0cc4ecf34974868593dec0aa",
+          "line": null
+        },
+        {
+          "path": "tools/scenarios/xh8_review.js",
+          "exists": true,
+          "sha256": "c798e6fcd70879530fe495031ba36d89065ac104c0001ed70c330dfb8d256ea2",
+          "line": null
+        },
+        {
+          "path": "tools/scenarios/xh8_persist.js",
+          "exists": true,
+          "sha256": "4c7c92d30801484ca63bee399c90cc72f186aa680fe94daf937b90493226e044",
+          "line": null
+        },
+        {
+          "path": "tools/scripts/item_ledger.json",
+          "exists": true,
+          "sha256": "cec0d64ea28f8e4dce8de5d380193037c45e3c726c4433f0da43c9ba417b6374",
           "line": null
         },
         {
@@ -29099,22 +29103,78 @@
       "reports": [
         {
           "path": "tools/reports/xh8/首段收支.md",
-          "exists": false,
-          "outcome": "证据缺失",
+          "exists": true,
+          "outcome": "原始记录（未自动判定）",
           "hashes": []
+        },
+        {
+          "path": "tools/reports/xh8/结论.json",
+          "exists": true,
+          "sha256": "f624a7b1a5921efb9b965806e85861f196ffc3e9b385bbcd893b8c1e624ace48",
+          "outcome": "本地功能及事务技术验收完成，收支候选/自然路线和正式猎场接线待对应卡",
+          "evidence_level": [
+            "静",
+            "对"
+          ],
+          "unverified": [
+            "自然收入15/30/60分钟及首次完整晋升总耗时",
+            "正式猎场I/II接线、真实二阶旅程",
+            "已派发行程遇路线/权限变化后的自动恢复，当前需维护恢复",
+            "钱包/银行实物提取流程、图形客户端、真人及长期负载",
+            "真实异常断电，当前故障注入与跨Java正常起停不代替断电"
+          ],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": "11-13 18:16"
+        },
+        {
+          "path": "tools/reports/xh8/交接.json",
+          "exists": true,
+          "sha256": "16d5e6d9ea767448371017185578446037206827ecd828858358616efc887861",
+          "outcome": "本批完成，XH8功能与事务可供后续接线，候选数值及全旅程仍待对应卡",
+          "evidence_level": "未标明",
+          "unverified": [],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": "2026-11-13T18:19:36.121394+08:00"
+        },
+        {
+          "path": "tools/reports/xh8/独立复核.json",
+          "exists": true,
+          "sha256": "c4b9632013868f7a70de5a12c6cab19809e6288e89173d11890e55111fb28535",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "未标明",
+          "unverified": [],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": "2026-11-13"
+        },
+        {
+          "path": "tools/reports/xh8/认领.json",
+          "exists": true,
+          "sha256": "30ef6e84d7b693126b860933544964b8c628a881ebeba60cd13812dd45229d9a",
+          "outcome": "原始记录（未自动判定）",
+          "evidence_level": "未标明",
+          "unverified": [],
+          "hashes": [],
+          "scenario": null,
+          "checks_verified": false,
+          "requirement_coverage": {},
+          "time": "11-13 17:30"
         }
       ],
       "hash_checks": [],
       "stale": false,
       "historical_failures": [],
-      "updated_at": "2026-11-13T15:30:32+08:00",
+      "updated_at": "2026-11-13T18:17:45+08:00",
       "has_execution": true,
-      "missing_references": [
-        "pack/kubejs/config/liandong_services.json",
-        "pack/kubejs/server_scripts/xh_services.js",
-        "tools/scenarios/xh8.js",
-        "tools/reports/xh8/首段收支.md"
-      ],
+      "missing_references": [],
       "queue": null,
       "requirements": [
         "ECO-001",
@@ -29129,10 +29189,10 @@
       "id": "XH9",
       "title": "XH9 文明手册首段",
       "path": "docs/任务/XH9-文明手册首段.md",
-      "sha256": "598da9df0f7fb7e0ac30d475c66dad5fdbe6a70c9f74849dbac9f5ef94e7eb9f",
+      "sha256": "a27d2a8ed16b880c51bbd7debbb0d4d99651a368a312d2e987b3498f63fa7fbc",
       "declared_status": "未开发",
       "history_archives": [],
-      "effective_sha256": "598da9df0f7fb7e0ac30d475c66dad5fdbe6a70c9f74849dbac9f5ef94e7eb9f",
+      "effective_sha256": "a27d2a8ed16b880c51bbd7debbb0d4d99651a368a312d2e987b3498f63fa7fbc",
       "declared_text": "⬜ 11-12 Codex 总监按薪火新设计写卡",
       "header": "状态：⬜ 11-12 Codex 总监按薪火新设计写卡 ｜ 档位：合并 ｜ 推荐：主程 ｜ 依赖：XH5、XH6、XH7、XH8、XH13 ｜ 要起测试服：是",
       "evidence_status": "未测",
@@ -29152,7 +29212,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -29196,7 +29256,7 @@
       "hash_checks": [],
       "stale": false,
       "historical_failures": [],
-      "updated_at": "2026-11-13T01:51:18+08:00",
+      "updated_at": "2026-11-13T17:18:27+08:00",
       "has_execution": true,
       "missing_references": [
         "pack/kubejs/config/liandong_handbook.json",
@@ -29296,13 +29356,13 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "5924dcd7577d589608dc45c7b38f743f96293a37a9d68aba28e736b81063eb63",
+          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
           "line": null
         },
         {
@@ -29473,7 +29533,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -29535,7 +29595,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "2dd6c42245d9dc476f7c5c7352726de6ab9888bb945dde5eb46a8a97ac018567",
+          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -29675,7 +29735,7 @@
         {
           "path": "pack/kubejs/server_scripts/20_economy.js",
           "exists": true,
-          "sha256": "5924dcd7577d589608dc45c7b38f743f96293a37a9d68aba28e736b81063eb63",
+          "sha256": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
           "line": null
         },
         {
@@ -29701,7 +29761,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "2dd6c42245d9dc476f7c5c7352726de6ab9888bb945dde5eb46a8a97ac018567",
+          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -29782,7 +29842,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -29829,7 +29889,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -30462,13 +30522,13 @@
         {
           "path": "pack/kubejs/config/liandong_economy.json",
           "exists": true,
-          "sha256": "69edd292ec1e04a7de4bcb284162c107dcb8b7795da7a36177a76a7d28069fe6",
+          "sha256": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
           "line": null
         },
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -30641,7 +30701,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -30774,7 +30834,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -30847,7 +30907,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -30908,7 +30968,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -30969,7 +31029,7 @@
         {
           "path": "pack/kubejs/server_scripts/22_guild_ui.js",
           "exists": true,
-          "sha256": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+          "sha256": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
           "line": null
         },
         {
@@ -31192,7 +31252,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "2dd6c42245d9dc476f7c5c7352726de6ab9888bb945dde5eb46a8a97ac018567",
+          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -31247,7 +31307,7 @@
         {
           "path": "tools/reports/t5/datacheck.json",
           "exists": true,
-          "sha256": "2dd6c42245d9dc476f7c5c7352726de6ab9888bb945dde5eb46a8a97ac018567",
+          "sha256": "d4e7e90bcc525bca7dc7ec745969054048c374126485d992e00e6bb346d6fe69",
           "outcome": "原始记录（未自动判定）",
           "evidence_level": "未标明",
           "unverified": [],
@@ -41076,8 +41136,8 @@
   ],
   "scenario_history": {
     "counts": {
-      "失败": 267,
-      "通过": 360,
+      "失败": 277,
+      "通过": 370,
       "无断言": 3
     },
     "records": [
@@ -44570,6 +44630,22 @@
         "scenario": "p15b_attack"
       },
       {
+        "path": "tools/reports/scenario/p15b_create_owner-1113-1752.json",
+        "outcome": "通过",
+        "assertions": 3,
+        "failures": 0,
+        "time": "1113-1752",
+        "scenario": "p15b_create_owner"
+      },
+      {
+        "path": "tools/reports/scenario/p15b_create_owner-1113-1756.json",
+        "outcome": "通过",
+        "assertions": 3,
+        "failures": 0,
+        "time": "1113-1756",
+        "scenario": "p15b_create_owner"
+      },
+      {
         "path": "tools/reports/scenario/p15b_spell-1113-1305.json",
         "outcome": "通过",
         "assertions": 3,
@@ -44632,6 +44708,22 @@
         "failures": 1,
         "time": "1113-1309",
         "scenario": "p15b_tier"
+      },
+      {
+        "path": "tools/reports/scenario/p15b_tier_native-1113-1736.json",
+        "outcome": "失败",
+        "assertions": 1,
+        "failures": 1,
+        "time": "1113-1736",
+        "scenario": "p15b_tier_native"
+      },
+      {
+        "path": "tools/reports/scenario/p15b_tier_native-1113-1739.json",
+        "outcome": "失败",
+        "assertions": 4,
+        "failures": 1,
+        "time": "1113-1739",
+        "scenario": "p15b_tier_native"
       },
       {
         "path": "tools/reports/scenario/p15b_use-1113-1300.json",
@@ -45658,6 +45750,30 @@
         "scenario": "x5"
       },
       {
+        "path": "tools/reports/scenario/xh10-1113-1743.json",
+        "outcome": "失败",
+        "assertions": 4,
+        "failures": 1,
+        "time": "1113-1743",
+        "scenario": "xh10"
+      },
+      {
+        "path": "tools/reports/scenario/xh10-1113-1745.json",
+        "outcome": "通过",
+        "assertions": 49,
+        "failures": 0,
+        "time": "1113-1745",
+        "scenario": "xh10"
+      },
+      {
+        "path": "tools/reports/scenario/xh10_review-1113-1752.json",
+        "outcome": "通过",
+        "assertions": 15,
+        "failures": 0,
+        "time": "1113-1752",
+        "scenario": "xh10_review"
+      },
+      {
         "path": "tools/reports/scenario/xh1_migration-1112-2233.json",
         "outcome": "失败",
         "assertions": 7,
@@ -45810,12 +45926,116 @@
         "scenario": "xh5_persist"
       },
       {
+        "path": "tools/reports/scenario/xh5_refresh_review-1113-1717.json",
+        "outcome": "失败",
+        "assertions": 8,
+        "failures": 6,
+        "time": "1113-1717",
+        "scenario": "xh5_refresh_review"
+      },
+      {
+        "path": "tools/reports/scenario/xh5_refresh_review-1113-1721.json",
+        "outcome": "通过",
+        "assertions": 8,
+        "failures": 0,
+        "time": "1113-1721",
+        "scenario": "xh5_refresh_review"
+      },
+      {
         "path": "tools/reports/scenario/xh5_review-1113-1600.json",
         "outcome": "通过",
         "assertions": 17,
         "failures": 0,
         "time": "1113-1600",
         "scenario": "xh5_review"
+      },
+      {
+        "path": "tools/reports/scenario/xh8-1113-1748.json",
+        "outcome": "失败",
+        "assertions": 12,
+        "failures": 7,
+        "time": "1113-1748",
+        "scenario": "xh8"
+      },
+      {
+        "path": "tools/reports/scenario/xh8-1113-1754.json",
+        "outcome": "失败",
+        "assertions": 15,
+        "failures": 7,
+        "time": "1113-1754",
+        "scenario": "xh8"
+      },
+      {
+        "path": "tools/reports/scenario/xh8-1113-1757.json",
+        "outcome": "失败",
+        "assertions": 15,
+        "failures": 7,
+        "time": "1113-1757",
+        "scenario": "xh8"
+      },
+      {
+        "path": "tools/reports/scenario/xh8-1113-1759.json",
+        "outcome": "失败",
+        "assertions": 15,
+        "failures": 7,
+        "time": "1113-1759",
+        "scenario": "xh8"
+      },
+      {
+        "path": "tools/reports/scenario/xh8-1113-1803.json",
+        "outcome": "失败",
+        "assertions": 15,
+        "failures": 6,
+        "time": "1113-1803",
+        "scenario": "xh8"
+      },
+      {
+        "path": "tools/reports/scenario/xh8-1113-1806.json",
+        "outcome": "通过",
+        "assertions": 21,
+        "failures": 0,
+        "time": "1113-1806",
+        "scenario": "xh8"
+      },
+      {
+        "path": "tools/reports/scenario/xh8_persist-1113-1809.json",
+        "outcome": "通过",
+        "assertions": 2,
+        "failures": 0,
+        "time": "1113-1809",
+        "scenario": "xh8_persist"
+      },
+      {
+        "path": "tools/reports/scenario/xh8_persist-1113-1811.json",
+        "outcome": "通过",
+        "assertions": 4,
+        "failures": 0,
+        "time": "1113-1811",
+        "scenario": "xh8_persist"
+      },
+      {
+        "path": "tools/reports/scenario/xh8_review-1113-1800.json",
+        "outcome": "失败",
+        "assertions": 12,
+        "failures": 5,
+        "time": "1113-1800",
+        "scenario": "xh8_review"
+      },
+      {
+        "path": "tools/reports/scenario/xh8_review-1113-1804.json",
+        "outcome": "通过",
+        "assertions": 17,
+        "failures": 0,
+        "time": "1113-1804",
+        "scenario": "xh8_review"
+      },
+      {
+        "path": "tools/reports/scenario/xh8_review-1113-1806.json",
+        "outcome": "通过",
+        "assertions": 17,
+        "failures": 0,
+        "time": "1113-1806",
+        "scenario": "xh8_review"
       },
       {
         "path": "tools/reports/scenario/y11b-1109-1950.json",
@@ -46157,7 +46377,7 @@
     ],
     "not_semantically_verified": "全文件枚举不等于逐行语义验收；实现判断仅引用可定位源与真实测试"
   },
-  "status_source": "# STATUS · 薪火新主线\n\n- 阶段：22/22a/22b的M1一阶→二阶闭环，固定MC1.21.1/NeoForge/Java21/152模组。\n- 职责：Sol总工程师；ChatGPT经GitHub复审规划/关键卡；Terra/Luna/DeepSeek按卡执行及独立复核。卡头为派工依据，用户无需重复指定。\n- 执行者（卡号 模型 时间 范围；做完删）：\n- 断点：XH5本地技术收口，Terra20/20及9/9、g4 50/0、f28 23/0，跨Java1/4；源哈希见tools/reports/xh5/交接.json。测试机已释放，下一批接XH8；候选节奏待四路线。\n- 授权：11-12 V1.0安全本地研发/测试/技术验收；“继续”在本轮明确授权内完成合理批次；正式发布/正式服变更重启/重大玩法成本/不可逆操作另批。\n- 可接的卡（测试机各限一窗口，先体检核锁）：\n  - Sol：接XH8功能联调，数值待XH4四路线实录；XH11按P15b已证入口推进对应项，其余入口先补证。\n  - Terra：P15b未知入口补证及后续指定复核；XH2在M1后，XH12等依赖齐备。\n  - Luna/DeepSeek：R1低风险题待Sol逐题写明对象/范围/验收后接，不自行领复杂卡。\n- 依赖：XH1本地技术验收见tools/reports/xh1/结论.json。XH4功能预算及XH5本地技术已复核，XH8可联调；P15b仅已证能力供XH11，共享生产、Ars其他形态及神化隔离先补证；XH11→XH13/XH6→XH7→XH9→XH12及QA-001-M1；XH10来源切换等XH6实证。XH2无G13依赖。\n- 防覆盖：27_level/liandong_level和22_guild_ui多卡共用；配置/脚本/_lib整文件互斥。认领留哈希，写前重读STATUS核他改，合并回归，只删自己行。\n- 待验收：XH4/XH5候选节奏四路线待测；P15b两系局部已Sol独立复跑各4/4，见p15b-复核追加.json；神化隔离、共享生产等未测。K30本地六包与固定发布源核验通过，线上★3仍未核。P16已收口。\n- 调度：F47与旧dispatch停用，禁止后台自动领卡及登录自启。源码、76项历史隔离测试及真实连续两卡未测均保留。\n- 规划：矩阵71父项/33子项待验证；XH4全期经验，M3落实十阶资格，QA逐段M1–M5核成长/内容/循环/稳定。\n- 派生网页：观察程序自动更新，保留其变化。\n- 环境：F46见tools/reports/f46/，XH3静级；测试机使用前重查。线上1.0.22历史73d62889，当前未查询。\n",
+  "status_source": "# STATUS · 薪火新主线\n\n- 阶段：22/22a/22b的M1一阶→二阶闭环，固定MC1.21.1/NeoForge/Java21/152模组。\n- 职责：Sol统筹与终审，ChatGPT复审规划，执行/独立复核按卡。\n- 执行者（卡号 模型 时间 范围；做完删）：\n- 断点：11-13 18:17三窗口本批收口。XH8技术21/17/2/4通过，XH10安全19+15及重启，P15b Create各3/3。最终哈希见tools/reports/xh8/交接.json，下一批XH11已证入口。\n  - P15b-17:58 Create执行/复核各3/3，ld-win已释放；神化两轮夹具止线，详本卡。\n- 授权：V1.0本地研发/测试/技术验收；正式发布/正式服/重大玩法成本/不可逆另批。\n- 可接的卡（测试机各限一窗口，先体检核锁）：\n  - Sol：XH11按已证入口实施，XH13准备首段收藏/生产；XH8数值随XH4自然路线校准。\n  - Terra：P15b未知入口补证及后续指定复核；XH2在M1后，XH12等依赖齐备。\n  - Luna/DeepSeek：R1低风险题待Sol逐题写明对象/范围/验收后接，不自行领复杂卡。\n- 依赖：XH1本地技术验收见tools/reports/xh1/结论.json。XH4/XH5及XH8功能事务已复核；P15b仅已证能力供XH11，共享生产、Ars其他形态及神化隔离先补证；XH11→XH13/XH6→XH7→XH9→XH12及QA-001-M1；XH10来源切换等XH6实证。XH2无G13依赖。\n- 防覆盖：共享配置/脚本/_lib整文件互斥；认领核哈希，写前查他改，只删自己锁。\n- 待验收：XH4/XH5/XH8自然四路线与候选数值待测；XH10来源迁移待XH6；P15b两系局部已Sol独立复跑各4/4，见p15b-复核追加.json；神化隔离、共享生产授权仍未证。K30本地六包与固定发布源核验通过，线上★3仍未核。P16已收口。\n- 调度：F47/dispatch停用，历史源码与证据保留；本轮仅有界多窗口。\n- 规划：优先现有模组与M1完整旅程，简明菜单指引，升级慢一些；常驻/批跑/热重载待净收益评估。71父项/33子项与QA逐段验。\n- 派生网页：观察程序自动更新，保留其变化。\n- 环境：F46见tools/reports/f46/，XH3静级；测试机使用前重查。线上1.0.22历史73d62889，当前未查询。\n",
   "stale_task_ids": [
     "F46",
     "F48",
@@ -46209,7 +46429,7 @@
     {
       "path": "STATUS.md",
       "exists": true,
-      "sha256": "df0220666c1d72bcd4b19d1041be98db5a285597ddd4e735a1ac91e1d092c742",
+      "sha256": "3516b6dfb59b11c347c216d26a7355c84d34b593263c3bd04a9bc3896d284826",
       "line": null
     },
     {
@@ -46221,7 +46441,7 @@
     {
       "path": "docs/任务/README.md",
       "exists": true,
-      "sha256": "6632a227334f38e444af522953a3bacea06f2d519138e7d1e4f5606a911a57df",
+      "sha256": "3ce8867937d04cf7c0c18ff393fa6513946a83ba166341f40ad7bb85ccbaa67f",
       "line": null
     },
     {

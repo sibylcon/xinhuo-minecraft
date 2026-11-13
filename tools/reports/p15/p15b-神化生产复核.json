@@ -1,0 +1,357 @@
+{
+  "复核者": "gpt-6.1-sol/high",
+  "时间": "2026-11-13T17:35:44.869895",
+  "成本": "未知",
+  "证据等级": "对·Create局部独立复跑通过；静·神化/Create实际jar反查；神化真实属性/掉落未测",
+  "反查": [
+    {
+      "项": "神化生成",
+      "jar": "test-server/mods/Apotheosis-1.21.1-8.9.0.jar",
+      "sha256": "23a8b4a21d0d8744f097c77c8a96fcba14c4b95f3b1bb542412f40dab272872e",
+      "类": "dev.shadowsoffire.apotheosis.mobs.ApothMobEvents",
+      "命令": [
+        "javap",
+        "-c",
+        "-p",
+        "-classpath",
+        "test-server/mods/Apotheosis-1.21.1-8.9.0.jar",
+        "dev.shadowsoffire.apotheosis.mobs.ApothMobEvents"
+      ],
+      "退出码": 0,
+      "摘录": [
+        {
+          "行": 49,
+          "字节码": "      60: aload_1\n      61: invokevirtual #53                 // Method net/neoforged/neoforge/event/entity/living/FinalizeSpawnEvent.getZ:()D\n      64: ldc2_w        #56                 // double -1.0d\n      67: iconst_0\n      68: invokeinterface #58,  10          // InterfaceMethod net/minecraft/world/level/ServerLevelAccessor.getNearestPlayer:(DDDDZ)Lnet/minecraft/world/entity/player/Player;\n      73: astore_2\n      74: aload_2\n      75: ifnonnull     88\n      78: ldc           #64                 // String Discarding due to lack of player context."
+        },
+        {
+          "行": 69,
+          "字节码": "     104: aload         4\n     106: aload_2\n     107: aload_3\n     108: invokevirtual #70                 // Method net/minecraft/world/entity/Mob.blockPosition:()Lnet/minecraft/core/BlockPos;\n     111: invokestatic  #74                 // Method dev/shadowsoffire/apotheosis/tiers/GenContext.forPlayerAtPos:(Lnet/minecraft/util/RandomSource;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;)Ldev/shadowsoffire/apotheosis/tiers/GenContext;\n     114: astore        5\n     116: aload_0\n     117: aload_1\n     118: aload_3"
+        },
+        {
+          "行": 483,
+          "字节码": "       9: fstore        5\n      11: aload         4\n      13: invokevirtual #184                // Method dev/shadowsoffire/apotheosis/tiers/GenContext.tier:()Ldev/shadowsoffire/apotheosis/tiers/WorldTier;\n      16: getstatic     #460                // Field dev/shadowsoffire/apotheosis/tiers/augments/TierAugment$Target.MONSTERS:Ldev/shadowsoffire/apotheosis/tiers/augments/TierAugment$Target;\n      19: invokestatic  #466                // Method dev/shadowsoffire/apotheosis/tiers/augments/TierAugmentRegistry.getAugments:(Ldev/shadowsoffire/apotheosis/tiers/WorldTier;Ldev/shadowsoffire/apotheosis/tiers/augments/TierAugment$Target;)Ljava/util/List;\n      22: invokeinterface #403,  1          // InterfaceMethod java/util/List.iterator:()Ljava/util/Iterator;\n      27: astore        6\n      29: aload         6\n      31: invokeinterface #407,  1          // InterfaceMethod java/util/Iterator.hasNext:()Z"
+        },
+        {
+          "行": 714,
+          "字节码": "      89: aload_1\n      90: invokevirtual #569                // Method net/neoforged/neoforge/event/entity/EntityJoinLevelEvent.getLevel:()Lnet/minecraft/world/level/Level;\n      93: aload_2\n      94: ldc2_w        #56                 // double -1.0d\n      97: invokevirtual #596                // Method net/minecraft/world/level/Level.getNearestPlayer:(Lnet/minecraft/world/entity/Entity;D)Lnet/minecraft/world/entity/player/Player;\n     100: astore        6\n     102: aload         6\n     104: ifnull        161\n     107: aload_1"
+        },
+        {
+          "行": 724,
+          "字节码": "     111: getfield      #599                // Field net/minecraft/world/level/Level.random:Lnet/minecraft/util/RandomSource;\n     114: aload         6\n     116: aload_2\n     117: invokevirtual #70                 // Method net/minecraft/world/entity/Mob.blockPosition:()Lnet/minecraft/core/BlockPos;\n     120: invokestatic  #74                 // Method dev/shadowsoffire/apotheosis/tiers/GenContext.forPlayerAtPos:(Lnet/minecraft/util/RandomSource;Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/core/BlockPos;)Ldev/shadowsoffire/apotheosis/tiers/GenContext;\n     123: astore        7\n     125: getstatic     #519                // Field dev/shadowsoffire/apotheosis/mobs/registries/EliteRegistry.INSTANCE:Ldev/shadowsoffire/apotheosis/mobs/registries/EliteRegistry;\n     128: aload         4\n     130: invokestatic  #603                // Method net/minecraft/resources/ResourceLocation.tryParse:(Ljava/lang/String;)Lnet/minecraft/resources/ResourceLocation;"
+        }
+      ],
+      "字节码sha256": "e5cee96eabc1e28f81feafad1ef75834ee6973f017fe931b8c3e3c14927d3619"
+    },
+    {
+      "项": "神化掉落",
+      "jar": "test-server/mods/Apotheosis-1.21.1-8.9.0.jar",
+      "sha256": "23a8b4a21d0d8744f097c77c8a96fcba14c4b95f3b1bb542412f40dab272872e",
+      "类": "dev.shadowsoffire.apotheosis.AdventureEvents",
+      "命令": [
+        "javap",
+        "-c",
+        "-p",
+        "-classpath",
+        "test-server/mods/Apotheosis-1.21.1-8.9.0.jar",
+        "dev.shadowsoffire.apotheosis.AdventureEvents"
+      ],
+      "退出码": 0,
+      "摘录": [
+        {
+          "行": 332,
+          "字节码": "      36: invokedynamic #338,  0            // InvokeDynamic #5:accept:(Lnet/neoforged/neoforge/event/level/BlockEvent$BreakEvent;)Ljava/util/function/Consumer;\n      41: invokeinterface #99,  2           // InterfaceMethod java/util/stream/Stream.forEach:(Ljava/util/function/Consumer;)V\n      46: return\n\n  public void drops(net.neoforged.neoforge.event.entity.living.LivingDropsEvent);\n    Code:\n       0: aload_1\n       1: invokevirtual #341                // Method net/neoforged/neoforge/event/entity/living/LivingDropsEvent.getSource:()Lnet/minecraft/world/damagesource/DamageSource;\n       4: invokevirtual #344                // Method net/minecraft/world/damagesource/DamageSource.getEntity:()Lnet/minecraft/world/entity/Entity;"
+        },
+        {
+          "行": 335,
+          "字节码": "\n  public void drops(net.neoforged.neoforge.event.entity.living.LivingDropsEvent);\n    Code:\n       0: aload_1\n       1: invokevirtual #341                // Method net/neoforged/neoforge/event/entity/living/LivingDropsEvent.getSource:()Lnet/minecraft/world/damagesource/DamageSource;\n       4: invokevirtual #344                // Method net/minecraft/world/damagesource/DamageSource.getEntity:()Lnet/minecraft/world/entity/Entity;\n       7: astore_3\n       8: aload_3\n       9: instanceof    #320                // class net/minecraft/world/entity/player/Player"
+        },
+        {
+          "行": 336,
+          "字节码": "  public void drops(net.neoforged.neoforge.event.entity.living.LivingDropsEvent);\n    Code:\n       0: aload_1\n       1: invokevirtual #341                // Method net/neoforged/neoforge/event/entity/living/LivingDropsEvent.getSource:()Lnet/minecraft/world/damagesource/DamageSource;\n       4: invokevirtual #344                // Method net/minecraft/world/damagesource/DamageSource.getEntity:()Lnet/minecraft/world/entity/Entity;\n       7: astore_3\n       8: aload_3\n       9: instanceof    #320                // class net/minecraft/world/entity/player/Player\n      12: ifeq          38"
+        },
+        {
+          "行": 348,
+          "字节码": "      20: aload_2\n      21: invokevirtual #319                // Method net/minecraft/world/entity/player/Player.getMainHandItem:()Lnet/minecraft/world/item/ItemStack;\n      24: invokestatic  #89                 // Method dev/shadowsoffire/apotheosis/affix/AffixHelper.streamAffixes:(Lnet/minecraft/world/item/ItemStack;)Ljava/util/stream/Stream;\n      27: aload_1\n      28: invokedynamic #345,  0            // InvokeDynamic #6:accept:(Lnet/neoforged/neoforge/event/entity/living/LivingDropsEvent;)Ljava/util/function/Consumer;\n      33: invokeinterface #99,  2           // InterfaceMethod java/util/stream/Stream.forEach:(Ljava/util/function/Consumer;)V\n      38: return\n\n  public void deathMark(net.neoforged.neoforge.event.entity.living.LivingDeathEvent);"
+        },
+        {
+          "行": 358,
+          "字节码": "       0: aload_1\n       1: invokestatic  #348                // Method dev/shadowsoffire/apotheosis/affix/effect/FestiveAffix.markEquipment:(Lnet/neoforged/neoforge/event/entity/living/LivingDeathEvent;)V\n       4: return\n\n  public void dropsLowest(net.neoforged.neoforge.event.entity.living.LivingDropsEvent);\n    Code:\n       0: aload_1\n       1: invokestatic  #354                // Method dev/shadowsoffire/apotheosis/affix/effect/TelepathicAffix.drops:(Lnet/neoforged/neoforge/event/entity/living/LivingDropsEvent;)V\n       4: return"
+        },
+        {
+          "行": 361,
+          "字节码": "\n  public void dropsLowest(net.neoforged.neoforge.event.entity.living.LivingDropsEvent);\n    Code:\n       0: aload_1\n       1: invokestatic  #354                // Method dev/shadowsoffire/apotheosis/affix/effect/TelepathicAffix.drops:(Lnet/neoforged/neoforge/event/entity/living/LivingDropsEvent;)V\n       4: return\n\n  public void dropsLowest(net.neoforged.neoforge.event.level.BlockDropsEvent);\n    Code:"
+        },
+        {
+          "行": 370,
+          "字节码": "       0: aload_1\n       1: invokestatic  #360                // Method dev/shadowsoffire/apotheosis/affix/effect/TelepathicAffix.drops:(Lnet/neoforged/neoforge/event/level/BlockDropsEvent;)V\n       4: return\n\n  public void festive_removeMarker(net.neoforged.neoforge.event.entity.living.LivingDropsEvent);\n    Code:\n       0: aload_1\n       1: invokestatic  #363                // Method dev/shadowsoffire/apotheosis/affix/effect/FestiveAffix.removeMarker:(Lnet/neoforged/neoforge/event/entity/living/LivingDropsEvent;)V\n       4: return"
+        },
+        {
+          "行": 373,
+          "字节码": "\n  public void festive_removeMarker(net.neoforged.neoforge.event.entity.living.LivingDropsEvent);\n    Code:\n       0: aload_1\n       1: invokestatic  #363                // Method dev/shadowsoffire/apotheosis/affix/effect/FestiveAffix.removeMarker:(Lnet/neoforged/neoforge/event/entity/living/LivingDropsEvent;)V\n       4: return\n\n  public void harvest(net.neoforged.neoforge.event.entity.player.PlayerEvent$HarvestCheck);\n    Code:"
+        },
+        {
+          "行": 987,
+          "字节码": "       4: iconst_0\n       5: invokespecial #854                // Method java/util/concurrent/atomic/AtomicBoolean.\"<init>\":(Z)V\n       8: areturn\n\n  private static void lambda$drops$6(net.neoforged.neoforge.event.entity.living.LivingDropsEvent, dev.shadowsoffire.apotheosis.affix.AffixInstance);\n    Code:\n       0: aload_1\n       1: aload_0\n       2: invokevirtual #856                // Method dev/shadowsoffire/apotheosis/affix/AffixInstance.modifyEntityLoot:(Lnet/neoforged/neoforge/event/entity/living/LivingDropsEvent;)V"
+        },
+        {
+          "行": 991,
+          "字节码": "  private static void lambda$drops$6(net.neoforged.neoforge.event.entity.living.LivingDropsEvent, dev.shadowsoffire.apotheosis.affix.AffixInstance);\n    Code:\n       0: aload_1\n       1: aload_0\n       2: invokevirtual #856                // Method dev/shadowsoffire/apotheosis/affix/AffixInstance.modifyEntityLoot:(Lnet/neoforged/neoforge/event/entity/living/LivingDropsEvent;)V\n       5: return\n\n  private static void lambda$blockBreak$5(net.neoforged.neoforge.event.level.BlockEvent$BreakEvent, dev.shadowsoffire.apotheosis.affix.AffixInstance);\n    Code:"
+        }
+      ],
+      "字节码sha256": "5c88ec2ad61dd0de5a629691a3c323d96d131e43bd88cec70a89513ee85da5dd"
+    },
+    {
+      "项": "Create生产",
+      "jar": "test-server/mods/create-1.21.1-6.0.10.jar",
+      "sha256": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a",
+      "类": "com.simibubi.create.content.processing.basin.BasinOperatingBlockEntity",
+      "命令": [
+        "javap",
+        "-c",
+        "-p",
+        "-classpath",
+        "test-server/mods/create-1.21.1-6.0.10.jar",
+        "com.simibubi.create.content.processing.basin.BasinOperatingBlockEntity"
+      ],
+      "退出码": 0,
+      "摘录": [
+        {
+          "行": 167,
+          "字节码": "      27: aload_1\n      28: invokestatic  #114                // Method com/simibubi/create/content/processing/basin/BasinRecipe.match:(Lcom/simibubi/create/content/processing/basin/BasinBlockEntity;Lnet/minecraft/world/item/crafting/Recipe;)Z\n      31: ireturn\n\n  protected void applyBasinRecipe();\n    Code:\n       0: aload_0\n       1: getfield      #102                // Field currentRecipe:Lnet/minecraft/world/item/crafting/Recipe;\n       4: ifnonnull     8"
+        },
+        {
+          "行": 190,
+          "字节码": "      33: istore_3\n      34: aload_2\n      35: aload_0\n      36: getfield      #102                // Field currentRecipe:Lnet/minecraft/world/item/crafting/Recipe;\n      39: invokestatic  #123                // Method com/simibubi/create/content/processing/basin/BasinRecipe.apply:(Lcom/simibubi/create/content/processing/basin/BasinBlockEntity;Lnet/minecraft/world/item/crafting/Recipe;)Z\n      42: ifne          46\n      45: return\n      46: aload_0\n      47: invokevirtual #126                // Method getProcessedRecipeTrigger:()Ljava/util/Optional;"
+        },
+        {
+          "行": 194,
+          "字节码": "      39: invokestatic  #123                // Method com/simibubi/create/content/processing/basin/BasinRecipe.apply:(Lcom/simibubi/create/content/processing/basin/BasinBlockEntity;Lnet/minecraft/world/item/crafting/Recipe;)Z\n      42: ifne          46\n      45: return\n      46: aload_0\n      47: invokevirtual #126                // Method getProcessedRecipeTrigger:()Ljava/util/Optional;\n      50: aload_0\n      51: invokedynamic #129,  0            // InvokeDynamic #2:accept:(Lcom/simibubi/create/content/processing/basin/BasinOperatingBlockEntity;)Ljava/util/function/Consumer;\n      56: invokevirtual #133                // Method java/util/Optional.ifPresent:(Ljava/util/function/Consumer;)V\n      59: aload_2"
+        },
+        {
+          "行": 369,
+          "字节码": "      39: checkcast     #112                // class com/simibubi/create/content/processing/basin/BasinBlockEntity\n      42: invokestatic  #271                // Method java/util/Optional.of:(Ljava/lang/Object;)Ljava/util/Optional;\n      45: areturn\n\n  protected java.util.Optional<com.simibubi.create.foundation.advancement.CreateAdvancement> getProcessedRecipeTrigger();\n    Code:\n       0: invokestatic  #254                // Method java/util/Optional.empty:()Ljava/util/Optional;\n       3: areturn\n"
+        }
+      ],
+      "字节码sha256": "ca63c8db039a99457cfe1f356fff662b342769ed2d3d0d28122c629a99c19521"
+    },
+    {
+      "项": "Create投入与产出",
+      "类": "com.simibubi.create.content.processing.basin.BasinBlockEntity",
+      "jar": "test-server/mods/create-1.21.1-6.0.10.jar",
+      "sha256": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a",
+      "退出码": 0,
+      "字节码sha256": "7e90ced4daec284d3e2bf63c44d4510e918f22bf0381e312a355adfa0f819db8",
+      "摘录": [
+        {
+          "行": 1277,
+          "字节码": "       5: return\n\n  public com.simibubi.create.foundation.item.SmartInventory getInputInventory();\n    Code:\n       0: aload_0\n       1: getfield      #12                 // Field inputInventory:Lcom/simibubi/create/content/processing/basin/BasinInventory;\n       4: areturn\n\n  public com.simibubi.create.foundation.item.SmartInventory getOutputInventory();\n    Code:\n       0: aload_0\n       1: getfield      #36                 // Field outputInventory:Lcom/simibubi/create/foundation/item/SmartInventory;\n       4: areturn\n"
+        },
+        {
+          "行": 1283,
+          "字节码": "       4: areturn\n\n  public com.simibubi.create.foundation.item.SmartInventory getOutputInventory();\n    Code:\n       0: aload_0\n       1: getfield      #36                 // Field outputInventory:Lcom/simibubi/create/foundation/item/SmartInventory;\n       4: areturn\n\n  public boolean canContinueProcessing();\n    Code:\n       0: aload_0\n       1: getfield      #123                // Field spoutputBuffer:Ljava/util/List;\n       4: invokeinterface #573,  1          // InterfaceMethod java/util/List.isEmpty:()Z\n       9: ifeq          28"
+        },
+        {
+          "行": 1304,
+          "字节码": "      29: ireturn\n\n  public boolean acceptOutputs(java.util.List<net.minecraft.world.item.ItemStack>, java.util.List<net.neoforged.neoforge.fluids.FluidStack>, boolean);\n    Code:\n       0: aload_0\n       1: getfield      #36                 // Field outputInventory:Lcom/simibubi/create/foundation/item/SmartInventory;\n       4: invokevirtual #726                // Method com/simibubi/create/foundation/item/SmartInventory.allowInsertion:()Lcom/simibubi/create/foundation/item/SmartInventory;\n       7: pop\n       8: aload_0\n       9: getfield      #92                 // Field outputTank:Lcom/simibubi/create/foundation/blockEntity/behaviour/fluid/SmartFluidTankBehaviour;\n      12: invokevirtual #729                // Method com/simibubi/create/foundation/blockEntity/behaviour/fluid/SmartFluidTankBehaviour.allowInsertion:()Lcom/simibubi/create/foundation/blockEntity/behaviour/fluid/SmartFluidTankBehaviour;\n      15: pop\n      16: aload_0\n      17: aload_1"
+        },
+        {
+          "行": 1599,
+          "字节码": "      52: ireturn\n\n  public void readOnlyItems(net.minecraft.nbt.CompoundTag, net.minecraft.core.HolderLookup$Provider);\n    Code:\n       0: aload_0\n       1: getfield      #12                 // Field inputInventory:Lcom/simibubi/create/content/processing/basin/BasinInventory;\n       4: aload_2\n       5: aload_1\n       6: ldc           #241                // String InputItems\n       8: invokevirtual #243                // Method net/minecraft/nbt/CompoundTag.getCompound:(Ljava/lang/String;)Lnet/minecraft/nbt/CompoundTag;\n      11: invokevirtual #249                // Method com/simibubi/create/content/processing/basin/BasinInventory.deserializeNBT:(Lnet/minecraft/core/HolderLookup$Provider;Lnet/minecraft/nbt/CompoundTag;)V\n      14: aload_0\n      15: getfield      #36                 // Field outputInventory:Lcom/simibubi/create/foundation/item/SmartInventory;\n      18: aload_2"
+        }
+      ]
+    },
+    {
+      "项": "Create进度归属",
+      "类": "com.simibubi.create.foundation.advancement.AdvancementBehaviour",
+      "jar": "test-server/mods/create-1.21.1-6.0.10.jar",
+      "sha256": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a",
+      "退出码": 0,
+      "字节码sha256": "c366dd1a8f058948ce547466a19539409e5d76b389d66a99e4813e4ab231d58c",
+      "摘录": [
+        {
+          "行": 5,
+          "字节码": "  public static final com.simibubi.create.foundation.blockEntity.behaviour.BehaviourType<com.simibubi.create.foundation.advancement.AdvancementBehaviour> TYPE;\n\n  private java.util.UUID playerId;\n\n  private final java.util.Set<com.simibubi.create.foundation.advancement.CreateAdvancement> advancements;\n\n  public com.simibubi.create.foundation.advancement.AdvancementBehaviour(com.simibubi.create.foundation.blockEntity.SmartBlockEntity, com.simibubi.create.foundation.advancement.CreateAdvancement...);\n    Code:\n       0: aload_0\n       1: aload_1\n       2: invokespecial #1                  // Method com/simibubi/create/foundation/blockEntity/behaviour/BlockEntityBehaviour.\"<init>\":(Lcom/simibubi/create/foundation/blockEntity/SmartBlockEntity;)V\n       5: aload_0\n       6: new           #7                  // class java/util/HashSet\n       9: dup"
+        },
+        {
+          "行": 36,
+          "字节码": "    Code:\n       0: aload_0\n       1: getfield      #28                 // Field playerId:Ljava/util/UUID;\n       4: ifnull        11\n       7: iconst_1\n       8: goto          12\n      11: iconst_0\n      12: ireturn\n\n  public void setPlayer(java.util.UUID);\n    Code:\n       0: aload_0\n       1: invokevirtual #32                 // Method getWorld:()Lnet/minecraft/world/level/Level;\n       4: aload_1"
+        },
+        {
+          "行": 55,
+          "字节码": "      14: aload_0\n      15: aload_1\n      16: putfield      #28                 // Field playerId:Ljava/util/UUID;\n      19: aload_0\n      20: invokevirtual #42                 // Method removeAwarded:()V\n      23: aload_0\n      24: getfield      #45                 // Field blockEntity:Lcom/simibubi/create/foundation/blockEntity/SmartBlockEntity;\n      27: invokevirtual #49                 // Method com/simibubi/create/foundation/blockEntity/SmartBlockEntity.setChanged:()V\n      30: return\n\n  public void initialize();\n    Code:\n       0: aload_0\n       1: invokespecial #54                 // Method com/simibubi/create/foundation/blockEntity/behaviour/BlockEntityBehaviour.initialize:()V"
+        },
+        {
+          "行": 91,
+          "字节码": "      38: aload_0\n      39: aconst_null\n      40: putfield      #28                 // Field playerId:Ljava/util/UUID;\n      43: aload_0\n      44: getfield      #45                 // Field blockEntity:Lcom/simibubi/create/foundation/blockEntity/SmartBlockEntity;\n      47: invokevirtual #49                 // Method com/simibubi/create/foundation/blockEntity/SmartBlockEntity.setChanged:()V\n      50: return\n\n  public void awardPlayerIfNear(com.simibubi.create.foundation.advancement.CreateAdvancement, int);\n    Code:\n       0: aload_0\n       1: invokevirtual #57                 // Method getPlayer:()Lnet/minecraft/world/entity/player/Player;\n       4: astore_3\n       5: aload_3"
+        },
+        {
+          "行": 151,
+          "字节码": "      22: return\n\n  private net.minecraft.world.entity.player.Player getPlayer();\n    Code:\n       0: aload_0\n       1: getfield      #28                 // Field playerId:Ljava/util/UUID;\n       4: ifnonnull     9\n       7: aconst_null\n       8: areturn\n       9: aload_0\n      10: invokevirtual #32                 // Method getWorld:()Lnet/minecraft/world/level/Level;\n      13: aload_0\n      14: getfield      #28                 // Field playerId:Ljava/util/UUID;\n      17: invokevirtual #36                 // Method net/minecraft/world/level/Level.getPlayerByUUID:(Ljava/util/UUID;)Lnet/minecraft/world/entity/player/Player;"
+        },
+        {
+          "行": 154,
+          "字节码": "    Code:\n       0: aload_0\n       1: getfield      #28                 // Field playerId:Ljava/util/UUID;\n       4: ifnonnull     9\n       7: aconst_null\n       8: areturn\n       9: aload_0\n      10: invokevirtual #32                 // Method getWorld:()Lnet/minecraft/world/level/Level;\n      13: aload_0\n      14: getfield      #28                 // Field playerId:Ljava/util/UUID;\n      17: invokevirtual #36                 // Method net/minecraft/world/level/Level.getPlayerByUUID:(Ljava/util/UUID;)Lnet/minecraft/world/entity/player/Player;\n      20: areturn\n\n  public void write(net.minecraft.nbt.CompoundTag, net.minecraft.core.HolderLookup$Provider, boolean);"
+        },
+        {
+          "行": 161,
+          "字节码": "      10: invokevirtual #32                 // Method getWorld:()Lnet/minecraft/world/level/Level;\n      13: aload_0\n      14: getfield      #28                 // Field playerId:Ljava/util/UUID;\n      17: invokevirtual #36                 // Method net/minecraft/world/level/Level.getPlayerByUUID:(Ljava/util/UUID;)Lnet/minecraft/world/entity/player/Player;\n      20: areturn\n\n  public void write(net.minecraft.nbt.CompoundTag, net.minecraft.core.HolderLookup$Provider, boolean);\n    Code:\n       0: aload_0\n       1: aload_1\n       2: aload_2\n       3: iload_3\n       4: invokespecial #105                // Method com/simibubi/create/foundation/blockEntity/behaviour/BlockEntityBehaviour.write:(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/core/HolderLookup$Provider;Z)V\n       7: aload_0"
+        },
+        {
+          "行": 165,
+          "字节码": "      20: areturn\n\n  public void write(net.minecraft.nbt.CompoundTag, net.minecraft.core.HolderLookup$Provider, boolean);\n    Code:\n       0: aload_0\n       1: aload_1\n       2: aload_2\n       3: iload_3\n       4: invokespecial #105                // Method com/simibubi/create/foundation/blockEntity/behaviour/BlockEntityBehaviour.write:(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/core/HolderLookup$Provider;Z)V\n       7: aload_0\n       8: getfield      #28                 // Field playerId:Ljava/util/UUID;\n      11: ifnull        24\n      14: aload_1\n      15: ldc           #109                // String Owner"
+        },
+        {
+          "行": 173,
+          "字节码": "       4: invokespecial #105                // Method com/simibubi/create/foundation/blockEntity/behaviour/BlockEntityBehaviour.write:(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/core/HolderLookup$Provider;Z)V\n       7: aload_0\n       8: getfield      #28                 // Field playerId:Ljava/util/UUID;\n      11: ifnull        24\n      14: aload_1\n      15: ldc           #109                // String Owner\n      17: aload_0\n      18: getfield      #28                 // Field playerId:Ljava/util/UUID;\n      21: invokevirtual #111                // Method net/minecraft/nbt/CompoundTag.putUUID:(Ljava/lang/String;Ljava/util/UUID;)V\n      24: return\n\n  public void read(net.minecraft.nbt.CompoundTag, net.minecraft.core.HolderLookup$Provider, boolean);\n    Code:\n       0: aload_0"
+        },
+        {
+          "行": 178,
+          "字节码": "      15: ldc           #109                // String Owner\n      17: aload_0\n      18: getfield      #28                 // Field playerId:Ljava/util/UUID;\n      21: invokevirtual #111                // Method net/minecraft/nbt/CompoundTag.putUUID:(Ljava/lang/String;Ljava/util/UUID;)V\n      24: return\n\n  public void read(net.minecraft.nbt.CompoundTag, net.minecraft.core.HolderLookup$Provider, boolean);\n    Code:\n       0: aload_0\n       1: aload_1\n       2: aload_2\n       3: iload_3\n       4: invokespecial #117                // Method com/simibubi/create/foundation/blockEntity/behaviour/BlockEntityBehaviour.read:(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/core/HolderLookup$Provider;Z)V\n       7: aload_1"
+        },
+        {
+          "行": 182,
+          "字节码": "      24: return\n\n  public void read(net.minecraft.nbt.CompoundTag, net.minecraft.core.HolderLookup$Provider, boolean);\n    Code:\n       0: aload_0\n       1: aload_1\n       2: aload_2\n       3: iload_3\n       4: invokespecial #117                // Method com/simibubi/create/foundation/blockEntity/behaviour/BlockEntityBehaviour.read:(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/core/HolderLookup$Provider;Z)V\n       7: aload_1\n       8: ldc           #109                // String Owner\n      10: invokevirtual #120                // Method net/minecraft/nbt/CompoundTag.contains:(Ljava/lang/String;)Z\n      13: ifeq          26\n      16: aload_0"
+        },
+        {
+          "行": 197,
+          "字节码": "      18: ldc           #109                // String Owner\n      20: invokevirtual #123                // Method net/minecraft/nbt/CompoundTag.getUUID:(Ljava/lang/String;)Ljava/util/UUID;\n      23: putfield      #28                 // Field playerId:Ljava/util/UUID;\n      26: return\n\n  public com.simibubi.create.foundation.blockEntity.behaviour.BehaviourType<?> getType();\n    Code:\n       0: getstatic     #127                // Field TYPE:Lcom/simibubi/create/foundation/blockEntity/behaviour/BehaviourType;\n       3: areturn\n\n  public static void tryAward(net.minecraft.world.level.BlockGetter, net.minecraft.core.BlockPos, com.simibubi.create.foundation.advancement.CreateAdvancement);\n    Code:\n       0: aload_0\n       1: aload_1"
+        },
+        {
+          "行": 220,
+          "字节码": "      21: return\n\n  public static void setPlacedBy(net.minecraft.world.level.Level, net.minecraft.core.BlockPos, net.minecraft.world.entity.LivingEntity);\n    Code:\n       0: aload_0\n       1: aload_1\n       2: getstatic     #127                // Field TYPE:Lcom/simibubi/create/foundation/blockEntity/behaviour/BehaviourType;\n       5: invokestatic  #131                // Method com/simibubi/create/foundation/blockEntity/behaviour/BlockEntityBehaviour.get:(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lcom/simibubi/create/foundation/blockEntity/behaviour/BehaviourType;)Lcom/simibubi/create/foundation/blockEntity/behaviour/BlockEntityBehaviour;\n       8: checkcast     #13                 // class com/simibubi/create/foundation/advancement/AdvancementBehaviour\n      11: astore_3\n      12: aload_3\n      13: ifnonnull     17\n      16: return\n      17: aload_2"
+        }
+      ]
+    },
+    {
+      "项": "神化实际掉落上下文",
+      "类": "dev.shadowsoffire.apotheosis.loot.modifiers.ContextualLootModifier",
+      "jar": "test-server/mods/Apotheosis-1.21.1-8.9.0.jar",
+      "sha256": "23a8b4a21d0d8744f097c77c8a96fcba14c4b95f3b1bb542412f40dab272872e",
+      "退出码": 0,
+      "字节码": "Compiled from \"ContextualLootModifier.java\"\npublic abstract class dev.shadowsoffire.apotheosis.loot.modifiers.ContextualLootModifier extends net.neoforged.neoforge.common.loot.LootModifier {\n  protected dev.shadowsoffire.apotheosis.loot.modifiers.ContextualLootModifier(net.minecraft.world.level.storage.loot.predicates.LootItemCondition[]);\n    Code:\n       0: aload_0\n       1: aload_1\n       2: invokespecial #1                  // Method net/neoforged/neoforge/common/loot/LootModifier.\"<init>\":([Lnet/minecraft/world/level/storage/loot/predicates/LootItemCondition;)V\n       5: return\n\n  protected final it.unimi.dsi.fastutil.objects.ObjectArrayList<net.minecraft.world.item.ItemStack> doApply(it.unimi.dsi.fastutil.objects.ObjectArrayList<net.minecraft.world.item.ItemStack>, net.minecraft.world.level.storage.loot.LootContext);\n    Code:\n       0: aload_2\n       1: invokestatic  #7                  // Method dev/shadowsoffire/apotheosis/tiers/GenContext.forLoot:(Lnet/minecraft/world/level/storage/loot/LootContext;)Ldev/shadowsoffire/apotheosis/tiers/GenContext;\n       4: astore_3\n       5: aload_3\n       6: ifnull        17\n       9: aload_0\n      10: aload_1\n      11: aload_2\n      12: aload_3\n      13: invokevirtual #13                 // Method doApply:(Lit/unimi/dsi/fastutil/objects/ObjectArrayList;Lnet/minecraft/world/level/storage/loot/LootContext;Ldev/shadowsoffire/apotheosis/tiers/GenContext;)Lit/unimi/dsi/fastutil/objects/ObjectArrayList;\n      16: areturn\n      17: aload_1\n      18: areturn\n\n  protected abstract it.unimi.dsi.fastutil.objects.ObjectArrayList<net.minecraft.world.item.ItemStack> doApply(it.unimi.dsi.fastutil.objects.ObjectArrayList<net.minecraft.world.item.ItemStack>, net.minecraft.world.level.storage.loot.LootContext, dev.shadowsoffire.apotheosis.tiers.GenContext);\n}\n",
+      "字节码sha256": "e490a7dc631fe08c6264f6d1a5195141f2b95caaf65ace6d13e3ec5157cef99c"
+    },
+    {
+      "项": "神化掉落选人及档位",
+      "类": "dev.shadowsoffire.apotheosis.tiers.GenContext",
+      "jar": "test-server/mods/Apotheosis-1.21.1-8.9.0.jar",
+      "sha256": "23a8b4a21d0d8744f097c77c8a96fcba14c4b95f3b1bb542412f40dab272872e",
+      "退出码": 0,
+      "字节码sha256": "9ab0b1fe92bac2ff04449bc730d118d5fe57b8838c6872abae1367af45927458",
+      "摘录": [
+        "  public static dev.shadowsoffire.apotheosis.tiers.GenContext forLoot(net.minecraft.world.level.storage.loot.LootContext);\n    Code:\n       0: aload_0\n       1: invokestatic  #83                 // Method findPlayer:(Lnet/minecraft/world/level/storage/loot/LootContext;)Lnet/minecraft/world/entity/player/Player;\n       4: astore_1\n       5: aload_1\n       6: ifnull        51\n       9: new           #8                  // class dev/shadowsoffire/apotheosis/tiers/GenContext\n      12: dup\n      13: aload_0\n      14: invokevirtual #87                 // Method net/minecraft/world/level/storage/loot/LootContext.getRandom:()Lnet/minecraft/util/RandomSource;\n      17: aload_1\n      18: invokestatic  #39                 // Method dev/shadowsoffire/apotheosis/tiers/WorldTier.getTier:(Lnet/minecraft/world/entity/player/Player;)Ldev/shadowsoffire/apotheosis/tiers/WorldTier;\n      21: aload_0\n      22: invokevirtual #90                 // Method net/minecraft/world/level/storage/loot/LootContext.getLuck:()F\n      25: aload_0\n      26: invokevirtual #91                 // Method net/minecraft/world/level/storage/loot/LootContext.getLevel:()Lnet/minecraft/server/level/ServerLevel;\n      29: invokevirtual #95                 // Method net/minecraft/server/level/ServerLevel.dimension:()Lnet/minecraft/resources/ResourceKey;\n      32: aload_0\n      33: invokevirtual #91                 // Method net/minecraft/world/level/storage/loot/LootContext.getLevel:()Lnet/minecraft/server/level/ServerLevel;\n      36: aload_1\n      37: invokevirtual #67                 // Method net/minecraft/world/entity/player/Player.blockPosition:()Lnet/minecraft/core/BlockPos;\n      40: invokevirtual #98                 // Method net/minecraft/server/level/ServerLevel.getBiome:(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/core/Holder;\n      43: aload_1\n      44: invokestatic  #58                 // Method dev/shadowsoffire/apotheosis/compat/GameStagesCompat.getStages:(Lnet/minecraft/world/entity/player/Player;)Ljava/util/Set;\n      47: invokespecial #64                 // Method \"<init>\":(Lnet/minecraft/util/RandomSource;Ldev/shadowsoffire/apotheosis/tiers/WorldTier;FLnet/minecraft/resources/ResourceKey;Lnet/minecraft/core/Holder;Ljava/util/Set;)V\n      50: areturn\n      51: aconst_null\n      52: areturn\n",
+        "  public static net.minecraft.world.entity.player.Player findPlayer(net.minecraft.world.level.storage.loot.LootContext);\n    Code:\n       0: aload_0\n       1: getstatic     #133                // Field net/minecraft/world/level/storage/loot/parameters/LootContextParams.THIS_ENTITY:Lnet/minecraft/world/level/storage/loot/parameters/LootContextParam;\n       4: invokevirtual #139                // Method net/minecraft/world/level/storage/loot/LootContext.getParamOrNull:(Lnet/minecraft/world/level/storage/loot/parameters/LootContextParam;)Ljava/lang/Object;\n       7: astore_2\n       8: aload_2\n       9: instanceof    #34                 // class net/minecraft/world/entity/player/Player\n      12: ifeq          22\n      15: aload_2\n      16: checkcast     #34                 // class net/minecraft/world/entity/player/Player\n      19: astore_1\n      20: aload_1\n      21: areturn\n      22: aload_0\n      23: getstatic     #143                // Field net/minecraft/world/level/storage/loot/parameters/LootContextParams.ATTACKING_ENTITY:Lnet/minecraft/world/level/storage/loot/parameters/LootContextParam;\n      26: invokevirtual #139                // Method net/minecraft/world/level/storage/loot/LootContext.getParamOrNull:(Lnet/minecraft/world/level/storage/loot/parameters/LootContextParam;)Ljava/lang/Object;\n      29: astore_2\n      30: aload_2\n      31: instanceof    #34                 // class net/minecraft/world/entity/player/Player\n      34: ifeq          44\n      37: aload_2\n      38: checkcast     #34                 // class net/minecraft/world/entity/player/Player\n      41: astore_1\n      42: aload_1\n      43: areturn\n      44: aload_0\n      45: getstatic     #146                // Field net/minecraft/world/level/storage/loot/parameters/LootContextParams.DIRECT_ATTACKING_ENTITY:Lnet/minecraft/world/level/storage/loot/parameters/LootContextParam;\n      48: invokevirtual #139                // Method net/minecraft/world/level/storage/loot/LootContext.getParamOrNull:(Lnet/minecraft/world/level/storage/loot/parameters/LootContextParam;)Ljava/lang/Object;\n      51: astore_2\n      52: aload_2\n      53: instanceof    #34                 // class net/minecraft/world/entity/player/Player\n      56: ifeq          66\n      59: aload_2\n      60: checkcast     #34                 // class net/minecraft/world/entity/player/Player\n      63: astore_1\n      64: aload_1\n      65: areturn\n      66: aload_0\n      67: getstatic     #149                // Field net/minecraft/world/level/storage/loot/parameters/LootContextParams.LAST_DAMAGE_PLAYER:Lnet/minecraft/world/level/storage/loot/parameters/LootContextParam;\n      70: invokevirtual #139                // Method net/minecraft/world/level/storage/loot/LootContext.getParamOrNull:(Lnet/minecraft/world/level/storage/loot/parameters/LootContextParam;)Ljava/lang/Object;\n      73: ifnull        87\n      76: aload_0\n      77: getstatic     #149                // Field net/minecraft/world/level/storage/loot/parameters/LootContextParams.LAST_DAMAGE_PLAYER:Lnet/minecraft/world/level/storage/loot/parameters/LootContextParam;\n      80: invokevirtual #139                // Method net/minecraft/world/level/storage/loot/LootContext.getParamOrNull:(Lnet/minecraft/world/level/storage/loot/parameters/LootContextParam;)Ljava/lang/Object;\n      83: checkcast     #34                 // class net/minecraft/world/entity/player/Player\n      86: areturn\n      87: aconst_null\n      88: areturn\n"
+      ]
+    }
+  ],
+  "静态判断": [
+    "神化FinalizeSpawn原生选择最近玩家再构造GenContext，后依该tier对实体应用TierAugment，现有字节码没有区域固定档位接口。",
+    "出生点安全脚本取消NATURAL的证据与旧null位置一致，圈外实跑可检验该夹具原因。",
+    "Create盆配方应用和产出接收不带玩家参数。AdvancementBehaviour保留的playerId用于进度奖励，需结合真实放置/投入和序列化来核归属，静态签名无法证明共有授权及持续失权。"
+  ],
+  "独立重跑前": {
+    "时间": "2026-11-13T17:56:09.265893",
+    "机器": "ld-win",
+    "场景": "p15b_create_owner",
+    "哈希": {
+      "tools/scenarios/p15b_create_owner.js": "799aae2be01f958e7f9d90faa903688527b6e85d1d341e1214dff0946ed53277",
+      "tools/scenarios/_lib.js": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898"
+    },
+    "动作": "沿同一冻结场景独立真实放置/自然加工/Owner对照",
+    "状态": "17:55主窗口明确释放ld-win且remote重核空闲，已重新认领，准备执行",
+    "哈希核实": true,
+    "远端执行时核实": {
+      "时间": "11-13 17:56",
+      "机器": "ld-win",
+      "tools/scenarios/p15b_create_owner.js": "799aae2be01f958e7f9d90faa903688527b6e85d1d341e1214dff0946ed53277",
+      "test-server/kubejs/server_scripts/99_scenario.js": "799aae2be01f958e7f9d90faa903688527b6e85d1d341e1214dff0946ed53277",
+      "tools/scenarios/_lib.js": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898",
+      "test-server/kubejs/server_scripts/98_scenario_lib.js": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898",
+      "命令": "ssh ld-win cd minecraft后sha256sum四个文件",
+      "退出码": 0
+    }
+  },
+  "独立重跑": {
+    "命令": "LD_TEST_HOST=ld-win tools/scripts/remote.sh scenario p15b_create_owner",
+    "退出码": 0,
+    "证据": "tools/reports/scenario/p15b_create_owner-1113-1756.json",
+    "证据sha256": "4bb7c4622a8c814ae5615b3695aeed280adc183945e5554e965dcccddb6eb13b",
+    "检查": {
+      "setup.玩家真实放置搅拌器": true,
+      "setup.盆与搅拌器已搭建": true,
+      "check.无人在场自然加工安山合金": true
+    },
+    "原始阶段": {
+      "setup": {
+        "checks": {
+          "玩家真实放置搅拌器": true,
+          "盆与搅拌器已搭建": true
+        },
+        "notes": {
+          "实际方块": "create:mechanical_mixer",
+          "放置动作及Owner": {
+            "result": "CONSUME",
+            "placer": "df877914-f67b-442b-a6d0-bfdae17a86e6",
+            "owner": "df877914-f67b-442b-a6d0-bfdae17a86e6"
+          },
+          "投入方式": "自动化接口投入作为准备，不模拟玩家身份；加工由机器自然 tick 进行。"
+        },
+        "error": ""
+      },
+      "check": {
+        "checks": {
+          "无人在场自然加工安山合金": true
+        },
+        "notes": {
+          "盆内物品": [
+            "输出:create:andesite_alloy:1"
+          ],
+          "搅拌器速度": 64,
+          "放置者与加工后Owner": {
+            "placer": "df877914-f67b-442b-a6d0-bfdae17a86e6",
+            "before": "df877914-f67b-442b-a6d0-bfdae17a86e6",
+            "after": "df877914-f67b-442b-a6d0-bfdae17a86e6"
+          },
+          "归属边界": "Owner 属于进度行为；自动输入无投入者身份，Owner 不证明共有人或加工授权。",
+          "边界": "本例不证明投入者、共有人、持续授权、失权恢复和缓存。"
+        },
+        "error": ""
+      }
+    },
+    "启动秒": 26,
+    "TPS": 20.0,
+    "执行模型": "gpt-6.1-sol/high",
+    "结果": "真实玩家放置后Owner等于UUID，玩家退出后接口自动投入，原生64RPM加工安山合金1；与Terra3/3一致"
+  },
+  "ERROR差集": {
+    "基线": "tools/reports/scenario/p15b_create_owner-1113-1752.json",
+    "基线sha256": "147678c235ac631d168cbe4c50c46e06300d0d5b17ca22e157001f48966e0e2e",
+    "当前": "tools/reports/scenario/p15b_create_owner-1113-1756.json",
+    "基线签名数": 30,
+    "当前签名数": 30,
+    "新增": {},
+    "计数变化": {},
+    "边界": "保留30类既有ERROR/警告签名。当前对照为两次相同Create场景；发布全包净化仍由发布卡处理。"
+  },
+  "最终判断": {
+    "通过": [
+      "Create该链真实放置与Owner局部一致",
+      "玩家退出后该链自然加工",
+      "神化/Create两项实际jar独立反查与现有报告局部判断一致"
+    ],
+    "未通过或未测": [
+      "神化实际生成属性、掉落与跨区固定档位，本批两轮夹具失败，修复未复跑，运行源哈希未知",
+      "Create投入者/共有人/持续授权/失权暂停/恢复/缓存",
+      "AE2/Mekanism自然机器链",
+      "图形客户端、真人多人和长期运行"
+    ],
+    "母卡": "保持待补证；XH11仅可采用已证放置入口，生产授权方案仍待挂钩实证，XH6神化隔离依赖未放行"
+  },
+  "收工核实": {
+    "时间": "2026-11-13T17:59:28.221279",
+    "机器": "ld-win空闲，无remote锁，最后退出0",
+    "临时脚本": "远端99_scenario.js与98_scenario_lib.js均已清理",
+    "静检": "两个最终场景node --check均退出0，git diff --check本卡/结论b退出0",
+    "共享夹具sha256": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898"
+  }
+}

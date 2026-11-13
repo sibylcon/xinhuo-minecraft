@@ -1,0 +1,51 @@
+{
+  "时间": "2026-11-13T18:19:36.121394+08:00",
+  "执行及终核": "gpt-6.1-sol/high",
+  "独立复核": "gpt-6.1-terra/high",
+  "状态": "本批完成，XH8功能与事务可供后续接线，候选数值及全旅程仍待对应卡",
+  "最终SHA256": {
+    "pack/kubejs/config/liandong_economy.json": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
+    "pack/kubejs/config/liandong_services.json": "c7a2616afd52ff1e561df3fcbf81bdeb85cf9c02ba3fe593aa22c0a555217a4d",
+    "pack/kubejs/server_scripts/20_economy.js": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
+    "pack/kubejs/server_scripts/xh_services.js": "b555ac9d7c47e791b944f26f2d929f4adb4cc8b05fc1723477ebc621d62dc92a",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+    "tools/scenarios/xh8.js": "46d09ae60023e026eec918319e464e29d51ca93a0cc4ecf34974868593dec0aa",
+    "tools/scenarios/xh8_review.js": "c798e6fcd70879530fe495031ba36d89065ac104c0001ed70c330dfb8d256ea2",
+    "tools/scenarios/xh8_persist.js": "4c7c92d30801484ca63bee399c90cc72f186aa680fe94daf937b90493226e044",
+    "docs/任务/XH8-首段收入与服务费用.md": "a3ca17b8621a51550f629ac28d88ad026e7765f6d6eb3de030fba950fff983fa",
+    "docs/任务/README.md": "3ce8867937d04cf7c0c18ff393fa6513946a83ba166341f40ad7bb85ccbaa67f",
+    "tools/scripts/item_ledger.json": "cec0d64ea28f8e4dce8de5d380193037c45e3c726c4433f0da43c9ba417b6374",
+    "tools/scripts/combat_ledger.json": "50aff6e9b34f244885e36ccf4ac4d563e611fb50a6da5f353f01d20aff3eeddc",
+    "tools/scripts/mobility_ledger.json": "c2ff79df753843b592cac69ac6de2b88813263c3e19e1ad6833de5c0c9a79cb1",
+    "tools/scripts/economy_ledger.json": "c9a21b14d4e254febab4b34a13a8b9d24efeda510a38c0cda3f9e8ea677427d0",
+    "STATUS.md": "3516b6dfb59b11c347c216d26a7355c84d34b593263c3bd04a9bc3896d284826",
+    "docs/验收矩阵.md": "452172a58886fc34a22a38a6aefa6b816980029873669ca4fbdb0eb957654973",
+    "tools/reports/xh8/认领.json": "30ef6e84d7b693126b860933544964b8c628a881ebeba60cd13812dd45229d9a",
+    "tools/reports/xh8/候选冻结.json": "dfdc1fffed2019ec0ab650c43e6b4196bc6973f04a026adb9ae9d6f29cbd8f23",
+    "tools/reports/xh8/结论.json": "f624a7b1a5921efb9b965806e85861f196ffc3e9b385bbcd893b8c1e624ace48",
+    "tools/reports/xh8/独立复核.json": "c4b9632013868f7a70de5a12c6cab19809e6288e89173d11890e55111fb28535",
+    "tools/reports/xh8/轮值反证.json": "35ee953fa68af547bd730554bd5c2425189ba8fbbd162f824d20c16db11f9bbc",
+    "tools/reports/xh8/首段收支.md": "99fed74b76c613ae60ddc9b46593dace7b2c63fe2e8fc07a06ac91096a4cd009",
+    "tools/reports/scenario/xh8-1113-1806.json": "88e5eef001b1c81d8618f9515492290a6e3dc8346b5beabfa485e6faf9de5d81",
+    "tools/reports/scenario/xh8_review-1113-1806.json": "3ae1fb8506989f4bb8958b50c8a7363e81511e1d22a79208ebec78f1827ce61d",
+    "tools/reports/scenario/xh8_persist-1113-1809.json": "88b290262351ccf16e9d8941fa8caf4796cda6470c26f7593ac8a0dd72baae87",
+    "tools/reports/scenario/xh8_persist-1113-1811.json": "1db0d99e650a38eb0b8fd271008e612074e09f4a8c7b53a352bb9da35b23e125"
+  },
+  "批内窗口": [
+    {
+      "任务": "P15b 权限与生产补证",
+      "threadId": "01a1d440-d647-7241-aff2-24465e775518",
+      "结论": "Create执行及独立复跑各3/3；神化夹具止线，真实属性/掉落/跨区未证"
+    },
+    {
+      "任务": "XH10 家园安全实现",
+      "threadId": "01a1d441-15d3-7e22-9092-cf04739a79d1",
+      "结论": "安全19/19、独立15/15、跨Java建筑/机器保留，来源迁移待XH6"
+    }
+  ],
+  "下一步": "先核本清单与STATUS，XH11按P15b已证入口实施；XH13准备收藏与生产。XH6所需神化未证能力另按证据处理，旧来源保留。",
+  "机器": "ld-test与ld-win均已确认空闲；ld-win恢复由另一用户授权窗口完成，本卡只使用恢复后的环境。",
+  "范围外变化": "项目管理观察网页及运维手册的外部变化均保留，未覆盖。",
+  "正式进度": "完整M1、正式猎场、自然节奏、共享生产授权仍待实证；本轮未新建Git提交。",
+  "断点核实": "核结论与原生21/17/2/4报告，再核文件哈希与当前占用；已通过项沿原证据，源有新变化再按影响补回归。"
+}

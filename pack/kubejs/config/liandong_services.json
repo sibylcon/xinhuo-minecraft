@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "currency": "copper",
+  "quote_seconds": 60,
+  "discount_per_level": 0.0015,
+  "minimum_multiplier": 0.6,
+  "services": {
+    "public_spawn": {
+      "name": "生存公共驿站",
+      "icon": "minecraft:compass",
+      "base": 20,
+      "stage": 0,
+      "enabled": true,
+      "destination": {"type": "spawn", "dim": "minecraft:overworld"}
+    },
+    "hunting_1": {
+      "name": "猎场 I",
+      "icon": "minecraft:iron_sword",
+      "base": 50,
+      "stage": 0,
+      "enabled": false,
+      "reason": "猎场尚在建设，正式入口随猎场开放",
+      "destination": null
+    },
+    "hunting_2": {
+      "name": "猎场 II",
+      "icon": "minecraft:shield",
+      "base": 75,
+      "stage": 1,
+      "enabled": false,
+      "reason": "猎场尚在建设，正式入口随猎场开放",
+      "destination": null
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "复核模型": "gpt-6.1-terra / high",
+  "费用": "未知",
+  "范围": "XH8 candidate5 独立技术复核；最终把关由 Sol 完成",
+  "结论": "对级局部复核通过：故障场景17/17，独立真实菜单交货与写档场2/2；跨Java第二进程由Sol待测。",
+  "哈希": {
+    "pack/kubejs/server_scripts/20_economy.js": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
+    "pack/kubejs/server_scripts/xh_services.js": "b555ac9d7c47e791b944f26f2d929f4adb4cc8b05fc1723477ebc621d62dc92a",
+    "pack/kubejs/config/liandong_services.json": "c7a2616afd52ff1e561df3fcbf81bdeb85cf9c02ba3fe593aa22c0a555217a4d",
+    "tools/scenarios/xh8_review.js": "c798e6fcd70879530fe495031ba36d89065ac104c0001ed70c330dfb8d256ea2",
+    "tools/scenarios/xh8_persist.js": "4c7c92d30801484ca63bee399c90cc72f186aa680fe94daf937b90493226e044",
+    "tools/reports/scenario/xh8_review-1113-1806.json": "3ae1fb8506989f4bb8958b50c8a7363e81511e1d22a79208ebec78f1827ce61d",
+    "tools/reports/scenario/xh8_persist-1113-1809.json": "88b290262351ccf16e9d8941fa8caf4796cda6470c26f7593ac8a0dd72baae87"
+  },
+  "独立故障场景": {
+    "报告": "tools/reports/scenario/xh8_review-1113-1806.json",
+    "检查": {
+      "默认spawn路线能解析安全落点并报价": true,
+      "低中高等级折扣向上取整和六折下限": true,
+      "非法基础价格拒绝": true,
+      "报价实际读取低中高综合等级": true,
+      "付款保存前异常重载后不扣钱无行程": true,
+      "付款保存后异常重载保留一次扣费与paid": true,
+      "已付行程阻止新报价覆盖": true,
+      "退款同令牌重复不复制钱": true,
+      "两个JS入口读写同一KubeJS容器并原生存盘": true,
+      "原订单交付一次到账重复拒绝": true,
+      "旧报价和跨玩家令牌拒绝且不扣钱": true,
+      "派发写前故障不传送重载保留paid": true,
+      "派发写前故障重载后可原价退款": true,
+      "派发写后故障不传送重载travelling且禁止退款": true,
+      "完成已写盘后异常离开落点也不能退款": true,
+      "完成重试不再扣费且存盘delivered": true,
+      "已到达的paid不得退款": true
+    },
+    "说明": "玩家及金币、阶位、目的地为隔离准备；完成保存反证用setPos准备已到达状态，并非真实传送。故障通过适配器注入，不等于真实断电。"
+  },
+  "真实玩家动作": {
+    "报告": "tools/reports/scenario/xh8_persist-1113-1809.json",
+    "检查": {
+      "独立原生菜单真实交货与账本收款一致": true,
+      "原生保存已扣费80余额及paid凭证": true
+    },
+    "说明": "原生在线玩家真实菜单交货；后续预设资金100铜，付款后保存80铜与paid。",
+    "留存世界": "test-server/xh8-persist-1113-a"
+  },
+  "字节码": "本地 KubeJS build.377：WithPersistentData 的 kjs$getPersistentData 带 RemapForJS(getPersistentData)，EntityMixin.saveKJS 写入 KubeJSPersistentData；运行场景亦核两JS入口同一容器。",
+  "历史失败": "candidate3报告 tools/reports/scenario/xh8_review-1113-1800.json 7通过5失败；存档核验误用NeoForgeData，随后修正后candidate4及5复跑通过。",
+  "限制": [
+    "Sol新Java读取paid并实际续行与完成重登尚待结果",
+    "派发travelling后路线或权限失效仅保留待完成并需维护，不能退款",
+    "真实断电、跨维正式猎场、钱包银行实际使用、图形客户端、人及长期体验未测",
+    "默认公共spawn在本隔离世界可报价，不保证所有世界落点安全",
+    "先前把两个JS入口当作不同容器的推断已撤回"
+  ],
+  "时间": "2026-11-13"
+}

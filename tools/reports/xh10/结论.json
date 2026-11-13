@@ -1,0 +1,96 @@
+{
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "cost": "未知",
+  "status": "安全子项对级自检19项及Terra独立15项通过，Sol终核可合并；整卡来源切换待XH6",
+  "evidence_level": "对",
+  "report": "tools/reports/scenario/xh10-1113-1745.json",
+  "checks": {
+    "沿用主世界无月相事件配置": true,
+    "爆炸与袭击仅配置主世界": true,
+    "出生点原版自然怪被保护": true,
+    "野外原版自然怪保留": true,
+    "被动动物保留": true,
+    "指令刷怪笼刷怪蛋供料入口保留": true,
+    "主城自然怪保护保留": true,
+    "主世界袭击前兆原生添加被拦": true,
+    "不祥之兆供料效果保留": true,
+    "原生外部袭击创建成功用于反证": true,
+    "生存玩家真实右键入门Create摇把运转": true,
+    "真实挖取首段铁矿": true,
+    "真实收割首段小麦": true,
+    "首段铁与小麦真实掉落": true,
+    "真实右键点燃TNT": true,
+    "真实TNT爆炸后木板全保留": true,
+    "点燃的TNT已走完原生tick": true,
+    "外部入口袭击由周期检查停止": true,
+    "测试建筑和入门机器保留": true
+  },
+  "unique_checks": 19,
+  "all_passed": true,
+  "notes": {
+    "生存玩家": true,
+    "摇把右键": "SUCCESS",
+    "摇把转速": 32,
+    "真实采集掉落": {
+      "minecraft:raw_iron": 1,
+      "minecraft:wheat": 1,
+      "minecraft:wheat_seeds": 2
+    },
+    "点燃TNT右键": "CONSUME"
+  },
+  "tps": 20.0,
+  "kept_world": "/home/ld/minecraft/test-server/xh10-home-1113-b",
+  "source_sha256": {
+    "pack/kubejs/config/liandong_spawn_safety.json": "51bcf4ee1af5753c03debb2c1773458ae3b45ed5dcc0f536d6638aa0c7a35bad",
+    "pack/kubejs/server_scripts/44_spawn_safety.js": "71ac8d1f8e4213c67e96dfe85c82cd7b2c4d3ecde9a773ad27ad60d7878e6cd6",
+    "pack/kubejs/config/liandong_worlds.json": "7de00c9fa7b0365e3ee8c753fb9bafba5162129a8da94824dcc144eb1d19d116",
+    "pack/kubejs/server_scripts/xh_world_rules.js": "83483e563742cb104a2420d9517eeed4f152dfb7b5c1eeedd56a264add40a390",
+    "tools/scenarios/xh10.js": "043eb5c833aee41f0870f5a32e546e5f400dfeca0320e1aef192f44695a7f56f"
+  },
+  "error_signature_delta": [],
+  "unverified": [
+    "模组自然怪/随机首领/神化掉落迁移待XH6",
+    "完整自然材料链和魔法入门待XH12",
+    "自然村庄触发袭击与开服既有袭击生命周期",
+    "下界真实爆炸",
+    "端/人/久",
+    "首段迁移完成后的spawndump（本批无生物生成覆盖变更）"
+  ],
+  "fixture_failure": {
+    "report": "tools/reports/scenario/xh10-1113-1743.json",
+    "cause": "MinecraftServer.getLevel重载二义",
+    "fix": "遍历getAllLevels按维度名匹配，后续实跑通过"
+  },
+  "independent_review": "tools/reports/xh10/复核结论.json",
+  "independent_model": "gpt-6.1-terra/high",
+  "independent_passed": 15,
+  "independent_report": "tools/reports/scenario/xh10_review-1113-1752.json",
+  "restart": {
+    "from_world": "xh10-home-1113-b",
+    "persistent_marker": true,
+    "building_and_crank": true,
+    "evidence_level": "对，跨Java进程停启"
+  },
+  "review_error_signature_delta": {
+    "[SupplementariesCreditsFetcher/WARN] [Supplementaries/]: Failed to fetch contributors data from url https://raw.githubusercontent.com/MehVahdJukaar/Supplementar": 1,
+    "java.net.http.HttpConnectTimeoutException: HTTP connect timed out": 5,
+    "Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out": 5,
+    "Caused by: java.net.ConnectException: HTTP connect timed out": 5
+  },
+  "review_error_classification": "新增网络连接超时及模组拉取贡献者列表警告；场景阶段 error 均为空，未观察到本卡脚本错误。仅比较报告签名，不等于所有日志逐行审查。",
+  "datacheck": {
+    "command": "python3 tools/scripts/datacheck.py",
+    "executor": "XH8主窗口Sol/high，同批共享静检",
+    "exit_code": 0,
+    "log": "/tmp/xinhuo-xh8-datacheck.log",
+    "references": 2157,
+    "data_issues": 0,
+    "channel_lines": 50128,
+    "channel_issues": 0,
+    "unrecorded": 0,
+    "evidence": "主窗口11-13 17:55交接退出0，本窗口亲读日志与通道报告，核本卡冻结SHA一致"
+  },
+  "next_step": "XH6逐项实证新来源后再关闭旧渠道，XH12补完整自然材料链，里程碑发布卡补自然村庄/既有袭击及端人久证据",
+  "checkpoint_verification": "核本报告source_sha256与最终哈希.json；独立报告15项true，xh10最终verify19项true；只有本批安全子项可合并。"
+}

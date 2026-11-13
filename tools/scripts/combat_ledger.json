@@ -46373,6 +46373,26 @@
       "侧": "玩家",
       "结论": "正常",
       "理由": "出生保护唯一加抗性入口：时长封顶 deferred_max_seconds（默认60s）、等级取配置V级，tracked 记账、进主城收起出城按剩余补回，不可叠加刷长；经 LDF43.exempt 只放行这一次自家加效果，凋零之心/命令/药水仍封顶IV。y19-1112-0002 32/0、f43-1112-0000 190/0（Codex 11-12 实跑）。取代旧行 #379ac33d（23:45 返修搬入 give 函数后来源哈希变化）。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "传送",
+      "来源": "pack/kubejs/server_scripts/xh_services.js#46dc8b80168c8246",
+      "域": [
+        "C",
+        "D"
+      ],
+      "证据": [
+        "p['teleportTo(net.minecraft.server.level.ServerLevel,double,double,double,float,float)']("
+      ],
+      "物品": [],
+      "源指纹": "",
+      "指纹": "4bea0f5cfa73c4b4d4fd5667f8862e56d817197937b8f8fb789a3694f0b44e6f",
+      "审查组": "liandong/传送",
+      "侧": "玩家",
+      "结论": "正常",
+      "理由": "XH8原生定点服务；服务启用/个人阶位/安全落点与报价复验，同账房事务扣费，派发前持久化travelling，完成后存位置与delivered；免费安全回程沿原入口。",
+      "审查依据": "XH8源码与独立故障回归，运行证据待本卡收口"
     }
   ]
 }

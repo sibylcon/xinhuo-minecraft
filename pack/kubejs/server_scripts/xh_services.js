@@ -1,0 +1,159 @@
+// 服务只保存行程凭证。扣费和退款复用账房两槽事务及玩家提交标记。
+var LDServices = (() => {
+  var cfg = JSON.parse(String(JsonIO.readString('kubejs/config/liandong_services.json')));
+  var UUID = Java.loadClass('java.util.UUID');
+  var Pos = Java.loadClass('net.minecraft.core.BlockPos');
+  var Direction = Java.loadClass('net.minecraft.core.Direction');
+  var Height = Java.loadClass('net.minecraft.world.level.levelgen.Heightmap$Types');
+  var TeleportPos = Java.loadClass('dev.ftb.mods.ftbessentials.util.TeleportPos');
+  var RECEIPT = 'liandong_service_receipt', quotes = {};
+
+  function copy(value) { return JSON.parse(JSON.stringify(value)); }
+  function receipt(p) {
+    var raw = String(p.getPersistentData().getString(RECEIPT));
+    if (!raw) return null;
+    var value = JSON.parse(raw);
+    if (value.version !== 1 || ['paid', 'travelling', 'delivered', 'refunded'].indexOf(value.state) < 0)
+      throw Error('行程存档版本无效，请联系维护者');
+    return value;
+  }
+  function record(p, value) { p.getPersistentData().putString(RECEIPT, JSON.stringify(value)); }
+  function cost(base, level) {
+    if (!Number.isSafeInteger(base) || base < 0 || base > 1000000) throw Error('服务价格无效');
+    if (!Number.isFinite(level) || level < 1) throw Error('当前等级暂时读不到');
+    return Math.ceil(base * Math.max(cfg.minimum_multiplier, 1 - cfg.discount_per_level * level));
+  }
+  function row(p, key) {
+    if (LDLevel.isFake(p)) throw Error('请由玩家本人使用旅行服务');
+    var service = cfg.services[key];
+    if (!service) throw Error('没有这项服务');
+    if (!service.enabled) throw Error(service.reason || '这条路线尚未开放');
+    if (LDLevel.stage(p) < service.stage) throw Error('文明阶位不足，尚未开放这条路线');
+    return service;
+  }
+  function findLevel(server, dim) {
+    var found = null;
+    server.getAllLevels().forEach(level => { if (String(level.dimension) === dim) found = level; });
+    if (!found) throw Error('目的地暂时不可用，请稍后再试');
+    return found;
+  }
+  function destination(p, service) {
+    var point = service.destination;
+    if (!point) throw Error('这条路线尚未开放');
+    var level = findLevel(p.server, point.dim), x, y, z;
+    if (point.type === 'spawn') {
+      var spawn = level.getSharedSpawnPos();
+      x = Number(spawn.getX()); z = Number(spawn.getZ());
+      y = Number(level.getHeight(Height.MOTION_BLOCKING_NO_LEAVES, x, z));
+    } else if (point.type === 'fixed') {
+      x = point.x; y = point.y; z = point.z;
+    } else throw Error('目的地配置无效');
+    if (![x, y, z].every(Number.isSafeInteger)) throw Error('目的地坐标无效');
+    var feet = new Pos(x, y, z), floor = feet.below();
+    if (!level.getWorldBorder()['isWithinBounds(net.minecraft.core.BlockPos)'](feet) || y < level.getMinBuildHeight() + 1 || y + 1 >= level.getMaxBuildHeight())
+      throw Error('目的地超出可用范围');
+    if (!level.getBlockState(floor).isFaceSturdy(level, floor, Direction.UP) ||
+        !level.getFluidState(floor).isEmpty() || !level.getBlockState(feet).isAir() || !level.getBlockState(feet.above()).isAir())
+      throw Error('目的地落脚点不安全，请稍后再试');
+    return {dim: point.dim, x: x + 0.5, y: y, z: z + 0.5};
+  }
+  function at(p, point) {
+    return String(p.serverLevel().dimension) === point.dim &&
+      Math.pow(p.getX() - point.x, 2) + Math.pow(p.getY() - point.y, 2) + Math.pow(p.getZ() - point.z, 2) < 1;
+  }
+  function preview(p, key) {
+    var service = cfg.services[key];
+    if (!service) throw Error('没有这项服务');
+    var level = LDLevel.level(p), result = {key: key, name: service.name, icon: service.icon,
+      base: service.base, cost: cost(service.base, level), level: level, available: false, reason: ''};
+    try { row(p, key); result.available = true; }
+    catch (err) { result.reason = String(err.message || err); }
+    return result;
+  }
+  function quote(p, key) {
+    if (LDShop.getLedger().pending[String(p.uuid)]) throw Error('有待恢复交易，请重新连接后再使用');
+    var prior = receipt(p);
+    if (prior && (prior.state === 'paid' || prior.state === 'travelling')) throw Error('还有已付款行程，请先继续行程或退款');
+    var service = row(p, key), point = destination(p, service);
+    if (at(p, point)) throw Error('你已经在目的地附近');
+    var request = {id: String(UUID.randomUUID()), key: key, name: service.name,
+      cost: cost(service.base, LDLevel.level(p)), destination: point, expires: Date.now() + cfg.quote_seconds * 1000};
+    quotes[String(p.uuid)] = request;
+    return copy(request);
+  }
+  function validate(p, token) {
+    var request = quotes[String(p.uuid)];
+    if (!request || request.id !== token || Date.now() > request.expires) throw Error('报价已失效，请重新选择路线');
+    var prior = receipt(p);
+    if (prior && (prior.state === 'paid' || prior.state === 'travelling')) throw Error('还有已付款行程，请先继续行程或退款');
+    var service = row(p, request.key), point = destination(p, service);
+    if (request.cost !== cost(service.base, LDLevel.level(p)) || JSON.stringify(point) !== JSON.stringify(request.destination))
+      throw Error('价格或目的地已变化，请重新报价');
+    if (at(p, point)) throw Error('你已经在目的地附近');
+    return copy(request);
+  }
+  function paid(p, request) {
+    var value = copy(request); value.version = 1; value.state = 'paid';
+    record(p, value);
+  }
+  function refundable(p, token) {
+    var value = receipt(p);
+    if (!value || value.id !== token || value.state !== 'paid') throw Error('没有可退款的行程');
+    if (!Number.isSafeInteger(value.cost) || value.cost < 0 || value.cost > 1000000) throw Error('行程金额异常，请联系维护者');
+    if (at(p, value.destination)) throw Error('已经到达目的地，请确认完成行程');
+    return value;
+  }
+  function refunded(p, value) { value.state = 'refunded'; record(p, value); }
+  function finish(p, value, saveAdapter) {
+    // 若上次已传送、尚未来得及确认存盘，则只补存完成标记。
+    if (!at(p, value.destination)) {
+      var service = row(p, value.key), point = destination(p, service);
+      if (JSON.stringify(point) !== JSON.stringify(value.destination)) throw Error(value.state === 'paid' ? '目的地已变化，可退回原行程费用' : '已派发行程的目的地已变化，请稍后继续或联系维护者');
+      var level = findLevel(p.server, point.dim);
+      value.state = 'travelling'; record(p, value);
+      LDShop.savePlayer(p.server, p, saveAdapter);
+      var facing = new TeleportPos(p).write();
+      p['teleportTo(net.minecraft.server.level.ServerLevel,double,double,double,float,float)'](
+        level, point.x, point.y, point.z, facing.getFloat('yRot'), facing.getFloat('xRot'));
+      if (!at(p, point)) throw Error('传送尚未完成，可重试已付款行程');
+    }
+    value.state = 'delivered'; record(p, value);
+    {
+      var saved = LDShop.savePlayer(p.server, p, saveAdapter), position = saved.getList('Pos', 6);
+      if (String(saved.getString('Dimension')) !== value.destination.dim ||
+          Math.abs(position.getDouble(0) - value.destination.x) > 0.01 ||
+          Math.abs(position.getDouble(1) - value.destination.y) > 0.01 ||
+          Math.abs(position.getDouble(2) - value.destination.z) > 0.01)
+        throw Error('行程位置存档未确认，请重连后继续行程');
+    }
+    delete quotes[String(p.uuid)];
+    return '已到达' + value.name + '，费用 ' + value.cost + ' 铜。';
+  }
+  function confirm(p, token, saveAdapter) {
+    if (LDShop.getLedger().pending[String(p.uuid)]) throw Error('有待恢复交易，请重新连接后再使用');
+    var value = receipt(p);
+    if (value && value.id === token) {
+      if (value.state === 'delivered') {
+        LDShop.savePlayer(p.server, p, saveAdapter);
+        return '这趟行程已完成，没有重复扣费。';
+      }
+      if (value.state === 'refunded') return '这趟行程已退款，请重新选择路线。';
+    } else {
+      LDShop.transact(p.server, p, 'service', token, null, saveAdapter);
+      value = receipt(p);
+    }
+    return finish(p, value, saveAdapter);
+  }
+  function refund(p, token, saveAdapter) {
+    if (LDShop.getLedger().pending[String(p.uuid)]) throw Error('有待恢复交易，请重新连接后再使用');
+    var value = receipt(p);
+    if (value && value.id === token && value.state === 'refunded') return '这趟行程已退款，没有重复返还。';
+    return LDShop.transact(p.server, p, 'service_refund', token, null, saveAdapter);
+  }
+  return {cfg: cfg, cost: cost, preview: preview, quote: quote, validate: validate, receipt: receipt,
+    paid: paid, refundable: refundable, refunded: refunded, confirm: confirm, refund: refund,
+    forget: p => { delete quotes[String(p.uuid)]; }};
+})();
+
+// 重登保留已付款行程，由传送页继续或退款，避免自动移动刚上线的玩家。
+PlayerEvents.loggedOut(e => LDServices.forget(e.player));

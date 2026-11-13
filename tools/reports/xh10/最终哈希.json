@@ -1,0 +1,15 @@
+{
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "cost": "未知",
+  "sha256": {
+    "pack/kubejs/config/liandong_spawn_safety.json": "51bcf4ee1af5753c03debb2c1773458ae3b45ed5dcc0f536d6638aa0c7a35bad",
+    "pack/kubejs/server_scripts/44_spawn_safety.js": "71ac8d1f8e4213c67e96dfe85c82cd7b2c4d3ecde9a773ad27ad60d7878e6cd6",
+    "pack/kubejs/config/liandong_worlds.json": "7de00c9fa7b0365e3ee8c753fb9bafba5162129a8da94824dcc144eb1d19d116",
+    "pack/kubejs/server_scripts/xh_world_rules.js": "83483e563742cb104a2420d9517eeed4f152dfb7b5c1eeedd56a264add40a390",
+    "tools/scenarios/xh10.js": "043eb5c833aee41f0870f5a32e546e5f400dfeca0320e1aef192f44695a7f56f",
+    "tools/scenarios/xh10_review.js": "3b69e519bdfa89b8d39b3aa80ae78ee50d65e20b56b201d0ab0948068d71b530",
+    "docs/任务/XH10-永久家园与世界分工.md": "c605a793d5491120a50f222f94fece659f67620dfb69cd5c84ef5a76efb68e7c"
+  },
+  "notes": "领卡基准见认领.json；此处只记录本卡稳定交付文件，STATUS和共享踩坑文档由并行窗口继续维护。"
+}

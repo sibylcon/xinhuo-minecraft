@@ -1,5 +1,5 @@
 # XH5 前期技能与双魔法成长
-状态：✅ 11-13 16:20 本地技术验收；候选数值与路线节奏待XH4定稿 ｜ 档位：独立 ｜ 推荐：主程 ｜ 依赖：XH4功能与预算独立复核 ｜ 要起测试服：是
+状态：✅ 11-13 17:25 顾问补修独立复核及Sol终核；候选节奏待实录 ｜ 档位：独立 ｜ 推荐：主程 ｜ 依赖：XH4功能与预算独立复核 ｜ 要起测试服：是
 写入范围：`pack/kubejs/config/liandong_skills.json`、`pack/kubejs/data/liandong/puffish_skills/`、`pack/kubejs/server_scripts/24_skills.js`、`pack/kubejs/server_scripts/25_skill_feedback.js`、`pack/kubejs/server_scripts/27_level.js`（技能来源接入）、`pack/kubejs/server_scripts/28_arcane.js`、`pack/kubejs/config/liandong_level.json`、`pack/kubejs/config/liandong_economy.json`（旧arcane订单分类）、`pack/kubejs/server_scripts/20_economy.js`（活动技能白名单）、`pack/kubejs/config/liandong_menu.json`（技能提示）、`tools/scripts/datacheck.py`、`tools/scripts/xh4_budget.py`（输出本卡预算，保留XH4历史报告）、`pack/kubejs/server_scripts/22_guild_ui.js`（技能页）、`pack/kubejs/assets/liandong/lang/zh_cn.json`、`tools/scenarios/xh5.js`、`tools/scenarios/xh5_review.js`（Terra独立场景）、`tools/scenarios/xh5_persist.js`（跨Java重启）、`tools/scenarios/g4.js`、`tools/reports/xh5/`；本卡；STATUS 自己那行；`docs/踩坑.md` 追加
 执行模型：gpt-6.1-sol ｜ 建议推理强度：high
 独立复核者：gpt-6.1-terra/high
@@ -9,7 +9,7 @@
 一阶玩家从采集、工程或魔法入门都能获得有用的技能成长，二阶得到新的能力选择。先完成现有技能和双魔法的前期闭环。借鉴 SkyBlock 技能支柱及对标第 2 节的可见进度、双方向联动；不以技能名称数量当完成证据。玩家口吻「造水轮涨工程，施法涨对应的魔法技能」。上线观察各路线首个升级与技能页点击。
 
 ## 约束
-- 11-13新增成长节奏要求由XH4 Sol/high调整、Terra/high独立复核。本卡可沿已复核接口联调，数值定稿须回填XH4四路线证据，联核技能/收藏/订单叠加与Lv10晋升前可用内容。拆分奥术后须重跑xh4_budget.py并核旧七系与新八系经验迁移总额，逐级奖励表随技能上限校验。首60分钟约Lv1→Lv2，真实路线耗时缺证保留待测。
+- 11-13新增成长节奏要求由XH4 Sol/high调整、Terra/high独立复核。本卡可沿已复核接口联调，数值定稿须回填XH4四路线证据，联核技能/收藏/订单叠加与Lv10晋升前可用内容。拆分奥术后须重跑xh4_budget.py并核旧七系与新八系经验迁移总额，逐级奖励表随技能上限校验。首60分钟约Lv1→Lv2为Sol待测候选，用户只要求升级慢一些；真实路线耗时仍待测。
 - 完整目标为 22 第 2.2 节的 17 项技能。本卡沿用现有七系，奥术拆为魔艺和法术；先落实这些方向在一、二阶的经验、收益、里程碑与相关收藏。其余技能归 M4，手册仅展示已有可玩的入口。
 - 上限按总设计各技能表设置，后段曲线与奖励依阶位生效；不得沿用「七系都在 20 级后仅给钱」的旧统一规则。只补本段可用内容，后段能力待所属里程碑验收。
 - 旧奥术经验采用可解释的版本化分配规则，无法区分来源的存量默认等分，两边之和保持原总额；旧属性残留清理，不双重领奖。
@@ -34,7 +34,7 @@
 3. 回归 g4、f28；`python3 tools/scripts/datacheck.py` → 防放拆、假玩家规则保持，分类引用可解析。
 
 ## 断点核实
-认领见`tools/reports/xh5/接续认领.json`，最终范围及哈希见`交接.json`，结论见`结论.json`。XH4相关前置源已核，Terra冻结59源均吻合。先核交接哈希再接XH8，候选四路线/后段收益保留待测；初次锁冲突断点仅供历史。
+认领见`tools/reports/xh5/接续认领.json`，最终范围及哈希见`交接.json`，结论见`结论.json`。XH4相关前置源已核，Terra冻结59源均吻合。原交接哈希记录16:20版本；本轮反馈源、场景与当前规划哈希以`顾问补修交接.json`为准，先核最新补修结论再接XH8。候选四路线/后段收益保留待测；初次锁冲突断点仅供历史。
 
 ## 执行记录
 
@@ -49,3 +49,15 @@
 
 - 11-13 16:20 Terra/high独立xh5终态20/20、xh5_review终态9/9，真实采矿反例证封顶后及时刷新、旧满级/存量/中断守恒；59源哈希全部吻合，见`tools/reports/xh5/独立复核.json`，费用未知。
 - 11-13 16:20 Sol/high核独立报告及当前源哈希，结合跨Java读档4/4，判本地技术验收✅；一阶10/二阶20为候选收益上限，后段收益和四路线节奏另待XH4/XH12实录及后续内容定稿。日志ERROR差集未测，不据此验收稳定性。
+
+## 11-13 顾问缺陷补修
+
+顾问所审SHA为`f82e212a6689b776cca989dad65f65e2fa4a004a`，当前HEAD一致。用户转交新版意见替代旧执行单及派工要求，Sol依据当前源码自行确定本次补修与分工。原06ff0f5顾问意见及16:20验收记录按历史保存。本次执行Sol/high，独立复核Terra/high，依赖现有XH4/XH5功能接口，不改数值或存档结构。
+
+完整补修范围以`tools/reports/xh5/顾问补修认领.json`逐文件清单为准。Sol仅改25_skill_feedback.js、顾问采纳/规划记录及结论；Terra仅写`tools/scenarios/xh5_refresh_review.js`与`tools/reports/xh5/技能刷新复核.json`，测试期间独占选中机器。另有`tools/reports/scenario/xh5_refresh_review-*.json`为工具自然产物。冻结源后方可同步与起服，共享夹具、执行器保持当前版本。
+
+★验收补充为同窗经验增加但实际等级不变时，有效等级升降均及时刷新属性，升阶只补高水位差额；经验与实际等级一起变化时结算一次；同档扫描及降阶恢复无重复发币，满包待发沿原接口。Terra至少亲跑一次真实破坏动作触发路径，记录准备与被测动作边界、原生tick、铜币/属性/奖励水位和源哈希。执行命令`tools/scripts/remote.sh scenario xh5_refresh_review`与`python3 tools/scripts/datacheck.py`。历史迁移/跨Java证据沿用，仅变更后的反馈逻辑由新增回归覆盖。
+
+- 11-13 17:25 Sol/high补修同窗经验/有效等级变化的结算互斥，八系共用入口一并修正；原JS对象桩复现升/降两类漏刷新，修后6/6；datacheck退出0，引用2156/数据问题0、通道0、未记录0。证据`顾问补修结论.json`，费用未知。
+- 11-13 17:25 Terra/high独立原生场景8/8、20TPS，真实破石+1而实际15级不变，有效10→15、属性0.2→0.3、铜币110→240，结算一次；降阶/恢复/同档/升级同窗均过。首跑2/8为夹具版本和持镐覆盖余额，修夹具后通过，报告保留，见`技能刷新复核.json`。
+- 11-13 17:25 Sol/high核生产源、最终场景及亲跑报告哈希一致，补修本地技术终核✅，释放本轮锁。满包/迁移/跨Java本轮未重跑，真实晋升、机端人久/长负载未测；历史证据沿用其原范围，最终哈希见`顾问补修交接.json`，下一批XH8。

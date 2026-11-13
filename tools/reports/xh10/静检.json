@@ -1,0 +1,42 @@
+{
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "high",
+  "cost": "未知",
+  "commands": [
+    {
+      "command": "node --check pack/kubejs/server_scripts/xh_world_rules.js",
+      "exit_code": 0
+    },
+    {
+      "command": "node --check tools/scenarios/xh10.js",
+      "exit_code": 0
+    },
+    {
+      "command": "python3 tools/scripts/datacheck.py",
+      "exit_code": 1,
+      "base": {
+        "references": 2156,
+        "issues": 0
+      },
+      "failure": "通道台账7条未入账属于并行在写XH8的20_economy.js和xh_services.js，已通知主窗口收口；本批未增加交易、物品复制或传送通道。"
+    }
+  ],
+  "parallel_followup": {
+    "channel_report": "tools/reports/v4/扫描结果.json",
+    "channel_issues": 0,
+    "verified_at": "11-13 17:51",
+    "note": "XH8主窗口已修复其新通道底账，当前报告无通道问题；本窗口最初整套datacheck退出1的事实保留，整套最终退出结果由主窗口本轮记录。"
+  },
+  "final_shared_datacheck": {
+    "command": "python3 tools/scripts/datacheck.py",
+    "executor": "XH8主窗口Sol/high，同批共享静检",
+    "exit_code": 0,
+    "log": "/tmp/xinhuo-xh8-datacheck.log",
+    "references": 2157,
+    "data_issues": 0,
+    "channel_lines": 50128,
+    "channel_issues": 0,
+    "unrecorded": 0,
+    "evidence": "主窗口11-13 17:55交接退出0，本窗口亲读日志与通道报告，核本卡冻结SHA一致"
+  }
+}

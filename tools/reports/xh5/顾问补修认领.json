@@ -1,0 +1,23 @@
+{
+  "时间": "2026-11-13T17:16:09.177655+08:00",
+  "HEAD": "f82e212a6689b776cca989dad65f65e2fa4a004a",
+  "模型": "gpt-6.1-sol",
+  "推理强度": "high",
+  "认领哈希": {
+    "pack/kubejs/server_scripts/25_skill_feedback.js": "bd92cb7c398b5db3f857fa82954af5023c89403eb09898f4c8f39dbb183b75b2",
+    "docs/任务/XH5-前期技能与双魔法成长.md": "c338b14386752a7dd61dc3c1c0427dcb637cd34f93e4a511f9ab304bd5d68155",
+    "docs/任务/XH4-综合经验与首段成长.md": "fab13f325792f29ca7a420300ed5072c7cf10dd56d8451ee56b94be3edc30dca",
+    "docs/任务/XH8-首段收入与服务费用.md": "4dd00a03adeaeeb8c18e882eac63eb77e82ae60d3ee676af007e51cf3d4b73f5",
+    "docs/任务/XH9-文明手册首段.md": "598da9df0f7fb7e0ac30d475c66dad5fdbe6a70c9f74849dbac9f5ef94e7eb9f",
+    "docs/任务/README.md": "6632a227334f38e444af522953a3bacea06f2d519138e7d1e4f5606a911a57df",
+    "docs/审阅/11-13-XH4-XH5顾问复审.md": "258c353694e73b7c0ffc4fb498d686b0bf1f42e17415b325b2cd49bc082a814a",
+    "docs/验收矩阵.md": "e96f845c8892fd0ec80b343d98c5ee7053da45d6eb6a66a53e47746fa030f290",
+    "tools/scenarios/xh5_refresh_review.js": null,
+    "tools/reports/xh5/技能刷新复核.json": null,
+    "tools/reports/xh5/顾问补修结论.json": null,
+    "tools/reports/xh5/顾问补修交接.json": null,
+    "tools/reports/xh4/节奏路线.json": "40633c94692c71b428abf35106ff5702eb3f223860e0132e7ed29bd7c450182f",
+    "tools/reports/xh4/节奏结论.json": "310425c82f5af61bd944b0addcce6f45ce9e0c39b2949590c50ae28d5da71463"
+  },
+  "附件哈希": "2e3cc9454c6aaa60dbd15fc26cb06d3942b448069004815f68f733f102ae55d9"
+}

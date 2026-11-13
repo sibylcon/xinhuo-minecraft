@@ -37034,6 +37034,86 @@
    "侧": "玩家",
    "结论": "不需管",
    "理由": "误报：`give` 是本地函数名，函数体只给玩家加自家出生保护抗性（MobEffect），不产出任何物品；11-12 总监核源。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "复制物品",
+   "来源": "pack/kubejs/server_scripts/xh_services.js#0c39dfc40ef2e1c5",
+   "域": [
+    "A",
+    "B"
+   ],
+   "证据": [
+    "function copy(value) { return JSON.parse(JSON.stringify(value)); }"
+   ],
+   "物品": [],
+   "源指纹": "",
+   "指纹": "1665133bff8b99c6c33d03929f08a5da69b4f2599a224f601d50c696d6e9b1af",
+   "审查组": "liandong/复制物品",
+   "侧": "不适用（副本）",
+   "结论": "不需管",
+   "理由": "XH8行程与账本JSON副本，仅复制元数据以隔离报价和收据，无物品授予或数量增加。",
+   "审查依据": "XH8源码与独立故障回归，运行证据待本卡收口"
+  },
+  {
+   "模组": "liandong",
+   "通道": "复制物品",
+   "来源": "pack/kubejs/server_scripts/xh_services.js#68f127d2f6a36133",
+   "域": [
+    "A",
+    "B"
+   ],
+   "证据": [
+    "return copy(request);"
+   ],
+   "物品": [],
+   "源指纹": "",
+   "指纹": "4bbc8289732b7a69e3b7713e09064d8cfb5c74242e5f288ef3acfd8036066457",
+   "审查组": "liandong/复制物品",
+   "侧": "不适用（副本）",
+   "结论": "不需管",
+   "理由": "XH8行程与账本JSON副本，仅复制元数据以隔离报价和收据，无物品授予或数量增加。",
+   "审查依据": "XH8源码与独立故障回归，运行证据待本卡收口"
+  },
+  {
+   "模组": "liandong",
+   "通道": "复制物品",
+   "来源": "pack/kubejs/server_scripts/xh_services.js#68f127d2f6a36133~2",
+   "域": [
+    "A",
+    "B"
+   ],
+   "证据": [
+    "return copy(request);"
+   ],
+   "物品": [],
+   "源指纹": "",
+   "指纹": "a2aec859be8dd92bb3fcb619fe7e57ce71f0ddcb3fb679b208eb2c9f610b24ec",
+   "审查组": "liandong/复制物品",
+   "侧": "不适用（副本）",
+   "结论": "不需管",
+   "理由": "XH8行程与账本JSON副本，仅复制元数据以隔离报价和收据，无物品授予或数量增加。",
+   "审查依据": "XH8源码与独立故障回归，运行证据待本卡收口"
+  },
+  {
+   "模组": "liandong",
+   "通道": "复制物品",
+   "来源": "pack/kubejs/server_scripts/xh_services.js#eeb7f366bd782aff",
+   "域": [
+    "A",
+    "B"
+   ],
+   "证据": [
+    "var value = copy(request); value.version = 1; value.state = 'paid';"
+   ],
+   "物品": [],
+   "源指纹": "",
+   "指纹": "e6410f49f63faa848a243149de37be09c264f490ef2dd08aff54b9a465fbaccf",
+   "审查组": "liandong/复制物品",
+   "侧": "不适用（副本）",
+   "结论": "不需管",
+   "理由": "XH8行程与账本JSON副本，仅复制元数据以隔离报价和收据，无物品授予或数量增加。",
+   "审查依据": "XH8源码与独立故障回归，运行证据待本卡收口"
   }
  ]
 }

@@ -38,7 +38,7 @@ var LDGui = (() => {
   var TITLES = {hub_warp: '城内摆渡',
     hub_plot: '房管 · 十二栋楼',
     main: '联动菜单', atlas: '图鉴', challenge: '挑战', social: '伙伴与领地', next: '下一步', profile: '我的档案', skills: '技能', orders: '委托', shop: '系统商店 · 买', shop_sell: '系统商店 · 卖',
-    travel: '传送', homes: '我的家', home_detail: '家与远行点', home_confirm: '确认覆盖', tools: '随身工具',
+    travel: '传送', services: '旅行服务', service_confirm: '确认行程', homes: '我的家', home_detail: '家与远行点', home_confirm: '确认覆盖', tools: '随身工具',
     players: '在线玩家', team: '队伍', claim: '领地',
     bosses: '首领录', gates: '讨伐门', books: '指南书', hints: '提示记录', calendar: '日历', top: '排行榜',
     collections: '收藏', col_mining: '收藏 · 采矿', col_engineering: '收藏 · 工程',
@@ -694,6 +694,8 @@ var LDGui = (() => {
     statusItem(gui, p);
   }
   function travel(gui, st, p) {
+    nav(gui, st, p, 'services', 1, 1, 'minecraft:map', '旅行服务',
+      [gray('先看目的地与费用，确认后付款'), gray('已有回城与回野外入口免费')]);
     nav(gui, st, p, 'homes', 2, 1, 'minecraft:white_bed', '我的家',
       [gray('选家回去，或把当前位置保存为家/远行点'), gray('覆盖旧位置前会再次确认')]);
     commandButton(gui, st, p, 5, 1, 'minecraft:ender_pearl', '回到上一个位置', 'back', [gray('死亡或传送后，可以从这里回去')]);
@@ -778,6 +780,58 @@ var LDGui = (() => {
           setLast(p, ok, msg);
           safe('逛铺子提示', function () { p.setStatusMessage(ok ? green(msg) : red(msg)); });
         });
+    });
+  }
+  function serviceAction(p, fn) {
+    close(p);
+    try { p.tell(green(fn())); }
+    catch (err) {
+      var msg = failureMessage(err);
+      setLast(p, false, msg); p.tell(red(msg)); console.warn('[菜单] 旅行服务 ' + err);
+    }
+  }
+  function services(gui, st, p) {
+    Object.keys(LDServices.cfg.services).forEach(function (key, i) {
+      var offer = LDServices.preview(p, key);
+      put(gui, 2 + i * 2, 1, Item.of(offer.icon), gold(offer.name), [
+        gray('基础 ' + offer.base + ' 铜 · 当前 ' + offer.cost + ' 铜'),
+        gray('按综合等级折扣，最低六折'),
+        offer.available ? yellow('点击核对行程，尚不扣费') : red(offer.reason)
+      ], offer.available ? function () {
+        act(gui, st, p, function () {
+          st.pendingService = LDServices.quote(p, key); st.page = 'service_confirm';
+          return '请核对目的地和费用后确认';
+        });
+      } : null);
+    });
+    var pending = LDServices.receipt(p);
+    if (pending && (pending.state === 'paid' || pending.state === 'travelling')) {
+      put(gui, 2, 3, Item.of('minecraft:ender_pearl'), green('继续已付款行程'),
+        [gray(pending.name + ' · 已付款 ' + pending.cost + ' 铜'), yellow('继续行程，无需再次付费')], function () {
+          serviceAction(p, function () { return LDServices.confirm(p, pending.id); });
+        });
+      if (pending.state === 'paid') put(gui, 6, 3, Item.of('lightmanscurrency:coin_copper'), gold('退回行程费'),
+        [gray('尚未到达可退回原价 ' + pending.cost + ' 铜'), gray('请预留找零所需的主背包空间')], function () {
+          serviceAction(p, function () { return LDServices.refund(p, pending.id); });
+        });
+    }
+    put(gui, 4, 4, Item.of('minecraft:paper'), gold('付款范围'), [
+      gray('主背包硬币 ' + coins(p) + ' 铜'), gray('报价与结算统一用铜币，1 金币 = 100 铜'),
+      gray('钱包、银行、末影箱内硬币须先取到主背包'), gray('零余额仍可使用传送页的免费回主城/回野外')]);
+  }
+  function serviceConfirm(gui, st, p) {
+    var request = st.pendingService;
+    if (!request) { st.page = 'services'; services(gui, st, p); return; }
+    put(gui, 4, 1, Item.of('minecraft:map'), gold(request.name), [
+      gray(request.destination.dim + ' · ' + Math.floor(request.destination.x) + ', ' + request.destination.y + ', ' + Math.floor(request.destination.z)),
+      yellow('本次费用 ' + request.cost + ' 铜 · 主背包 ' + coins(p) + ' 铜'),
+      gray('报价有效 ' + LDServices.cfg.quote_seconds + ' 秒，价格变化时重新报价'),
+      gray('钱包、银行、末影箱内的币不直接扣取')]);
+    put(gui, 2, 3, Item.of('minecraft:lime_dye'), green('确认付款并出发'), [yellow('只扣本次报价，重复点击不重复扣费')], function () {
+      serviceAction(p, function () { return LDServices.confirm(p, request.id); });
+    });
+    put(gui, 6, 3, Item.of('minecraft:arrow'), gold('返回路线'), [gray('返回不扣费')], function () {
+      st.pendingService = null; go(gui, st, p, 'services');
     });
   }
   // H6 房管页：只做两件事——领一栋空楼、退自己那栋。回铺子在传送页，逛别人的铺子在摆渡页。
@@ -1287,7 +1341,7 @@ var LDGui = (() => {
     put(gui, 4, 3, Item.of('kubejs:tinder'), gold('背包火种：' + LDHearth.tinder(p)),
       [gray('只统计主背包与快捷栏'), gray('每次点击只投一级；五个方向自由投入')]);
   }
-  var PAGES = {hub_warp: hubWarp, hub_plot: hubPlot, main: main, atlas: atlas, challenge: challenge, social: social, next: next, epoch: epoch, hearth: hearth, profile: profile, skills: skills, orders: orders, shop: shop, shop_sell: shopSell, travel: travel,
+  var PAGES = {hub_warp: hubWarp, hub_plot: hubPlot, main: main, atlas: atlas, challenge: challenge, social: social, next: next, epoch: epoch, hearth: hearth, profile: profile, skills: skills, orders: orders, shop: shop, shop_sell: shopSell, travel: travel, services: services, service_confirm: serviceConfirm,
     tools: tools, homes: homes, home_detail: homeDetail, home_confirm: homeConfirm,
     players: players, team: team, claim: claim, bosses: bosses, gates: gates, books: books, hints: hints, calendar: calendar, top: top,
     collections: collections, col_mining: (g, s, p) => collection(g, s, p, 'mining'),
@@ -1310,7 +1364,8 @@ var LDGui = (() => {
     isle_arcana: (g, s, p) => isle(g, s, p, 'arcana')};
   function backPage(page) {
     if (page === 'hints') return 'books';
-    if (page === 'homes') return 'travel';
+    if (page === 'homes' || page === 'services') return 'travel';
+    if (page === 'service_confirm') return 'services';
     if (page === 'home_detail') return 'homes';
     if (page === 'home_confirm') return 'home_detail';
     if (page === 'gates') return 'bosses';

@@ -1,0 +1,12 @@
+{
+  "时间": "11-13 18:16",
+  "阶段": "最终第五候选，原生/独立/跨Java验证完成",
+  "SHA256": {
+    "pack/kubejs/config/liandong_economy.json": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
+    "pack/kubejs/config/liandong_services.json": "c7a2616afd52ff1e561df3fcbf81bdeb85cf9c02ba3fe593aa22c0a555217a4d",
+    "pack/kubejs/server_scripts/20_economy.js": "16c6a5ddb8d63e1972f056a7a766919f9bca5b79571fe67208d631fae762b0c2",
+    "pack/kubejs/server_scripts/xh_services.js": "b555ac9d7c47e791b944f26f2d929f4adb4cc8b05fc1723477ebc621d62dc92a",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "dbb7c5a9974b9375d23b45aa26c74b2027f67e76111e7d64fb666425b6bdef87",
+    "tools/scenarios/xh8.js": "46d09ae60023e026eec918319e464e29d51ca93a0cc4ecf34974868593dec0aa"
+  }
+}

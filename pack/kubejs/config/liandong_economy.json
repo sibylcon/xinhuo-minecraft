@@ -817,5 +817,9 @@
       "daily_orders": 8,
       "daily_copper": 1600
     }
+  ],
+  "starter_orders": [
+    "grain",
+    "building"
   ]
 }

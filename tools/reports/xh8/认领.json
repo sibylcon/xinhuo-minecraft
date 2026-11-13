@@ -1,0 +1,21 @@
+{
+  "时间": "11-13 17:30",
+  "执行模型": "gpt-6.1-sol/high",
+  "独立复核": "gpt-6.1-terra/high",
+  "文件SHA256": {
+    "pack/kubejs/config/liandong_economy.json": "69edd292ec1e04a7de4bcb284162c107dcb8b7795da7a36177a76a7d28069fe6",
+    "pack/kubejs/config/liandong_services.json": null,
+    "pack/kubejs/server_scripts/20_economy.js": "5924dcd7577d589608dc45c7b38f743f96293a37a9d68aba28e736b81063eb63",
+    "pack/kubejs/server_scripts/xh_services.js": null,
+    "pack/kubejs/server_scripts/22_guild_ui.js": "56372ea19170571ba7b13b6e94cf4878cd136beddf6e271bb5e19756f5a2af32",
+    "tools/scenarios/xh8.js": null,
+    "tools/scenarios/xh8_review.js": null,
+    "tools/scenarios/xh8_persist.js": null,
+    "docs/任务/XH8-首段收入与服务费用.md": "5c23b4a9ace6c63522938483e734e9fcc04e040e0ec63b36605c83b3a91dd405",
+    "docs/任务/README.md": "1062665428823cb3b7e8b663e2f4b5366aa580a1acf2efc5e79761f498059c83",
+    "tools/scripts/item_ledger.json": "10040675a0c963e28ca833833d509ee3bc052721912915c2818539c7c93dc594",
+    "tools/scripts/combat_ledger.json": "7f1f3104468a2e1ab84b25dea7c182c1a83851144ce6158a79627d876543ce6e",
+    "tools/scripts/mobility_ledger.json": "22e980a1843e399e8416ed58cc2f8f735248c270c45ab312c084340497329ae2",
+    "tools/scripts/economy_ledger.json": "a9ccc43351ac9cff0dfbdad01e8ca1411fcdc25f798bbb6589a7d0c656b0ccae"
+  }
+}

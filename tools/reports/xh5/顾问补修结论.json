@@ -1,0 +1,127 @@
+{
+  "证据等级": [
+    "静",
+    "对"
+  ],
+  "基准": "f82e212a6689b776cca989dad65f65e2fa4a004a",
+  "反例": [
+    {
+      "项目": "经验增加与有效等级上升",
+      "旧源码调用次数": 0,
+      "修后调用次数": 1,
+      "预期": 1
+    },
+    {
+      "项目": "经验增加与有效等级下降",
+      "旧源码调用次数": 0,
+      "修后调用次数": 1,
+      "预期": 1
+    },
+    {
+      "项目": "实际升级与有效等级变化",
+      "旧源码调用次数": 1,
+      "修后调用次数": 1,
+      "预期": 1
+    },
+    {
+      "项目": "仅有效等级变化",
+      "旧源码调用次数": 1,
+      "修后调用次数": 1,
+      "预期": 1
+    },
+    {
+      "项目": "仅经验增加",
+      "旧源码调用次数": 0,
+      "修后调用次数": 0,
+      "预期": 0
+    },
+    {
+      "项目": "完全不变",
+      "旧源码调用次数": 0,
+      "修后调用次数": 0,
+      "预期": 0
+    }
+  ],
+  "全部修后符合": true,
+  "已有测试启动统计": {
+    "报告": {
+      "tools/reports/scenario/p15b_tier-1113-1307.json": 89,
+      "tools/reports/scenario/xh5_persist-1113-1607.json": 97,
+      "tools/reports/scenario/g7a-1113-1500.json": 90,
+      "tools/reports/scenario/xh4_balance_review-1113-1522.json": 92,
+      "tools/reports/scenario/xh5_review-1113-1600.json": 108,
+      "tools/reports/scenario/f28-1113-1556.json": 92,
+      "tools/reports/scenario/xh4-1113-1331.json": 91,
+      "tools/reports/scenario/p15b_spell-1113-1314.json": 90,
+      "tools/reports/scenario/xh5_persist-1113-1610.json": 92,
+      "tools/reports/scenario/p15b_spell-1113-1305.json": 90,
+      "tools/reports/scenario/p15b_use-1113-1303.json": 88,
+      "tools/reports/scenario/xh4-1113-1316.json": 91,
+      "tools/reports/scenario/xh5-1113-1602.json": 99,
+      "tools/reports/scenario/g4-1113-1454.json": 94,
+      "tools/reports/scenario/p15b_spell-1113-1328.json": 92,
+      "tools/reports/scenario/xh5-1113-1548.json": 93,
+      "tools/reports/scenario/p15b_attack-1113-1312.json": 91,
+      "tools/reports/scenario/xh4-1113-1524.json": 95,
+      "tools/reports/scenario/p15b_ars_packet-1113-1445.json": 90,
+      "tools/reports/scenario/g7a-1113-1457.json": 90,
+      "tools/reports/scenario/g4-1113-1553.json": 100,
+      "tools/reports/scenario/xh4_balance-1113-1449.json": 95,
+      "tools/reports/scenario/xh5_persist-1113-1614.json": 97,
+      "tools/reports/scenario/xh4_balance_review-1113-1507.json": 89,
+      "tools/reports/scenario/xh4_review-1113-1334.json": 90,
+      "tools/reports/scenario/xh5-1113-1545.json": 92,
+      "tools/reports/scenario/xh4-1113-1319.json": 90,
+      "tools/reports/scenario/g4-1113-1323.json": 92,
+      "tools/reports/scenario/p15b_ars_packet-1113-1433.json": 92,
+      "tools/reports/scenario/p15b_use-1113-1300.json": 89,
+      "tools/reports/scenario/xh4-1113-1509.json": 96,
+      "tools/reports/scenario/xh4-1113-1451.json": 88,
+      "tools/reports/scenario/g7a-1113-1518.json": 92,
+      "tools/reports/scenario/p15b_tier-1113-1309.json": 89,
+      "tools/reports/scenario/p15b_spell_tick-1113-1429.json": 91,
+      "tools/reports/scenario/p15b_spell_survival-1113-1439.json": 88,
+      "tools/reports/scenario/g7a-1113-1325.json": 89,
+      "tools/reports/scenario/p15b_spell_survival-1113-1442.json": 92,
+      "tools/reports/scenario/g4-1113-1515.json": 91
+    },
+    "累计启动秒": 3596,
+    "说明": "机器累计时间，未采集排队/关键路径/持续环境改造与污染返工成本"
+  },
+  "静检": {
+    "命令": "python3 tools/scripts/datacheck.py",
+    "退出码": 0,
+    "引用": 2156,
+    "数据问题": 0,
+    "通道问题": 0,
+    "未记录问题": 0,
+    "说明": "数值/叠加/阶段各层已知偏差沿原known记录，未宣称全量零偏差"
+  },
+  "生产源SHA256": "c8fa62591123334a97aff44a8ebf5e7388763e92baed64634b2b277ab303f7bc",
+  "本轮决策": {
+    "当前测试方式": "现有执行器与单场景内相关断言集成",
+    "其他候选": "常驻、跨场景同进程、热重载仍待评估，机器不固定用途",
+    "精确首小时等级": "Sol待测候选，用户仅要求升级慢一些",
+    "下一批": "XH8首笔收入、明确报价与服务事务，数值随自然路线校准",
+    "完整M1": "待XH11/XH13/XH6/XH7/XH9/XH12及QA-001-M1"
+  },
+  "同类核查": "检索pack/kubejs/server_scripts全部LDSkills.onLevel与effectiveLevel调用，收益结算入口集中在25_skill_feedback，八系共用同一修复路径",
+  "状态": "本地技术补修完成，Terra独立复核后Sol已终核",
+  "独立复核": {
+    "模型": "gpt-6.1-terra/high",
+    "通过": 8,
+    "失败": 0,
+    "TPS": 20,
+    "报告": "tools/reports/scenario/xh5_refresh_review-1113-1721.json",
+    "结论": "tools/reports/xh5/技能刷新复核.json",
+    "首跑失败": "2/8，场景准备版本及持镐基线问题，修夹具后8/8，未修改生产源"
+  },
+  "未测": [
+    "满包待发本轮未重跑",
+    "迁移本轮未重跑",
+    "跨 Java 重启持久化本轮未重跑",
+    "真实晋升、机、端、人、久及阶段长负载未测；阶位和综合经验为预设"
+  ],
+  "交接时间": "11-13 17:25",
+  "实际费用及缓存用量": "未知"
+}

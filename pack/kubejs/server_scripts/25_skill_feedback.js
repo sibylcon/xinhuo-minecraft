@@ -17,11 +17,10 @@ var LDSkillFeedback = (() => {
     var n = need > 0 ? Math.min(BAR, Math.floor(cur * BAR / need)) : BAR;
     return Text.green('▮'.repeat(n)).append(Text.darkGray('▮'.repeat(BAR - n)));
   }
-  function show(p, id, gained, c, xp, leveled, oldLevel) {
+  function show(p, id, gained, xp, leveled, reward) {
     var lv = xp.getLevel(p), cur = xp.getCurrent(p), need = xp.getRequired(p, lv);
     var line;
     if (leveled) {
-      var reward = LDSkills.onLevel(p, id, oldLevel, lv);
       line = Text.gold(NAMES[id] + ' 升到 ' + lv + ' 级！').bold(true)
         .append(Text.gray(' ')).append(Text.green(reward));
       p.tell(line);
@@ -46,11 +45,14 @@ var LDSkillFeedback = (() => {
       var total = xp.getTotal(p), lv = xp.getLevel(p);
       var effective = LDSkills.effectiveLevel(p, id);
       now[id] = {total: total, level: lv, effective: effective};
-      if (old && old[id] && total > old[id].total) show(p, id, total - old[id].total, c, xp, lv > old[id].level, old[id].level);
-      else if (old && old[id] && effective !== old[id].effective) {
-        var reward = LDSkills.onLevel(p, id, old[id].level, lv);
-        if (effective > old[id].effective) p.tell(Text.green(NAMES[id] + ' 阶位收益已生效 · ' + reward));
-      }
+      var previous = old && old[id];
+      if (!previous) return;
+      var leveled = lv > previous.level, changed = effective !== previous.effective;
+      // 经验反馈与阶位结算独立判断，同次扫描只结算一次。
+      var reward = leveled || changed ? LDSkills.onLevel(p, id, previous.level, lv) : '';
+      if (total > previous.total) show(p, id, total - previous.total, xp, leveled, reward);
+      if (changed && !leveled && effective > previous.effective)
+        p.tell(Text.green(NAMES[id] + ' 阶位收益已生效 · ' + reward));
     });
     seen[key] = now;
   }
