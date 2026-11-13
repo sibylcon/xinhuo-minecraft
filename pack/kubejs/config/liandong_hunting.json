@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "exploration_rule": "xh6:walk_v1",
+  "dimension": "liandong:hunting",
+  "safe_radius": 16,
+  "exploration_walk_cm": 2400,
+  "exploration_distance": 20,
+  "sample_ticks": 10,
+  "max_sample_step": 12,
+  "regions": {
+    "hunting_1": {
+      "stage": 0,
+      "loot_table": "liandong:hunting/supply_1",
+      "monsters": [
+        "minecraft:zombie",
+        "minecraft:husk",
+        "minecraft:spider"
+      ]
+    },
+    "hunting_2": {
+      "stage": 1,
+      "loot_table": "liandong:hunting/supply_2",
+      "monsters": [
+        "minecraft:skeleton",
+        "minecraft:stray",
+        "minecraft:bogged"
+      ]
+    }
+  }
+}

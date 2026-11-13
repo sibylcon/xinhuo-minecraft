@@ -1,0 +1,33 @@
+{
+  "任务": "P20自建结构与群系注册别名独立复核",
+  "复核者": "gpt-6.1-terra/xhigh，独立于Sol生产修复；费用未知",
+  "生产源码SHA256": {
+    "tools/scripts/datacheck.py": "5f642b14271ca7476ad8f8247269fb037602df8a2effa6c05cd816ce557446fa",
+    "tools/scripts/registry_static.py": "3b9a823cfb1cf3a9444464fc59445944d3610f80c3e0a5f5ae7457b7c6803705"
+  },
+  "测试文件": {
+    "路径": "tools/scripts/test_datacheck.py",
+    "认领前SHA256": "a8c4fcc4203d5764e74d01bddfe68a79be3553b991cbf030fd8cf1591af9c606",
+    "复核后SHA256": "b6a79d1cba6cef46590dc18f699e937a917c006830d3e92df805d4d696ea6b80"
+  },
+  "命令与结果": [
+    "python3 tools/scripts/test_datacheck.py：17项通过，包括原有7项及新增10项。",
+    "在tools/scripts运行python3 -m unittest -v test_datacheck：17项通过。"
+  ],
+  "验证方式": "每项新增测试均在TemporaryDirectory创建最小pack、空配方配置、必要的空注册表/资源种类和自建JSON，实际调用Check构造；不使用__new__伪造注册表。references()测试中仅屏蔽对真实机器jar声音资源的外部扫描。",
+  "已证": [
+    "嵌套路径自建结构及群系进入各自结构/群系注册别名，直接引用通过；输入快照未被修改。",
+    "自建结构标签及嵌套标签可解析，非必需缺失成员不会误报。",
+    "不存在的结构、群系以及跨类别冒充均报不存在。",
+    "空、缺失及循环结构标签均报无有效成员；必需的缺失结构标签成员经references()报错。",
+    "完全空resources快照仍可发现pack自建结构、群系及嵌套结构标签，不存在的结构/群系仍报错。",
+    "自建嵌套群系标签及原版标签覆盖均可解析，replace=false合并原成员，replace=true正确替换；缺失群系成员和误用结构ID均由references()报错，空/缺失/循环群系标签引用仍报无有效成员。",
+    "项目形式的liandong:hunting_ruin结构与同名结构标签可同时识别并通过references()。"
+  ],
+  "前版发现与修复历史": {
+    "前版生产SHA256": "68774fc099c2fda5ecb1455d4c42f6de1e49f0a6259b8fe601b66c6823cb2f0e",
+    "前版实测": "具备资源类型键时，自建群系ID可识别，但自建群系标签未被合并；完全空resources快照时自建结构及群系都未被发现。当前项目真实快照原有两个类型键，分别327和209条；群系标签缺口影响实际pack中的群系标签检查。",
+    "修复及复核": "Sol将自建群系标签纳入合并与references校验，并显式加入结构/群系资源扫描前缀；本独立复核使用新生产SHA重新构造最小pack完成正反证。"
+  },
+  "边界": "本复核者未修改生产校验器、注册表或游戏包；未运行全套datacheck、启动游戏或测试在线服。当前结果限于列出的最小隔离场景及指定源码哈希。"
+}

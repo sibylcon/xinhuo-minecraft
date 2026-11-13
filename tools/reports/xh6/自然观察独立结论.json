@@ -1,0 +1,1369 @@
+{
+  "复核者": "gpt-6.1-sol / xhigh，基于Terra观察源接手普通生存角色",
+  "报告": "tools/reports/scenario/xh6_natural_review-1114-0441.json",
+  "SHA256": "c7fab4a7d2ab2d8a73c568af4b1a04d177c026ca5fb4cd2fc1b7a8775ddb6903",
+  "通过": 9,
+  "失败": 0,
+  "结束记录": {
+    "真实自然出生": {
+      "counts": {
+        "attempts": 749,
+        "cancelled": 551,
+        "joined": 198,
+        "stillPresent": 141
+      },
+      "valid": {
+        "hunting_1": [
+          {
+            "uuid": "0d184c89-6403-459c-8f22-a5108349fc2d",
+            "id": "minecraft:spider",
+            "x": -342.5,
+            "y": 64,
+            "z": -43.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "e532c70f-2c4b-4ec8-a98d-b4580e98ee1a",
+            "id": "minecraft:spider",
+            "x": -324.5,
+            "y": 64,
+            "z": 19.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "0947872b-8031-4651-b318-f056ef748390",
+            "id": "minecraft:spider",
+            "x": -341.5,
+            "y": 64,
+            "z": -57.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "2d36adbd-a210-4ecc-8fcb-1cffdebe1bb6",
+            "id": "minecraft:spider",
+            "x": -339.5,
+            "y": 64,
+            "z": -54.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "05262c8a-a2fb-4564-8c79-1a342cc2f5b4",
+            "id": "minecraft:spider",
+            "x": -340.5,
+            "y": 64,
+            "z": -52.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "b0c1c158-0d56-4e34-b59d-284266d80a44",
+            "id": "minecraft:spider",
+            "x": -234.5,
+            "y": 64,
+            "z": -43.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "ad0e5089-c4fc-451b-9264-85d7c491fd15",
+            "id": "minecraft:zombie",
+            "x": -245.5,
+            "y": 64,
+            "z": -61.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "4f36b15a-4a28-4606-a354-8fbf290d0cec",
+            "id": "minecraft:zombie",
+            "x": -247.5,
+            "y": 64,
+            "z": -62.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "cec795ea-19ab-47ae-bf77-4a8077a93b13",
+            "id": "minecraft:spider",
+            "x": -227.5,
+            "y": 64,
+            "z": -50.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "da96707f-fac2-4b71-9034-560a35348d98",
+            "id": "minecraft:zombie",
+            "x": -331.5,
+            "y": 64,
+            "z": 54.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "3d4a98ef-da04-429c-a8a7-a8e835e31a97",
+            "id": "minecraft:zombie",
+            "x": -303.5,
+            "y": 64,
+            "z": 83.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "186df013-8c39-45df-8033-f5e8c19b1085",
+            "id": "minecraft:zombie",
+            "x": -302.5,
+            "y": 64,
+            "z": 83.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "f7db0626-eafe-4df6-955c-0e782bfaddcb",
+            "id": "minecraft:spider",
+            "x": -375.5,
+            "y": 64,
+            "z": -10.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "f43103b4-3a8f-47af-8baa-84fd08552a6e",
+            "id": "minecraft:spider",
+            "x": -334.5,
+            "y": 64,
+            "z": 79.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "88ee95c4-d934-4d53-9552-894de46c1800",
+            "id": "minecraft:spider",
+            "x": -338.5,
+            "y": 64,
+            "z": 84.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "5ae9c9fe-a883-4a40-86ff-e58098ab20d1",
+            "id": "minecraft:spider",
+            "x": -321.5,
+            "y": 64,
+            "z": 12.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "c9ac0263-b324-4197-9fbd-e9d6ecb04548",
+            "id": "minecraft:spider",
+            "x": -266.5,
+            "y": 64,
+            "z": -62.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "170aaa8e-c93e-4ade-85ac-1276eedb0617",
+            "id": "minecraft:spider",
+            "x": -269.5,
+            "y": 64,
+            "z": -65.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "9d9b40f7-6b94-493f-a437-76060298c171",
+            "id": "minecraft:zombie",
+            "x": -231.5,
+            "y": 64,
+            "z": -3.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "0c634889-2739-472e-b7fb-323ea6add7b4",
+            "id": "minecraft:spider",
+            "x": -214.5,
+            "y": 64,
+            "z": 11.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "d10db8c6-126b-409a-b2cb-39689f0ae627",
+            "id": "minecraft:spider",
+            "x": -268.5,
+            "y": 64,
+            "z": 37.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "4e4f3651-966b-4b76-9c95-f24fa76a4726",
+            "id": "minecraft:zombie",
+            "x": -272.5,
+            "y": 64,
+            "z": 35.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "a9541b72-eefe-4fdd-9894-0a8569ce4b6e",
+            "id": "minecraft:spider",
+            "x": -294.5,
+            "y": 64,
+            "z": -40.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "ea740d0b-7f63-48d9-8c9f-1afc41459e9d",
+            "id": "minecraft:zombie",
+            "x": -317.5,
+            "y": 64,
+            "z": 100.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "437b1fab-c2f5-4025-8c74-a3194b941d1a",
+            "id": "minecraft:spider",
+            "x": -320.5,
+            "y": 64,
+            "z": 90.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "e85843d1-340f-4a72-9630-a4a81fe564bc",
+            "id": "minecraft:zombie",
+            "x": -280.5,
+            "y": 64,
+            "z": 91.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "197e25ce-a611-485e-8504-21c5be1bb045",
+            "id": "minecraft:spider",
+            "x": -252.5,
+            "y": 64,
+            "z": 23.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "55638bce-a9ba-4113-a2b1-fc041ecd4f84",
+            "id": "minecraft:spider",
+            "x": -334.5,
+            "y": 64,
+            "z": 77.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "6357a841-5f8d-4da0-a251-3c9c5f812c46",
+            "id": "minecraft:spider",
+            "x": -328.5,
+            "y": 64,
+            "z": 70.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "c724cc8c-4f09-4763-b388-4a11e8fa7bb1",
+            "id": "minecraft:spider",
+            "x": -334.5,
+            "y": 64,
+            "z": 82.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "a5ed5dd1-5c47-4f4c-b8a1-e76f7a16d6de",
+            "id": "minecraft:zombie",
+            "x": -305.5,
+            "y": 64,
+            "z": 75.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "8e6e352b-8578-42b8-b1e0-ddbda8025cc1",
+            "id": "minecraft:spider",
+            "x": -242.5,
+            "y": 64,
+            "z": -23.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "f7714f59-611a-46d5-b98c-dfd52b27fc14",
+            "id": "minecraft:zombie",
+            "x": -243.5,
+            "y": 64,
+            "z": -88.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "a3727638-1444-42ff-9085-65d4d9c456dc",
+            "id": "minecraft:spider",
+            "x": -239.5,
+            "y": 64,
+            "z": -96.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "bf522166-c263-40c9-ae0b-692079d5b038",
+            "id": "minecraft:spider",
+            "x": -224.5,
+            "y": 64,
+            "z": -69.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "b919cd30-ef30-4bd8-a530-3826fe0ee2e7",
+            "id": "minecraft:spider",
+            "x": -224.5,
+            "y": 64,
+            "z": -65.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "8a847d3c-f3f7-46e7-9cdb-16d5ebfeab4a",
+            "id": "minecraft:spider",
+            "x": -372.5,
+            "y": 64,
+            "z": 92.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "2f7c2825-54ea-4a30-8b7f-1a4dc4a3b9fd",
+            "id": "minecraft:spider",
+            "x": -375.5,
+            "y": 64,
+            "z": 88.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "fc370e9d-3dbf-41bf-b09b-3a2eaead63a1",
+            "id": "minecraft:zombie",
+            "x": -329.5,
+            "y": 64,
+            "z": -9.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "6760f2bc-3f94-469c-afd6-f395c766ee61",
+            "id": "minecraft:zombie",
+            "x": -317.5,
+            "y": 64,
+            "z": 88.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "1ba321fc-a290-4da4-a68d-64d5bb071598",
+            "id": "minecraft:zombie",
+            "x": -217.5,
+            "y": 64,
+            "z": 1.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "a44e433b-1eaf-4cee-9f39-172c1322175a",
+            "id": "minecraft:zombie",
+            "x": -334.5,
+            "y": 64,
+            "z": -55.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "31639699-4a51-4a92-a373-594c5c3124e9",
+            "id": "minecraft:zombie",
+            "x": -327.5,
+            "y": 64,
+            "z": -57.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "5a576985-6163-4c2e-b9b6-281557b9f70d",
+            "id": "minecraft:spider",
+            "x": -257.5,
+            "y": 64,
+            "z": 32.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "b85220d6-53bb-4e0c-b698-62aae9a0c2df",
+            "id": "minecraft:spider",
+            "x": -256.5,
+            "y": 64,
+            "z": 26.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "0b48a5a9-4e96-468d-bd6b-f9330226e40e",
+            "id": "minecraft:zombie",
+            "x": -351.5,
+            "y": 64,
+            "z": 12.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "46c25251-6a34-41c4-928a-ff8b457ccfe9",
+            "id": "minecraft:spider",
+            "x": -256.5,
+            "y": 64,
+            "z": -7.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "fc817203-2cd8-481d-a9df-d658bd7c571d",
+            "id": "minecraft:spider",
+            "x": -258.5,
+            "y": 64,
+            "z": -3.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "5372dde3-55d8-4b60-a790-0b60af0bfcbe",
+            "id": "minecraft:zombie",
+            "x": -287.5,
+            "y": 64,
+            "z": 74.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "b4b77fef-33f7-4563-a3ee-5a54487e4e99",
+            "id": "minecraft:spider",
+            "x": -329.5,
+            "y": 64,
+            "z": -16.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "3d878ba4-ac96-48a4-8dd2-3e2da7c464f4",
+            "id": "minecraft:spider",
+            "x": -330.5,
+            "y": 64,
+            "z": -20.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "49abc01e-e21f-4729-9e5a-3f508ed051e0",
+            "id": "minecraft:zombie",
+            "x": -264.5,
+            "y": 64,
+            "z": -7.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "a9cf20d3-49a3-4f1d-b427-300f31388092",
+            "id": "minecraft:spider",
+            "x": -382.5,
+            "y": 64,
+            "z": -66.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "37b70a85-5667-4b7b-a825-0ceca78b94de",
+            "id": "minecraft:zombie",
+            "x": -304.5,
+            "y": 64,
+            "z": -42.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "5e6ea239-6af2-4212-a95d-dca0a318248c",
+            "id": "minecraft:zombie",
+            "x": -366.5,
+            "y": 64,
+            "z": 37.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "104d916b-a1d2-4a68-9ffa-d8724455160a",
+            "id": "minecraft:spider",
+            "x": -371.5,
+            "y": 64,
+            "z": -57.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "7401cf7d-c1bb-4980-bc1a-fa3c97152844",
+            "id": "minecraft:spider",
+            "x": -376.5,
+            "y": 64,
+            "z": -57.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "b95212a0-05af-441b-8471-79e9c3d05416",
+            "id": "minecraft:zombie",
+            "x": -276.5,
+            "y": 64,
+            "z": -26.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "3ee6a2a6-82c2-4078-a972-d0f9424208aa",
+            "id": "minecraft:spider",
+            "x": -382.5,
+            "y": 64,
+            "z": -48.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "a98b45da-69f6-4c75-9562-75e0a5474279",
+            "id": "minecraft:spider",
+            "x": -404.5,
+            "y": 64,
+            "z": 41.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "03ecea99-39a3-4ef2-b472-e2cefe0ca9ad",
+            "id": "minecraft:zombie",
+            "x": -359.5,
+            "y": 64,
+            "z": 7.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "6a878269-56e0-4655-96a7-6282e9ebed04",
+            "id": "minecraft:zombie",
+            "x": -296.5,
+            "y": 64,
+            "z": -52.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "d534510d-97be-48c8-b2c7-d592378ddfb1",
+            "id": "minecraft:zombie",
+            "x": -197.5,
+            "y": 64,
+            "z": -59.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "a5a49084-ef2d-40a8-a689-362868b0d1bb",
+            "id": "minecraft:zombie",
+            "x": -198.5,
+            "y": 64,
+            "z": -57.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "8ff71545-9b61-4739-8088-46b8480b3e4c",
+            "id": "minecraft:zombie",
+            "x": -343.5,
+            "y": 64,
+            "z": -2.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "b1aea7e1-c60d-426b-b2af-498bcdc19bf8",
+            "id": "minecraft:spider",
+            "x": -382.5,
+            "y": 64,
+            "z": -21.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "0fff7cf5-b3a6-426b-94ff-1d81575da02c",
+            "id": "minecraft:zombie",
+            "x": -294.5,
+            "y": 64,
+            "z": 60.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "be132b24-26b2-4951-ae08-540856c2a431",
+            "id": "minecraft:spider",
+            "x": -347.5,
+            "y": 64,
+            "z": 101.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "1db1cca6-a013-4f67-a906-c9047f2c5d66",
+            "id": "minecraft:spider",
+            "x": -285.5,
+            "y": 64,
+            "z": -65.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "ddcecdde-08e4-40e0-9883-c11af80a41c9",
+            "id": "minecraft:spider",
+            "x": -332.5,
+            "y": 64,
+            "z": 85.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "c04eb7cc-65aa-438b-9f22-c3030516a235",
+            "id": "minecraft:zombie",
+            "x": -396.5,
+            "y": 64,
+            "z": 80.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "e0c47db1-187c-405a-9e49-4cb2d531e604",
+            "id": "minecraft:zombie",
+            "x": -396.5,
+            "y": 64,
+            "z": 82.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          }
+        ],
+        "hunting_2": [
+          {
+            "uuid": "a5cc45d7-2f94-4057-8c64-9b8e0d48c623",
+            "id": "minecraft:skeleton",
+            "x": 346.5,
+            "y": 64,
+            "z": -40.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "79149d12-b937-48a8-8d18-85e0b2b8aaa1",
+            "id": "minecraft:skeleton",
+            "x": 364.5,
+            "y": 64,
+            "z": -33.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "1420440a-fcb3-4576-8bd1-e46ba65f283c",
+            "id": "minecraft:skeleton",
+            "x": 299.5,
+            "y": 64,
+            "z": 29.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "0212d155-e035-4b9d-9d13-81df8af6943f",
+            "id": "minecraft:skeleton",
+            "x": 239.5,
+            "y": 64,
+            "z": -63.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "997812d8-172a-40cb-8c7f-2af62b147104",
+            "id": "minecraft:skeleton",
+            "x": 236.5,
+            "y": 64,
+            "z": -65.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "5d3e20bc-a899-4474-9a8b-b8ffdd0d2c0d",
+            "id": "minecraft:skeleton",
+            "x": 250.5,
+            "y": 64,
+            "z": 76.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "499ab01f-4467-42c3-816a-471c9b1558f9",
+            "id": "minecraft:skeleton",
+            "x": 341.5,
+            "y": 64,
+            "z": 7.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "fed54b35-5e73-40f8-af58-b8bbb1bf51c4",
+            "id": "minecraft:skeleton",
+            "x": 352.5,
+            "y": 64,
+            "z": 9.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "3ad10794-5624-4efc-8262-7118388baceb",
+            "id": "minecraft:skeleton",
+            "x": 328.5,
+            "y": 64,
+            "z": 70.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "e02e9228-7d88-4fd8-a8b0-c185488e5390",
+            "id": "minecraft:skeleton",
+            "x": 337.5,
+            "y": 64,
+            "z": -10.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "822c5b1e-6db1-4a82-8542-dc725219427e",
+            "id": "minecraft:skeleton",
+            "x": 332.5,
+            "y": 64,
+            "z": -8.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "7f949eec-4f4e-4569-a76b-2932a5788b82",
+            "id": "minecraft:skeleton",
+            "x": 293.5,
+            "y": 64,
+            "z": 39.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "b5111775-8cc1-41ca-85f1-c2324c4be5b6",
+            "id": "minecraft:skeleton",
+            "x": 324.5,
+            "y": 64,
+            "z": -39.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "7132ecfb-63f7-480e-8499-891218f28733",
+            "id": "minecraft:skeleton",
+            "x": 318.5,
+            "y": 64,
+            "z": 106.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "5a7426aa-5b55-41e9-855d-1174165fba80",
+            "id": "minecraft:skeleton",
+            "x": 311.5,
+            "y": 64,
+            "z": 46.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "7d3628a9-6664-4c49-840d-4b0ce3c32b09",
+            "id": "minecraft:skeleton",
+            "x": 248.5,
+            "y": 64,
+            "z": 51.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "74642a04-d82d-478c-9ba2-9531cef29d63",
+            "id": "minecraft:skeleton",
+            "x": 340.5,
+            "y": 64,
+            "z": 51.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "58b2f6ff-c2a0-4d2b-ad6d-195d0c4dc027",
+            "id": "minecraft:skeleton",
+            "x": 277.5,
+            "y": 64,
+            "z": 97.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "6cfd711a-62ec-43ed-8f00-855ce56cd470",
+            "id": "minecraft:skeleton",
+            "x": 278.5,
+            "y": 64,
+            "z": 98.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "34a8d2e9-ec7b-435b-87a9-ab2140f4394c",
+            "id": "minecraft:skeleton",
+            "x": 382.5,
+            "y": 64,
+            "z": 31.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "e2f3f6cd-16ca-4b70-b5b5-3d23eca07cb9",
+            "id": "minecraft:skeleton",
+            "x": 373.5,
+            "y": 64,
+            "z": -23.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "8c25bf34-ab4f-4917-ba4e-f26c69164c89",
+            "id": "minecraft:skeleton",
+            "x": 369.5,
+            "y": 64,
+            "z": -25.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "ef4b3822-3c94-4e5d-bdae-73f9ddf4e5a0",
+            "id": "minecraft:skeleton",
+            "x": 209.5,
+            "y": 64,
+            "z": -9.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "51545251-069d-4405-afa8-f1cf00d38003",
+            "id": "minecraft:skeleton",
+            "x": 211.5,
+            "y": 64,
+            "z": -8.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "0127dc61-e8e1-43c4-ad85-eb1a4b8e3b87",
+            "id": "minecraft:skeleton",
+            "x": 210.5,
+            "y": 64,
+            "z": -12.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "1442a0f3-b22d-4bf5-9c33-22119eb6d7ed",
+            "id": "minecraft:skeleton",
+            "x": 206.5,
+            "y": 64,
+            "z": -9.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "207607d3-fe4a-461d-9853-c9814f67d36a",
+            "id": "minecraft:skeleton",
+            "x": 337.5,
+            "y": 64,
+            "z": 108.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "bde2cda6-1357-4617-883a-fd8c4b8cb212",
+            "id": "minecraft:skeleton",
+            "x": 300.5,
+            "y": 64,
+            "z": 68.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "6e809b7f-af3e-4c04-b43a-437a664b7ee1",
+            "id": "minecraft:skeleton",
+            "x": 237.5,
+            "y": 64,
+            "z": 107.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "10787f21-6401-4d14-8de2-6fc1246b25d2",
+            "id": "minecraft:skeleton",
+            "x": 334.5,
+            "y": 64,
+            "z": 44.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "49df4c1d-cb7c-47dd-a84c-77aec8d3677a",
+            "id": "minecraft:skeleton",
+            "x": 329.5,
+            "y": 64,
+            "z": 37.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "2c6f877f-1fd7-4184-bff4-d9e457d76f99",
+            "id": "minecraft:skeleton",
+            "x": 330.5,
+            "y": 64,
+            "z": 65.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "826e69b7-0e7d-44d5-a798-e27c54136ab7",
+            "id": "minecraft:skeleton",
+            "x": 334.5,
+            "y": 64,
+            "z": 65.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "cf58880d-2bb9-4b1b-8f38-c435d24e7697",
+            "id": "minecraft:skeleton",
+            "x": 218.5,
+            "y": 64,
+            "z": -93.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "6b091401-15fb-45f0-a76c-0e5792e65d8d",
+            "id": "minecraft:skeleton",
+            "x": 220.5,
+            "y": 64,
+            "z": -93.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "7f659004-f428-4560-8ca3-87a968b3358e",
+            "id": "minecraft:skeleton",
+            "x": 365.5,
+            "y": 64,
+            "z": 15.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "6198c755-75c7-4e8a-a490-402b4b68154f",
+            "id": "minecraft:skeleton",
+            "x": 336.5,
+            "y": 64,
+            "z": -91.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "599e645e-1587-44f4-b881-47eda3ddd8d4",
+            "id": "minecraft:skeleton",
+            "x": 322.5,
+            "y": 64,
+            "z": 14.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "6a2248db-b8fa-490d-afb9-57be4833c295",
+            "id": "minecraft:skeleton",
+            "x": 221.5,
+            "y": 64,
+            "z": 16.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "0ae80e3b-c902-48eb-8b35-f25193008e42",
+            "id": "minecraft:skeleton",
+            "x": 389.5,
+            "y": 64,
+            "z": -69.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "add537a9-c12d-4063-b3ac-13a767dbe567",
+            "id": "minecraft:skeleton",
+            "x": 356.5,
+            "y": 64,
+            "z": -0.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "6055a223-1048-40ee-93bf-aafcbec1d643",
+            "id": "minecraft:skeleton",
+            "x": 362.5,
+            "y": 64,
+            "z": -4.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "a5792ca9-1881-487f-a648-5f4b28179309",
+            "id": "minecraft:skeleton",
+            "x": 277.5,
+            "y": 64,
+            "z": 76.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "fd6f5b81-5a08-4be2-9c35-c563431db6eb",
+            "id": "minecraft:skeleton",
+            "x": 313.5,
+            "y": 64,
+            "z": -23.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "1d87bc83-bcd1-453a-9e70-7dc3965dc0f6",
+            "id": "minecraft:skeleton",
+            "x": 311.5,
+            "y": 64,
+            "z": -25.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "9537365f-44d2-4c46-9a55-fec002c4f2be",
+            "id": "minecraft:skeleton",
+            "x": 309.5,
+            "y": 64,
+            "z": -27.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "67485c94-5b1d-4c11-9cbe-3e3a989f5a19",
+            "id": "minecraft:skeleton",
+            "x": 316.5,
+            "y": 64,
+            "z": 72.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "821683da-a38c-46f4-85ee-174d47feee92",
+            "id": "minecraft:skeleton",
+            "x": 320.5,
+            "y": 64,
+            "z": 69.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "6d50e08b-d71c-4a94-b085-87fde9e19f9b",
+            "id": "minecraft:skeleton",
+            "x": 348.5,
+            "y": 64,
+            "z": 43.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "937ef632-4f58-468e-bf83-75cc36c05316",
+            "id": "minecraft:skeleton",
+            "x": 399.5,
+            "y": 64,
+            "z": -76.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "6d663f01-4a8e-4917-9375-abe748ecd40a",
+            "id": "minecraft:skeleton",
+            "x": 399.5,
+            "y": 64,
+            "z": -78.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "50b74df0-37fa-476d-87f7-6f4b6a4a3c7e",
+            "id": "minecraft:skeleton",
+            "x": 351.5,
+            "y": 64,
+            "z": 66.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "7312185f-9ccb-46bc-92d1-b9210055e41d",
+            "id": "minecraft:skeleton",
+            "x": 283.5,
+            "y": 64,
+            "z": 26.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "1f1e3fae-b7c4-4c9d-b0a1-c1e93f613180",
+            "id": "minecraft:skeleton",
+            "x": 278.5,
+            "y": 64,
+            "z": 26.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "6231a419-1bb3-4de9-89d4-ed9cde07ce74",
+            "id": "minecraft:skeleton",
+            "x": 264.5,
+            "y": 64,
+            "z": -49.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "1ff8b0d7-21a1-41e2-8e48-415fd29b51a1",
+            "id": "minecraft:skeleton",
+            "x": 241.5,
+            "y": 64,
+            "z": 64.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "9ed77701-4d48-4e39-ae87-93ebc215a9b5",
+            "id": "minecraft:skeleton",
+            "x": 242.5,
+            "y": 64,
+            "z": 15.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "97083f3f-7301-4fdd-b236-5d5f08fd00f9",
+            "id": "minecraft:skeleton",
+            "x": 244.5,
+            "y": 64,
+            "z": 18.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "3abfd0c6-7511-458c-adbd-549a941afe04",
+            "id": "minecraft:skeleton",
+            "x": 245.5,
+            "y": 64,
+            "z": 19.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "6dacfa14-6379-48c3-b826-221c0082ba8f",
+            "id": "minecraft:skeleton",
+            "x": 204.5,
+            "y": 64,
+            "z": 6.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "e0c4ede0-3807-4c20-9e7f-685fc75dd270",
+            "id": "minecraft:skeleton",
+            "x": 385.5,
+            "y": 64,
+            "z": -64.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "d8e22758-57cb-4690-b97b-1cd402158c5b",
+            "id": "minecraft:skeleton",
+            "x": 244.5,
+            "y": 64,
+            "z": 33.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "7a2d292b-e2e5-4365-b249-d52904d17acf",
+            "id": "minecraft:skeleton",
+            "x": 245.5,
+            "y": 64,
+            "z": 33.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "4869575f-c6ea-4c41-8e0f-49bdbc1b1d09",
+            "id": "minecraft:skeleton",
+            "x": 244.5,
+            "y": 64,
+            "z": 29.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "c8035260-d645-4d20-8b74-c4b56893c1fa",
+            "id": "minecraft:skeleton",
+            "x": 246.5,
+            "y": 64,
+            "z": 41.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "3e1afc72-a97c-42d9-9443-83ca35664970",
+            "id": "minecraft:skeleton",
+            "x": 224.5,
+            "y": 64,
+            "z": 49.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "2ce0b157-3b75-4dfa-839b-74264ec032f1",
+            "id": "minecraft:skeleton",
+            "x": 224.5,
+            "y": 64,
+            "z": 46.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "1a19c0bb-3f0e-49da-9d6e-fe0e6bcf9b73",
+            "id": "minecraft:skeleton",
+            "x": 308.5,
+            "y": 64,
+            "z": 40.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          },
+          {
+            "uuid": "2f926a08-ee39-448b-8f80-b5e4687df6e3",
+            "id": "minecraft:skeleton",
+            "x": 306.5,
+            "y": 64,
+            "z": 43.5,
+            "tier": "HAVEN",
+            "reason": "NATURAL"
+          }
+        ]
+      },
+      "unexpected": []
+    },
+    "每位玩家结束状态": [
+      {
+        "uuid": "6a7b9ce0-04c3-4efc-a509-6ad57007bbe5",
+        "online": true,
+        "creative": false,
+        "spectator": false,
+        "dead": false,
+        "health": 20,
+        "dimension": "liandong:hunting",
+        "position": [
+          -300.5,
+          64.0,
+          0.5
+        ]
+      },
+      {
+        "uuid": "97943545-4dd2-44ef-87f9-d75de0e52a69",
+        "online": true,
+        "creative": false,
+        "spectator": false,
+        "dead": false,
+        "health": 20,
+        "dimension": "liandong:hunting",
+        "position": [
+          300.5,
+          64.0,
+          0.5
+        ]
+      }
+    ],
+    "证据边界": "NATURAL事件须与EntityJoin及世界实体查询同UUID，本场景不显式生成实体；未核原版NaturalSpawner调用栈，不能排除其他模组使用NATURAL理由。夜晚和二阶为准备，短窗不证明自然频率、完整自然旅程或晋升。"
+  },
+  "准备记录": {
+    "每位玩家实际状态": [
+      {
+        "uuid": "6a7b9ce0-04c3-4efc-a509-6ad57007bbe5",
+        "online": true,
+        "creative": false,
+        "spectator": false,
+        "dead": false,
+        "dimension": "liandong:hunting",
+        "position": [
+          -300.5,
+          64.0,
+          0.5
+        ],
+        "region": "hunting_1",
+        "stage": 0,
+        "changing": false,
+        "connected": true
+      },
+      {
+        "uuid": "97943545-4dd2-44ef-87f9-d75de0e52a69",
+        "online": true,
+        "creative": false,
+        "spectator": false,
+        "dead": false,
+        "dimension": "liandong:hunting",
+        "position": [
+          300.5,
+          64.0,
+          0.5
+        ],
+        "region": "hunting_2",
+        "stage": 1,
+        "changing": false,
+        "connected": true
+      }
+    ],
+    "实际难度与时刻": {
+      "difficulty": "NORMAL",
+      "daytime": 18191
+    }
+  },
+  "场景SHA256": "561efcf19a2b9bac247892eabb9105590fb55da1447aadb16e07eab0c2c2d3cd",
+  "边界": "两名普通ServerPlayer原生重登，均非创造/旁观/假玩家。夜晚/普通难度/两区资格和位置为准备；没有spawn或命令召怪、没有改出生概率。NATURAL→Join→世界同UUID来源已证，未核调用栈，不排除其它模组使用NATURAL。不是自然角色完整战斗/首次晋升。",
+  "未测": "长期密度/真实玩家战力与经济、端/人/久。"
+}

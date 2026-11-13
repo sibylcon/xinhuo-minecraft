@@ -1,0 +1,67 @@
+{
+  "执行": "Terra/xhigh；独立终核由Sol统筹",
+  "时间": "2026-11-14T05:51:19.939029+08:00",
+  "条件": "隔离ld-test；阶段、装备、满包物品为夹具准备。按NeoForge handleClientCommand将PlayerList.respawn返回实体设为连接player；不是自然死亡或真人客户端。",
+  "源与证据SHA256": {
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/EquipmentAccess.java": "f350c99f955e6086d042231cb9b872f852d927a8fc67dd229eb5dc8b5384e099",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/ArmorSlotAccessMixin.java": "5c868768c313737eff6eaf9bbb0fc4872501fee9852d49584719e94c68f53ca3",
+    "pack/kubejs/server_scripts/xh_equipment.js": "73b9b456cfbe874e4bb6ee81b5008f9ae353eb9a8d180ce8c479d6210e4259d6",
+    "pack/mods/xinhuo-region-0.1.0.jar": "ce71ac5e2996e244c24a075176467bd5ccbcfc6ce61437dfca4b82d253c842e4",
+    "tools/scenarios/xh11_equipment.js": "bc99615997651c868dfe7f88521790c7b30a0d1771055cd0eedc38d11e60809c",
+    "tools/reports/scenario/xh11_equipment-1114-0535.json": "0ac553b1c16f9dff31343d8b62fa332a7022ed3d8b489af4cbc8dd375d7392c4",
+    "tools/reports/scenario/xh11_equipment-1114-0547.json": "880d75754137139e890e9b2f168768f58470d9f96c4ffe4356f78204c60a20b9"
+  },
+  "结果": "23/23，退出码0；满包原物暂存、真实磁盘重登、腾位恰一次归还、重生替身继承与归还、未知版本/歧义记录/重生冲突安全拒绝均通过。",
+  "重生观察": {
+    "checks": {
+      "重生后新实体tick且旧实体停止": true,
+      "重生替身腾位归还一次且物品完整": true
+    },
+    "notes": {
+      "重生归还诊断": {
+        "旧开始tick": 96,
+        "旧当前tick": 96,
+        "新开始tick": 0,
+        "新当前tick": 65,
+        "在线": true,
+        "连接": true,
+        "维度": "liandong:hub",
+        "存储": "{items:[],version:1}",
+        "物品数": 1,
+        "空位": 1,
+        "零号物品": "minecraft:diamond_chestplate",
+        "零号耐久": 19,
+        "目标耐久": 19,
+        "零号保护": 4,
+        "非空槽": [
+          {
+            "槽": 0,
+            "id": "minecraft:diamond_chestplate",
+            "数量": 1,
+            "耐久": 19
+          }
+        ]
+      }
+    },
+    "error": ""
+  },
+  "异常观察": {
+    "重复tick未复制": true,
+    "未知版本拒绝处理且原暂存不变": true,
+    "有效pending在前坏条在后仍完整保留": true,
+    "重生冲突封存两份原数据且拒绝自动发还": true
+  },
+  "预期日志": "本场景主动注入未知版本、损坏条目与冲突，产生四条EquipmentAccess ERROR，为测试条件下预期告警，仍纳入ERROR差集。",
+  "局限": [
+    "重生由直接PlayerList.respawn及原生等价连接绑定组成，未证明真人实际死亡→重生的客户端链。",
+    "发射器测试直接调用原生dispenseArmor，不证明方块触发及fallback。",
+    "高阶段同tick伤害由Sol独立复核场景另证，本轮未执行该项。",
+    "未知和损坏暂存会拒绝自动处理，不能视为成功脱装或自动修复；异常冲突信封须人工处理。",
+    "长期运行、图形客户端、真人多人与真实自然晋升未测。"
+  ],
+  "失败历史": [
+    "tools/reports/scenario/xh11_equipment-1114-0511.json",
+    "tools/reports/scenario/xh11_equipment-1114-0520.json",
+    "tools/reports/scenario/xh11_equipment-1114-0535.json"
+  ]
+}

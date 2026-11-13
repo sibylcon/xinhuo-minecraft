@@ -1,0 +1,14 @@
+{
+  "基准": "58134a77c136afec0c7610a35798f3537b718a0d",
+  "模型": "gpt-6.1-sol/xhigh",
+  "文件": {
+    "AGENTS.md": "83214735a65a329a31125d3d2fab92103c9255ec632338976529be56cbdbeef7",
+    "STATUS.md": "8dfdd5a689a54fb2b37421c115903abc9c9ed8484f155d1ede41dc5aeb9fa3ce",
+    "docs/任务/README.md": "4a86341e2ac9739f2e6abe8590863803d26eb7afceb79cb19d89f7b3111d0141",
+    "docs/任务/XH11-首段阶位使用封口.md": "72f1d7ef8363ab73268319dcaa7b5ef4fa583c5abdeae9ab3436c6b162b2edf0",
+    "docs/任务/XH12-首段闭环独立验收.md": "4cd0e76d2eba5c957c56d64959c7f3aa9868edc22c397674ca7c5e1f945496a3",
+    "docs/任务/P15d-神化固定区域挂钩补证.md": "0ceef6d56fef635dfafdd33244d6870703fadb5fec9d513ecaa0f367521190ff",
+    "docs/设计标准.md": "86d7f0ecb86de4cccb96e5ac52f6bda3e700879db6d928942a46366bfdd92af5",
+    "docs/验收矩阵.md": "e635db12eba3d43e08b7753b259414f28df92b7f153846a661a3381ef0f4d25e"
+  }
+}

@@ -60,10 +60,11 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       p.inventoryMenu.broadcastChanges();
     }
     function setLevel(lv) {
-      var old = Number(p.persistentData.getLong('ld_legacy_xp'));
-      var raw = Number(LDLevel.xp(p)) - old;
+      p.persistentData.putInt('ld_growth_version', LDLevel.cfg.growth.version);
       p.persistentData.putInt('ld_migration_version', LDLevel.cfg.migration.version);
-      p.persistentData.putLong('ld_legacy_xp', Math.max(0, Number(lv) * Number(LDLevel.cfg.xp_per_level) - raw));
+      p.persistentData.putLong('ld_growth_xp', 0); p.persistentData.putLong('ld_legacy_xp', 0); p.persistentData.putLong('ld_growth_retained_xp', 0);
+      var raw = Number(LDLevel.xp(p));
+      p.persistentData.putLong('ld_growth_retained_xp', Math.max(0, Number(LDLevel.requiredXp(lv)) - raw));
       p.persistentData.putInt('liandong_level_claimed', 9999);
       LDLevel.refresh(p);
       if (Number(LDLevel.level(p)) !== Number(lv)) throw Error('等级设置失败：' + LDLevel.level(p) + ' != ' + lv);
@@ -89,6 +90,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       calendar: '日历', top: '排行榜', collections: '收藏', col_mining: '收藏 · 采矿',
       col_engineering: '收藏 · 工程', col_farming: '收藏 · 农耕', col_combat: '收藏 · 战斗',
       col_fishing: '收藏 · 垂钓', col_husbandry: '收藏 · 畜牧', col_points: '收藏点', museum: '典藏',
+      col_sorcery:'收藏 · 魔艺', promotion:'文明晋升', handbook_research:'本人研究', handbook_materials:'晋升材料', handbook_trial:'猎场试炼',
       epoch: '纪元 · 终极门', hearth: '心火炉'};
     try {
       p = LDTest.online(server);
@@ -97,7 +99,8 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
 
       // 物品名在专用服务器上按服务端语言表取，这里也在同一环境现取，避免写死中文。
       var itemName = function (id) { return String(Item.of(id).getHoverName().getString()); };
-      var STEP_MARK = {
+      var STEP_MARK = {level:['怎么涨：'], research:['两路任选'], materials:['晋升材料'], coins:['交货：'], trial:['本人试炼'], trial_wait:['怎么涨：'], ready:['材料'], blocked:['本人研究'], promotion:['本人研究'], stage_done:['当前阶位'], travel:['随机远行'],
+
         stone_bed: ['（home）'], start_mining: ['怎么涨：'], guide_note: ['新生魔艺笔记'],
         home_second: ['（home）'], cobble_sell: ['左键卖一份'], wheat_orders: ['交货：'],
         alloy_keep: ['怎么涨：'], marks_bone: ['讨伐印记'], gate_pearl_marks: ['讨伐印记'],
@@ -147,159 +150,44 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
         p.doCloseContainer();
       }
 
-      run('不同等级给不同三条', function () {
-        var combos = {};
-        [5, 15, 30, 58, 70, 110, 160].forEach(function (lv) {
-          clearBag();
-          setLevel(lv);
-          var g = open('next'), rows = labels(g), steps = LDGui.nextSteps(p);
-          combos[lv] = rows.join('|');
-          checks['Lv' + lv + '三条有内容且都有页面'] = name(g, 4, 0) === '下一步' &&
-            rows.every(function (s) { return !!s; }) && steps.length === 3 &&
-            steps.every(function (s) { return !!s.page; });
-          checks['Lv' + lv + '页面与数据三条一致'] = steps.length === 3 &&
-            steps.every(function (s, i) { return String(s.title) === rows[i]; });
+      run('各等级三类目标及真实点击', function () {
+        [5,10,30,58,70,100].forEach(function(lv) {
+          clearBag(); setLevel(lv);
+          var steps=LDGui.nextSteps(p), g=open('next'), rows=labels(g);
+          checks['Lv'+lv+'三类内容一致且落点不同']=steps.length===3 && steps.every(function(v,i){return !!v.page && String(v.title)===rows[i];}) &&
+            steps[0].page!==steps[1].page && steps[0].page!==steps[2].page && steps[1].page!==steps[2].page;
           p.doCloseContainer();
-        });
-        var keys = Object.keys(combos), seen = {};
-        keys.forEach(function (k) { seen[combos[k]] = true; });
-        checks['各等级三条组合互不相同'] = Object.keys(seen).length === keys.length;
-        notes['等级组合'] = combos;
-      });
-
-      run('背包变化改变各等级段推荐', function () {
-        [
-          [5, 'minecraft:cobblestone', 64, '多余圆石拿去商店换铜币'],
-          [15, 'kubejs:mark_bone', 6, '6印记+面包+2铜，合骨Ⅰ门珍珠'],
-          [30, 'lightmanscurrency:coin_copper', 30, '30铜先买回城卷轴，出门更安全'],
-          [58, 'lightmanscurrency:coin_copper', 80, '攒够80铜买背包，多装一整箱'],
-          [70, 'kubejs:tinder', 100, '火种攒着，心火炉页看花费'],
-          [110, 'mekanism:ingot_refined_obsidian', 2, '强化黑曜石锭是深层门的料'],
-          [160, 'kubejs:token_void', 4, '虚空令4块换陈旧布匹淬炼']
-        ].forEach(function (c) {
-          var lv = c[0], id = c[1], n = c[2], want = c[3];
-          clearBag();
-          setLevel(lv);
-          var g = open('next'), without = labels(g);
-          p.doCloseContainer();
-          giveCount(id, n);
-          setLevel(lv);
-          g = open('next');
-          var withItem = labels(g);
-          p.doCloseContainer();
-          checks['Lv' + lv + '空背包不含「' + want + '」'] = without.indexOf(want) < 0;
-          checks['Lv' + lv + '有' + id + '时出现「' + want + '」'] = withItem.indexOf(want) >= 0;
-          checks['Lv' + lv + '背包变化后三条不同'] = !same(without, withItem);
+          steps.forEach(function(v,i){checkStep('Lv'+lv+'第'+(i+1)+'类',steps,i);});
         });
       });
-
-      run('数量边界与钱币折算', function () {
-        var ids = function (lv) { setLevel(lv); return LDGui.nextSteps(p).map(function (s) { return String(s.id); }); };
-        clearBag(); giveCount('minecraft:cobblestone', 63);
-        checks['63圆石不提示去卖'] = ids(5).indexOf('cobble_sell') < 0;
-        clearBag(); giveCount('minecraft:cobblestone', 64);
-        checks['64圆石提示去卖'] = ids(5).indexOf('cobble_sell') >= 0;
-        clearBag(); giveCount('kubejs:mark_bone', 5);
-        var five = ids(5);
-        checks['Lv5五个印记提示继续攒'] = five.indexOf('marks_bone') >= 0 && five.indexOf('gate_pearl_marks') < 0;
-        clearBag(); giveCount('kubejs:mark_bone', 6);
-        var six = ids(5);
-        checks['Lv5六个印记改提示合门珍珠'] = six.indexOf('gate_pearl_marks') >= 0 && six.indexOf('marks_bone') < 0;
-        clearBag(); giveCount('lightmanscurrency:coin_iron', 8);
-        checks['8铁币按80铜算出背包建议'] = ids(58).indexOf('coins_80') >= 0;
-        clearBag(); giveCount('lightmanscurrency:coin_copper', 79);
-        checks['79铜不出背包建议'] = ids(58).indexOf('coins_80') < 0;
-        notes['边界'] = {five: five, six: six};
-      });
-
-      run('空背包三条都能点击且内容对应', function () {
-        [5, 15, 30, 45, 58, 70, 110, 160].forEach(function (lv) {
-          clearBag();
-          setLevel(lv);
-          var steps = LDGui.nextSteps(p);
-          checks['Lv' + lv + '三条都有页面'] = steps.length === 3 &&
-            steps.every(function (s) { return !!s.page; });
-          steps.forEach(function (s, i) { checkStep('Lv' + lv + '空背包第' + (i + 1) + '条', steps, i); });
-        });
-      });
-
-      run('背包触发的建议点击后内容对应', function () {
-        [
-          [5, 'minecraft:cobblestone', 64, 'cobble_sell'],
-          [15, 'kubejs:mark_bone', 6, 'gate_pearl_marks'],
-          [15, 'kubejs:token_bone', 4, 'token_bone'],
-          [30, 'lightmanscurrency:coin_copper', 30, 'coins_30'],
-          [58, 'lightmanscurrency:coin_copper', 80, 'coins_80'],
-          [70, 'kubejs:tinder', 100, 'tinder_100'],
-          [110, 'mekanism:ingot_refined_obsidian', 2, 'refined_obsidian'],
-          [110, 'kubejs:resonant_mechanism', 2, 'resonant_two'],
-          [110, 'kubejs:epoch_relic_1', 1, 'relic_slot'],
-          [160, 'kubejs:token_void', 4, 'void_token'],
-          [160, 'kubejs:resonant_mechanism', 4, 'resonant_four']
-        ].forEach(function (c) {
-          var lv = c[0], id = c[1], n = c[2], want = c[3];
-          clearBag();
-          setLevel(lv);
-          giveCount(id, n);
-          var steps = LDGui.nextSteps(p), idx = stepIndex(steps, want);
-          checks['Lv' + lv + '有' + id + '时给出建议' + want] = idx >= 0;
-          if (idx < 0) { notes['未出现 ' + lv + ' ' + id] = steps.map(function (s) { return s.id; }); return; }
-          checkStep('Lv' + lv + '带' + id + '第' + (idx + 1) + '条', steps, idx);
-        });
-      });
-
       run('首页入口与档案移除', function () {
-        clearBag();
-        setLevel(15);
-        var first = String(LDGui.nextSteps(p)[0].title);
-        var g = open('main');
-        checks['首页下一步悬停第一条'] = name(g, 2, 1) === '下一步' && lore(g, 2, 1)[0] === first;
-        click(2, 1);
-        checks['首页点下一步进入下一步页'] = name(g, 4, 0) === '下一步' && title(g, 2, 2) === first;
+        clearBag(); setLevel(15);
+        var first=String(LDGui.nextSteps(p)[0].title), g=open('main');
+        checks['首页下一步悬停第一条']=name(g,2,1)==='下一步' && lore(g,2,1)[0]===first;
+        click(2,1); checks['首页点下一步进入下一步页']=name(g,4,0)==='下一步' && title(g,2,2)===first;
+        p.doCloseContainer(); g=open('profile');
+        checks['档案页三格不再放推荐']=item(g,2,2).isEmpty() && item(g,4,2).isEmpty() && item(g,6,2).isEmpty();
         p.doCloseContainer();
-        g = open('profile');
-        checks['档案页三格不再放推荐'] = item(g, 2, 2).isEmpty() && item(g, 4, 2).isEmpty() && item(g, 6, 2).isEmpty();
-        p.doCloseContainer();
-        notes['首页第一条'] = first;
       });
-
-      run('收藏读取失败仍三条可点', function () {
-        clearBag();
-        setLevel(30);
-        if (typeof LDCollections === 'undefined') { notes['读取失败分支'] = 'LDCollections 不可见，未验证'; return; }
-        var original = LDCollections.info, called = false, steps = [];
-        LDCollections.info = function () { called = true; throw Error('模拟收藏读取失败'); };
-        var writable = LDCollections.info !== original;
-        try { steps = LDGui.nextSteps(p); }
-        finally { LDCollections.info = original; }
-        if (!writable) { notes['读取失败分支'] = '对象只读，未能模拟，未验证'; return; }
-        checks['收藏读取失败时仍给三条'] = called && steps.length === 3;
-        checks['收藏读取失败三条都有页面'] = called && steps.every(function (s) { return !!s.page; });
-        checks['收藏读取失败正文足够时三条全为正文'] = called && steps.every(function (s) { return s.id.indexOf('collection') !== 0; });
-        notes['读取失败三条'] = steps.map(function (s) { return s.id + ':' + s.page; });
+      run('收藏不可读仍保留三类和有效落点', function () {
+        clearBag(); setLevel(30); var original=LDCollections.info, steps=[];
+        LDCollections.info=function(){throw Error('场景模拟收藏不可读');};
+        try { steps=LDGui.nextSteps(p); } finally { LDCollections.info=original; }
+        checks['收藏不可读时仍有三类']=steps.length===3 && steps[1].id==='collection_unread' && steps.every(function(v){return !!v.page;});
+        checks['收藏不可读时保留其他目标']=steps[0].id!=='collection_unread' && steps[2].id!=='collection_unread';
       });
-
-      run('收藏满档仍三条可点', function () {
-        clearBag();
-        setLevel(30);
-        var harvest = p.persistentData.getCompound('liandong_col_harvest');
-        var deposit = p.persistentData.getCompound('liandong_col_deposit');
-        harvest.putInt('wheat', 8000);
-        deposit.putInt('andesite_alloy', 8000);
-        deposit.putInt('source_gem', 2000);
-        p.persistentData.put('liandong_col_harvest', harvest);
-        p.persistentData.put('liandong_col_deposit', deposit);
-        p.getStats().add(Stats.BLOCK_MINED.get(Reg.BLOCK.get(RL.parse('minecraft:stone'))), 15000);
-        p.getStats().add(Stats.BLOCK_MINED.get(Reg.BLOCK.get(RL.parse('minecraft:oak_log'))), 8000);
-        var steps = LDGui.nextSteps(p);
-        checks['收藏满档仍三条'] = steps.length === 3;
-        checks['收藏满档三条都有页面'] = steps.every(function (s) { return !!s.page; });
-        checks['收藏满档不挤占三条正文'] = steps.every(function (s) { return s.id.indexOf('collection') !== 0; });
-        var g = open('next'), rows = labels(g);
-        checks['收藏满档页面三格有内容'] = rows.every(function (s) { return !!s; });
-        p.doCloseContainer();
-        steps.forEach(function (s, i) { checkStep('收藏满档第' + (i + 1) + '条', steps, i); });
-        notes['满档三条'] = steps.map(function (s) { return s.id + ':' + s.page; });
+      run('收藏满档仍可点击', function () {
+        clearBag(); setLevel(30);
+        var harvest=p.persistentData.getCompound('liandong_col_harvest'), deposit=p.persistentData.getCompound('liandong_col_deposit');
+        harvest.putInt('wheat',8000); deposit.putInt('andesite_alloy',8000); deposit.putInt('source_gem',2000);
+        p.persistentData.put('liandong_col_harvest',harvest); p.persistentData.put('liandong_col_deposit',deposit);
+        p.getStats().add(Stats.BLOCK_MINED.get(Reg.BLOCK.get(RL.parse('minecraft:stone'))),15000);
+        p.getStats().add(Stats.BLOCK_MINED.get(Reg.BLOCK.get(RL.parse('minecraft:oak_log'))),8000);
+        var steps=LDGui.nextSteps(p);
+        checks['收藏满档仍有三类及有效落点']=steps.length===3 && steps.every(function(v){return !!v.page;});
+        checks['收藏满档显示图鉴替补']=steps[1].id==='collection_full' && steps[1].page==='atlas';
+        var g=open('next'); checks['收藏满档页面三格有内容']=labels(g).every(function(v){return !!v;}); p.doCloseContainer();
+        steps.forEach(function(v,i){checkStep('收藏满档第'+(i+1)+'类',steps,i);});
       });
 
       checks['场景执行完成'] = true;

@@ -1,0 +1,21 @@
+{
+  "范围": "只读扫描 pack/kubejs/server_scripts 中 scheduleInTicks、定时器及服务端 tick 的玩家捕获；仅列会改玩家、世界或权威进度的路径，不把单纯提示归为持久数据写入。",
+  "模型": "gpt-6.1-terra/xhigh，实际费用未知",
+  "当前范围内处理": [
+    "26_collections.js later 原持旧p异步 check；现以对象任务令牌和在线当前实例绑定，重生重新排队。首档真实收割重登子项已证，重生仍由 Sol 接手。",
+    "27_level.js 首领死亡后下一tick refresh 原持旧p；现以 UUID 查当前在线玩家，登录路径负责离线后补刷新；真实攻击跨登尚待 Sol 复核。",
+    "25_skill_feedback.js later 原持旧p，check 能 migrate、payPending、onLevel 并改 seen。现令牌绑定在线实例、退出撤销、重生重排；首次基线用持久 liandong_skill_reward_levels 对有效级别缺口调用同一 onLevel 补结算。全包静检完成，未动态验收。"
+  ],
+  "具体未处理风险": [
+    "xh_research.js 水轮临时owner确认原闭包捕获旧p，eligible 不核当前连接；退出只取消灌注pending。现仅在同一设备、owner、流速与规则确认后保留 UUID 版本收据，当前在线或随后登录时重放本人动作，未删除收据；该候选已静检，动态与异常断电尚未测。",
+    "28_arcane.js:28 的 Ars 施法事件等待取消结果后对捕获p调用 gain；gain 可 migrate、写技能经验、排反馈，logout 仅清冷却。真实成功施法后退出/重生可能作用于旧对象或在离线推进共享技能数据；调用时仅按UUID找当前玩家会丢掉离线完成的合法施法，需保留取消判断、冷却与补领的事务语义。未获修改范围、未动态复现。",
+    "50_hub.js:61-64、75-77 捕获玩家下一tick执行 goSpawn；除提示外还可能传送和触发主城提示进度，退出或替换对象时存在旧对象操作风险。此处另涉主城动作和首次入城/死亡策略，未改、未动态复现。"
+  ],
+  "已核非同类": [
+    "xh_trial.js 死亡延迟保存的是怪物及服务端，验证 DYING/来源后按 UUID 往服务器试炼账本记录贡献，不在闭包中持旧玩家执行资格写入；不因形式相似改动。",
+    "xh_research.js 灌注 job 在 logout 中按 pending/byPosition 撤销，延迟步骤先核 job 身份；暂不把它等同于未撤销的水轮临时闭包。",
+    "scheduleRepeatingInTicks 的主城宝箱遍历当下 server.players，假人维护保存名称和数值而非玩家对象，主城看板定时持有 server；未见该类闭包延迟持有旧玩家写进度。",
+    "27_level.js 升级视觉提示、xh_access.js 提示和主城 NPC 定时补位不属于本批持久奖励修复；不做泛化改写。"
+  ],
+  "边界": "grep 覆盖当前服务端 JS 显式 scheduleInTicks、scheduleRepeatingInTicks、setTimeout、setInterval 和 tick 注册，并按调用链审查所列写入；不声称已覆盖各模组 Java 内部异步任务或所有间接监听。离线证书须在全部相关来源静止和数据持久一致前失败关闭。"
+}

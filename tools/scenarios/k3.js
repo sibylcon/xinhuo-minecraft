@@ -116,10 +116,10 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       });
       run('技能与子页', function() {
         API.getCategory(RL.parse('liandong:mining')).get().getExperience().get().setLevel(p,6); LDSkills.apply(p);
-        var g = open(p,'skills'), xs = [1,2,3,4,5,6,7];
-        checks['技能七系图标与平均等级存在'] = xs.every(x => !item(g,x,3).isEmpty()) &&
-          String(item(g,7,3).id) === 'ars_nouveau:novice_spell_book' && name(g,4,2).indexOf('技能平均') >= 0;
-        var mining = name(g,2,3) + '\n' + lore(g,2,3);
+        var g = open(p,'skills'), xs = [1,3,5,7];
+        checks['技能八系图标与平均等级存在'] = xs.every(x => !item(g,x,3).isEmpty() && !item(g,x,4).isEmpty()) &&
+          String(item(g,5,4).id) === 'ars_nouveau:novice_spell_book' && String(item(g,7,4).id) === 'irons_spellbooks:scroll_forge' && name(g,4,2).indexOf('技能平均') >= 0;
+        var mining = name(g,3,3) + '\n' + lore(g,3,3);
         checks['采矿6级显示12%与下级奖励'] = ['Lv.6','挖掘速度 +12%','下一级'].every(s => mining.indexOf(s) >= 0) && mining.indexOf('暂时读不到') < 0;
         var pages = {skills:'技能',orders:'委托',shop:'系统商店 · 买',shop_sell:'系统商店 · 卖',travel:'传送',players:'在线玩家',team:'队伍',claim:'领地',bosses:'首领录',gates:'讨伐门',books:'指南书',calendar:'日历',top:'排行榜',atlas:'图鉴',challenge:'挑战',social:'伙伴与领地'};
         var rendered = [];

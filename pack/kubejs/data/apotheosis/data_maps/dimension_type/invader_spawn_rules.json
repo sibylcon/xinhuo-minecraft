@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": {
+    "liandong:hunting": {
+      "spawn_chances": {
+        "haven": 0.0,
+        "frontier": 0.0,
+        "ascent": 0.0,
+        "summit": 0.0,
+        "pinnacle": 0.0
+      },
+      "surface_type": "needs_sky_or_same_vertical_slice"
+    }
+  }
+}

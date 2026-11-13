@@ -1,0 +1,61 @@
+{
+  "执行": "gpt-6.1-terra/xhigh，费用未知",
+  "状态": "未通过：独立两轮达到夹具止线，合法破坏掉落计数未通过；已证子项交Sol，不能报本分项全过。",
+  "源和场景SHA": {
+    "pack/kubejs/server_scripts/xh_access.js": "f22b418c515c369dd05e11822ac758b42f0adf29b31019efcd16586c9d516609",
+    "pack/kubejs/config/liandong_access.json": "800a26eb6f77dda3fc864e52e81bcbc546064c62600f7e7783943df009b3677f",
+    "tools/scenarios/_lib.js": "9304f383e689e048dc5bddd78097e1131ebc96bd15a5d4bf9dd9c01db9bc711f",
+    "tools/scenarios/xh11_mining_review.js": "5b32e0a323120e0cdab39d9ceadcce68d355a8e6f7bb0f0da9d1414a009e44be"
+  },
+  "静态核查": [
+    "LeftClickBlock由attack(e)读取e.getEntity()当前主手，BreakEvent读取e.getPlayer()当前主手并显式传给reject，二者复用itemStage/allowed/LDLevel.stage。",
+    "最终破坏事件独立于左键起始路径；副手不参与鉴权，主手在事件执行时读取；静态不证明已生效。",
+    "右键、穿戴、攻击原分支继续使用旧签名，待独立实际对照。",
+    "ServerPlayerGameMode.handleBlockBreakAction在动作分支之前对START/STOP/ABORT统一发送LeftClickBlock；c401226e所有动作均取消时，合法开挖后失权的STOP/ABORT可能跳过原版破坏状态和裂纹清理。ServerPlayerGameMode.destroyBlock先发BreakEvent，再读取当前主手并执行mineBlock/掉落，因此原最终事件可为STOP完成兜底。此为静态路径，动态待测。",
+    "实际NeoForge 21.1.264服务端：CommonHooks.fireBlockBreak先读主手执行canAttackBlock并派发事件，ServerPlayerGameMode.destroyBlock在事件通过后才再次读主手副本并执行mineBlock/掉落；取消时NeoForge发ClientboundBlockUpdatePacket。跨模组监听器期间换手未验证。"
+  ],
+  "计划": "在独立生存玩家原生destroyBlock路径上验证钻石镐、钻石斧、石镐、不同方块、主副手互换和降阶恢复，监听最终事件及实体掉落、工具耐久，再检查普通箱子、胸甲、近战与拒绝提示。 另验证合法START后失权的ABORT/STOP事件不被吞，随后自然tick无破坏/掉落。",
+  "边界": "目标/工具/阶位是夹具准备；不证明自然晋升、客户端、自动化或已穿护甲效果。",
+  "准备": "Sol对c401226e自测12/12；根据静态证据正调整仅START限制，待新源冻结后独立亲跑。",
+  "原源": "c401226e9fa89837583cebdbcb141f6f1e62e01fd3d1c689a6635cf0dbc3265f",
+  "实际测试快照": {
+    "pack/kubejs/server_scripts/22_guild_ui.js": "de742697b124d715cdfc1b2907a37cf5019cb79e1f9087aeaee62bb238245aa3",
+    "pack/mods/xinhuo-region-0.1.0.jar": "e41e4e17a2d6ffff6467b25ca098aa27c6c9e12b07da1f79790076c82fbc7484"
+  },
+  "独立首轮": {
+    "报告": "tools/reports/scenario/xh11_mining_review-1114-0434.json",
+    "结果": "27通过3失败",
+    "场景SHA": "e7e0daebd11564e3a21b3e1535063352c64f414d24259e872c124d223093e2e4",
+    "证据": "三例合法破坏返回true、方块消失、耐久+1且最终事件未取消，同tick getEntitiesOfClass计数均为0；低阶拒绝、主副手、START与失权后ABORT/STOP及原交互子项通过。",
+    "当时假设": "同tick查询新生掉落实体可能受已记录的实体加载时序影响；二轮隔tick后仍为零，时序不足以解释结果。未修改生产源。"
+  },
+  "二轮针对性修正": "为掉落设置支撑面，等待自然tick后核三种合法掉落各一且无额外，并检查STOP后实际最终事件取消；仅新证据支持的一次夹具修正。",
+  "独立第二轮": {
+    "报告": "tools/reports/scenario/xh11_mining_review-1114-0438.json",
+    "结果": "跨阶段62项通过1项失败；其中29项在run与finish重复呈现，去重后33项通过、1项失败。",
+    "场景SHA": "5b32e0a323120e0cdab39d9ceadcce68d355a8e6f7bb0f0da9d1414a009e44be",
+    "已证": [
+      "低阶钻石镐和斧的最终破坏事件取消，方块与工具保留；许可阶允许破坏并消耗1耐久。",
+      "低阶石镐主手可破坏，副手钻石不影响；钻石换主手受限，降阶和恢复分别生效。",
+      "低阶START被取消；合法START后失权的ABORT和STOP未被取消，后续tick最终破坏事件被取消，方块与镐耐久保留。",
+      "普通箱子打开、副手胸甲拒绝及开拓后穿戴、近战拒绝及开拓后伤害、文明阶位提示通过。"
+    ],
+    "失败": "三例允许破坏实际返回true、方块消失且耐久加1，但隔自然tick三种目标掉落计数均为0；补支撑面后仍为0。根因未定，不能断言仅为夹具时序，也不能称掉落无损通过。",
+    "日志差集": "与Sol自测 xh11_mining-1114-0427.json 的错误与异常签名比较没有新增或增数；不外推其他场景。"
+  },
+  "只读诊断": {
+    "旧报告SHA": "e3541074923005b4dd9550b661ca9b41ef736d13148a97de5006fb3326178f2a",
+    "实际jar": {
+      "neoforge-21.1.264-server.jar": "0268b2905672e236bf53a60e2560c6621f4b1ff80fc0512ba8e47dcce25e57fe",
+      "neoforge-21.1.264-universal.jar": "dd8680641ad05f3d796a77829c682ee999e3907e3dae77074c39ee804dc33411",
+      "server-1.21.1-20240808.144430-srg.jar": "26ca9c40d7e1681190b428583c38816852218e78df3f8bdb60a59a78503aec71",
+      "kubejs-neoforge-2101.7.2-build.377.jar": "df9a8458b1f83fed06ba54684977911795a5153a462b81a610895f5b1f2f0cbf"
+    },
+    "实际调用链": "ServerPlayerGameMode.destroyAndAck offset 2与延迟tick最终均直接调用同一destroyBlock；后者先fireBlockBreak，未取消后调用BlockState.canHarvestBlock，执行mineBlock和removeBlock；只有可采集且确实移除才调用Block.playerDestroy。playerDestroy构造包含原方块状态、当前玩家与破坏前工具副本的loot上下文。Block.dropResources先缓存生成物，再由CommonHooks.handleBlockDrops派发BlockDropsEvent，未取消时逐项addFreshEntity。Block.popResource还检查doTileDrops与restoringBlockSnapshots。返回true、方块变空气及耐久变化不能证明可采集或loot实体已成功进入世界。",
+    "已知上下文差异": "Sol的xh11_mining.js使用connection.teleport及模拟确认、START后等待30tick再STOP，每例另等2tick后统计；独立场景使用setPos，直接在单个命令tick内多次设置并破坏同一坐标，然后又以箱子、黑曜石和石头覆盖该位置。START分支额外执行LeftClickBlock、距离和保护检查、onHitBlock、BlockState.attack与破坏进度。两条路径的最终destroyBlock方法相同；上述差异只是具体可测条件，尚不能确定造成掉落差异。",
+    "事件与混入": "NeoForge EventHooks.doPlayerHarvestCheck以Player.hasCorrectToolForDrops为初值发送PlayerEvent.HarvestCheck，最终结果可被监听器改变。KubeJS现装jar将BreakEvent和BlockDropsEvent分别转发到BlockEvents.broken与BlockEvents.drops；pack脚本搜索未发现BlockEvents.drops监听，已见broken监听包括主城保护、技能和收藏。其他模组仍可能监听或修改事件；不能据此认定事件无副作用。",
+    "一次定向诊断": "由Sol另用同一生存玩家、确认传送的位置、同一目标石头与同款石镐，保持同一方块和世界规则，先分tick执行直接destroyBlock与原生START/STOP，再反序复核以排除初始化顺序；每次独立记录精确位置、维度、主手组件、采集资格、doTileDrops、方块状态和耐久。对BlockDropsEvent在高与低优先级观察是否触发、是否取消、工具、破坏者和全部掉落列表；再记录ItemEntity加入事件、实际坐标、拾取与背包。不要提前清理或替换目标。",
+    "反证解释": "如果采集资格为false或破坏事件后未执行playerDestroy，应沿采集判定/实际移除分支查；事件触发但列表为空，核loot结果、规则和混入；低优先级仍有物但无实体加入，查后续监听和addFreshEntity；实体加入后消失则跟踪实体位置/拾取。若同条件下两种入口均掉落，原场景的时序/位置是候选；若直接调用仍稳定不同而START/STOP正常，继续作为真实入口差异调查。均不得提前归咎某一模组或标为无害。"
+  },
+  "后续": "两轮夹具止线，本场景不再重复启动；Sol按上述有新静态证据的方案决定是否做一次定向诊断。自然晋升、客户端、自动化及已穿护甲效果仍未验证。"
+}

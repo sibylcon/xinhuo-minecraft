@@ -1,0 +1,5 @@
+# 静态扫描取不到、但运行时确实存在的 ID。格式：[类别=]ID  # 原因（不写类别算 items）
+# 每条都要写原因；能改解析的不要加在这里。
+puffish=liandong:practice  # puffish_skills 技能点来源，20_economy.js 用 RL 运行时取，没有注册表文件
+puffish=liandong:study  # 同上
+loot_functions=minecraft:set_custom_data  # 原版 1.21.1 战利品函数（混淆类 eth 里注册），原版数据没用过所以扫不到；T5 残页草图用它打标记给进度认

@@ -1,0 +1,35 @@
+{
+  "状态": "候选设计与字节码静核；无实现、无跨进程证明、无持续机器验收",
+  "复核": "gpt-6.1-terra/xhigh，实际费用未知；Sol负责选型与集成",
+  "前提与证明": [
+    "当前 27_level.js:114 的 xp 为 min(maxXp, max(creditedXp, ld_growth_xp))；level 仅以 requiredXp 二分。若已保存且版本匹配的 highwater >= LDLevel.requiredXp(cfg.stages[s])，且 s 为配置内有效阶、该阈值 <= maxXp，则即使不读取技能、收藏、统计或进度，最终 level 仍至少达到 s 的要求。",
+    "stage(p) 还取本人 ld_civilization.stage、verified_max 与等级的最小值；离线必须有此前同一 LDLevel.stage 实际签发的 s，并核已保存文明版本、stage >= s、verified_max >= s，不能只凭 highwater 自创阶位。证书不满足条件时返回未知并拒绝该次需要权限的提交，不退化成临时算出的另一套资格。",
+    "此为保守下界：在线 stage 合法但已保存 highwater 低于阈值时不发离线有效证书，可能拒绝合法加工；不能反过来宣称玩家没有该阶。0 阶与未知也须区分。额外迟到技能 XP 不会单独降低已保存且未被修改的 highwater，因此不必为正向 XP 事件的完整 exactly-once 队列阻塞本下界；CIV、highwater、规则、撤权或文件变化仍须失效。"
+  ],
+  "最小可复用接口": {
+    "在线权威": "主线程对当前 UUID 对应、非假玩家对象调用唯一的 LDLevel.stage(p)；复用 LDLevel.requiredXp 和同一 cfg.stages，不复制 earnedParts、技能级别或等级积分算法。只有 CIV、growth、migration 的已知版本及快照就绪、相关阶段在配置内、该玩家经济事务不处于 pending 等已确认前提满足才尝试签发。",
+    "可选最小重构": "初版可只检查既有 ld_growth_xp，缺口返回未知。若实际误拒过多，可从 LDLevel.refresh 中抽取只更新该字段的同一高水位函数：先按现有版本/迁移护栏，用现有 LDLevel.xp(p) 写 ld_growth_xp，再在同一主线程复核 LDLevel.stage(p) 与阈值；不复制 xp 或调用包含发奖、属性、计分板等副作用的整个 refresh。是否抽取和异常行为须另测。",
+    "离线输入": "带 schema、世界身份、UUID、签发世代、原版权威 stage、CIV/growth/migration 版本、规则指纹、已保存 highwater 与该 playerdata 文件字节 SHA256 的证书；读取同一文件的 KubeJSPersistentData，类型和值不明、记录缺失或版本未来即未知。已签 s 在界内、证书与保存字段一致且 highwater 足以支撑 s 时返回 VERIFIED_LOWER_BOUND(s)，其他返回 UNAVAILABLE(reason)。",
+    "统一门": "机器只消费 VERIFIED_LOWER_BOUND 或在线原 stage，并和其唯一设备ID、本人及合法共有人账本和目标所需阶比较；任一共有人有有效资格才允许，所有无资格/未知/异常均拒绝。接口示意为 evaluate(server, dimension, position, deviceId, requiredStage) -> ALLOW | DENY | UNAVAILABLE；各状态用于诊断，只有 ALLOW 可提交。"
+  },
+  "规则指纹": "必须绑定实际生效的 level 源算法版本及已加载规则，至少涵盖 xp/maxXp/level/stage/requiredXp 的实现语义、文明与成长版本、stages、max_level、xp_curve 及迁移就绪语义；不能只看文件名或当前磁盘配置而忽略运行中旧配置和数据包重载。规则变化、脚本重载、安装回调缺失、指纹不一致即失效。若使用显式 authority schema，任何相关逻辑变更都必须增版并验证该约束。下界成立后不需要为额外技能/统计/进度保存文件每次算哈希；前提是 highwater 字段和整个签发玩家存档未变。",
+  "保存与失效时序": [
+    "进入在线会话时立即禁用旧离线证书，任何本人/共有人变更、降阶、版本迁移与待处理事务先立撤销或未提交标记；需要跨崩溃保证的撤销必须先持久化该栅栏，再确认能导致权限变更的动作。无法确认先后或持久化失败一律未知，禁止继续使用旧证书。",
+    "只在真实玩家当前在线、服务端主线程、无经济 pending 且版本就绪时算候选；需保证同一候选的 CIV/高水位与真实保存一致。LDLevel.refresh 会写高水位但也触及迁移、属性、计分板和奖励，不能为了签发盲目调用；如果已有高水位不足，仅拒绝或以已审最小函数推进。",
+    "PlayerList.remove 在原版中先 save 再移出列表；NeoForge 21.1 的写盘含异步 IO。安全候选需在该次最终玩家保存完成后，通过 IOUtilities.waitUntilIOWorkerComplete 等确认，再实际读取 playerdata 的 KubeJSPersistentData 与原始字节，核版本、stage、verified_max 和 highwater 与候选一致并计算 SHA256。当前 PlayerList.save 为 protected，公开 saveAll 是可行但会保存所有在线玩家；LDShop.savePlayer 额外要求非空 liandong_shop_tx，不是可直接复用的通用玩家存盘接口。最小单玩家桥或公开 saveAll 的性能/事件语义须实测。",
+    "同一 UUID 必须仍离线且签发世代未变化才提交证书；候选捕获后若又上线、变更资格、回档或保存失败，作废候选。发布使用持久失效标志、代次与原子替换；重启发现未完成、旧世代或缺文件时未知。等待 IO worker 完成不自动证明断电已 fsync，物理掉电与多文件事务须另证。",
+    "真正的离线设备提交前须核证书与实际玩家文件指纹仍匹配，且设备授权记录世代未变。只在启动时比一次 SHA、只看文件 mtime 或缓存没有覆盖外部改档事件都不足；逐次磁盘读的性能成本、跨线程外部修改窗口和安全文件访问还需证明。",
+    "25/26/27 的延迟回调修复及 xh_research 收据仍在动态复核，28_arcane 可能延迟增技能但若不修改已保存 highwater/CIV，不破坏该下界；不得由此宣称它自己的经验 exactly-once 已解决。"
+  ],
+  "压机三路径必要候选触点": [
+    "Create 6.0.10 MechanicalPressBlockEntity.tryProcessInWorld(ItemEntity,boolean)：boolean=false 执行，offset 62/90 进入 RecipeApplier；提交前必须再查统一门。",
+    "MechanicalPressBlockEntity.tryProcessInBasin(boolean)：offset 0–1 即调用 applyBasinRecipe，当前方法忽略 boolean；必须在调用前查统一门，不能等配方过滤或产物生成。",
+    "MechanicalPressBlockEntity.tryProcessOnBelt(TransportedItemStack,List,boolean)：boolean=false 时 offset 43–81 生成配方输出；提交前必须查统一门。BeltPressingCallbacks.whenItemHeld 在该方法 false 时返回 PASS，物品会继续流动，因而简单 return false 不能保证停留及恢复。"
+  ],
+  "真实接线缺口": "上述三处仅是提交前必要候选，不能直接宣称完整门：PressingBehaviour.tick 即使 apply 被拒仍推进 cycle；皮带 PASS、世界实体移动、盆缓存及恢复需保持原料和状态、保证恢复只结算一次。设备稳定ID、放拆/搬迁/复制及合法共有人变更的事务也尚无已证实现。须以 Java 定向兼容入口接同一门并逐路径真机、临界失权、恢复、同tick、真实卸载与跨Java验证；不得只依赖原生离合或事后删除产物。",
+  "测试与风险": [
+    "在线比对 signed stage 与原 LDLevel.stage；明知安身/开拓、highwater刚好阈值/差一、当前CIV低阶、verified_max低阶、未知版本、空文件、未来规则、pending与读写故障全部做反例。",
+    "真实下线完成保存后取证书，离线合法加工；外部改存档、降阶、撤销最后共有人、保留另一合法共有人、恢复证书及重复输入逐项核。文件写后即比指纹，不能由内存变量代替授权账本。",
+    "在世界、盆、皮带各实测提交前失权及恢复、物料守恒；真实区块卸载与两次 Java 进程启动，注入中途保存/证书故障，另异模型亲跑并采性能。此文档不代表任何一项已完成。"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "模型": "Sol/xhigh",
+  "独立静核": "tools/reports/p20/夹具重生静态复核.json",
+  "动态报告": "tools/reports/scenario/lib-1114-0550.json",
+  "命令": "LD_TEST_HOST=ld-test tools/scripts/remote.sh scenario lib",
+  "结果": "17项断言通过，0失败，退出0",
+  "新旧tick": {
+    "旧开始": 0,
+    "旧结束": 0,
+    "新开始": 0,
+    "新结束": 5
+  },
+  "源SHA256": {
+    "tools/scenarios/_lib.js": "91e5ef493b36c6e3a35d1f2ae35195e351f57ce2d0d2d4068b4d58e400b57af1",
+    "tools/scenarios/lib.js": "dc658fc4c196a43405efab3b9dfbd634768da29aa7fe83a2e504c9a9b26c27a3"
+  },
+  "边界": "原生服务器连接tick，工具自检；未证真人网络/图形客户端。日志原有34签名含Screen等，不称ERROR清零。"
+}

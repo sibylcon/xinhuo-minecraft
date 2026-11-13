@@ -1,8 +1,8 @@
 # XH9 文明手册首段
-状态：⬜ 11-12 Codex 总监按薪火新设计写卡 ｜ 档位：合并 ｜ 推荐：主程 ｜ 依赖：XH5、XH6、XH7、XH8、XH13 ｜ 要起测试服：是
-写入范围：`pack/kubejs/config/liandong_handbook.json`（新）、`pack/kubejs/config/liandong_menu.json`、`pack/kubejs/server_scripts/22_guild_ui.js`、对应中文语言文件、`tools/scenarios/xh9.js`、`tools/scenarios/h2.js`、`tools/scenarios/y5.js`、`tools/scenarios/y11b.js`、`tools/reports/xh9/`；本卡；STATUS 自己那行；`docs/踩坑.md` 追加
-执行模型：gpt-6.1-sol ｜ 建议推理强度：high
-独立复核者：gpt-6.1-terra/high
+状态：🔍 本地菜单独立48项通过，完整自然走查待XH12 ｜ 档位：合并 ｜ 推荐：主程 ｜ 依赖：XH5、XH6、XH7、XH8、XH13 ｜ 要起测试服：是
+写入范围：`pack/kubejs/config/liandong_handbook.json`（新）、`pack/kubejs/config/liandong_menu.json`、`pack/kubejs/server_scripts/22_guild_ui.js`、对应中文语言文件、`tools/scenarios/xh9.js`、`tools/scenarios/k3.js`、`tools/scenarios/h2.js`、`tools/scenarios/y5.js`、`tools/scenarios/y11b.js`、`tools/reports/xh9/`；本卡；STATUS 自己那行；`docs/踩坑.md` 追加
+执行模型：gpt-6.1-terra ｜ 建议推理强度：xhigh
+独立复核者：gpt-6.1-sol/xhigh
 顾问复审：沿已定玩法实现，重大设计变化再送审
 
 ## 目标
@@ -38,3 +38,16 @@
 ## 顺手发现
 
 ## 验收记录
+
+
+## 11-14持续Goal实施
+
+Sol按实现依赖激活：XH5、XH7本人研究/交付、XH8旅行与XH13收藏/基础生产的已证接口可读，XH6探索进度与服务配置接口已落盘、正式开放状态必须实时读取。整体验收仍待XH6正式区域独立与自然闭环，不提前宣布这些卡全过。
+
+Terra/xhigh在现有菜单增加可操作的首段手册和实时晋升/研究/试炼/钱料来源入口，保持眼前、随手、长期选择，复用现有页面。新增精确范围pack/kubejs/server_scripts/xh_handbook.js（若串联所需）、pack/kubejs/config/liandong_handbook.json、tools/scenarios/xh9.js及tools/reports/xh9/；22_guild_ui.js整文件由Sol暂交本执行者，晋升交易与旅行动作仍沿原接口。配置只存叙述和物品/研究/来源关联，等级、价格、条件和数量只读权威配置。不得把未开放猎场或受限设备推荐成当前可用，不建设可视化任务树；同物材料来源复用既有XH13与实装配方。h2/y5/y11b回归只按卡约束调整旧下一步断言，其他断言保持。所有真实UI槽操作可复用ServerMenus桥接；共享夹具只读。Sol独立亲跑一个真实点击及明知缺口反证后终核，关键取舍留阶段顾问材料。
+
+- Sol/xhigh独立复核范围追加tools/scenarios/xh9_review.js及tools/reports/xh9/独立结论.json，原47项不放宽，并核relogin后的非创造/旁观以及原生重生连接已指新实体。
+
+- Sol独立首轮xh9_review-1114-0553：普通生存断言已过，新增只读getClass诊断被Rhino禁用，ready异常后停止。移除此不可用诊断改instanceof，不改菜单源/原47项断言，等自然回程释放后按新证据唯一夹具复跑。
+
+- Sol/xhigh独立亲跑48/48（xh9_review-1114-0600.json），普通在线生存玩家，原47项及重生当前监听器均过；真实槽点击、明知缺一反证与近距本人遗体取回已证。源与未测详tools/reports/xh9/独立结论.json。完整自然首小时、五分钟空档/长途返尸/端人久待。

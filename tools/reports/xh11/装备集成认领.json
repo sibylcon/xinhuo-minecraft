@@ -1,0 +1,39 @@
+{
+  "集成者": "gpt-6.1-sol / xhigh，实际装备实现Terra/xhigh，费用未知",
+  "原jarSHA256": "e41e4e17a2d6ffff6467b25ca098aa27c6c9e12b07da1f79790076c82fbc7484",
+  "原classSHA256": {
+    "cn/xinhuo/compat/ServerMenus.class": "84df0145cbf5c92c42cdeca5e22abcd2954faeeb4f1b6c067a4a421f0aca585e",
+    "cn/xinhuo/region/RegionMod.class": "a3677a5406a663b6287d03233a350b4826588bf1c46454ef67b6dd1ccf500324",
+    "cn/xinhuo/region/RegionRules$Config.class": "737e75c0528729fc35829412a5882e6e5bf80e56ba345318d8fc7e4d20fd3f6a",
+    "cn/xinhuo/region/RegionRules$Region.class": "8ed56d4c58324902ad97862cdaac46f77d8534a54c3a70cc046ac09d7561ba0f",
+    "cn/xinhuo/region/RegionRules.class": "1ab60e041a5da3499628ca6e11670079cec844f0417d1b332a4782adbcfb2cca",
+    "cn/xinhuo/region/mixin/LootMixin.class": "59430c087c75255f01cb84925b3069660fb622f9ff4871eec91798d55c1e0c6d",
+    "cn/xinhuo/region/mixin/MobEventsMixin.class": "d8bc84d0e66a64834009b82c395e9407c1c2575ba65fcd4306057ddad07fc750"
+  },
+  "新源码SHA256": {
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/EquipmentAccess.java": "f350c99f955e6086d042231cb9b872f852d927a8fc67dd229eb5dc8b5384e099",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/ArmorSlotAccessMixin.java": "5c868768c313737eff6eaf9bbb0fc4872501fee9852d49584719e94c68f53ca3"
+  },
+  "边界": "新增首段钻石盔甲权限、原生脱装及满包暂存，不改第三方jar；先构建再配套发布脚本，保持旧区域和菜单class字节。运行态混入与功能尚待作者自测和Sol独立。",
+  "新jarSHA256": "ce71ac5e2996e244c24a075176467bd5ccbcfc6ce61437dfca4b82d253c842e4",
+  "新classSHA256": {
+    "cn/xinhuo/compat/EquipmentAccess.class": "a1aa828b59cbfce6a8accb8bfdec4fa026a51d59f611956b5045de129b175613",
+    "cn/xinhuo/compat/ServerMenus.class": "84df0145cbf5c92c42cdeca5e22abcd2954faeeb4f1b6c067a4a421f0aca585e",
+    "cn/xinhuo/region/RegionMod.class": "a3677a5406a663b6287d03233a350b4826588bf1c46454ef67b6dd1ccf500324",
+    "cn/xinhuo/region/RegionRules$Config.class": "737e75c0528729fc35829412a5882e6e5bf80e56ba345318d8fc7e4d20fd3f6a",
+    "cn/xinhuo/region/RegionRules$Region.class": "8ed56d4c58324902ad97862cdaac46f77d8534a54c3a70cc046ac09d7561ba0f",
+    "cn/xinhuo/region/RegionRules.class": "1ab60e041a5da3499628ca6e11670079cec844f0417d1b332a4782adbcfb2cca",
+    "cn/xinhuo/region/mixin/ArmorSlotAccessMixin$ArmorDispenseMixin.class": "ae67dd94588e6a194b83ff602a40859347e8be57d932ad5b10b8c2bec2344750",
+    "cn/xinhuo/region/mixin/ArmorSlotAccessMixin$EquipmentChangesInvoker.class": "f66006bd9e0fc9ac047bfe270f8ee5b5951b4165f2e771abcacbd744a35e19ea",
+    "cn/xinhuo/region/mixin/ArmorSlotAccessMixin.class": "9600e1fe4e16ec62da1feedc1a52b7c20a58a7653365b602d710a6dc63025f41",
+    "cn/xinhuo/region/mixin/LootMixin.class": "59430c087c75255f01cb84925b3069660fb622f9ff4871eec91798d55c1e0c6d",
+    "cn/xinhuo/region/mixin/MobEventsMixin.class": "d8bc84d0e66a64834009b82c395e9407c1c2575ba65fcd4306057ddad07fc750"
+  },
+  "旧class保持": true,
+  "新增class": [
+    "cn/xinhuo/compat/EquipmentAccess.class",
+    "cn/xinhuo/region/mixin/ArmorSlotAccessMixin$ArmorDispenseMixin.class",
+    "cn/xinhuo/region/mixin/ArmorSlotAccessMixin$EquipmentChangesInvoker.class",
+    "cn/xinhuo/region/mixin/ArmorSlotAccessMixin.class"
+  ]
+}

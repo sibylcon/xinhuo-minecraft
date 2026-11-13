@@ -101,7 +101,7 @@ class Check:
                 if rel[1] == 'tags':
                     kind = {'item': 'items', 'block': 'blocks', 'worldgen/structure': 'structures'}.get('/'.join(rel[2:-1]))
                     # 支持多层标签路径。
-                    for folder, k in [('worldgen/structure', 'structures'), ('item', 'items'), ('block', 'blocks')]:
+                    for folder, k in [('worldgen/structure', 'structures'), ('worldgen/biome', 'biomes'), ('item', 'items'), ('block', 'blocks')]:
                         tail = '/'.join(rel[2:])
                         if tail.startswith(folder + '/'):
                             name = rel[0] + ':' + tail[len(folder)+1:-5]
@@ -111,11 +111,15 @@ class Check:
                     kind = '/'.join(rel[1:-1])
                     # 资源类型可含子目录，取已知类型的最长前缀。
                     full = '/'.join(rel[1:])
-                    for candidate in sorted(set(self.resources) | {'loot_modifiers'}, key=len, reverse=True):
+                    for candidate in sorted(set(self.resources) | {'loot_modifiers', 'worldgen/structure', 'worldgen/biome'}, key=len, reverse=True):
                         if full.startswith(candidate + '/'):
                             ident = rel[0] + ':' + full[len(candidate)+1:-5]
                             self.resources.setdefault(candidate, {})[ident] = obj
                             break
+        # pack 自建结构与群系和 jar 资源使用同一注册表别名，标签成员也须可解析。
+        for resource_kind in ('worldgen/structure', 'worldgen/biome'):
+            registry_kind = registry_static.TAG_KINDS[resource_kind]
+            self.reg.setdefault(registry_kind, set()).update(self.resources.get(resource_kind, {}))
         self.catalog = read(self.pack / 'kubejs/config/liandong_recipes.json')
         self.recipes = dict(self.resources.get('recipe', {}))
         for ident in self.catalog['removed']:
@@ -180,8 +184,13 @@ class Check:
             for ident in layer.get('loot_tables', []): self.ref('loot_table', ident, '层映射/loot_tables')
         for p, obj in self.own:
             rel = p.relative_to(self.pack / 'kubejs/data').as_posix()
-            if '/tags/item/' in rel or '/tags/worldgen/structure/' in rel:
-                kind = 'items' if '/tags/item/' in rel else 'structures'
+            if '/tags/item/' in rel or '/tags/worldgen/structure/' in rel or '/tags/worldgen/biome/' in rel:
+                if '/tags/item/' in rel:
+                    kind = 'items'
+                elif '/tags/worldgen/biome/' in rel:
+                    kind = 'biomes'
+                else:
+                    kind = 'structures'
                 for value in obj.get('values', []):
                     if isinstance(value, str): self.ref(kind, value, p)
                     elif value.get('required', True): self.ref(kind, value['id'], p)

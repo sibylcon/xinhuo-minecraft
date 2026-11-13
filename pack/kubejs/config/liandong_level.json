@@ -2929,7 +2929,7 @@
     "promotions": {
       "1": {
         "stage": 1,
-        "id": "xh1:promotion_2_v1",
+        "id": "xh1:promotion_2_v2",
         "enabled": true,
         "level": 10,
         "research_any": [
@@ -2960,7 +2960,20 @@
           "xh1:research_water_wheel": "本人搭建有水推动的水轮动力并完成安山合金、传动杆基础制造，XH13/XH7核真实动作",
           "xh1:research_source_gem": "本人搭建灌注室并用青金石或紫水晶完成一次基础灌注，XH13/XH7核真实动作"
         },
-        "trial_details": "本人进入猎场I并完成一次有效探索，在该区击败3只自然僵尸；每只均由本人实际攻击且有效伤害占比至少25%。购买掉落、机械击杀、队友独杀不计。XH6/XH7签发与核验，正式接线修改判据时必须更换rule.id。"
+        "trial_details": "本人从猎场I安全落点通过实际步行进入探索区域，并在该区击败自然僵尸。所需只数与本人有效伤害占比读取trial_criteria；购买掉落、机械击杀和队友独杀不计。实际探索由XH6建立独立持久凭证，XH7合流核验。正式判据再次变更时须更新rule.id。",
+        "trial_criteria": {
+          "dimension": "liandong:hunting",
+          "region": "hunting_1",
+          "region_status": "正式ID，待XH6配置激活",
+          "entity": "minecraft:zombie",
+          "spawn_reasons": [
+            "NATURAL",
+            "CHUNK_GENERATION"
+          ],
+          "kills": 3,
+          "minimum_damage_fraction": 0.25,
+          "exploration_required": true
+        }
       }
     }
   },

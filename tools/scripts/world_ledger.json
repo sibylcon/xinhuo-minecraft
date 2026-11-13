@@ -47447,6 +47447,1066 @@
    "结论": "不需管",
    "审查组": "yungsextras/刷怪",
    "理由": "客户端/渲染/界面/数据生成/命令测试，或怪物自身 finalizeSpawn 配置：世界里不凭空多出怪。"
+  },
+  {
+   "模组": "xinhuo_region",
+   "通道": "刷怪",
+   "来源": "test-server/mods/xinhuo-region-0.1.0.jar!/cn/xinhuo/region/mixin/MobEventsMixin.class",
+   "指纹": "a24249fafa0e7f26351cf0c8ae082d3f1e9740d03c45d2cf186d34ab9c466e73",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "xinhuo_region/刷怪",
+   "理由": "Redirect在神化原trySpawnInvader唯一createBoss调用处创建并返回原生替身，加入世界前继承出生来源及乘客；原生随机、冷却、通知与取消路径继续执行。两区替身和精英自测实际对象已证，独立复核与自然生成条件按P15d记录。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/apotheosis/data_maps/dimension_type/invader_spawn_rules.json#021fb596db81e6d0",
+   "指纹": "77009513fda0c58914ae59f37cd40315c7957df3a89fa83ac9b1e4d7221d4c03",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6原生维度数据映射replace:false，只新增liandong:hunting，首两区HAVEN按原生入侵概率0，其他未开档同0，原维度映射保留。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/apotheosis/data_maps/dimension_type/invader_spawn_rules.json#0355adaa80ed7825",
+   "指纹": "0e4cf469ee9dd8c1bdfeb3bfe29eeb1aeb67715e16a3637ef050d6b292d17d47",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6原生维度数据映射replace:false，只新增liandong:hunting，首两区HAVEN按原生入侵概率0，其他未开档同0，原维度映射保留。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/apotheosis/data_maps/dimension_type/invader_spawn_rules.json#2220cd5545bacdbd",
+   "指纹": "3ab540166e22ff3a1634dedcdb2c4c7372ebf0d7263d401ef9860deadfc0450d",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6原生维度数据映射replace:false，只新增liandong:hunting，首两区HAVEN按原生入侵概率0，其他未开档同0，原维度映射保留。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/apotheosis/data_maps/dimension_type/invader_spawn_rules.json#6a82e6e52eefac13",
+   "指纹": "c9d29954ec8daee86083f2e405b046ceae231f568958caa91780977adb34bfe5",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6原生维度数据映射replace:false，只新增liandong:hunting，首两区HAVEN按原生入侵概率0，其他未开档同0，原维度映射保留。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/apotheosis/data_maps/dimension_type/invader_spawn_rules.json#812f696fd6037953",
+   "指纹": "3dd5cc0bef63f7b3b3862b570dd4e770f83cb72c2170ec874abe7abe673fdde0",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6原生维度数据映射replace:false，只新增liandong:hunting，首两区HAVEN按原生入侵概率0，其他未开档同0，原维度映射保留。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/apotheosis/data_maps/dimension_type/invader_spawn_rules.json#859fb1230ba9cb4c",
+   "指纹": "dd945fe866d71cc8b079e50f05090683bcc94f9fc93563792d9c3bc80cea4727",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6原生维度数据映射replace:false，只新增liandong:hunting，首两区HAVEN按原生入侵概率0，其他未开档同0，原维度映射保留。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/apotheosis/data_maps/dimension_type/invader_spawn_rules.json#b22574b5ab4fdf0a",
+   "指纹": "28855c71970690ef7bad7429a651f58f176b4402050c440171117c5cf7377199",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6原生维度数据映射replace:false，只新增liandong:hunting，首两区HAVEN按原生入侵概率0，其他未开档同0，原维度映射保留。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/apotheosis/data_maps/dimension_type/invader_spawn_rules.json#c0d31264a9bc1aae",
+   "指纹": "0b899d21c3635793d626f99a3659271a947d582a6344965db189d3ed86f87950",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6原生维度数据映射replace:false，只新增liandong:hunting，首两区HAVEN按原生入侵概率0，其他未开档同0，原维度映射保留。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/apotheosis/data_maps/dimension_type/invader_spawn_rules.json#c7cb2731ec665a2d",
+   "指纹": "2bead1f6b13f7a4863e37c0c926afc3516ce42bc15ddb2caa8886faddfad587e",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6原生维度数据映射replace:false，只新增liandong:hunting，首两区HAVEN按原生入侵概率0，其他未开档同0，原维度映射保留。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/apotheosis/data_maps/dimension_type/invader_spawn_rules.json#ceaecf3f81a6dab6",
+   "指纹": "c06831b926415778476a7873e6e946e004811723ce56ca4ea3835c1c824519ec",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6原生维度数据映射replace:false，只新增liandong:hunting，首两区HAVEN按原生入侵概率0，其他未开档同0，原维度映射保留。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/apotheosis/data_maps/dimension_type/invader_spawn_rules.json#d10b36aa74a59bcf",
+   "指纹": "455b29a678ed89ec221354e7778627d45948c4a75be2eff849ec1a671a632bd1",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6原生维度数据映射replace:false，只新增liandong:hunting，首两区HAVEN按原生入侵概率0，其他未开档同0，原维度映射保留。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/apotheosis/data_maps/dimension_type/invader_spawn_rules.json#d10b36aa74a59bcf~2",
+   "指纹": "f71a5821d0146677efecff786792742c3d36487fa4264f86f396c85a366a4af5",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6原生维度数据映射replace:false，只新增liandong:hunting，首两区HAVEN按原生入侵概率0，其他未开档同0，原维度映射保留。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/apotheosis/data_maps/dimension_type/invader_spawn_rules.json#d10b36aa74a59bcf~3",
+   "指纹": "82a6c232af3aba28618d80f04bdbe2b33a72fb03cabe5c4f2ffe16d69f512565",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6原生维度数据映射replace:false，只新增liandong:hunting，首两区HAVEN按原生入侵概率0，其他未开档同0，原维度映射保留。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/apotheosis/data_maps/dimension_type/invader_spawn_rules.json#d7bd6fb36bcfaa85",
+   "指纹": "1f5d308bf442cecf5abddc363523967e66d774e914805c6c816b023acefdd108",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6原生维度数据映射replace:false，只新增liandong:hunting，首两区HAVEN按原生入侵概率0，其他未开档同0，原维度映射保留。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/apotheosis/data_maps/dimension_type/invader_spawn_rules.json#e52a1813c4604951",
+   "指纹": "b076f37280677433a5caa6d4e302078d63e3c208e38c9a14794f619d1d8fb10a",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6原生维度数据映射replace:false，只新增liandong:hunting，首两区HAVEN按原生入侵概率0，其他未开档同0，原维度映射保留。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension/hunting.json#021fb596db81e6d0",
+   "指纹": "c46b7c4123729fd5fa40268f55e1e0a442b39000de0c0ccaa98dcf91de1a2009",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension/hunting.json#021fb596db81e6d0~2",
+   "指纹": "46aa1e1af13f7b4fdccd50fa881f26aceee7bc083a5c1efae91ca23e88ed71dc",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension/hunting.json#021fb596db81e6d0~3",
+   "指纹": "45d9664a7c1a42d65c5a8f62d5631792f18f80e02e7ece42eea7c6e83113fea7",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension/hunting.json#021fb596db81e6d0~4",
+   "指纹": "29701dcf4f8ab876c4f9e8fed54092d1b7dcfc6c2503845fb052d6ad181c451b",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension/hunting.json#021fb596db81e6d0~5",
+   "指纹": "4718be9a3ce27d6e43def6be312cd1ecc5f900b188e1f3fdb58107aba9d130c9",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension/hunting.json#1072871122d6b6d2",
+   "指纹": "f17f50c0173cc8b91b198191e0912cb542c26a18cb7e5ccb5c7ba89f5634e952",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension/hunting.json#164e348a239eaa20",
+   "指纹": "e1570eb01ae2d4044cea9675204e56568cce13648c7b606a03727b290d189e4f",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension/hunting.json#16803c6284a2c9be",
+   "指纹": "823950ac691b012a7a9893f99c3ceb03056b28aac3e932e5c2bdb81450dc483f",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension/hunting.json#16d1586c073b3835",
+   "指纹": "b87ba6599c5dcafeea556b7d27cb4349eaf5041ebc73e4d435aea03cdf6e654c",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension/hunting.json#283342331adf4fdd",
+   "指纹": "7ec403749fd9532b2cd34c5e09c15ff67094cd695dec2c312d14a81c0e4081c0",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension/hunting.json#302fce414a90e178",
+   "指纹": "bdd5531b7aff123f55b7f49626f669d37ea0cee77a7c96ee27be7543f8322ed7",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension/hunting.json#33afc0d6492a0109",
+   "指纹": "78a32641747d88618d423265ced7f001b285e5e69cbd9483af30266bfda06ca4",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension/hunting.json#39d4b54e0416be65",
+   "指纹": "2faabf3e9992a68b77a55d2cc23e6e25d6936e89e9da96464acc45bbcbfe0e03",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension/hunting.json#43797a7f86388c69",
+   "指纹": "034dc562fcea462041f311276fb054391dee8c7f05fd114303e3322f103a9efe",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension/hunting.json#4dea14a682de230e",
+   "指纹": "8b2a29edc5ccf292613e3785bec18d5d90260014731c7b332f222403668e8df4",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension/hunting.json#6042b65be32dfda3",
+   "指纹": "c3fbc6363bfc8de7fa555263d1e7a1804a146c5ff34b4ca49db76c0d48a4b6d7",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension/hunting.json#7ff961dc4641222a",
+   "指纹": "337357aaa1343dc6e1cd4900fbdbd4e0cb24f2297ee2abd32e31d1eec7d496e3",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension/hunting.json#8b05311989885acf",
+   "指纹": "7637be34687ae4f42fb193eedb92a1b9b298b54f3e6c21c39194092d3f933a02",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension/hunting.json#98bba7a8f1663e1f",
+   "指纹": "1ca5a341f864bc1b214890f66d21deacc72594d515c9f34afbea415e543e0e79",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension/hunting.json#bf0e0de8c6d59d30",
+   "指纹": "05a0ca8e371ee9df0c94b2adcc615bffd4e13e17aed8c08bbca8b741ef2475e9",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension/hunting.json#c208e08b0054bb79",
+   "指纹": "f3574e53c8a14ffe88995892cd61e6ec3a6fba1070eb2d67f403766b2b42f46e",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension/hunting.json#cfae0d4248f7142f",
+   "指纹": "3f1549f1762e64a38bc6620a9fba6cbe7a7da342635e6bc04f746bc179a02790",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension/hunting.json#d10b36aa74a59bcf",
+   "指纹": "0753468d0149164d8859b390addf1c2c50723f14c51276903bcf5d661053d179",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension/hunting.json#d10b36aa74a59bcf~2",
+   "指纹": "8b76953ac63a20c3d1f422017a870b4e24c37ce53a6d2a9bd0d8aa24a005f780",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension/hunting.json#d10b36aa74a59bcf~3",
+   "指纹": "266e7ce386e7ce1ee168203b99947a7582e49692bb21315df568979806518f6f",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension/hunting.json#d10b36aa74a59bcf~4",
+   "指纹": "c96bdc911a99f0544d66de2a7d44e29a9b2a59bd4d7315800f9e94018289ac8e",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension/hunting.json#e52a1813c4604951",
+   "指纹": "3e71790ac0999cd59f792d56fcf8d78b3dada3b7ec44dd6a4b4df9e91a7f34c8",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension/hunting.json#e52a1813c4604951~2",
+   "指纹": "08d45ed70bdd2078c917f0eea804529d7ba4433f37efe68bb6ce36b5c28d13b7",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension/hunting.json#e52a1813c4604951~3",
+   "指纹": "68e6296d86cca66501400f23d153f8fcaedf75c57601e85ee20ed359419447c8",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension/hunting.json#e6fb300150d31a64",
+   "指纹": "a0299d4bac1134c6ac4f999e099875cbce2fc93436cb7ea82f7ec54be3fe079b",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension/hunting.json#f3a65d30503dbdab",
+   "指纹": "85b0f9e16d834a3ac212892c11a46817275874cda3384e0eda5900c2c7a203c8",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension/hunting.json#f3a65d30503dbdab~2",
+   "指纹": "242f5f199a8e5f278963f9edffa9e857431a74a66c8c3f9111e327a242225bad",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#021fb596db81e6d0",
+   "指纹": "44e80c9089b888a55fb8ad45345ae8342dd92354a42ca81cb86e11a5a84a51be",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#0775c8903bb31100",
+   "指纹": "80badb8ed50b049f389ac84fcabe3bb9c88f0aab2cef2e683183558495011b39",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#0d95ed2d938a777a",
+   "指纹": "b64441dae3ade49be4ee3febf2e9b8f61449f7c2368342bd44855d5ed16c7d0e",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#0fa2eb00f1365ee9",
+   "指纹": "599ec1d7c49abaca1506ad9dc18412aa8d0cfe8c13d2367b5344d13de54c89ea",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#11290f3e2cc036b5",
+   "指纹": "d28e8ff0260a6092ec0ba52b4e711b0ed5be53f030ce4d2c351937e2f346dbcf",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#1fdc6c628d90075e",
+   "指纹": "b7edf584f2a2dff059d664eddc639cc008fff570e3312f3b9434b307be0676dc",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#24798fa3c1832812",
+   "指纹": "0c4e98a6d766b9c3eb9df9406abebffd21465150287afa2729231bb931a59b0f",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#24f17dcdf4e33700",
+   "指纹": "6618db3eb2cc70d710342754e8124adc16613d0e32fc9bd372705208809130e2",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#29a761869e93440b",
+   "指纹": "3a8e7dfaab64ee85c951d8fde5adce413e42bcc00b111b6ee25723ccad267d2f",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#600eabc2ef3fd66c",
+   "指纹": "0ed32d394f734b828f750d83b27094b37de08bda7626e7ffbd19ec1cfba71397",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#619d3b9f2c8ccf32",
+   "指纹": "9e0651fddfbf80ae099589c088683eb3d2111e27247d2acab1f49245a933163a",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#76e486f668cec95d",
+   "指纹": "db60e99e4d265080fb62f4f625c90c7cc9b0359567a4025a3b4f448c4366d0d8",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#7ff594b0acc95f6f",
+   "指纹": "4ddee49ff55ba877e850ea78120a64e878c0be6e39e98130bd96bd8fce216f92",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#88a146411242e66f",
+   "指纹": "51e5c935311dc472484c1f445937f5cceffbe08e96763db72990c3c98830d408",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#abb8a7fd3d0a8ac2",
+   "指纹": "2abbe83d7754eead5d377746b67b7fdc7a086c4705529603099cb74eac854adf",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#d10b36aa74a59bcf",
+   "指纹": "eec75896d2e479edca972065f57a6d7c3ceb27c7d2692ecdc72f7c3c5cbe1b9b",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#d4da5e148f4369cb",
+   "指纹": "b0f1659b316d680fc101f97c6ed6bfc6dc4fde0ad036c249222ac7f406921ca4",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#d707948d14fcff4a",
+   "指纹": "ee21eb6ac7aba1cc34e0479de9a2cafc36ed0a06ccde1053261e3d022c6debc6",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#d788487f787e4fae",
+   "指纹": "3c81202601adef2cc3f8910c5895e18ea93bcf7992aaef24b680926ac6fb2e27",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#dfdc35e9da616c72",
+   "指纹": "23b8dd25045e6a0adfe517ff7cac16f18082b8fa1f074c182b37a03bc11bdbfb",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#e52a1813c4604951",
+   "指纹": "85ddfff65c7673e7e1a5ab53d00921cdd2a1ae016c4d8b46694758ecf500b104",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#ed1fbf27dda42c4f",
+   "指纹": "c93c7d3a4451031083d917b79d04b6882dfbad4c03a1d6af19392313a59bbb04",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#fa0806f14c176ec2",
+   "指纹": "c414b8a7b07de4b39983257cbec8748d3021009d39d96d03003a4b5b4c5d82e1",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/tags/worldgen/structure/hunting_ruin.json#021fb596db81e6d0",
+   "指纹": "89c43bf55802c34aff0a4b8db7bf4b7757b91474d094e165d5751188a278bdab",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6标签仅含liandong:hunting_ruin，运行态0354自然定位及地表Lootr已证；标签用于定位，不直接授物或刷怪。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/tags/worldgen/structure/hunting_ruin.json#0355adaa80ed7825",
+   "指纹": "80db65ae9a21491eae5ca10de4a61c8b1299753b4cd5558c465070e86c7815ae",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6标签仅含liandong:hunting_ruin，运行态0354自然定位及地表Lootr已证；标签用于定位，不直接授物或刷怪。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/tags/worldgen/structure/hunting_ruin.json#17135071eb7f6875",
+   "指纹": "8e495ca345663f336b22d2b62a459f1964afa27252c9a93cd7f8a96772cb61ef",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6标签仅含liandong:hunting_ruin，运行态0354自然定位及地表Lootr已证；标签用于定位，不直接授物或刷怪。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/tags/worldgen/structure/hunting_ruin.json#32da1fd952cc56ef",
+   "指纹": "289b49be72c09a1e59e28247e36c7aae8cd31953a03b89653467c007b157c577",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6标签仅含liandong:hunting_ruin，运行态0354自然定位及地表Lootr已证；标签用于定位，不直接授物或刷怪。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/tags/worldgen/structure/hunting_ruin.json#cfae0d4248f7142f",
+   "指纹": "c71aa6e24c02fbc828671c315cc83f3e0c8282910321dbb89092948622cde6fa",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6标签仅含liandong:hunting_ruin，运行态0354自然定位及地表Lootr已证；标签用于定位，不直接授物或刷怪。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/tags/worldgen/structure/hunting_ruin.json#d10b36aa74a59bcf",
+   "指纹": "24e8ac5ea855bc2b05598d74d9937ff3b35ae4d14555d1e3ba896c9ac679f881",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6标签仅含liandong:hunting_ruin，运行态0354自然定位及地表Lootr已证；标签用于定位，不直接授物或刷怪。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_ruin.json#021fb596db81e6d0",
+   "指纹": "0970262f2b4b8a14d975882b1a93a6d42582f2ebea05b97b5e5da1d91869382c",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6猎场专属原生ruined_portal类型/模板，仅on_land_surface。0354实际定位自然Lootr箱y66；玩家接近和合法奖励完整独立仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_ruin.json#021fb596db81e6d0~2",
+   "指纹": "7c9d7ad2013f52935ef9ce0e4893ffaf9490e1ac3e70f6c2193b1540c5107214",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6猎场专属原生ruined_portal类型/模板，仅on_land_surface。0354实际定位自然Lootr箱y66；玩家接近和合法奖励完整独立仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_ruin.json#1a78f6695457884d",
+   "指纹": "c4bd21717a5879641fed3fbdd3e97005944901e9321de4692958a2f92f95a837",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6猎场专属原生ruined_portal类型/模板，仅on_land_surface。0354实际定位自然Lootr箱y66；玩家接近和合法奖励完整独立仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_ruin.json#23a113cbc4ac5ab1",
+   "指纹": "834c76c98567ead601f9038da8c790adcfe01358a658b881e5ae161c3fa5a771",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6猎场专属原生ruined_portal类型/模板，仅on_land_surface。0354实际定位自然Lootr箱y66；玩家接近和合法奖励完整独立仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_ruin.json#39d4b54e0416be65",
+   "指纹": "675fc75ee3d39688f73b260f9aae7578109aeff1258390c875f9043dd8244171",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6猎场专属原生ruined_portal类型/模板，仅on_land_surface。0354实际定位自然Lootr箱y66；玩家接近和合法奖励完整独立仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_ruin.json#3cf2b0548ae3f5c3",
+   "指纹": "4b12f949e3caf74c9786109ab43aca7594cd29fe681d233fd150f6281fe049ee",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6猎场专属原生ruined_portal类型/模板，仅on_land_surface。0354实际定位自然Lootr箱y66；玩家接近和合法奖励完整独立仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_ruin.json#4ad27db59dc44347",
+   "指纹": "078061bdca73dcbe94e36c0e86d403f5a7aeb9b48893019caced199fa0d29887",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6猎场专属原生ruined_portal类型/模板，仅on_land_surface。0354实际定位自然Lootr箱y66；玩家接近和合法奖励完整独立仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_ruin.json#5676485115bb9cff",
+   "指纹": "58623181e29f2822cfe02f7e2f579f5dc5103ea1dc7da3b15488491d3de94873",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6猎场专属原生ruined_portal类型/模板，仅on_land_surface。0354实际定位自然Lootr箱y66；玩家接近和合法奖励完整独立仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_ruin.json#5a96521930774053",
+   "指纹": "b6f3b27a6d3bc4b3fdf30fe36741584f053e493ac70fc45f39760528356992e4",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6猎场专属原生ruined_portal类型/模板，仅on_land_surface。0354实际定位自然Lootr箱y66；玩家接近和合法奖励完整独立仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_ruin.json#6a5b200df7eb5886",
+   "指纹": "e42e3bbe194767ba2007b7028b75c5e6eeaee7179e76df5a3cd11d82411a2100",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6猎场专属原生ruined_portal类型/模板，仅on_land_surface。0354实际定位自然Lootr箱y66；玩家接近和合法奖励完整独立仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_ruin.json#7c28e7b253922866",
+   "指纹": "5ffc991cf748febf7464f28f7ff9be1c223185a4f5bded2496cc52983dfab4a5",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6猎场专属原生ruined_portal类型/模板，仅on_land_surface。0354实际定位自然Lootr箱y66；玩家接近和合法奖励完整独立仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_ruin.json#931353b2a1dfd467",
+   "指纹": "ac9245286bb4702b371ea6292f986644f13f60a18326b6db4b7eb13df4e6b989",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6猎场专属原生ruined_portal类型/模板，仅on_land_surface。0354实际定位自然Lootr箱y66；玩家接近和合法奖励完整独立仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_ruin.json#a05070aeee5e0006",
+   "指纹": "408c5ca6c570a83a1ef35ffb75240f90a961fe5ef729191bd364b96ffb9e0237",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6猎场专属原生ruined_portal类型/模板，仅on_land_surface。0354实际定位自然Lootr箱y66；玩家接近和合法奖励完整独立仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_ruin.json#ab80ed402a001bf0",
+   "指纹": "75838032790a7d28381ac436203e344cf06b95b065c7bd35bc8c2bd1933045ca",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6猎场专属原生ruined_portal类型/模板，仅on_land_surface。0354实际定位自然Lootr箱y66；玩家接近和合法奖励完整独立仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_ruin.json#c9d11dec105a7d28",
+   "指纹": "57e8b54cce51fd0595c7b5b8abb421e59570bdca1a8ab4519333be53ac453279",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6猎场专属原生ruined_portal类型/模板，仅on_land_surface。0354实际定位自然Lootr箱y66；玩家接近和合法奖励完整独立仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_ruin.json#d10b36aa74a59bcf",
+   "指纹": "890bbc6b99df87a3fd01effe8a16ac2baf82b2c9e0413a6052de781a0a810e20",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6猎场专属原生ruined_portal类型/模板，仅on_land_surface。0354实际定位自然Lootr箱y66；玩家接近和合法奖励完整独立仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_ruin.json#d10b36aa74a59bcf~2",
+   "指纹": "dfca5be32a6ff5990c4a6140e29aefde71fd69f8494bf128e9be30766010f660",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6猎场专属原生ruined_portal类型/模板，仅on_land_surface。0354实际定位自然Lootr箱y66；玩家接近和合法奖励完整独立仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_ruin.json#d8e1f028546ec352",
+   "指纹": "c06155b77b3c571d71d2831fec10ef3c049fb7e054f7d401bd6d778091f7c137",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6猎场专属原生ruined_portal类型/模板，仅on_land_surface。0354实际定位自然Lootr箱y66；玩家接近和合法奖励完整独立仍待。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#021fb596db81e6d0",
+   "指纹": "a1f4cac0b0f7781f7a2d324846da3fc370ff5eb323edfe9d34562be12bf15c78",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6猎场专属结构集，沿原版随机间距与盐，仅本猎场flat structure_overrides引用。自然结构已实证，未覆写旧世界。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#076af2a57f4a406d",
+   "指纹": "a88aa526248e10cd2fdbfb709b4e2e0c33648121b5332dd0e0b5ce721943941c",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6猎场专属结构集，沿原版随机间距与盐，仅本猎场flat structure_overrides引用。自然结构已实证，未覆写旧世界。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#673de382e5b0f1c8",
+   "指纹": "26cadf5a933f1bdb6fc4934c64a84f3176bc3ef13a6ef448c6856d63fb45f03f",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6猎场专属结构集，沿原版随机间距与盐，仅本猎场flat structure_overrides引用。自然结构已实证，未覆写旧世界。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#7dd87f3a245b3ae4",
+   "指纹": "f32658af38ec90c0e9fd2b544a218276318762379e3e256de0af9d976ca3318d",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6猎场专属结构集，沿原版随机间距与盐，仅本猎场flat structure_overrides引用。自然结构已实证，未覆写旧世界。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#954b1d2e3ebcfebb",
+   "指纹": "d7fa72fc0f18f9b3c27f4d094ac77ddc6595314771e15ad4da5740955249da9d",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6猎场专属结构集，沿原版随机间距与盐，仅本猎场flat structure_overrides引用。自然结构已实证，未覆写旧世界。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#9955b1993fe6928b",
+   "指纹": "d86a2d805d91c5768c6a7b8b128d07632d536064ac67043ceeba59b5c46d52ad",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6猎场专属结构集，沿原版随机间距与盐，仅本猎场flat structure_overrides引用。自然结构已实证，未覆写旧世界。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#9b4945e5a22013d5",
+   "指纹": "5d5d4f6b4375ede08f61ee1693ea2aede587cd555777e5c71df620a1ce75cc65",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6猎场专属结构集，沿原版随机间距与盐，仅本猎场flat structure_overrides引用。自然结构已实证，未覆写旧世界。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#baed1e0637a90876",
+   "指纹": "0e95866e22641389a3a9dd81638ea6b0b0a3b4f041c89d0db365b703f2b755f0",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6猎场专属结构集，沿原版随机间距与盐，仅本猎场flat structure_overrides引用。自然结构已实证，未覆写旧世界。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#cfae0d4248f7142f",
+   "指纹": "12741a04816bac7a3dc8e68ea30bb6227506a0b0682395bd2a703064a087dac0",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6猎场专属结构集，沿原版随机间距与盐，仅本猎场flat structure_overrides引用。自然结构已实证，未覆写旧世界。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#d10b36aa74a59bcf",
+   "指纹": "c39da13c152478d6f6995bba16463f750be95a5473f7df6a163893fa7cb3a202",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6猎场专属结构集，沿原版随机间距与盐，仅本猎场flat structure_overrides引用。自然结构已实证，未覆写旧世界。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "结构维度",
+   "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#e52a1813c4604951",
+   "指纹": "592874db744ed1880d633bb5474e224a75dfe0a76ef96ce370ac6769e42ae205",
+   "侧": "环境",
+   "结论": "正常",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH6猎场专属结构集，沿原版随机间距与盐，仅本猎场flat structure_overrides引用。自然结构已实证，未覆写旧世界。"
   }
  ]
 }

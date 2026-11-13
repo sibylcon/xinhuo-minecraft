@@ -125,6 +125,10 @@ file = "config/vinery-common.toml"
 hash = "e9de47e98f56978c515967855b938158c163b65c731bc38dcdf77b95dc8b76be"
 
 [[files]]
+file = "config/xinhuo_region.json"
+hash = "5cce72e4a6fb1a920e264532acaf3dd4950cc3ff200774727f9b9d9bede1837e"
+
+[[files]]
 file = "defaultconfigs/productivebeesgenesis-gameplay-server.toml"
 hash = "6852e6b1f4a4ddd379c1ab8cc79f225f18306356b8a7f7db0ee9c33100d82a3a"
 
@@ -629,8 +633,12 @@ file = "kubejs/client_scripts/10_tooltips.js"
 hash = "d3935081d81dc11adb960c5182e124887726174cf91fde07bfa9704036f7efb1"
 
 [[files]]
+file = "kubejs/config/liandong_access.json"
+hash = "800a26eb6f77dda3fc864e52e81bcbc546064c62600f7e7783943df009b3677f"
+
+[[files]]
 file = "kubejs/config/liandong_collections.json"
-hash = "65ac8a27623c05fa241215b7f95312d0074a3b30f20fab66ad2109cf7f55c010"
+hash = "2485f6a583cdcf6bd2a9ad54a29f001881adce575011eaa39f902eee840c0d0c"
 
 [[files]]
 file = "kubejs/config/liandong_dummy.json"
@@ -638,11 +646,15 @@ hash = "8b0a393d2fbde0be76a745724bbee811638d0ffd12495c7b95bc6543309cb418"
 
 [[files]]
 file = "kubejs/config/liandong_economy.json"
-hash = "a205203416a4d9da67abd36f0897cf79be02cf64c34994aa462d0b57062c456e"
+hash = "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2"
 
 [[files]]
 file = "kubejs/config/liandong_epoch.json"
 hash = "bea7a0e89ad6069d69443110f16797e746fb9e759a90b0960d1830d0b8c56479"
+
+[[files]]
+file = "kubejs/config/liandong_handbook.json"
+hash = "b2c5454aa86b7d0e8c269124a96f450b5978d589dafa83d3875d718131f89efc"
 
 [[files]]
 file = "kubejs/config/liandong_hearth.json"
@@ -669,12 +681,16 @@ file = "kubejs/config/liandong_hub_treasure.json"
 hash = "278d4da58fa6c41fbe2523c126a0db73aff836b6ec1b28d8050c8ed0bacd3fc3"
 
 [[files]]
+file = "kubejs/config/liandong_hunting.json"
+hash = "38bea473668bf9bf7164d4a4b279a22d3679b65be1d3a80a4d7ce678c782a9a8"
+
+[[files]]
 file = "kubejs/config/liandong_journey.json"
-hash = "e0c671d711502ed04bbf6bc66ed78de3ab57cab9b3f429f75594f42f86d18259"
+hash = "d1eda06ffd91ba526929c81a7c5e4c0ae3e3446e39ee2909fc94bec729eb71a4"
 
 [[files]]
 file = "kubejs/config/liandong_level.json"
-hash = "94b3c4fed5d00b6dafc822a745c8e3199a5ef3b57109388641ad53728220ecdc"
+hash = "db18c3737030125c810fd452c9f4baaafae1c30caa29baba91393b51943b87e4"
 
 [[files]]
 file = "kubejs/config/liandong_level_migration.json"
@@ -686,7 +702,7 @@ hash = "8e22508ad5f57b4ccf3b550724ba9c3a0b27a5b21228d69214d060ece7c1097f"
 
 [[files]]
 file = "kubejs/config/liandong_menu.json"
-hash = "7a9415b2478877a493ec456e233c81f291ebe15ea445776c25ebdaa974e5b943"
+hash = "19813f86d402f0ebf7ccdd0f80989ff149eee3fcd542e2a2b1771f186c27bf1d"
 
 [[files]]
 file = "kubejs/config/liandong_museum.json"
@@ -713,8 +729,12 @@ file = "kubejs/config/liandong_seasons.json"
 hash = "7891ce6fa960896cb6250122cb60ae36abab7be1eb87dcd6c5fe3bc90720fca7"
 
 [[files]]
+file = "kubejs/config/liandong_services.json"
+hash = "0fa54c1f16952159974ad9fc312868c265543a4d7f06a38d5186a5a21c39ae6e"
+
+[[files]]
 file = "kubejs/config/liandong_skills.json"
-hash = "27ae5c6ec79074b7959fe9c04021c1c28bb998cbc7ea883b64e4b111e3349e7b"
+hash = "fcce160f9545bd84135db8541907bc59d4ce94ba11cfa3ceb356aa243836d8f5"
 
 [[files]]
 file = "kubejs/config/liandong_spawn_safety.json"
@@ -725,8 +745,16 @@ file = "kubejs/config/liandong_stalker.json"
 hash = "cab1afa75fce1d39d37527e030720e09524ac139337651f2f7f9510b82d3444e"
 
 [[files]]
+file = "kubejs/config/liandong_worlds.json"
+hash = "7de00c9fa7b0365e3ee8c753fb9bafba5162129a8da94824dcc144eb1d19d116"
+
+[[files]]
 file = "kubejs/config/liandong_y14_text.json"
 hash = "9755270c0887837f210e6698c9182764931ed7f2ef2f1d4eab7a81de246ce3ff"
+
+[[files]]
+file = "kubejs/data/apotheosis/data_maps/dimension_type/invader_spawn_rules.json"
+hash = "3866ec823b72297123c24b4fb6bd0b502a76e664e404b851b283f65606d3f895"
 
 [[files]]
 file = "kubejs/data/apotheosis/purity_weights/weights.json"
@@ -1394,571 +1422,571 @@ hash = "3b4a7228008a4fea4f055c4805e72431d17f9e8ad73033c20fbafa621a608e36"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/backpack.json"
-hash = "424dec0bc7ec14ca104d83f110f49d65e446090b303ac5fb9a153b9e33e5d29b"
+hash = "08648903f19186d1118ac2b407cf39e4e2548c377d91d373a410f400f5de5640"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/barrel.json"
-hash = "ec0fcaed1e16fbefff2e8613a0c8a6aa06b84e8e900d97510055850e208d7d4b"
+hash = "b23c5d498d76e14378db0542bcc3f0b52c76187f7a126ab1fadafbe5a7bb7649"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/bee_cage.json"
-hash = "dca412e3093f12bfb5c1ec2ad3a4d85b3a4dd691daca27abd650b4f4b255a0e2"
+hash = "e10658df9be94750f0f383029f43d2a459fd141d706620d989687b75bc9d9320"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/bread.json"
-hash = "a17e8ca5babe20460304f1a2aa357951599bb6e8041dc4d170f5411a93d8bcbf"
+hash = "e635f12df1085966dca3020efd9d6424355ac3adaba899585eb8716ca11aa476"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/centrifuge.json"
-hash = "9aeba141ec497f7b100fbb7edb055c973d46aee8e0985a30e9a99f5d479debf3"
+hash = "5932c364ed2c740b6ca6f147ebe12a3ceb6c7ad9e03d5dfff7726a6fec8e2f29"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/door.json"
-hash = "bea48dd40e0aa3c7a84eedbae6f9967ad0e24c2ffea689109a4c468e1ae6e1be"
+hash = "be098f2eca5161fd847c48b654c681a639844c8da020f0676f1ca02598241d1e"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/ars_nouveau/archwood_forest.json"
-hash = "8bddaab90678e5601541b27ae6e27ab9d3899733f4fc3420288a415a29386bda"
+hash = "5f82f9335161d55cd4c276bb75a615267620312e53dc527581d1e0cd5f82fe29"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/minecraft/badlands.json"
-hash = "5338e7a375275f36af35a7f06b4a488ecd4628503264707ddde1dc9208b2210e"
+hash = "94af968b340740da74ac854dce37bab6e69ccb86539f112063d2c78d3e691ff1"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/minecraft/bamboo_jungle.json"
-hash = "a82ee5ee807717e5072f55cb29985250ef959c19966d418101e7bb408d035973"
+hash = "e9da84a906d19cffacc5d636fa37b4dedfeab100e9c81427d27f0a7f79151670"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/minecraft/basalt_deltas.json"
-hash = "89731bd09f83dcb9cd96cb84990c436d2a906a17a12fa836ea1146da7dd803db"
+hash = "dfd0e84b772d5167d2f029c308823e36f7891644f2e0a07eb6a6ce8f8e223858"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/minecraft/beach.json"
-hash = "f573cf107b5f146d1cd518f8becce2a2e2a7a3c9af4d60081dff11f5cd423241"
+hash = "75c0e980826efcc0333f06b2599162810435b42d850d1a5d6fe75af4dffcd849"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/minecraft/birch_forest.json"
-hash = "e080dfec9370c815f17ca66e48678c6e557f62e440b7bad9da281022f591f7e0"
+hash = "aeafa9e8d544a14e093a2564ead7ee7fef67cb21a618cc709f9751028c158e12"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/minecraft/cherry_grove.json"
-hash = "703ed6e0b78b92a4c75ab764706f50ec710ab94ddb489150639d924d75e59b0c"
+hash = "6313158304967bc6651c34187b03f6fa33e9a36654decc7bf70c8dde77f53c52"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/minecraft/crimson_forest.json"
-hash = "476bac8b02cc783478572d5b49f841163432ab18b2e5612c345d673d471a3450"
+hash = "1b74b5d309403dd2b5a9f1cadaadcecf72d69ecde755c4bae0a54a57481fda46"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/minecraft/dark_forest.json"
-hash = "afda41d95680802f8851aea0eb19c8d115a620f94199b7c763c345ec07639c13"
+hash = "7b6d1709b324cc2d7fd4c8771bddb98ab7075ed3e3a1a7e398c977f775ee5888"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/minecraft/desert.json"
-hash = "5fc238a20d38b9f70f6c63c882a904759575cae488093ffdcca06d11755a794f"
+hash = "89fdf36fb05b9138d7edec8c38d2f3f16998fb50b22ed7782f4c2e1483d9f917"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/minecraft/dripstone_caves.json"
-hash = "496b6b19d9f71bf2647498d65e935c7f1bb48f6b9c76f69a6a5149bf9565ed0a"
+hash = "5a86dfc987af81d171a952edc8024a4e48922a6d4514bc511002e3f94345ea86"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/minecraft/flower_forest.json"
-hash = "7a861accc087d5c54931b1d26e846aa1e58968afbf9907fe9e63183479096ae5"
+hash = "c28b214c640c246ba20b8cea97b4eaadb96259c23c8c9ba5a22a77092518c635"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/minecraft/forest.json"
-hash = "7a4d9f27111c03b4a45a8b7ec677d291bbef19c3f2b85b0da6bdca3e27141277"
+hash = "91be0ac3a9c3b63751b955092e56f1508ddf1de1c4348cc2205684801a96ef62"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/minecraft/frozen_peaks.json"
-hash = "a984954b651309ed78440529baf9b09d14baeea55fc15ec0d598ff8ff58a9786"
+hash = "e3171df0cf11f10897a09e3c07c1f6e19d0ce9f5e1a32575241e76300e1a7047"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/minecraft/ice_spikes.json"
-hash = "365bef4da64e34010f1eed028614db785311f9f271cd6addc77a614fbce49d65"
+hash = "ae3797de356d5dc4bf7ccccd198a1db0fe525d4dd34b69ab322d8db7134129fb"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/minecraft/jungle.json"
-hash = "18ab1c786fe8d13ca8c262b645b9471fbede4ef92e6b0ed9d47dc62b877cdcf1"
+hash = "17c2a7856900085eff4a654782be8a0723334639c5439bcba8e33862305a59eb"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/minecraft/lush_caves.json"
-hash = "58ac687cfe821ad09c80f22cc63bf3df4c1f06d0451828c104a2d16dafbc012d"
+hash = "ffcc0adae8ae2b3bf2c486ea12278230436a388908783d35700fc38a75f9308d"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/minecraft/mangrove_swamp.json"
-hash = "47ef59e9bae385e3f05b70d17697069f8ef6c870fc5364cb6380f96a95606967"
+hash = "acfecd5a0cfbfc2db958461134f03329cc46af84129da510a4863ed2d03c9e07"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/minecraft/meadow.json"
-hash = "75071dad57519a62d9805199b8d7504292944b54aafc2af945668af236d5a931"
+hash = "9ddaa63124d8f183e04174edf4c778833a985d3619e456ac227bf1e2661359a2"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/minecraft/mushroom_fields.json"
-hash = "4c132047f0a9ad9a1be0a65d4c854fd962c3fc7bbfec1297c1033d5e44bd0c87"
+hash = "c2d88d03cd3802c50ca46cd1df701cd96383edc175c89e551515854ef852e179"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/minecraft/nether_wastes.json"
-hash = "7160731edc3ff42f3e258d6d54471ba8861486345ce149bc4c0d5a2a450e5bb4"
+hash = "7648ed376abaaea241844dc26a4526c32f1c0e09e15c2c4756c1d0c0848ed791"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/minecraft/old_growth_birch_forest.json"
-hash = "020c41901b0f435aa118c0259beeae6f628426a55a590b81027f3d61d8a29117"
+hash = "4968b16e7655bdb47ad35d223c82650869f0ef2ea6a69144ea80c163c137635b"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/minecraft/old_growth_pine_taiga.json"
-hash = "c4599267224ad6f9ce01eb60d0d06a968a16befefd714b3717889b551d773ea1"
+hash = "31d9a80a29c411b170cb90ff60c19c17a2d97790c8ec3d6923501cc5b74ea1db"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/minecraft/plains.json"
-hash = "3c1b0d85bf97da2cebe1c039aa725e3509bf430bb24c3d0d6ebfab3bc6752144"
+hash = "0f5d0dd3ed8f1e9ed573f62d2a13042041c882026720d7897aeeb10a32445a0f"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/minecraft/river.json"
-hash = "00cf065f8a47922656b3cad8b79a76c81c4f4de1caa73d47741fcdf0f507d486"
+hash = "df3bf2a92ac9fca01437d15cf42dccff8593187f761496f5a8409a73f507e44c"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/minecraft/savanna.json"
-hash = "b8df44d1bdfacf68013556db98500ade88b24e8222d997a3b99794b7a061f6e8"
+hash = "a8f3d7b0b3684edd099c02e6d17370ff979efdbd41cd0ce0a045eeb6952034ed"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/minecraft/snowy_plains.json"
-hash = "d1befe052fe39c9ca060096447630707c594eefc41582667378626fd4af01232"
+hash = "bba1451aeb37a698166e3d4360bb391d0639b59a9373b5974bdc55b47322f22d"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/minecraft/soul_sand_valley.json"
-hash = "6e210aea5f9defa0391503cf9f5a8ee55b130a69798bbcca49418c1b547f2e0e"
+hash = "fee8756256ed03b0b0d7443fcb960cc8b6ca4681d688a75a46916cda9ce19610"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/minecraft/sunflower_plains.json"
-hash = "82284d42cb9b3530f38b9aeae016c9574b500db7d755a60bb8dfa7b9e7865ce5"
+hash = "6f230cfb69e9832ffa12c4b79849905c16b6186868d50bb9d2edb87d59af808e"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/minecraft/swamp.json"
-hash = "947e8171502a1637b087845007c4294de2e111b0e28ef6abc77c33c42258fe40"
+hash = "737c1b48ca86e662e7c27ea9deacbc77856a47c5a2293865ec7bec872f3364a8"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/minecraft/taiga.json"
-hash = "b03213453fff22fb6aa1965bdac8d75fca3cc06c03c06c6b968dd060ca1ff086"
+hash = "71ddb3bb34e9a744782d57c3e353187b1bdca32dd86ac62469ef2b635d9cd0a3"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/minecraft/warped_forest.json"
-hash = "3ad6fb4b6fb546c2061f0fe741975bf59bd39dfaf198bb591c2b9e506f60c4cc"
+hash = "5d917a0546a914779976df0caae1279f85b99a3fe5cc64a9521016bd1ed7bae8"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/terralith/amethyst_canyon.json"
-hash = "ad4afb3afd769021cdf402878beaa8ddc652bc4449e7636466794132571e3181"
+hash = "247f82be76a3d5f111a1187d3310e1bf2a579f193868a87d2fd58d767a1e357a"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/terralith/amethyst_rainforest.json"
-hash = "ac42dc79b0866058865756458b8a1ede4de79860b637c83f22e139f0d336eb78"
+hash = "b19cb165f1f23c21cd44acf902623120eb122aef7665f586ded2c1e2a7c8528f"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/terralith/ancient_sands.json"
-hash = "cf1f49fe58769924683169fb01394fbbc0d5961e2dac4a83fc1683fc56d0eaab"
+hash = "376d74ab2c8ce8d252d8290dc970426b07aed2e0497fe3201638a7a895813cd6"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/terralith/blooming_valley.json"
-hash = "d72dbfd53cdfe5272e7751f969c3079e98683019dcd8d3b1b8975d98e27a6537"
+hash = "ba232fe332f201de19cb6b1713c1dd980d9e22cfee3606f9df0e3e3ceaa956fc"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/terralith/desert_oasis.json"
-hash = "5f812715008af4051bbea433a4826e9ad1b5816ed8417af10d68df26e5004888"
+hash = "d00477dc521c28c091a612ca657d6c2cb0eaed7696ff8f28f6c5af777bcb4b58"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/terralith/lavender_forest.json"
-hash = "0340de3bcbb5ba233c010c759c82752b611e7bbce7224d0f5a4b234f145ee541"
+hash = "bb2b2752ed2bc759871efc704fdaa35eea528c7e4e4974b922e1ac79733b627d"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/terralith/moonlight_grove.json"
-hash = "d23b248cc330d9c942098c67fde3ba1d0fcce674ed00b6a48029aa6daeda8b9d"
+hash = "679d052ea301a3781c6a84e11b794f8585317b731dc8abe8adb7c35472316bde"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/terralith/orchid_swamp.json"
-hash = "1b1c045151432e1513bee317ebd352b35767ccbfbec91b8ed645cc68e710e4db"
+hash = "d2900cc7e5f942e999d8e20ab075a4c13f9edab39ee73e0c4f4e4c8b6fdf8b89"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/terralith/sakura_valley.json"
-hash = "c48c8ca354f9cf8346f8075709dec96dd7039a77d99403d82aa0364b9fd96540"
+hash = "f6cd06c78b4bc1db2be5499b88880f2ce8542a41dd5fbd260c65022933bdd1c4"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/terralith/volcanic_crater.json"
-hash = "38a7a39410e00bd76990173f0117b77c01279a768539776e32fec7f426d00621"
+hash = "468e5b4fce621fe3e5f330d112d38af0224e389acb5c8de1abc1aebaf811269c"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/terralith/yellowstone.json"
-hash = "ecbba19844030954efa3688fdd36f015a1fec95bed0e4b628e73c74e59a47e61"
+hash = "e142b293327d701778d8e83d30140c39a38d902162fcdd15e76b4ebc282afc20"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/terralith/yosemite_cliffs.json"
-hash = "7c7aa25e439014a6568cf00a2d5a34259f7c25ce8011ef4356b1e4748f634cba"
+hash = "d79dff01ff23d19c82472a4029de9458a2f051a96184da333d3d36c2977e411c"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/twilightforest/clearing.json"
-hash = "71f4a60e69fa1bce2c75cf11e569d888aa2deda51f529b7be8eb0057cb47b06d"
+hash = "795bd05a46fea63a88a724267f7cc95dc619da277c948517ccdfd3383d07167f"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/twilightforest/firefly_forest.json"
-hash = "f5e990724ff5d70479d61dbc10fa6ebbac134c12aec7661090b88d7347f116f8"
+hash = "41c23abf31951ba38d0fb60dbf2e18929f8063f1959df50f91de0b160b6a0be2"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/twilightforest/forest.json"
-hash = "66e9c2c3c3292885106718972350c96002de71eaba38a708efa06cb58f2da331"
+hash = "58769d6028a8bccd07bb86cf84441b896d375d1e21854caef172ce79d94826c9"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/twilightforest/lake.json"
-hash = "130151862d1262bd51fae8c7b924f8580978564b627bf368744a4d9fdb4f2d9f"
+hash = "232987df435a7ceff81d25f3b33a7e11be2b5c0ba5052ccbdfc80e8c5642610b"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/twilightforest/mushroom_forest.json"
-hash = "664e029d7ec6432534c9e5496b4eee9c4d0cdc837d36e6a76097159ef2c3a746"
+hash = "4c6e97ba9de157b6f4bdecc635f97f8ae63905e5b9f00f95905321ad6d1ffba3"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/twilightforest/oak_savannah.json"
-hash = "3263f0ea6b0d2ca11fceef7608f4a261564fdb15cb6638b1ed4f919ec0944d89"
+hash = "2b781515241ce062d7ce7599e7fcaa56746b3e5b95e99194408bd168bc6eedc1"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/twilightforest/stream.json"
-hash = "06fabe02ce4b748032038cd06a9bf9399293de9468e5f06941d154e957db92f7"
+hash = "84b1ba33187f2c14a3e7168575f9c6e23d11e2e2075d5f0c8077aa2fda45da64"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/undergarden/ancient_sea.json"
-hash = "de82143b68bb23a71a0d2ec7b81e8db1aaeb44fb52cb458fb9307cc023622463"
+hash = "75083ded66a65f4d3766976a3dc6c03c0d52290df24e08e5d76126fbdbbc454f"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/undergarden/blood_mushroom_bog.json"
-hash = "6a065a5195820dd142f4c8838179d497cb7db325170d5da9e9709138faf7eed0"
+hash = "c82473500722c5eadad7ddd69bdb01844be095eec0c02617436e4d2e07fe0b4e"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/undergarden/dense_forest.json"
-hash = "1c708cbb3d4b70b5a75765f8056e903a095b17f8317cd115c5fee52423f439f7"
+hash = "890d4a88db9fa83f64404a509e9c7d1ef14b61ce7323475e4f24a2f4bb9981af"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/undergarden/forgotten_field.json"
-hash = "eee020962b5dd06baad6b373840d2cfa8f127726c601d9dba551c83aa6639794"
+hash = "9c7226a1b59632be4f5b0d5bc911a2481a84437a9f2ca26518642a7ff305f7c7"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/undergarden/frostfields.json"
-hash = "ef6354c2101c625a54e64ea0dd39bb84927b12ef1c687cf77793fb69444f7877"
+hash = "755a287abae5182ea364fee34798fa12bba37c9b5ab3dd91005a0608a2ead6ec"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/undergarden/gronglegrowth.json"
-hash = "5f1394a3ecc350fe43fceb4588c983bb5bb09530f92ef65e98771f9126c63bd6"
+hash = "e1024e4288882f1f9ebb9dd4e22175f928642f21cc64acad4c76ad25eacee8fb"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/undergarden/indigo_mushroom_bog.json"
-hash = "b4e1669e095cf812291e63709d78135fcf8c64489c242d7f9d947458bc325340"
+hash = "b229708790d92db553345d2db05a924635d22bd6bc9457651ff3d9d63ea3bfc5"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/undergarden/puff_mushroom_forest.json"
-hash = "48e570395a0463cd25654f979198739f7faf3f7a5f12e1e8be00cde55bea52e0"
+hash = "965a40188248783d760bd7a3712931e3aee3428605ce653b22fd5508426cf597"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/undergarden/smogstem_forest.json"
-hash = "26dc7afc6823c4d7bb6befe43f93de7a0ce1d4c381acc6532ee5a212239de77c"
+hash = "268d9d1a4f5e8a2279ae3aefd0113365eeabe1daa1c24cd6a63d526faa34ecc4"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/biome/undergarden/wigglewood_forest.json"
-hash = "edf94e83ba9a746547b8ef574dcfc21118ade85b5f4f1193a87e5792c9ce015c"
+hash = "4d60c58ee70356a20a437097d6a72e860cf9756d5f25ca84bdf3ecfe826ffea9"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/archwood.json"
-hash = "080cff59b6dee0e0ff0a26dcb349e90e193db2acef7ba30d86b232a5943f7c9b"
+hash = "83a75836303d384d5ec80178d89e347f8e7cc9717f901f8cb609d2ab73255470"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/bastion.json"
-hash = "8ef372e419e426b395787696f340b934785ade0ebba7fcebd487e3e1d23f809a"
+hash = "e390852111ff17faffc1c1053b66682f3ba8192e9144c9a6490a225e5f2bb816"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/cabin.json"
-hash = "9769ee44ec9c53a2d3f6f4005b6f3c3d4f407790e3fba3e93314de4a7cd21170"
+hash = "aea36d7cf763a177f31280cac6eb9d2eb6b3c3d6456292e0bfde5da8fba7d228"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/desert_temple.json"
-hash = "dd424cfb8df45640842528293585de0420f8b82cbe1f4344599b8849c3eda5aa"
+hash = "5f051d5adf964070f9b30cbfd83bd199b0df805e7cd27d48f14066d263357879"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/fortress.json"
-hash = "ae9800c5e727c8dab6809aab9edc8980231971d66ccefcbe93ed28a067d35464"
+hash = "e12f04b3b1d5c5e5a16b6203216dbce8a53805729fd207ff3149c3e6c53aecd5"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/frostmaw.json"
-hash = "d92f98415626658f918eb782885385283cac978643c8565ac041cd3206803b09"
+hash = "f98e65083baa2de480dcc13a4407aabc4d26fa1b8a665f90b63c03c536f81922"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/grove.json"
-hash = "ba68b5d7d2250e94df3a6131f2c76f304288e1a4b1675bca415a8be98c1d60d0"
+hash = "e17355647d9ef6a3c0409d2b4b8f0bcfa510b70c613094868d62566ff3faf290"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/hedge.json"
-hash = "16311f64d5c7f236ca0613ea9ac3f23f65507b4d6c9af23b64f21481dbecae9b"
+hash = "416f27136ebb576901a6f1846022d0bdfb9759993f090298b4db8f7b5618564d"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/hut.json"
-hash = "93062cc0745ab5980cb457b698b6de76a28eece5b3192d4be310d4f3b6641c69"
+hash = "f717441b40c8e0e27260ef7510e3006da788452cef3099ee71e2bf58bfb6340e"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/jungle_temple.json"
-hash = "a9170c4d46444c8b11a97ca3a1fd69e49e0f8cdcb827319e456d6ea7eda03022"
+hash = "b15c3507174d633a88ba97add61c5b26b384bf9a1478cc578bd08c3c72429ef5"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/labyrinth.json"
-hash = "162b2c45eaf1747cfc00121efa29fa20ea1757d45c6613ff47cda549a37d4f6b"
+hash = "da336deca4743ad84a508740758d0f85cc050e6d6f67d792232bb1a96c877969"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/large_hill.json"
-hash = "bef05ca780b144add13df714426fc701b16d7c6f62eeaf1f43a9716d89f302df"
+hash = "e41b64d1d03cbc317847140246d1d1c3bec82bf637e1814d48154f7fd11b4dc5"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/lich_tower.json"
-hash = "3fc0a11f7a9ba0137e16eb71718f2b7160a7bfd546d6c2d5143f78dd28d0597d"
+hash = "0347977c9af11d14a73cc66ae8478eade0709aff43b0217d2c5fc97de0b06630"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/mage_tower.json"
-hash = "9b251c9a968e8edb4efb41e502fc5a060bc8d808d51ae0914877b51d7f980401"
+hash = "1e858f55cabe4cb6fc9c64701490e86059bf95c15ceaa0e625ad498b8e5a657c"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/manor.json"
-hash = "a0f5a7fc43bfad353a8947128be2383cb7275d92c504f3bfc645bba2b953bd9e"
+hash = "70c0db4e69c48d0ccc130d221324cd9dbadca8c59675b693f30233c90befe6b8"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/medium_hill.json"
-hash = "2e2b136cef1c003a05e750438c67d93eedbf8ddf7bc9be33d221a48a76ec6643"
+hash = "b85db7509ac3024df6ac9fefccf0db8fc482bd7a2d9956fb02f81c1d36aac42a"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/mineshaft.json"
-hash = "cd206a6cce032c5a55f36f4a5111468eea656f3017f7c6f3fb17203c7cf5e086"
+hash = "322cbc6038e74a1dfa3e1923fb7ebcaf8723fd30b9cd69c101c2cbe6ece211f3"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/mining_outpost.json"
-hash = "694ed461552c0e71ed99501aab725c8c3f04e078ed7bc35f0fcfe337980d73bb"
+hash = "90a0eea1c27c48e0ddcb1b5c898e9dac34a65843a1f2f3b17b0f1ed0b5369539"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/monastery.json"
-hash = "d3d75b0dafd944452e5f13481eb234f55ee0274997a9227ecc86db9c026927d0"
+hash = "c44ecf4b0dad2214f734bf05e63d4157c06338d30b4c9b2006f763ecbc546b2b"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/monument.json"
-hash = "a785317a7a8676c18d2160bddb290c5ece58fcb2bac364c3c60cd8edcb9b4d92"
+hash = "7b55b5ea11db3910f36906afb63331252f995fc3755acd9f245749e0423bd985"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/naga_courtyard.json"
-hash = "c9e9193840a90a50252574dd3a78290e8258f0b8815937d742cdf6109113f177"
+hash = "371f155f367f7ada1172f38564de6228e39080909add3756cc42412ab37048fc"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/ocean_ruin.json"
-hash = "b76d4deb0a1afa9af77c68a86595f3fe54a0a79ca47ea4e2a821262a6cd733b9"
+hash = "f9e3a55d3d2a45fda01eb823c257081950f815dd90076a819d3f10a72ddc7f8d"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/outpost.json"
-hash = "31e16466942913cd0855899e6cd0824d525d83c94dcbced673867ffdb91438e3"
+hash = "add47772e259aba3261297e99a60346788d9cffaccebe2705e517a21a20230b7"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/portal.json"
-hash = "8e5f1537f8f21d93ede1c03341dc558bd394af74a0e6e59fabd546198b5af760"
+hash = "3240a5f6dfe5476b57a1dbfb93dd4c6da36e0ecc927c549c5cf187d28b8964f1"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/pyromancer.json"
-hash = "104b685bda9545b55c9d21bbf7138bb64a0782552ad4d99d468a5dbb6045cee5"
+hash = "f0b4b57e5df6eb66298ac26c4dd2e368c15e645da5e66fee4c19aae7a1669e14"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/quest_grove.json"
-hash = "202a5e31f7f52c472e128a5e7bf416f7f7f1282902c219dc03fb3377a3734dab"
+hash = "e31d366bebe54928cc80b6f2e36ce4a56dab482a91418afa0e4b69a14872ff2a"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/refinery.json"
-hash = "b2e7aad8ca393a1705bad5f93fa8096cad7115b583e042bf1daa63d64e236d83"
+hash = "6a394f3c5e3dccc40c58f7d17ea415bde686dcf869833b78c7f91cbae2278ab3"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/ruins.json"
-hash = "688f25f5d20331fa3ab6efcea1d2d52af978ea69abeacc4ce26b98f0ffc29dc1"
+hash = "0a4218f459828426d469d3c220d29ffb2d9a5e665402789614fde206effe097b"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/shipwreck.json"
-hash = "b30b5996c710d8ed0c2ee1fcf846c3d386efbaa6764ed91a1cb7eff1548b08f5"
+hash = "1158e9b25a336316c3a8c082de79267a20050720a0f8f67200a057692b967bbf"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/small_dungeon.json"
-hash = "987095d7c82eb963d210df2ee01af2479865f2ca7c4d8c175c60c796a718066a"
+hash = "bf3efd1fc2c16d2b049cd4423ae4223803f6f9997d4abe1330d213190e989aab"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/sunken_tower.json"
-hash = "493500b4159e8fb75d102a4f3d4da1ca344dc27a5936e0163a1fb25dfa56b62a"
+hash = "46c8f66415ad9848a33078946ee8532aef088253c18b227745cff8a12f789889"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/trial.json"
-hash = "d7197331ad360b83b5ab316f3757ce71057f208df7030d33c6464505aee23dac"
+hash = "3db622ef864b9caade4f9f0f6191d78520b5ce7927a22741d99fe7d566e6ab23"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/twilight_hill.json"
-hash = "28efbda1aef3540eb0e20e001f3136d7673c56bd042bec081aea3fee820e6bb5"
+hash = "c44c28a2b138882096dc7a7d2396fc56e9a6278263ef0962e71fb68a8f37d65b"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/ug_camp.json"
-hash = "f7b89cab4caa82f6bb6f51f34cb25e206b9767ab4c7be1a3867e939106b93632"
+hash = "43588103ab756f4e37ac1a34133171d56199e52bbfa6e772b6dfedef0b2274f8"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/ug_catacombs.json"
-hash = "70c5f36f93135d4b6ef145be7beae306e5ae848a61ac5ca44aa44b685b155433"
+hash = "4a56d69b402d4f52b93634d689355547b81f66798e5e7d5a9ac96c2634423ea8"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/ug_mine.json"
-hash = "c4a752be86dfa73bb005c89987579b62069e480ef491be00cb2ebac797673ad8"
+hash = "0df2e0f26eab0942ef2806dd4e957fc1f7b28de9bce6147094a6ebad9360d2f9"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/ug_vestige.json"
-hash = "29d9c7e19230dfb9cfa19c9b062cf3f4d13aebab5d1c356bce68ff955194824b"
+hash = "ef5a1dfab5cbe02655a671f72c759d3f3191e3ec3a80752583aebfe1157f2863"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/village.json"
-hash = "531d521fc94d74935b7e9cf223a989d24d5547b0c9904fa32f8c4e883537efef"
+hash = "b94f4e7cdcec2f8f051ced7e38a25baec3dc379434a3444f531b35fbc5d18b1e"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore/structure/wrought.json"
-hash = "5c0caff1a3ddf961e5e29a1ebd7f73609c20673e9819888e2535d6b58270fbf5"
+hash = "8b7c9e15fb3b72c4194381540f32162568325d78d4d80c00647287a996987645"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_0_born_in_chaos_v1.json"
-hash = "d1f07b9c4e80e169956522ff8edb69b9ddb9f5c3acec341233966689eb69cc0f"
+hash = "b9b478d46c2f411ab48d827ca51700736160abc30dd48bb518d66c457b9e7008"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_0_born_in_chaos_v1_part_2.json"
-hash = "9932e7861670e60feb6be63939141dbf8497700591b244852a0c20a758c83a37"
+hash = "797b366d98665a48ab100bd9bb7b0b1828b8b84875706725fc61698570b19717"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_0_minecraft.json"
-hash = "ea20a03a8afd961ec17d3a7cb0ca2ab6bd0be7197a9b2c434176c32fd5010c9b"
+hash = "1845ad064b3a9a259819b031f7b3cc819ea128d8d157c6e8efab0c05fa35cb95"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_0_nova_structures.json"
-hash = "00777ed831c7df32a261c7c1c3a3a3696e2c1c8c7b456b01de7bd9df3e2b24ac"
+hash = "7595ba7677bd87b5f5b6f9492cd655ccc8162f912f478f0e2b337d414a14d7ad"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_0_nova_structures_part_2.json"
-hash = "46cbcb0fac10b0ae6f3ef76c30bb70b1d5c2c7a3a3e8144172429086cc02af6c"
+hash = "80daa1bbf0485bfab1958fdd6ace783b1918c3f0d53b0284b0a96c011b9a8de4"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_0_supplementaries.json"
-hash = "72f0016a4ef82d6e5ec46ae0a5c7c25f13fa56daccdb11ae0a240154a3204db4"
+hash = "086d8ce2e0d7c59b2e67fa751d0d84de319b3d53a39ce966a5c4c826dd057749"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_0_terralith.json"
-hash = "4580d23d7a9064bd2da1bc783b132436468df4e287f244862d705e7aa2e3927e"
+hash = "dad2c9d379f20db17fb48c490b9f182966fa688238274dabc8ed6af324b9a446"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_0_terralith_part_2.json"
-hash = "1ef1df07e1571ea33fab48f1bb1a5d73081143894f1feedfb58fac6c233292d7"
+hash = "083ec32c2930dc620fe574282d21ab9cbd1afdb2a4f92855e86ff554e944ad3b"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_1_ae2.json"
-hash = "aacbcd6729618e8aad0ed30c42aeb27ca44b9270436b229b31d548ae85b74bcc"
+hash = "5a69972c875b442ec7dee398137ba0549993dbca9323fbb7051b10d848d84dd9"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_1_betterdungeons.json"
-hash = "4ad60ea8b4871c84635a858c6c6bc1f2d5c9a1c968ce90ed8923163f7b4c62a4"
+hash = "b2a622e6bf9fe08a4188d24d4943c8d73d62954b6d6d000ce797805a688f73f5"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_1_betterwitchhuts.json"
-hash = "ddd65bf095d5b7bc3b51e88a863d293580eefebf3ca32989591a63504cac89cb"
+hash = "63c73044ef977ce23aa6151fcca5fe6fd7e1ae96e4d620a7925b09a639a59a7c"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_1_born_in_chaos_v1.json"
-hash = "8c794afcce2d7066aaaea28118dda677009c517b58b84d1451b4118387e8358c"
+hash = "51636cd61976a17befd4f5d1e0abb1b2fb5b42360f52d9bf41a0daaf785c5831"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_1_born_in_chaos_v1_part_2.json"
-hash = "04476996b0addf4f86c1dc48f78618b790a1308239bff53b2df021a1c191b179"
+hash = "902547d163b5ccff32dbaf00a64f8a786c1fbe57fe2722a770f04dde2c882961"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_1_butchery.json"
-hash = "b92611b0de5bcf8f3db53b7a7763e9d47f1c662e746fe25d7ee65629dd9532a5"
+hash = "45cc5fb0ef39cf44b7f3ad8fd5a6c394a64262abf24a341c1040407fd3ea0480"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_1_dungeons_arise.json"
-hash = "9aac65b261c2f1e02328053e874fa9e4baf9f0ddd24fc519aac1a3dc715cc03e"
+hash = "6fe042e9969b92a252a2d98e0d07e0ecf6fd18f323cc7dc984ab45e3e2ad563b"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_1_friendsandfoes.json"
-hash = "114c0d0db8863a601a9b3ed5e5e6b94653acf6d13312753a17a671cc02611ffc"
+hash = "f1c0e70d921d63caaec1895fe3e1cfc9eaa673665a105075e92032f99681904f"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_1_minecraft.json"
-hash = "efa170feb6b062c164237638f242a07181806482efa48537f3d7f712c2c824a9"
+hash = "05b7dcedb85242fdd77ad55a5ca76511d664e6c3aaa6c0e7f3e47433558abaa1"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_1_nova_structures.json"
-hash = "e2b4c2f7b658ecfccc89c1e7bf91d8f7e6745938d860ab480bee62afe782c27f"
+hash = "eca901481289f378000bf1a8ef5c7091cd8fd849789032c03124763e01fcbde6"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_1_nova_structures_part_2.json"
-hash = "60a2cf069cb04628d211feece1f02fa0048c827718bcf1f58be634fac7a08d43"
+hash = "079b2585598254176d0ba8feda3f7bf2dc3ccd1139cacfa4fd15051a323ed53d"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_1_supplementaries.json"
-hash = "25ee8fd60ea2f112815de713f9d13643d0ec340082828c845c1b1489902eda36"
+hash = "a7a4c7133b99f0ce9a33a1f72e137668329d35abbb44dffefc84ff7c63da2d26"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_2_apotheosis.json"
-hash = "86f2e1d288e464604766e41cf96eefe10e9c8e4e6189039901c8c9b2b9d28b9f"
+hash = "ee6c9f3f3ef0d4a65e9f7b6efe73db4fbfb524ead03616ca1b4776832353aa83"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_2_apotheosis_part_2.json"
-hash = "002518f3e22132d53dc2667b763cf8d6d825394b9a9fc56bf87186013d42ba8b"
+hash = "7c674293b36f4cb58d7936ee90eb28a10135ce7525913efbb29931e77b50c94d"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_2_ars_additions.json"
-hash = "0d7832b7a15d03397b884dcce0e89225d471b0bba103b733e1d95cae4862370b"
+hash = "a32c20769431debf8cff5e08fbb94f56bfdf1cd15683215c0c39b9d9972aa148"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_2_betterstrongholds.json"
-hash = "d4e0e51201d56f58ca6cc7e148f25772e65ef0ae90d006dd80e2905c287cc91f"
+hash = "82cd7be08e2a2f47e8da7e0d23a4aca9aa2d14bd4334e2010b276d4d93d8fb25"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_2_irons_spellbooks.json"
-hash = "c632e60127f129fea995a1947d0d31117b1248f4f5ca894415edb035fd9fb265"
+hash = "9cbbbfa3b5bbb2ab5f00694aadb7ae58e9207bc11f61ebb6eabdb1ecde2e5d65"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_2_irons_spellbooks_part_2.json"
-hash = "248e9211e563d0769a769c106ec888188db483cfba35e7f7c358d966ffe116bb"
+hash = "5bfb33d2ead529f4f4f1e0f3b4a2dbc1691e7a899c315f1c767e16dc11b5ec6c"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_2_nova_structures.json"
-hash = "de5caac74beef61b2648abd73c57963b96560984172929dcc28df4e40751ff8e"
+hash = "11148570d87d1ffeb7667c4fa0fc7248eaa7e9fd1f5fc7554dc2ce0f162f0aed"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_2_nova_structures_part_2.json"
-hash = "f7f1439e426ff5a28f22f91af9ad3b24bf9a485389a8bc4bb1cc6fc93618f943"
+hash = "23ce41548139eec01ad05225b46b6ad0eaf91f5868b649db93559602480c9d4e"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_3_born_in_chaos_v1.json"
-hash = "d9ffdf24c3b75d2f8f243b73caafa2b32ef8cac740d33961ed1eafbfb9de2a5e"
+hash = "d13df46daf76562fd4e5c3cc493d74045bdf0615bd2a9abc3a0a8ff34caaa96b"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_3_dungeons_arise.json"
-hash = "e003c4d88161321b3d1ecdce9cbbe5aa4c8a3680ceb33c4e7e75d0b9fbf056bc"
+hash = "5f7d6e1434841c3ca5e3e6dc6546850414718f4832eddec54b5c9b03d6ef4b69"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_3_dungeons_arise_part_2.json"
-hash = "7f6267bbe40675cb3e90eecef96528dabcfaf867f0d66bad72ec59bf96e3f10b"
+hash = "37a89eac4a22de5578578b0405f276fbbde51efb93263f867084989d11866f63"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_3_nova_structures.json"
-hash = "0ee084c371beb62d03bf1b083a73d7d95d3e3aff479db2e2b93e1a0982a97660"
+hash = "236612d6ef85e81db51bad4b3817285b3ddadf9fcfe8e6bb265ccd2a9408dc6c"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_4_cataclysm.json"
-hash = "6c4d2225d6ea9cfd38998924530a3e84070e8a49b61b9e320580effbc3973804"
+hash = "91e382f95ad0dc3bb6f7d4e3f69251fcc129364d85556155cbb03da63eada316"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_4_cataclysm_part_2.json"
-hash = "9efb4ff0d166bb0fc8f5bd5ad52d0bc07fdcc03451ff28e96fa548a316c241c8"
+hash = "b3980b6dd3013525159ea7c3a35ae6578ad8dbb73b32a747e7f4f2ac923bd2b9"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/explore_tier_4_minecraft.json"
-hash = "99a1fb3f044e486a9292c6e3c729455d2032c2f178dd66a3eebfd46e6dfbc19a"
+hash = "565b48b079cf38dcbba0d87f4cc59ca12743a0fce22a97f5594e16b6f0bfb618"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/furnace.json"
-hash = "cb6878263e947e568af1f5a5fcfb0df8c25d5b82cba1f1ca0058903fab151c15"
+hash = "82a44acfb17b69eb220bde379a238757aebc63165c2fcdd9a9b9d639faf12f09"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/root_0.json"
@@ -1974,7 +2002,15 @@ hash = "12e2d14ec2666220bd50017f97e493cf2c0d2f5f466edae5734e96a132d99ae7"
 
 [[files]]
 file = "kubejs/data/liandong/advancement/journey/waterskin.json"
-hash = "b8670c0a9e354fbbfac2542e3c3bd3030a0c10ea6500b4eb4079a9f0227ecf01"
+hash = "4db1f5000fee018ac77c9a6a135384202f7fe548f81494c21c0b599beb4cde84"
+
+[[files]]
+file = "kubejs/data/liandong/apothic_elites/hunting/hunting_archer.json"
+hash = "834351fb8f2ebf5ffc01322a7950075af7dc725a698676bd708cddce299fa767"
+
+[[files]]
+file = "kubejs/data/liandong/apothic_elites/hunting/hunting_zombie.json"
+hash = "e8c3a2d723c0896a5aba76ba36d683728efe2707d862f77256cf365079f8729e"
 
 [[files]]
 file = "kubejs/data/liandong/curios/entities/player.json"
@@ -1985,8 +2021,16 @@ file = "kubejs/data/liandong/dimension/hub.json"
 hash = "5b11fc73dfc6e4591abcba7ad883e633cdfd0ccf19777caa094e922cb78f6731"
 
 [[files]]
+file = "kubejs/data/liandong/dimension/hunting.json"
+hash = "7b4b378a13ee318982d2075b02e7423e4fced910716985f7396ed360c180b52c"
+
+[[files]]
 file = "kubejs/data/liandong/dimension_type/hub.json"
 hash = "e678d8e4c77fa83126a4624ce8d80e5d150c346d78613b1049b2197f776b5cff"
+
+[[files]]
+file = "kubejs/data/liandong/dimension_type/hunting.json"
+hash = "3bbda98255cec4083d86edd19e16321fdd0a11a453ee184e0059a045cd117c55"
 
 [[files]]
 file = "kubejs/data/liandong/enchantment/quench_armor.json"
@@ -1995,6 +2039,14 @@ hash = "e5435cf8f8eb4dab363a5b6cb4576d4b3428e5d69400239e6ee840f474010480"
 [[files]]
 file = "kubejs/data/liandong/enchantment/quench_weapon.json"
 hash = "96689a7c6ea6caa5b721d6b656b943042ebd9b9e13e8a37fd3e4a671b0ce6daa"
+
+[[files]]
+file = "kubejs/data/liandong/enhancedcelestials/lunar/dimension_settings/hunting.json"
+hash = "7446932b08cd89b3ecc690146478fd40a81bbedfb12db02a0877127b4d85be6c"
+
+[[files]]
+file = "kubejs/data/liandong/enhancedcelestials/lunar/event/hunting_blood_moon.json"
+hash = "30eaa4772faaa8465d6de1c428f9ac90542deecedb117e28e32c18705762a4a2"
 
 [[files]]
 file = "kubejs/data/liandong/gateways/bone_1.json"
@@ -2149,6 +2201,14 @@ file = "kubejs/data/liandong/loot_table/discover/ore.json"
 hash = "05a38592f19dffec9f7d254c3b177db95a2359f5bc7ed0f16ea65465e42ed11d"
 
 [[files]]
+file = "kubejs/data/liandong/loot_table/hunting/supply_1.json"
+hash = "dc062bc880cbe972fee6a9c66ead4736d6386924124f93d4d7cd009758235d5c"
+
+[[files]]
+file = "kubejs/data/liandong/loot_table/hunting/supply_2.json"
+hash = "64482a027f0b42765503b88120625ad165dcd53b55d17a37957910691635708c"
+
+[[files]]
 file = "kubejs/data/liandong/loot_table/marks/bone.json"
 hash = "6e5b429763778a5ed6870e7d71d33c64a598f3b009df910b98c0a82428d0f969"
 
@@ -2214,7 +2274,7 @@ hash = "4f559ef7aa463b228baab97f37c23a733863d2622b8084df890c1ba576386889"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/arcane/category.json"
-hash = "e98ef24a77746e87650ade38ee9f13747bae7c0976fb4cab785640f5f7262d87"
+hash = "8fc69ed95c6352b43b145fe0bc35f6df54ad20b60db24f8c92daf7a5b1f909ea"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/arcane/connections.json"
@@ -2226,7 +2286,7 @@ hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/arcane/experience.json"
-hash = "36ac2b0b3ea3348f7d582526eb521a55a6376c122b2b9c8cfccf374129823e94"
+hash = "a67df1009fc2a88ffb35306814ef3481c9d26c2a57d65cf78b5ae85d7e3adecf"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/arcane/skills.json"
@@ -2234,7 +2294,7 @@ hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/combat/category.json"
-hash = "1e43b6bd991a3843cfc42720d5ae0519a725c380e34a1676dab50fdc6f9265be"
+hash = "755b092151d57fb2be28df489d845d0c4be74ab9e9a35d4d7cd9ae2182fa7027"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/combat/connections.json"
@@ -2246,7 +2306,7 @@ hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/combat/experience.json"
-hash = "79cc1d05d7fe5be1b676f08c8b35d6854ec0beb8f55e4c2761c83d5dd89ffb0e"
+hash = "3d029bd38c63fdeb436a72aa3658c78367c1107c4427e4c4e36a5bd407a25806"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/combat/skills.json"
@@ -2254,7 +2314,7 @@ hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/engineering/category.json"
-hash = "0e5e9228a57277aa604c229006eb1a320eb0d198fe3d2aae835e5f1c6ec77ee3"
+hash = "026c060e9d6d17df6c6e2ab5b9f2b8e3932f4753d27981dd3f27a659cef64562"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/engineering/connections.json"
@@ -2266,7 +2326,7 @@ hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/engineering/experience.json"
-hash = "15d4bff043ec4b02a4c828cd37fd9cc6e8282dc3bf53f3596992ff9b13753819"
+hash = "6015123313badf4e3ad0d71c8ddef93e91fed2221624df7fc635e9782e7f2889"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/engineering/skills.json"
@@ -2274,7 +2334,7 @@ hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/farming/category.json"
-hash = "e90d0e3ff45a8a84eb18031169a2b0d0008ef5f03c2e375b8642a7ea1293ff98"
+hash = "ad53bcedf19ae7a1886729786c89a6d59f0f3e5057efb1a9f3effdbf4ce22ece"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/farming/connections.json"
@@ -2286,7 +2346,7 @@ hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/farming/experience.json"
-hash = "a67df1009fc2a88ffb35306814ef3481c9d26c2a57d65cf78b5ae85d7e3adecf"
+hash = "2da0d68e4d1ee7ee90d720fa7b85212dbe4d761f4508a8ec0cdae459f15ad05f"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/farming/skills.json"
@@ -2294,7 +2354,7 @@ hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/fishing/category.json"
-hash = "05cd098fd07e19ed4dfe8331952f5d669b705543ca18519dfc1ffa48dbaa9a41"
+hash = "87d8ef0f39303188fc3c32554ef08336b0542ff55a8b997bc5b3070d4ac91734"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/fishing/connections.json"
@@ -2306,7 +2366,7 @@ hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/fishing/experience.json"
-hash = "50373c50f99e557cacb9b173fdd42e4e06b5d13347f9558be6680cf6d6953727"
+hash = "345851e0812909a1de387942036ffc77ffa16f47c1a19604d8160bf26a79b846"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/fishing/skills.json"
@@ -2314,7 +2374,7 @@ hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/husbandry/category.json"
-hash = "09fd8e0b36bea36b789448fa1a8b169f657388dc84ce26c23fb4cccb5e8e353b"
+hash = "dcf39af6221968d947785d342308f6baeaca07274beb3eb162339a60586c99f8"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/husbandry/connections.json"
@@ -2326,7 +2386,7 @@ hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/husbandry/experience.json"
-hash = "48250dc171bda697217ade88f6aae76d9984618c7ba687c1c11121ef328eeb7b"
+hash = "9e87d58477764cd24ce1b89850606603f5d9f5ebd0bcacdfb0c3c0bd1c62a8a2"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/husbandry/skills.json"
@@ -2334,7 +2394,7 @@ hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/mining/category.json"
-hash = "a7ca547395a71256963e6d21ae535eebc6e059ff51eeac67c29b5355a1477ea8"
+hash = "08eeb7ecfc35960dbcd150dd1c6ed82cda1232265610b54cc1dde938cd992347"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/mining/connections.json"
@@ -2346,15 +2406,55 @@ hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/mining/experience.json"
-hash = "a67df1009fc2a88ffb35306814ef3481c9d26c2a57d65cf78b5ae85d7e3adecf"
+hash = "2da0d68e4d1ee7ee90d720fa7b85212dbe4d761f4508a8ec0cdae459f15ad05f"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/mining/skills.json"
 hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
 
 [[files]]
+file = "kubejs/data/liandong/puffish_skills/categories/sorcery/category.json"
+hash = "d9c1dce0ebbd30590cd85145e6908c749bfd62e070b4c767c8fe2ad36edfc820"
+
+[[files]]
+file = "kubejs/data/liandong/puffish_skills/categories/sorcery/connections.json"
+hash = "a3bf045dee4906def68bb996c49cd913f171fa1ef666ee90705ea9f0f1bc5346"
+
+[[files]]
+file = "kubejs/data/liandong/puffish_skills/categories/sorcery/definitions.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "kubejs/data/liandong/puffish_skills/categories/sorcery/experience.json"
+hash = "3c18c485fbc3e9f2183851051328f80ccc859bf9d5fb77e42641150c3c323b5b"
+
+[[files]]
+file = "kubejs/data/liandong/puffish_skills/categories/sorcery/skills.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "kubejs/data/liandong/puffish_skills/categories/spellcraft/category.json"
+hash = "31d72e23841ee5ef96d2d0ebdf003837d28dba08470cf894fc60e7cd2df2feb2"
+
+[[files]]
+file = "kubejs/data/liandong/puffish_skills/categories/spellcraft/connections.json"
+hash = "a3bf045dee4906def68bb996c49cd913f171fa1ef666ee90705ea9f0f1bc5346"
+
+[[files]]
+file = "kubejs/data/liandong/puffish_skills/categories/spellcraft/definitions.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "kubejs/data/liandong/puffish_skills/categories/spellcraft/experience.json"
+hash = "9fb9553591bef14098df9087dae2e55ac7ec9f69fc54f9f1b123657c44e73af9"
+
+[[files]]
+file = "kubejs/data/liandong/puffish_skills/categories/spellcraft/skills.json"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
 file = "kubejs/data/liandong/puffish_skills/config.json"
-hash = "1855941f07c333a2ea2475b59785c65a5499f624ce21c9f4b32b35a6c5dd3b29"
+hash = "159573d74ae656068c29dbab12d598e32e86b4dd8fa2206ee49eec00d5cce499"
 
 [[files]]
 file = "kubejs/data/liandong/recipe/gateways/bone_1.json"
@@ -2553,6 +2653,10 @@ file = "kubejs/data/liandong/tags/item/wax.json"
 hash = "8186879bbae945c1c2cd4c93552ad2881dbac5062706c3e4defbd24bcc3d31c6"
 
 [[files]]
+file = "kubejs/data/liandong/tags/worldgen/structure/hunting_ruin.json"
+hash = "7921682a72fdcead62b40623c915eba50e049539b0913005dd913d2701bb26fd"
+
+[[files]]
 file = "kubejs/data/liandong/tags/worldgen/structure/map_tier_2.json"
 hash = "35fcc361685811681f2815776a0afdd883401aee9b4b13c7c85eecf959801c6d"
 
@@ -2589,12 +2693,24 @@ file = "kubejs/data/liandong/worldgen/biome/hub.json"
 hash = "fdc56dc5a05fe4c44487c3363a05050b142c95fd98a839dca7f56da059b9a046"
 
 [[files]]
+file = "kubejs/data/liandong/worldgen/biome/hunting.json"
+hash = "a32537be61d0e79362e1f8def4018401099e3addd949c30d6b905fb4ca86551b"
+
+[[files]]
 file = "kubejs/data/liandong/worldgen/configured_feature/patch_wild_rice_waterside.json"
 hash = "3c38b6617ccd6d9ee6e010e5634afaf7f72d193d513c72f764af3ee29142c2a7"
 
 [[files]]
 file = "kubejs/data/liandong/worldgen/placed_feature/patch_wild_rice_waterside.json"
 hash = "3744c93440208a0c62e3c38765b3108e621cc62beda9403507e27d83357e07b7"
+
+[[files]]
+file = "kubejs/data/liandong/worldgen/structure/hunting_ruin.json"
+hash = "c8ebd45a827d468f6053147084850146d72387caaa625685caf727aee30946ec"
+
+[[files]]
+file = "kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json"
+hash = "29b180aef764db3c8b4dc4e22f3635d23c48fad0b07c122b7de70e7c591655f5"
 
 [[files]]
 file = "kubejs/data/minecraft/advancement/give_quest_trader_trade.json"
@@ -2607,6 +2723,10 @@ hash = "7117e380a7e4a854c1d4752f5c89dfbb690e1a1b0505fb237f91fc9b29e2b9e9"
 [[files]]
 file = "kubejs/data/minecraft/enhancedcelestials/lunar/dimension_settings/overworld.json"
 hash = "1ddd8157cb1f20692d34916cf04c24fafb323cf0006ef33dc1ba391801a7103b"
+
+[[files]]
+file = "kubejs/data/minecraft/tags/worldgen/biome/has_structure/ruined_portal_standard.json"
+hash = "b947b783d2e3c989efa52e273bd82c25e4dc01f199e36eacb7ebbcc37b7ee969"
 
 [[files]]
 file = "kubejs/data/neoforge/loot_modifiers/global_loot_modifiers.json"
@@ -2694,7 +2814,7 @@ hash = "7d06f793ca9b333a32fab4395572cd885487ef10ce8f5a7832f10ac0ad220c09"
 
 [[files]]
 file = "kubejs/server_scripts/20_economy.js"
-hash = "25ff59f39f479ed82548c4126a72f39605a6b76170715c01561ac9535ffe5256"
+hash = "0db22232aceb74690ed5f8ed398aece0da6273cb91c993c85259fc5e85b522eb"
 
 [[files]]
 file = "kubejs/server_scripts/21_economy_recipes.js"
@@ -2702,31 +2822,31 @@ hash = "aa5a2b727e60c64964f2c79543a825ed34d61d9528566df74929ed7f7ee146fb"
 
 [[files]]
 file = "kubejs/server_scripts/22_guild_ui.js"
-hash = "8aa7cd39c063937acafabea0834d5deb54552da50efec520fa901605d867f98d"
+hash = "de742697b124d715cdfc1b2907a37cf5019cb79e1f9087aeaee62bb238245aa3"
 
 [[files]]
 file = "kubejs/server_scripts/24_skills.js"
-hash = "222b84970e3acea78661cea84ef41d593367753c7cca7e440476f9b91fcff426"
+hash = "f69d148bbf4d4639c264c3983a69f04ec4661368172f61eb202fe197ac835456"
 
 [[files]]
 file = "kubejs/server_scripts/25_skill_feedback.js"
-hash = "2ef36a95def391ff249d15bcf629c8a9ce5e4c1f59a49ad7b84a2620367ff748"
+hash = "42d1e8f304e7dac121ef7c3c7612772f1b8f15c0e2088c4cbc734764d64cfd7d"
 
 [[files]]
 file = "kubejs/server_scripts/26_collections.js"
-hash = "23ed6523f17b9dcd52b7de7c1267e3a65a0715e60276e8715bccf6004df1f194"
+hash = "1a22ee5d5282f64d798fe45e75e74cf52319fd209bc6834a8b8c5b91d5d82ce8"
 
 [[files]]
 file = "kubejs/server_scripts/27_level.js"
-hash = "bef9650ee8ce24c9dc49cde84d74850d753358feb0770b876a56a88ef4d0b6e7"
+hash = "52b1b383afa55251f98d3d1a9839bd42a3593f26c252eec015c59fe372079878"
 
 [[files]]
 file = "kubejs/server_scripts/28_arcane.js"
-hash = "cd5518799f37a636d2ec48429366df660ad913bbc15f14ffaa338a48d420c9b5"
+hash = "1e497db40fcb7a3622d615203a99dcc926ff2d396ff82cb092bdc2e8480f55ca"
 
 [[files]]
 file = "kubejs/server_scripts/29_museum.js"
-hash = "ad05e783ea363016ae623e9980296e5c22cd298ccfe24f01a8941cff40445f26"
+hash = "8517380dcf340e37869f79f5e63bbf010ddbeef4b3c8f8220bfcb9bade88f11c"
 
 [[files]]
 file = "kubejs/server_scripts/30_epoch.js"
@@ -2799,6 +2919,38 @@ hash = "52f3794a0c646c296a6084bbf6808ec8101547eb3092f914f5bdce394c034cdb"
 [[files]]
 file = "kubejs/server_scripts/map_trades.js"
 hash = "2d660eacabf38eb85002b3ad3de00ffee1d27728d0927a11a2c25caaf0598c09"
+
+[[files]]
+file = "kubejs/server_scripts/xh_access.js"
+hash = "f22b418c515c369dd05e11822ac758b42f0adf29b31019efcd16586c9d516609"
+
+[[files]]
+file = "kubejs/server_scripts/xh_equipment.js"
+hash = "73b9b456cfbe874e4bb6ee81b5008f9ae353eb9a8d180ce8c479d6210e4259d6"
+
+[[files]]
+file = "kubejs/server_scripts/xh_hunting.js"
+hash = "657a814f12fee1a159653b6805bf8716bcd9ee8a605ddec098a9e3aa8019a784"
+
+[[files]]
+file = "kubejs/server_scripts/xh_promotion.js"
+hash = "c3b1af315ec044d860f9538cf61e406eaa0b7b5b26683fcf8f5b2f2f98214404"
+
+[[files]]
+file = "kubejs/server_scripts/xh_research.js"
+hash = "a42408d35f9d4338b6e580e5130a20f20dc728f8438714542992ba59767072c4"
+
+[[files]]
+file = "kubejs/server_scripts/xh_services.js"
+hash = "b348b9626ec9edb6334032e2605498c0c3df44c8fa82c72e7bcbd236f994f993"
+
+[[files]]
+file = "kubejs/server_scripts/xh_trial.js"
+hash = "b57ee472878833d105a6e4cf0ff423696e2ca333616f4e96e0be1b1d9f2f412d"
+
+[[files]]
+file = "kubejs/server_scripts/xh_world_rules.js"
+hash = "83483e563742cb104a2420d9517eeed4f152dfb7b5c1eeedd56a264add40a390"
 
 [[files]]
 file = "kubejs/startup_scripts/00_components.js"
@@ -3507,6 +3659,10 @@ metafile = true
 file = "mods/when-dungeons-arise.pw.toml"
 hash = "7e6948368276f2c49d5bccf52cbf80930d0daca75b4dfbc5530479f1d3f95cf8"
 metafile = true
+
+[[files]]
+file = "mods/xinhuo-region-0.1.0.jar"
+hash = "ce71ac5e2996e244c24a075176467bd5ccbcfc6ce61437dfca4b82d253c842e4"
 
 [[files]]
 file = "mods/yungs-api.pw.toml"

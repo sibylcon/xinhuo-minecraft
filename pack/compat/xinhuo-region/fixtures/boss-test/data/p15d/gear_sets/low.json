@@ -1,0 +1,14 @@
+{
+  "type": "placebo:gear_set",
+  "mainhands": [
+    {
+      "stack": {
+        "id": "minecraft:stone_sword",
+        "count": 1
+      },
+      "weight": 1
+    }
+  ],
+  "weight": 100,
+  "tags": []
+}

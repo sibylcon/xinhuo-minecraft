@@ -1,0 +1,77 @@
+// 首次晋升复用公会库存、钱币和玩家存档事务。
+var XHPromotion = (() => {
+  var ServerPlayer = Java.loadClass('net.minecraft.server.level.ServerPlayer');
+  var FakePlayer = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayer');
+  var Compound = Java.loadClass('net.minecraft.nbt.CompoundTag');
+  var GameType = Java.loadClass('net.minecraft.world.level.GameType');
+  var Stack = Java.loadClass('net.minecraft.world.item.ItemStack');
+  var quotes = {};
+  function eligible(p) {
+    return p instanceof ServerPlayer && !(p instanceof FakePlayer) && p.gameMode.getGameModeForPlayer() === GameType.SURVIVAL;
+  }
+  function progress(p) {
+    var current = LDLevel.stage(p), rule = LDLevel.cfg.civilization.promotions['1'];
+    var inventory = LDShop.snapshot(p);
+    var research = rule.research_any.filter(id => XHResearch.completed(p, id))[0] || null;
+    var trial = typeof XHTrial !== 'undefined' && XHTrial.completed(p);
+    var items = rule.items.map(row => {
+      var count = 0, sample = Item.of(row.id);
+      inventory.forEach(stack => {
+        if (!stack.isEmpty() && Stack.isSameItemSameComponents(stack, sample)) count += Number(stack.getCount());
+      });
+      return {id: row.id, required: Number(row.count), count: count, missing: Math.max(0, row.count - count)};
+    });
+    var balance = LDShop.balance(inventory), level = LDLevel.level(p);
+    var missing = [];
+    if (!eligible(p)) missing.push('请用本人生存角色办理晋升');
+    if (p.persistentData.getCompound('ld_civilization').getInt('version') !== LDLevel.cfg.civilization.version)
+      missing.push('阶位存档版本尚未就绪，请重新连接后再办理');
+    if (current !== 0) missing.push('本次首段晋升已完成');
+    if (!rule.enabled) missing.push('本段晋升暂未开放');
+    if (level < rule.level) missing.push('等级尚未达到 Lv' + rule.level);
+    if (!research) missing.push('尚未完成本人研究');
+    if (!trial) missing.push('尚未完成猎场Ⅰ本人试炼');
+    if (items.some(row => row.missing > 0)) missing.push('晋升材料不足，请按下方缺口留料');
+    if (balance < rule.coins) missing.push('主背包硬币还差 ' + (rule.coins - balance) + ' 铜');
+    return {current: current, target: 1, rule: rule, level: level, research: research, trial: trial,
+      items: items, balance: balance, missing: missing, ready: missing.length === 0};
+  }
+  function signature() {
+    return JSON.stringify({version: LDLevel.cfg.civilization.version, rule: LDLevel.cfg.civilization.promotions['1']});
+  }
+  function quote(p) {
+    var value = {id: String(Java.loadClass('java.util.UUID').randomUUID()), signature: signature()};
+    quotes[String(p.uuid)] = value;
+    return {id: value.id};
+  }
+  function validate(p, token) {
+    var offered = quotes[String(p.uuid)];
+    if (!offered || offered.id !== token || offered.signature !== signature())
+      throw Error('晋升条件已变化，请重新查看并确认');
+    var state = progress(p);
+    if (!state.ready) throw Error(state.missing.join('，'));
+    return {target: state.target, rule: state.rule.id, research: state.research, trial: state.rule.trial,
+      level: state.level, coins: state.rule.coins,
+      items: state.rule.items.map(row => ({id: row.id, count: row.count}))};
+  }
+  function paid(p, request, tx) {
+    var proof = new Compound(), payment = new Compound(), items = new Compound();
+    proof.putInt('version', LDLevel.cfg.civilization.version);
+    proof.putString('player', String(p.uuid)); proof.putString('rule', request.rule);
+    proof.putInt('level', request.level); proof.putString('research', request.research); proof.putString('trial', request.trial);
+    payment.putBoolean('committed', true); payment.putString('receipt', tx); payment.putLong('coins', request.coins);
+    request.items.forEach(row => items.putInt(row.id, row.count));
+    payment.put('items', items); proof.put('payment', payment);
+    var evidence = p.persistentData.getCompound('ld_civilization_evidence');
+    evidence.put(String(request.target), proof); p.persistentData.put('ld_civilization_evidence', evidence);
+    var civ = p.persistentData.getCompound('ld_civilization');
+    civ.putInt('version', LDLevel.cfg.civilization.version); civ.putInt('stage', request.target);
+    civ.putInt('verified_max', Math.max(civ.getInt('verified_max'), request.target));
+    p.persistentData.put('ld_civilization', civ);
+    if (!LDLevel.validStageEvidence(p, request.target) || LDLevel.stage(p) !== request.target)
+      throw Error('晋升凭证核验失败，交付已回退');
+  }
+  return {progress: progress, quote: quote, validate: validate, paid: paid,
+    forget: p => { delete quotes[String(p.uuid)]; }};
+})();
+PlayerEvents.loggedOut(e => XHPromotion.forget(e.player));

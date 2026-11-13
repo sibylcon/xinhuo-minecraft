@@ -1,0 +1,74 @@
+{
+  "时间": "2026-11-14",
+  "复核": "gpt-6.1-terra/xhigh，独立于实现者gpt-6.1-sol/xhigh；费用未知",
+  "结论": "旧版与修复版各自独立原生复核已完成。旧版真实箱子动作期间出现RecipeBookCategories ERROR；修复版23项通过，箱子/工作台/潜行及实际菜单关闭流程中未见该签名，仅随后显式读取p.inventoryMenu控制步骤触发。该结论限本次服务端隔离场景，真实客户端及其他模组未测。",
+  "运行": "LD_TEST_HOST=ld-win tools/scripts/remote.sh scenario xh11_feedback_review；退出0，18/18（包含各阶段动作准备6项及最终12项），TPS 20.0。",
+  "报告与日志": "tools/reports/scenario/xh11_feedback_review-1114-0209.json；tools/reports/scenario/xh11_feedback_review-1114-0209.log",
+  "来源哈希": {
+    "pack/kubejs/server_scripts/xh_access.js": "2d26b2988b865b679e921e74ff9b7aaec362f68fa06baf9b375ba1dc22d46dd2",
+    "pack/kubejs/config/liandong_access.json": "800a26eb6f77dda3fc864e52e81bcbc546064c62600f7e7783943df009b3677f",
+    "pack/kubejs/server_scripts/27_level.js": "85471972eece7ee2ef291930c5334cd333aca257166ac3228a14b7c7c112a100",
+    "tools/scenarios/xh11_feedback_review.js": "14bc43142202beb3bddb7d4eb3654a4f7aec00e028dd5da6dbf330af8a188c01",
+    "tools/scenarios/_lib.js": "9304f383e689e048dc5bddd78097e1131ebc96bd15a5d4bf9dd9c01db9bc711f",
+    "test-server/mods/xinhuo-region-0.1.0.jar": "6d0a167788b96435c37877e314bce55f0464f5d181f0338ba9fafbb938b8a09e"
+  },
+  "出站包实测": {
+    "校准": "同一模拟连接收到ClientboundSystemChatPacket，文字 XH11_FB_CALIBRATION，overlay=true，证明该轮确有聊天包可观测。",
+    "箱子": "安身生存玩家主手持两件受限压机，服务器useItemOn返回CONSUME；随后收到ClientboundOpenScreenPacket，菜单类型等于GENERIC_9x3、标题Chest；隔tick无拒绝提示，手持数量仍2。",
+    "工作台": "同样返回CONSUME，收到类型CRAFTING、标题Crafting的开屏包；隔tick无拒绝提示，手持数量仍2。",
+    "潜行": "对石块潜行放置返回PASS，目标仍为空气、手持数量2；隔tick收到overlay SystemChat文字“手持物品需要文明开拓才能使用。”，没有开屏包。",
+    "解析": "仅接受原生Packet对象，Bundle使用subPackets()递归；本次以上阶段rawBytes均0。"
+  },
+  "日志定位": {
+    "区间": "原始log行1192 [XH11_FB_MARK] 06_before_chest_use；行1193 RecipeBookCategories DEDICATED_SERVER ERROR；行1194 [XH11_FB_MARK] 07_after_chest_use。",
+    "对照": "所有动作都先于行1222–1223的显式控制步骤14/15读取p.inventoryMenu；场景源在控制之前没有访问p.containerMenu/p.inventoryMenu，但生产 xh_access.rightBlock 内仍有读取。",
+    "边界": "ERROR位于同一服务器线程一次真实useItemOn调用区间，证明与此场景中的实际箱子动作同时发生且先于本场景的显式菜单对象读取；没有调用栈，区间同时含参数求值、Rhino包装、事件与模组处理，不能单凭该日志确定具体哪一行触发或该路径在其它配置也必然发生。先前纯静态假说见tools/reports/xh7/界面日志定界.json。"
+  },
+  "日志差集": {
+    "基线": "tools/reports/scenario/lib_keepalive-1114-0207.json（同机前序运行；测试目标不同，只用于签名对比）",
+    "基线签名数": 34,
+    "本轮签名数": 31,
+    "新增签名": {
+      "[Server thread/ERROR] [ne.ne.fm.co.as.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/RecipeBookCategories for invalid dist DEDICATE": 1
+    },
+    "说明": "报告保留差集及已有ERROR；不将该签名标无害known，也不抑制。"
+  },
+  "未测": [
+    "真实图形客户端显示、输入、发包与副手回退",
+    "其它模组非MenuProvider交互、特殊潜行规则、不同客户端及用户体验",
+    "RecipeBookCategories触发的完整异常堆栈及单变量冷启动对照",
+    "整卡余入口、共享持续生产及完整M1"
+  ],
+  "接续": "Sol核源哈希后终审提示分项；保留已记录的RecipeBookCategories增量缺口，在决定修复前按原报告的冷启动单变量对照进一步归因。",
+  "上一轮实际场景源码": "// PHASES: setup,wait:2,ready,wait:2,chest,wait:2,chestcheck,wait:2,craftcheck,wait:2,placecheck,finish\n// 冷启动分阶段检查：在最后控制步骤之前，场景本身不读取 containerMenu / inventoryMenu。\nvar XH11FB = {checks:{}, notes:{}, forced:false};\nServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario').then(\n  e.commands.argument('phase', Java.loadClass('com.mojang.brigadier.arguments.StringArgumentType').word())\n    .requires(s => s.hasPermission(2)).executes(ctx => {\n      var phase=String(ctx.getArgument('phase',Java.loadClass('java.lang.String')));\n      var server=ctx.source.server, world=server.overworld(), checks={}, notes={}, error='', p=XH11FB.player;\n      var Pos=Java.loadClass('net.minecraft.core.BlockPos'), Hand=Java.loadClass('net.minecraft.world.InteractionHand');\n      var Hit=Java.loadClass('net.minecraft.world.phys.BlockHitResult'), Vec=Java.loadClass('net.minecraft.world.phys.Vec3');\n      var Dir=Java.loadClass('net.minecraft.core.Direction'), MenuType=Java.loadClass('net.minecraft.world.inventory.MenuType');\n      var Open=Java.loadClass('net.minecraft.network.protocol.game.ClientboundOpenScreenPacket');\n      var Chat=Java.loadClass('net.minecraft.network.protocol.game.ClientboundSystemChatPacket');\n      var Bundle=Java.loadClass('net.minecraft.network.protocol.game.ClientboundBundlePacket');\n      var sp=world.getSharedSpawnPos(), x=sp.x+24, y=220, z=sp.z+24, pos=new Pos(x,y,z);\n      function mark(label) { console.info('[XH11_FB_MARK] '+label); }\n      function take() {\n        var data={opens:[],chats:[],rawBytes:0,other:0}, ch=p.connection.getConnection().channel();\n        var visit=function(packet) {\n          if (packet instanceof Open) {\n            data.opens.push({type:String(packet.getType()), id:Number(packet.getContainerId()), title:String(packet.getTitle().getString())});\n          } else if (packet instanceof Chat) {\n            data.chats.push({text:String(packet.content().getString()), overlay:!!packet.overlay()});\n          } else if (packet instanceof Bundle) {\n            var it=packet.subPackets().iterator(); while(it.hasNext()) visit(it.next());\n          } else {\n            var buf=false; try { buf=Number(packet.readableBytes())>=0; } catch (ignored) {}\n            if (buf) { data.rawBytes++; try { packet.release(); } catch (ignored) {} }\n            else data.other++;\n          }\n        };\n        for (var i=0;i<5000;i++) { var packet=ch.readOutbound(); if (packet===null || packet===undefined) break; visit(packet); }\n        return data;\n      }\n      function use(target) {\n        return String(p.gameMode.useItemOn(p,world,p.getMainHandItem(),Hand.MAIN_HAND,\n          new Hit(new Vec(target.x+0.5,target.y+1,target.z+0.5),Dir.UP,target,false)));\n      }\n      function hasHint(packetList) { return packetList.chats.some(row => row.text.indexOf('手持物品需要文明')>=0); }\n      try {\n        if (phase==='setup') {\n          mark('01_before_create');\n          world.setChunkForced(x>>4,z>>4,true); XH11FB.forced=true;\n          world.getBlock(x+2,y-1,z).set('minecraft:stone');\n          XH11FB.player=LDTest.online(server,{stayInWorld:true,tickConnection:true});\n          mark('02_after_create'); checks['模拟连接与测试区准备'] = true;\n        } else if (phase==='ready') {\n          mark('03_before_relogin');\n          p=LDTest.relogin(server,p); XH11FB.player=p;\n          p.setGameMode(Java.loadClass('net.minecraft.world.level.GameType').SURVIVAL);\n          p.setPos(x+2.5,y,z+0.5); p.setShiftKeyDown(false);\n          p.setItemInHand(Hand.MAIN_HAND,Item.of('create:mechanical_press',2));\n          XH11FB.checks['测试玩家实际生存且安身'] = String(p.gameMode.getGameModeForPlayer())==='SURVIVAL' && LDLevel.stage(p)===0;\n          take(); mark('04_after_relogin_before_calibration');\n          p.displayClientMessage(Text.of('XH11_FB_CALIBRATION'),true);\n          mark('05_after_calibration'); checks['玩家与出站校准已安排'] = true;\n        } else if (phase==='chest') {\n          XH11FB.calibration=take();\n          XH11FB.checks['可抓取真实聊天包'] = XH11FB.calibration.chats.some(row=>row.text==='XH11_FB_CALIBRATION');\n          world.getBlock(x,y,z).set('minecraft:chest');\n          mark('06_before_chest_use');\n          XH11FB.chestResult=use(pos);\n          mark('07_after_chest_use'); checks['箱子原生动作已执行'] = true;\n        } else if (phase==='chestcheck') {\n          XH11FB.chest=take();\n          XH11FB.checks['箱子发送原生开屏包'] = XH11FB.chest.opens.some(row=>row.type===String(MenuType.GENERIC_9x3));\n          XH11FB.checks['箱子等待后无受限物拒绝提示'] = !hasHint(XH11FB.chest);\n          XH11FB.checks['箱子右键未消耗受限物'] = Number(p.getMainHandItem().getCount())===2;\n          mark('08_after_chest_packets'); p.doCloseContainer();\n          world.getBlock(x,y,z).set('minecraft:crafting_table'); take();\n          mark('09_before_crafting_use');\n          XH11FB.craftingResult=use(pos);\n          mark('10_after_crafting_use'); checks['工作台原生动作已执行'] = true;\n        } else if (phase==='craftcheck') {\n          XH11FB.crafting=take();\n          XH11FB.checks['工作台发送原生开屏包'] = XH11FB.crafting.opens.some(row=>row.type===String(MenuType.CRAFTING));\n          XH11FB.checks['工作台等待后无受限物拒绝提示'] = !hasHint(XH11FB.crafting);\n          XH11FB.checks['工作台右键未消耗受限物'] = Number(p.getMainHandItem().getCount())===2;\n          mark('11_after_crafting_packets'); p.doCloseContainer();\n          world.getBlock(x,y,z).set('minecraft:air'); world.getBlock(x,y-1,z).set('minecraft:stone');\n          p.setShiftKeyDown(true); take();\n          mark('12_before_sneak_place');\n          XH11FB.placeResult=use(pos.below());\n          mark('13_after_sneak_place'); checks['潜行放置原生动作已执行'] = true;\n        } else if (phase==='placecheck') {\n          XH11FB.place=take();\n          XH11FB.checks['潜行放置拒绝且物品不消耗'] = String(world.getBlock(x,y,z).id)==='minecraft:air' && Number(p.getMainHandItem().getCount())===2;\n          XH11FB.checks['潜行拒绝产生具体阶位提示包'] = XH11FB.place.chats.some(row=>row.text.indexOf('手持物品需要文明')>=0 && row.text.indexOf(String(LDLevel.cfg.stage_names[1]))>=0 && row.overlay);\n          XH11FB.checks['潜行放置没有开菜单包'] = XH11FB.place.opens.length===0;\n          p.setShiftKeyDown(false); mark('14_before_explicit_inventorymenu');\n          var control=p.inventoryMenu;\n          mark('15_after_explicit_inventorymenu');\n          XH11FB.checks['显式读取背包菜单控制已执行'] = control!==null && control!==undefined;\n          checks['控制步骤已执行'] = true;\n        } else if (phase==='finish') {\n          Object.keys(XH11FB.checks).forEach(k=>checks[k]=XH11FB.checks[k]);\n          notes['校准出站']=XH11FB.calibration; notes['箱子出站']=XH11FB.chest; notes['工作台出站']=XH11FB.crafting;\n          notes['潜行出站']=XH11FB.place;\n          notes['服务端交互返回']={chest:XH11FB.chestResult, crafting:XH11FB.craftingResult, place:XH11FB.placeResult};\n          notes['标记']= '原始日志中检索 [XH11_FB_MARK]，对照 RecipeBookCategories ERROR 首次出现与前后步骤。';\n          notes['边界']='公开模拟连接重登的服务端生存对象和原生useItemOn，按出站packet核菜单和提示；不等于实际图形客户端或真实网络。场景最后控制前没有读取p.containerMenu/p.inventoryMenu，生产源内部的读取仍保留。';\n        }\n      } catch(err) { error=String(err); notes['堆栈']=String(err.stack); }\n      finally {\n        if (phase==='finish' || error || Object.keys(checks).some(k=>checks[k]!==true)) {\n          var cleanup=[];\n          try { if (p) { p.setShiftKeyDown(false); p.doCloseContainer(); } } catch(err) { cleanup.push('玩家关闭:'+err); }\n          try { var c=LDTest.cleanup(server); if (c.length) cleanup.push('夹具:'+String(c)); } catch(err) { cleanup.push('夹具:'+err); }\n          try { world.getBlock(x,y,z).set('minecraft:air'); world.getBlock(x,y-1,z).set('minecraft:air'); world.getBlock(x+2,y-1,z).set('minecraft:air'); } catch(err) { cleanup.push('场地:'+err); }\n          try { if (XH11FB.forced) world.setChunkForced(x>>4,z>>4,false); } catch(err) { cleanup.push('强加载:'+err); }\n          if(cleanup.length) { checks['清理无异常']=false; notes['清理异常']=cleanup; }\n        }\n      }\n      JsonIO.write('kubejs/exported/scenario.json',{checks:checks,notes:notes,error:error});return 1;\n    })\n)));\n",
+  "旧报告原始SHA256": "d738f9e84de5f56531c67146a329e71c092ceea51e7227dde01e5e5ef1b6cf66",
+  "修复后独立复核": {
+    "报告": "tools/reports/scenario/xh11_feedback_review-1114-0224.json",
+    "日志": "tools/reports/scenario/xh11_feedback_review-1114-0224.log",
+    "运行": "LD_TEST_HOST=ld-win tools/scripts/remote.sh scenario xh11_feedback_review",
+    "结果": "退出0，23/23（8个阶段动作与15项最终检查）；TPS 20.0。",
+    "源码_sha256": {
+      "pack/kubejs/server_scripts/xh_access.js": "af838ae8e90387dbaaf059de5c3c74678d3c7232e72c9f8cf3173efaecac1da4",
+      "pack/kubejs/server_scripts/22_guild_ui.js": "e0f9a4818e67ba998e8c5b148f34cb8ad5371001aeba9935da56b8b648589240",
+      "tools/scenarios/xh11_feedback_review.js": "d25a0a06ba19ee570d2a31671f46465e68d15df62adea67c5f3b78f594792b8c",
+      "tools/scenarios/_lib.js": "9304f383e689e048dc5bddd78097e1131ebc96bd15a5d4bf9dd9c01db9bc711f",
+      "test-server/mods/xinhuo-region-0.1.0.jar": "f12c1f83ea771cfa606058d3dd6e800d4ed7d2ab88148f02f4f7cc0f91a181ec"
+    },
+    "实际packet": "箱子与工作台均收到正确开屏包、没有拒绝提示且压机保留；潜行放置未成功且收到overlay所需阶位提示。主菜单发送开屏包ID 3，真实点击(4,5)后收到ClientboundContainerClosePacket ID 3，并由ServerMenus.containerId读取到0。",
+    "日志控制": "log行1215–1216箱子动作前后、1234–1235工作台前后、1240–1241潜行前后、1245–1265主菜单开关期间均没有RecipeBookCategories签名；行1269标记14之前，行1270出现该ERROR，行1271标记15完成显式 p.inventoryMenu 读取。原始全log检索此签名本轮仅1处。",
+    "差集": {
+      "旧场景": "tools/reports/scenario/xh11_feedback_review-1114-0209.json",
+      "旧签名数": 31,
+      "新签名数": 34,
+      "新增签名": {
+        "[Yggdrasil Key Fetcher/ERROR] ojang/YggdrasilServicesKeyInfo]: Failed to request yggdrasil public key": 1,
+        "com.mojang.authlib.exceptions.MinecraftClientException: Failed to read from https://api.minecraftservices.com/publickeys due to Read timed out": 1,
+        "Caused by: java.net.SocketTimeoutException: Read timed out": 1
+      },
+      "解释": "新增三条为Yggdrasil公钥请求读取超时及其异常链；配方书签名在新旧均存在，新版发生在测试明确引入的控制读取而非之前的被测动作。不能将全服其他ERROR当作零。"
+    },
+    "边界": "单次冷启动下按前后标记定位，并非全局证明任何生产路径都不会触发；没有实时完整Java调用栈。测试使用模拟连接、服务端动作与出站包，不是用户图形客户端。其它模组、非主手、长期运行与完整M1验收仍未覆盖。",
+    "独立性": "本次Terra独立执行场景，原实现和兼容jar由Sol实施；Sol最终复核源码/哈希与授权边界。"
+  },
+  "旧报告原始结论": "当前XH11源码的普通箱子/工作台与潜行放置延迟提示分项在真实服务端对象和出站packet上独立复核通过；RecipeBookCategories ERROR出现在真实受限物箱子动作区间，不是只能解释为场景随后显式读取inventoryMenu。调用内部精确原因未抓栈，不能据此证明唯一触发点、无害或所有模组行为。"
+}

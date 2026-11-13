@@ -1,0 +1,24 @@
+{
+  "范围": "只读复核 Sol 的 LDTest.respawn 连接切换及 lib.js 回归断言；未亲跑，不作为独立动态通过。",
+  "复核者": "gpt-6.1-terra/xhigh，实际费用未知",
+  "被审SHA256": {
+    "tools/scenarios/_lib.js": "c669ade3720084bac3a2cbd2e9d7233b5e0466db1827625eef2ba003864b0195",
+    "tools/scenarios/lib.js": "33aa313beefe9cb63bed65807fc23f0e70c113f553aa83e8df31a56eba984f34",
+    "test-server/libraries/net/minecraft/server/1.21.1-20240808.144430/server-1.21.1-20240808.144430-srg.jar": "26ca9c40d7e1681190b428583c38816852218e78df3f8bdb60a59a78503aec71"
+  },
+  "静态结果": [
+    "ServerGamePacketListenerImpl.handleClientCommand 死亡分支 offset 145–151 调用 PlayerList.respawn 后将返回玩家写入本监听器 player 字段；_lib 的 q.connection.player=q 与该顺序一致，覆盖死亡重生分支。",
+    "ServerGamePacketListenerImpl.tick offset 74–78 对当前 listener.player 调用 doTick；lib 场景在显式 tickConnection 下同时核对旧实例停止与新实例推进，并核连接只登记一次和清理撤销登记。",
+    "node --check 两个脚本均通过；默认连接不登记及既有在线、登录和重生检查仍保留。不能以此静态检查替代原生重生跨 tick 实跑。"
+  ],
+  "待处理": [
+    "当前 respawn 在 q 已由 PlayerList 登记后，先执行 q.connection.player=q 再将 q 放入 onlines；若 Rhino 字段写入抛异常，cleanup 无法按 onlines 追踪已登记 q。建议先记录 q，再赋字段，保持错误清理路径。尚未动态复现。",
+    "lib.js 以 Java 包装对象的 JS 严格身份比较监听器与玩家；若 Rhino 为同一底层 Java 对象生成不同包装，可能导致假失败。建议与同一文件现有 Java 对象校验一致，采用 java.util.Objects.equals；跨 tick 的新进旧停断言保持。尚未证明本环境发生该问题。"
+  ],
+  "修正后复核": {
+    "tools/scenarios/_lib.js": "91e5ef493b36c6e3a35d1f2ae35195e351f57ce2d0d2d4068b4d58e400b57af1",
+    "tools/scenarios/lib.js": "dc658fc4c196a43405efab3b9dfbd634768da29aa7fe83a2e504c9a9b26c27a3",
+    "结果": "Sol 已调整为先记录新玩家再写 listener.player，赋值异常时已登记替身可进入既有清理路径；监听器对象断言改用 Objects.equals。两文件重新 node --check 通过；保留原生 tick 对照和连接注册/清理检查。静态无新增阻断，仍需 Sol 亲跑及后续独立动态复核。"
+  },
+  "边界": "此次不改代码、不占测试机；默认不注册连接的其他行为、长时keepalive、客户端以及失败清理尚待按对应场景验证。"
+}

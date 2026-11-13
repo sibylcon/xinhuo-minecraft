@@ -11,7 +11,10 @@
       "base": 20,
       "stage": 0,
       "enabled": true,
-      "destination": {"type": "spawn", "dim": "minecraft:overworld"}
+      "destination": {
+        "type": "spawn",
+        "dim": "minecraft:overworld"
+      }
     },
     "hunting_1": {
       "name": "猎场 I",
@@ -19,8 +22,14 @@
       "base": 50,
       "stage": 0,
       "enabled": false,
-      "reason": "猎场尚在建设，正式入口随猎场开放",
-      "destination": null
+      "destination": {
+        "type": "fixed",
+        "dim": "liandong:hunting",
+        "x": -128,
+        "y": 64,
+        "z": 0
+      },
+      "reason": "猎场正在本地验证"
     },
     "hunting_2": {
       "name": "猎场 II",
@@ -28,8 +37,14 @@
       "base": 75,
       "stage": 1,
       "enabled": false,
-      "reason": "猎场尚在建设，正式入口随猎场开放",
-      "destination": null
+      "destination": {
+        "type": "fixed",
+        "dim": "liandong:hunting",
+        "x": 128,
+        "y": 64,
+        "z": 0
+      },
+      "reason": "猎场正在本地验证"
     }
   }
 }

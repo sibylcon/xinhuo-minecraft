@@ -1,0 +1,8 @@
+{
+  "version": 91,
+  "allowed_dimensions": ["minecraft:overworld"],
+  "regions": [
+    {"dimension":"minecraft:overworld", "id":"fixture_low", "min_x":-344, "max_x":-344, "min_z":-104, "max_z":-104, "tier":"HAVEN"},
+    {"dimension":"minecraft:overworld", "id":"fixture_high", "min_x":-264, "max_x":-264, "min_z":-104, "max_z":-104, "tier":"PINNACLE"}
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "type": "apotheosis:elite",
+  "affix_data": {
+    "affix_chance": 0.2
+  },
+  "basic_data": {
+    "constraints": {
+      "dimensions": [
+        "liandong:hunting"
+      ]
+    },
+    "name": "白骨射手",
+    "spawn_conditions": [
+      {
+        "type": "apotheosis:not",
+        "spawn_condition": {
+          "type": "apotheosis:spawn_type",
+          "spawn_types": [
+            "spawn_egg",
+            "spawner",
+            "mob_summoned"
+          ]
+        }
+      },
+      {
+        "type": "apotheosis:surface_type",
+        "surface_type": "needs_surface"
+      }
+    ],
+    "valid_gear_sets": {
+      "haven": [
+        "#haven_ranged"
+      ]
+    },
+    "weights": {
+      "haven": {
+        "weight": 100,
+        "quality": 0.1
+      }
+    }
+  },
+  "entities": [
+    "minecraft:skeleton",
+    "minecraft:stray",
+    "minecraft:bogged"
+  ],
+  "stats": {
+    "attribute_modifiers": [
+      {
+        "attribute": "minecraft:generic.max_health",
+        "operation": "add_value",
+        "value": {
+          "min": 10.0,
+          "max": 20.0
+        }
+      }
+    ],
+    "enchant_chance": 0.15,
+    "enchantment_levels": {
+      "primary": 20,
+      "secondary": 12
+    }
+  },
+  "success_chance": 0.01
+}

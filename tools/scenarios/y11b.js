@@ -22,13 +22,13 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       checks[label] = rows.every(function (r) { return actual.indexOf(String(r)) >= 0; });
     }
     function level(lv) {
-      var old = Number(p.persistentData.getLong('ld_legacy_xp'));
-      var raw = Number(LDLevel.xp(p)) - old;
+      p.persistentData.putInt('ld_growth_version', LDLevel.cfg.growth.version);
       p.persistentData.putInt('ld_migration_version', LDLevel.cfg.migration.version);
-      p.persistentData.putLong('ld_legacy_xp', Math.max(0, lv * Number(LDLevel.cfg.xp_per_level) - raw));
-      p.persistentData.putInt('liandong_level_claimed', 9999);
-      LDLevel.refresh(p);
-      if (Number(LDLevel.level(p)) !== lv) throw Error('火候夹具不符：' + lv);
+      p.persistentData.putLong('ld_growth_xp',0); p.persistentData.putLong('ld_legacy_xp',0); p.persistentData.putLong('ld_growth_retained_xp',0);
+      var raw=Number(LDLevel.xp(p));
+      p.persistentData.putLong('ld_growth_retained_xp',Math.max(0,Number(LDLevel.requiredXp(lv))-raw));
+      p.persistentData.putInt('liandong_level_claimed',9999); LDLevel.refresh(p);
+      if(Number(LDLevel.level(p))!==lv) throw Error('火候夹具不符：'+lv);
     }
     try {
       p = LDTest.online(server); LDLevel.snapshot.ready = true;
@@ -37,14 +37,12 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       for (var lv = 1; lv <= 100; lv++) {
         level(lv);
         var steps = LDGui.nextSteps(p);
-        var eligible = cfg.next_steps.filter(function (r) { return lv >= r.min_level && lv <= r.max_level; });
-        checks['火候' + lv + '三条均为本级正文'] = steps.length === 3 && steps.every(function (s) {
-          return eligible.some(function (r) { return r.id === s.id; });
-        });
+        checks['火候'+lv+'三类均有不同落点'] = steps.length===3 && steps.every(function(v){return !!v.page;}) &&
+          steps[0].page!==steps[1].page && steps[0].page!==steps[2].page && steps[1].page!==steps[2].page;
         if ([1, 10, 30, 60, 100].indexOf(lv) >= 0) {
           var g = open('next');
           steps.forEach(function (s, i) {
-            contains('火候' + lv + '第' + (i + 1) + '格说明', item(g, 2 + i * 2, 2), cfg.cell_notes.next_page[s.page]);
+            contains('火候' + lv + '第' + (i + 1) + '格说明', item(g, 2 + i * 2, 2), cfg.cell_notes.next_page[s.page] || []);
           });
           p.doCloseContainer();
         }
@@ -69,7 +67,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       LDCollections.info = function () { throw Error('场景模拟收藏不可读'); };
       if (LDLevel.level === originalLevel || LDCollections.info === originalInfo) throw Error('无法替换夹具函数');
       var fallback = LDGui.nextSteps(p);
-      checks['正文不足收藏先补位再固定兜底'] = fallback.length === 3 && fallback[0].id === 'collection_unread' && fallback[0].page === 'collections' && fallback.every(function (s) { return !!s.page; });
+      checks['收藏不可读时保留三类和有效落点'] = fallback.length === 3 && fallback[1].id === 'collection_unread' && fallback[1].page === 'collections' && fallback.every(function (s) { return !!s.page; });
       notes['补位'] = fallback.map(function (s) { return s.id + ':' + s.page; });
       checks['场景执行完成'] = true;
     } catch (err) { error = String(err); }

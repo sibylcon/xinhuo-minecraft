@@ -1,0 +1,33 @@
+{
+  "时间": "2026-11-14T05:49:16.488468",
+  "模型": "Sol/xhigh",
+  "范围": "扫描50263行仅2项新引用，逐源核后精确入账，不加通配规则。",
+  "新增": [
+    {
+      "模组": "xinhuo_region",
+      "通道": "复制物品",
+      "来源": "test-server/mods/xinhuo-region-0.1.0.jar!/cn/xinhuo/compat/EquipmentAccess.class",
+      "指纹": "9076db9c6a3aff4a2881fa7f0cf88334ecce9f1939de5625abddf8648d373f53",
+      "侧": "内部暂存恢复",
+      "结论": "正常",
+      "审查组": "P20/XH11-11-14",
+      "理由": "仅复制完整NBT作为失权原物暂存/校验快照，实际槽先清空后返本人背包，服务端同线程一次移交；clone冲突封存两份原始数据并拒自动归还。Root22项含满包磁盘重登一次归还和异常列表不部分提交，未将复制快照变成额外授物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "改伤害",
+      "来源": "pack/kubejs/server_scripts/xh_access.js#f8dacde8b1c7a09d",
+      "指纹": "9c3307803c54f1458de2888195ff5a29935b09a90c942471cd7a8696949c2b6d",
+      "侧": "玩家",
+      "结论": "正常",
+      "审查组": "P20/XH11-11-14",
+      "理由": "钻石工具挖掘门只在LeftClickBlock.START复用主手有效阶攻击权限；STOP/ABORT保留原生清理，实际破坏再经BreakEvent鉴权。Root12与独立去重33通过支持拦截与耐久；独立直接destroyBlock掉落1项仍待定位，不据此宣称整卡完成。"
+    }
+  ],
+  "源SHA256": {
+    "pack/mods/xinhuo-region-0.1.0.jar": "ce71ac5e2996e244c24a075176467bd5ccbcfc6ce61437dfca4b82d253c842e4",
+    "pack/kubejs/server_scripts/xh_access.js": "f22b418c515c369dd05e11822ac758b42f0adf29b31019efcd16586c9d516609",
+    "tools/scripts/item_ledger.json": "77884dbc04eae3c9dc2fa14826eaed5b0f8662414312d2ea4e1d834600a57c8f",
+    "tools/scripts/combat_ledger.json": "29f1c5f5ea00f12deaa4b467bf9b377cdaca1e2434a535c3ae782ab434a4bce8"
+  }
+}

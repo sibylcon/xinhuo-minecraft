@@ -1,0 +1,99 @@
+{
+  "性质": "P15c仅本地jar只读技术候选；Terra/xhigh，Sol/xhigh终审，成本未知；未写游戏源、未起服、未宣称持续授权通过。",
+  "时间": "2026-11-14T06:02:24.894319+08:00",
+  "认领": {
+    "本卡初始SHA256": "8f2d512fc5a9faca6c3136472634dddc8db589203f6c071b2b3b5c0136d0c663",
+    "报告目标初始": "不存在",
+    "约束": "原152全部保留，按用户必要本地兼容授权复用已存在的第153个xinhuo-region；正式服和发布另行授权。"
+  },
+  "输入SHA256": {
+    "test-server/mods/create-1.21.1-6.0.10.jar": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a",
+    "tools/reports/p15/p15c-技术定案.json": "fea2cd4f8720eb167137ec7761e24ef53e3c542fc82b17e626f1f1ebe9a55b53",
+    "pack/kubejs/config/liandong_access.json": "800a26eb6f77dda3fc864e52e81bcbc546064c62600f7e7783943df009b3677f"
+  },
+  "依据": "实际Create 6.0.10 jar，经Temurin 21 javap -p -s -c与CFR 0.152反查；包内所有class常量池扫描三个方法名；只涵盖Create本jar，不排除其他模组调用。当前配置 mechanical_press required_stage=1。",
+  "调用事实": [
+    {
+      "世界": "PressingBehaviour.tick()V 在runningTicks==120且速度非零时applyInWorld；MechanicalPressBlockEntity.tryProcessInWorld(ItemEntity,Z)Z 先getRecipe，simulate=true立即返回true，false才可能调用RecipeApplier，批量/单个分支分别替换实体或spawn结果并shrink原料。普通掉落有自然拾取/移动/寿命，门不承担防捡或防消失。"
+    },
+    {
+      "盆": "PressingBehaviour.applyOnBasin()V服务端调用 specifics.tryProcessInBasin(false)，目标 MechanicalPressBlockEntity.tryProcessInBasin(Z)Z 无视simulate参数、无条件applyBasinRecipe后返回true；applyBasinRecipe使用缓存currentRecipe调用BasinRecipe.apply。jar中名称仅PressingBehaviour、具体BE与接口三处，正常updateBasin匹配经matchBasinRecipe/BasinRecipe.match，不用tryProcessInBasin；外部模组调用未全包审。"
+    },
+    {
+      "带": "BeltPressingCallbacks.onItemReceived(TransportedItemStack,TransportedItemStackHandlerBehaviour,PressingBehaviour)ProcessingResult：有速度、空闲及试算有配方时原生start(BELT)/HOLD；tryProcessOnBelt(...,true)只匹配并返回，不添加粒子或输出。whenItemHeld同签名：速度0或未运行返回PASS；非120返回HOLD；120调用tryProcessOnBelt(...,false)，false返回PASS，成功四分支调用handler.handleProcessingOnItem后HOLD。BeltInventory看到PASS将locked=false，HOLD保留锁；跨chunk加载次序未证。"
+    },
+    {
+      "周期": "tick在120处理/音效后仍运行runningTicks+=getRunningTickSpeed，并在>240结束及onPressingCompleted；只在三个布尔提交方法返false不会冻结120，无法自然重试。恢复在120且压机tick早于带tick时，可能先越过120，后续whenHeld错过该次处理；人为延长120但无提交确认，locked产物/余料可能在同一周期再次被处理。"
+    },
+    {
+      "承载器": "DepotBehaviour也调用同一带处理回调，但tick先handleBeltFunnelOutput再调用回调；漏斗可先取heldItem，DepotItemHandler.extractItem(slot0)也不检查locked。依Sol明确边界，不加防漏斗/防提取平台；原料被另行拿走视正常取消，门不得删除/复制。"
+    },
+    {
+      "存档": "PressingBehaviour.read/write保存Running、Mode、Finished、Ticks；TransportedItemStack.save/read保存Item、位置及Locked。BeltInventory.write先合并toInsert/toRemove再写。handler.handleProcessingOnItem为void，内部按对象身份/位置匹配，返回不等于已完成或已持久化；跨多个区块和异常断电不是原子事务。"
+    }
+  ],
+  "候选前置条件": [
+    "单一服务端可同步读取的真实设备绑定及合法本人/共有人、同一LDLevel有效阶口；最后一名授权者失效、未知/异常/未绑定均拒绝。不得把Create advancement Owner当权限账本，不缓存可能失效的true。当前离线同规则读取由另一执行者验证，尚未完成。",
+    "仅机械压机及现行required_stage=1；身份与移动、拆装、旧存档、跨区块加载应有可验证方案，未知禁用而不是伪造身份；不得因此更改其他原料/设备规则。"
+  ],
+  "具体Mixin候选": [
+    {
+      "目标": "com.simibubi.create.content.kinetics.press.PressingBehaviour.tick()V",
+      "注入": "@Inject(at=@At(\"HEAD\"), cancellable=true, remap=false)",
+      "语义": "仅真实服务端且blockEntity是机械压机，running且真实权限拒绝时取消当前tick，不改输入、不模拟结果，保留运行周期；处于BELT/120额外持久记录denyAt120。允许时正常前进，带恢复握手另见下。只靠此钩子不足以防外部公开提交方法直接调用。"
+    },
+    {
+      "目标": "com.simibubi.create.content.kinetics.press.MechanicalPressBlockEntity.tryProcessInWorld(Lnet/minecraft/world/entity/item/ItemEntity;Z)Z",
+      "注入": "@Inject(HEAD,cancellable=true,remap=false)，并根据重入边界可在调用RecipeApplier前复核",
+      "语义": "只在simulate=false、服务端同步鉴权；拒绝setReturnValue(false)，不碰实体堆栈/粒子/结果，simulate=true原样返回匹配。正常压机周期由tick冻结确保不因false越过。"
+    },
+    {
+      "目标": "com.simibubi.create.content.kinetics.press.MechanicalPressBlockEntity.tryProcessInBasin(Z)Z",
+      "注入": "@Inject(HEAD,cancellable=true,remap=false)",
+      "语义": "拒绝时无论传入simulate何值均false且不调用applyBasinRecipe；这个Create版本实现根本无模拟分支。其他盆操作者不受影响；配方匹配原路执行。"
+    },
+    {
+      "目标": "com.simibubi.create.content.kinetics.press.MechanicalPressBlockEntity.tryProcessOnBelt(Lcom/simibubi/create/content/kinetics/belt/transport/TransportedItemStack;Ljava/util/List;Z)Z",
+      "注入": "@Inject(HEAD,cancellable=true,remap=false)，非simulate提交时同步权限校验；必要时在RecipeApplier调用前复核",
+      "语义": "拒绝false且不写input/outputList/粒子；simulate=true必须保留，以便Create原生onItemReceived做匹配/start/HOLD。单独返回false不安全：调用者会PASS，另须下一条回调门。"
+    },
+    {
+      "目标": "com.simibubi.create.content.kinetics.press.BeltPressingCallbacks.whenItemHeld(Lcom/simibubi/create/content/kinetics/belt/transport/TransportedItemStack;Lcom/simibubi/create/content/kinetics/belt/behaviour/TransportedItemStackHandlerBehaviour;Lcom/simibubi/create/content/kinetics/press/PressingBehaviour;)Lcom/simibubi/create/content/kinetics/belt/behaviour/BeltProcessingBehaviour$ProcessingResult;",
+      "注入": "@Inject(HEAD,cancellable=true,remap=false)以及tryProcessOnBelt调用前/RETURN的拒绝兜底",
+      "语义": "只针对本机械压机已有running BELT周期：失权时给HOLD而非PASS；零速是否维持原生PASS按Sol指定保持原生，若载体随后运走输入即正常取消。先前判断后又在嵌套调用失权时也需HOLD，不能让tryProcessOnBelt false流入原生PASS。非受控设备及正常权限照原生。onItemReceived保留原生simulate/start/HOLD，不新增物品reservation。"
+    },
+    {
+      "目标": "BeltPressingCallbacks.whenItemHeld内4个 TransportedItemStackHandlerBehaviour.handleProcessingOnItem(TransportedItemStack,TransportedResult)V 调用",
+      "注入": "@Inject(INVOKE, shift=AFTER, require=4, allow=4, remap=false) 或同等精确redirect；不能只钩住某一个结果分支",
+      "语义": "只在该周期已记录denyAtBelt120时记录已交原生handler；禁止同一runningTicks==120重复交付，不改变从未暂停的原生周期。仅记录回调已调用，不把void返回误称物品已转换/已持久化。若投入已被外部搬走、handler无匹配或发生异常，需实测载体前后数量并正确取消/复试。"
+    },
+    {
+      "目标": "PressingBehaviour.read/write(CompoundTag,HolderLookup.Provider,boolean)V",
+      "注入": "@Inject RETURN，仅服务端持久化附加版本化周期字段，避免覆盖Create原生Running/Mode/Finished/Ticks",
+      "语义": "只保存denyAtBelt120与同周期提交确认（非物品归属、不复制ItemStack）；状态变更标记设备dirty，重启优先拒绝未知/损坏状态，实际接口与读写次序需实测。"
+    }
+  ],
+  "恢复握手伪码": [
+    "失权时若running：保留原生mode/ticks不变并取消tick；如果BELT且ticks==120记录denyAtBelt120；whenHeld对已有BELT周期失权返回HOLD。世界及盆保持原料不被本门消费。",
+    "恢复时载体先于压机执行：whenHeld在原生120点完成真实授权及原生handler调用，标记该周期提交过；压机随后放行自然从120前进。",
+    "恢复时压机先于载体执行：仅denyAtBelt120且未提交，将runningTicks设119并继续该次原生tick；原生增量至少1，末尾截断回120，随后载体有机会走原生whenHeld。处理后保留processedAt120，直至tick确已离开120；在此窗口阻止重复whenHeld。",
+    "待处理input被玩家/机器取走或目标载体已删除时按原生取消，不再无限期回退119。仅在目标载体区块已加载并有可靠证据没有原先的被持有输入后清除标记并完成周期；不可把区块未加载当输入不存在。可研究当前transported handler的中心只读遍历并让回调返回null，但其余carrier/重入行为未动态证实。",
+    "若原配方不再匹配、动力为零或原生PASS使输入离开，按原生保留/释放并明确报告为取消；无论如何不得由门主动消耗、复制或产出。授权后输入仍存在且动力正常的单次提交需分别由实际机器验证，不靠伪码证明。"
+  ],
+  "关键风险": [
+    "120回退及同周期ack为候选时序，不能通过静态代码推断不会重复；分别测试压机先/载体先、下一tick顺序切换、单位/批量及配方串联。",
+    "onReceived正常启动后失权中外部提走/漏斗移动/自然despawn属载体行为，不等于门吞物；不要通过禁止提取、无限寿命或后清理成品掩盖。",
+    "按所查存档字段推断盆currentRecipe未序列化；重载后可能须在周期结束后由basinChecker重新匹配，必须跨真实卸载/重启验证。",
+    "世界物品实体、盆、带和压机可能由不同对象/区块保存；正常关闭与强制崩溃的跨区块一致性不能从现有状态字段证明。",
+    "受控机器离线权限、缓存失效/共有人以及方块移动/复制的同一身份仍未完成；加载失败默认拒绝，不能把本候选当部署结果。",
+    "Create升级、Mixin顺序和目标/字节码改变须启动时严格require并跨模组回归；编译classpath需显式Create jar及其实际依赖，不能修改第三方jar。"
+  ],
+  "最短验证": [
+    "分别以真实放置、真实授权来源、64 RPM自然world/盆/带：临界提交前撤掉最后有效者，记录周期/原料/产物，持续多tick不产不吞；恢复权限且原输入仍存在，恰消费并产一次，重复tick不二次。",
+    "压机与带分别先tick、后tick，以及重新排列/重载后的顺序；单位、批量、可继续压制的输出、handler无匹配、输入被玩家/漏斗移走及零速保持原生；不得将另行移走算作门销毁。",
+    "任一合法共有人仍有效时继续，最后失权后停止，在线/离线、缺身份/坏版本/读取失败均真实数据反证；不使用场景变量冒充账本。",
+    "已受控停在120时真实区块卸载/加载、独立Java停启后重放；世界/盆/带分别核输入与所有输出，崩溃及跨区块一致性如未证明确保留。",
+    "独立模型★亲跑最后时刻撤权及恢复一次，核运行目标注入和源hash；复验153兼容、XH11基本权限及未受限配方。"
+  ],
+  "状态": "仅候选；没有新的实际机器或权限动态证据。119回退/ack及空载体判定均需先实现和定向实证，任何✗不可标通过。"
+}

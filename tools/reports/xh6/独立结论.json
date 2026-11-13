@@ -1,0 +1,42 @@
+{
+  "复核者": "gpt-6.1-sol / xhigh，异于Terra实施，成本未知",
+  "证据等级": "对，隔离能力",
+  "通过": 48,
+  "失败": 0,
+  "报告": "tools/reports/scenario/xh6_review-1114-0418.json",
+  "报告SHA256": "ff728e66ccddec84103bdf4203bd10761662e20251f99645b3f6daf480faefab",
+  "运行源": {
+    "pack/kubejs/server_scripts/xh_hunting.js": "657a814f12fee1a159653b6805bf8716bcd9ee8a605ddec098a9e3aa8019a784",
+    "pack/kubejs/server_scripts/xh_trial.js": "b57ee472878833d105a6e4cf0ff423696e2ca333616f4e96e0be1b1d9f2f412d",
+    "pack/kubejs/config/liandong_hunting.json": "38bea473668bf9bf7164d4a4b279a22d3679b65be1d3a80a4d7ce678c782a9a8",
+    "pack/config/xinhuo_region.json": "5cce72e4a6fb1a920e264532acaf3dd4950cc3ff200774727f9b9d9bede1837e",
+    "pack/kubejs/config/liandong_services.json": "0fa54c1f16952159974ad9fc312868c265543a4d7f06a38d5186a5a21c39ae6e",
+    "pack/kubejs/data/liandong/dimension/hunting.json": "7b4b378a13ee318982d2075b02e7423e4fced910716985f7396ed360c180b52c",
+    "pack/kubejs/data/liandong/worldgen/structure/hunting_ruin.json": "c8ebd45a827d468f6053147084850146d72387caaa625685caf727aee30946ec",
+    "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json": "29b180aef764db3c8b4dc4e22f3635d23c48fad0b07c122b7de70e7c591655f5",
+    "pack/kubejs/data/liandong/loot_table/hunting/supply_1.json": "dc062bc880cbe972fee6a9c66ead4736d6386924124f93d4d7cd009758235d5c",
+    "pack/kubejs/data/liandong/loot_table/hunting/supply_2.json": "64482a027f0b42765503b88120625ad165dcd53b55d17a37957910691635708c",
+    "pack/mods/xinhuo-region-0.1.0.jar": "e41e4e17a2d6ffff6467b25ca098aa27c6c9e12b07da1f79790076c82fbc7484",
+    "tools/scenarios/_lib.js": "9304f383e689e048dc5bddd78097e1131ebc96bd15a5d4bf9dd9c01db9bc711f",
+    "tools/scenarios/xh6.js": "6d4f5b4501a5cac9d7c8b6e3cd0f659d2e9d3ea80a60f936c7e0d0f4bd194bde",
+    "tools/scenarios/xh6_review.js": "3ca7b2b9bbb69f733847f4672f7702db4de8ae7b0bc15e73eb8492ed77e44152"
+  },
+  "已证": [
+    "正式I/II均HAVEN及一阶拒绝二区；本人菜单真实付费进入两区",
+    "逐tick真实移动形成本人探索，实际本人攻击使三只显式NATURAL准备怪死亡，凭证合流",
+    "原生地表遗迹Lootr箱y66，原生teleport确认后100tick真实绕台阶步行至可见位置",
+    "生产首次右键绑定区补给表，两人独立获合法候选物，取空重开无重复",
+    "两表各100次带玩家与位置原生抽样；运行态188条GLM声明、28遗物43配置项无候选表匹配",
+    "跨界攻击被取消，回出生区可击杀；真实死亡掉落实体有来源，跨区人工playerTouch拒绝、出生区playerTouch允许",
+    "通过原有sethome/home真实返回最初家坐标"
+  ],
+  "失败修正": "独立首轮地表步行已过但两项首开/重复领取断言失败。错误签名实证ResourceKey.equals在Rhino不可调用，源作者按ID值修复，第二轮同断言全过；原失败保留。",
+  "边界": [
+    "所有角色、钱币/阶段/经验与怪血量是隔离准备，显式NATURAL原因是能力创建。完整自然出生/战斗和自然旅程尚未完成。",
+    "地表外8格使用原生传送准备，之后100tick实际步行；不代表从落点完整自然跋涉。",
+    "跨区拾取使用原生ItemEntity.playerTouch反证事件，未冒称自然拾取。",
+    "正式两服务仍关闭，待自然刷怪能力与集成检查后启用。",
+    "日志40种签名，其中运行态GLM探针反射模组物品出现HumanoidModel等客户端类加载错误，需按阶段定界；未据断言通过宣称ERROR清零。",
+    "后续夹具审计发现旧结构箱二号仍为GameTestHelper创造子类，setGameMode不能改isCreative；旧双人容器事实保留，普通生存双人权限结论待relogin后定向复验。普通双人自然怪观察另有9项报告。"
+  ]
+}

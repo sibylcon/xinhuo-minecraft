@@ -4,6 +4,7 @@ var XHResearch = (() => {
   var FakePlayer = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayer');
   var water = 'xh1:research_water_wheel', magic = 'xh1:research_source_gem';
   var wheel = 'create:water_wheel', chamber = 'ars_nouveau:imbuement_chamber';
+  var waterReceipts = 'xh7_verified_water_v1';
   var pending = {}, byPosition = {}, placedNow = {}, retryRefresh = {}, Objects = Java.loadClass('java.util.Objects');
   function same(a, b) { return Objects.equals(a, b); }
   function eligible(p) { return p instanceof ServerPlayer && !(p instanceof FakePlayer) && !p.isCreative() && !p.isSpectator(); }
@@ -16,8 +17,20 @@ var XHResearch = (() => {
       String(proof.getString('player')) === String(p.uuid) && String(proof.getString('research')) === id &&
       String(proof.getString('kind')) === LDLevel.cfg.growth.evidence_kind && String(proof.getString('receipt')).indexOf('xh7:') === 0;
   }
+  // 确认本人操作与设备后保留幂等收据：玩家离线时稍后登录仍可补录本人行为。
+  function recordWater(server, uuid, version, kind) {
+    var root = server.persistentData.getCompound(waterReceipts), receipt = root.getCompound(uuid);
+    receipt.putInt('version', version); receipt.putString('kind', kind); receipt.putBoolean('power', true);
+    root.put(uuid, receipt); server.persistentData.put(waterReceipts, root);
+  }
   function recover(p) {
     if (!eligible(p)) return;
+    var receipt = p.server.persistentData.getCompound(waterReceipts).getCompound(String(p.uuid));
+    if (receipt.getBoolean('power') && receipt.getInt('version') === LDLevel.cfg.civilization.version &&
+        String(receipt.getString('kind')) === String(LDLevel.cfg.growth.evidence_kind)) {
+      if (!data(p).getBoolean('power')) mark(p, 'power');
+      if (!completed(p, water)) checkWater(p);
+    }
     var uuid = String(p.uuid), award = LDLevel.cfg.growth.research_award;
     [water, magic].forEach(id => {
       if (!completed(p, id)) return;
@@ -95,10 +108,17 @@ var XHResearch = (() => {
     if (String(be.getPersistentData().getString('xh7_placed_by')) !== uuid && !provisional) return;
     if (id === wheel) {
       if (provisional && String(be.getPersistentData().getString('xh7_placed_by')) !== uuid) {
-        p.server.scheduleInTicks(2, () => {
-          if (eligible(p) && same(level.getBlockEntity(pos), be) &&
+        var server = p.server, actor = p.getGameProfile().getId();
+        var version = Number(LDLevel.cfg.civilization.version), kind = String(LDLevel.cfg.growth.evidence_kind);
+        server.scheduleInTicks(2, () => {
+          if (version === Number(LDLevel.cfg.civilization.version) && kind === String(LDLevel.cfg.growth.evidence_kind) &&
+              same(level.getBlockEntity(pos), be) &&
               String(be.getPersistentData().getString('xh7_placed_by')) === uuid &&
-              Number(be.getSpeed()) !== 0 && Number(be.flowScore) !== 0) { mark(p, 'power'); checkWater(p); }
+              Number(be.getSpeed()) !== 0 && Number(be.flowScore) !== 0) {
+            recordWater(server, uuid, version, kind);
+            var current = server.getPlayerList().getPlayer(actor);
+            if (current && eligible(current)) recover(current);
+          }
         });
         return;
       }
@@ -124,11 +144,12 @@ var XHResearch = (() => {
   }
   function lines(p) {
     var d = data(p), ok = s => d.getBoolean(s) ? '已完成' : '未完成';
-    var items = LDLevel.cfg.civilization.promotions['1'].items, need = id => { var r = items.filter(x => x.id === id)[0]; return r ? Number(r.count) : 0; };
+    var promotion = LDLevel.cfg.civilization.promotions['1'], items = promotion.items, criteria = promotion.trial_criteria;
+    var need = id => { var r = items.filter(x => x.id === id)[0]; return r ? Number(r.count) : 0; };
     return ['本人研究（两路任选） · 水轮' + (completed(p, water) ? '已完成' : '未完成') + ' / 灌注' + (completed(p, magic) ? '已完成' : '未完成'),
       '科技：亲制安山合金' + ok('alloy') + '、传动杆' + ok('shaft') + '；本人放置水轮通水后右键检查：' + ok('power'),
       '魔法：本人放置灌注室，右键投入青金石或紫水晶碎片并等待成品；' + ok('infusion'),
-      '收藏上交会消耗材料，晋升请另留安山合金×' + need('create:andesite_alloy') + '、魔源宝石×' + need('ars_nouveau:source_gem') + '；个人试炼待开放'];
+      '收藏上交会消耗材料，晋升请另留安山合金×' + need('create:andesite_alloy') + '、魔源宝石×' + need('ars_nouveau:source_gem') + '；猎场 I 本人探索并击败' + Number(criteria.kills) + '只自然僵尸（本人有效伤害至少' + (Number(criteria.minimum_damage_fraction) * 100) + '%）'];
   }
   function logout(p) { var uuid = String(p.uuid), job = pending[uuid]; if (job) cancel(job.key); delete retryRefresh[uuid]; }
   return {placed: placed, crafted: crafted, clicked: clicked, lines: lines, completed: completed, logout: logout, recover: recover};

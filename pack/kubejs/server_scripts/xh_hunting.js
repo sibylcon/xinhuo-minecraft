@@ -1,0 +1,135 @@
+// XH6：猎场权限与来源隔离；区域边界只由兼容模组配置提供。
+var XHHunting = (() => {
+  var cfg = JSON.parse(String(JsonIO.readString('kubejs/config/liandong_hunting.json')));
+  var Regions = Java.loadClass('cn.xinhuo.region.RegionRules');
+  var Player = Java.loadClass('net.minecraft.server.level.ServerPlayer');
+  var Fake = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayer');
+  var Mob = Java.loadClass('net.minecraft.world.entity.Mob');
+  var EntityTypes = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries').ENTITY_TYPE;
+  var ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation');
+  var ResourceKey = Java.loadClass('net.minecraft.resources.ResourceKey');
+  var Registries = Java.loadClass('net.minecraft.core.registries.Registries');
+  var LootrBlock = Java.loadClass('noobanidus.mods.lootr.common.api.data.blockentity.ILootrBlockEntity');
+  var TriState = Java.loadClass('net.neoforged.neoforge.common.util.TriState');
+  var mark = 'xh6_hunting_drop_v1';
+  function inDimension(level) { return !!level && String(level.dimension) === cfg.dimension; }
+  function area(level, pos) {
+    if (!inDimension(level)) return null;
+    var v = Regions.regionAt(level, pos); if (!v) return null;
+    var id = String(v.getString('region')), rule = cfg.regions[id];
+    return rule ? {id:id, tier:String(v.getString('tier')), rule:rule} : null;
+  }
+  function position(entity) { return entity ? area(entity.level, entity.blockPosition()) : null; }
+  function origin(entity) {
+    var tag = entity ? Regions.source(entity) : null;
+    if (!tag || String(tag.getString('dimension')) !== cfg.dimension || tag.getInt('version') <= 0) return null;
+    var id = String(tag.getString('region')), rule = cfg.regions[id];
+    return rule ? {id:id, tier:String(tag.getString('tier')), rule:rule} : null;
+  }
+  function allowed(player, region) {
+    return !!region && player instanceof Player && !(player instanceof Fake) && LDLevel.stage(player) >= Number(region.rule.stage);
+  }
+  function landing(id) {
+    var row = LDServices.cfg.services[id];
+    return row && row.destination && row.destination.type === 'fixed' && row.destination.dim === cfg.dimension ? row.destination : null;
+  }
+  function safe(level, pos, region) {
+    if (!region) return false;
+    var p = landing(region.id); if (!p) return false;
+    return Math.abs(Number(pos.x)-Number(p.x)) <= Number(cfg.safe_radius) && Math.abs(Number(pos.z)-Number(p.z)) <= Number(cfg.safe_radius);
+  }
+  function spawn(e) {
+    var level = e.getLevel().getLevel(); if (!inDimension(level)) return;
+    var mob = e.getEntity();
+    var category;
+    try {
+      var key = ResourceLocation.parse(String(mob.type));
+      if (!EntityTypes.containsKey(key)) throw new Error('实体类型未注册: ' + key);
+      category = String(EntityTypes.get(key).getCategory());
+    } catch (err) {
+      console.error('[猎场] 无法确定出生实体分类，取消出生: ' + err);
+      e.setSpawnCancelled(true); return;
+    }
+    if (category !== 'MONSTER') return;
+    var region = area(level,mob.blockPosition());
+    if (!region || safe(level,mob.blockPosition(),region) || region.rule.monsters.indexOf(String(mob.type)) < 0) e.setSpawnCancelled(true);
+  }
+  function damage(e) {
+    var target = e.getEntity(), attacker = e.getSource().actual;
+    if (!target) return;
+    var targetSource = target instanceof Mob ? origin(target) : null;
+    var attackerSource = attacker instanceof Mob ? origin(attacker) : null;
+    if (!inDimension(target.level) && !targetSource && !attackerSource) return;
+    var targetArea = position(target), attackerArea = position(attacker);
+    if (attacker instanceof Player) {
+      if (targetSource && (!inDimension(target.level) || !allowed(attacker,targetSource) || !targetArea || !attackerArea || targetArea.id !== targetSource.id || attackerArea.id !== targetSource.id)) { e.setCanceled(true); return; }
+      if (inDimension(target.level) && (!allowed(attacker,targetArea) || !attackerArea || attackerArea.id !== targetArea.id)) { e.setCanceled(true); return; }
+      if (inDimension(target.level) && target instanceof Mob && !targetSource) e.setCanceled(true);
+    } else if (target instanceof Player && attacker instanceof Mob) {
+      if (attackerSource && (!inDimension(target.level) || !allowed(target,attackerSource) || !targetArea || !attackerArea || targetArea.id !== attackerSource.id || attackerArea.id !== attackerSource.id)) { e.setCanceled(true); return; }
+      if (inDimension(target.level) && (!attackerSource || !targetArea || !allowed(target,targetArea))) e.setCanceled(true);
+    }
+  }
+  function drops(e) {
+    var mob = e.getEntity(), source = origin(mob); if (!source) return;
+    e.getDrops().forEach(item => {
+      var data = item.persistentData;
+      data.putString(mark,source.id);
+    });
+  }
+  function pickup(e) {
+    var item = e.getItemEntity(), id = String(item.persistentData.getString(mark)), p = e.getPlayer();
+    var itemArea = position(item), playerArea = position(p);
+    if (inDimension(item.level) && (!itemArea || !playerArea || !allowed(p,itemArea) || playerArea.id !== itemArea.id)) { e.setCanPickup(TriState.FALSE); return; }
+    if (id) {
+      var rule = cfg.regions[id];
+      if (!rule || !allowed(p,{id:id,rule:rule}) || (inDimension(item.level) && itemArea.id !== id)) e.setCanPickup(TriState.FALSE);
+    }
+  }
+  function interact(e) {
+    var p = e.getEntity(); if (!(p instanceof Player) || !inDimension(p.level)) return;
+    var target = area(p.level,e.getPos()), current = position(p);
+    if (!allowed(p,target) || !current || current.id !== target.id) { e.setCanceled(true); return; }
+    var be = p.serverLevel().getBlockEntity(e.getPos());
+    if (!(be instanceof LootrBlock)) return;
+    var previous = be.getInfoLootTable();
+    if (!previous || String(previous.location()) !== 'minecraft:chests/ruined_portal') return;
+    if (be.hasBeenOpened() || !target.rule.loot_table) {
+      e.setCanceled(true);
+      console.error('[猎场] 旧结构容器已使用或缺少区域战利品表，拒绝开启：' + e.getPos());
+      return;
+    }
+    try {
+      var wanted = String(target.rule.loot_table);
+      var key = ResourceKey.create(Registries.LOOT_TABLE,ResourceLocation.parse(wanted));
+      be.setLootTableInternal(key,0); be.setChanged();
+      var written = be.getInfoLootTable();
+      if (!written || String(written.location()) !== wanted) throw Error('战利品表未写入');
+    } catch (err) {
+      e.setCanceled(true);
+      console.error('[猎场] 结构容器战利品表切换失败，拒绝开启：' + err);
+    }
+  }
+  function tick(e) {
+    var p = e.getEntity();
+    if (!(p instanceof Player) || p instanceof Fake || !inDimension(p.level)) return;
+    if (Number(p.server.tickCount) % Number(cfg.sample_ticks) !== 0) return;
+    var region = position(p);
+    if (region && !allowed(p,region)) {
+      var point = landing('hunting_1'); if (!point) return;
+      p['teleportTo(net.minecraft.server.level.ServerLevel,double,double,double,float,float)'](p.serverLevel(),Number(point.x)+0.5,Number(point.y),Number(point.z)+0.5,0,0);
+      p.displayClientMessage(Text.of('文明阶位不足，已返回猎场 I 安全落点。').red(),true);
+      return;
+    }
+    if (typeof XHTrial !== 'undefined') XHTrial.observeMovement(p,region);
+  }
+  return {cfg:cfg, area:area, position:position, origin:origin, allowed:allowed, landing:landing, safe:safe,
+    spawn:spawn, damage:damage, drops:drops, pickup:pickup, interact:interact, tick:tick};
+})();
+var XHHuntingPriority = Java.loadClass('net.neoforged.bus.api.EventPriority');
+NativeEvents.onEvent(XHHuntingPriority.HIGHEST,Java.loadClass('net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent'),e => XHHunting.spawn(e));
+NativeEvents.onEvent(XHHuntingPriority.HIGHEST,Java.loadClass('net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent'),e => XHHunting.damage(e));
+NativeEvents.onEvent(XHHuntingPriority.LOWEST,Java.loadClass('net.neoforged.neoforge.event.entity.living.LivingDropsEvent'),e => XHHunting.drops(e));
+NativeEvents.onEvent(XHHuntingPriority.HIGHEST,Java.loadClass('net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent$Pre'),e => XHHunting.pickup(e));
+NativeEvents.onEvent(XHHuntingPriority.HIGHEST,Java.loadClass('net.neoforged.neoforge.event.entity.player.PlayerInteractEvent$RightClickBlock'),e => XHHunting.interact(e));
+NativeEvents.onEvent(XHHuntingPriority.LOWEST,Java.loadClass('net.neoforged.neoforge.event.tick.PlayerTickEvent$Post'),e => XHHunting.tick(e));

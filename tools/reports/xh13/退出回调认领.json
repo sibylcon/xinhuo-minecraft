@@ -1,0 +1,16 @@
+{
+  "任务": "XH13 退出与重登延迟成长回调",
+  "实施": "gpt-6.1-terra/xhigh，实际费用未知；Sol/xhigh 独立复核",
+  "认领源SHA256": {
+    "pack/kubejs/server_scripts/26_collections.js": "8ec31aab6fa312782b7d4f39875b8031e8a23073adb9005947495f3aad2c17a4",
+    "pack/kubejs/server_scripts/27_level.js": "85471972eece7e2ef291930c5334cd333aca257166ac3228a14b7c7c112a100"
+  },
+  "完整静态检查": "两个源及整个 pack 的 JS 均通过 node --check，706 个 pack JSON 解析通过。",
+  "已保存源SHA256": {
+    "pack/kubejs/server_scripts/26_collections.js": "1a22ee5d5282f64d798fe45e75e74cf52319fd209bc6834a8b8c5b91d5d82ce8",
+    "pack/kubejs/server_scripts/27_level.js": "52b1b383afa55251f98d3d1a9839bd42a3593f26c252eec015c59fe372079878",
+    "tools/scenarios/xh13_logout.js": "e6bfcd34ed847d85e8762cbf560efc4c7efbabf2f4a960cadc0bc828128a79f3"
+  },
+  "实现": "收藏延迟任务以玩家对象与令牌去重；退出撤销本对象任务，重生为替换对象重新排队，执行前确认当前在线实例。首领延迟任务按 UUID 找当前在线实例。同步收藏检查与等级接口未加在线闸门。",
+  "状态": "两轮报告均保留。末轮真实收割、同 tick 重登、旧实例及真实磁盘不变、首档唯一补领已证；重生复合断言失败且分量未记录，首领未执行。旧 respawn 夹具缺连接指向更新属新证据，但本失败具体原因未定。按两轮夹具止线由 Sol 接手，详退出回调首轮.json、退出回调二轮.json。自然路线、断电和多人未验收。"
+}

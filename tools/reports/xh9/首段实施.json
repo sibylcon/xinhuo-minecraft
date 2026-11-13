@@ -1,0 +1,100 @@
+{
+  "执行": "gpt-6.1-terra/xhigh",
+  "费用": "未知",
+  "状态": "实施与服务端自测完成，待Sol异模型独立复核；完整XH6、自然路线与发布验收仍待集成。",
+  "变更": [
+    "首段下一步分眼前、随手、长期，读取权威等级、晋升状态、研究、试炼及旅行服务开放状态",
+    "本人研究两路线和晋升四材料来源可点击；钱料缺口即时显示；保留原晋升报价/支付和旅行支付",
+    "死亡后历史/遗体提示及现有旅行入口，真实死亡取回未测"
+  ],
+  "首轮": {
+    "报告": "tools/reports/scenario/xh9-1114-0400.json",
+    "结果": "35/35",
+    "范围": "服务端生存模拟连接和真实原生菜单点击；等级、研究、完整试炼和二阶为隔离夹具准备，不证明自然行为或真实晋升",
+    "差集": "与xh11_armor_diagnose-1114-0355相比30种错误签名无新增或数量增加"
+  },
+  "快照": {
+    "pack/kubejs/server_scripts/22_guild_ui.js": "9f0a12098f80f11ca0c0acc83fb9f40179c17f8979ad4406297168a4dc8f73a8",
+    "pack/kubejs/config/liandong_handbook.json": "b2c5454aa86b7d0e8c269124a96f450b5978d589dafa83d3875d718131f89efc",
+    "pack/mods/xinhuo-region-0.1.0.jar": "e41e4e17a2d6ffff6467b25ca098aa27c6c9e12b07da1f79790076c82fbc7484",
+    "tools/scenarios/_lib.js": "9304f383e689e048dc5bddd78097e1131ebc96bd15a5d4bf9dd9c01db9bc711f",
+    "tools/scenarios/xh9.js": "6febf016d426f96479d7cd00f67f03e6742526aa57cb00d494f13b575a14d52c"
+  },
+  "datacheck": "退出1：猎场相关数据6项、通道116项、本机region配置不同1项；已交Sol及XH6执行者处理，不归本卡静默忽略。",
+  "待验": [
+    "Sol异模型独立复核，包括明知缺口与真实点击",
+    "XH6正式猎场、实际旅费支付与自然晋升全链",
+    "实际旅行返程与自然死亡路径、图形客户端/真人/长期体验",
+    "datacheck XH6数据/通道与配置差集由Sol统筹"
+  ],
+  "回归": {
+    "y5": {
+      "报告": "tools/reports/scenario/y5-1114-0404.json",
+      "结果": "48/48",
+      "日志": "旧夹具读取p.inventoryMenu新增已定界的RecipeBookCategories错误1条",
+      "场景SHA": "b6f7d14ea840898f8d17ded993545cbe9ea648da017e6e9447765ca5a9237dbb",
+      "追加": "后补原收藏满档分支；新夹具需重跑，不沿用旧结果。"
+    },
+    "y11b": {
+      "报告": "tools/reports/scenario/y11b-1114-0407.json",
+      "结果": "126/126",
+      "日志": "旧夹具读取p.inventoryMenu新增已定界的RecipeBookCategories错误1条",
+      "GUI SHA": "9f0a12098f80f11ca0c0acc83fb9f40179c17f8979ad4406297168a4dc8f73a8"
+    },
+    "h2误漏维度": {
+      "报告": "tools/reports/scenario/h2-1114-0409.json",
+      "结果": "34通过2失败",
+      "说明": "启动遗漏场景要求--dim，主城出生地地面与NPC地板均为air；保留首轮并按场景头指定维度重跑，不更改断言。"
+    },
+    "h2": {
+      "报告": "tools/reports/scenario/h2-1114-0411.json",
+      "结果": "36/36",
+      "参数": "--dim ops/hub/lihuajing3/dimension-1.21.1",
+      "日志": "相对XH9基线，旧夹具读取p.inventoryMenu触发RecipeBookCategories 1条，另有Supplementaries及网络超时签名；留原始证据。",
+      "GUI SHA": "9f0a12098f80f11ca0c0acc83fb9f40179c17f8979ad4406297168a4dc8f73a8"
+    },
+    "k3旧夹具": {
+      "报告": "tools/reports/scenario/k3-1114-0414.json",
+      "结果": "77通过2失败",
+      "原因": "旧七技能单行坐标与现行八技能两行不符；交易/安全/物品断言未失败",
+      "原场景SHA": "99eef35e4b12967d8e4c8ae71b7aa66f67a850760dabd9889338ccb97264db2c",
+      "修后场景SHA": "60bffd891807a1c6176d05593790a0989b0b338c45f1ab3cb7139323df74347b",
+      "后续": "仅修两项技能布局/采矿坐标，原验证项保留，待重跑"
+    },
+    "k3": {
+      "报告": "tools/reports/scenario/k3-1114-0418.json",
+      "结果": "79/79",
+      "场景SHA": "60bffd891807a1c6176d05593790a0989b0b338c45f1ab3cb7139323df74347b",
+      "GUI快照": "602ed16da1cd64e027f69b601d37442651bb9d4f05c857409867dd89f1db3dc7",
+      "日志": "相对XH9基线，旧夹具读取p.inventoryMenu触发RecipeBookCategories；NeoForge版本查询连接超时；Yggdrasil测试玩家profile查询返回HTML并引起authlib JSON异常，原始日志保留。"
+    },
+    "y5最终": {
+      "报告": "tools/reports/scenario/y5-1114-0424.json",
+      "结果": "57/57",
+      "GUI SHA": "de742697b124d715cdfc1b2907a37cf5019cb79e1f9087aeaee62bb238245aa3",
+      "场景SHA": "e8689f87229ca403b8bcd34768f5e98e387164a6fa23e66c60d26a0fe8437bf0",
+      "说明": "恢复原收藏满档、真实点击覆盖；相对当前XH9日志新增1条RecipeBookCategories，源于该旧夹具显式读取p.inventoryMenu。"
+    }
+  },
+  "回归夹具哈希": {
+    "tools/scenarios/y5.js": "b6f7d14ea840898f8d17ded993545cbe9ea648da017e6e9447765ca5a9237dbb",
+    "tools/scenarios/y11b.js": "8199c530fa438987309948d425090324a13a34aa11026be0b5979b56c2a73114"
+  },
+  "当前主场景": {
+    "报告": "tools/reports/scenario/xh9-1114-0421.json",
+    "结果": "47/47",
+    "GUI SHA": "de742697b124d715cdfc1b2907a37cf5019cb79e1f9087aeaee62bb238245aa3",
+    "场景SHA": "294d90f01be3d98ddc4affda275b4542223532b308df769cf5671286a9cef073",
+    "验证": "真实菜单槽点击、资格控制设备提示、猎场关闭与路费不足、科技/魔法材料来源与实时缺口；真实死亡原生重生后零余额打开手册及旅行页，靠近遗体后实际交互并快捷取回预置铁镐。",
+    "边界": "等级、研究、试炼、二阶、死亡位置/物品与重生后靠近遗体为夹具准备；未验证自然晋升、客户端、实际返程或自然死亡。",
+    "日志差集": "相对同access/jar的k3-1114-0418：Supplementaries贡献者读取失败1条、HTTP超时4条；原始日志保留。"
+  },
+  "当前源哈希": {
+    "pack/kubejs/server_scripts/22_guild_ui.js": "de742697b124d715cdfc1b2907a37cf5019cb79e1f9087aeaee62bb238245aa3",
+    "pack/kubejs/config/liandong_handbook.json": "b2c5454aa86b7d0e8c269124a96f450b5978d589dafa83d3875d718131f89efc",
+    "tools/scenarios/xh9.js": "294d90f01be3d98ddc4affda275b4542223532b308df769cf5671286a9cef073",
+    "tools/scenarios/y5.js": "e8689f87229ca403b8bcd34768f5e98e387164a6fa23e66c60d26a0fe8437bf0",
+    "tools/scenarios/y11b.js": "8199c530fa438987309948d425090324a13a34aa11026be0b5979b56c2a73114",
+    "tools/scenarios/k3.js": "60bffd891807a1c6176d05593790a0989b0b338c45f1ab3cb7139323df74347b"
+  }
+}

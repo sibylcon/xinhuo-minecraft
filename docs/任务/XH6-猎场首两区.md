@@ -1,8 +1,8 @@
 # XH6 猎场首两区
-状态：⬜ 11-12 Codex 总监按薪火新设计写卡 ｜ 档位：合并 ｜ 推荐：主程 ｜ 依赖：P15b、XH1、XH3、XH8、XH11 ｜ 要起测试服：是
+状态：🔄 11-14 Terra实施正式首两区 ｜ 档位：合并 ｜ 推荐：主程 ｜ 依赖：XH1/XH3、XH8已证服务、XH11已证使用端、P15d已证原生核心 ｜ 要起测试服：是
 写入范围：`pack/kubejs/data/liandong/dimension/` 与 `dimension_type/`（新增猎场）、`pack/kubejs/data/liandong/worldgen/`（猎场设置）、`pack/kubejs/config/liandong_hunting.json`（新）、`pack/kubejs/server_scripts/xh_hunting.js`（新）、`pack/kubejs/config/liandong_menu.json`、`pack/kubejs/server_scripts/22_guild_ui.js`（猎场入口）、`pack/kubejs/data/`（猎场相关刷怪与掉落覆盖）、对应中文语言文件、`tools/scenarios/xh6.js`、`tools/reports/xh6/`、`tools/reports/costaudit/`；本卡；STATUS 自己那行；`docs/踩坑.md` 追加
-执行模型：gpt-6.1-sol ｜ 建议推理强度：high
-独立复核者：gpt-6.1-terra/high
+执行模型：gpt-6.1-terra ｜ 建议推理强度：xhigh
+独立复核者：gpt-6.1-sol/xhigh
 顾问复审：11-13用户转交[main@06ff0f5](https://github.com/sibylcon/xinhuo-minecraft/tree/06ff0f57bb1d8bbd2e862558ec3a337959dcc049)真实回复，本次仅源码、差异及证据一致性复审，未重跑游戏场景。采纳仅使用P15b对应已证能力，神化真实生成、属性、掉落及跨区须补证，理由为探针自算档位不能证明区域隔离。
 
 ## 目标
@@ -41,3 +41,28 @@
 ## 顺手发现
 
 ## 验收记录
+
+## 11-14持续目标激活
+
+Sol裁定按P15d现已独立实跑的生成、精英延迟、地面原生宝石和替身继承接口开始正式首两区实现。原生概率、冷却、自然生成及正式区集成仍据实取证；它们与完整M1状态继续保留。技术源由熟悉接口的Terra/xhigh实施，Sol/xhigh独立亲跑，阶段内连续修正与集成。
+
+本批写入范围由以下边界展开完整文件清单并留哈希后开工：pack/config/xinhuo_region.json；pack/kubejs/config/liandong_hunting.json；pack/kubejs/config/liandong_services.json（只绑定既有两路目的地与启用状态，价格/折扣保持既有源）；pack/kubejs/server_scripts/xh_hunting.js；pack/kubejs/server_scripts/xh_trial.js（接真实探索与最终凭证）；pack/kubejs/server_scripts/xh_research.js（只更新已有末段试炼提示）；pack/kubejs/data/liandong/dimension/hunting.json、dimension_type/hunting.json、worldgen/下猎场专用新文件；pack/kubejs/data/minecraft/tags/worldgen/biome/has_structure/下猎场新增引用；pack/kubejs/data/liandong/loot_table/hunting/；pack/kubejs/data/minecraft/loot_table/chests/下本次选定结构的精确表；pack/kubejs/data/enhancedcelestials/内猎场专用维度设置；tools/scenarios/xh6.js、xh6_review.js（Sol）；tools/reports/xh6/、tools/reports/costaudit/本批生成产物。真实需写的资源名先列入本卡报告，已有整文件若被他人认领须协调。22_guild_ui、经济事务、Java源码和jar由Sol保管，本批复用现有旅行页自动列出服务，暂时只读。
+
+实现沿一维度十区接口、只开I/II，区ID固定hunting_1/hunting_2，原生tier按22b第14的1–2阶映射均为HAVEN，引用唯一配置边界。I用XH3近战候选、II用其远程候选，区间缓冲、安全落点与合法撤离可见。资格、跨区伤害/战利品按实际来源核；新来源尚未实证时既有家园供料继续服务。服务只按XH8已报价路线收费，基础回家与已有传送便利沿现行行为。正式结构自然生成与双人Lootr合法独立奖励保留原验收，资料依据用实际jar；必要数据优先复用现成世界生成与模组机制。
+
+探索从真实生存玩家进入I并实际离开安全落点、走到战斗探索区域建立本人证据。用服务器已接受的移动/行走统计和实际位置核验，传送坐标本身只完成入场。XHTrial完成仍要求既有三次自然僵尸有效贡献及此独立探索凭证，购买/拾取不代替。判据技术落地写清楚，资格持久化、重登与一次性晋升集成沿XH7，不用预设条件充当自然闭环。按维度/区域限量采样，新增tick逻辑说明数据途径的具体缺口及频率，性能留QA-001。
+
+测试机由当前队列协调，先准备源与数据，完整语法/JSON/注册表核查后再合批起服；空服动作、实际自然生成、准备资源的功能场景、无供料的自然旅程各按真实边界记。旧失败无新证据不复跑。费用未知，需扩Java接口或其它共享文件时给精确缺口交Sol合并，用户无需技术选择。
+
+- 技术资源路径补齐为pack/kubejs/data/liandong/enhancedcelestials/lunar/dimension_settings/hunting.json与pack/kubejs/data/liandong/tags/worldgen/structure/hunting_ruin.json。为减少纯路径纠错往返，本批可在liandong命名空间新建文件名hunting*或xh_hunting*的猎场专用数据资源，先登记完整路径/哈希到认领报告，已有文件与其它命名空间仍按原范围互斥。
+- Sol已按配置原约束将首晋规则ID升至xh1:promotion_2_v2，数字条件保持；该完整共享文件由Sol保管，证据见tools/reports/xh7/规则升级.json。新真实探索与付费凭证按新规则签发，旧本地支付夹具记录仅作技术历史。
+
+- 神化原生维度类型规则精确补入pack/kubejs/data/apotheosis/data_maps/dimension_type/invader_spawn_rules.json，replace:false且本批仅添加liandong:hunting键，复用原数据映射合并机制；原维度键继续沿原资源。实际原生精英候选可在liandong猎场专用资源下登记后实现。
+
+- 11-14 Sol复核权威22b第14、22a五档映射和22c Q2，纠正本批先前I=HAVEN/II=FRONTIER的工程指令。正式首两区均HAVEN，近战/远程机制区别保持；既有FRONTIER测试作为准备的跨档适配能力证据保留，正式二区按正确档位重测。此修正沿用现行设计，不提升玩家成长速度。
+
+- Sol接手地表移动两次夹具止线，使用tools/scenarios/xh6_review.js独立处理原生teleport确认及完整场景亲跑，原两份失败报告保留。Terra/xhigh追加独立自然刷怪专项，范围tools/scenarios/xh6_natural.js、tools/reports/xh6/自然刷怪*.json。原生夜晚/难度与二区资格可作准备，但不得命令生成实体或调整出生概率；监听NATURAL与实际实体/来源，短窗无怪据实未证。该项由Sol独立核实，仍非无供料自然旅程。
+
+- 11-14 Sol/xhigh独立xh6_review二轮48/48，含地表100tick步行、生产首开绑定、双人Lootr不重领、188GLM/28遗物43配置核验、两区付费/攻击/越界和原家返回。首轮发现ResourceKey.equals生产异常由Terra修复再过；详tools/reports/xh6/独立结论.json。自然刷怪/真实旅程与完整日志差集仍待，服务保持关闭。
+
+- 自然观察两轮夹具止线后，Sol接手tools/scenarios/xh6_natural_review.js：原生重登把GameTestHelper$2（isCreative恒true）换成普通ServerPlayer，逐人记录生存/区位/连接，保留原NATURAL→Join→世界实体断言。此前二号开箱/二区样本同属匿名子类，需在xh6_review给第二人重登并补显式非创造断言后复验，旧48项保留能力边界。

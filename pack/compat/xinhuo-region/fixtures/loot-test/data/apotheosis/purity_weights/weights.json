@@ -1,0 +1,105 @@
+{
+  "type": "apotheosis:purity_weights",
+  "weights": {
+    "haven": {
+      "cracked": {
+        "weight": 1
+      },
+      "chipped": {
+        "weight": 0
+      },
+      "flawed": {
+        "weight": 0
+      },
+      "normal": {
+        "weight": 0
+      },
+      "flawless": {
+        "weight": 0
+      },
+      "perfect": {
+        "weight": 0
+      }
+    },
+    "frontier": {
+      "cracked": {
+        "weight": 0
+      },
+      "chipped": {
+        "weight": 1
+      },
+      "flawed": {
+        "weight": 0
+      },
+      "normal": {
+        "weight": 0
+      },
+      "flawless": {
+        "weight": 0
+      },
+      "perfect": {
+        "weight": 0
+      }
+    },
+    "ascent": {
+      "cracked": {
+        "weight": 0
+      },
+      "chipped": {
+        "weight": 0
+      },
+      "flawed": {
+        "weight": 1
+      },
+      "normal": {
+        "weight": 0
+      },
+      "flawless": {
+        "weight": 0
+      },
+      "perfect": {
+        "weight": 0
+      }
+    },
+    "summit": {
+      "cracked": {
+        "weight": 0
+      },
+      "chipped": {
+        "weight": 0
+      },
+      "flawed": {
+        "weight": 0
+      },
+      "normal": {
+        "weight": 1
+      },
+      "flawless": {
+        "weight": 0
+      },
+      "perfect": {
+        "weight": 0
+      }
+    },
+    "pinnacle": {
+      "cracked": {
+        "weight": 0
+      },
+      "chipped": {
+        "weight": 0
+      },
+      "flawed": {
+        "weight": 0
+      },
+      "normal": {
+        "weight": 0
+      },
+      "flawless": {
+        "weight": 0
+      },
+      "perfect": {
+        "weight": 1
+      }
+    }
+  }
+}

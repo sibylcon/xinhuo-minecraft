@@ -46413,6 +46413,106 @@
       "结论": "正常",
       "审查组": "liandong/改伤害",
       "理由": "XH11按有效文明阶位拒绝受限主手近战，本批仅该入口；其他伤害通道待对应卡。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "传送",
+      "来源": "pack/kubejs/server_scripts/xh_hunting.js#afab28d213331230",
+      "指纹": "27ad17bbda729fdf5674dd75e80a002874bc951cfadb77cd6564ff71da2a86e3",
+      "侧": "玩家",
+      "结论": "正常",
+      "审查组": "P20/XH6/XH11-11-14",
+      "理由": "11-14 XH6将未授权区真实玩家返回既有一区安全落点，坐标读唯一旅行配置，无额外高级目的地或付费绕行；正式动态与独立按XH6保留。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "属性",
+      "来源": "pack/kubejs/data/liandong/apothic_elites/hunting/hunting_archer.json#6bfdead4245619e9",
+      "指纹": "9fc319270f920d87339632548668c235f9427a14e2d5832d9b37ecb70ab86c0a",
+      "侧": "怪物",
+      "结论": "正常",
+      "审查组": "P20/XH6/XH11-11-14",
+      "理由": "11-14 XH6原生精英候选仅猎场、HAVEN和声明实体，生成概率0.01，加最大生命与原生装备。首两区同Haven；自然概率和战力完整验收仍待XH6/QA。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "属性",
+      "来源": "pack/kubejs/data/liandong/apothic_elites/hunting/hunting_archer.json#ea2fe6da40ab00e0",
+      "指纹": "d975fe749d0e44c41b6142bc74a8f44db2f5b02a481175448f92f7e02799743f",
+      "侧": "怪物",
+      "结论": "正常",
+      "审查组": "P20/XH6/XH11-11-14",
+      "理由": "11-14 XH6原生精英候选仅猎场、HAVEN和声明实体，生成概率0.01，加最大生命与原生装备。首两区同Haven；自然概率和战力完整验收仍待XH6/QA。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "属性",
+      "来源": "pack/kubejs/data/liandong/apothic_elites/hunting/hunting_zombie.json#6bfdead4245619e9",
+      "指纹": "d6e31a74b63582f4bf744fa0da8923d9e87cb2344dbf66f27241b0dd05429463",
+      "侧": "怪物",
+      "结论": "正常",
+      "审查组": "P20/XH6/XH11-11-14",
+      "理由": "11-14 XH6原生精英候选仅猎场、HAVEN和声明实体，生成概率0.01，加最大生命与原生装备。首两区同Haven；自然概率和战力完整验收仍待XH6/QA。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "属性",
+      "来源": "pack/kubejs/data/liandong/apothic_elites/hunting/hunting_zombie.json#ea2fe6da40ab00e0",
+      "指纹": "6cd6cc4011e65d3204e169dbbf18f5763b69bedbe59c9eb76b5a6ae173e4e61a",
+      "侧": "怪物",
+      "结论": "正常",
+      "审查组": "P20/XH6/XH11-11-14",
+      "理由": "11-14 XH6原生精英候选仅猎场、HAVEN和声明实体，生成概率0.01，加最大生命与原生装备。首两区同Haven；自然概率和战力完整验收仍待XH6/QA。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "改伤害",
+      "来源": "pack/kubejs/server_scripts/xh_hunting.js#be7466bd83957fa6",
+      "指纹": "a7fc04dca5952a17d73d722167bbb2525e78f04d3fd722f7cf9cfe923d46d635",
+      "侧": "玩家/怪物",
+      "结论": "正常",
+      "审查组": "P20/XH6/XH11-11-14",
+      "理由": "11-14 XH6仅在资格或出生区/战斗区不符时取消伤害，不放大伤害或直接签试炼。跨区局部反证已证，正式区完整独立仍待XH6。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "改伤害",
+      "来源": "pack/kubejs/server_scripts/xh_hunting.js#bf3458516c84cc42",
+      "指纹": "ab049017b9972315ff7364b1387855b2938dd714ba5d8748a6c1a70ff248bfd2",
+      "侧": "玩家/怪物",
+      "结论": "正常",
+      "审查组": "P20/XH6/XH11-11-14",
+      "理由": "11-14 XH6仅在资格或出生区/战斗区不符时取消伤害，不放大伤害或直接签试炼。跨区局部反证已证，正式区完整独立仍待XH6。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "药水",
+      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#76e486f668cec95d",
+      "指纹": "3c187a6dd426a3224f4bc6dd2aff591adcaed4aa9f0a17ec1c5249860195a9a8",
+      "侧": "环境",
+      "结论": "不需管",
+      "审查组": "P20/XH6/XH11-11-14",
+      "理由": "11-14 XH6本文件effects为环境颜色或维度天空效果ID，已核完整JSON，此处未向实体施加药水。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "药水",
+      "来源": "pack/kubejs/data/liandong/worldgen/biome/hunting.json#5ae51124212265ec",
+      "指纹": "95be7e4d885cb400e0bd1f18c389a421b60839e6a2a6384826c203dc40471945",
+      "侧": "环境",
+      "结论": "不需管",
+      "审查组": "P20/XH6/XH11-11-14",
+      "理由": "11-14 XH6本文件effects为环境颜色或维度天空效果ID，已核完整JSON，此处未向实体施加药水。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "改伤害",
+      "来源": "pack/kubejs/server_scripts/xh_access.js#f8dacde8b1c7a09d",
+      "指纹": "9c3307803c54f1458de2888195ff5a29935b09a90c942471cd7a8696949c2b6d",
+      "侧": "玩家",
+      "结论": "正常",
+      "审查组": "P20/XH11-11-14",
+      "理由": "钻石工具挖掘门只在LeftClickBlock.START复用主手有效阶攻击权限；STOP/ABORT保留原生清理，实际破坏再经BreakEvent鉴权。Root12与独立去重33通过支持拦截与耐久；独立直接destroyBlock掉落1项仍待定位，不据此宣称整卡完成。"
     }
   ]
 }

@@ -1,0 +1,32 @@
+{
+  "时间": "2026-11-14T06:05:13.962998",
+  "独立复核者": "Sol/xhigh，与Terra实施独立，费用未知",
+  "命令": "LD_TEST_HOST=ld-test tools/scripts/remote.sh scenario xh9_review",
+  "结果": {
+    "通过": 48,
+    "失败": 0,
+    "退出码": 0
+  },
+  "报告": "tools/reports/scenario/xh9_review-1114-0600.json",
+  "源SHA256": {
+    "pack/kubejs/server_scripts/22_guild_ui.js": "de742697b124d715cdfc1b2907a37cf5019cb79e1f9087aeaee62bb238245aa3",
+    "pack/kubejs/config/liandong_handbook.json": "b2c5454aa86b7d0e8c269124a96f450b5978d589dafa83d3875d718131f89efc",
+    "pack/mods/xinhuo-region-0.1.0.jar": "ce71ac5e2996e244c24a075176467bd5ccbcfc6ce61437dfca4b82d253c842e4",
+    "tools/scenarios/_lib.js": "91e5ef493b36c6e3a35d1f2ae35195e351f57ce2d0d2d4068b4d58e400b57af1",
+    "tools/scenarios/xh9_review.js": "8adca2d316291699c6d8a58af42e2ed49477f37bc2afc85b0e8345782ecfa2f1",
+    "tools/reports/scenario/xh9_review-1114-0600.json": "2bedc65a42988d8527d6ff3315a6810e3eae593a176fa1809878da4e9b211d9c"
+  },
+  "已证": [
+    "原47项不放宽，另核重生连接listener已指新实体。",
+    "普通生存在线角色真实点击菜单、三类下一步、两路研究、四料来源、旅行与晋升实时缺口。",
+    "明知缺一材料、缺试炼、未开放、已升二阶反证。",
+    "真实原生死亡和重生，零余额开手册，靠近遗体准备后真实右键和快捷点击取回铁镐。"
+  ],
+  "失败历史": "首轮0553普通生存断言已过，Root新增getClass诊断在Rhino不可用。按精确错误换instanceof，生产与全部原断言未改，唯一复跑48项通过。",
+  "未完成": [
+    "完整自然旅程指引、五分钟空档指标和首次晋升耗时",
+    "长途返尸、客户端、真人和长期",
+    "正式猎场开放后的完整自然闭环"
+  ],
+  "日志": "35种原报告签名含Screen和HTTP等，未称ERROR清零。"
+}

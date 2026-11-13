@@ -1,0 +1,30 @@
+{
+  "任务": "XH11四件原版钻石甲使用门",
+  "独立复核者": "Sol/gpt-6.1-sol/xhigh，实施Terra；费用未知",
+  "时间": "2026-11-14T05:46:52+08:00",
+  "源SHA256": {
+    "pack/kubejs/server_scripts/xh_equipment.js": "73b9b456cfbe874e4bb6ee81b5008f9ae353eb9a8d180ce8c479d6210e4259d6",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/EquipmentAccess.java": "f350c99f955e6086d042231cb9b872f852d927a8fc67dd229eb5dc8b5384e099",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/ArmorSlotAccessMixin.java": "5c868768c313737eff6eaf9bbb0fc4872501fee9852d49584719e94c68f53ca3",
+    "pack/mods/xinhuo-region-0.1.0.jar": "ce71ac5e2996e244c24a075176467bd5ccbcfc6ce61437dfca4b82d253c842e4",
+    "tools/scenarios/xh11_equipment_review.js": "7a60c8e5da2ec12d29c07991d6d86ba4adc1604c0ff4df186a8e0f3b7d06fd81"
+  },
+  "动态": "tools/reports/scenario/xh11_equipment_review-1114-0529.json",
+  "结果": {
+    "通过": 22,
+    "失败": 0
+  },
+  "已证": [
+    "原生槽点击/快捷低阶拒穿，合法实际可穿；发射装备原生入口保留物品。",
+    "保护IV合法甲实际3伤，空甲6伤；同tick已穿降阶在LOWEST伤害事件可见槽AIR/护甲0，实际6伤，原物1。",
+    "满包暂存经真实磁盘重登后腾空自动归还一次，原组件/耐久保留。",
+    "未知版本、混合损坏列表和clone冲突反例保留原始NBT且拒绝部分提交。"
+  ],
+  "失败追踪": "作者先前发射准备失败已定位teleport ACK夹具；同tick伤害合取失败未定因。Root保持原断言加入只读事件轨迹后22项通过，未改生产源，不能倒推原失败根因。",
+  "未测": [
+    "作者原生重生后归还待listener.player夹具补全定向复验",
+    "跨Java正常暂存恢复、实际发射器方块fallback、图形端、长期及性能",
+    "其他装备与持续机器权限整卡余项"
+  ],
+  "边界": "资格与物品是隔离准备，普通生存真实槽点击/实际受伤。不是自然升级或M1完整闭环。"
+}

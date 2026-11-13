@@ -7,6 +7,7 @@ var LDCollections = (() => {
   var RL = Java.loadClass('net.minecraft.resources.ResourceLocation');
   var API = Java.loadClass('net.puffish.skillsmod.api.SkillsAPI');
   var FakePlayer = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayer');
+  var Objects = Java.loadClass('java.util.Objects');
   var pending = {}, customSeen = {}, warned = {};
   var minedByBlock = {}, harvestByBlock = {}, killedBy = {}, depositByItem = {};
   var maxPoints = 5 * cfg.collections.length;
@@ -145,9 +146,16 @@ var LDCollections = (() => {
   function later(p) {
     if (isFake(p)) return;
     var key = String(p.uuid);
-    if (pending[key]) return;
-    pending[key] = true;
-    p.server.scheduleInTicks(1, () => { pending[key] = false; check(p); });
+    if (pending[key] && Objects.equals(pending[key].player, p)) return;
+    // 新登录或重生的新对象有自己的令牌；旧回调不能清掉它的队列。
+    var task = {player: p}, server = p.server, id = p.getGameProfile().getId();
+    pending[key] = task;
+    server.scheduleInTicks(1, () => {
+      if (pending[key] !== task) return;
+      delete pending[key];
+      var current = server.getPlayerList().getPlayer(id);
+      if (current && Objects.equals(current, task.player)) check(current);
+    });
   }
   function preview(p) {
     if (isFake(p)) return [];
@@ -232,9 +240,14 @@ var LDCollections = (() => {
     if (key && killedBy[String(key)]) later(p);
   });
   PlayerEvents.loggedIn(e => later(e.player));
+  PlayerEvents.respawned(e => later(e.player));
   PlayerEvents.loggedOut(e => {
-    var key = String(e.player.uuid);
-    delete customSeen[key]; delete pending[key]; delete warned[key];
+    var p = e.player, key = String(p.uuid);
+    var current = p.server.getPlayerList().getPlayer(p.getGameProfile().getId());
+    if (current && !Objects.equals(current, p)) return;
+    delete customSeen[key];
+    if (pending[key] && Objects.equals(pending[key].player, p)) delete pending[key];
+    delete warned[key];
   });
   // 鱼与繁殖没有合适的方块事件：每 200 tick 只读这两个自定义统计，涨了才查。
   ServerEvents.tick(e => {

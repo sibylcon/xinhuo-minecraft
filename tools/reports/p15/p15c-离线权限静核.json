@@ -1,0 +1,26 @@
+{
+  "状态": "静态分析及场景准备完成；未起服，未通过",
+  "模型": "gpt-6.1-terra/xhigh，实际费用未知",
+  "范围": "离线读取前置，未实现持续机器授权",
+  "输入SHA256": {
+    "pack/kubejs/server_scripts/27_level.js": "85471972eece7e2ef291930c5334cd333aca257166ac3228a14b7c7c112a100",
+    "pack/kubejs/server_scripts/24_skills.js": "f69d148bbf4d4639c264c3983a69f04ec4661368172f61eb202fe197ac835456",
+    "tools/scenarios/_lib.js": "9304f383e689e048dc5bddd78097e1131ebc96bd15a5d4bf9dd9c01db9bc711f",
+    "test-server/mods/puffish_skills-0.19.2-1.21-neoforge.jar": "d96e4b5735bd05c7210892f75bf078a0a4cac67a8d99f28076e5a4a57fd4e2cd",
+    "test-server/libraries/net/minecraft/server/1.21.1-20240808.144430/server-1.21.1-20240808.144430-srg.jar": "26ca9c40d7e1681190b428583c38816852218e78df3f8bdb60a59a78503aec71"
+  },
+  "静态事实": [
+    "LDLevel.stage 调用 verifiedStage 和 level，依赖 LDSkills、收藏、统计和进度；不能只解析个人阶位 NBT 复制简化公式。未知文明版本返回 0；stage 本身不校验成长版本或迁移是否就绪，不能把返回 0 等同已确认安身。",
+    "PlayerList.remove 保存真实在线玩家，停止进度监听并移除该 UUID 的统计和进度缓存；ServerPlayer 构造又取得并缓存统计和进度，进度实例绑定该影子。不得对未注册影子调用 remove，因为它先保存并广播。",
+    "PlayerAdvancements 构造时 load、检查无条件进度并注册监听；字节码对空 criteria 条目可执行 rewards.grant。静态扫描 test-server 全部模组 jar 与 pack 的 data/*/advancement JSON，空 criteria 条目为 0；未覆盖运行时生成或覆盖，未证实本包真实触发奖励。",
+    "PlayerDataStorage.load 在缺失或解析失败时可能备份并加载旧档，并触发 NeoForge LoadFromFile 事件；不具有普遍无副作用承诺。",
+    "Pufferfish ServerData.getPlayerData 通过 UUID computeIfAbsent，技能分类读取也会 computeIfAbsent；ServerData.isDirty 恒为 true，缺项会影响真实 SavedData 与随后保存。"
+  ],
+  "场景方法": "隔离玩家仅用夹具设置阶位与经验，在线对照后原生退出保存；影子不注册、不配置连接，探针不主动发包，也不调用保存或 remove；单主线程比较玩家、账本与技能文件 SHA256、在线列表及内存序列化。没有对所有模组广播抓包；影子构造的缓存和监听副作用已知，试验不等于生产安全。",
+  "不足": [
+    "预备分别对两位夹具玩家真实下线后读取安身与开拓；资格为夹具构造，不是真实自然晋升，动态结果待实跑。",
+    "静态尚不能保证影子创建、加载及技能读取的隔离；SHA256 可见性和正常读取需隔离服实跑。",
+    "未就绪及未知成长版本必须保守拒绝；未设计和实现完整机器鉴权、离线失权传播或持久平台。",
+    "待 Sol 独立复核；不重复既有 Owner、盆过滤和单离合证据。"
+  ]
+}

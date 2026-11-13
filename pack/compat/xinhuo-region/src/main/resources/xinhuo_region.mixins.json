@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "package": "cn.xinhuo.region.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "MobEventsMixin",
+    "LootMixin",
+    "ArmorSlotAccessMixin",
+    "ArmorSlotAccessMixin$EquipmentChangesInvoker",
+    "ArmorSlotAccessMixin$ArmorDispenseMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

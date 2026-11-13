@@ -7,6 +7,8 @@
 //                                 isCreative() 恒为 true，setGameMode 改不了；被测逻辑有创造放行时要先关放行（G1 验收）。
 //   LDTest.online(server, {stayInWorld: true})  同上，但不走首登进主城（50_hub 在登录 1 tick 后把新玩家送进 liandong:hub，
 //                                 要在主世界开门、打怪的场景必须用这个，否则人被拉走、门判附近无人停第 0 波，F32 复查）。
+//   LDTest.online(server, {tickConnection: true})  将未注册的内存连接加入原生连接列表，由服务器推进连接及玩家完整 tick；
+//                                 默认不注册。relogin 复用同一连接，cleanup 仅移除本夹具新增的注册，长时保活未测。
 //   LDTest.cleanup(server)        finally 里调用：移出玩家列表、释放通道、注销监听。
 var LDTest = (() => {
   var FP = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayerFactory');
@@ -14,7 +16,7 @@ var LDTest = (() => {
   var UUID = Java.loadClass('java.util.UUID');
   var SP = Java.loadClass('net.minecraft.server.level.ServerPlayer');
   var CI = Java.loadClass('net.minecraft.server.level.ClientInformation');
-  var onlines = [], channels = [];
+  var onlines = [], channels = [], tickConnections = [];
 
   // level 可选：直接生在该维度（不入维度、不 tick）。无连接玩家跨维度 teleportTo 会让模组发包空指针（h2-1103-2319）。
   function player(server, name, profile, level) {
@@ -58,7 +60,16 @@ var LDTest = (() => {
     try { p = new GH(new GI(fn, Rotation.NONE, world, Retry.noRetries())).makeMockServerPlayerInLevel(); }
     finally { bus.unregister(sync); if (stay) bus.unregister(stay); }
     onlines.push(p);
-    channels.push(p.connection.getConnection().channel());
+    var connection = p.connection.getConnection();
+    channels.push(connection.channel());
+    if (opts && opts.tickConnection) {
+      var connections = server.getConnection().getConnections();
+      if (!connection.isConnected()) throw Error('模拟连接未打开，不能注册原生tick');
+      if (!connections.contains(connection)) {
+        connections.add(connection);
+        tickConnections.push({connections: connections, connection: connection});
+      }
+    }
     return p;
   }
 
@@ -78,17 +89,27 @@ var LDTest = (() => {
   function respawn(server, p) {
     var q = server.getPlayerList().respawn(p, false, Java.loadClass('net.minecraft.world.entity.Entity$RemovalReason').KILLED);
     onlines.push(q);
+    // 原生 handleClientCommand 在 respawn 返回后切换监听器的玩家，后续连接 tick 才会推进替身。
+    q.connection.player = q;
     return q;
   }
 
   function cleanup(server) {
     var notes = [];
+    tickConnections.forEach(entry => {
+      try {
+        if (entry.connections.contains(entry.connection)) entry.connections.remove(entry.connection);
+        if (entry.connections.contains(entry.connection)) throw Error('连接仍在服务器列表');
+      } catch (err) { notes.push(String(err)); }
+    });
+    // 未能移出列表时保留玩家、通道及认领记录，允许调用方再清理，不留下已关通道的注册。
+    if (notes.length) return notes;
     onlines.forEach(p => {
       if (!server.getPlayerList().getPlayers().contains(p)) return;  // 场景里主动下线过的玩家不再二次移除
       try { server.getPlayerList().remove(p); } catch (err) { notes.push(String(err)); }
     });
     channels.forEach(c => { try { c.finishAndReleaseAll(); } catch (err) { notes.push(String(err)); } });
-    onlines = []; channels = [];
+    onlines = []; channels = []; tickConnections = [];
     return notes;
   }
 

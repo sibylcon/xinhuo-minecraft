@@ -3,6 +3,8 @@ var LDAccess = (() => {
   var cfg = JsonIO.read('kubejs/config/liandong_access.json');
   var ServerPlayer = Java.loadClass('net.minecraft.server.level.ServerPlayer');
   var FakePlayer = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayer');
+  var TriState = Java.loadClass('net.neoforged.neoforge.common.util.TriState');
+  var ServerMenus = Java.loadClass('cn.xinhuo.compat.ServerMenus');
   var requiredByItem = {};
   cfg.items.forEach(rule => rule.ids.forEach(id => {
     requiredByItem[id] = Math.max(requiredByItem[id] || 0, Number(rule.required_stage));
@@ -14,8 +16,8 @@ var LDAccess = (() => {
   function allowed(p, required) {
     return required === 0 || (p instanceof ServerPlayer && !(p instanceof FakePlayer) && LDLevel.stage(p) >= required);
   }
-  function reject(e, required) {
-    var p = e.getEntity();
+  function reject(e, required, player) {
+    var p = player || e.getEntity();
     if (allowed(p, required)) return;
     e.setCanceled(true);
     if (p instanceof ServerPlayer && !(p instanceof FakePlayer))
@@ -26,7 +28,19 @@ var LDAccess = (() => {
     if (!(p instanceof ServerPlayer)) return;
     var held = itemStage(e.getItemStack());
     var target = requiredByItem[String(p.serverLevel().getBlock(e.getPos()).id)] || 0;
-    reject(e, Math.max(held, target));
+    if (!allowed(p, target)) {
+      reject(e, target);
+      return;
+    }
+    if (!allowed(p, held)) {
+      // 普通设施仍走原生交互，只禁止手持物品的 useOn/放置。
+      e.setUseItem(TriState.FALSE);
+      var menuBefore = ServerMenus.containerId(p);
+      p.server.scheduleInTicks(1, () => {
+        if (ServerMenus.containerId(p) === menuBefore && !(p instanceof FakePlayer))
+          p.displayClientMessage(Text.of('手持物品需要文明' + LDLevel.cfg.stage_names[held] + '才能使用。').red(), true);
+      });
+    }
   }
   function rightItem(e) {
     if (e.getEntity() instanceof ServerPlayer) reject(e, itemStage(e.getItemStack()));
@@ -34,6 +48,10 @@ var LDAccess = (() => {
   function attack(e) {
     var p = e.getEntity();
     if (p instanceof ServerPlayer) reject(e, itemStage(p.getMainHandItem()));
+  }
+  function breakBlock(e) {
+    var p = e.getPlayer();
+    if (p instanceof ServerPlayer) reject(e, itemStage(p.getMainHandItem()), p);
   }
   function iron(e) {
     if (!(e.getEntity() instanceof ServerPlayer) || e.getEntity() instanceof FakePlayer) return;
@@ -50,7 +68,7 @@ var LDAccess = (() => {
     reject(e, required);
   }
   return {cfg: cfg, allowed: allowed, itemStage: itemStage,
-    rightBlock: rightBlock, rightItem: rightItem, attack: attack, iron: iron, ars: ars};
+    rightBlock: rightBlock, rightItem: rightItem, attack: attack, breakBlock: breakBlock, iron: iron, ars: ars};
 })();
 var LDAccessPriority = Java.loadClass('net.neoforged.bus.api.EventPriority');
 NativeEvents.onEvent(LDAccessPriority.HIGHEST,
@@ -59,6 +77,12 @@ NativeEvents.onEvent(LDAccessPriority.HIGHEST,
   Java.loadClass('net.neoforged.neoforge.event.entity.player.PlayerInteractEvent$RightClickItem'), e => LDAccess.rightItem(e));
 NativeEvents.onEvent(LDAccessPriority.HIGHEST,
   Java.loadClass('net.neoforged.neoforge.event.entity.player.AttackEntityEvent'), e => LDAccess.attack(e));
+NativeEvents.onEvent(LDAccessPriority.HIGHEST,
+  Java.loadClass('net.neoforged.neoforge.event.entity.player.PlayerInteractEvent$LeftClickBlock'), e => {
+    if (String(e.getAction()) === 'START') LDAccess.attack(e);
+  });
+NativeEvents.onEvent(LDAccessPriority.HIGHEST,
+  Java.loadClass('net.neoforged.neoforge.event.level.BlockEvent$BreakEvent'), e => LDAccess.breakBlock(e));
 NativeEvents.onEvent(LDAccessPriority.HIGHEST,
   Java.loadClass('io.redspace.ironsspellbooks.api.events.SpellPreCastEvent'), e => LDAccess.iron(e));
 NativeEvents.onEvent(LDAccessPriority.HIGHEST,

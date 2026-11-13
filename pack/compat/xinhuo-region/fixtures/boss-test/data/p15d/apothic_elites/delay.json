@@ -1,0 +1,41 @@
+{
+  "type": "apotheosis:elite",
+  "affix_data": {
+    "affix_chance": 0.0
+  },
+  "basic_data": {
+    "constraints": {
+      "dimensions": [
+        "minecraft:overworld"
+      ]
+    },
+    "name": "P15d Elite Fixture",
+    "valid_gear_sets": {
+      "haven": [
+        "p15d:low"
+      ],
+      "pinnacle": [
+        "p15d:high"
+      ]
+    },
+    "weights": {
+      "weight": 100
+    }
+  },
+  "entities": "minecraft:cow",
+  "stats": {
+    "attribute_modifiers": [
+      {
+        "attribute": "minecraft:generic.max_health",
+        "operation": "add_value",
+        "value": 10.0
+      }
+    ],
+    "enchant_chance": 0.0,
+    "enchantment_levels": {
+      "primary": 1,
+      "secondary": 1
+    }
+  },
+  "success_chance": 1.0
+}

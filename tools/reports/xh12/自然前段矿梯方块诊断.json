@@ -1,0 +1,571 @@
+{
+  "性质": "只读保存世界区块NBT的方块ID诊断，不代替原生碰撞盒检查",
+  "世界": "test-server/xh12-stage25-20261114-083200",
+  "区块文件": "region/r.-2.0.mca",
+  "区块文件sha256": "8030feb1d788f24fa50ca239991f681a45758fbdaf7a7cda9655c10fc5b328db",
+  "范围": "x=-874..-872,y=33..38,z=228..232",
+  "实际玩家最终位置": [
+    -873.5,
+    34.42,
+    230.4
+  ],
+  "上一稳定位置": [
+    -873.5,
+    34,
+    230.5
+  ],
+  "上一原生通过包": [
+    -873.5,
+    34.42,
+    230.4
+  ],
+  "被检查且未发送的下一个候选包": [
+    -873.5,
+    34.7532,
+    230.3
+  ],
+  "原生观察": "场景对候选包对应玩家包围盒调用 noCollision 返回 false；具体相交碰撞形状未记录。",
+  "几何推断": "前方 (-874,34,229) stone 顶面 y=35；候选脚 y=34.7532、宽约0.6、前缘约 z=230，可能碰石阶前沿。当前列 y35/y36 均 air，y37 smooth_basalt；该推断不代替原生形状诊断。",
+  "方块": [
+    {
+      "x": -874,
+      "y": 33,
+      "z": 228,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -873,
+      "y": 33,
+      "z": 228,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -872,
+      "y": 33,
+      "z": 228,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -874,
+      "y": 33,
+      "z": 229,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -873,
+      "y": 33,
+      "z": 229,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -872,
+      "y": 33,
+      "z": 229,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -874,
+      "y": 33,
+      "z": 230,
+      "id": "minecraft:dirt"
+    },
+    {
+      "x": -873,
+      "y": 33,
+      "z": 230,
+      "id": "minecraft:dirt"
+    },
+    {
+      "x": -872,
+      "y": 33,
+      "z": 230,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -874,
+      "y": 33,
+      "z": 231,
+      "id": "minecraft:air"
+    },
+    {
+      "x": -873,
+      "y": 33,
+      "z": 231,
+      "id": "minecraft:dirt"
+    },
+    {
+      "x": -872,
+      "y": 33,
+      "z": 231,
+      "id": "minecraft:dirt"
+    },
+    {
+      "x": -874,
+      "y": 33,
+      "z": 232,
+      "id": "minecraft:air"
+    },
+    {
+      "x": -873,
+      "y": 33,
+      "z": 232,
+      "id": "minecraft:dirt"
+    },
+    {
+      "x": -872,
+      "y": 33,
+      "z": 232,
+      "id": "minecraft:dirt"
+    },
+    {
+      "x": -874,
+      "y": 34,
+      "z": 228,
+      "id": "minecraft:copper_ore"
+    },
+    {
+      "x": -873,
+      "y": 34,
+      "z": 228,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -872,
+      "y": 34,
+      "z": 228,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -874,
+      "y": 34,
+      "z": 229,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -873,
+      "y": 34,
+      "z": 229,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -872,
+      "y": 34,
+      "z": 229,
+      "id": "minecraft:tuff"
+    },
+    {
+      "x": -874,
+      "y": 34,
+      "z": 230,
+      "id": "minecraft:torch"
+    },
+    {
+      "x": -873,
+      "y": 34,
+      "z": 230,
+      "id": "minecraft:tuff"
+    },
+    {
+      "x": -872,
+      "y": 34,
+      "z": 230,
+      "id": "minecraft:tuff"
+    },
+    {
+      "x": -874,
+      "y": 34,
+      "z": 231,
+      "id": "minecraft:air"
+    },
+    {
+      "x": -873,
+      "y": 34,
+      "z": 231,
+      "id": "minecraft:dirt"
+    },
+    {
+      "x": -872,
+      "y": 34,
+      "z": 231,
+      "id": "minecraft:tuff"
+    },
+    {
+      "x": -874,
+      "y": 34,
+      "z": 232,
+      "id": "minecraft:air"
+    },
+    {
+      "x": -873,
+      "y": 34,
+      "z": 232,
+      "id": "minecraft:dirt"
+    },
+    {
+      "x": -872,
+      "y": 34,
+      "z": 232,
+      "id": "minecraft:tuff"
+    },
+    {
+      "x": -874,
+      "y": 35,
+      "z": 228,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -873,
+      "y": 35,
+      "z": 228,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -872,
+      "y": 35,
+      "z": 228,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -874,
+      "y": 35,
+      "z": 229,
+      "id": "minecraft:air"
+    },
+    {
+      "x": -873,
+      "y": 35,
+      "z": 229,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -872,
+      "y": 35,
+      "z": 229,
+      "id": "minecraft:tuff"
+    },
+    {
+      "x": -874,
+      "y": 35,
+      "z": 230,
+      "id": "minecraft:air"
+    },
+    {
+      "x": -873,
+      "y": 35,
+      "z": 230,
+      "id": "minecraft:tuff"
+    },
+    {
+      "x": -872,
+      "y": 35,
+      "z": 230,
+      "id": "minecraft:tuff"
+    },
+    {
+      "x": -874,
+      "y": 35,
+      "z": 231,
+      "id": "minecraft:air"
+    },
+    {
+      "x": -873,
+      "y": 35,
+      "z": 231,
+      "id": "minecraft:tuff"
+    },
+    {
+      "x": -872,
+      "y": 35,
+      "z": 231,
+      "id": "minecraft:tuff"
+    },
+    {
+      "x": -874,
+      "y": 35,
+      "z": 232,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -873,
+      "y": 35,
+      "z": 232,
+      "id": "minecraft:tuff"
+    },
+    {
+      "x": -872,
+      "y": 35,
+      "z": 232,
+      "id": "minecraft:tuff"
+    },
+    {
+      "x": -874,
+      "y": 36,
+      "z": 228,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -873,
+      "y": 36,
+      "z": 228,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -872,
+      "y": 36,
+      "z": 228,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -874,
+      "y": 36,
+      "z": 229,
+      "id": "minecraft:air"
+    },
+    {
+      "x": -873,
+      "y": 36,
+      "z": 229,
+      "id": "minecraft:air"
+    },
+    {
+      "x": -872,
+      "y": 36,
+      "z": 229,
+      "id": "minecraft:smooth_basalt"
+    },
+    {
+      "x": -874,
+      "y": 36,
+      "z": 230,
+      "id": "minecraft:air"
+    },
+    {
+      "x": -873,
+      "y": 36,
+      "z": 230,
+      "id": "minecraft:smooth_basalt"
+    },
+    {
+      "x": -872,
+      "y": 36,
+      "z": 230,
+      "id": "minecraft:smooth_basalt"
+    },
+    {
+      "x": -874,
+      "y": 36,
+      "z": 231,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -873,
+      "y": 36,
+      "z": 231,
+      "id": "minecraft:smooth_basalt"
+    },
+    {
+      "x": -872,
+      "y": 36,
+      "z": 231,
+      "id": "minecraft:smooth_basalt"
+    },
+    {
+      "x": -874,
+      "y": 36,
+      "z": 232,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -873,
+      "y": 36,
+      "z": 232,
+      "id": "minecraft:smooth_basalt"
+    },
+    {
+      "x": -872,
+      "y": 36,
+      "z": 232,
+      "id": "minecraft:smooth_basalt"
+    },
+    {
+      "x": -874,
+      "y": 37,
+      "z": 228,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -873,
+      "y": 37,
+      "z": 228,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -872,
+      "y": 37,
+      "z": 228,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -874,
+      "y": 37,
+      "z": 229,
+      "id": "minecraft:air"
+    },
+    {
+      "x": -873,
+      "y": 37,
+      "z": 229,
+      "id": "minecraft:air"
+    },
+    {
+      "x": -872,
+      "y": 37,
+      "z": 229,
+      "id": "minecraft:air"
+    },
+    {
+      "x": -874,
+      "y": 37,
+      "z": 230,
+      "id": "minecraft:smooth_basalt"
+    },
+    {
+      "x": -873,
+      "y": 37,
+      "z": 230,
+      "id": "minecraft:smooth_basalt"
+    },
+    {
+      "x": -872,
+      "y": 37,
+      "z": 230,
+      "id": "minecraft:smooth_basalt"
+    },
+    {
+      "x": -874,
+      "y": 37,
+      "z": 231,
+      "id": "minecraft:smooth_basalt"
+    },
+    {
+      "x": -873,
+      "y": 37,
+      "z": 231,
+      "id": "minecraft:smooth_basalt"
+    },
+    {
+      "x": -872,
+      "y": 37,
+      "z": 231,
+      "id": "minecraft:smooth_basalt"
+    },
+    {
+      "x": -874,
+      "y": 37,
+      "z": 232,
+      "id": "minecraft:smooth_basalt"
+    },
+    {
+      "x": -873,
+      "y": 37,
+      "z": 232,
+      "id": "minecraft:smooth_basalt"
+    },
+    {
+      "x": -872,
+      "y": 37,
+      "z": 232,
+      "id": "minecraft:smooth_basalt"
+    },
+    {
+      "x": -874,
+      "y": 38,
+      "z": 228,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -873,
+      "y": 38,
+      "z": 228,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -872,
+      "y": 38,
+      "z": 228,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -874,
+      "y": 38,
+      "z": 229,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -873,
+      "y": 38,
+      "z": 229,
+      "id": "minecraft:air"
+    },
+    {
+      "x": -872,
+      "y": 38,
+      "z": 229,
+      "id": "minecraft:air"
+    },
+    {
+      "x": -874,
+      "y": 38,
+      "z": 230,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -873,
+      "y": 38,
+      "z": 230,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -872,
+      "y": 38,
+      "z": 230,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -874,
+      "y": 38,
+      "z": 231,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -873,
+      "y": 38,
+      "z": 231,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -872,
+      "y": 38,
+      "z": 231,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -874,
+      "y": 38,
+      "z": 232,
+      "id": "minecraft:smooth_basalt"
+    },
+    {
+      "x": -873,
+      "y": 38,
+      "z": 232,
+      "id": "minecraft:stone"
+    },
+    {
+      "x": -872,
+      "y": 38,
+      "z": 232,
+      "id": "minecraft:stone"
+    }
+  ]
+}

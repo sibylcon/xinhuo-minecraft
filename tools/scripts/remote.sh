@@ -82,7 +82,8 @@ follow() {  # 跟远端输出直到结束；Ctrl-C 只断开跟随
 }
 
 pull() {
-  "${RS[@]}" "$HOST:$RDIR/tools/reports/" tools/reports/
+  # allow.txt 是本地维护的静检输入，远端旧快照不能覆盖它。
+  "${RS[@]}" --exclude '/registry/allow.txt' "$HOST:$RDIR/tools/reports/" tools/reports/
   # 场景用 JsonIO 写的产物（如 spawndump.json）在测试服 kubejs/exported/，和本机直跑一样落回本机测试服
   "${RS[@]}" "$HOST:$RDIR/test-server/kubejs/exported/" test-server/kubejs/exported/ 2>/dev/null || true
   local w d

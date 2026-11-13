@@ -37114,6 +37114,36 @@
    "结论": "不需管",
    "理由": "XH8行程与账本JSON副本，仅复制元数据以隔离报价和收据，无物品授予或数量增加。",
    "审查依据": "XH8源码与独立故障回归，运行证据待本卡收口"
+  },
+  {
+   "模组": "xinhuo_region",
+   "通道": "复制物品",
+   "来源": "test-server/mods/xinhuo-region-0.1.0.jar!/cn/xinhuo/region/RegionRules.class",
+   "指纹": "3dbe2828f8402a1503597b194352f4d6c6ccda0c2de7a82ba0611733a0d91bda",
+   "侧": "环境",
+   "结论": "不需管",
+   "审查组": "xinhuo_region/复制物品",
+   "理由": "来源数据复制的目标为CompoundTag；regionAt/source/inherit返回或传递独立出生来源标签，context沿原GenContext字段构造区域上下文。实际物品产出交神化原生流程，代码与独立跨区地面宝石证据见P15d及p15d_context_review-1114-0149。"
+  },
+  {
+   "模组": "xinhuo_region",
+   "通道": "复制物品",
+   "来源": "test-server/mods/xinhuo-region-0.1.0.jar!/cn/xinhuo/compat/ServerMenus.class",
+   "指纹": "7d442b7a4ad897e28dd09bca1d340f15d4eefbb84e6182bc3815e58bdadb56de",
+   "侧": "内部脚本",
+   "结论": "不需管",
+   "审查组": "P20/XH6/XH11-11-14",
+   "理由": "11-14 XH11菜单桥接slotItem/carried仅返回原生槽物品只读副本；click沿原生clicked，不授予或写入复制物。自然石镐整理和盔甲19项原生槽动作已证，区域class保持。"
+  },
+  {
+   "模组": "xinhuo_region",
+   "通道": "复制物品",
+   "来源": "test-server/mods/xinhuo-region-0.1.0.jar!/cn/xinhuo/compat/EquipmentAccess.class",
+   "指纹": "9076db9c6a3aff4a2881fa7f0cf88334ecce9f1939de5625abddf8648d373f53",
+   "侧": "内部暂存恢复",
+   "结论": "正常",
+   "审查组": "P20/XH11-11-14",
+   "理由": "仅复制完整NBT作为失权原物暂存/校验快照，实际槽先清空后返本人背包，服务端同线程一次移交；clone冲突封存两份原始数据并拒自动归还。Root22项含满包磁盘重登一次归还和异常列表不部分提交，未将复制快照变成额外授物。"
   }
  ]
 }

@@ -1,0 +1,39 @@
+{
+  "模型": "gpt-6.1-sol/xhigh",
+  "认领": {
+    "tools/scripts/world_ledger.json": "f9c6dc596f03bb7878ed8767d4725c0f4ba858b8eb9fb2a421d53f1b2259a853",
+    "tools/scripts/item_ledger.json": "cec0d64ea28f8e4dce8de5d380193037c45e3c726c4433f0da43c9ba417b6374"
+  },
+  "新引用": [
+    {
+      "模组": "xinhuo_region",
+      "通道": "刷怪",
+      "来源": "test-server/mods/xinhuo-region-0.1.0.jar!/cn/xinhuo/region/mixin/MobEventsMixin.class",
+      "域": [
+        "F"
+      ],
+      "证据": [
+        "net/neoforged/neoforge/event/entity/living/FinalizeSpawnEvent"
+      ],
+      "物品": [],
+      "源指纹": "d8bc84d0e66a64834009b82c395e9407c1c2575ba65fcd4306057ddad07fc750",
+      "指纹": "a24249fafa0e7f26351cf0c8ae082d3f1e9740d03c45d2cf186d34ab9c466e73"
+    },
+    {
+      "模组": "xinhuo_region",
+      "通道": "复制物品",
+      "来源": "test-server/mods/xinhuo-region-0.1.0.jar!/cn/xinhuo/region/RegionRules.class",
+      "域": [
+        "A",
+        "B"
+      ],
+      "证据": [
+        "copy"
+      ],
+      "物品": [],
+      "源指纹": "1ab60e041a5da3499628ca6e11670079cec844f0417d1b332a4782adbcfb2cca",
+      "指纹": "3dbe2828f8402a1503597b194352f4d6c6ccda0c2de7a82ba0611733a0d91bda"
+    }
+  ],
+  "口径": "精确来源指纹及实际源码能力；原生生成/GLM的行为验收仍按P15d分项"
+}

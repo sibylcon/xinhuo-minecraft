@@ -1,0 +1,10 @@
+{
+  "时间": "2026-11-14T05:48:07.700964",
+  "模型": "Sol/xhigh",
+  "认领SHA256": {
+    "tools/scenarios/_lib.js": "9304f383e689e048dc5bddd78097e1131ebc96bd15a5d4bf9dd9c01db9bc711f",
+    "tools/scenarios/lib.js": "86fec0f40c60d1ae4d2412a075bc730bcc601d20c7055252b0f0684b663b553b",
+    "tools/scenarios/xh6_review.js": "3ca7b2b9bbb69f733847f4672f7702db4de8ae7b0bc15e73eb8492ed77e44152"
+  },
+  "新证据": "原生ServerGamePacketListenerImpl.handleClientCommand在PlayerList.respawn后offset151写this.player；现夹具遗漏。保持原helper可调用语义，仅补当前连接新玩家引用。"
+}

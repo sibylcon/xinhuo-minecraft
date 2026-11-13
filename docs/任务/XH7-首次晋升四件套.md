@@ -55,3 +55,19 @@ Sol指派Terra/xhigh正式实现，Sol/xhigh独立复核，当前激活本人科
 - 11-13 Sol补充授权 `tools/scenarios/xh13.js` 仅研究相关断言与证据边界文案，认领哈希见 `tools/reports/xh7/研究扩围认领.json`；收藏来源、留料和其他断言保持。
 - 11-13 Terra/xhigh：本人研究、菜单和异常恢复接线；修同tick放置后投料，`LD_TEST_HOST=ld-win tools/scripts/remote.sh scenario xh7_research` 退出0，最终29项不同断言通过，真实对象与原生tick到对级；放置取消、同tick拆换、漏斗转移与重登去重已证。Sol先前独立亲跑旧归属时序版本的登录补奖和写奖后刷新恢复7/7，最终同tick版本待复核；哈希、日志差集及用量未知见 `tools/reports/xh7/研究实施结论.json`。
 - XH13使用最终研究源原场景回归29/29，见 `tools/reports/xh13/本批集成独立复核.json`；不代替Sol对XH7专项独立复核。区块卸载中断及真实购买交易未测；完整晋升、个人试炼、自然耗时及端/人/久仍未测，不将本分项标为整卡验收。
+
+## 11-14真实试炼记录分项
+
+Sol指派Terra/xhigh实现真实伤害和自然僵尸击杀记录，Sol/xhigh独立亲跑；本分项可在隔离区域能力验证，不放行完整晋升或自然旅程。完整文件范围为pack/kubejs/server_scripts/xh_trial.js、pack/kubejs/config/liandong_level.json（仅promotion 1下把现有trial_details的三只僵尸/25%及正式区域引用转成机器可读字段，不改等级金币材料）、tools/scenarios/xh7_trial.js、tools/reports/xh7/试炼实施*.json。其他源、共享夹具与本卡由Sol保管，实施者不改。
+
+只计真实生存玩家对指定来源和区域自然僵尸的有效生命伤害，原生死亡时按贡献比例和唯一实体去重。购买物、队友独杀、假玩家、创造或非自然生成不计。探索证据独立保留，真实进入/探索待XH6接线，禁止用击杀数或手填预设资格代替探索。对外读取与completed接口供后续晋升使用，缺探索不得完成。所有状态支持实体/玩家持久保存与重复事件去重。区域来源通过兼容模组Java只读accessor读取，避免KubeJS持久字段与原生字段混淆。测试准备生成原因须按夹具局部证据描述，XH12真实自然生成另证。若需每tick采样，先评估已有事件路线并在报告说明最小频率与范围。
+
+## 11-14晋升原子交付与正常入口分项
+
+Sol/xhigh实现，Terra/xhigh独立亲跑。完整写入文件为pack/kubejs/server_scripts/xh_promotion.js、20_economy.js（复用既有事务增加promotion种类）、22_guild_ui.js（档案晋升缺口/确认页）、tools/scenarios/xh7_payment.js、tools/scenarios/xh7_payment_review.js（Terra）、tools/reports/xh7/交付*.json。配置只读，试炼由另一Terra独占。实现依赖为已有研究与等级、钱流水恢复接口，试炼completed接口以真实未完成为默认拒绝；隔离预设只验证事务能力，完整真实晋升仍待XH6/XH7/XH12。不得绕过四项验证，沿用100铜与既有材料，重复点击/提交失败/存档故障只扣一次并保持凭证一致。正常入口从现档案页查看缺口再确认交付，价格与规则变化须重新确认。
+
+- Sol独立试炼范围追加tools/scenarios/xh7_trial_review.js、tools/reports/xh7/试炼独立*.json，重跑原生反证并用已知生命/实际伤害补恰25%及紧邻两侧；属性与血量仅夹具准备，精确伤害构造不冒充生存挥剑或自然路线。
+
+- 11-14 交付Sol自测25/25、Terra独立26/26，实际菜单扣费/留料、旧/新盘事务恢复已证；试炼Terra21/21、Sol独立24/24并补精确25%浮点边界，探索与自然晋升未完成。证据分别交付实施结论.json、交付独立复核.json和试炼独立复核.json，模型费用未知。
+
+- 正式探索接线由XH6推进，Sol将配置首晋rule.id改为xh1:promotion_2_v2并更新判据说明；等级/材料/费用与文明schema沿当前值。原自测/复核以其记录的v1接口验证事务与反证，新自然闭环必须实际签发v2，见规则升级.json。

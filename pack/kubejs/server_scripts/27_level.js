@@ -467,5 +467,9 @@ PlayerEvents.advancement(e => LDLevel.onAdvancement(e));
 EntityEvents.death(e => {
   var p = e.source ? e.source.player : null;
   if (LDLevel.isFake(p) || !e.entity || !LDLevel.isBoss(e.entity)) return;
-  p.server.scheduleInTicks(1, () => LDLevel.refresh(p));
+  var server = p.server, id = p.getGameProfile().getId();
+  server.scheduleInTicks(1, () => {
+    var current = server.getPlayerList().getPlayer(id);
+    if (current && !LDLevel.isFake(current)) LDLevel.refresh(current);
+  });
 });

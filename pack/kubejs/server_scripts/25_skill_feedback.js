@@ -4,10 +4,11 @@
 var LDSkillFeedback = (() => {
   var Skills = Java.loadClass('net.puffish.skillsmod.api.SkillsAPI');
   var RL = Java.loadClass('net.minecraft.resources.ResourceLocation');
+  var Objects = Java.loadClass('java.util.Objects');
   var CATS = LDSkills.CATS;
   var NAMES = {}; CATS.forEach(id => { NAMES[id] = LDSkills.cfg.cats[id].name; });
   var BAR = 10;
-  var seen = {}, last = {};
+  var seen = {}, last = {}, pending = {};
 
   function cat(id) {
     var opt = Skills.getCategory(RL.parse('liandong:' + id));
@@ -46,7 +47,12 @@ var LDSkillFeedback = (() => {
       var effective = LDSkills.effectiveLevel(p, id);
       now[id] = {total: total, level: lv, effective: effective};
       var previous = old && old[id];
-      if (!previous) return;
+      if (!previous) {
+        // 登出前跨级但尚未执行延迟检查时，按持久已发档位补结算；沿用 onLevel 的原去重和价格。
+        var paid = p.persistentData.getCompound('liandong_skill_reward_levels').getInt(id);
+        if (effective > paid) LDSkills.onLevel(p, id, paid, lv);
+        return;
+      }
       var leveled = lv > previous.level, changed = effective !== previous.effective;
       // 经验反馈与阶位结算独立判断，同次扫描只结算一次。
       var reward = leveled || changed ? LDSkills.onLevel(p, id, previous.level, lv) : '';
@@ -57,13 +63,29 @@ var LDSkillFeedback = (() => {
     seen[key] = now;
   }
   function later(p) {
-    if (p && p.isPlayer()) p.server.scheduleInTicks(1, () => check(p));
+    if (!p || !p.isPlayer()) return;
+    var key = String(p.uuid), server = p.server, id = p.getGameProfile().getId();
+    if (pending[key] && Objects.equals(pending[key].player, p)) return;
+    var task = {player: p}; pending[key] = task;
+    server.scheduleInTicks(1, () => {
+      if (pending[key] !== task) return;
+      delete pending[key];
+      var current = server.getPlayerList().getPlayer(id);
+      if (current && Objects.equals(current, task.player)) check(current);
+    });
   }
-  return {check: check, later: later, lastLine: p => last[String(p.uuid)] || '', forget: p => { delete seen[String(p.uuid)]; delete last[String(p.uuid)]; }};
+  function forget(p) {
+    var key = String(p.uuid), current = p.server.getPlayerList().getPlayer(p.getGameProfile().getId());
+    if (current && !Objects.equals(current, p)) return;
+    if (pending[key] && Objects.equals(pending[key].player, p)) delete pending[key];
+    delete seen[key]; delete last[key];
+  }
+  return {check: check, later: later, lastLine: p => last[String(p.uuid)] || '', forget: forget};
 })();
 
 PlayerEvents.loggedIn(e => LDSkillFeedback.check(e.player));
 PlayerEvents.loggedOut(e => LDSkillFeedback.forget(e.player));
+PlayerEvents.respawned(e => LDSkillFeedback.later(e.player));
 BlockEvents.broken(e => LDSkillFeedback.later(e.player));
 EntityEvents.death(e => LDSkillFeedback.later(e.source.player));
 ItemEvents.crafted(e => LDSkillFeedback.later(e.player));

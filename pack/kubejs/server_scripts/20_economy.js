@@ -199,7 +199,7 @@ var LDShop = (() => {
     var next=copy(before), today=date||day();
     // 时钟回拨不重复刷新；时间仅允许单调前进，睡觉/游戏时间不能刷新。
     if(today>next.day){next.day=today;next.earned=0;next.orders=0;next.used={};next.trained={};}
-    var a=snapshot(p), original=snapshot(p);var cat=null, reward=null, o=null, g=null, got=0, service=null;
+    var a=snapshot(p), original=snapshot(p);var cat=null, reward=null, o=null, g=null, got=0, service=null, promotion=null;
     if(kind==='sell') {
       o=cfg.orders[key];if(!o)throw Error('未知订单');
       if(todayOrders(p,today).indexOf(key)<0)throw Error('这单今天没有');
@@ -224,6 +224,10 @@ var LDShop = (() => {
       g=isle&&isle.goods[ik[1]];if(!g)throw Error('没有这件货');
       if(typeof LDHub==='undefined'||!LDHub.isHub(p))throw Error('只有在主城的岛上才能找师傅买');
       money(a,-g.cost);add(a,g.item,g.count);
+    } else if(kind==='promotion') {
+      promotion=XHPromotion.validate(p,key);
+      promotion.items.forEach(row=>remove(a,row.id,row.count));
+      money(a,-promotion.coins);
     } else if(kind==='service') {
       service = LDServices.validate(p, key);
       money(a, -service.cost);
@@ -250,6 +254,7 @@ var LDShop = (() => {
       applied=true;apply(p,a);
       if(reward==='practice')gained=LDSkills.orderXp(p,o.skill);
       if(kind==='sell')LDLevel.award(p,commissionId(o),today+key);
+      if(kind==='promotion')XHPromotion.paid(p,promotion,tx);
       if(kind==='service')LDServices.paid(p, service);
       if(kind==='service_refund')LDServices.refunded(p, service);
       p.getPersistentData().putString('liandong_shop_tx',tx);
@@ -272,9 +277,10 @@ var LDShop = (() => {
     flushSkills(server,p);
     savePlayer(server, p, saveAdapter);
     delete ledger.pending[id];persist();
-    var delta = service ? (kind === 'service' ? -service.cost : service.cost) :
+    var delta = promotion ? -promotion.coins : service ? (kind === 'service' ? -service.cost : service.cost) :
       kind === 'syssell' ? got : kind === 'sell' ? o.pay : kind === 'bounty' ? 0 : -g.cost;
     console.info('[ldtel] trade '+String(p.getGameProfile().getName())+' '+kind+' '+key+' '+delta);
+    if(kind==='promotion')return '已晋升文明'+levelCfg.stage_names[promotion.target]+'，可使用本阶设备和装备。';
     if(kind==='service')return '行程已付款：'+service.name+'，'+service.cost+' 铜。';
     if(kind==='service_refund')return '行程已退款，返还 '+service.cost+' 铜。';
     if(kind==='bounty')return '本周悬赏奖励已领取：骸骨印记 ×'+g.count+'。';

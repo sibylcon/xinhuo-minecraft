@@ -1,0 +1,16 @@
+{
+  "values": {
+    "minecraft:overworld": {
+      "spawn_chances": {
+        "haven": 1.0,
+        "frontier": 1.0,
+        "ascent": 1.0,
+        "summit": 1.0,
+        "pinnacle": 1.0
+      },
+      "surface_type": "any",
+      "cooldown": 0,
+      "auto_aggro": false
+    }
+  }
+}
