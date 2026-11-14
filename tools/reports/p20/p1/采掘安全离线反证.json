@@ -1,0 +1,1314 @@
+{
+  "性质": "纯脚本离线控制反证及只读局部NBT；不等于Minecraft物理、原生动作或独立验收",
+  "时间": "2026-11-14T06:56:24.021Z",
+  "真实测试失败累计": 2,
+  "真实测试止线": "保持；所有phase硬拒绝",
+  "limits": {
+    "scanHeight": 16,
+    "stableTicks": 40,
+    "waitTicks": 200,
+    "maxBlocks": 3,
+    "maxSteps": 1
+  },
+  "passed": 10,
+  "tests": [
+    {
+      "name": "下降遮挡先上格，射线偏离/超距/非方块命中拒绝",
+      "input": {
+        "from": [
+          0,
+          83,
+          0
+        ],
+        "to": [
+          0,
+          82,
+          -1
+        ],
+        "solid": [
+          [
+            0,
+            84,
+            -1
+          ],
+          [
+            0,
+            83,
+            -1
+          ],
+          [
+            0,
+            82,
+            -1
+          ]
+        ]
+      },
+      "output": {
+        "targets": [
+          [
+            0,
+            84,
+            -1
+          ],
+          [
+            0,
+            83,
+            -1
+          ],
+          [
+            0,
+            82,
+            -1
+          ]
+        ],
+        "rays": [
+          false,
+          false,
+          false,
+          true
+        ]
+      }
+    },
+    {
+      "name": "三格重力回填及相邻危险列拒绝，无破块动作",
+      "input": {
+        "gravel": [
+          [
+            0,
+            85,
+            -1
+          ],
+          [
+            0,
+            86,
+            -1
+          ],
+          [
+            0,
+            87,
+            -1
+          ]
+        ],
+        "adjacent": [
+          1,
+          85,
+          -1
+        ]
+      },
+      "output": [
+        {
+          "ok": false,
+          "reason": "gravity_column",
+          "at": [
+            0,
+            85,
+            -1
+          ]
+        },
+        {
+          "ok": false,
+          "reason": "gravity_column",
+          "at": [
+            1,
+            85,
+            -1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "未知区块及柱顶均拒绝，不把unknown当空气",
+      "input": {
+        "missing": [
+          0,
+          85,
+          -1
+        ],
+        "roof": 200
+      },
+      "output": [
+        {
+          "ok": false,
+          "reason": "unknown_block",
+          "at": [
+            0,
+            85,
+            -1
+          ]
+        },
+        {
+          "ok": false,
+          "reason": "unknown_column_top",
+          "at": [
+            -1,
+            101,
+            -1
+          ]
+        }
+      ]
+    },
+    {
+      "name": "安全静止恰好连续40tick后就绪",
+      "input": {
+        "ticks": [
+          500,
+          540
+        ]
+      },
+      "output": {
+        "ok": true,
+        "ready": true,
+        "stable": 40,
+        "elapsed": 40
+      }
+    },
+    {
+      "name": "变化重置稳定计数，反复变化200tick内停止，停止后不可重试",
+      "input": {
+        "ticks": [
+          0,
+          201
+        ],
+        "changeEvery": 20
+      },
+      "output": {
+        "r": {
+          "ok": false,
+          "reason": "stability_timeout",
+          "at": null
+        },
+        "calls": 201,
+        "again": {
+          "ok": false,
+          "reason": "stability_timeout",
+          "at": null
+        }
+      }
+    },
+    {
+      "name": "动态下落实体立即停止，观察缺失/tick跳跃停止",
+      "input": {
+        "entity": {
+          "uuid": "fall-1",
+          "pos": [
+            0,
+            85,
+            -1
+          ]
+        }
+      },
+      "output": [
+        {
+          "ok": false,
+          "reason": "falling_entity",
+          "at": null
+        },
+        {
+          "ok": false,
+          "reason": "observation_unavailable",
+          "at": null
+        },
+        {
+          "ok": false,
+          "reason": "tick_gap",
+          "at": null
+        }
+      ]
+    },
+    {
+      "name": "移动中回填/支撑消失/稳定后的旁列变化均拒绝",
+      "input": {
+        "refill": [
+          0,
+          82,
+          -1
+        ],
+        "support": [
+          0,
+          81,
+          -1
+        ],
+        "neighbor": [
+          1,
+          84,
+          0
+        ]
+      },
+      "output": [
+        {
+          "ok": false,
+          "reason": "gravity_column",
+          "at": null
+        },
+        {
+          "ok": false,
+          "reason": "support_missing",
+          "at": null
+        },
+        {
+          "ok": false,
+          "reason": "world_changed_during_move",
+          "at": null
+        }
+      ]
+    },
+    {
+      "name": "空气/碰撞/生命/模式/液体保护保持，安全移动可通过",
+      "input": {},
+      "output": {
+        "rejected": [
+          {
+            "ok": false,
+            "reason": "player_unsafe",
+            "at": null
+          },
+          {
+            "ok": false,
+            "reason": "player_unsafe",
+            "at": null
+          },
+          {
+            "ok": false,
+            "reason": "player_unsafe",
+            "at": null
+          },
+          {
+            "ok": false,
+            "reason": "player_unsafe",
+            "at": null
+          },
+          {
+            "ok": false,
+            "reason": "observation_unavailable",
+            "at": null
+          },
+          {
+            "ok": false,
+            "reason": "head_or_feet_blocked",
+            "at": null
+          },
+          {
+            "ok": false,
+            "reason": "fluid",
+            "at": null
+          }
+        ],
+        "good": {
+          "ok": true
+        }
+      }
+    },
+    {
+      "name": "掉落未拾/已拾/实体消失如实分列，不补库存不认领实体",
+      "input": {
+        "before": {
+          "minecraft:cobblestone": 125
+        },
+        "entity": {
+          "uuid": "old-1",
+          "id": "minecraft:cobblestone",
+          "count": 1,
+          "age": 23
+        }
+      },
+      "output": {
+        "unpicked": {
+          "inventoryDelta": {
+            "minecraft:cobblestone": 0
+          },
+          "entitiesBefore": [
+            {
+              "uuid": "old-1",
+              "id": "minecraft:cobblestone",
+              "count": 1,
+              "age": 23
+            }
+          ],
+          "entitiesAfter": [
+            {
+              "uuid": "old-1",
+              "id": "minecraft:cobblestone",
+              "count": 1,
+              "age": 23
+            }
+          ],
+          "attribution": "仅记录观察；实体消失不证明拾取，背包净增不归因某实体；未拾物不计入库存"
+        },
+        "inventoryIncrease": {
+          "inventoryDelta": {
+            "minecraft:cobblestone": 1
+          },
+          "entitiesBefore": [
+            {
+              "uuid": "old-1",
+              "id": "minecraft:cobblestone",
+              "count": 1,
+              "age": 23
+            }
+          ],
+          "entitiesAfter": [],
+          "attribution": "仅记录观察；实体消失不证明拾取，背包净增不归因某实体；未拾物不计入库存"
+        },
+        "missingEntity": {
+          "inventoryDelta": {
+            "minecraft:cobblestone": 0
+          },
+          "entitiesBefore": [
+            {
+              "uuid": "old-1",
+              "id": "minecraft:cobblestone",
+              "count": 1,
+              "age": 23
+            }
+          ],
+          "entitiesAfter": [],
+          "attribution": "仅记录观察；实体消失不证明拾取，背包净增不归因某实体；未拾物不计入库存"
+        }
+      }
+    },
+    {
+      "name": "真实入口所有phase均先硬停止，不加载玩家/信号/动作",
+      "input": {
+        "phases": [
+          "setup",
+          "client",
+          "resume",
+          "start",
+          "checkpoint",
+          "finish"
+        ]
+      },
+      "output": {
+        "refused": [
+          "setup",
+          "client",
+          "resume",
+          "start",
+          "checkpoint",
+          "finish"
+        ],
+        "playerLoads": 0,
+        "worldActions": 0
+      }
+    }
+  ],
+  "candidateInput": {
+    "性质": "只读局部NBT，非可达性或物理证明",
+    "world": "test-server/xh12-growth-resume-20261114-1437",
+    "source_sha256": {
+      "test-server/xh12-growth-resume-20261114-1437/region/r.-2.0.mca": "8a1ff1d039ca606ef98498efb118059d211d6d61b54a512af4a76a105038e516"
+    },
+    "from": [
+      -879,
+      83,
+      190
+    ],
+    "routes": {
+      "原北向下降": [
+        [
+          -879,
+          82,
+          189
+        ]
+      ],
+      "西侧三步绕行": [
+        [
+          -880,
+          83,
+          190
+        ],
+        [
+          -880,
+          83,
+          189
+        ],
+        [
+          -879,
+          82,
+          189
+        ]
+      ],
+      "东侧三步绕行": [
+        [
+          -878,
+          83,
+          190
+        ],
+        [
+          -878,
+          83,
+          189
+        ],
+        [
+          -879,
+          82,
+          189
+        ]
+      ],
+      "原通道南向两步（退路/掉落方向，非采铁路线）": [
+        [
+          -879,
+          83,
+          191
+        ],
+        [
+          -879,
+          83,
+          192
+        ]
+      ]
+    },
+    "cells": {
+      "-881,80,188": "minecraft:stone",
+      "-881,81,188": "minecraft:stone",
+      "-881,82,188": "minecraft:stone",
+      "-881,83,188": "minecraft:stone",
+      "-881,84,188": "minecraft:stone",
+      "-881,85,188": "minecraft:gravel",
+      "-881,86,188": "minecraft:gravel",
+      "-881,87,188": "minecraft:gravel",
+      "-881,88,188": "minecraft:gravel",
+      "-881,89,188": "minecraft:stone",
+      "-881,90,188": "minecraft:stone",
+      "-881,91,188": "minecraft:stone",
+      "-881,92,188": "minecraft:stone",
+      "-881,93,188": "minecraft:stone",
+      "-881,94,188": "minecraft:stone",
+      "-881,95,188": "minecraft:stone",
+      "-881,96,188": "minecraft:stone",
+      "-881,97,188": "minecraft:stone",
+      "-881,98,188": "minecraft:stone",
+      "-881,99,188": "minecraft:stone",
+      "-881,100,188": "minecraft:stone",
+      "-881,101,188": "minecraft:dirt",
+      "-881,102,188": "minecraft:dirt",
+      "-881,103,188": "minecraft:grass_block",
+      "-881,80,189": "minecraft:stone",
+      "-881,81,189": "minecraft:stone",
+      "-881,82,189": "minecraft:stone",
+      "-881,83,189": "minecraft:stone",
+      "-881,84,189": "minecraft:stone",
+      "-881,85,189": "minecraft:stone",
+      "-881,86,189": "minecraft:stone",
+      "-881,87,189": "minecraft:stone",
+      "-881,88,189": "minecraft:stone",
+      "-881,89,189": "minecraft:stone",
+      "-881,90,189": "minecraft:stone",
+      "-881,91,189": "minecraft:stone",
+      "-881,92,189": "minecraft:stone",
+      "-881,93,189": "minecraft:stone",
+      "-881,94,189": "minecraft:copper_ore",
+      "-881,95,189": "minecraft:copper_ore",
+      "-881,96,189": "minecraft:stone",
+      "-881,97,189": "minecraft:stone",
+      "-881,98,189": "minecraft:stone",
+      "-881,99,189": "minecraft:stone",
+      "-881,100,189": "minecraft:stone",
+      "-881,101,189": "minecraft:dirt",
+      "-881,102,189": "minecraft:dirt",
+      "-881,103,189": "minecraft:grass_block",
+      "-881,80,190": "minecraft:stone",
+      "-881,81,190": "minecraft:stone",
+      "-881,82,190": "minecraft:stone",
+      "-881,83,190": "minecraft:stone",
+      "-881,84,190": "minecraft:stone",
+      "-881,85,190": "minecraft:stone",
+      "-881,86,190": "minecraft:stone",
+      "-881,87,190": "minecraft:stone",
+      "-881,88,190": "minecraft:stone",
+      "-881,89,190": "minecraft:stone",
+      "-881,90,190": "minecraft:stone",
+      "-881,91,190": "minecraft:stone",
+      "-881,92,190": "minecraft:stone",
+      "-881,93,190": "minecraft:stone",
+      "-881,94,190": "minecraft:copper_ore",
+      "-881,95,190": "minecraft:copper_ore",
+      "-881,96,190": "minecraft:stone",
+      "-881,97,190": "minecraft:stone",
+      "-881,98,190": "minecraft:stone",
+      "-881,99,190": "minecraft:stone",
+      "-881,100,190": "minecraft:stone",
+      "-881,101,190": "minecraft:dirt",
+      "-881,102,190": "minecraft:dirt",
+      "-881,103,190": "minecraft:grass_block",
+      "-881,80,191": "minecraft:stone",
+      "-881,81,191": "minecraft:stone",
+      "-881,82,191": "minecraft:stone",
+      "-881,83,191": "minecraft:stone",
+      "-881,84,191": "minecraft:stone",
+      "-881,85,191": "minecraft:stone",
+      "-881,86,191": "minecraft:stone",
+      "-881,87,191": "minecraft:stone",
+      "-881,88,191": "minecraft:stone",
+      "-881,89,191": "minecraft:stone",
+      "-881,90,191": "minecraft:stone",
+      "-881,91,191": "minecraft:stone",
+      "-881,92,191": "minecraft:stone",
+      "-881,93,191": "minecraft:stone",
+      "-881,94,191": "minecraft:stone",
+      "-881,95,191": "minecraft:stone",
+      "-881,96,191": "minecraft:stone",
+      "-881,97,191": "minecraft:stone",
+      "-881,98,191": "minecraft:stone",
+      "-881,99,191": "minecraft:stone",
+      "-881,100,191": "minecraft:stone",
+      "-881,101,191": "minecraft:dirt",
+      "-881,102,191": "minecraft:dirt",
+      "-881,103,191": "minecraft:grass_block",
+      "-880,80,188": "minecraft:stone",
+      "-880,81,188": "minecraft:stone",
+      "-880,82,188": "minecraft:stone",
+      "-880,83,188": "minecraft:stone",
+      "-880,84,188": "minecraft:stone",
+      "-880,85,188": "minecraft:gravel",
+      "-880,86,188": "minecraft:gravel",
+      "-880,87,188": "minecraft:gravel",
+      "-880,88,188": "minecraft:gravel",
+      "-880,89,188": "minecraft:stone",
+      "-880,90,188": "minecraft:stone",
+      "-880,91,188": "minecraft:stone",
+      "-880,92,188": "minecraft:stone",
+      "-880,93,188": "minecraft:stone",
+      "-880,94,188": "minecraft:stone",
+      "-880,95,188": "minecraft:stone",
+      "-880,96,188": "minecraft:stone",
+      "-880,97,188": "minecraft:stone",
+      "-880,98,188": "minecraft:stone",
+      "-880,99,188": "minecraft:stone",
+      "-880,100,188": "minecraft:stone",
+      "-880,101,188": "minecraft:dirt",
+      "-880,102,188": "minecraft:dirt",
+      "-880,103,188": "minecraft:grass_block",
+      "-880,80,189": "minecraft:stone",
+      "-880,81,189": "minecraft:stone",
+      "-880,82,189": "minecraft:stone",
+      "-880,83,189": "minecraft:stone",
+      "-880,84,189": "minecraft:stone",
+      "-880,85,189": "minecraft:stone",
+      "-880,86,189": "minecraft:gravel",
+      "-880,87,189": "minecraft:stone",
+      "-880,88,189": "minecraft:stone",
+      "-880,89,189": "minecraft:stone",
+      "-880,90,189": "minecraft:stone",
+      "-880,91,189": "minecraft:stone",
+      "-880,92,189": "minecraft:stone",
+      "-880,93,189": "minecraft:stone",
+      "-880,94,189": "minecraft:copper_ore",
+      "-880,95,189": "minecraft:copper_ore",
+      "-880,96,189": "minecraft:stone",
+      "-880,97,189": "minecraft:stone",
+      "-880,98,189": "minecraft:stone",
+      "-880,99,189": "minecraft:stone",
+      "-880,100,189": "minecraft:stone",
+      "-880,101,189": "minecraft:dirt",
+      "-880,102,189": "minecraft:dirt",
+      "-880,103,189": "minecraft:grass_block",
+      "-880,80,190": "minecraft:stone",
+      "-880,81,190": "minecraft:stone",
+      "-880,82,190": "minecraft:stone",
+      "-880,83,190": "minecraft:stone",
+      "-880,84,190": "minecraft:stone",
+      "-880,85,190": "minecraft:stone",
+      "-880,86,190": "minecraft:stone",
+      "-880,87,190": "minecraft:stone",
+      "-880,88,190": "minecraft:stone",
+      "-880,89,190": "minecraft:stone",
+      "-880,90,190": "minecraft:stone",
+      "-880,91,190": "minecraft:stone",
+      "-880,92,190": "minecraft:stone",
+      "-880,93,190": "minecraft:stone",
+      "-880,94,190": "minecraft:stone",
+      "-880,95,190": "minecraft:stone",
+      "-880,96,190": "minecraft:stone",
+      "-880,97,190": "minecraft:stone",
+      "-880,98,190": "minecraft:stone",
+      "-880,99,190": "minecraft:stone",
+      "-880,100,190": "minecraft:dirt",
+      "-880,101,190": "minecraft:dirt",
+      "-880,102,190": "minecraft:grass_block",
+      "-880,103,190": "minecraft:air",
+      "-880,80,191": "minecraft:stone",
+      "-880,81,191": "minecraft:stone",
+      "-880,82,191": "minecraft:stone",
+      "-880,83,191": "minecraft:stone",
+      "-880,84,191": "minecraft:stone",
+      "-880,85,191": "minecraft:stone",
+      "-880,86,191": "minecraft:stone",
+      "-880,87,191": "minecraft:stone",
+      "-880,88,191": "minecraft:stone",
+      "-880,89,191": "minecraft:stone",
+      "-880,90,191": "minecraft:stone",
+      "-880,91,191": "minecraft:stone",
+      "-880,92,191": "minecraft:stone",
+      "-880,93,191": "minecraft:stone",
+      "-880,94,191": "minecraft:stone",
+      "-880,95,191": "minecraft:stone",
+      "-880,96,191": "minecraft:stone",
+      "-880,97,191": "minecraft:stone",
+      "-880,98,191": "minecraft:stone",
+      "-880,99,191": "minecraft:stone",
+      "-880,100,191": "minecraft:dirt",
+      "-880,101,191": "minecraft:dirt",
+      "-880,102,191": "minecraft:grass_block",
+      "-880,103,191": "minecraft:air",
+      "-879,80,188": "minecraft:stone",
+      "-879,81,188": "minecraft:stone",
+      "-879,82,188": "minecraft:stone",
+      "-879,83,188": "minecraft:stone",
+      "-879,84,188": "minecraft:stone",
+      "-879,85,188": "minecraft:gravel",
+      "-879,86,188": "minecraft:gravel",
+      "-879,87,188": "minecraft:gravel",
+      "-879,88,188": "minecraft:gravel",
+      "-879,89,188": "minecraft:stone",
+      "-879,90,188": "minecraft:stone",
+      "-879,91,188": "minecraft:stone",
+      "-879,92,188": "minecraft:stone",
+      "-879,93,188": "minecraft:stone",
+      "-879,94,188": "minecraft:stone",
+      "-879,95,188": "minecraft:stone",
+      "-879,96,188": "minecraft:stone",
+      "-879,97,188": "minecraft:stone",
+      "-879,98,188": "minecraft:stone",
+      "-879,99,188": "minecraft:stone",
+      "-879,100,188": "minecraft:dirt",
+      "-879,101,188": "minecraft:dirt",
+      "-879,102,188": "minecraft:grass_block",
+      "-879,103,188": "minecraft:air",
+      "-879,80,189": "minecraft:stone",
+      "-879,81,189": "minecraft:stone",
+      "-879,82,189": "minecraft:gravel",
+      "-879,83,189": "minecraft:gravel",
+      "-879,84,189": "minecraft:gravel",
+      "-879,85,189": "minecraft:air",
+      "-879,86,189": "minecraft:air",
+      "-879,87,189": "minecraft:air",
+      "-879,88,189": "minecraft:stone",
+      "-879,89,189": "minecraft:stone",
+      "-879,90,189": "minecraft:stone",
+      "-879,91,189": "minecraft:stone",
+      "-879,92,189": "minecraft:stone",
+      "-879,93,189": "minecraft:stone",
+      "-879,94,189": "minecraft:stone",
+      "-879,95,189": "minecraft:stone",
+      "-879,96,189": "minecraft:stone",
+      "-879,97,189": "minecraft:stone",
+      "-879,98,189": "minecraft:stone",
+      "-879,99,189": "minecraft:stone",
+      "-879,100,189": "minecraft:dirt",
+      "-879,101,189": "minecraft:dirt",
+      "-879,102,189": "minecraft:grass_block",
+      "-879,103,189": "minecraft:air",
+      "-879,80,190": "minecraft:stone",
+      "-879,81,190": "minecraft:stone",
+      "-879,82,190": "minecraft:stone",
+      "-879,83,190": "minecraft:air",
+      "-879,84,190": "minecraft:air",
+      "-879,85,190": "minecraft:stone",
+      "-879,86,190": "minecraft:stone",
+      "-879,87,190": "minecraft:stone",
+      "-879,88,190": "minecraft:stone",
+      "-879,89,190": "minecraft:stone",
+      "-879,90,190": "minecraft:stone",
+      "-879,91,190": "minecraft:stone",
+      "-879,92,190": "minecraft:stone",
+      "-879,93,190": "minecraft:stone",
+      "-879,94,190": "minecraft:stone",
+      "-879,95,190": "minecraft:stone",
+      "-879,96,190": "minecraft:stone",
+      "-879,97,190": "minecraft:stone",
+      "-879,98,190": "minecraft:stone",
+      "-879,99,190": "minecraft:stone",
+      "-879,100,190": "minecraft:dirt",
+      "-879,101,190": "minecraft:dirt",
+      "-879,102,190": "minecraft:grass_block",
+      "-879,103,190": "minecraft:air",
+      "-879,80,191": "minecraft:stone",
+      "-879,81,191": "minecraft:stone",
+      "-879,82,191": "minecraft:stone",
+      "-879,83,191": "minecraft:air",
+      "-879,84,191": "minecraft:air",
+      "-879,85,191": "minecraft:air",
+      "-879,86,191": "minecraft:stone",
+      "-879,87,191": "minecraft:stone",
+      "-879,88,191": "minecraft:stone",
+      "-879,89,191": "minecraft:stone",
+      "-879,90,191": "minecraft:stone",
+      "-879,91,191": "minecraft:stone",
+      "-879,92,191": "minecraft:stone",
+      "-879,93,191": "minecraft:stone",
+      "-879,94,191": "minecraft:stone",
+      "-879,95,191": "minecraft:stone",
+      "-879,96,191": "minecraft:stone",
+      "-879,97,191": "minecraft:stone",
+      "-879,98,191": "minecraft:stone",
+      "-879,99,191": "minecraft:stone",
+      "-879,100,191": "minecraft:dirt",
+      "-879,101,191": "minecraft:dirt",
+      "-879,102,191": "minecraft:grass_block",
+      "-879,103,191": "minecraft:air",
+      "-878,80,188": "minecraft:stone",
+      "-878,81,188": "minecraft:stone",
+      "-878,82,188": "minecraft:stone",
+      "-878,83,188": "minecraft:stone",
+      "-878,84,188": "minecraft:gravel",
+      "-878,85,188": "minecraft:gravel",
+      "-878,86,188": "minecraft:gravel",
+      "-878,87,188": "minecraft:gravel",
+      "-878,88,188": "minecraft:stone",
+      "-878,89,188": "minecraft:stone",
+      "-878,90,188": "minecraft:stone",
+      "-878,91,188": "minecraft:stone",
+      "-878,92,188": "minecraft:stone",
+      "-878,93,188": "minecraft:stone",
+      "-878,94,188": "minecraft:stone",
+      "-878,95,188": "minecraft:stone",
+      "-878,96,188": "minecraft:stone",
+      "-878,97,188": "minecraft:stone",
+      "-878,98,188": "minecraft:stone",
+      "-878,99,188": "minecraft:dirt",
+      "-878,100,188": "minecraft:dirt",
+      "-878,101,188": "minecraft:grass_block",
+      "-878,102,188": "minecraft:air",
+      "-878,103,188": "minecraft:air",
+      "-878,80,189": "minecraft:stone",
+      "-878,81,189": "minecraft:stone",
+      "-878,82,189": "minecraft:stone",
+      "-878,83,189": "minecraft:stone",
+      "-878,84,189": "minecraft:stone",
+      "-878,85,189": "minecraft:gravel",
+      "-878,86,189": "minecraft:gravel",
+      "-878,87,189": "minecraft:gravel",
+      "-878,88,189": "minecraft:stone",
+      "-878,89,189": "minecraft:stone",
+      "-878,90,189": "minecraft:stone",
+      "-878,91,189": "minecraft:stone",
+      "-878,92,189": "minecraft:stone",
+      "-878,93,189": "minecraft:stone",
+      "-878,94,189": "minecraft:stone",
+      "-878,95,189": "minecraft:stone",
+      "-878,96,189": "minecraft:stone",
+      "-878,97,189": "minecraft:stone",
+      "-878,98,189": "minecraft:stone",
+      "-878,99,189": "minecraft:dirt",
+      "-878,100,189": "minecraft:dirt",
+      "-878,101,189": "minecraft:grass_block",
+      "-878,102,189": "minecraft:air",
+      "-878,103,189": "minecraft:air",
+      "-878,80,190": "minecraft:stone",
+      "-878,81,190": "minecraft:stone",
+      "-878,82,190": "minecraft:stone",
+      "-878,83,190": "minecraft:stone",
+      "-878,84,190": "minecraft:stone",
+      "-878,85,190": "minecraft:stone",
+      "-878,86,190": "minecraft:stone",
+      "-878,87,190": "minecraft:stone",
+      "-878,88,190": "minecraft:stone",
+      "-878,89,190": "minecraft:stone",
+      "-878,90,190": "minecraft:stone",
+      "-878,91,190": "minecraft:stone",
+      "-878,92,190": "minecraft:stone",
+      "-878,93,190": "minecraft:stone",
+      "-878,94,190": "minecraft:stone",
+      "-878,95,190": "minecraft:stone",
+      "-878,96,190": "minecraft:stone",
+      "-878,97,190": "minecraft:stone",
+      "-878,98,190": "minecraft:stone",
+      "-878,99,190": "minecraft:dirt",
+      "-878,100,190": "minecraft:dirt",
+      "-878,101,190": "minecraft:grass_block",
+      "-878,102,190": "minecraft:air",
+      "-878,103,190": "minecraft:air",
+      "-878,80,191": "minecraft:stone",
+      "-878,81,191": "minecraft:stone",
+      "-878,82,191": "minecraft:cobblestone",
+      "-878,83,191": "minecraft:air",
+      "-878,84,191": "minecraft:air",
+      "-878,85,191": "minecraft:air",
+      "-878,86,191": "minecraft:stone",
+      "-878,87,191": "minecraft:stone",
+      "-878,88,191": "minecraft:stone",
+      "-878,89,191": "minecraft:stone",
+      "-878,90,191": "minecraft:stone",
+      "-878,91,191": "minecraft:stone",
+      "-878,92,191": "minecraft:stone",
+      "-878,93,191": "minecraft:stone",
+      "-878,94,191": "minecraft:stone",
+      "-878,95,191": "minecraft:stone",
+      "-878,96,191": "minecraft:stone",
+      "-878,97,191": "minecraft:stone",
+      "-878,98,191": "minecraft:stone",
+      "-878,99,191": "minecraft:dirt",
+      "-878,100,191": "minecraft:dirt",
+      "-878,101,191": "minecraft:grass_block",
+      "-878,102,191": "minecraft:air",
+      "-878,103,191": "minecraft:air",
+      "-877,80,188": "minecraft:stone",
+      "-877,81,188": "minecraft:stone",
+      "-877,82,188": "minecraft:stone",
+      "-877,83,188": "minecraft:stone",
+      "-877,84,188": "minecraft:gravel",
+      "-877,85,188": "minecraft:gravel",
+      "-877,86,188": "minecraft:gravel",
+      "-877,87,188": "minecraft:gravel",
+      "-877,88,188": "minecraft:stone",
+      "-877,89,188": "minecraft:stone",
+      "-877,90,188": "minecraft:stone",
+      "-877,91,188": "minecraft:stone",
+      "-877,92,188": "minecraft:stone",
+      "-877,93,188": "minecraft:stone",
+      "-877,94,188": "minecraft:stone",
+      "-877,95,188": "minecraft:stone",
+      "-877,96,188": "minecraft:stone",
+      "-877,97,188": "minecraft:dirt",
+      "-877,98,188": "minecraft:dirt",
+      "-877,99,188": "minecraft:grass_block",
+      "-877,100,188": "minecraft:air",
+      "-877,101,188": "minecraft:air",
+      "-877,102,188": "minecraft:air",
+      "-877,103,188": "minecraft:air",
+      "-877,80,189": "minecraft:stone",
+      "-877,81,189": "minecraft:stone",
+      "-877,82,189": "minecraft:stone",
+      "-877,83,189": "minecraft:stone",
+      "-877,84,189": "minecraft:stone",
+      "-877,85,189": "minecraft:gravel",
+      "-877,86,189": "minecraft:gravel",
+      "-877,87,189": "minecraft:gravel",
+      "-877,88,189": "minecraft:stone",
+      "-877,89,189": "minecraft:stone",
+      "-877,90,189": "minecraft:stone",
+      "-877,91,189": "minecraft:stone",
+      "-877,92,189": "minecraft:stone",
+      "-877,93,189": "minecraft:stone",
+      "-877,94,189": "minecraft:stone",
+      "-877,95,189": "minecraft:stone",
+      "-877,96,189": "minecraft:stone",
+      "-877,97,189": "minecraft:dirt",
+      "-877,98,189": "minecraft:dirt",
+      "-877,99,189": "minecraft:grass_block",
+      "-877,100,189": "minecraft:air",
+      "-877,101,189": "minecraft:air",
+      "-877,102,189": "minecraft:air",
+      "-877,103,189": "minecraft:air",
+      "-877,80,190": "minecraft:stone",
+      "-877,81,190": "minecraft:stone",
+      "-877,82,190": "minecraft:stone",
+      "-877,83,190": "minecraft:air",
+      "-877,84,190": "minecraft:air",
+      "-877,85,190": "minecraft:stone",
+      "-877,86,190": "minecraft:stone",
+      "-877,87,190": "minecraft:stone",
+      "-877,88,190": "minecraft:stone",
+      "-877,89,190": "minecraft:stone",
+      "-877,90,190": "minecraft:stone",
+      "-877,91,190": "minecraft:stone",
+      "-877,92,190": "minecraft:stone",
+      "-877,93,190": "minecraft:stone",
+      "-877,94,190": "minecraft:stone",
+      "-877,95,190": "minecraft:stone",
+      "-877,96,190": "minecraft:stone",
+      "-877,97,190": "minecraft:dirt",
+      "-877,98,190": "minecraft:dirt",
+      "-877,99,190": "minecraft:grass_block",
+      "-877,100,190": "minecraft:air",
+      "-877,101,190": "minecraft:air",
+      "-877,102,190": "minecraft:air",
+      "-877,103,190": "minecraft:air",
+      "-877,80,191": "minecraft:stone",
+      "-877,81,191": "minecraft:stone",
+      "-877,82,191": "minecraft:cobblestone",
+      "-877,83,191": "minecraft:air",
+      "-877,84,191": "minecraft:air",
+      "-877,85,191": "minecraft:air",
+      "-877,86,191": "minecraft:stone",
+      "-877,87,191": "minecraft:stone",
+      "-877,88,191": "minecraft:stone",
+      "-877,89,191": "minecraft:stone",
+      "-877,90,191": "minecraft:stone",
+      "-877,91,191": "minecraft:stone",
+      "-877,92,191": "minecraft:stone",
+      "-877,93,191": "minecraft:stone",
+      "-877,94,191": "minecraft:stone",
+      "-877,95,191": "minecraft:stone",
+      "-877,96,191": "minecraft:stone",
+      "-877,97,191": "minecraft:dirt",
+      "-877,98,191": "minecraft:dirt",
+      "-877,99,191": "minecraft:grass_block",
+      "-877,100,191": "minecraft:air",
+      "-877,101,191": "minecraft:air",
+      "-877,102,191": "minecraft:air",
+      "-877,103,191": "minecraft:air",
+      "-881,80,192": "minecraft:stone",
+      "-881,81,192": "minecraft:stone",
+      "-881,82,192": "minecraft:stone",
+      "-881,83,192": "minecraft:stone",
+      "-881,84,192": "minecraft:stone",
+      "-881,85,192": "minecraft:stone",
+      "-881,86,192": "minecraft:stone",
+      "-881,87,192": "minecraft:stone",
+      "-881,88,192": "minecraft:stone",
+      "-881,89,192": "minecraft:stone",
+      "-881,90,192": "minecraft:stone",
+      "-881,91,192": "minecraft:stone",
+      "-881,92,192": "minecraft:stone",
+      "-881,93,192": "minecraft:stone",
+      "-881,94,192": "minecraft:stone",
+      "-881,95,192": "minecraft:stone",
+      "-881,96,192": "minecraft:stone",
+      "-881,97,192": "minecraft:stone",
+      "-881,98,192": "minecraft:stone",
+      "-881,99,192": "minecraft:stone",
+      "-881,100,192": "minecraft:stone",
+      "-881,101,192": "minecraft:dirt",
+      "-881,102,192": "minecraft:dirt",
+      "-881,103,192": "minecraft:grass_block",
+      "-881,80,193": "minecraft:stone",
+      "-881,81,193": "minecraft:stone",
+      "-881,82,193": "minecraft:stone",
+      "-881,83,193": "minecraft:stone",
+      "-881,84,193": "minecraft:stone",
+      "-881,85,193": "minecraft:stone",
+      "-881,86,193": "minecraft:stone",
+      "-881,87,193": "minecraft:stone",
+      "-881,88,193": "minecraft:stone",
+      "-881,89,193": "minecraft:stone",
+      "-881,90,193": "minecraft:stone",
+      "-881,91,193": "minecraft:stone",
+      "-881,92,193": "minecraft:stone",
+      "-881,93,193": "minecraft:stone",
+      "-881,94,193": "minecraft:stone",
+      "-881,95,193": "minecraft:stone",
+      "-881,96,193": "minecraft:stone",
+      "-881,97,193": "minecraft:stone",
+      "-881,98,193": "minecraft:stone",
+      "-881,99,193": "minecraft:stone",
+      "-881,100,193": "minecraft:dirt",
+      "-881,101,193": "minecraft:dirt",
+      "-881,102,193": "minecraft:grass_block",
+      "-881,103,193": "minecraft:air",
+      "-880,80,192": "minecraft:stone",
+      "-880,81,192": "minecraft:stone",
+      "-880,82,192": "minecraft:stone",
+      "-880,83,192": "minecraft:air",
+      "-880,84,192": "minecraft:air",
+      "-880,85,192": "minecraft:stone",
+      "-880,86,192": "minecraft:stone",
+      "-880,87,192": "minecraft:stone",
+      "-880,88,192": "minecraft:stone",
+      "-880,89,192": "minecraft:stone",
+      "-880,90,192": "minecraft:stone",
+      "-880,91,192": "minecraft:stone",
+      "-880,92,192": "minecraft:stone",
+      "-880,93,192": "minecraft:stone",
+      "-880,94,192": "minecraft:stone",
+      "-880,95,192": "minecraft:stone",
+      "-880,96,192": "minecraft:stone",
+      "-880,97,192": "minecraft:stone",
+      "-880,98,192": "minecraft:stone",
+      "-880,99,192": "minecraft:stone",
+      "-880,100,192": "minecraft:dirt",
+      "-880,101,192": "minecraft:dirt",
+      "-880,102,192": "minecraft:grass_block",
+      "-880,103,192": "minecraft:air",
+      "-880,80,193": "minecraft:stone",
+      "-880,81,193": "minecraft:stone",
+      "-880,82,193": "minecraft:stone",
+      "-880,83,193": "minecraft:air",
+      "-880,84,193": "minecraft:air",
+      "-880,85,193": "minecraft:stone",
+      "-880,86,193": "minecraft:stone",
+      "-880,87,193": "minecraft:stone",
+      "-880,88,193": "minecraft:stone",
+      "-880,89,193": "minecraft:stone",
+      "-880,90,193": "minecraft:stone",
+      "-880,91,193": "minecraft:stone",
+      "-880,92,193": "minecraft:stone",
+      "-880,93,193": "minecraft:stone",
+      "-880,94,193": "minecraft:stone",
+      "-880,95,193": "minecraft:stone",
+      "-880,96,193": "minecraft:stone",
+      "-880,97,193": "minecraft:stone",
+      "-880,98,193": "minecraft:stone",
+      "-880,99,193": "minecraft:stone",
+      "-880,100,193": "minecraft:dirt",
+      "-880,101,193": "minecraft:dirt",
+      "-880,102,193": "minecraft:grass_block",
+      "-880,103,193": "minecraft:air",
+      "-879,80,192": "minecraft:stone",
+      "-879,81,192": "minecraft:stone",
+      "-879,82,192": "minecraft:copper_ore",
+      "-879,83,192": "minecraft:torch",
+      "-879,84,192": "minecraft:air",
+      "-879,85,192": "minecraft:air",
+      "-879,86,192": "minecraft:stone",
+      "-879,87,192": "minecraft:stone",
+      "-879,88,192": "minecraft:stone",
+      "-879,89,192": "minecraft:stone",
+      "-879,90,192": "minecraft:stone",
+      "-879,91,192": "minecraft:stone",
+      "-879,92,192": "minecraft:stone",
+      "-879,93,192": "minecraft:stone",
+      "-879,94,192": "minecraft:stone",
+      "-879,95,192": "minecraft:stone",
+      "-879,96,192": "minecraft:stone",
+      "-879,97,192": "minecraft:stone",
+      "-879,98,192": "minecraft:stone",
+      "-879,99,192": "minecraft:stone",
+      "-879,100,192": "minecraft:dirt",
+      "-879,101,192": "minecraft:dirt",
+      "-879,102,192": "minecraft:grass_block",
+      "-879,103,192": "minecraft:lilac",
+      "-879,80,193": "minecraft:stone",
+      "-879,81,193": "minecraft:stone",
+      "-879,82,193": "minecraft:air",
+      "-879,83,193": "minecraft:air",
+      "-879,84,193": "minecraft:air",
+      "-879,85,193": "minecraft:stone",
+      "-879,86,193": "minecraft:stone",
+      "-879,87,193": "minecraft:stone",
+      "-879,88,193": "minecraft:stone",
+      "-879,89,193": "minecraft:stone",
+      "-879,90,193": "minecraft:stone",
+      "-879,91,193": "minecraft:stone",
+      "-879,92,193": "minecraft:stone",
+      "-879,93,193": "minecraft:stone",
+      "-879,94,193": "minecraft:stone",
+      "-879,95,193": "minecraft:stone",
+      "-879,96,193": "minecraft:stone",
+      "-879,97,193": "minecraft:stone",
+      "-879,98,193": "minecraft:stone",
+      "-879,99,193": "minecraft:dirt",
+      "-879,100,193": "minecraft:dirt",
+      "-879,101,193": "minecraft:grass_block",
+      "-879,102,193": "minecraft:air",
+      "-879,103,193": "minecraft:air",
+      "-878,80,192": "minecraft:stone",
+      "-878,81,192": "minecraft:stone",
+      "-878,82,192": "minecraft:air",
+      "-878,83,192": "minecraft:furnace",
+      "-878,84,192": "minecraft:stone",
+      "-878,85,192": "minecraft:stone",
+      "-878,86,192": "minecraft:stone",
+      "-878,87,192": "minecraft:stone",
+      "-878,88,192": "minecraft:stone",
+      "-878,89,192": "minecraft:stone",
+      "-878,90,192": "minecraft:stone",
+      "-878,91,192": "minecraft:stone",
+      "-878,92,192": "minecraft:stone",
+      "-878,93,192": "minecraft:stone",
+      "-878,94,192": "minecraft:stone",
+      "-878,95,192": "minecraft:stone",
+      "-878,96,192": "minecraft:stone",
+      "-878,97,192": "minecraft:stone",
+      "-878,98,192": "minecraft:stone",
+      "-878,99,192": "minecraft:dirt",
+      "-878,100,192": "minecraft:dirt",
+      "-878,101,192": "minecraft:grass_block",
+      "-878,102,192": "minecraft:air",
+      "-878,103,192": "minecraft:air",
+      "-878,80,193": "minecraft:stone",
+      "-878,81,193": "minecraft:stone",
+      "-878,82,193": "minecraft:stone",
+      "-878,83,193": "minecraft:stone",
+      "-878,84,193": "minecraft:stone",
+      "-878,85,193": "minecraft:stone",
+      "-878,86,193": "minecraft:stone",
+      "-878,87,193": "minecraft:stone",
+      "-878,88,193": "minecraft:stone",
+      "-878,89,193": "minecraft:stone",
+      "-878,90,193": "minecraft:stone",
+      "-878,91,193": "minecraft:stone",
+      "-878,92,193": "minecraft:stone",
+      "-878,93,193": "minecraft:stone",
+      "-878,94,193": "minecraft:stone",
+      "-878,95,193": "minecraft:stone",
+      "-878,96,193": "minecraft:stone",
+      "-878,97,193": "minecraft:stone",
+      "-878,98,193": "minecraft:dirt",
+      "-878,99,193": "minecraft:dirt",
+      "-878,100,193": "minecraft:grass_block",
+      "-878,101,193": "minecraft:air",
+      "-878,102,193": "minecraft:air",
+      "-878,103,193": "minecraft:air",
+      "-877,80,192": "minecraft:stone",
+      "-877,81,192": "minecraft:stone",
+      "-877,82,192": "minecraft:air",
+      "-877,83,192": "minecraft:air",
+      "-877,84,192": "minecraft:stone",
+      "-877,85,192": "minecraft:stone",
+      "-877,86,192": "minecraft:stone",
+      "-877,87,192": "minecraft:stone",
+      "-877,88,192": "minecraft:stone",
+      "-877,89,192": "minecraft:stone",
+      "-877,90,192": "minecraft:stone",
+      "-877,91,192": "minecraft:stone",
+      "-877,92,192": "minecraft:stone",
+      "-877,93,192": "minecraft:stone",
+      "-877,94,192": "minecraft:stone",
+      "-877,95,192": "minecraft:stone",
+      "-877,96,192": "minecraft:stone",
+      "-877,97,192": "minecraft:dirt",
+      "-877,98,192": "minecraft:dirt",
+      "-877,99,192": "minecraft:grass_block",
+      "-877,100,192": "minecraft:lilac",
+      "-877,101,192": "minecraft:lilac",
+      "-877,102,192": "minecraft:air",
+      "-877,103,192": "minecraft:air",
+      "-877,80,193": "minecraft:stone",
+      "-877,81,193": "minecraft:stone",
+      "-877,82,193": "minecraft:copper_ore",
+      "-877,83,193": "minecraft:stone",
+      "-877,84,193": "minecraft:stone",
+      "-877,85,193": "minecraft:stone",
+      "-877,86,193": "minecraft:stone",
+      "-877,87,193": "minecraft:stone",
+      "-877,88,193": "minecraft:stone",
+      "-877,89,193": "minecraft:stone",
+      "-877,90,193": "minecraft:stone",
+      "-877,91,193": "minecraft:stone",
+      "-877,92,193": "minecraft:stone",
+      "-877,93,193": "minecraft:stone",
+      "-877,94,193": "minecraft:stone",
+      "-877,95,193": "minecraft:stone",
+      "-877,96,193": "minecraft:stone",
+      "-877,97,193": "minecraft:dirt",
+      "-877,98,193": "minecraft:dirt",
+      "-877,99,193": "minecraft:grass_block",
+      "-877,100,193": "minecraft:air",
+      "-877,101,193": "minecraft:air",
+      "-877,102,193": "minecraft:air",
+      "-877,103,193": "minecraft:air"
+    },
+    "unknown_policy": "缺区块/section/超出局部范围一律unknown"
+  },
+  "candidateResults": [
+    {
+      "name": "原北向下降",
+      "plannedSteps": 1,
+      "checkedSteps": 1,
+      "breaks": 0,
+      "complete": false,
+      "results": [
+        {
+          "from": [
+            -879,
+            83,
+            190
+          ],
+          "to": [
+            -879,
+            82,
+            189
+          ],
+          "result": {
+            "ok": false,
+            "reason": "gravity_column",
+            "at": [
+              -878,
+              84,
+              188
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "西侧三步绕行",
+      "plannedSteps": 3,
+      "checkedSteps": 1,
+      "breaks": 0,
+      "complete": false,
+      "results": [
+        {
+          "from": [
+            -879,
+            83,
+            190
+          ],
+          "to": [
+            -880,
+            83,
+            190
+          ],
+          "result": {
+            "ok": false,
+            "reason": "gravity_column",
+            "at": [
+              -878,
+              85,
+              189
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "东侧三步绕行",
+      "plannedSteps": 3,
+      "checkedSteps": 1,
+      "breaks": 0,
+      "complete": false,
+      "results": [
+        {
+          "from": [
+            -879,
+            83,
+            190
+          ],
+          "to": [
+            -878,
+            83,
+            190
+          ],
+          "result": {
+            "ok": false,
+            "reason": "gravity_column",
+            "at": [
+              -877,
+              85,
+              189
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "原通道南向两步（退路/掉落方向，非采铁路线）",
+      "plannedSteps": 2,
+      "checkedSteps": 1,
+      "breaks": 0,
+      "complete": false,
+      "results": [
+        {
+          "from": [
+            -879,
+            83,
+            190
+          ],
+          "to": [
+            -879,
+            83,
+            191
+          ],
+          "result": {
+            "ok": false,
+            "reason": "gravity_column",
+            "at": [
+              -878,
+              85,
+              189
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "source_sha256": {
+    "tools/scenarios/xh12_growth.js": "23fe36b9fc8b612fc79a16fb7e8b4b98b51cad8b1fa56d13cfa148334ed00a66",
+    "tools/scripts/test_xh12_mining_safety.js": "a7e2427fa8e20a9dc4146ed96df8399dcd56085c50b1e5bd38fec3fe76e7487f",
+    "tools/scripts/xh12_local_candidates.py": "ae59f5e3d50414cae623ea6e8915274b47bc90257767fdfa76d2c90dfd12a2b7",
+    "tools/scripts/hub_terrain.py": "5355cca7d044f8c2b25e3dc1085cc7feaad0068443326d6df0941b55184e3e7d",
+    "tools/scripts/hub_city.py": "f0d0e9733b006a90a88a31f98ed9e66a556121e4043de838f1be72b648624fe9"
+  }
+}

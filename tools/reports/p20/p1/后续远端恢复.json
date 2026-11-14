@@ -1,0 +1,42 @@
+{
+  "pack": {
+    "files": 958,
+    "sha256": "b5ac0dcf33df8851846fa23e5fd67a35e45b91d0a086c277afc37c6a102c6022"
+  },
+  "test-server/xh12-p1-resume-20261114-1314": {
+    "files": 315,
+    "sha256": "a9aa690c02203010297e4baf3848e170519fc641f7c38551ee4a46d48cff1e18"
+  },
+  "test-server/xh12-growth-resume-20261114-1437": {
+    "files": 325,
+    "sha256": "324b290685f3286821d645723145daf987de3d8f79f6b685ad2febd0c7b26237"
+  },
+  "kjs": {
+    "server_scripts": {
+      "files": 25,
+      "sha256": "0b4b8b168c77873625ce126ee0ed4f9a48190f3cdbd658e4c22f24c61e72cf00"
+    },
+    "startup_scripts": {
+      "files": 2,
+      "sha256": "a1ba0465da7316d0527eb97a83f0a5cbbea405bc638e960d60f4844c1390cc4f"
+    },
+    "config": {
+      "files": 24,
+      "sha256": "8286c05d8ef78dd9af01a48d2207cb4eef9e96460a847f7f31b4345234273c27"
+    },
+    "data": {
+      "files": 483,
+      "sha256": "e57c52e0b4bec114e34447f98f5087254dbf0ef2c4002c12902f43beb07a0032"
+    },
+    "assets": {
+      "files": 111,
+      "sha256": "087270b772c0cc4e702048050017eba8669a3d3892e413e9d17d1b4f1966b31d"
+    }
+  },
+  "properties": "e48e65bd6d07e1fd7fbe837ef55a91cf811e3ca62859787b1660bfadb8628df9",
+  "lock": false,
+  "tmp": false,
+  "rc": "1",
+  "java": [],
+  "runner": []
+}

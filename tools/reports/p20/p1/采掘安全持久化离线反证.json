@@ -1,0 +1,513 @@
+{
+  "性质": "纯离线文件审计反证；合成正例不是实际授权、自然动作或Minecraft物理验证",
+  "passed": 25,
+  "tests": [
+    {
+      "name": "合成文件正例及只读输出边界",
+      "input": "完整带嵌套/IntArray/中文组件NBT，两槽账本，已退出非游戏PID；无真实授权",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "local_complete",
+        "successCheckpoint": {
+          "scope": "local_one_step",
+          "runId": "synthetic-offline-finalize",
+          "worldSha256": "ca38b8438e658f91eea5216a53d99c82f421f7bb7e0b78f5b4f506c043614779",
+          "playerFileSha256": "32a118008d6d868ecafd5a3331cc04a43064a1ffe917a97b7ad6b56bb83f8f71",
+          "ledgerFileSha256": "0a7289bf21e446ad50c7190e3aaeca828eb505adb4e325b89ecf244ac73de15d",
+          "position": [
+            0.5,
+            82,
+            -0.5
+          ],
+          "failureCount": 2,
+          "fullMining": false,
+          "m1": false
+        },
+        "firstCause": null,
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false,
+        "run_id": "synthetic-offline-finalize",
+        "verifiedWorldSha256": "ca38b8438e658f91eea5216a53d99c82f421f7bb7e0b78f5b4f506c043614779",
+        "ledgerGeneration": 9
+      }
+    },
+    {
+      "name": "缺失退出证据",
+      "input": "旧runner字段缺失",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "'process_exit'"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false,
+        "run_id": "synthetic-offline-finalize"
+      }
+    },
+    {
+      "name": "未停服或非零退出",
+      "input": "stopped=false",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "process_not_cleanly_stopped"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false,
+        "run_id": "synthetic-offline-finalize"
+      }
+    },
+    {
+      "name": "run/source/world绑定不符",
+      "input": "修改run_id",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "run_world_binding"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false,
+        "run_id": "synthetic-offline-finalize"
+      }
+    },
+    {
+      "name": "源版本不符",
+      "input": "修改source_sha256",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "exit_binding"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false,
+        "run_id": "synthetic-offline-finalize"
+      }
+    },
+    {
+      "name": "原世界绑定不符",
+      "input": "修改world_before_sha256",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "world_before_binding"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false,
+        "run_id": "synthetic-offline-finalize"
+      }
+    },
+    {
+      "name": "bundle版本不符",
+      "input": "version=2",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "audit_version"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false
+      }
+    },
+    {
+      "name": "首因已失败锁存",
+      "input": "pending状态已有firstCause",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "failed",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "failed",
+          "reason": "original-first"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false
+      }
+    },
+    {
+      "name": "runner原失败拒绝",
+      "input": "阶段error",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "failed",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "failed",
+          "reason": "runner_first_failure",
+          "detail": {
+            "phase": "finish",
+            "error": "original-runner-failure",
+            "checks": {
+              "局部退出完成": true
+            }
+          }
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false,
+        "run_id": "synthetic-offline-finalize"
+      }
+    },
+    {
+      "name": "runner原始首因完整保留",
+      "input": "message/tick/time原样保留",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "failed",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "failed",
+          "reason": "runner_first_failure",
+          "detail": {
+            "message": "native-original",
+            "tick": 160,
+            "time": 12345
+          }
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false,
+        "run_id": "synthetic-offline-finalize"
+      }
+    },
+    {
+      "name": "待审计契约不属于runner证据",
+      "input": "bundle单独改previousCheckpoint",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "runner_local_state_mismatch"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false,
+        "run_id": "synthetic-offline-finalize"
+      }
+    },
+    {
+      "name": "留存目录与runner不符拒绝",
+      "input": "同内容副本也不能冒充本次留存",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "kept_world_path_mismatch"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false,
+        "run_id": "synthetic-offline-finalize"
+      }
+    },
+    {
+      "name": "留存树缺失或不符拒绝",
+      "input": "runner留存树哈希与实际不符",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "kept_world_hash_mismatch"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false,
+        "run_id": "synthetic-offline-finalize"
+      }
+    },
+    {
+      "name": "缺失锁拒绝",
+      "input": "不事后创建session.lock",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "[Errno 2] No such file or directory: '/private/var/folders/50/9s92yzp52bl2ytdz7rb5wp300000gn/T/xh12-audit-test-16i_4n8b/world/session.lock'"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false,
+        "run_id": "synthetic-offline-finalize"
+      }
+    },
+    {
+      "name": "存档文件清单不符",
+      "input": "文件被添加",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "world_manifest_mismatch"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false,
+        "run_id": "synthetic-offline-finalize"
+      }
+    },
+    {
+      "name": "损坏NBT拒绝",
+      "input": "重绑清单后仍损坏",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "98"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false,
+        "run_id": "synthetic-offline-finalize"
+      }
+    },
+    {
+      "name": "账本缺失拒绝",
+      "input": "重绑清单后少一槽",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "[Errno 2] No such file or directory: '/private/var/folders/50/9s92yzp52bl2ytdz7rb5wp300000gn/T/xh12-audit-test-q8ox8pgu/world/data/liandong_economy.1.json'"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false,
+        "run_id": "synthetic-offline-finalize"
+      }
+    },
+    {
+      "name": "账本损坏拒绝",
+      "input": "checksum不符",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "ledger_checksum"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false,
+        "run_id": "synthetic-offline-finalize"
+      }
+    },
+    {
+      "name": "世界版本不符",
+      "input": "DataVersion未知，即使文件清单匹配也拒绝",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "world_data_version"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false,
+        "run_id": "synthetic-offline-finalize"
+      }
+    },
+    {
+      "name": "角色UUID不符",
+      "input": "改UUID并重绑清单",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "complete_player_nbt_mismatch"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false,
+        "run_id": "synthetic-offline-finalize"
+      }
+    },
+    {
+      "name": "组件类型不符",
+      "input": "嵌套flag从Byte改Int，数值相等",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "complete_player_nbt_mismatch"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false,
+        "run_id": "synthetic-offline-finalize"
+      }
+    },
+    {
+      "name": "PID仍存活拒绝",
+      "input": "仅非游戏Python子进程",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "process_still_alive"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false,
+        "run_id": "synthetic-offline-finalize"
+      }
+    },
+    {
+      "name": "存档被独占锁占用拒绝",
+      "input": "非游戏进程只锁合成session.lock",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "[Errno 35] Resource temporarily unavailable"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false,
+        "run_id": "synthetic-offline-finalize"
+      }
+    },
+    {
+      "name": "runner退出/树哈希纯函数",
+      "input": "AST抽取，不导入或启动runner",
+      "output": {
+        "version": 1,
+        "run_id": "synthetic",
+        "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "pid": 73166,
+        "returncode": 0,
+        "stopped": true
+      }
+    },
+    {
+      "name": "现有失败档只读反证",
+      "input": "角色/两槽账本独立已知答案，保持原失败首因",
+      "output": {
+        "xp": 115,
+        "position": [
+          -878.5,
+          83,
+          190.5
+        ],
+        "ledgerGeneration": 9,
+        "audit": {
+          "version": 1,
+          "kind": "offline_local_audit_candidate",
+          "status": "failed",
+          "successCheckpoint": null,
+          "firstCause": {
+            "kind": "failed",
+            "reason": "两轮失败止线，不创建成功断点"
+          },
+          "realExecutionAuthorized": false,
+          "failureCount": 2,
+          "miningComplete": false,
+          "m1Complete": false
+        },
+        "worldFilesUnchanged": 325
+      }
+    }
+  ],
+  "source_sha256": {
+    "tools/scripts/scenario.py": "c8464d4a7060b87223e197cf66eaa22921c2adb8c8b6fade216f9f2c0c2317a2",
+    "tools/scripts/xh12_finalize.py": "9af1b9748dce22eb90961f85694105602bceadcc639d31c9d44626a60ae7ed18",
+    "tools/scripts/test_xh12_finalize.py": "64925228eb6c6a5fbfc1cfcf75cb5a11d20a43d405219f5711ef4aec0d82505c",
+    "tools/scenarios/xh12_growth.js": "24b697720149d09cdac45e4df93d156f6f69a0f8c761ec4c9e9d8a6a7bb49dfb"
+  },
+  "真实入口": "未运行Minecraft/runner，准入未安装，真实失败累计2，输出仅候选报告"
+}

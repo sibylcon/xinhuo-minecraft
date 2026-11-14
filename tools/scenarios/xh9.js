@@ -49,6 +49,19 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario').t
           open('promotion'); click(23); checks['材料入口可点击'] = name(4)==='晋升材料';
           var missing=XHPromotion.progress(p).items;
           checks['四种材料展示实际缺口'] = missing.length===4 && missing.every((r,i)=>has(19+i*2,'还差 '+r.missing));
+          // 隔离构造已核过的手工路线数量；只验证菜单动态提示，不冒充自然获得。
+          p.getInventory().setItem(0,Item.of('minecraft:iron_ingot',4));
+          p.getInventory().setItem(1,Item.of('minecraft:copper_ingot',16));
+          p.getInventory().setItem(2,Item.of('create:andesite_alloy',2));
+          p.getInventory().setItem(3,Item.of('minecraft:iron_nugget',5));
+          p.getInventory().setItem(4,Item.of('minecraft:coal',1));
+          open('handbook_materials');
+          checks['材料页分开交付差额与加工净需求'] = has(13,'仅为直接交付差额') && has(23,'安山岩另缺 12') && has(23,'铁粒另缺 7');
+          checks['材料页按该库存算粗矿与燃料'] = has(19,'粗铁另缺 13') && has(25,'粗金1锭另缺 2') && has(13,'合计 15 次') && has(13,'另缺 1');
+          checks['灌注室仅条件新造且额外费用明确'] = has(25,'若附近无可用室') && has(13,'工具、空烧') && has(13,'研究及收藏另计');
+          open('collections');
+          checks['收藏交后晋升缺口与手工留料提示'] = has(19,'首晋交付材料还差') && has(19,'还差 8') && has(19,'不会自动预留') && has(19,'移出主背包');
+          p.getInventory().clearContent(); open('handbook_materials');
           click(19); checks['铁锭来路点击有熔炉'] = name(4)==='材料来路' && has(22,'熔炉'); click(40); checks['材料来路可进入实际收藏页'] = name(4)==='收藏 · 采矿';
           open('handbook_materials'); click(23); checks['安山合金来路可进入科技路线'] = name(4)==='材料来路' && has(22,'安山岩'); click(40); checks['材料可点击到本人科技路线'] = name(4)==='水轮动力';
           open('handbook_materials'); click(25); checks['魔源宝石来路可进入魔法路线'] = name(4)==='材料来路' && has(22,'灌注室'); click(40); checks['材料可点击到本人魔法路线'] = name(4)==='基础灌注';

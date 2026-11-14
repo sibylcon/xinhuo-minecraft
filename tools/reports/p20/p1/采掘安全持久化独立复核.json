@@ -1,0 +1,34 @@
+{
+  "性质": "独立会话静态与纯脚本离线复核，非原生★；候选结果不授权真实执行",
+  "实际模型": "gpt-6.1-terra",
+  "推理档": "high",
+  "独立性": "实施入口子型号/档位未知，异模型门槛未证",
+  "时间": "2026-11-14T07:32:00.680510+00:00",
+  "亲跑初版": {
+    "命令": "python3 内联导入 test_xh12_finalize 并运行独立世界副本反例；导入触发完整22组",
+    "源码SHA256": {
+      "tools/scripts/xh12_finalize.py": "8e0edf810c6519af5ac5396bc1cff14258d4465ee8172df09d3730afac2615c8",
+      "tools/scripts/test_xh12_finalize.py": "a52d9443fd74470e61c7f860455b0c3722848b2d34b25d92f72c1f2e06177a21",
+      "tools/scripts/scenario.py": "f30ab271a65e5a2e11081180452756ccf1209d1a66b14b9994a82240639a2f39"
+    },
+    "输出": "22组通过；独立反例 runner.kept_world 与审计路径不同但同内容副本仍产生local_complete及候选成功断点",
+    "结论": "发现路径未绑定；另发现runner留存copytree排除了session.lock，审计无法接受原生留存。两项反馈实施者修复。"
+  },
+  "最终版": {
+    "源码SHA256": {
+      "tools/scripts/xh12_finalize.py": "9af1b9748dce22eb90961f85694105602bceadcc639d31c9d44626a60ae7ed18",
+      "tools/scripts/test_xh12_finalize.py": "64925228eb6c6a5fbfc1cfcf75cb5a11d20a43d405219f5711ef4aec0d82505c",
+      "tools/scripts/scenario.py": "c8464d4a7060b87223e197cf66eaa22921c2adb8c8b6fade216f9f2c0c2317a2",
+      "tools/scenarios/xh12_growth.js": "24b697720149d09cdac45e4df93d156f6f69a0f8c761ec4c9e9d8a6a7bb49dfb"
+    },
+    "静态核对": "runner停服分支复制既有session.lock文件字节并记录留存树哈希；finalize绑定留存解析路径和runner树哈希，持共享锁并核前后清单。复制字节不复制OS锁。",
+    "亲跑": "python3 内联仅AST抽取 fixture/refreshed，不导入scenario.py；使用已退出非游戏Python子进程和临时合成目录，独立测试同内容错路径及缺锁",
+    "输入与输出": {
+      "相同内容不同目录": "unknown / kept_world_path_mismatch",
+      "留存目录session.lock缺失且重新绑定清单及树哈希": "unknown / FileNotFoundError，successCheckpoint=null"
+    },
+    "测试范围": "仅重跑两项新增独立反例，未亲跑最终版本完整25组；实施者自报25组通过。"
+  },
+  "边界": "未启动Minecraft、scenario.py主程序或远程；未运行真实准入或第三次测试；硬拒绝、null provider和两次失败止线保持。",
+  "未验": "真实服务端退出、复制、同步锁行为、玩家NBT和组件API/账本持久化时序、外部finalize集成、真实路线及完整M1均未验；合成证据不证明实际完成。"
+}

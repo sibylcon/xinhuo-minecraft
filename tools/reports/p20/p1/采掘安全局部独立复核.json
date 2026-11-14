@@ -1,0 +1,66 @@
+{
+  "性质": "独立会话静态及纯Node复核；非原生★验收",
+  "实际模型": "gpt-6.1-terra",
+  "推理档": "high",
+  "独立性": "实现入口子型号和档位未知，不能确认跨模型独立性",
+  "时间": "2026-11-14T07:11:27.772919+00:00",
+  "源码SHA256": {
+    "tools/scenarios/xh12_growth.js": "24b697720149d09cdac45e4df93d156f6f69a0f8c761ec4c9e9d8a6a7bb49dfb",
+    "tools/scripts/test_xh12_local_contract.js": "8f2cdb39496d643ca0c42cf0df1e1d9ff08a3a67c442ac43e79e012ecc10a87f"
+  },
+  "复核运行": [
+    {
+      "命令": "node tools/scripts/test_xh12_local_contract.js",
+      "退出码": 0,
+      "结果": "12组通过，包括硬拒绝、缺省准入、缺省持久化适配、状态重放、库存与组件异常"
+    },
+    {
+      "命令": "node 内联独立反例，使用 require(./tools/scenarios/xh12_growth.js) 调用 admission、localBegin、localRecord、localPhase",
+      "输入": {
+        "基线": "含1把石镐，damage=49，maxDamage=131，components={}",
+        "动作后": "石镐消失，空背包",
+        "空组件": "基线石镐components为空字符串",
+        "阶段": "setup、client、resume、start、重复start、finish"
+      },
+      "输出": {
+        "石镐消失": "failed / local_inventory_changed_unaccounted",
+        "空组件": "unknown / baseline_unknown",
+        "重复开始": "local_phase_replay_or_order 且锁存",
+        "successCheckpoint": null
+      },
+      "退出码": 0
+    }
+  ],
+  "发现与修复": "首轮独立反例发现全丢包和空组件可被标记完成，已向实施者反馈；修改后复跑同类反例均拒绝，成功断点为空。",
+  "复核结论": [
+    "仅纯控制逻辑及所测反例通过；第一道硬拒绝保留，删除它仍缺省拒绝准入或持久化适配。",
+    "局部动作、退出及保存读回须按序完成，失败或未知首因锁存；重复阶段和换run拒绝。旧12铁/12矿阈值保留，局部和采矿完成均不等于M1完成。",
+    "原生背包组件采集、合成校验与真实存读结果尚未验证；当前读回provider为null，真正停服后的外部finalize尚未实现，同JVM finish不可证明自身进程已退出。",
+    "当前库存约束保守；非白名单物品、超额掉落、某些耐久物品或旧实体拾取可能导致拒绝，须据实际证据重新评估，不能放宽后直接运行。"
+  ],
+  "边界": "两次真实失败止线不解除；未启动客户端、服务端、scenario.py、remote.sh或远程；旧安全10组未重复运行。",
+  "未验与下一步": "实际API/读回完整性、保存时序、原生物理及动作、可用安全路线、客户端和完整M1均未验。由Dot决定止线处置；任何未来真实测试前须完成真实外部停服读回流程、独立性和局部范围复核。",
+  "版本核对补记": {
+    "说明": "12组测试和原先独立丢镐/空组件/重复start反例亲跑时，终端显示源与测试分别为8bed30...和626f87...；报告写入时文件已变化，实时计算的24b697...和8f2cdb...不代表此前12组在该最终版本重跑。",
+    "原亲跑源SHA256": "8bed30c744f3b6a346a85377752fd469ab82cb1ef58b690f52e79e8b7a809d77",
+    "原亲跑测试SHA256": "626f8743c99ad00642f6bbad67cbd7d6519563d7eced6796cd4cddac420a3ad3",
+    "最终源SHA256": "24b697720149d09cdac45e4df93d156f6f69a0f8c761ec4c9e9d8a6a7bb49dfb",
+    "最终测试SHA256": "8f2cdb39496d643ca0c42cf0df1e1d9ff08a3a67c442ac43e79e012ecc10a87f",
+    "最终差异静态核对": "新增检查声称使用的工具须在基线库存存在，并补相应同组反例。",
+    "最终版独立反例": {
+      "命令": "node 内联调用 admission、localBegin、localRecord；基线仅石镐、动作声称使用铁镐",
+      "输入": {
+        "基线": "minecraft:stone_pickaxe",
+        "声称工具": "minecraft:iron_pickaxe",
+        "目标": "minecraft:stone"
+      },
+      "输出": {
+        "kind": "failed",
+        "reason": "local_inventory_changed_unaccounted",
+        "successCheckpoint": null
+      },
+      "退出码": 0
+    },
+    "限定": "未对最终版重跑全部12组；最终版仅亲跑上述独立反例及静态检查新增条件。"
+  }
+}

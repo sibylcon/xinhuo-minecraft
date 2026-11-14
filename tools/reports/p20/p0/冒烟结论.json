@@ -1,0 +1,25 @@
+{
+  "命令": "LD_TEST_HOST=ld-test bash tools/scripts/remote.sh scenario p0_failfast --world t1-new-20261027",
+  "checks": {
+    "预期非零退出": true,
+    "首因完整": true,
+    "后续finish已跳过": true,
+    "失败后TPS未取": true,
+    "报告含完整故障证据": true,
+    "进程及锁释放": true,
+    "源世界及配置恢复": true,
+    "临时世界已删除": true
+  },
+  "boot_seconds": 99,
+  "run_id": "ff534946d5ba4f00a127fb16daa95421",
+  "故障窗口秒": 1.158,
+  "故障epoch_ms": 1794629987451,
+  "停服日志": [
+    "\u001b[K\u001b[32m[12:19:47] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server",
+    "\u001b[K\u001b[32m[12:19:47] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server"
+  ],
+  "raw_report": "tools/reports/scenario/p0_failfast-1114-1218.json",
+  "raw_log": "tools/reports/scenario/p0_failfast-1114-1218.log",
+  "说明": "脚本预期注入异步失败，报告保留失败且退出1；本文件检查失败处理与恢复流程，完整QA及原错误签名另验。",
+  "错误签名数": 35
+}

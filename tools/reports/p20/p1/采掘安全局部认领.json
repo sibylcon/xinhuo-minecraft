@@ -1,0 +1,23 @@
+{
+  "时间": "2026-11-14T15:03:18.143756+08:00",
+  "来源": "Dot补齐局部完成/退出/持久化契约派工",
+  "执行": "当前Codex入口子型号/档位未落盘，未知",
+  "复核": "gpt-6.1-terra/high独立会话，仅实际契约改动及必要离线反证，不为模型名义重跑旧全套",
+  "范围": [
+    "STATUS.md",
+    "docs/任务/P20-M1持续实施与验收.md",
+    "docs/任务/README.md",
+    "tools/scenarios/xh12_growth.js",
+    "tools/scripts/test_xh12_local_contract.js",
+    "tools/reports/p20/p1/采掘安全局部*.json"
+  ],
+  "领卡哈希": {
+    "STATUS.md": "25ce85c97f4d5bcdc8b6b4d2cc1aa661737dcb5526025bbd2ae5b0a953ea8947",
+    "docs/任务/P20-M1持续实施与验收.md": "a63c01f6d192b945c1cea889ba582ec5f87692913aa52f99e99b4016658ccb66",
+    "docs/任务/README.md": "46bb7a907d77e14da21d0920d5122e5630a147df59049a456a2711520302cc7b",
+    "tools/scenarios/xh12_growth.js": "23fe36b9fc8b612fc79a16fb7e8b4b98b51cad8b1fa56d13cfa148334ed00a66",
+    "tools/scripts/test_xh12_local_contract.js": null
+  },
+  "真实失败数": 2,
+  "真实入口": "硬拒绝保持，无Minecraft/scenario.py/remote.sh或权限更改"
+}

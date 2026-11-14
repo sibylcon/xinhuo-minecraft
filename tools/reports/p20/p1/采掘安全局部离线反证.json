@@ -1,0 +1,735 @@
+{
+  "性质": "新增局部契约的纯脚本反证；合成批准/存档证明仅作为输入，不是实际授权或真实保存证据",
+  "时间": "2026-11-14T07:11:03.204Z",
+  "passed": 12,
+  "tests": [
+    {
+      "name": "缺少准入/逐项缺证/绑定不符一律拒绝",
+      "input": {
+        "request": {
+          "version": 1,
+          "scope": "local_one_step",
+          "failureCount": 2,
+          "runId": "offline-local-1",
+          "decisionId": "synthetic-offline-decision",
+          "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+          "sourceSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "worldSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "from": [
+            0,
+            83,
+            0
+          ],
+          "target": [
+            0,
+            82,
+            -1
+          ],
+          "targets": [
+            [
+              0,
+              84,
+              -1
+            ]
+          ]
+        },
+        "prerequisites": [
+          "dotStopLineDisposition",
+          "independentReview",
+          "sourceReviewed",
+          "sameWorldAndPlayer",
+          "machineExclusive",
+          "backupRestore",
+          "safeCandidate",
+          "nativeObservationReady",
+          "persistenceAdapterReady"
+        ]
+      },
+      "output": [
+        {
+          "ok": false,
+          "reason": "local_prerequisites_missing",
+          "at": null
+        },
+        {
+          "ok": false,
+          "reason": "local_prerequisite_unverified",
+          "at": "dotStopLineDisposition"
+        },
+        {
+          "ok": false,
+          "reason": "local_prerequisite_unverified",
+          "at": "independentReview"
+        },
+        {
+          "ok": false,
+          "reason": "local_prerequisite_unverified",
+          "at": "sourceReviewed"
+        },
+        {
+          "ok": false,
+          "reason": "local_prerequisite_unverified",
+          "at": "sameWorldAndPlayer"
+        },
+        {
+          "ok": false,
+          "reason": "local_prerequisite_unverified",
+          "at": "machineExclusive"
+        },
+        {
+          "ok": false,
+          "reason": "local_prerequisite_unverified",
+          "at": "backupRestore"
+        },
+        {
+          "ok": false,
+          "reason": "local_prerequisite_unverified",
+          "at": "safeCandidate"
+        },
+        {
+          "ok": false,
+          "reason": "local_prerequisite_unverified",
+          "at": "nativeObservationReady"
+        },
+        {
+          "ok": false,
+          "reason": "local_prerequisite_unverified",
+          "at": "persistenceAdapterReady"
+        },
+        {
+          "ok": false,
+          "reason": "local_binding_mismatch",
+          "at": "runId"
+        },
+        {
+          "ok": false,
+          "reason": "local_binding_mismatch",
+          "at": "decisionId"
+        },
+        {
+          "ok": false,
+          "reason": "local_binding_mismatch",
+          "at": "sourceSha256"
+        },
+        {
+          "ok": false,
+          "reason": "local_binding_mismatch",
+          "at": "worldSha256"
+        },
+        {
+          "ok": false,
+          "reason": "local_binding_mismatch",
+          "at": "uuid"
+        },
+        {
+          "ok": false,
+          "reason": "local_binding_mismatch",
+          "at": "failureCount"
+        }
+      ]
+    },
+    {
+      "name": "零重置失败数、过多步骤/破块、越界/重复破块目标拒绝",
+      "input": {
+        "failureCount": 2,
+        "maxSteps": 1,
+        "maxBlocks": 3
+      },
+      "output": [
+        {
+          "ok": false,
+          "reason": "local_admission_invalid",
+          "at": null
+        },
+        {
+          "ok": false,
+          "reason": "local_admission_invalid",
+          "at": null
+        },
+        {
+          "ok": false,
+          "reason": "local_scope_invalid",
+          "at": null
+        },
+        {
+          "ok": false,
+          "reason": "local_scope_invalid",
+          "at": null
+        },
+        {
+          "ok": false,
+          "reason": "local_scope_invalid",
+          "at": null
+        },
+        {
+          "ok": false,
+          "reason": "local_scope_invalid",
+          "at": null
+        }
+      ]
+    },
+    {
+      "name": "动作完成和安全退出仅待核验，不推进成功断点",
+      "input": {
+        "action": {
+          "runId": "offline-local-1",
+          "steps": 1,
+          "blocks": [
+            {
+              "position": [
+                0,
+                84,
+                -1
+              ],
+              "id": "minecraft:stone",
+              "tool": "minecraft:stone_pickaxe",
+              "nativeBreak": true,
+              "startTick": 20,
+              "endTick": 60
+            }
+          ],
+          "end": {
+            "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+            "dimension": "minecraft:overworld",
+            "position": [
+              0.5,
+              82,
+              -0.5
+            ],
+            "health": 20,
+            "food": 20,
+            "level": 1,
+            "stage": 0,
+            "xp": 115,
+            "balance": 23,
+            "researchWater": true,
+            "researchMagic": false,
+            "ledger": {
+              "daily": {
+                "construction": 1
+              }
+            },
+            "inventory": [
+              {
+                "slot": 0,
+                "id": "minecraft:stone_pickaxe",
+                "count": 1,
+                "damage": 50,
+                "maxDamage": 131,
+                "components": "{}"
+              },
+              {
+                "slot": 1,
+                "id": "minecraft:iron_ingot",
+                "count": 4,
+                "damage": 0,
+                "maxDamage": 0,
+                "components": "{}"
+              },
+              {
+                "slot": 2,
+                "id": "minecraft:copper_ingot",
+                "count": 16,
+                "damage": 0,
+                "maxDamage": 0,
+                "components": "{}"
+              },
+              {
+                "slot": 3,
+                "id": "create:andesite_alloy",
+                "count": 2,
+                "damage": 0,
+                "maxDamage": 0,
+                "components": "{}"
+              },
+              {
+                "slot": 4,
+                "id": "minecraft:cobblestone",
+                "count": 1,
+                "damage": 0,
+                "maxDamage": 0,
+                "components": "{}"
+              }
+            ]
+          },
+          "window": {
+            "done": true,
+            "stopped": null,
+            "start": 100,
+            "last": 140,
+            "stable": 40,
+            "signature": "synthetic-stable-world"
+          },
+          "survival": true,
+          "safe": true
+        },
+        "exit": {
+          "runId": "offline-local-1",
+          "cleanupErrors": [],
+          "playerRemoved": true,
+          "connectionRemoved": true,
+          "heartbeatStopped": true,
+          "end": {
+            "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+            "dimension": "minecraft:overworld",
+            "position": [
+              0.5,
+              82,
+              -0.5
+            ],
+            "health": 20,
+            "food": 20,
+            "level": 1,
+            "stage": 0,
+            "xp": 115,
+            "balance": 23,
+            "researchWater": true,
+            "researchMagic": false,
+            "ledger": {
+              "daily": {
+                "construction": 1
+              }
+            },
+            "inventory": [
+              {
+                "slot": 0,
+                "id": "minecraft:stone_pickaxe",
+                "count": 1,
+                "damage": 50,
+                "maxDamage": 131,
+                "components": "{}"
+              },
+              {
+                "slot": 1,
+                "id": "minecraft:iron_ingot",
+                "count": 4,
+                "damage": 0,
+                "maxDamage": 0,
+                "components": "{}"
+              },
+              {
+                "slot": 2,
+                "id": "minecraft:copper_ingot",
+                "count": 16,
+                "damage": 0,
+                "maxDamage": 0,
+                "components": "{}"
+              },
+              {
+                "slot": 3,
+                "id": "create:andesite_alloy",
+                "count": 2,
+                "damage": 0,
+                "maxDamage": 0,
+                "components": "{}"
+              },
+              {
+                "slot": 4,
+                "id": "minecraft:cobblestone",
+                "count": 1,
+                "damage": 0,
+                "maxDamage": 0,
+                "components": "{}"
+              }
+            ]
+          }
+        }
+      },
+      "output": {
+        "afterAction": "awaiting_exit",
+        "afterExit": "awaiting_persistence",
+        "successCheckpoint": null
+      }
+    },
+    {
+      "name": "动作、退出、停服保存读回全齐，只能局部完成",
+      "input": {
+        "persisted": {
+          "runId": "offline-local-1",
+          "nativeSaveComplete": true,
+          "processStopped": true,
+          "sourceSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "worldBeforeSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "worldAfterSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "playerFileSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "ledgerFileSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "readback": {
+            "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+            "dimension": "minecraft:overworld",
+            "position": [
+              0.5,
+              82,
+              -0.5
+            ],
+            "health": 20,
+            "food": 20,
+            "level": 1,
+            "stage": 0,
+            "xp": 115,
+            "balance": 23,
+            "researchWater": true,
+            "researchMagic": false,
+            "ledger": {
+              "daily": {
+                "construction": 1
+              }
+            },
+            "inventory": [
+              {
+                "slot": 0,
+                "id": "minecraft:stone_pickaxe",
+                "count": 1,
+                "damage": 50,
+                "maxDamage": 131,
+                "components": "{}"
+              },
+              {
+                "slot": 1,
+                "id": "minecraft:iron_ingot",
+                "count": 4,
+                "damage": 0,
+                "maxDamage": 0,
+                "components": "{}"
+              },
+              {
+                "slot": 2,
+                "id": "minecraft:copper_ingot",
+                "count": 16,
+                "damage": 0,
+                "maxDamage": 0,
+                "components": "{}"
+              },
+              {
+                "slot": 3,
+                "id": "create:andesite_alloy",
+                "count": 2,
+                "damage": 0,
+                "maxDamage": 0,
+                "components": "{}"
+              },
+              {
+                "slot": 4,
+                "id": "minecraft:cobblestone",
+                "count": 1,
+                "damage": 0,
+                "maxDamage": 0,
+                "components": "{}"
+              }
+            ]
+          }
+        }
+      },
+      "output": {
+        "scope": "local_one_step",
+        "runId": "offline-local-1",
+        "worldSha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "playerFileSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "ledgerFileSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "position": [
+          0.5,
+          82,
+          -0.5
+        ],
+        "failureCount": 2,
+        "fullMining": false,
+        "m1": false
+      }
+    },
+    {
+      "name": "漏退出/未停服/未保存/无读回/读回缺组件为失败或未知",
+      "input": {},
+      "output": [
+        {
+          "kind": "failed",
+          "reason": "local_stage_order",
+          "detail": null
+        },
+        {
+          "kind": "unknown",
+          "reason": "local_persistence_unknown",
+          "detail": null
+        },
+        {
+          "kind": "unknown",
+          "reason": "local_persistence_unknown",
+          "detail": null
+        },
+        {
+          "kind": "unknown",
+          "reason": "local_persistence_unknown",
+          "detail": null
+        },
+        {
+          "kind": "unknown",
+          "reason": "local_persistence_unknown",
+          "detail": null
+        },
+        {
+          "kind": "unknown",
+          "reason": "local_persistence_unknown",
+          "detail": null
+        },
+        {
+          "kind": "unknown",
+          "reason": "local_persistence_unknown",
+          "detail": null
+        }
+      ]
+    },
+    {
+      "name": "保存UUID/源/世界/账本/位置/背包/组件不一致拒绝",
+      "input": {},
+      "output": [
+        {
+          "kind": "failed",
+          "reason": "local_persistence_mismatch",
+          "detail": null
+        },
+        {
+          "kind": "failed",
+          "reason": "local_persistence_mismatch",
+          "detail": null
+        },
+        {
+          "kind": "unknown",
+          "reason": "local_persistence_unknown",
+          "detail": null
+        },
+        {
+          "kind": "failed",
+          "reason": "local_persistence_mismatch",
+          "detail": null
+        },
+        {
+          "kind": "failed",
+          "reason": "local_persistence_mismatch",
+          "detail": null
+        },
+        {
+          "kind": "failed",
+          "reason": "local_persistence_mismatch",
+          "detail": null
+        },
+        {
+          "kind": "unknown",
+          "reason": "local_persistence_unknown",
+          "detail": null
+        }
+      ]
+    },
+    {
+      "name": "异常退出、动作超限、无稳定证据、账本与留料变化拒绝",
+      "input": {},
+      "output": [
+        {
+          "kind": "unknown",
+          "reason": "local_exit_unknown",
+          "detail": null
+        },
+        {
+          "kind": "unknown",
+          "reason": "local_exit_unknown",
+          "detail": null
+        },
+        {
+          "kind": "unknown",
+          "reason": "local_exit_unknown",
+          "detail": null
+        },
+        {
+          "kind": "failed",
+          "reason": "local_exit_mismatch",
+          "detail": null
+        },
+        {
+          "kind": "unknown",
+          "reason": "local_exit_unknown",
+          "detail": null
+        },
+        {
+          "kind": "failed",
+          "reason": "local_action_mismatch",
+          "detail": null
+        },
+        {
+          "kind": "failed",
+          "reason": "local_block_mismatch",
+          "detail": null
+        },
+        {
+          "kind": "unknown",
+          "reason": "local_action_evidence_unknown",
+          "detail": null
+        },
+        {
+          "kind": "failed",
+          "reason": "local_action_mismatch",
+          "detail": null
+        },
+        {
+          "kind": "failed",
+          "reason": "local_inventory_changed_unaccounted",
+          "detail": null
+        },
+        {
+          "kind": "failed",
+          "reason": "local_action_mismatch",
+          "detail": null
+        }
+      ]
+    },
+    {
+      "name": "失败与未知首因锁存，后续成功证据不能洗成成功断点",
+      "input": {},
+      "output": [
+        {
+          "firstCause": {
+            "kind": "failed",
+            "reason": "first-failed",
+            "detail": {
+              "tick": 99
+            }
+          },
+          "successCheckpoint": null
+        },
+        {
+          "firstCause": {
+            "kind": "unknown",
+            "reason": "first-unknown",
+            "detail": {
+              "tick": 99
+            }
+          },
+          "successCheckpoint": null
+        }
+      ]
+    },
+    {
+      "name": "局部与旧12铁完整目标分离，完整采矿也不能宣称M1",
+      "input": {},
+      "output": {
+        "partial": {
+          "miningComplete": false,
+          "m1Complete": false,
+          "rawIronTarget": 12,
+          "ironBlockTarget": 12
+        },
+        "eleven": {
+          "miningComplete": false,
+          "m1Complete": false,
+          "rawIronTarget": 12,
+          "ironBlockTarget": 12
+        },
+        "twelve": {
+          "miningComplete": true,
+          "m1Complete": false,
+          "rawIronTarget": 12,
+          "ironBlockTarget": 12
+        },
+        "unknown": {
+          "miningComplete": false,
+          "m1Complete": false,
+          "rawIronTarget": 12,
+          "ironBlockTarget": 12
+        }
+      }
+    },
+    {
+      "name": "库存全丢/空组件/组件替换/虚增掉落/未用工具增损均拒绝",
+      "input": {},
+      "output": [
+        {
+          "kind": "failed",
+          "reason": "local_inventory_changed_unaccounted",
+          "detail": null
+        },
+        {
+          "kind": "unknown",
+          "reason": "local_action_evidence_unknown",
+          "detail": null
+        },
+        {
+          "kind": "failed",
+          "reason": "local_inventory_changed_unaccounted",
+          "detail": null
+        },
+        {
+          "kind": "failed",
+          "reason": "local_inventory_changed_unaccounted",
+          "detail": null
+        },
+        {
+          "kind": "failed",
+          "reason": "local_inventory_changed_unaccounted",
+          "detail": null
+        },
+        {
+          "kind": "failed",
+          "reason": "local_inventory_changed_unaccounted",
+          "detail": null
+        },
+        {
+          "kind": "failed",
+          "reason": "local_inventory_changed_unaccounted",
+          "detail": null
+        },
+        {
+          "kind": "unknown",
+          "reason": "baseline_unknown",
+          "detail": null
+        }
+      ]
+    },
+    {
+      "name": "阶段重放和跳步/换run失败锁存，不能再start重置动作预算",
+      "input": {},
+      "output": {
+        "repeat": {
+          "ok": false,
+          "reason": "local_phase_replay_or_order",
+          "at": null
+        },
+        "bypass": {
+          "ok": false,
+          "reason": "local_phase_replay_or_order",
+          "at": null
+        },
+        "skip": {
+          "ok": false,
+          "reason": "local_phase_replay_or_order",
+          "at": null
+        },
+        "changedRun": {
+          "ok": false,
+          "reason": "local_phase_replay_or_order",
+          "at": null
+        }
+      }
+    },
+    {
+      "name": "真实硬拒绝保持；模拟仅删除第一道throw仍被准入拒绝",
+      "input": {},
+      "output": {
+        "hard": {
+          "allPhasesRefused": true,
+          "sideEffects": 0
+        },
+        "second": {
+          "allPhasesRefused": true,
+          "sideEffects": 0
+        },
+        "third": {
+          "allPhasesRefused": true,
+          "sideEffects": 0
+        }
+      }
+    }
+  ],
+  "真实失败累计": 2,
+  "真实入口": "硬拒绝保持；缺省准入及持久化适配均未安装",
+  "priorSafetySuite": "旧10组结论及原报告保留；本轮仅跑变更相关契约，不为模型名义重复全部测试",
+  "source_sha256": {
+    "tools/scenarios/xh12_growth.js": "24b697720149d09cdac45e4df93d156f6f69a0f8c761ec4c9e9d8a6a7bb49dfb",
+    "tools/scripts/test_xh12_local_contract.js": "8f2cdb39496d643ca0c42cf0df1e1d9ff08a3a67c442ac43e79e012ecc10a87f"
+  }
+}

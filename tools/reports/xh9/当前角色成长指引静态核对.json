@@ -1,0 +1,228 @@
+{
+  "时间": "2026-11-14",
+  "性质": "Dot派工的有界独立静态核对，只自检静级完成；整卡仍待验。实际型号/推理档未知，异模型身份未证；token、费用、缓存未知。",
+  "提交": {
+    "HEAD": "eb6446b74568fdc5aae3ac9600e17c26417a86de",
+    "源码证据基准": "2d701f6436bfb995c7ce4f750954b982bbb43e52",
+    "改动范围": "只追加XH9本卡及此报告；保留既有未提交成果，未改STATUS、实现、规则、存档或基础设施。"
+  },
+  "接手": "已读AGENTS、STATUS、XH9卡、任务板XH9行和最小验证决策；父会话已完成handoff只读体检、确认.agents/skills目录不存在及当前入口元数据不可读。",
+  "当前角色证据": {
+    "来源": "tools/reports/scenario/xh12_growth-1114-1434.json#/phases/异步失败/notes/场景失败证据/player，与后续阶段交接.json最新自然断点一致；本轮未登录或改写存档。",
+    "UUID": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+    "stage": 0,
+    "level": 1,
+    "xp": 115,
+    "balance": 23,
+    "水轮研究": true,
+    "灌注研究": false,
+    "晋升四料": [
+      4,
+      16,
+      2,
+      0
+    ],
+    "铁粒": 5,
+    "收藏计数": "断点摘要未提供完整收藏状态，未知",
+    "本人试炼": "尚无自然完成证据，不把缺证反填运行时false",
+    "猎场开放及报价": "配置可静读，运行服务、落点安全和当次报价未知"
+  },
+  "当前状态到三类目标": [
+    {
+      "类": "眼前",
+      "预期": "积累火候",
+      "id": "level",
+      "页面": "skills",
+      "依据": "22_guild_ui.js:347-350先查stage与Lv10，当前stage0/Lv1进入此分支，先于研究/材料/钱/试炼。27_level.js:102-105及liandong_level.json:3017-3019得Lv10累计1836XP，差1721XP。",
+      "边界": "仅静态分支推导，未调用Rhino或真实点击，慢升级不变。"
+    },
+    {
+      "类": "随手",
+      "预期": "未满档收藏，具体目标未知",
+      "页面": "deposit类→collections；其他→col_<skill>；全满→atlas；读失败→collections",
+      "依据": "22_guild_ui.js:271-294先按组选择count/next最高者，337-344再在组候选按missing最小选择。本轮缺完整收藏状态，不能从背包2合金推断累计。"
+    },
+    {
+      "类": "长期",
+      "预期": "查看文明晋升",
+      "id": "promotion",
+      "页面": "promotion",
+      "依据": "22_guild_ui.js:363-365，当前眼前页skills，长期为promotion。595-624展示实时条件并分流研究/试炼/材料/收入。"
+    }
+  ],
+  "页面连通": {
+    "入口": "22_guild_ui.js:470-472主菜单next；627-639三类目标槽与死亡回归travel。",
+    "登记": "22_guild_ui.js:1455-1476登记next、skills、promotion、collections、atlas和各handbook、col_mining/engineering/sorcery等；当前三类页互异，随手具体收藏未知。",
+    "手册": "promotion:619-622→研究640/试炼661/材料668/收入；研究640→科技647/魔法654；材料逐料点击source678→配置page。",
+    "返回": "1478-1484：来源→材料，科技/魔法→研究，其他手册→晋升；本轮只静读。"
+  },
+  "实时条件权威引用": [
+    {
+      "项": "等级/四料/钱",
+      "引用": "xh_promotion.js:12-37读promotions[1]、LDLevel.level、LDShop.snapshot/balance；20_economy.js:137/150只数主背包36槽实体币，材料以isSameItemSameComponents比对。",
+      "当前预期": "Lv1/10；23/100铜直接差77；四料4/16、16/16、2/8、0/4，非总获取量。"
+    },
+    {
+      "项": "本人研究",
+      "引用": "xh_promotion.js:15按research_any调用XHResearch.completed；xh_research.js:14-18核版本、UUID、研究ID、kind和收据；145-152说明复用promotion材料和trial_criteria。",
+      "当前": "已完成水轮即可满足任选一路，不要求重做轴/水轮或额外完成灌注研究，魔源宝石实物仍必交。"
+    },
+    {
+      "项": "本人试炼",
+      "引用": "22_guild_ui.js:661-666读XHTrial.progress及promotion.rule.trial_criteria，显示本人探索、自然僵尸数和伤害占比。",
+      "边界": "配置3只/25%，当前自然完成缺证；旧二阶夹具不证明当前自然可达。"
+    },
+    {
+      "项": "旅行",
+      "引用": "nextSteps:355、handbookTrial:662调用LDServices.preview；xh_services.js:21-32、67-85、87-95。preview核enabled/阶位等，quote/validate另核实际目的地安全与有效期。",
+      "当前": "liandong_services.json hunting_1为enabled=true/stage0/base50；Lv1公式静算50，非当前已取报价。实际区域开放、安全和自然通路未知。"
+    }
+  ],
+  "四料来源对照": [
+    {
+      "物": "minecraft:iron_ingot",
+      "已有/需要/直接缺": [
+        4,
+        16,
+        12
+      ],
+      "来源": "liandong_handbook.json:4铁矿→熔炉→铁锭",
+      "链接": "handbook_source→col_mining",
+      "核对": "与既有自然铁锭熔炼证据相符；不证明当前安全矿脉坐标、燃料或工具。额外拆粒等净投入见XH13本轮结果。"
+    },
+    {
+      "物": "minecraft:copper_ingot",
+      "已有/需要/直接缺": [
+        16,
+        16,
+        0
+      ],
+      "来源": "liandong_handbook.json:5铜矿→熔炉→铜锭",
+      "链接": "handbook_source→col_mining",
+      "核对": "当前16足够直接晋升项；24粗铜不默认需要全烧，其他用途/收藏另计。"
+    },
+    {
+      "物": "create:andesite_alloy",
+      "已有/需要/直接缺": [
+        2,
+        8,
+        6
+      ],
+      "来源": "liandong_handbook.json:6安山岩+铁粒工作台",
+      "链接": "handbook_source→handbook_tech",
+      "核对": "现装Create6.0.10 crafting/materials/andesite_alloy为2安山岩+2 #c:nuggets/iron→1合金。补6需12安山岩12铁粒，已有5粒仍须拆1铁锭；12铁直接差额不等于总获取量。水轮研究已完成无须额外造轴。"
+    },
+    {
+      "物": "ars_nouveau:source_gem",
+      "已有/需要/直接缺": [
+        0,
+        4,
+        4
+      ],
+      "来源": "liandong_handbook.json:7灌注室放青金或紫晶",
+      "链接": "handbook_source→handbook_magic",
+      "核对": "现装Ars5.13.3 imbuement_lapis/amethyst每原料1→宝石1、500 source/次、零台座；chamber需6奥术木板2金锭。文字与配方候选相符，未证明本角色自然取得/自充产出。"
+    }
+  ],
+  "旧48项复用": {
+    "报告": "tools/reports/scenario/xh9_review-1114-0600.json",
+    "本轮操作": "仅读取汇总和checks计数：setup1+ready1+run36+death3+deathcheck7=48，原记录48 true、0 false；未重跑。",
+    "原范围": "当时夹具角色真实菜单槽点击、缺一反证、死亡重生/近距遗体交互；等级/研究/试炼/二阶为准备，不是自然走查。",
+    "版本边界": "菜单、手册、_lib和原报告哈希相同；jar与xh9_review脚本两项变化。当前脚本:12/94是IdentityHashMap真身份；已有夹具重生静态复核承认旧Objects.equals不足单独证明监听器指向新实例。当前jar哈希能追到已有离线保存桥清理。保留旧点击历史，不称当前整栈48项动态通过，不补跑或改旧证据。"
+  },
+  "发现及最小建议": [
+    {
+      "性质": "留料局部提示有歧义，收藏页已有预览/扣光警示",
+      "源": "22_guild_ui.js:285-289、652/659/670和handbook.json:6-7说先留料/多余再交；26_collections.js:172-183实际扫描主背包全部deposit物料并清空。22_guild_ui.js:1325-1340已有全包预览，26_collections.js:211已有扣光主背包同类警示。",
+      "当前影响": "背包2合金为晋升留料；即便意图交别类收藏，上交也会收走所有可交物，未来宝石同理。主背包数够8/4并不能在上交后保留。",
+      "最小建议": "以后有界改文案时补明：先把晋升和制作留料移出主背包，再核整包预览；上交会消耗全部可上交物。本轮不新增数量选择、自动保留或改玩法。"
+    },
+    {
+      "性质": "证据版本差异与服务运行缺证",
+      "源": "旧48两项哈希变化；xh_services.js:67-85的preview/quote职责不同。",
+      "影响": "旧48不能称当前整栈新通过；enabled/base或preview.available不替代真实安全旅行/有效报价。",
+      "最小建议": "沿用历史快照并注明版本；后续获准原生阶段再按既有卡取必要当前服务/报价证据，本轮不为补证启游戏。"
+    }
+  ],
+  "结论": "当前成长/晋升指引、三类页与四料来源的权威引用静核完成。未发现仅因水轮已完成而强制重做研究的分支自锁；收藏目标、猎场实际状态未知。不能据此宣布自然路线无自锁或完整M1通过。",
+  "未验": [
+    "真实Rhino、真实保存及整段退出外审",
+    "本角色真实点击、五分钟空档、自然首小时、首晋耗时",
+    "自然取得四料、灌注室、燃料及收藏后净留料的实际产物",
+    "猎场安全开放、有效报价、本人试炼和首晋/二阶实际使用",
+    "客户端、真人多人、长期；旧QA/共享周期缺口保持"
+  ],
+  "执行边界": "本子任务无客户端/服务端/runner启动、无第三次采掘、无准入安装、无真实断点/原始证据改写、无实现/夹具扩建、无推送部署。Goal paused、F47/dispatch停用、双重硬拒绝/null准入保持。",
+  "time_utc": "2026-11-14T08:05:49.052530+00:00",
+  "source_sha256": {
+    "pack/kubejs/server_scripts/22_guild_ui.js": "de742697b124d715cdfc1b2907a37cf5019cb79e1f9087aeaee62bb238245aa3",
+    "pack/kubejs/config/liandong_handbook.json": "b2c5454aa86b7d0e8c269124a96f450b5978d589dafa83d3875d718131f89efc",
+    "pack/kubejs/config/liandong_menu.json": "19813f86d402f0ebf7ccdd0f80989ff149eee3fcd542e2a2b1771f186c27bf1d",
+    "pack/kubejs/config/liandong_level.json": "db18c3737030125c810fd452c9f4baaafae1c30caa29baba91393b51943b87e4",
+    "pack/kubejs/config/liandong_services.json": "3dfc502ec7ba4fa2f3b44d9d040db3405225079b23df95f31df2941c0219b589",
+    "pack/kubejs/server_scripts/xh_promotion.js": "c3b1af315ec044d860f9538cf61e406eaa0b7b5b26683fcf8f5b2f2f98214404",
+    "pack/kubejs/server_scripts/xh_research.js": "a42408d35f9d4338b6e580e5130a20f20dc728f8438714542992ba59767072c4",
+    "pack/kubejs/server_scripts/xh_services.js": "b348b9626ec9edb6334032e2605498c0c3df44c8fa82c72e7bcbd236f994f993",
+    "pack/kubejs/server_scripts/27_level.js": "52b1b383afa55251f98d3d1a9839bd42a3593f26c252eec015c59fe372079878",
+    "pack/kubejs/server_scripts/20_economy.js": "0db22232aceb74690ed5f8ed398aece0da6273cb91c993c85259fc5e85b522eb",
+    "pack/kubejs/server_scripts/26_collections.js": "4c3c480ec56941c84e40583632be3cecaac64980011134fa068cc78837004b84",
+    "pack/kubejs/server_scripts/10_recipes.js": "7d06f793ca9b333a32fab4395572cd885487ef10ce8f5a7832f10ac0ad220c09",
+    "pack/kubejs/config/liandong_recipes.json": "0c4106ffbe94077880579f937e3f06244091206645a47df5a1ff93f836e8a177",
+    "tools/reports/xh9/独立结论.json": "34215c1737ff00cb60c59deee79017e6a78e45f75a3f874e6745dfa8f6a5911c",
+    "tools/reports/scenario/xh12_growth-1114-1434.json": "042e15aad6fbb9d8a22f7e7ccbd70e75d20610f35c6e36fb7164477c6dedfde8",
+    "tools/reports/p20/p1/后续阶段交接.json": "5ee6dbf31ba22d9db272bdb1a812bf26b06dfaf806b0b5863638749b604a52de",
+    "tools/reports/p20/p1/采掘后续最小验证决策.json": "6696648cdf8d5c526247622092e828b6507e3bffdf85b59d2a5c17e11ad49554",
+    "tools/reports/p20/夹具重生静态复核.json": "3799435043d35c6d5629a2e14db3803e7d497f61008b64953f792540b1ed0f14",
+    "tools/reports/p20/离线保存桥清理.json": "6bc3e9d50c27ae0766cfed990c8c725059b24779b5ee13f929c46658fc71fd45",
+    "test-server/mods/create-1.21.1-6.0.10.jar": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a",
+    "test-server/mods/ars_nouveau-1.21.1-5.13.3.jar": "45c1b6022d8e63464177c1f822bda22c3d6fb66970857fd7677e4e3ccffd259f"
+  },
+  "old_48_source_comparison": [
+    {
+      "file": "pack/kubejs/server_scripts/22_guild_ui.js",
+      "old_sha256": "de742697b124d715cdfc1b2907a37cf5019cb79e1f9087aeaee62bb238245aa3",
+      "current_sha256": "de742697b124d715cdfc1b2907a37cf5019cb79e1f9087aeaee62bb238245aa3",
+      "unchanged": true
+    },
+    {
+      "file": "pack/kubejs/config/liandong_handbook.json",
+      "old_sha256": "b2c5454aa86b7d0e8c269124a96f450b5978d589dafa83d3875d718131f89efc",
+      "current_sha256": "b2c5454aa86b7d0e8c269124a96f450b5978d589dafa83d3875d718131f89efc",
+      "unchanged": true
+    },
+    {
+      "file": "pack/mods/xinhuo-region-0.1.0.jar",
+      "old_sha256": "ce71ac5e2996e244c24a075176467bd5ccbcfc6ce61437dfca4b82d253c842e4",
+      "current_sha256": "9e2cb7130197ad51baa073a33d3a6c3d6b6e2bced16351e5746a3051e6359642",
+      "unchanged": false
+    },
+    {
+      "file": "tools/scenarios/_lib.js",
+      "old_sha256": "91e5ef493b36c6e3a35d1f2ae35195e351f57ce2d0d2d4068b4d58e400b57af1",
+      "current_sha256": "91e5ef493b36c6e3a35d1f2ae35195e351f57ce2d0d2d4068b4d58e400b57af1",
+      "unchanged": true
+    },
+    {
+      "file": "tools/scenarios/xh9_review.js",
+      "old_sha256": "8adca2d316291699c6d8a58af42e2ed49477f37bc2afc85b0e8345782ecfa2f1",
+      "current_sha256": "366fbf69ca16ac70db841dfe9ceae6e757fe30f44ec94764298b2a2abb0f7292",
+      "unchanged": false
+    },
+    {
+      "file": "tools/reports/scenario/xh9_review-1114-0600.json",
+      "old_sha256": "2bedc65a42988d8527d6ff3315a6810e3eae593a176fa1809878da4e9b211d9c",
+      "current_sha256": "2bedc65a42988d8527d6ff3315a6810e3eae593a176fa1809878da4e9b211d9c",
+      "unchanged": true
+    }
+  ],
+  "card_sha256": {
+    "before": "25be894ce374eb587648a88243091a25f06a2b33fef75c955fb753f165001df4",
+    "final": "0284a2206d9f0dc032b9e5a4f98f5c8962028034ac009662775d86d4d78a3828"
+  },
+  "recipe_sha256": {
+    "test-server/mods/create-1.21.1-6.0.10.jar!/data/create/recipe/crafting/materials/andesite_alloy.json": "3786546e8fb0d86ec248790e4042e7985c03386d70a950ab278a44462433c201",
+    "test-server/mods/ars_nouveau-1.21.1-5.13.3.jar!/data/ars_nouveau/recipe/imbuement_lapis.json": "5060b936093a3bcb6faccba45d8d76197d309481bcc216b70d3bd9f7f5137a86",
+    "test-server/mods/ars_nouveau-1.21.1-5.13.3.jar!/data/ars_nouveau/recipe/imbuement_amethyst.json": "7c070adad05a0166ad41fd9d72543896ab139b4867e885ea79db4ff9739403c0",
+    "test-server/mods/ars_nouveau-1.21.1-5.13.3.jar!/data/ars_nouveau/recipe/imbuement_chamber.json": "fa588c621975f50e8788b82109c3ff8dcc3f1dd5b694969545cf410461907689"
+  }
+}

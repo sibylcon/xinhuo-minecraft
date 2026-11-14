@@ -1,0 +1,70 @@
+{
+  "时间": "2026-11-14T15:35:28.684771+08:00",
+  "1_提交与改动": {
+    "HEAD": "eb6446b74568fdc5aae3ac9600e17c26417a86de",
+    "源码证据基准": "2d701f6436bfb995c7ce4f750954b982bbb43e52",
+    "代码": [
+      "tools/scripts/xh12_finalize.py",
+      "tools/scripts/test_xh12_finalize.py",
+      "tools/scripts/scenario.py（仅退出/源/原档与留存树证据、停服复制原锁字节）"
+    ],
+    "文档": [
+      "STATUS.md",
+      "docs/任务/P20-M1持续实施与验收.md",
+      "docs/任务/README.md"
+    ],
+    "报告": "采掘安全持久化*.json",
+    "保留": "既有工作树/存档/证据全部保留，未提交推送部署；旧阶段最终哈希保留历史。"
+  },
+  "2_完成": [
+    "只读外部audit/finalize核完整typed角色NBT/物品组件、状态视图、两槽账本、世界manifest及run/source/world/UUID。",
+    "核proc.poll退出码、PID不存在、只读fcntl共享锁、前后树稳定，绑定本次runner.kept_world路径及树。缺失/损坏/未停服/未知/版本或绑定不符/原首因失败均无成功断点。",
+    "重放原JS纯local契约，仅输出offline_local_audit_candidate，realExecutionAuthorized=false、fullMining/m1=false；只新建独立报告，不写真实断点或存档。",
+    "runner最小补退出/源/原档与留存树证据；仅既有stopped分支保留原session.lock字节，不制造锁、不复制OS锁。"
+  ],
+  "3_决策": [
+    "不造通用框架，不改既有JS局部契约/硬拒绝，不安装准入/provider，不改游戏规则或寻路。",
+    "两槽均须校验有效且连续代际，最高代不得pending；低代历史pending按现有源码选择语义不当作当前事务。损坏槽仍拒绝。",
+    "真实停服后复制已有锁文件字节，审计仍须绑定目录/树并实际持只读锁；缺锁不事后补造。",
+    "离线适配已实现不代表原生整段已接入，真实准入仍否，失败计数保持2。"
+  ],
+  "4_验证证据": {
+    "等级": "静/纯离线；合成正例不代表授权、自然动作、Minecraft物理或原生★。",
+    "最终自检": "python3 tools/scripts/test_xh12_finalize.py --json：25组，实际源哈希/输入输出见采掘安全持久化离线反证.json。runner只AST抽取纯helper，未导入/运行。",
+    "独立版本": "gpt-6.1-terra/high亲跑初版22组并独构错目录反例；最终静态核差异，亲跑错目录/缺锁拒绝。未亲跑最终完整25组；版本与哈希见采掘安全持久化独立复核.json。",
+    "只读真实答案": "最新失败档115XP/(-878.5,83,190.5)、账本最高第9代/1单；325文件不变，已有失败首因仍拒绝，无成功断点。",
+    "静态API": "本地javap确认ItemStack.save/getMaxDamage/getComponents及CompoundTag.getCompound/copy/remove声明，确认JsonIO账本string校验MD5/base36算法；class SHA及未验见静态接口.json。",
+    "边界": "边界核验.json：pack958、原主档315、失败档325、五KJS树、前段非本轮7项保持；内存逆除本轮runner差异后SHA等于领卡值，旧P0成果保留。"
+  },
+  "5_失败": [
+    "独立复核发现初版留存目录未绑定、旧runner排除锁文件导致真实留存不可审；一次定向修订后必要反例均拒绝，未补造锁。",
+    "实现中JSON数值20/20.0比较修正为JSON/JS数值语义；NBT标签类型仍严格单列。旧账本低代pending据源码确认历史代选择语义。",
+    "原两轮真实失败及砂砾推断性质保留；未第三跑/自动重试，四路候选仍无安全通过，旧QA/共享周期缺口不变。"
+  ],
+  "6_未验": [
+    "真实Minecraft停服保存、留存锁及OS锁语义/竞态、Rhino调用和完整registry默认值未实测。非镐物品默认maxDamage按保守0解码，不代表通用物品注册表验证。",
+    "原生pending/完整expectedPlayerSnbt导出和runner两阶段接线未实现/验证；当前JS finish仍有null provider，runner仍要求completed，不能把审计工具当作整段已打通。",
+    "实施子型号/档位未知；独立模型Terra/high可确认，异模型门槛未证。",
+    "角色仍115XP/23铜/0粗铁；12铁目标、首晋二阶、完整M1及端/人/久/完整负载未完成。"
+  ],
+  "7_下一步与停止条件": {
+    "当前准入": "否，硬拒绝、准入null、两轮止线保持。",
+    "下一步": "Dot审阅离线适配；另定有界阶段补原生pending及完整NBT证据导出、runner两阶段接线，先核实际API与符合门槛独立复核；无安全路线及未处置止线前不开真实测试。",
+    "仍需": [
+      "Dot明确处置两轮止线和一次run范围",
+      "审明实际安全候选及同UUID/世界/掉落实体",
+      "实施身份/独立复核、机器独占与备份恢复",
+      "证据导出/停服/留存/外审全段真实验证方案，合成proof不代替真实保存"
+    ],
+    "停止": "任何缺证/损坏/未停服或未知/占锁/哈希版本不符/原首因失败即拒绝，无成功断点；不改权限、不补造文件、不因换会话解除止线。",
+    "调用": "python3 tools/scripts/xh12_finalize.py --bundle <独立bundle.json> --world <本次只读留存世界> --runner-report <本次报告> --output tools/reports/p20/p1/采掘安全持久化审计候选-<run>.json；只新建。输入合成例见test_xh12_finalize.py.fixture。"
+  },
+  "模型成本": {
+    "实施子型号": null,
+    "推理档": null,
+    "独立复核": "gpt-6.1-terra/high",
+    "token": null,
+    "账单": null,
+    "缓存": null
+  }
+}

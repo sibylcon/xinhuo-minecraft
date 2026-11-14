@@ -1,0 +1,21 @@
+{
+  "时间": "2026-11-14T14:51:58.989965+08:00",
+  "执行": "当前Codex入口，子型号与推理档元数据未落盘，不冒称Sol",
+  "复核": "指定gpt-6.1-terra/high独立静态及离线",
+  "范围": [
+    "STATUS.md",
+    "docs/任务/P20-M1持续实施与验收.md",
+    "docs/任务/README.md",
+    "tools/scenarios/xh12_growth.js",
+    "tools/scripts/test_xh12_mining_safety.js",
+    "tools/scripts/xh12_local_candidates.py",
+    "tools/reports/p20/p1/采掘安全*.json"
+  ],
+  "领卡源哈希": {
+    "STATUS.md": "2db67cff57061a29defdc1c8a9d4064699f8077141410c0449ab89a797d44af5",
+    "docs/任务/P20-M1持续实施与验收.md": "a0f528f4b0a904f36dffe46033c26f1780e4459aa651631fe82d68ef1c713d47",
+    "docs/任务/README.md": "b29457cb5299557d748467bed4196809f1d53ff93a3d814fc8372c82c4127570",
+    "tools/scenarios/xh12_growth.js": "a1886113e0879de46f7b8e44e9bbe82edafc18e1912b7114d88999c146e04bcd"
+  },
+  "限制": "无Minecraft客户端/服务端/第三跑，无权限修改，无存档写入、提交推送、Goal/F47/dispatch恢复"
+}

@@ -96,10 +96,12 @@ class Console:
                 break
             self._append(chunk.decode(errors='replace'))
 
-    def until(self, pattern, timeout=600):
+    def until(self, pattern, timeout=600, progress_callback=None):
         start = len(self.text)
         deadline = time.monotonic() + timeout
         while time.monotonic() < deadline:
+            if progress_callback is not None:
+                progress_callback()
             if re.search(pattern, self._snapshot(start)):
                 return self._snapshot(start)
             if self.pty:
@@ -124,7 +126,7 @@ class Console:
                 raise RuntimeError(f'Server exited {self.proc.returncode}')
         raise TimeoutError(pattern)
 
-    def command(self, cmd, timeout=600):
+    def command(self, cmd, timeout=600, progress_callback=None):
         marker = 'O2_DONE_' + secrets.token_hex(6)
         data = (cmd + '\nsay ' + marker + '\n').encode()
         if self.pty:
@@ -133,7 +135,7 @@ class Console:
             self.proc.stdin.write(data)
             self.proc.stdin.flush()
         # Match server output only: PTY also echoes command input.
-        return self.until(r'\[Server\] ' + marker, timeout)
+        return self.until(r'\[Server\] ' + marker, timeout, progress_callback=progress_callback)
 
     def stop(self):
         if self.proc.poll() is None:

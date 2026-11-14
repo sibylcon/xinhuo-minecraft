@@ -1,0 +1,11 @@
+{
+  "source_hash": "7ddfea62fc8ef74f212ec5d004a910f957a030748ef17e028076e671204dc7e0",
+  "world": "xh12-p1-20261114-1234",
+  "expected_xp": 102,
+  "expected_balance": 5,
+  "expected_coal": 9,
+  "expected_cobble": 185,
+  "expected_raw_copper": 24,
+  "change": "resume saved failed native state and use previously verified side ray; no source game changes",
+  "attempt": 2
+}

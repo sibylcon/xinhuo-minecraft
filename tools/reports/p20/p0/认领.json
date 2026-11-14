@@ -1,0 +1,20 @@
+{
+  "时间": "2026-11-14T11:58:40.345650",
+  "HEAD": "eb6446b74568fdc5aae3ac9600e17c26417a86de",
+  "授权来源": "Dot本轮协调派工转交用户“那你就开始运行吧”，执行有界P0；原生Goal状态仍paused，未自行恢复",
+  "模型": "gpt-6.1-sol/xhigh",
+  "已有改动": "Dot四份协调文档及两项生成页保留",
+  "认领SHA256": {
+    "AGENTS.md": "17ff346eb1fa70427f04ef5fab400b9a852f8b93b2df354392023158ed3b5ca8",
+    "STATUS.md": "d60994f1a1026ee8307282491cf73006a5421df2076db33488f0be8625021791",
+    "docs/任务/P20-M1持续实施与验收.md": "e37d6c62ffdaccf20b36331f174529ac0c8de59ca13e1d26f4f15ff4beed7e06",
+    "tools/reports/p20/持续断点.json": "82f05d9865ad2bfa88e65b38394ae8b05f08273cf0b49ff8f6d553095fd52150",
+    "tools/scripts/scenario.py": "a203de26a3ba8427ecbf4f742b6fe4277e166209e6dde86cb0d65b975550cb08",
+    "tools/scenarios/qa_m1.js": "ffe1172fe096203c88936bdf4309db6d624f06109e2bb674eb99d3a1b2659819",
+    "tools/scripts/qa_m1_monitor.py": "2472bf49843e9d2c8afd9dd6c7475d258d347202863a6d7cc343e2e6ec7e0fa4",
+    "tools/scripts/seed_trial.py": "7a839296070c7eba099050b562c0cab90189bda45c2f473f624ba5c8783a1e48"
+  },
+  "范围补记": {
+    "tools/scripts/seed_trial.py": "Console可选progress_callback调用链，原始源哈希按HEAD取证"
+  }
+}

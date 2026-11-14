@@ -1,0 +1,2890 @@
+{
+  "method": "read-only persisted chunks; offline assisted route; not proof of mining",
+  "world": "test-server/xh12-p1-resume-20261114-1314",
+  "nearest": [
+    {
+      "p": [
+        -879,
+        90,
+        196
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 11
+    },
+    {
+      "p": [
+        -879,
+        90,
+        197
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 12
+    },
+    {
+      "p": [
+        -878,
+        91,
+        195
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 12
+    },
+    {
+      "p": [
+        -879,
+        91,
+        196
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 12
+    },
+    {
+      "p": [
+        -878,
+        90,
+        197
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 13
+    },
+    {
+      "p": [
+        -879,
+        90,
+        198
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 13
+    },
+    {
+      "p": [
+        -877,
+        91,
+        195
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 13
+    },
+    {
+      "p": [
+        -878,
+        91,
+        196
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 13
+    },
+    {
+      "p": [
+        -879,
+        91,
+        197
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 13
+    },
+    {
+      "p": [
+        -878,
+        92,
+        195
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 13
+    },
+    {
+      "p": [
+        -880,
+        90,
+        198
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 14
+    },
+    {
+      "p": [
+        -877,
+        91,
+        196
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 14
+    },
+    {
+      "p": [
+        -880,
+        91,
+        197
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 14
+    },
+    {
+      "p": [
+        -878,
+        91,
+        197
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 14
+    },
+    {
+      "p": [
+        -879,
+        91,
+        198
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 14
+    },
+    {
+      "p": [
+        -877,
+        92,
+        195
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 14
+    },
+    {
+      "p": [
+        -878,
+        92,
+        196
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 14
+    },
+    {
+      "p": [
+        -879,
+        92,
+        197
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 14
+    },
+    {
+      "p": [
+        -883,
+        76,
+        188
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 15
+    },
+    {
+      "p": [
+        -889,
+        82,
+        188
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 15
+    },
+    {
+      "p": [
+        -866,
+        83,
+        194
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 15
+    },
+    {
+      "p": [
+        -866,
+        84,
+        193
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 15
+    },
+    {
+      "p": [
+        -880,
+        91,
+        198
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 15
+    },
+    {
+      "p": [
+        -878,
+        92,
+        197
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 15
+    },
+    {
+      "p": [
+        -883,
+        75,
+        188
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 16
+    },
+    {
+      "p": [
+        -883,
+        76,
+        187
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 16
+    },
+    {
+      "p": [
+        -884,
+        76,
+        188
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 16
+    },
+    {
+      "p": [
+        -885,
+        76,
+        189
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 16
+    },
+    {
+      "p": [
+        -889,
+        81,
+        188
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 16
+    },
+    {
+      "p": [
+        -888,
+        82,
+        186
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 16
+    },
+    {
+      "p": [
+        -889,
+        82,
+        187
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 16
+    },
+    {
+      "p": [
+        -890,
+        78,
+        192
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 16
+    },
+    {
+      "p": [
+        -865,
+        82,
+        193
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 16
+    },
+    {
+      "p": [
+        -866,
+        82,
+        194
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 16
+    },
+    {
+      "p": [
+        -865,
+        83,
+        194
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 16
+    },
+    {
+      "p": [
+        -866,
+        84,
+        194
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 16
+    },
+    {
+      "p": [
+        -865,
+        85,
+        192
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 16
+    },
+    {
+      "p": [
+        -883,
+        75,
+        187
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 17
+    },
+    {
+      "p": [
+        -884,
+        75,
+        188
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 17
+    },
+    {
+      "p": [
+        -885,
+        75,
+        189
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 17
+    },
+    {
+      "p": [
+        -883,
+        76,
+        186
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 17
+    },
+    {
+      "p": [
+        -884,
+        76,
+        187
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 17
+    },
+    {
+      "p": [
+        -885,
+        76,
+        188
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 17
+    },
+    {
+      "p": [
+        -886,
+        76,
+        189
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 17
+    },
+    {
+      "p": [
+        -890,
+        78,
+        191
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 17
+    },
+    {
+      "p": [
+        -888,
+        81,
+        186
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 17
+    },
+    {
+      "p": [
+        -889,
+        81,
+        187
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 17
+    },
+    {
+      "p": [
+        -889,
+        82,
+        186
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 17
+    },
+    {
+      "p": [
+        -890,
+        82,
+        187
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 17
+    },
+    {
+      "p": [
+        -876,
+        72,
+        189
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 17
+    },
+    {
+      "p": [
+        -875,
+        72,
+        190
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 17
+    },
+    {
+      "p": [
+        -879,
+        89,
+        181
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 17
+    },
+    {
+      "p": [
+        -890,
+        77,
+        192
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 17
+    },
+    {
+      "p": [
+        -891,
+        78,
+        192
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 17
+    },
+    {
+      "p": [
+        -890,
+        78,
+        193
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 17
+    },
+    {
+      "p": [
+        -865,
+        81,
+        193
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 17
+    },
+    {
+      "p": [
+        -866,
+        81,
+        194
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 17
+    },
+    {
+      "p": [
+        -865,
+        82,
+        194
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 17
+    },
+    {
+      "p": [
+        -866,
+        82,
+        195
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 17
+    },
+    {
+      "p": [
+        -865,
+        83,
+        195
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 17
+    },
+    {
+      "p": [
+        -865,
+        84,
+        194
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 17
+    },
+    {
+      "p": [
+        -865,
+        85,
+        193
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 17
+    },
+    {
+      "p": [
+        -864,
+        83,
+        194
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 17
+    },
+    {
+      "p": [
+        -863,
+        84,
+        192
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 17
+    },
+    {
+      "p": [
+        -883,
+        75,
+        186
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -884,
+        75,
+        187
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -885,
+        75,
+        188
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -886,
+        75,
+        189
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -884,
+        76,
+        186
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -885,
+        76,
+        187
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -886,
+        76,
+        188
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -890,
+        77,
+        191
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -891,
+        78,
+        191
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -889,
+        81,
+        186
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -890,
+        81,
+        187
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -889,
+        82,
+        185
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -890,
+        82,
+        186
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -876,
+        71,
+        189
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -875,
+        71,
+        190
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -875,
+        72,
+        189
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -874,
+        72,
+        190
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -879,
+        89,
+        180
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -880,
+        89,
+        181
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -879,
+        90,
+        181
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -863,
+        84,
+        191
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -891,
+        77,
+        192
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -890,
+        77,
+        193
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -891,
+        78,
+        193
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -890,
+        78,
+        194
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -894,
+        81,
+        193
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -893,
+        81,
+        194
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -865,
+        81,
+        194
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -866,
+        81,
+        195
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -865,
+        82,
+        195
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -865,
+        84,
+        195
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -864,
+        82,
+        194
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -864,
+        84,
+        194
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -864,
+        85,
+        193
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 18
+    },
+    {
+      "p": [
+        -884,
+        75,
+        186
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -885,
+        75,
+        187
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -886,
+        75,
+        188
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -886,
+        76,
+        187
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -891,
+        77,
+        191
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -889,
+        81,
+        185
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -890,
+        81,
+        186
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -889,
+        82,
+        184
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -890,
+        82,
+        185
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -882,
+        94,
+        187
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -883,
+        94,
+        188
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -875,
+        71,
+        189
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -874,
+        71,
+        190
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -875,
+        72,
+        188
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -874,
+        72,
+        189
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -873,
+        72,
+        190
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -872,
+        72,
+        191
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -871,
+        86,
+        184
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -879,
+        89,
+        179
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -880,
+        89,
+        180
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -878,
+        89,
+        180
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -879,
+        90,
+        180
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -880,
+        90,
+        181
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -891,
+        77,
+        193
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -890,
+        77,
+        194
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -891,
+        78,
+        194
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -894,
+        80,
+        193
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -893,
+        80,
+        194
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -895,
+        81,
+        193
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -894,
+        81,
+        194
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -865,
+        81,
+        195
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -865,
+        82,
+        196
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -864,
+        81,
+        194
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -864,
+        82,
+        195
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 19
+    },
+    {
+      "p": [
+        -886,
+        75,
+        187
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -889,
+        81,
+        184
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -890,
+        81,
+        185
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -890,
+        82,
+        184
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -882,
+        94,
+        186
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -883,
+        94,
+        187
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -882,
+        95,
+        187
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -883,
+        95,
+        188
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -875,
+        71,
+        188
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -874,
+        71,
+        189
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -873,
+        71,
+        190
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -872,
+        71,
+        191
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -874,
+        72,
+        188
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -873,
+        72,
+        189
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -872,
+        72,
+        190
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -871,
+        72,
+        191
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -870,
+        85,
+        183
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -870,
+        86,
+        184
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -878,
+        89,
+        179
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -879,
+        90,
+        179
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -880,
+        90,
+        180
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -878,
+        90,
+        180
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -879,
+        91,
+        180
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -891,
+        77,
+        194
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -895,
+        80,
+        193
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -894,
+        80,
+        194
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -896,
+        81,
+        193
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -895,
+        81,
+        194
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -894,
+        87,
+        193
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -876,
+        79,
+        205
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -865,
+        81,
+        196
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -865,
+        82,
+        197
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -864,
+        81,
+        195
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -864,
+        82,
+        196
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 20
+    },
+    {
+      "p": [
+        -890,
+        81,
+        184
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -890,
+        82,
+        183
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -882,
+        94,
+        185
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -883,
+        94,
+        186
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -882,
+        95,
+        186
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -883,
+        95,
+        187
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -883,
+        98,
+        190
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -874,
+        71,
+        188
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -873,
+        71,
+        189
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -872,
+        71,
+        190
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -871,
+        71,
+        191
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -871,
+        72,
+        190
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -869,
+        84,
+        182
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -870,
+        85,
+        182
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -869,
+        85,
+        183
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -870,
+        86,
+        183
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -869,
+        86,
+        184
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -870,
+        87,
+        184
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -878,
+        90,
+        179
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -879,
+        91,
+        179
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -878,
+        91,
+        180
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -897,
+        81,
+        193
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -896,
+        80,
+        193
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -895,
+        80,
+        194
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -896,
+        81,
+        194
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -894,
+        87,
+        194
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -893,
+        87,
+        195
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -894,
+        88,
+        193
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -876,
+        78,
+        205
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -875,
+        79,
+        205
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -876,
+        79,
+        206
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -865,
+        81,
+        197
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -864,
+        81,
+        196
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -863,
+        82,
+        196
+      ],
+      "id": "minecraft:coal_ore",
+      "distance": 21
+    }
+  ],
+  "iron": [
+    {
+      "p": [
+        -883,
+        98,
+        190
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 21
+    },
+    {
+      "p": [
+        -883,
+        98,
+        189
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 22
+    },
+    {
+      "p": [
+        -884,
+        98,
+        190
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 22
+    },
+    {
+      "p": [
+        -883,
+        99,
+        190
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 22
+    },
+    {
+      "p": [
+        -884,
+        98,
+        189
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 23
+    },
+    {
+      "p": [
+        -883,
+        99,
+        189
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 23
+    },
+    {
+      "p": [
+        -884,
+        99,
+        190
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 23
+    },
+    {
+      "p": [
+        -883,
+        100,
+        190
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 23
+    },
+    {
+      "p": [
+        -886,
+        103,
+        197
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 32
+    },
+    {
+      "p": [
+        -880,
+        64,
+        204
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 32
+    },
+    {
+      "p": [
+        -877,
+        65,
+        179
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 33
+    },
+    {
+      "p": [
+        -887,
+        103,
+        197
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 33
+    },
+    {
+      "p": [
+        -886,
+        103,
+        198
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 33
+    },
+    {
+      "p": [
+        -880,
+        64,
+        205
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 33
+    },
+    {
+      "p": [
+        -881,
+        63,
+        204
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 34
+    },
+    {
+      "p": [
+        -887,
+        103,
+        198
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 34
+    },
+    {
+      "p": [
+        -881,
+        63,
+        205
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 35
+    },
+    {
+      "p": [
+        -887,
+        104,
+        198
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 35
+    },
+    {
+      "p": [
+        -903,
+        88,
+        185
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 36
+    },
+    {
+      "p": [
+        -904,
+        88,
+        185
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 37
+    },
+    {
+      "p": [
+        -885,
+        65,
+        179
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 37
+    },
+    {
+      "p": [
+        -903,
+        89,
+        184
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 38
+    },
+    {
+      "p": [
+        -889,
+        71,
+        176
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 38
+    },
+    {
+      "p": [
+        -867,
+        71,
+        178
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 38
+    },
+    {
+      "p": [
+        -866,
+        71,
+        179
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 38
+    },
+    {
+      "p": [
+        -880,
+        64,
+        173
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 39
+    },
+    {
+      "p": [
+        -904,
+        89,
+        184
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 39
+    },
+    {
+      "p": [
+        -881,
+        64,
+        173
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 40
+    },
+    {
+      "p": [
+        -881,
+        65,
+        172
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 40
+    },
+    {
+      "p": [
+        -890,
+        70,
+        176
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 40
+    },
+    {
+      "p": [
+        -877,
+        89,
+        224
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 40
+    },
+    {
+      "p": [
+        -890,
+        70,
+        175
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 41
+    },
+    {
+      "p": [
+        -876,
+        89,
+        224
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 41
+    },
+    {
+      "p": [
+        -877,
+        89,
+        225
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 41
+    },
+    {
+      "p": [
+        -877,
+        90,
+        224
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 41
+    },
+    {
+      "p": [
+        -905,
+        87,
+        180
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 42
+    },
+    {
+      "p": [
+        -894,
+        101,
+        183
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 42
+    },
+    {
+      "p": [
+        -895,
+        101,
+        184
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 42
+    },
+    {
+      "p": [
+        -876,
+        89,
+        225
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 42
+    },
+    {
+      "p": [
+        -876,
+        90,
+        224
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 42
+    },
+    {
+      "p": [
+        -877,
+        90,
+        225
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 42
+    },
+    {
+      "p": [
+        -904,
+        88,
+        179
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 43
+    },
+    {
+      "p": [
+        -894,
+        102,
+        183
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 43
+    },
+    {
+      "p": [
+        -898,
+        91,
+        208
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 43
+    },
+    {
+      "p": [
+        -897,
+        92,
+        208
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 43
+    },
+    {
+      "p": [
+        -876,
+        90,
+        225
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 43
+    },
+    {
+      "p": [
+        -905,
+        88,
+        179
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 44
+    },
+    {
+      "p": [
+        -898,
+        91,
+        209
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 44
+    },
+    {
+      "p": [
+        -898,
+        92,
+        208
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 44
+    },
+    {
+      "p": [
+        -897,
+        92,
+        209
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 44
+    },
+    {
+      "p": [
+        -898,
+        92,
+        209
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 45
+    },
+    {
+      "p": [
+        -896,
+        70,
+        208
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 46
+    },
+    {
+      "p": [
+        -897,
+        57,
+        189
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 47
+    },
+    {
+      "p": [
+        -896,
+        57,
+        188
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 47
+    },
+    {
+      "p": [
+        -897,
+        70,
+        208
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 47
+    },
+    {
+      "p": [
+        -902,
+        66,
+        184
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 48
+    },
+    {
+      "p": [
+        -896,
+        56,
+        188
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 48
+    },
+    {
+      "p": [
+        -863,
+        53,
+        190
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 48
+    },
+    {
+      "p": [
+        -896,
+        69,
+        209
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 48
+    },
+    {
+      "p": [
+        -902,
+        66,
+        183
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 49
+    },
+    {
+      "p": [
+        -863,
+        52,
+        190
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 49
+    },
+    {
+      "p": [
+        -903,
+        58,
+        192
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 49
+    },
+    {
+      "p": [
+        -884,
+        55,
+        208
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 49
+    },
+    {
+      "p": [
+        -903,
+        65,
+        184
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 50
+    },
+    {
+      "p": [
+        -862,
+        53,
+        189
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 50
+    },
+    {
+      "p": [
+        -904,
+        58,
+        192
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 50
+    },
+    {
+      "p": [
+        -903,
+        58,
+        193
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 50
+    },
+    {
+      "p": [
+        -884,
+        54,
+        208
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 50
+    },
+    {
+      "p": [
+        -903,
+        65,
+        183
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 51
+    },
+    {
+      "p": [
+        -862,
+        52,
+        189
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 51
+    },
+    {
+      "p": [
+        -903,
+        57,
+        193
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 51
+    },
+    {
+      "p": [
+        -904,
+        58,
+        193
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 51
+    },
+    {
+      "p": [
+        -901,
+        83,
+        221
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 51
+    },
+    {
+      "p": [
+        -900,
+        83,
+        222
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 51
+    },
+    {
+      "p": [
+        -901,
+        82,
+        221
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 52
+    },
+    {
+      "p": [
+        -900,
+        82,
+        222
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 52
+    },
+    {
+      "p": [
+        -885,
+        54,
+        209
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 52
+    },
+    {
+      "p": [
+        -905,
+        96,
+        206
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 53
+    },
+    {
+      "p": [
+        -887,
+        94,
+        226
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 53
+    },
+    {
+      "p": [
+        -896,
+        97,
+        169
+      ],
+      "id": "minecraft:iron_ore",
+      "distance": 54
+    }
+  ],
+  "magic": [
+    {
+      "p": [
+        -887,
+        55,
+        196
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 40
+    },
+    {
+      "p": [
+        -887,
+        54,
+        196
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 41
+    },
+    {
+      "p": [
+        -888,
+        55,
+        197
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 42
+    },
+    {
+      "p": [
+        -888,
+        54,
+        197
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 43
+    },
+    {
+      "p": [
+        -871,
+        57,
+        210
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 52
+    },
+    {
+      "p": [
+        -860,
+        56,
+        199
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 53
+    },
+    {
+      "p": [
+        -871,
+        56,
+        210
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 53
+    },
+    {
+      "p": [
+        -870,
+        57,
+        210
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 53
+    },
+    {
+      "p": [
+        -871,
+        57,
+        211
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 53
+    },
+    {
+      "p": [
+        -859,
+        56,
+        199
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 54
+    },
+    {
+      "p": [
+        -860,
+        56,
+        200
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 54
+    },
+    {
+      "p": [
+        -859,
+        57,
+        200
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 54
+    },
+    {
+      "p": [
+        -870,
+        56,
+        210
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 54
+    },
+    {
+      "p": [
+        -870,
+        57,
+        211
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 54
+    },
+    {
+      "p": [
+        -859,
+        56,
+        200
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 55
+    },
+    {
+      "p": [
+        -870,
+        56,
+        211
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 55
+    },
+    {
+      "p": [
+        -900,
+        57,
+        183
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 56
+    },
+    {
+      "p": [
+        -900,
+        56,
+        183
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 57
+    },
+    {
+      "p": [
+        -900,
+        57,
+        182
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 57
+    },
+    {
+      "p": [
+        -901,
+        57,
+        183
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 57
+    },
+    {
+      "p": [
+        -901,
+        57,
+        182
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 58
+    },
+    {
+      "p": [
+        -893,
+        58,
+        168
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 63
+    },
+    {
+      "p": [
+        -893,
+        58,
+        167
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 64
+    },
+    {
+      "p": [
+        -894,
+        58,
+        168
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 64
+    },
+    {
+      "p": [
+        -894,
+        58,
+        167
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 65
+    },
+    {
+      "p": [
+        -855,
+        50,
+        181
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 68
+    },
+    {
+      "p": [
+        -869,
+        50,
+        166
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 69
+    },
+    {
+      "p": [
+        -855,
+        50,
+        180
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 69
+    },
+    {
+      "p": [
+        -854,
+        50,
+        181
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 69
+    },
+    {
+      "p": [
+        -869,
+        49,
+        166
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 70
+    },
+    {
+      "p": [
+        -854,
+        50,
+        180
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 70
+    },
+    {
+      "p": [
+        -869,
+        49,
+        165
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 71
+    },
+    {
+      "p": [
+        -868,
+        49,
+        166
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 71
+    },
+    {
+      "p": [
+        -868,
+        49,
+        165
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 72
+    },
+    {
+      "p": [
+        -895,
+        59,
+        228
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 76
+    },
+    {
+      "p": [
+        -895,
+        59,
+        229
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 77
+    },
+    {
+      "p": [
+        -896,
+        59,
+        229
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 78
+    },
+    {
+      "p": [
+        -855,
+        52,
+        227
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 90
+    },
+    {
+      "p": [
+        -855,
+        53,
+        228
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 90
+    },
+    {
+      "p": [
+        -854,
+        52,
+        227
+      ],
+      "id": "minecraft:lapis_ore",
+      "distance": 91
+    }
+  ]
+}

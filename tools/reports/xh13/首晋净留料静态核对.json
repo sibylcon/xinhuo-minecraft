@@ -1,0 +1,681 @@
+{
+  "任务": "XH13 当前首晋净留料静态核对",
+  "时间": "2026-11-14T08:05:51.981801+00:00",
+  "执行与验收": {
+    "派工": "Dot本轮有界委派，型号/推理档未知；handoff_check未读到本会话元数据，不冒认Sol/Terra。",
+    "等级": "静；文档与只读核对自检完成，整卡仍待验收；无新对/机/端/人/久证据。",
+    "成本": "本项token、缓存及费用未知；一次Python环境缺tomllib后改用标准re解析清单，无游戏重试。",
+    "技能": ".agents/skills不存在；本次是仓库既有报告与任务卡核对，无需引入制品技能。"
+  },
+  "基准": {
+    "HEAD": "eb6446b74568fdc5aae3ac9600e17c26417a86de",
+    "源码证据基准": "2d701f6436bfb995c7ce4f750954b982bbb43e52",
+    "保留": "全部既有未提交改动；本轮仅新增本报告、追加XH13卡，STATUS由父任务串行合并。"
+  },
+  "角色事实": {
+    "来源": "tools/reports/scenario/xh12_growth-1114-1434.json#/phases/异步失败/notes/场景失败证据/player；与后续阶段交接续档对应。是既有报告视图，本轮未读写真实存档。",
+    "UUID": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+    "等级": 1,
+    "XP": 115,
+    "铜币": 23,
+    "stage零基": 0,
+    "水轮研究": true,
+    "灌注研究": false,
+    "有关库存": {
+      "minecraft:iron_ingot": 4,
+      "minecraft:copper_ingot": 16,
+      "create:andesite_alloy": 2,
+      "ars_nouveau:source_gem": 0,
+      "minecraft:iron_nugget": 5,
+      "minecraft:raw_iron": 0,
+      "minecraft:raw_copper": 24,
+      "minecraft:coal": 1,
+      "create:shaft": 7,
+      "minecraft:stick": 1,
+      "minecraft:cobblestone": 125
+    },
+    "工具": "铁镐damage187/max250，剩63耐久；石镐49/131，剩82。已有工作台/桶；已摆放熔炉沿前阶段证据，不重复购造。",
+    "未见库存": "该主背包视图未列安山岩、金锭/粗金、奥术木/板、灌注室、青金石/紫晶或锌粒；不假设箱子/其他容器物资。"
+  },
+  "首晋权威": {
+    "来源": "pack/kubejs/config/liandong_level.json:2929-2980；xh_promotion.js:13-40",
+    "条件": "Lv10，水轮或灌注本人有效研究任选一，猎场I本人探索和3只合格自然僵尸，100铜及四料16/16/8/4。当前水轮已完成，不再为另一条研究强造合金/轴/水轮。",
+    "直接差额": {
+      "铁锭": 12,
+      "铜锭": 0,
+      "合金": 6,
+      "魔源宝石": 4
+    },
+    "判断边界": "XHPromotion按主背包同物品同组件计数；本轮数量推算复用历史视图，不替代实时资格/组件/版本及最终扣付。金币仅晋升100铜相对23铜差77；猎场报价和开放/试炼、收入所需材料不并入本材料基线。"
+  },
+  "有效配方与标签核对": {
+    "方法": "只读复用registry_static.iter_files遍历原版、NeoForge、已装jar及嵌套jar的选定路径，另检查pack/kubejs/data覆盖、liandong_recipes删除/替换和全部KJS recipes入口；未生成或改写registry快照。选定路径贡献见下方原文及SHA。",
+    "清单一致": "Create6.0.10与Ars5.13.3两个test-server jar的SHA512均匹配pack/mods/*.pw.toml。",
+    "覆盖": "选定首段配方未被10_recipes目录删除/同ID替换；21_economy_recipes仅删coin_mint，不相关。铁镐被NeoForge同ID覆盖为c:ingots/iron及c:rods/wooden，成本仍3锭2杆。已检查pack正文无这些选定配方/标签同路径覆盖。",
+    "标签": "c:nuggets/iron明确含minecraft:iron_nugget，c:gems/lapis含minecraft:lapis_lazuli，c:ingots/gold含minecraft:gold_ingot；c:logs/archwood在Ars16项基础上由Ars Elemental另加4项yellow变体，均无replace清空。不是只有四种未剥皮原木。",
+    "运行边界": "Almost Unified以minecraft优先统一对应材料标签，无自定义tag替换；实际RecipeManager去重和最终运行态未重导，不能把静态扫描称全部覆盖冲突已实测。",
+    "配方算式": [
+      "工作台：2安山岩+2个c:nuggets/iron→1合金；另有同量锌粒替代，当前无锌库存，不混算。",
+      "铁锭1→9铁粒；6合金需12粒，现5粒，必须拆1锭，余2粒。",
+      "灌注室：6奥术木板+2个c:ingots/gold→1台；每c:logs/archwood→4木板，取2根得8板余2。",
+      "青金石（c:gems/lapis）或紫水晶碎片1→1宝石，每次500 source、无台座料；4颗为4次。无外源自充沿旧字节码/真实分项报告，不新增煤燃料，也不要求先有宝石或source jar。",
+      "原版普通熔炼粗铁/粗金/粗铜每个→1锭，200tick。不得将矿块数当粗矿数；掉落、路径、工具损耗未测。"
+    ]
+  },
+  "不交收藏的基线": {
+    "新增合金": 6,
+    "新增宝石": 4,
+    "安山岩": 12,
+    "合金铁粒投入": 12,
+    "需拆铁锭": 1,
+    "新增粗铁_每粗矿一锭": 13,
+    "新增粗金_每粗矿一锭": 2,
+    "奥术木原木": 2,
+    "灌注室木板投入": 6,
+    "木板余": 2,
+    "青金石或紫水晶碎片": 4,
+    "熔炼次数": 15,
+    "煤总需求_连续不浪费": 2,
+    "现有煤外另取": 1,
+    "加工后净留铁": 16,
+    "加工后净留铜": 16,
+    "加工后净留合金_收藏另扣": 8,
+    "加工后铁粒余": 2
+  },
+  "基线解释": [
+    "13粗铁熔13锭：已有4+13=17锭，拆1得9粒，加既有5粒为14粒，手工12安山岩+12粒→6合金；最终16铁/16铜/8合金/4宝石，余2铁粒。",
+    "另取2粗金熔2金锭，只用于灌注室。24粗铜不必熔，不将16晋升铜锭误耗给其他用途。",
+    "13铁+2金共15次熔炼，在现成熔炉连续正确衔接且无空烧、每煤8次时需2煤，已有1所以另1煤。前阶段真实8煤烧64石提供历史基准，不是本轮新燃料实测。中途空烧/分炉、其他烹饪、火把/经济订单均另加，不能保证实际只用2煤。",
+    "现有铁镐剩63耐久，不强行再收3铁造新镐；取金矿需合适工具，所需隧道/矿块数量与安全线路未知，63耐久是否足够未知；若需新铁镐加3铁及2杆，现仅1杆，还需补杆来源和相应燃料。不是无条件自然最少采矿证明。"
+  ],
+  "收藏净留料": {
+    "规则来源": "26_collections.js:172-195扫描0..35所有deposit类别并清空命中栈；liandong_collections.json:738-758合金首档64，:862-882宝石首档16。不是按选中分类少量交付。",
+    "当前状态": "当前两类累计deposit/claimed未提供，不能假定为0或已领；旧48项或人工旧档不替代本人收藏状态。自然石材/成熟麦属于统计采集，不把其首档误计为消耗晋升矿料。",
+    "非首晋前置": "promotion研究/试炼/料钱条件不含四组收藏首档，所以基线D_A=D_G=0有效；四组收藏整卡验证另保留。",
+    "通式": "设本次额外交收藏合金D_A、宝石D_G，新增合金A=6+D_A，新增宝石G=4+D_G；安山岩2A、铁粒2A；拆铁锭I=max(0,ceil((2A-5)/9))；新增粗铁12+I；粗金2；基础熔炼14+I次，煤ceil((14+I)/8)且扣已有1；宝石原料G，灌注室只需1台。以上未含订单/工具/其他花费。",
+    "首档不足式": "若只追首次首档且有效累计为C_A,C_G，D_A=max(0,64-C_A)，D_G=max(0,16-C_G)；需确认未领奖/领取状态。不知道C就不替角色填数。",
+    "零累计示例_非当前事实": {
+      "新增合金": 70,
+      "新增宝石": 20,
+      "安山岩": 140,
+      "合金铁粒投入": 140,
+      "需拆铁锭": 15,
+      "新增粗铁_每粗矿一锭": 27,
+      "新增粗金_每粗矿一锭": 2,
+      "奥术木原木": 2,
+      "灌注室木板投入": 6,
+      "木板余": 2,
+      "青金石或紫水晶碎片": 20,
+      "熔炼次数": 29,
+      "煤总需求_连续不浪费": 4,
+      "现有煤外另取": 3,
+      "加工后净留铁": 16,
+      "加工后净留铜": 16,
+      "加工后净留合金_收藏另扣": 72,
+      "加工后铁粒余": 0
+    },
+    "零累计示例净额": "额外制造70合金，加现2共72，交64留8；制造20宝石交16留4；需140安山岩、140铁粒，拆15铁锭正好补135粒；新增27粗铁后4+27-15=16铁，另2粗金/2奥术木。29炉次需4煤，现1另3；奖励能否抵现实费用另核，不改晋升材料。",
+    "误交风险": "若直接按当前主背包确认收藏，既有2合金会被全消耗，仍不到64首档；基线改需再造8合金、16安山岩/16粒，现5粒需拆2锭，新增粗铁14。已有铜锭/铁锭当前对应矿物收藏属采集型，不是本次deposit扣料对象。",
+    "留料操作边界": "上交前把8合金和4宝石净储备移出主背包扫描范围，不能只心算预留；副手留4沿旧独立报告已证，但数量/容量和实际存放办法本轮未测试。晋升办理时再回主背包。"
+  },
+  "一阶权限研究核对": {
+    "来源": "liandong_access.json:4-21及xh_access.js:8-18,26-43；xh_machine_access.js:146-168",
+    "可达静态候选": "stage0为当前一阶；铁镐、工作台、普通熔炉、合金手工、灌注室、水轮和轴没有首晋阶位拦截条目。研究完成不需重复消费轴或水轮。当前源内未发现该候选链必须先晋升的自锁。",
+    "禁止替代": "机械压机required_stage=1即二阶；既有二阶压制生产铁片证据不证明本人一阶可用，更不能作为必须的首晋投入路径。",
+    "保留缺口": "无自锁仅针对本次明列候选和当前可读源，不覆盖全部mod钩子/装备/共享持续权限；实际奥术木、金、宝石原料坐标和取得、本人手工加工与全程生存仍未证。",
+    "备选": "liandong:scrap/arcane用liandong:arcane_scraps→宝石（250source），标签包含9种怪物/探索产物；目前无这些库存和本人来源，不从基线减掉青金石投入。锌粒路线、紫晶块整块灌注、既有他人设备/交易均可能改变量，但不声称全局最少。"
+  },
+  "问题与最小建议": [
+    {
+      "源": "STATUS.md旧未验行、后续阶段交接.json:83及旧增长目标12粗铁；配方见资源原文",
+      "当前状态": "4铁/5铁粒/2合金，水轮研究已签；四料直接缺口12/0/6/4。",
+      "影响": "若将12铁当整段总采量，拆1锭做6合金后只能净留15铁，再次欠1。",
+      "最小建议": "在既有材料说明/接续目标中区分“交付差额12铁”和“该手工基线需13粗铁”，并列灌注室/燃料；本轮只纠正报告与STATUS口径，不改真实断点/12铁场景目标。"
+    },
+    {
+      "源": "22_guild_ui.js:286,289,652,659,670；liandong_handbook.json:6-7；26_collections.js:175-183",
+      "当前状态": "部分入口仅写多余再交/先预留；收藏明细已有扣光主背包同类与移出提示。",
+      "影响": "未移出留料时，确认上交会一次吞掉所有主背包deposit材料，准备晋升与收藏推荐可能互相消耗；不是程序自动预留。",
+      "最小建议": "仅补明相关入口“先将晋升留料移出主背包，确认会交全部可上交物”；保持现行规则，不扩写方案，不在本轮改源。"
+    }
+  ],
+  "本轮检查": {
+    "执行": "读取源/既有报告、只读配方与标签扫描、清单SHA512比对、整数净料公式和源哈希校核；不跑datacheck全包或旧场景，因为未改数据/实现且本轮仅静态范围。",
+    "旧证据": "复用旧一阶无源灌注分项、本人水轮研究及前P1生产/存读报告；未重复测试，二阶压制证据不挪用。",
+    "边界": "两次真实采掘失败仍2；xh12_growth.js:243准入3项null及:249硬throw保持；Goal paused/F47/dispatch停用。无客户端/服务端启动，无第三次真实测试，无供料补级/日期刷单/真实档写入/推送部署。",
+    "机器检查": "按AGENTS跑handoff_check只读体检；ps不可用，ld-test/ld-win探测失败，运行状态未知；pid文件存在不能当成运行证据。本轮未据此启停机器。"
+  },
+  "资源正文与SHA256": [
+    {
+      "资源": "minecraft:copper_ingot_from_smelting_raw_copper",
+      "来源": "minecraft!data/minecraft/recipe/copper_ingot_from_smelting_raw_copper.json",
+      "sha256": "f6e8161bc092cd778e707cc103ea90be1d8a0599d946315af61493ee0f346770",
+      "内容": {
+        "type": "minecraft:smelting",
+        "category": "misc",
+        "cookingtime": 200,
+        "experience": 0.7,
+        "group": "copper_ingot",
+        "ingredient": {
+          "item": "minecraft:raw_copper"
+        },
+        "result": {
+          "id": "minecraft:copper_ingot"
+        }
+      }
+    },
+    {
+      "资源": "minecraft:gold_ingot_from_smelting_raw_gold",
+      "来源": "minecraft!data/minecraft/recipe/gold_ingot_from_smelting_raw_gold.json",
+      "sha256": "f69deca7d383e6e63680ba91352fa2106002ce1492e2a096408053e3cbd29af5",
+      "内容": {
+        "type": "minecraft:smelting",
+        "category": "misc",
+        "cookingtime": 200,
+        "experience": 1.0,
+        "group": "gold_ingot",
+        "ingredient": {
+          "item": "minecraft:raw_gold"
+        },
+        "result": {
+          "id": "minecraft:gold_ingot"
+        }
+      }
+    },
+    {
+      "资源": "minecraft:iron_ingot_from_smelting_raw_iron",
+      "来源": "minecraft!data/minecraft/recipe/iron_ingot_from_smelting_raw_iron.json",
+      "sha256": "3e8b50007f6fc34107fda7a46a5e10c437e8ffe37f096411d244828ffeb6ebde",
+      "内容": {
+        "type": "minecraft:smelting",
+        "category": "misc",
+        "cookingtime": 200,
+        "experience": 0.7,
+        "group": "iron_ingot",
+        "ingredient": {
+          "item": "minecraft:raw_iron"
+        },
+        "result": {
+          "id": "minecraft:iron_ingot"
+        }
+      }
+    },
+    {
+      "资源": "minecraft:iron_nugget",
+      "来源": "minecraft!data/minecraft/recipe/iron_nugget.json",
+      "sha256": "9d41fd6796349e2583c576d45323b540bd75aedeea0c5c00bce180ea107ba7e5",
+      "内容": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "misc",
+        "ingredients": [
+          {
+            "item": "minecraft:iron_ingot"
+          }
+        ],
+        "result": {
+          "count": 9,
+          "id": "minecraft:iron_nugget"
+        }
+      }
+    },
+    {
+      "资源": "minecraft:iron_pickaxe",
+      "来源": "minecraft!data/minecraft/recipe/iron_pickaxe.json",
+      "sha256": "294a15a86188a7d794e45c3132db18722507e4ac722429d20d21a31b9016dcb4",
+      "内容": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "key": {
+          "#": {
+            "item": "minecraft:stick"
+          },
+          "X": {
+            "item": "minecraft:iron_ingot"
+          }
+        },
+        "pattern": [
+          "XXX",
+          " # ",
+          " # "
+        ],
+        "result": {
+          "count": 1,
+          "id": "minecraft:iron_pickaxe"
+        }
+      }
+    },
+    {
+      "资源": "c:gems/lapis",
+      "来源": "neoforge!data/c/tags/item/gems/lapis.json",
+      "sha256": "d0c81e5d0292173fb12f064245f00772cba2e95ff2091f0645a018c032b5e2b8",
+      "内容": {
+        "values": [
+          "minecraft:lapis_lazuli",
+          {
+            "id": "#forge:gems/lapis",
+            "required": false
+          }
+        ]
+      }
+    },
+    {
+      "资源": "c:ingots/gold",
+      "来源": "neoforge!data/c/tags/item/ingots/gold.json",
+      "sha256": "29e27dd5eab51fc2c7f051fe97c01a468a517dd98a3723a2512ac4104db12eab",
+      "内容": {
+        "values": [
+          "minecraft:gold_ingot",
+          {
+            "id": "#forge:ingots/gold",
+            "required": false
+          }
+        ]
+      }
+    },
+    {
+      "资源": "c:nuggets/iron",
+      "来源": "neoforge!data/c/tags/item/nuggets/iron.json",
+      "sha256": "c18c3902581976ffa93914eb536e1761efe6604a14e9c3d5338fb01f25d5c6b4",
+      "内容": {
+        "values": [
+          "minecraft:iron_nugget",
+          {
+            "id": "#forge:nuggets/iron",
+            "required": false
+          }
+        ]
+      }
+    },
+    {
+      "资源": "minecraft:iron_pickaxe",
+      "来源": "neoforge!data/minecraft/recipe/iron_pickaxe.json",
+      "sha256": "71eab064819b3805e62429ab3773c71b3c671e721e403b77569a35c267453da3",
+      "内容": {
+        "type": "minecraft:crafting_shaped",
+        "category": "equipment",
+        "key": {
+          "#": {
+            "tag": "c:rods/wooden"
+          },
+          "X": {
+            "tag": "c:ingots/iron"
+          }
+        },
+        "pattern": [
+          "XXX",
+          " # ",
+          " # "
+        ],
+        "result": {
+          "count": 1,
+          "id": "minecraft:iron_pickaxe"
+        }
+      }
+    },
+    {
+      "资源": "c:logs/archwood",
+      "来源": "ars_elemental-1.21.1-0.7.10.4.jar!data/c/tags/item/logs/archwood.json",
+      "sha256": "d969de19145be957867ad5529bc11e2864e83ed558c5af01f351b4cd9f9dd609",
+      "内容": {
+        "values": [
+          "ars_elemental:yellow_archwood_log",
+          "ars_elemental:yellow_archwood",
+          "ars_elemental:stripped_yellow_archwood_log",
+          "ars_elemental:stripped_yellow_archwood"
+        ]
+      }
+    },
+    {
+      "资源": "ars_nouveau:archwood_planks",
+      "来源": "ars_nouveau-1.21.1-5.13.3.jar!data/ars_nouveau/recipe/archwood_planks.json",
+      "sha256": "dd61df5344b61438a03ac243f6d595e97d7a902e6ba6b412c9473a0500acfc36",
+      "内容": {
+        "type": "minecraft:crafting_shapeless",
+        "category": "misc",
+        "ingredients": [
+          {
+            "tag": "c:logs/archwood"
+          }
+        ],
+        "result": {
+          "count": 4,
+          "id": "ars_nouveau:archwood_planks"
+        }
+      }
+    },
+    {
+      "资源": "ars_nouveau:imbuement_amethyst",
+      "来源": "ars_nouveau-1.21.1-5.13.3.jar!data/ars_nouveau/recipe/imbuement_amethyst.json",
+      "sha256": "7c070adad05a0166ad41fd9d72543896ab139b4867e885ea79db4ff9739403c0",
+      "内容": {
+        "type": "ars_nouveau:imbuement",
+        "input": {
+          "item": "minecraft:amethyst_shard"
+        },
+        "output": {
+          "count": 1,
+          "id": "ars_nouveau:source_gem"
+        },
+        "pedestalItems": [],
+        "source": 500
+      }
+    },
+    {
+      "资源": "ars_nouveau:imbuement_lapis",
+      "来源": "ars_nouveau-1.21.1-5.13.3.jar!data/ars_nouveau/recipe/imbuement_lapis.json",
+      "sha256": "5060b936093a3bcb6faccba45d8d76197d309481bcc216b70d3bd9f7f5137a86",
+      "内容": {
+        "type": "ars_nouveau:imbuement",
+        "input": {
+          "tag": "c:gems/lapis"
+        },
+        "output": {
+          "count": 1,
+          "id": "ars_nouveau:source_gem"
+        },
+        "pedestalItems": [],
+        "source": 500
+      }
+    },
+    {
+      "资源": "ars_nouveau:imbuement_chamber",
+      "来源": "ars_nouveau-1.21.1-5.13.3.jar!data/ars_nouveau/recipe/imbuement_chamber.json",
+      "sha256": "fa588c621975f50e8788b82109c3ff8dcc3f1dd5b694969545cf410461907689",
+      "内容": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "x": {
+            "item": "ars_nouveau:archwood_planks"
+          },
+          "y": {
+            "tag": "c:ingots/gold"
+          }
+        },
+        "pattern": [
+          "xyx",
+          "x x",
+          "xyx"
+        ],
+        "result": {
+          "count": 1,
+          "id": "ars_nouveau:imbuement_chamber"
+        }
+      }
+    },
+    {
+      "资源": "c:logs/archwood",
+      "来源": "ars_nouveau-1.21.1-5.13.3.jar!data/c/tags/item/logs/archwood.json",
+      "sha256": "65bb91b9b691c353afba802c66752674855407de461a45bad8937c473820a2e3",
+      "内容": {
+        "values": [
+          "ars_nouveau:red_archwood_log",
+          "ars_nouveau:blue_archwood_log",
+          "ars_nouveau:purple_archwood_log",
+          "ars_nouveau:green_archwood_log",
+          "ars_nouveau:red_archwood_wood",
+          "ars_nouveau:blue_archwood_wood",
+          "ars_nouveau:green_archwood_wood",
+          "ars_nouveau:purple_archwood_wood",
+          "ars_nouveau:stripped_blue_archwood_log",
+          "ars_nouveau:stripped_blue_archwood_wood",
+          "ars_nouveau:stripped_green_archwood_log",
+          "ars_nouveau:stripped_green_archwood_wood",
+          "ars_nouveau:stripped_red_archwood_log",
+          "ars_nouveau:stripped_red_archwood_wood",
+          "ars_nouveau:stripped_purple_archwood_log",
+          "ars_nouveau:stripped_purple_archwood_wood"
+        ]
+      }
+    },
+    {
+      "资源": "c:nuggets/iron",
+      "来源": "balm-neoforge-1.21.1-21.0.66.jar!data/c/tags/item/nuggets/iron.json",
+      "sha256": "b1727c534476661979aedf9aea4b8514b6b9595ed3d62b16ba59912d5c459d62",
+      "内容": {
+        "replace": false,
+        "values": [
+          "minecraft:iron_nugget"
+        ]
+      }
+    },
+    {
+      "资源": "c:nuggets/zinc",
+      "来源": "create-1.21.1-6.0.10.jar!data/c/tags/item/nuggets/zinc.json",
+      "sha256": "ae326406bf6fafdf0a956b636f0dc3bde5ae3e777e7753e22d42703770eaa44b",
+      "内容": {
+        "values": [
+          "create:zinc_nugget"
+        ]
+      }
+    },
+    {
+      "资源": "create:crafting/materials/andesite_alloy_from_zinc",
+      "来源": "create-1.21.1-6.0.10.jar!data/create/recipe/crafting/materials/andesite_alloy_from_zinc.json",
+      "sha256": "6f8e976bc3eee1c421ba1e0756be49894bbbafc50c05a0e8eb4ebf0936ae273e",
+      "内容": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "A": {
+            "item": "minecraft:andesite"
+          },
+          "B": {
+            "tag": "c:nuggets/zinc"
+          }
+        },
+        "pattern": [
+          "BA",
+          "AB"
+        ],
+        "result": {
+          "count": 1,
+          "id": "create:andesite_alloy"
+        }
+      }
+    },
+    {
+      "资源": "create:crafting/materials/andesite_alloy",
+      "来源": "create-1.21.1-6.0.10.jar!data/create/recipe/crafting/materials/andesite_alloy.json",
+      "sha256": "3786546e8fb0d86ec248790e4042e7985c03386d70a950ab278a44462433c201",
+      "内容": {
+        "type": "minecraft:crafting_shaped",
+        "category": "misc",
+        "key": {
+          "A": {
+            "item": "minecraft:andesite"
+          },
+          "B": {
+            "tag": "c:nuggets/iron"
+          }
+        },
+        "pattern": [
+          "BA",
+          "AB"
+        ],
+        "result": {
+          "count": 1,
+          "id": "create:andesite_alloy"
+        }
+      }
+    },
+    {
+      "资源": "c:gems/lapis",
+      "来源": "tide-neoforge-1.21.1-2.1.1.jar!data/c/tags/item/gems/lapis.json",
+      "sha256": "d0c81e5d0292173fb12f064245f00772cba2e95ff2091f0645a018c032b5e2b8",
+      "内容": {
+        "values": [
+          "minecraft:lapis_lazuli",
+          {
+            "id": "#forge:gems/lapis",
+            "required": false
+          }
+        ]
+      }
+    },
+    {
+      "资源": "c:ingots/gold",
+      "来源": "tide-neoforge-1.21.1-2.1.1.jar!data/c/tags/item/ingots/gold.json",
+      "sha256": "29e27dd5eab51fc2c7f051fe97c01a468a517dd98a3723a2512ac4104db12eab",
+      "内容": {
+        "values": [
+          "minecraft:gold_ingot",
+          {
+            "id": "#forge:ingots/gold",
+            "required": false
+          }
+        ]
+      }
+    },
+    {
+      "资源": "c:nuggets/iron",
+      "来源": "tide-neoforge-1.21.1-2.1.1.jar!data/c/tags/item/nuggets/iron.json",
+      "sha256": "c18c3902581976ffa93914eb536e1761efe6604a14e9c3d5338fb01f25d5c6b4",
+      "内容": {
+        "values": [
+          "minecraft:iron_nugget",
+          {
+            "id": "#forge:nuggets/iron",
+            "required": false
+          }
+        ]
+      }
+    }
+  ],
+  "读取源SHA256": {
+    "pack/kubejs/config/liandong_level.json": "db18c3737030125c810fd452c9f4baaafae1c30caa29baba91393b51943b87e4",
+    "pack/kubejs/config/liandong_access.json": "800a26eb6f77dda3fc864e52e81bcbc546064c62600f7e7783943df009b3677f",
+    "pack/kubejs/config/liandong_recipes.json": "0c4106ffbe94077880579f937e3f06244091206645a47df5a1ff93f836e8a177",
+    "pack/kubejs/config/liandong_collections.json": "2485f6a583cdcf6bd2a9ad54a29f001881adce575011eaa39f902eee840c0d0c",
+    "pack/kubejs/config/liandong_handbook.json": "b2c5454aa86b7d0e8c269124a96f450b5978d589dafa83d3875d718131f89efc",
+    "pack/kubejs/config/liandong_services.json": "3dfc502ec7ba4fa2f3b44d9d040db3405225079b23df95f31df2941c0219b589",
+    "pack/kubejs/server_scripts/10_recipes.js": "7d06f793ca9b333a32fab4395572cd885487ef10ce8f5a7832f10ac0ad220c09",
+    "pack/kubejs/server_scripts/21_economy_recipes.js": "aa5a2b727e60c64964f2c79543a825ed34d61d9528566df74929ed7f7ee146fb",
+    "pack/kubejs/server_scripts/xh_promotion.js": "c3b1af315ec044d860f9538cf61e406eaa0b7b5b26683fcf8f5b2f2f98214404",
+    "pack/kubejs/server_scripts/xh_research.js": "a42408d35f9d4338b6e580e5130a20f20dc728f8438714542992ba59767072c4",
+    "pack/kubejs/server_scripts/xh_access.js": "f22b418c515c369dd05e11822ac758b42f0adf29b31019efcd16586c9d516609",
+    "pack/kubejs/server_scripts/xh_machine_access.js": "1613abc60a5d96da85e64bffe9a6f034fb755305baf215d5126239bcad18309b",
+    "pack/kubejs/server_scripts/26_collections.js": "4c3c480ec56941c84e40583632be3cecaac64980011134fa068cc78837004b84",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "de742697b124d715cdfc1b2907a37cf5019cb79e1f9087aeaee62bb238245aa3",
+    "pack/kubejs/data/liandong/tags/item/arcane_scraps.json": "96bf3056d3283d2ebae4d67ea14de14aadb9ff0cc417eb59f3f736f69d8f3931",
+    "pack/config/almostunified/unification/materials.json": "b8698d1ec53c7f3d799ee7efd9b833632feb3fd22521e0540aaf8d49f85f0e23",
+    "pack/config/almostunified/tags.json": "5b17584469dc29a5a2dd92297b1ad28cf0168cb3130bba88a5eb48254d7784e5",
+    "pack/config/almostunified/duplicates.json": "94a5a487e8c3bf8fc1a46b9ba5cfdb325c4f92b71f3dc4730d8ba5eb09d92777",
+    "pack/config/almostunified/startup.json": "b4ce4d99b37a679b372fd2d5c34113f0b79adfe67a5b830e4fb5a20f47951278",
+    "tools/scripts/registry_static.py": "3b9a823cfb1cf3a9444464fc59445944d3610f80c3e0a5f5ae7457b7c6803705",
+    "tools/reports/scenario/xh12_growth-1114-1434.json": "042e15aad6fbb9d8a22f7e7ccbd70e75d20610f35c6e36fb7164477c6dedfde8",
+    "tools/reports/p20/p1/后续阶段交接.json": "5ee6dbf31ba22d9db272bdb1a812bf26b06dfaf806b0b5863638749b604a52de",
+    "tools/reports/p20/p1/阶段交接.json": "fd431fd9e13174ae030185428d1a0fac19cc050a48e5f2901bf623a3eea589d4",
+    "tools/reports/p20/p1/自然生产结论.json": "4e4d4ebef8658dad033954d95462de16552cbe743ae4356858b7b3aa17e13088",
+    "tools/reports/p20/p1/采掘后续最小验证决策.json": "6696648cdf8d5c526247622092e828b6507e3bffdf85b59d2a5c17e11ad49554",
+    "tools/reports/xh13/首段独立复核.json": "a2ae27e69f488378120d18eb185c95403668edb3e1c926aeea679b47513d314f",
+    "tools/reports/xh13/自然晋升材料路径核对.json": "89b765e6357ff6f5e84877ea3a5633bcff15d9173ce2eb505f8b17efc746f9a8",
+    "pack/mods/create.pw.toml": "dcaf5f2e28db0b9a127d0167456832341045ddc9aec058c3d9fcf53f618d2404",
+    "test-server/mods/create-1.21.1-6.0.10.jar": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a",
+    "pack/mods/ars-nouveau.pw.toml": "9645a2d42361e38b0747c43f5e82a7f74cd4f06940cad02d6591e7c81835f733",
+    "test-server/mods/ars_nouveau-1.21.1-5.13.3.jar": "45c1b6022d8e63464177c1f822bda22c3d6fb66970857fd7677e4e3ccffd259f"
+  },
+  "原接线保护项": {
+    "docs/任务/P20-M1持续实施与验收.md": {
+      "期望": "71d209c93fbb40b7b06c9db5e4e14951ba812334c34293c744d36e719faf724a",
+      "实际": "71d209c93fbb40b7b06c9db5e4e14951ba812334c34293c744d36e719faf724a",
+      "一致": true
+    },
+    "docs/任务/README.md": {
+      "期望": "c0b0ea32c71dd7e8aa6d617187f1e596241aab01f7ed6c2887429fb6ca34b16e",
+      "实际": "c0b0ea32c71dd7e8aa6d617187f1e596241aab01f7ed6c2887429fb6ca34b16e",
+      "一致": true
+    },
+    "tools/scripts/scenario.py": {
+      "期望": "0e757ee4310036a8de0679b5649ff791342ce854ea4375492110c03ec1ebe807",
+      "实际": "0e757ee4310036a8de0679b5649ff791342ce854ea4375492110c03ec1ebe807",
+      "一致": true
+    },
+    "tools/scripts/xh12_finalize.py": {
+      "期望": "3898a7459d16d2a60e521af9dee866451f5aa8fe8413cce298fc28bb6ed86eae",
+      "实际": "3898a7459d16d2a60e521af9dee866451f5aa8fe8413cce298fc28bb6ed86eae",
+      "一致": true
+    },
+    "tools/scenarios/xh12_growth.js": {
+      "期望": "eae59407f03151550fc075cb7e17188eb118dda675dc7f0eaee4d973af273ccd",
+      "实际": "eae59407f03151550fc075cb7e17188eb118dda675dc7f0eaee4d973af273ccd",
+      "一致": true
+    },
+    "tools/scripts/test_xh12_pipeline.py": {
+      "期望": "11aa83e6b13e0214d6058dcaa71238293c4f47f36c4edb98bd8b7a5cf1f28c0f",
+      "实际": "11aa83e6b13e0214d6058dcaa71238293c4f47f36c4edb98bd8b7a5cf1f28c0f",
+      "一致": true
+    },
+    "tools/reports/p20/p1/采掘安全接线独立复核.json": {
+      "期望": "e7078222a71d9a8cd04b658a1bcb96c4f377f84c6a35d4d1dec6eeeea7df7658",
+      "实际": "e7078222a71d9a8cd04b658a1bcb96c4f377f84c6a35d4d1dec6eeeea7df7658",
+      "一致": true
+    },
+    "tools/reports/p20/p1/采掘安全接线离线反证.json": {
+      "期望": "29340ab67d88428e612f12d03d56e84077aa1d9704d421e9fe021b7d7709709e",
+      "实际": "29340ab67d88428e612f12d03d56e84077aa1d9704d421e9fe021b7d7709709e",
+      "一致": true
+    },
+    "tools/reports/p20/p1/采掘安全接线认领.json": {
+      "期望": "28205b22316227e8458371cc1a2a1b1e02e5611f3eb931517f772ffa056ad1f2",
+      "实际": "28205b22316227e8458371cc1a2a1b1e02e5611f3eb931517f772ffa056ad1f2",
+      "一致": true
+    },
+    "tools/reports/p20/p1/采掘安全接线边界核验.json": {
+      "期望": "ca7eebe6020ce155cf9c21e1850733cc65b85efb1011620a0f20bfa2e96810b3",
+      "实际": "ca7eebe6020ce155cf9c21e1850733cc65b85efb1011620a0f20bfa2e96810b3",
+      "一致": true
+    },
+    "tools/reports/p20/p1/采掘安全接线阶段交接.json": {
+      "期望": "4785bd2d3588f5d900a02b8899d325aa4d1d085ed7c9d50e130b376c99ab3069",
+      "实际": "4785bd2d3588f5d900a02b8899d325aa4d1d085ed7c9d50e130b376c99ab3069",
+      "一致": true
+    },
+    "tools/reports/p20/p1/采掘安全接线静态接口.json": {
+      "期望": "c2fe8bc026d4793b0b4d968beb18f24d0112502b33ecca7619c6310e846e09d9",
+      "实际": "c2fe8bc026d4793b0b4d968beb18f24d0112502b33ecca7619c6310e846e09d9",
+      "一致": true
+    }
+  },
+  "任务卡领前SHA256": "ef77589c8b2336b402226074ea8c78ca658b70b093f6ef8f98b7ba50a5e3bf75",
+  "未验": [
+    "当前角色收藏累计与奖励领取、猎场实时开放/报价/本人试炼",
+    "当前RecipeManager及Rhino新API/完整NBT导出/原生保存/停服后外审",
+    "基线原料自然获取、实际加工/燃料/工具足量、自然耗时/五分钟体验/首晋二阶/完整M1",
+    "端/人/久及共享持续机器/QA原缺口"
+  ],
+  "后续建议_最多二项": [
+    {
+      "优先": 1,
+      "实际功能缺口": "材料页只有交付差额、来源说明和灌注室泛称，没有当前角色加工后的净需求与中间用料量。",
+      "文件": "pack/kubejs/server_scripts/22_guild_ui.js:647-657,668-686；pack/kubejs/config/liandong_handbook.json:4-7",
+      "最小建议": "在现有材料页补首晋净料提示：合金用掉铁粒/铁锭，灌注室需6板2金，燃料和收藏额外支出另列；当前例13粗铁并标条件。不改慢升级、规则或配方，不建配方解析框架。"
+    },
+    {
+      "优先": 2,
+      "实际功能缺口": "收藏已有实物预览和扣光警示，但未直显本次交后首晋材料会差多少；先留料文字易被理解为自动保留。",
+      "文件": "pack/kubejs/server_scripts/22_guild_ui.js:286,652,659,670,1325-1340；pack/kubejs/server_scripts/26_collections.js:172-183（行为依据）",
+      "最小建议": "沿既有预览显示交后晋升缺口，并明确先将留料移出主背包；不改扣料/阈值，不新建系统。"
+    }
+  ],
+  "任务卡最终SHA256": "bc9dc65dd5aafa3cd0fb40d2bcc97fe5ca34e7764b8c80094d3994f22610b571",
+  "最新协调约束": "完成现有静核即结束等待下一步；自动模拟挖矿暂搁置，不继续扩建测试工具。以下建议不是代码修改授权。原两次止线/硬拒绝/null/不启客户端服务端/不推送部署/F47停用保持。",
+  "阶段串行交接": {
+    "STATUS领前SHA256": "40e1b969a46e7ad252bb802427157865fd2bd6f93e1b06a11a08d3994ccea830",
+    "STATUS合并前SHA256": "bcec597d280bc95b059c3b760d112ce444213aeed4c9ceca7ed945f2bc13a990",
+    "STATUS最终SHA256": "9e06b5965f692fb08c5094f29c0a5a3ba80b5a822b41de57a409e34449e4220f",
+    "STATUS字节数": 2419,
+    "XH9报告SHA256": "cb8644991fdd26cbc0ad445dbb6a87f0bd4bd264da44a74cf8f27c475e7541a9",
+    "XH9任务卡SHA256": "0284a2206d9f0dc032b9e5a4f98f5c8962028034ac009662775d86d4d78a3828",
+    "读源最终重核": "31/31一致；原接线保护12/12一致，未修改原报告。",
+    "七项": [
+      "提交及范围：HEAD eb6446b/证据2d701f6；仅两卡/两报告/STATUS，旧改动保留。",
+      "完成：XH9指引/三类页/四来源；XH13配方标签与净料。",
+      "决策：12铁仅交付差额，手工基线13粗铁；收藏额外参数计算，不重做研究。",
+      "证据：两份报告有源行号/资源原文/SHA；旧48及32组不重跑。",
+      "已知失败：采掘两次止线、QA/共享旧失败保留，无新真实尝试。",
+      "未验：Rhino/保存/外审、自然获取加工耗时/首晋、猎场报价/收藏状态、端人久。",
+      "下一步：仅列两项实际功能建议，非修改授权；自动模拟挖矿搁置，本阶段结束等Dot下一步。"
+    ]
+  }
+}

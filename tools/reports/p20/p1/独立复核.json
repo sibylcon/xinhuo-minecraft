@@ -1,0 +1,46 @@
+{
+  "复核者": {
+    "模型": "gpt-6.1-terra",
+    "推理强度": "high",
+    "身份": "独立复核；主场景作者为Sol",
+    "token": "未知",
+    "费用": "未知"
+  },
+  "对象": {
+    "主报告": "tools/reports/scenario/xh12_p1-1114-1309.json",
+    "主报告SHA256": "dd9482a0471107d4b805ad903a8e038007c4c6b20e695808b67ef373a97ce578",
+    "主场景SHA256": "7ddfea62fc8ef74f212ec5d004a910f957a030748ef17e028076e671204dc7e0",
+    "世界": "test-server/xh12-p1-resume-20261114-1314",
+    "玩家UUID": "57f26225-4ce0-4331-9dfa-1208fc496ad3"
+  },
+  "复核脚本": "tools/scenarios/xh12_p1_review.js",
+  "复核脚本SHA256": "526fb0d97ee74f54eb18ea2bcf8fcc2425f2a51840e6501e33db541000aad624",
+  "环境": "隔离ld-test，独立Java启动，普通生存ServerPlayer、原生玩家连接和登录；模拟连接非图形客户端",
+  "命令": "tools/scripts/remote.sh scenario xh12_p1_review --world xh12-p1-resume-20261114-1314 --keep-world xh12-p1-review-20261114-1345",
+  "结果": {
+    "状态": "通过",
+    "独立断言": 9,
+    "主报告对照": "23铜、115经验、Lv1、stage 0、水轮研究完成、魔法研究未完成、指定物料及铁镐损耗187吻合；当日账本earned16/orders1/building1、pending空",
+    "重复提交": "普通玩家命令源经已注册 guild sell building 返回0，钱包、36格库存含组件、经验及账本不变",
+    "原生重登": "玩家退出保存后同UUID重新登录，钱包、库存、经验、研究、阶段及账本连续",
+    "清理": "玩家和连接清理结果为空；远端锁、scenario-tmp均不存在，无对应服务端及runner进程",
+    "原始报告": "tools/reports/scenario/xh12_p1_review-1114-1343.json",
+    "报告SHA256": "d7e796e1a03887f1eadb6f4dcb83a3dea2634b1bc304909f8cb98efd8831d231",
+    "启动秒数": 100,
+    "短测TPS": 20.0
+  },
+  "失败与修正": {
+    "首跑": "tools/reports/scenario/xh12_p1_review-1114-1341.json",
+    "报告SHA256": "afa91167716f8f6f67933a32a776fded3d1e04e27d2b7b7f2dd45ad7bcea6c6a",
+    "首因": "tick4 Rhino分支内块级count函数为undefined，尚未调用委托",
+    "修正": "改为var函数表达式，独立复核场景定向重跑一次通过"
+  },
+  "证据边界": [
+    "实际命令拒绝与重登为本地隔离对级验证；从主报告完成档另启Java加载，非图形客户端或真人多人。",
+    "未重跑自然采煤、原炉熔炼、石砖制作或成功委托；这些以主报告为准。",
+    "未验证完整M1、晋升、二阶、真实长期体验及旧QA负载问题。",
+    "启动报告有30类异常签名，未在本复核做新旧差集；短测TPS不代表长期性能。",
+    "23项打印计数包含跨阶段重复展示，同一最终集合为9项独立断言。",
+    "测试机空闲和临时目录释放已核；原世界与配置全量恢复哈希由主会话核对。"
+  ]
+}

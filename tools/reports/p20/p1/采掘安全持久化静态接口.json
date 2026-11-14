@@ -1,0 +1,22 @@
+{
+  "性质": "本地依赖字节码静态确认，不启动Minecraft；javap只是JDK工具，非原生接口调用测试",
+  "JDK": "tools/temurin-21/jdk-21.0.13+9/Contents/Home/bin/javap",
+  "确认": {
+    "ItemStack": "getComponents、getComponentsPatch、save(HolderLookup.Provider)、getMaxDamage声明存在；save返回Tag，运行时CompoundTag/Rhino适配仍未验",
+    "CompoundTag": "getCompound(String)、copy()、remove(String)声明存在",
+    "JsonIO账本校验": "getJsonHashString(JsonPrimitive string)对writeJsonHash输出作MD5后无符号base36；string输出前缀=及DataOutputStream.writeBytes的UTF-16单元低8位；现有两槽checksum均实际匹配",
+    "账本代际": "20_economy.readSlot/load选择最高有效generation；审计保守要求两槽都校验有效、连续代际，只对最高代要求无pending，历史较低代pending不冒充当前事务",
+    "runner": "仅补源/原档树/退出证据与留存树哈希；只在既有stopped分支复制原有session.lock字节，OS锁不会复制，审计照旧只读共享锁。未运行runner。",
+    "留存来源": "审计强制world.resolve()==runner.kept_world.resolve()、完整manifest树==runner.kept_world_sha256；缺锁或路径/树不符均拒绝，不事后制造锁。"
+  },
+  "未验": [
+    "Rhino真实调用、实际registry默认组件/耐久",
+    "真实Minecraft保存时序和停服读回",
+    "候选导出与runner pending流程衔接仍未接入，不生成真实成功断点"
+  ],
+  "class_sha256": {
+    "test-server/mods/kubejs-neoforge-2101.7.2-build.377.jar!/dev/latvian/mods/kubejs/util/JsonIO.class": "557d049069fb200ffc38778934e84831a74755ac6ec14f23a97bb4d702ce3e4e",
+    "test-server/libraries/net/minecraft/server/1.21.1-20240808.144430/server-1.21.1-20240808.144430-srg.jar!/net/minecraft/world/item/ItemStack.class": "e6b5a7cab37e6a4be7d8c62be162ed7efa2c91c77365d0d525ec5654f85c1f3c",
+    "test-server/libraries/net/minecraft/server/1.21.1-20240808.144430/server-1.21.1-20240808.144430-srg.jar!/net/minecraft/nbt/CompoundTag.class": "efac514bd9badea0cca612f2d3c6dae585e101208fe0ef7ec83765af6502e9f9"
+  }
+}

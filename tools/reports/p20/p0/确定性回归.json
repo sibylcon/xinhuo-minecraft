@@ -1,0 +1,75 @@
+{
+  "执行者": "gpt-6.1-sol/xhigh",
+  "QA实现者": "gpt-6.1-terra/high",
+  "证据级别": "静与确定性脚本反证，完整游戏/OS负载另验",
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "tools/scripts/test_scenario_p0.py"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.23,
+      "stdout": "",
+      "stderr": "test_completed_full_window_and_empty_samples (__main__.MonitorTests) ... ok\ntest_missing_window_is_unavailable (__main__.MonitorTests) ... ok\ntest_partial_window_excludes_idle_peaks (__main__.MonitorTests) ... ok\ntest_sampling_gap_missing_fields_and_clock_jump (__main__.MonitorTests) ... ok\ntest_legacy_success (__main__.RunnerTests) ... ok\ntest_live_process_keeps_world_and_recovery_copy (__main__.RunnerTests) ... ok\ntest_required_missing_terminal_fails_before_diagnostic (__main__.RunnerTests) ... ok\ntest_startup_exception_still_reports_and_restores (__main__.RunnerTests) ... ok\ntest_command_wait_callback_interrupts_before_io (__main__.StatusTests) ... ok\ntest_deleted_heartbeat_and_first_failure_sticky (__main__.StatusTests) ... ok\ntest_legacy_absent_protocol_remains_compatible (__main__.StatusTests) ... ok\ntest_partial_json_recovers_and_persistent_damage_fails (__main__.StatusTests) ... ok\ntest_sequence_and_terminal_regression (__main__.StatusTests) ... ok\ntest_stale_run_and_missing_heartbeat (__main__.StatusTests) ... ok\ntest_wait_stops_at_failure (__main__.StatusTests) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 0.079s\n\nOK\n"
+    },
+    {
+      "command": [
+        "node",
+        "tools/scripts/test_qa_m1_p0.js"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.287,
+      "stdout": "通过 pulse死亡保存五人末态、分钟数据、完整样本和未配对Pre\n通过 证据写失败和清理失败同步到最终失败信号\n通过 setup初始异常和零样本明确保存空窗口\n通过 onPre不连续失败保留已有完整tick\n共通过 4 组确定性反证，未启动游戏。\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tools/scenarios/qa_m1.js"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.056,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "tools/scenarios/p0_failfast.js"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.055,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.1,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "source_sha256": {
+    "tools/scenarios/qa_m1.js": "28ad2a603b7be6b71d20325ae558de768a2c14fd360bd13fc81aac4853bda049",
+    "tools/scenarios/p0_failfast.js": "321e1e87f31ec6ddf3b2c8b2fb2055accd62089bfd45b155aa7bc6c6631b08c4",
+    "tools/scripts/scenario.py": "551fa1c5702abbf43f4396cb37bc52ef555c2cbdd9e470541863005c57a76fe3",
+    "tools/scripts/seed_trial.py": "4ad8fe971f99af594bd7e2145f9cadd628ad9933629cf4d9cfcdef78756255a6",
+    "tools/scripts/qa_m1_monitor.py": "18ad03704aa3637fe86c85ae3c58a91e1b2f6594789b0121aa3045dc4c4e48ca",
+    "tools/scripts/test_scenario_p0.py": "1d79583c37143f9931e3b5acfa77dbded9896bcd4aba171df73d1070d92108f3",
+    "tools/scripts/test_qa_m1_p0.js": "23859aab7b31d85249886250324eb170d3272c2d22f55e6d1d27aa04fa6e2b0e"
+  },
+  "未覆盖": [
+    "完整900秒负载",
+    "真实OS采样",
+    "自然M1及端/人/久"
+  ],
+  "分钟计数边界": "失败快照保留已经发生的动作，pendingPreTick标记未配对末tick；该tick不计完整性能样本"
+}

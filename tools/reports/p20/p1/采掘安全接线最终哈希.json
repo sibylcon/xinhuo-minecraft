@@ -1,0 +1,20 @@
+{
+  "时间": "2026-11-14T07:50:53.585084+00:00",
+  "HEAD": "eb6446b74568fdc5aae3ac9600e17c26417a86de",
+  "状态": "离线接线完成；自检/独立最终32组通过，真实未验、准入关闭、两轮止线保持",
+  "sha256": {
+    "STATUS.md": "a1fbd6b74598084e2c18a0d93c810c7f891efebf49d05ceef9dd1061d5216a77",
+    "docs/任务/P20-M1持续实施与验收.md": "71d209c93fbb40b7b06c9db5e4e14951ba812334c34293c744d36e719faf724a",
+    "docs/任务/README.md": "c0b0ea32c71dd7e8aa6d617187f1e596241aab01f7ed6c2887429fb6ca34b16e",
+    "tools/scripts/scenario.py": "0e757ee4310036a8de0679b5649ff791342ce854ea4375492110c03ec1ebe807",
+    "tools/scripts/xh12_finalize.py": "3898a7459d16d2a60e521af9dee866451f5aa8fe8413cce298fc28bb6ed86eae",
+    "tools/scenarios/xh12_growth.js": "eae59407f03151550fc075cb7e17188eb118dda675dc7f0eaee4d973af273ccd",
+    "tools/scripts/test_xh12_pipeline.py": "11aa83e6b13e0214d6058dcaa71238293c4f47f36c4edb98bd8b7a5cf1f28c0f",
+    "tools/reports/p20/p1/采掘安全接线独立复核.json": "e7078222a71d9a8cd04b658a1bcb96c4f377f84c6a35d4d1dec6eeeea7df7658",
+    "tools/reports/p20/p1/采掘安全接线离线反证.json": "29340ab67d88428e612f12d03d56e84077aa1d9704d421e9fe021b7d7709709e",
+    "tools/reports/p20/p1/采掘安全接线认领.json": "28205b22316227e8458371cc1a2a1b1e02e5611f3eb931517f772ffa056ad1f2",
+    "tools/reports/p20/p1/采掘安全接线边界核验.json": "ca7eebe6020ce155cf9c21e1850733cc65b85efb1011620a0f20bfa2e96810b3",
+    "tools/reports/p20/p1/采掘安全接线阶段交接.json": "4785bd2d3588f5d900a02b8899d325aa4d1d085ed7c9d50e130b376c99ab3069",
+    "tools/reports/p20/p1/采掘安全接线静态接口.json": "c2fe8bc026d4793b0b4d968beb18f24d0112502b33ecca7619c6310e846e09d9"
+  }
+}

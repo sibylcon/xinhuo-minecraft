@@ -1,0 +1,321 @@
+{
+  "时间": "2026-11-14T13:41:09.781862+08:00",
+  "实施模型": "gpt-6.1-sol/high",
+  "复核状态": "Terra/high独立实际存读及重复请求9项通过",
+  "源码提交": "eb6446b74568fdc5aae3ac9600e17c26417a86de",
+  "源码证据基准": "2d701f6436bfb995c7ce4f750954b982bbb43e52",
+  "实际方法": "同UUID原生ServerPlayer与模拟连接，生存射线/计时破坏/服务器接受移动/自然拾取/原生菜单加工和交付；离线地形辅助，脚本耗时单记",
+  "首跑": {
+    "报告": "tools/reports/scenario/xh12_p1-1114-1305.json",
+    "状态": "失败，首因保留，定向续失败档",
+    "首因": {
+      "message": "Error: 原熔炉射线不可达",
+      "tick": 1632,
+      "time": 1794632907123
+    },
+    "已证自然采煤": 8,
+    "原生破坏块数": 22,
+    "玩家经验": 102
+  },
+  "续跑": {
+    "报告": "tools/reports/scenario/xh12_p1-1114-1309.json",
+    "run_id": "8124c01cfbbd44ecb556266c288cef04",
+    "状态": "22项自检通过；异模型存读及重复请求9项通过",
+    "去重断言数": 22,
+    "去重断言全真": true,
+    "熔炉实际ticks": 12800,
+    "熔炉实际墙钟秒": 649.931,
+    "保活接收": 54,
+    "保活回复": 54,
+    "委托前余额": 5,
+    "委托即时余额": 21,
+    "委托后余额": 23,
+    "委托入账": 16,
+    "另发技能铜": 2,
+    "最终玩家": {
+      "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+      "dimension": "minecraft:overworld",
+      "x": -878.5,
+      "y": 83,
+      "z": 192.5,
+      "creative": false,
+      "spectator": false,
+      "fakePlayer": false,
+      "op": false,
+      "permissions": {
+        "level0": true,
+        "level1": false,
+        "level2": false,
+        "level3": false,
+        "level4": false
+      },
+      "health": 20,
+      "maxHealth": 20,
+      "food": 20,
+      "saturation": 4,
+      "online": true,
+      "level": 1,
+      "stage": 0,
+      "balance": 23,
+      "xp": 115,
+      "researchWater": true,
+      "researchMagic": false,
+      "inventory": [
+        {
+          "slot": 0,
+          "id": "tide:fishing_journal",
+          "count": 1,
+          "damage": 0,
+          "maxDamage": 0
+        },
+        {
+          "slot": 1,
+          "id": "touhou_little_maid:smart_slab_init",
+          "count": 1,
+          "damage": 0,
+          "maxDamage": 0
+        },
+        {
+          "slot": 2,
+          "id": "patchouli:guide_book",
+          "count": 1,
+          "damage": 0,
+          "maxDamage": 0
+        },
+        {
+          "slot": 3,
+          "id": "supplementaries:fire_pit",
+          "count": 1,
+          "damage": 0,
+          "maxDamage": 0
+        },
+        {
+          "slot": 4,
+          "id": "minecraft:white_bed",
+          "count": 1,
+          "damage": 0,
+          "maxDamage": 0
+        },
+        {
+          "slot": 5,
+          "id": "ars_nouveau:worn_notebook",
+          "count": 1,
+          "damage": 0,
+          "maxDamage": 0
+        },
+        {
+          "slot": 6,
+          "id": "minecraft:iron_pickaxe",
+          "count": 1,
+          "damage": 187,
+          "maxDamage": 250
+        },
+        {
+          "slot": 7,
+          "id": "lightmanscurrency:coin_iron",
+          "count": 2,
+          "damage": 0,
+          "maxDamage": 0
+        },
+        {
+          "slot": 8,
+          "id": "kubejs:server_menu",
+          "count": 1,
+          "damage": 0,
+          "maxDamage": 0
+        },
+        {
+          "slot": 9,
+          "id": "minecraft:torch",
+          "count": 30,
+          "damage": 0,
+          "maxDamage": 0
+        },
+        {
+          "slot": 10,
+          "id": "minecraft:flint",
+          "count": 1,
+          "damage": 0,
+          "maxDamage": 0
+        },
+        {
+          "slot": 11,
+          "id": "minecraft:gravel",
+          "count": 2,
+          "damage": 0,
+          "maxDamage": 0
+        },
+        {
+          "slot": 12,
+          "id": "lightmanscurrency:coin_copper",
+          "count": 3,
+          "damage": 0,
+          "maxDamage": 0
+        },
+        {
+          "slot": 13,
+          "id": "farmersdelight:cabbage_seeds",
+          "count": 1,
+          "damage": 0,
+          "maxDamage": 0
+        },
+        {
+          "slot": 14,
+          "id": "minecraft:stick",
+          "count": 1,
+          "damage": 0,
+          "maxDamage": 0
+        },
+        {
+          "slot": 15,
+          "id": "minecraft:stone_pickaxe",
+          "count": 1,
+          "damage": 44,
+          "maxDamage": 131
+        },
+        {
+          "slot": 16,
+          "id": "minecraft:crafting_table",
+          "count": 1,
+          "damage": 0,
+          "maxDamage": 0
+        },
+        {
+          "slot": 17,
+          "id": "minecraft:iron_ingot",
+          "count": 4,
+          "damage": 0,
+          "maxDamage": 0
+        },
+        {
+          "slot": 18,
+          "id": "minecraft:coal",
+          "count": 1,
+          "damage": 0,
+          "maxDamage": 0
+        },
+        {
+          "slot": 19,
+          "id": "minecraft:smooth_basalt",
+          "count": 3,
+          "damage": 0,
+          "maxDamage": 0
+        },
+        {
+          "slot": 20,
+          "id": "minecraft:copper_ingot",
+          "count": 16,
+          "damage": 0,
+          "maxDamage": 0
+        },
+        {
+          "slot": 21,
+          "id": "minecraft:wooden_pickaxe",
+          "count": 1,
+          "damage": 22,
+          "maxDamage": 59
+        },
+        {
+          "slot": 22,
+          "id": "minecraft:bucket",
+          "count": 1,
+          "damage": 0,
+          "maxDamage": 0
+        },
+        {
+          "slot": 23,
+          "id": "minecraft:cobblestone",
+          "count": 59,
+          "damage": 0,
+          "maxDamage": 0
+        },
+        {
+          "slot": 24,
+          "id": "minecraft:dirt",
+          "count": 11,
+          "damage": 0,
+          "maxDamage": 0
+        },
+        {
+          "slot": 25,
+          "id": "create:shaft",
+          "count": 7,
+          "damage": 0,
+          "maxDamage": 0
+        },
+        {
+          "slot": 26,
+          "id": "minecraft:iron_nugget",
+          "count": 5,
+          "damage": 0,
+          "maxDamage": 0
+        },
+        {
+          "slot": 27,
+          "id": "minecraft:raw_copper",
+          "count": 24,
+          "damage": 0,
+          "maxDamage": 0
+        },
+        {
+          "slot": 28,
+          "id": "minecraft:cobblestone",
+          "count": 62,
+          "damage": 0,
+          "maxDamage": 0
+        },
+        {
+          "slot": 29,
+          "id": "create:andesite_alloy",
+          "count": 2,
+          "damage": 0,
+          "maxDamage": 0
+        }
+      ],
+      "tick": 16071,
+      "ms": 1794633900638
+    },
+    "最终账本": {
+      "day": "2026-11-14",
+      "earned": 16,
+      "orders": 1,
+      "used": {
+        "building": 1
+      },
+      "trained": {
+        "engineering": true
+      }
+    }
+  },
+  "自然主档": "test-server/xh12-p1-resume-20261114-1314",
+  "已知失败": "首跑原熔炉中心射线被炉顶石挡住，已按原有低侧射线修正；首跑失败不改判；Terra复核首跑Rhino块级count未绑定，未执行重交，一次定向修复后9项通过。",
+  "日志签名": {
+    "本轮种类": 35,
+    "相对P0新增": [
+      "[Thread-N/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:N]: java.net.ConnectException: Connection timed out"
+    ],
+    "相对P0减少": [
+      "java.net.http.HttpTimeoutException: request timed out"
+    ],
+    "说明": "完整启动错误签名未清零，差集按真实文本列出；场景结束后TPS20不计混合负载性能通过"
+  },
+  "边界": [
+    "完整自然M1、猎场本人试炼、首次晋升、二阶使用未完成",
+    "必要图形客户端、真人多人及长期未测",
+    "QA完整900秒、温度与性能成因、共享机器周期仍按原失败和缺口",
+    "本段只证明现有原生机制的生产→收入通路与自然存档增量，未变更成长或玩法数值"
+  ],
+  "成本": {
+    "本轮实际Java启动秒": 97,
+    "首跑启动秒": 93,
+    "token": null,
+    "费用": null,
+    "缓存": null,
+    "复核成功启动秒": 100,
+    "复核首跑启动秒": 97
+  },
+  "源文件hash": {
+    "tools/scenarios/xh12_p1.js": "7ddfea62fc8ef74f212ec5d004a910f957a030748ef17e028076e671204dc7e0"
+  },
+  "独立复核": "tools/reports/p20/p1/独立复核.json"
+}

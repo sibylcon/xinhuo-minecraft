@@ -1,0 +1,30 @@
+{
+  "时间": "2026-11-14T14:01:05.191440+08:00",
+  "HEAD": "eb6446b74568fdc5aae3ac9600e17c26417a86de",
+  "阶段状态": "已安全收尾，完整M1未完成",
+  "源与复核报告哈希匹配": true,
+  "P0与共享夹具保持": true,
+  "sha256": {
+    "AGENTS.md": "cd2d2ad80e1b288bfa838308db8cceda891cae094f9b369f9349a4bbe67b1c0e",
+    "STATUS.md": "e7bb5cb6e8b90fb35ce46067add858c4e792d022b345150381fb6b5e5de2bf1b",
+    "docs/任务/P20-M1持续实施与验收.md": "7d7876cc516afe00bafc72bcbefed8e7c0d203b37b991b25a599ca1a2a101811",
+    "docs/任务/XH12-首段闭环独立验收.md": "630160a950a0b2984e05b63241c2cc0874e6f427b9e80142a098eab3bd0cd811",
+    "docs/任务/README.md": "a73b266774cf81b561cc0c9bf0a8f6591bfdd42a704900c03607d126f1eefa93",
+    "tools/reports/p20/持续断点.json": "fcb190777656bd163cfa1d97c5dca84aa960e94c8f182414190b0482ace3576b",
+    "tools/scenarios/xh12_p1.js": "7ddfea62fc8ef74f212ec5d004a910f957a030748ef17e028076e671204dc7e0",
+    "tools/scenarios/xh12_p1_review.js": "526fb0d97ee74f54eb18ea2bcf8fcc2425f2a51840e6501e33db541000aad624",
+    "tools/reports/p20/p1/修正快照.json": "fe263a55169d1c49aa0ab9d0f2fe1048557e0fc01d7cc0fcafbfbc406b62fcc6",
+    "tools/reports/p20/p1/收尾核验.json": "af264b9f49c0c8a3e09be031f815459509b82c1f56d2c94a0c6b4d9e96502907",
+    "tools/reports/p20/p1/独立复核.json": "6026e9ccbb425548941f4ae308d7fe4fcae33bed33e3c8c90ff4f76f5d18992b",
+    "tools/reports/p20/p1/自然主档哈希.json": "553a7a5bf8e591725d8a165c267b671fbe064ed258ef9b55591905e27dceefa4",
+    "tools/reports/p20/p1/自然生产结论.json": "4e4d4ebef8658dad033954d95462de16552cbe743ae4356858b7b3aa17e13088",
+    "tools/reports/p20/p1/认领.json": "8f7146c38c36f3a74581b1cd7e7fd079359fe022a9453e6f77ee25fe89dbb9cd",
+    "tools/reports/p20/p1/路线核对.json": "342945d7d526debff1ff69da71b950d5d685946d660e3071158a9f4721dc2fdd",
+    "tools/reports/p20/p1/阶段交接.json": "fd431fd9e13174ae030185428d1a0fac19cc050a48e5f2901bf623a3eea589d4",
+    "tools/reports/p20/p1/首跑结论.json": "012b38c3cc014b626cbee6fe2cc516334e3eeaf32a03b94a1f85ac1e91d40db4",
+    "tools/reports/scenario/xh12_p1-1114-1305.json": "4278e40d12f30697ecc7e324b03282690761734b2f4ab5823be1e7eefb2ef971",
+    "tools/reports/scenario/xh12_p1-1114-1309.json": "dd9482a0471107d4b805ad903a8e038007c4c6b20e695808b67ef373a97ce578",
+    "tools/reports/scenario/xh12_p1_review-1114-1341.json": "afa91167716f8f6f67933a32a776fded3d1e04e27d2b7b7f2dd45ad7bcea6c6a",
+    "tools/reports/scenario/xh12_p1_review-1114-1343.json": "d7e796e1a03887f1eadb6f4dcb83a3dea2634b1bc304909f8cb98efd8831d231"
+  }
+}

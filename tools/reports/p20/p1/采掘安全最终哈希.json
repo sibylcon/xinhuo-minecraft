@@ -1,0 +1,18 @@
+{
+  "时间": "2026-11-14T14:58:57.314829+08:00",
+  "HEAD": "eb6446b74568fdc5aae3ac9600e17c26417a86de",
+  "状态": "离线阶段完成；原生未验/两轮止线保持",
+  "sha256": {
+    "STATUS.md": "25ce85c97f4d5bcdc8b6b4d2cc1aa661737dcb5526025bbd2ae5b0a953ea8947",
+    "docs/任务/P20-M1持续实施与验收.md": "a63c01f6d192b945c1cea889ba582ec5f87692913aa52f99e99b4016658ccb66",
+    "docs/任务/README.md": "46bb7a907d77e14da21d0920d5122e5630a147df59049a456a2711520302cc7b",
+    "tools/scenarios/xh12_growth.js": "23fe36b9fc8b612fc79a16fb7e8b4b98b51cad8b1fa56d13cfa148334ed00a66",
+    "tools/scripts/test_xh12_mining_safety.js": "a7e2427fa8e20a9dc4146ed96df8399dcd56085c50b1e5bd38fec3fe76e7487f",
+    "tools/scripts/xh12_local_candidates.py": "ae59f5e3d50414cae623ea6e8915274b47bc90257767fdfa76d2c90dfd12a2b7",
+    "tools/reports/p20/p1/采掘安全独立复核.json": "61fab9fabd062b415d2564c8790857a0c4be8e5c82a57b5008880e8c77e0c251",
+    "tools/reports/p20/p1/采掘安全离线反证.json": "fa8a567be971c81b6a181a5a46c2b0db4036fe847de792ec969250815cd6e33f",
+    "tools/reports/p20/p1/采掘安全认领.json": "ea48f8438e0140a8b07ba72628e9ad7a2b4dfc1663c6dcc074cf732ac155759d",
+    "tools/reports/p20/p1/采掘安全边界核验.json": "ee14416ea25dd34d5f3d922506e7500c0253b421f516850dce40bf5e55002fcc",
+    "tools/reports/p20/p1/采掘安全阶段交接.json": "bc9681c4d5b7eef065f02397e0b2c4bfa49c61de05ebb812c54ce45caa5fef9a"
+  }
+}

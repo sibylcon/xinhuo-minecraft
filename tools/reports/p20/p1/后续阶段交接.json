@@ -1,0 +1,180 @@
+{
+  "时间": "2026-11-14T14:42:38.066344+08:00",
+  "当前提交及未提交范围": {
+    "HEAD": "eb6446b74568fdc5aae3ac9600e17c26417a86de",
+    "源码证据基准": "2d701f6436bfb995c7ce4f750954b982bbb43e52",
+    "本轮新增源": "tools/scenarios/xh12_growth.js（当前为第二次失败版本，不是已通过候选）",
+    "本轮文档": "AGENTS/STATUS/P20/XH12/任务板/持续断点",
+    "报告": "tools/reports/p20/p1/后续*.json及两轮scenario报告；完整日志留tools/reports/scenario/，不复制聊天",
+    "工作树": [
+      " M AGENTS.md",
+      " M STATUS.md",
+      " M docs/任务/P20-M1持续实施与验收.md",
+      " M docs/任务/README.md",
+      " M docs/任务/XH12-首段闭环独立验收.md",
+      " M docs/项目管理/data.json",
+      " M docs/项目管理/index.html",
+      " M tools/reports/p20/持续断点.json",
+      " M tools/scenarios/qa_m1.js",
+      " M tools/scripts/qa_m1_monitor.py",
+      " M tools/scripts/scenario.py",
+      " M tools/scripts/seed_trial.py",
+      "?? pack/kubejs/data/liandong/apothic_invaders/",
+      "?? tools/scenarios/p0_failfast.js",
+      "?? tools/scenarios/xh12_growth.js",
+      "?? tools/scenarios/xh12_p1.js",
+      "?? tools/scenarios/xh12_p1_review.js",
+      "?? tools/scripts/test_qa_m1_p0.js",
+      "?? tools/scripts/test_scenario_p0.py"
+    ],
+    "提交推送部署": "均未执行；所有旧改动保留"
+  },
+  "已完成事项": [
+    "21前阶段文件及原自然主档315项哈希匹配",
+    "只读核成长、费用、材料路线；周软额度后仍20%收益，不等于硬跨周",
+    "首跑原生采2石/走2步；一次定向修正后续失败档原生再采3石；共5块破坏，背包圆石121到125，另1掉落保留",
+    "独立解码重力柱差异支持天然砂砾下落推断；游戏源未修改",
+    "恢复8项核对全真，Java/runner/锁/临时世界释放"
+  ],
+  "关键决策": [
+    "沿同UUID/失败档连续，不补资源经验资格，不改日期或慢升级",
+    "两轮夹具失败止线后不第三次启动；只读定位及安全收尾继续",
+    "独立复核仅静态和NBT，未冒称★通过；入口模型未知保留未知",
+    "原生Goal仍paused；F47/dispatch、正式服、发布和费用边界沿用"
+  ],
+  "验证证据": [
+    "后续首败.json",
+    "后续二败.json",
+    "后续路线独立复核.json",
+    "后续收尾核验.json",
+    "后续自然断点哈希.json",
+    "tools/reports/scenario/xh12_growth-1114-1431.json",
+    "tools/reports/scenario/xh12_growth-1114-1434.json"
+  ],
+  "已知失败": [
+    {
+      "报告": "tools/reports/scenario/xh12_growth-1114-1431.json",
+      "首因": {
+        "message": "Error: 矿道原生射线被挡 BlockPos{x=-879, y=83, z=189} hit MutableBlockPos{x=-879, y=84, z=189}",
+        "tick": 200,
+        "time": 1794638004967
+      },
+      "启动秒": 95,
+      "ERROR签名种类": 34
+    },
+    {
+      "报告": "tools/reports/scenario/xh12_growth-1114-1434.json",
+      "首因": {
+        "message": "Error: 自然路径头部或支撑不符 0",
+        "tick": 160,
+        "time": 1794638197822
+      },
+      "启动秒": 99,
+      "ERROR签名种类": 34
+    },
+    "首因1：下降先挖低处被高处石遮挡；首因2：清上方后天然砂砾下落占回头脚空间，依据前后NBT及动作日志推断，未逐tick直观测。",
+    "旧QA/性能/共享周期缺口保留"
+  ],
+  "未验事项": [
+    {
+      "Lv10经验": 1721,
+      "晋升100铜": 77,
+      "猎场另付": "配置基价50铜；本轮未调用实时报价，未实际入场",
+      "晋升材料": "12铁锭、6安山合金、4魔源宝石仍缺；本轮粗铁0",
+      "试炼及使用": "本人猎场自然探索/3自然僵尸、首晋和二阶实际使用均未验"
+    },
+    [
+      "QA低温死亡/16.949TPS/900秒未完成",
+      "共享机器持续周期不足",
+      "必要客户端/真人多人/长期体验"
+    ],
+    "本阶段12粗铁/加工、Lv10/合法费用闭环、本人试炼、首晋/二阶；预计短采铁路线未完成，不能把静态不自锁作为自然可达证明。"
+  ],
+  "下一步及停止条件": {
+    "交接给": "Dot继续协调下个有意义阶段；本窗口以夹具两轮真实阻塞结束",
+    "最新自然断点": {
+      "world": "test-server/xh12-growth-resume-20261114-1437",
+      "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+      "position": [
+        -878.5,
+        83,
+        190.5
+      ],
+      "level": 1,
+      "stage": 0,
+      "xp": 115,
+      "balance": 23,
+      "health": 20,
+      "food": 20,
+      "inventory_counts": {
+        "tide:fishing_journal": 1,
+        "touhou_little_maid:smart_slab_init": 1,
+        "patchouli:guide_book": 1,
+        "supplementaries:fire_pit": 1,
+        "minecraft:white_bed": 1,
+        "ars_nouveau:worn_notebook": 1,
+        "minecraft:stone_pickaxe": 1,
+        "lightmanscurrency:coin_iron": 2,
+        "kubejs:server_menu": 1,
+        "minecraft:torch": 30,
+        "minecraft:flint": 1,
+        "minecraft:gravel": 2,
+        "lightmanscurrency:coin_copper": 3,
+        "farmersdelight:cabbage_seeds": 1,
+        "minecraft:stick": 1,
+        "minecraft:iron_pickaxe": 1,
+        "minecraft:crafting_table": 1,
+        "minecraft:iron_ingot": 4,
+        "minecraft:coal": 1,
+        "minecraft:smooth_basalt": 3,
+        "minecraft:copper_ingot": 16,
+        "minecraft:wooden_pickaxe": 1,
+        "minecraft:bucket": 1,
+        "minecraft:cobblestone": 125,
+        "minecraft:dirt": 11,
+        "create:shaft": 7,
+        "minecraft:iron_nugget": 5,
+        "minecraft:raw_copper": 24,
+        "create:andesite_alloy": 2
+      },
+      "tool_damage": {
+        "minecraft:stone_pickaxe": 49,
+        "minecraft:iron_pickaxe": 187,
+        "minecraft:wooden_pickaxe": 22
+      },
+      "research_water": true,
+      "unpicked_item": {
+        "item": "minecraft:cobblestone",
+        "count": 1,
+        "UUID": [
+          -1102824416,
+          1811039976,
+          -1403448278,
+          1423970195
+        ],
+        "position": [
+          -877.9907229304584,
+          83.42136379020887,
+          191.875
+        ],
+        "Age": 23,
+        "method": "停服后只读实体区块解码；未来自然重登可能拾取，不写死库存不变"
+      }
+    },
+    "可审方案": "先核同UUID失败档及掉落实体，再由已确认强模型审查重力柱处理：安全可见位置逐块真实挖砂砾，等原生重力稳定、核生命/掉落/空隙/支撑后才行进；保留状态，禁止直改方块或绕过碰撞。尚未实施验证。",
+    "其他并行缺口": "静态无必然跨日证据；后续需比较技能/收藏/里程碑的自然收益与同日实时报价。不能据本次夹具失败判慢升级自锁。",
+    "再次测试前": "由负责模型核止线与新的方案/证据，不按新会话机械重置失败计数；保持正式服/费用边界"
+  },
+  "实际模型与成本": {
+    "实施": "Codex入口未暴露实际子型号/推理档；handoff当前会话元数据未落盘，未冒称Sol",
+    "独立只读复核": "gpt-6.1-terra/high",
+    "独立原生★": "本轮没有；两次失败不能标通过",
+    "token": null,
+    "账单": null,
+    "缓存": null,
+    "两次启动秒": [
+      95,
+      99
+    ]
+  }
+}

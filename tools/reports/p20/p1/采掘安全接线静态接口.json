@@ -1,0 +1,65 @@
+{
+  "性质": "本地javap声明及既有字节码核实；不启动Minecraft，不证明Rhino调用或原生保存通过",
+  "时间": "2026-11-14T07:45:51.200664+00:00",
+  "版本": {
+    "Minecraft": "1.21.1",
+    "DataVersion": 3955,
+    "本地SRG": "test-server/libraries/net/minecraft/server/1.21.1-20240808.144430/server-1.21.1-20240808.144430-srg.jar",
+    "NeoForge本地目录": [
+      "21.1.264"
+    ],
+    "KubeJS": "2101.7.2-build.377",
+    "JDK工具": "tools/temurin-21/jdk-21.0.13+9/Contents/Home/bin/javap"
+  },
+  "声明": {
+    "net.minecraft.world.entity.Entity": [
+      "public net.minecraft.nbt.CompoundTag saveWithoutId(net.minecraft.nbt.CompoundTag);"
+    ],
+    "net.minecraft.world.entity.player.Player": [
+      "public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag);"
+    ],
+    "net.minecraft.server.MinecraftServer": [
+      "public net.minecraft.world.level.storage.WorldData getWorldData();",
+      "public net.minecraft.core.RegistryAccess$Frozen registryAccess();"
+    ],
+    "net.minecraft.world.level.storage.WorldData": [
+      "public abstract net.minecraft.nbt.CompoundTag createTag(net.minecraft.core.RegistryAccess, net.minecraft.nbt.CompoundTag);"
+    ],
+    "net.minecraft.nbt.CompoundTag": [
+      "public net.minecraft.nbt.Tag put(java.lang.String, net.minecraft.nbt.Tag);",
+      "public net.minecraft.nbt.Tag get(java.lang.String);",
+      "public boolean contains(java.lang.String);",
+      "public boolean contains(java.lang.String, int);",
+      "public net.minecraft.nbt.CompoundTag copy();",
+      "public net.minecraft.nbt.Tag copy();"
+    ],
+    "net.minecraft.nbt.Tag": [
+      "public abstract net.minecraft.nbt.Tag copy();",
+      "public default java.lang.String getAsString();"
+    ],
+    "net.minecraft.world.item.ItemStack": [
+      "public net.minecraft.nbt.Tag save(net.minecraft.core.HolderLookup$Provider, net.minecraft.nbt.Tag);",
+      "public net.minecraft.nbt.Tag save(net.minecraft.core.HolderLookup$Provider);"
+    ]
+  },
+  "class_sha256": {
+    "net.minecraft.world.entity.Entity": "802d6a1cdf6881df5009b6e87eac4fc6a08df1d04bb082e723ea5d9d7df52621",
+    "net.minecraft.world.entity.player.Player": "316d463d1eb2835eae0901852f5c275d32955af5ab3a043f716e2fe0ab73b5f9",
+    "net.minecraft.server.MinecraftServer": "b2c008639af4ff9a4c108494ecab7ec4d4c89a228fd461b7eeb76d51f424ce52",
+    "net.minecraft.world.level.storage.WorldData": "c016806654c5158cea0e7d64988349fa046ee6a847bc96fcc4e9f1291ff82a91",
+    "net.minecraft.nbt.CompoundTag": "efac514bd9badea0cca612f2d3c6dae585e101208fe0ef7ec83765af6502e9f9",
+    "net.minecraft.nbt.Tag": "2e5fb1c98da5019e49f1b6805daf7564f980d83cc1ae0bfc3d8723f336a546ca",
+    "net.minecraft.world.item.ItemStack": "e6b5a7cab37e6a4be7d8c62be162ed7efa2c91c77365d0d525ec5654f85c1f3c"
+  },
+  "实现选择": [
+    "saveWithoutId(new CompoundTag)取得完整原生玩家tag，Player.addAdditionalSaveData字节码已调用NbtUtils.addCurrentDataVersion；不额外注入或删改字段。",
+    "WorldData.createTag(RegistryAccess,CompoundTag)取LevelName/WorldGenSettings/SpawnX/Y/Z；只复制这些身份字段，未知即拒绝。",
+    "每个非空ItemStack.save(HolderLookup.Provider)导出完整栈组件patch，与完整玩家Inventory的Slot映射逐槽typed匹配。",
+    "期望在玩家移除前捕获；停服后只构清单/读回，绝不从读回倒填期望。"
+  ],
+  "未验": [
+    "Rhino显式签名可调用性、原生组件默认值、空键/任意tag原生文本往返",
+    "保存/移除时序是否产生完整NBT差异、真实进程退出与锁/复制竞态",
+    "真实准入/路线/整段保存/完整M1；仅静态及JS mock/合成输入"
+  ]
+}

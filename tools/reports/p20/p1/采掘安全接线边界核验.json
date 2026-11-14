@@ -1,0 +1,107 @@
+{
+  "时间": "2026-11-14T07:48:17.023583+00:00",
+  "世界_pack_KJS": {
+    "pack": {
+      "actual": {
+        "files": 958,
+        "sha256": "b5ac0dcf33df8851846fa23e5fd67a35e45b91d0a086c277afc37c6a102c6022"
+      },
+      "match": true
+    },
+    "test-server/xh12-p1-resume-20261114-1314": {
+      "actual": {
+        "files": 315,
+        "sha256": "a9aa690c02203010297e4baf3848e170519fc641f7c38551ee4a46d48cff1e18"
+      },
+      "match": true
+    },
+    "test-server/xh12-growth-resume-20261114-1437": {
+      "actual": {
+        "files": 325,
+        "sha256": "324b290685f3286821d645723145daf987de3d8f79f6b685ad2febd0c7b26237"
+      },
+      "match": true
+    },
+    "test-server/kubejs/server_scripts": {
+      "actual": {
+        "files": 25,
+        "sha256": "0b4b8b168c77873625ce126ee0ed4f9a48190f3cdbd658e4c22f24c61e72cf00"
+      },
+      "match": true
+    },
+    "test-server/kubejs/startup_scripts": {
+      "actual": {
+        "files": 2,
+        "sha256": "a1ba0465da7316d0527eb97a83f0a5cbbea405bc638e960d60f4844c1390cc4f"
+      },
+      "match": true
+    },
+    "test-server/kubejs/config": {
+      "actual": {
+        "files": 24,
+        "sha256": "8286c05d8ef78dd9af01a48d2207cb4eef9e96460a847f7f31b4345234273c27"
+      },
+      "match": true
+    },
+    "test-server/kubejs/data": {
+      "actual": {
+        "files": 483,
+        "sha256": "e57c52e0b4bec114e34447f98f5087254dbf0ef2c4002c12902f43beb07a0032"
+      },
+      "match": true
+    },
+    "test-server/kubejs/assets": {
+      "actual": {
+        "files": 111,
+        "sha256": "087270b772c0cc4e702048050017eba8669a3d3892e413e9d17d1b4f1966b31d"
+      },
+      "match": true
+    }
+  },
+  "前阶段非本轮7项": {
+    "tools/scripts/test_xh12_finalize.py": true,
+    "tools/reports/p20/p1/采掘安全持久化独立复核.json": true,
+    "tools/reports/p20/p1/采掘安全持久化离线反证.json": true,
+    "tools/reports/p20/p1/采掘安全持久化认领.json": true,
+    "tools/reports/p20/p1/采掘安全持久化边界核验.json": true,
+    "tools/reports/p20/p1/采掘安全持久化阶段交接.json": true,
+    "tools/reports/p20/p1/采掘安全持久化静态接口.json": true
+  },
+  "源码范围": {
+    "基线": "采掘安全持久化最终哈希.json；完整原文件快照/tmp/xh12-pipeline-before",
+    "本轮只改": "增长夹具导出/pending、runner阶段二/终态与硬拒绝、finalize_pending和新测试；原P0保留，对照认领源逐段diff核实",
+    "最终源码SHA256": {
+      "tools/scripts/scenario.py": "0e757ee4310036a8de0679b5649ff791342ce854ea4375492110c03ec1ebe807",
+      "tools/scripts/xh12_finalize.py": "3898a7459d16d2a60e521af9dee866451f5aa8fe8413cce298fc28bb6ed86eae",
+      "tools/scenarios/xh12_growth.js": "eae59407f03151550fc075cb7e17188eb118dda675dc7f0eaee4d973af273ccd",
+      "tools/scripts/test_xh12_pipeline.py": "11aa83e6b13e0214d6058dcaa71238293c4f47f36c4edb98bd8b7a5cf1f28c0f"
+    }
+  },
+  "旧P0协议回归": {
+    "方式": "AST只提取ScenarioStatus、wait_for_ticks及旧StatusTests；不导入/运行scenario.py",
+    "组数": 6,
+    "结果": "通过",
+    "范围": [
+      "删除心跳与首因锁存",
+      "旧非协议缺省兼容",
+      "部分JSON及持续损坏",
+      "序号及终态回退",
+      "陈旧run及缺心跳",
+      "等待遇失败停止"
+    ]
+  },
+  "语法": "Python三文件compile及Node --check通过",
+  "执行边界": {
+    "Minecraft启动": false,
+    "scenario主程序或模块导入": false,
+    "第三次真实测试": false,
+    "真实存档或断点写入": false,
+    "真实准入安装或启用": false,
+    "权限修改": false,
+    "提交推送部署": false,
+    "Goal_F47_dispatch恢复": false
+  },
+  "接手体检": "按规则运行handoff_check.sh，含ld-test/ld-win只读占用探测失败；无远程命令执行成功、无远程运行或测试。ps受限，不宣称全机空闲。",
+  "运行程序": "Python/Node纯离线、AST抽取、javap静态工具；短命非游戏Python子进程已wait回收",
+  "保留断点SHA256": "ea5e909fa5ffdb96092a0420afaad9a45eb16b22fa5dc00fb6c343385bd30652"
+}

@@ -1,0 +1,57 @@
+{
+  "model": "gpt-6.1-terra",
+  "reasoning_effort": "high",
+  "method": "read_only_source_review",
+  "natural_state": {
+    "world": "xh12-stage40-20261114-093459",
+    "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+    "xp": 94,
+    "balance": 5,
+    "water_research": true
+  },
+  "promotion": {
+    "xp_required_level_10": 1836,
+    "xp_remaining": 1742,
+    "coins": 100,
+    "items": {
+      "minecraft:iron_ingot": 16,
+      "minecraft:copper_ingot": 16,
+      "create:andesite_alloy": 8,
+      "ars_nouveau:source_gem": 4
+    }
+  },
+  "travel_base_cost": 50,
+  "missing_items_from_inventory": {
+    "minecraft:iron_ingot": 12,
+    "create:andesite_alloy": 6,
+    "ars_nouveau:source_gem": 4
+  },
+  "fixed_building_order": {
+    "input": "minecraft:stone_bricks",
+    "count": 64,
+    "pay": 16,
+    "daily_limit": 1
+  },
+  "growth": {
+    "weekly_full_rate_pool": 250,
+    "thereafter_denominator": 5
+  },
+  "source_paths": [
+    "pack/kubejs/server_scripts/xh_promotion.js",
+    "pack/kubejs/server_scripts/xh_trial.js",
+    "pack/kubejs/server_scripts/20_economy.js",
+    "pack/kubejs/server_scripts/27_level.js",
+    "pack/kubejs/config/liandong_level.json",
+    "pack/kubejs/config/liandong_economy.json"
+  ],
+  "verdict": "静态未发现必然自锁，自然可达性与耗时仍未验；先独立验证固定生产委托，不消耗晋升留料。",
+  "cost": null,
+  "latest_after_production": {
+    "xp": 115,
+    "xp_remaining_level10": 1721,
+    "balance": 23,
+    "promotion_coins_remaining": 77,
+    "travel_plus_promotion_base_coins_remaining": 127,
+    "note": "路费50与晋升100为配置基价，实际出发仍核当时报价与折扣。"
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "时间": "2026-11-14T14:42:38.066344+08:00",
+  "判定": "本阶段未完成；自然采铁夹具两轮失败止线，已安全收尾；完整M1未完成",
+  "实际身份": {
+    "实施": "Codex入口未暴露实际子型号/推理档；handoff当前会话元数据未落盘，未冒称Sol",
+    "独立只读复核": "gpt-6.1-terra/high",
+    "独立原生★": "本轮没有；两次失败不能标通过"
+  },
+  "实际完成": [
+    "21前阶段文件及原自然主档315项哈希匹配",
+    "只读核成长、费用、材料路线；周软额度后仍20%收益，不等于硬跨周",
+    "首跑原生采2石/走2步；一次定向修正后续失败档原生再采3石；共5块破坏，背包圆石121到125，另1掉落保留",
+    "独立解码重力柱差异支持天然砂砾下落推断；游戏源未修改",
+    "恢复8项核对全真，Java/runner/锁/临时世界释放"
+  ],
+  "两轮实际失败": [
+    {
+      "报告": "tools/reports/scenario/xh12_growth-1114-1431.json",
+      "首因": {
+        "message": "Error: 矿道原生射线被挡 BlockPos{x=-879, y=83, z=189} hit MutableBlockPos{x=-879, y=84, z=189}",
+        "tick": 200,
+        "time": 1794638004967
+      },
+      "启动秒": 95,
+      "ERROR签名种类": 34
+    },
+    {
+      "报告": "tools/reports/scenario/xh12_growth-1114-1434.json",
+      "首因": {
+        "message": "Error: 自然路径头部或支撑不符 0",
+        "tick": 160,
+        "time": 1794638197822
+      },
+      "启动秒": 99,
+      "ERROR签名种类": 34
+    }
+  ],
+  "断点": {
+    "world": "test-server/xh12-growth-resume-20261114-1437",
+    "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+    "position": [
+      -878.5,
+      83,
+      190.5
+    ],
+    "level": 1,
+    "stage": 0,
+    "xp": 115,
+    "balance": 23,
+    "health": 20,
+    "food": 20,
+    "inventory_counts": {
+      "tide:fishing_journal": 1,
+      "touhou_little_maid:smart_slab_init": 1,
+      "patchouli:guide_book": 1,
+      "supplementaries:fire_pit": 1,
+      "minecraft:white_bed": 1,
+      "ars_nouveau:worn_notebook": 1,
+      "minecraft:stone_pickaxe": 1,
+      "lightmanscurrency:coin_iron": 2,
+      "kubejs:server_menu": 1,
+      "minecraft:torch": 30,
+      "minecraft:flint": 1,
+      "minecraft:gravel": 2,
+      "lightmanscurrency:coin_copper": 3,
+      "farmersdelight:cabbage_seeds": 1,
+      "minecraft:stick": 1,
+      "minecraft:iron_pickaxe": 1,
+      "minecraft:crafting_table": 1,
+      "minecraft:iron_ingot": 4,
+      "minecraft:coal": 1,
+      "minecraft:smooth_basalt": 3,
+      "minecraft:copper_ingot": 16,
+      "minecraft:wooden_pickaxe": 1,
+      "minecraft:bucket": 1,
+      "minecraft:cobblestone": 125,
+      "minecraft:dirt": 11,
+      "create:shaft": 7,
+      "minecraft:iron_nugget": 5,
+      "minecraft:raw_copper": 24,
+      "create:andesite_alloy": 2
+    },
+    "tool_damage": {
+      "minecraft:stone_pickaxe": 49,
+      "minecraft:iron_pickaxe": 187,
+      "minecraft:wooden_pickaxe": 22
+    },
+    "research_water": true,
+    "unpicked_item": {
+      "item": "minecraft:cobblestone",
+      "count": 1,
+      "UUID": [
+        -1102824416,
+        1811039976,
+        -1403448278,
+        1423970195
+      ],
+      "position": [
+        -877.9907229304584,
+        83.42136379020887,
+        191.875
+      ],
+      "Age": 23,
+      "method": "停服后只读实体区块解码；未来自然重登可能拾取，不写死库存不变"
+    }
+  },
+  "仍缺": {
+    "Lv10经验": 1721,
+    "晋升100铜": 77,
+    "猎场另付": "配置基价50铜；本轮未调用实时报价，未实际入场",
+    "晋升材料": "12铁锭、6安山合金、4魔源宝石仍缺；本轮粗铁0",
+    "试炼及使用": "本人猎场自然探索/3自然僵尸、首晋和二阶实际使用均未验"
+  },
+  "验证等级": "脚本Node静检；已发生动作到对级；离线地形辅助、模拟连接，非端/人/久。采铁整体验收失败，材料加工候选只在/tmp准备未落repo/未运行。",
+  "费用": {
+    "token": null,
+    "账单": null,
+    "缓存": null,
+    "两次启动秒": [
+      95,
+      99
+    ]
+  },
+  "旧缺口": [
+    "QA低温死亡/16.949TPS/900秒未完成",
+    "共享机器持续周期不足",
+    "必要客户端/真人多人/长期体验"
+  ],
+  "证据": [
+    "后续首败.json",
+    "后续二败.json",
+    "后续路线独立复核.json",
+    "后续收尾核验.json",
+    "后续自然断点哈希.json"
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "时间": "2026-11-14T14:57:53.383863+08:00",
+  "checks": {
+    "pack": {
+      "actual": {
+        "files": 958,
+        "sha256": "b5ac0dcf33df8851846fa23e5fd67a35e45b91d0a086c277afc37c6a102c6022"
+      },
+      "previous": {
+        "files": 958,
+        "sha256": "b5ac0dcf33df8851846fa23e5fd67a35e45b91d0a086c277afc37c6a102c6022"
+      },
+      "match": true
+    },
+    "test-server/xh12-p1-resume-20261114-1314": {
+      "actual": {
+        "files": 315,
+        "sha256": "a9aa690c02203010297e4baf3848e170519fc641f7c38551ee4a46d48cff1e18"
+      },
+      "previous": {
+        "files": 315,
+        "sha256": "a9aa690c02203010297e4baf3848e170519fc641f7c38551ee4a46d48cff1e18"
+      },
+      "match": true
+    },
+    "test-server/xh12-growth-resume-20261114-1437": {
+      "actual": {
+        "files": 325,
+        "sha256": "324b290685f3286821d645723145daf987de3d8f79f6b685ad2febd0c7b26237"
+      },
+      "previous": {
+        "files": 325,
+        "sha256": "324b290685f3286821d645723145daf987de3d8f79f6b685ad2febd0c7b26237"
+      },
+      "match": true
+    },
+    "test-server/kubejs/server_scripts": {
+      "actual": {
+        "files": 25,
+        "sha256": "0b4b8b168c77873625ce126ee0ed4f9a48190f3cdbd658e4c22f24c61e72cf00"
+      },
+      "previous": {
+        "files": 25,
+        "sha256": "0b4b8b168c77873625ce126ee0ed4f9a48190f3cdbd658e4c22f24c61e72cf00"
+      },
+      "match": true
+    },
+    "test-server/kubejs/startup_scripts": {
+      "actual": {
+        "files": 2,
+        "sha256": "a1ba0465da7316d0527eb97a83f0a5cbbea405bc638e960d60f4844c1390cc4f"
+      },
+      "previous": {
+        "files": 2,
+        "sha256": "a1ba0465da7316d0527eb97a83f0a5cbbea405bc638e960d60f4844c1390cc4f"
+      },
+      "match": true
+    },
+    "test-server/kubejs/config": {
+      "actual": {
+        "files": 24,
+        "sha256": "8286c05d8ef78dd9af01a48d2207cb4eef9e96460a847f7f31b4345234273c27"
+      },
+      "previous": {
+        "files": 24,
+        "sha256": "8286c05d8ef78dd9af01a48d2207cb4eef9e96460a847f7f31b4345234273c27"
+      },
+      "match": true
+    },
+    "test-server/kubejs/data": {
+      "actual": {
+        "files": 483,
+        "sha256": "e57c52e0b4bec114e34447f98f5087254dbf0ef2c4002c12902f43beb07a0032"
+      },
+      "previous": {
+        "files": 483,
+        "sha256": "e57c52e0b4bec114e34447f98f5087254dbf0ef2c4002c12902f43beb07a0032"
+      },
+      "match": true
+    },
+    "test-server/kubejs/assets": {
+      "actual": {
+        "files": 111,
+        "sha256": "087270b772c0cc4e702048050017eba8669a3d3892e413e9d17d1b4f1966b31d"
+      },
+      "previous": {
+        "files": 111,
+        "sha256": "087270b772c0cc4e702048050017eba8669a3d3892e413e9d17d1b4f1966b31d"
+      },
+      "match": true
+    },
+    "失败档逐文件": {
+      "count": 325,
+      "changed": [],
+      "match": true
+    },
+    "前阶段非本轮范围": {
+      "count": 17,
+      "changed": []
+    }
+  },
+  "权限修改": false,
+  "Minecraft启动": false,
+  "网络和远程查询": false,
+  "进程状态": "ps不可用，本轮未启动/控制任何Minecraft进程，不据旧pid文件声明机器空闲",
+  "阶段证据": "静；Node/Python离线非Minecraft物理验证"
+}

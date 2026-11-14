@@ -1,0 +1,79 @@
+{
+  "状态": "按用户阶段换会话要求安全停止",
+  "时间": "2026-11-14T12:22:34.885497+08:00",
+  "HEAD": "eb6446b74568fdc5aae3ac9600e17c26417a86de",
+  "未提交范围": [
+    "AGENTS.md",
+    "STATUS.md",
+    "docs/任务/P20-M1持续实施与验收.md",
+    "tools/reports/p20/持续断点.json",
+    "tools/scenarios/qa_m1.js",
+    "tools/scenarios/p0_failfast.js",
+    "tools/scripts/scenario.py",
+    "tools/scripts/seed_trial.py",
+    "tools/scripts/qa_m1_monitor.py",
+    "tools/scripts/test_scenario_p0.py",
+    "tools/scripts/test_qa_m1_p0.js"
+  ],
+  "已有改动保留": [
+    "Dot四份协调文档",
+    "docs/项目管理/data.json",
+    "docs/项目管理/index.html",
+    "空apothic_invaders目录未处理"
+  ],
+  "已完成": [
+    "异步首因、心跳和终态校验，失败后跳过等待与TPS",
+    "QA失败快照与清理结果，失败窗冻结",
+    "OS整进程和实际负载窗分列，缺测保留null"
+  ],
+  "关键决定": [
+    "当前阶段仅P0设施与最小验证",
+    "Sol与Terra按真实源码作者交叉独立复核",
+    "按Dot转交的新会话要求，本窗口只完成已启动短冒烟安全收尾"
+  ],
+  "证据": [
+    "tools/reports/p20/p0/确定性回归.json",
+    "tools/reports/p20/p0/独立复核.json",
+    "tools/reports/p20/p0/冒烟结论.json",
+    "tools/reports/p20/p0/冒烟前.json",
+    "tools/reports/p20/p0/冒烟后.json",
+    "tools/reports/p20/p0/监控冒烟.json",
+    "tools/reports/p20/p0/最终哈希.json"
+  ],
+  "验证": {
+    "Python": "15项通过，Terra独立重跑15项",
+    "QA源码VM": "4组Sol独立反证通过，纯脚本非游戏",
+    "真实隔离服务端": "一次短故障探针，退出1为预期，8项首因及恢复核对通过",
+    "OS": "26条真实采样/25.486秒，1.158秒负载窗内无样本，窗口未覆盖"
+  },
+  "已知失败": [
+    "旧QA低温死亡、16.949TPS、900秒未完成",
+    "共享机观察不足20tick，修复候选未跑",
+    "短冒烟启动日志35类错误签名，本阶段未清零差集"
+  ],
+  "未验": [
+    "新增QA快照在完整真实KJS负载的表现",
+    "完整900秒及温度/性能成因",
+    "自然M1闭环、原生客户端、真人多人、长期"
+  ],
+  "成本": {
+    "token": "未知",
+    "费用": "未知",
+    "缓存": "未知",
+    "本阶段认领至交接墙钟秒_含接续及等待": 1434.6,
+    "本次Java启动秒": 99,
+    "OS采样秒": 25.486
+  },
+  "安全状态": {
+    "Java": "已退出",
+    "runner": "已退出",
+    "锁": "已释放",
+    "scenario_tmp": "已删除",
+    "源世界及五KJS目录和properties": "恢复哈希一致",
+    "提交推送部署": "本阶段均未执行",
+    "原生Goal": "保持paused",
+    "F47和dispatch": "保持停用"
+  },
+  "下一步": "Dot核验后在新的Codex会话读取本交接与最终哈希，核未提交差异/机锁/依赖，安排有界P1和必要QA原生补证；本窗口结束。",
+  "停止条件": "本窗口已到阶段换会话边界；新会话发生同一失败且无新证据、环境或额度中断、用户叫停时保存首因与现场。"
+}

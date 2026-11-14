@@ -1,0 +1,23 @@
+{
+  "时间": "2026-11-14T15:23:05.559455+08:00",
+  "执行": "Codex子型号/档位未知",
+  "复核": "gpt-6.1-terra/high独立会话",
+  "范围": [
+    "tools/scripts/scenario.py",
+    "tools/scripts/xh12_finalize.py",
+    "tools/scripts/test_xh12_finalize.py",
+    "STATUS.md",
+    "docs/任务/P20-M1持续实施与验收.md",
+    "docs/任务/README.md",
+    "tools/reports/p20/p1/采掘安全持久化*.json"
+  ],
+  "领卡哈希": {
+    "tools/scripts/scenario.py": "551fa1c5702abbf43f4396cb37bc52ef555c2cbdd9e470541863005c57a76fe3",
+    "tools/scripts/xh12_finalize.py": null,
+    "tools/scripts/test_xh12_finalize.py": null,
+    "STATUS.md": "d0547758f810b5a3866356d56d8ac088ab3e5a461e5199df616f0dd2850a396c",
+    "docs/任务/P20-M1持续实施与验收.md": "c27601b87f95fa49408a3ad654b3ac4c4a0d26138dd82c6ea757580bb7567bc6",
+    "docs/任务/README.md": "23c2d540076d5087e1f49c98020086ff5621cd6b3e2a0f1de993bb76869b4397"
+  },
+  "边界": "只增加runner退出/源/原档树证据与离线审计；不运行runner/Minecraft、不安装准入，不改真实存档/断点或权限"
+}

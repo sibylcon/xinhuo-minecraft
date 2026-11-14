@@ -1,0 +1,36 @@
+{
+  "复核者": "gpt-6.1-terra",
+  "推理强度": "high",
+  "时间": "2026-11-14T12:15:08.103276+08:00",
+  "范围": "runner/Console/monitor确定性反证；QA实现作者不自审QA",
+  "方法": "Python临时目录真实文件、模拟单调时钟；Console回调抛错；合成监控采样序列。未启动服务器。",
+  "结果": "通过已覆盖反证",
+  "覆盖": [
+    "旧run_id失败信号忽略",
+    "运行心跳文件删除后60秒失败并保持首因",
+    "心跳序号回退失败",
+    "Console.until回调异常立即中断",
+    "连续完整窗可覆盖",
+    "采样缺口拒绝覆盖",
+    "失败短窗保留实际窗但拒绝请求窗",
+    "缺测量窗不报告可用"
+  ],
+  "未覆盖": [
+    "真实PTY/服务端和停止恢复",
+    "监控真实进程样本",
+    "QA作者自审不计独立验收",
+    "原900秒完整负载、M1、端/人/久"
+  ],
+  "费用与token": "未知",
+  "源码与测试sha256": {
+    "tools/scripts/scenario.py": "551fa1c5702abbf43f4396cb37bc52ef555c2cbdd9e470541863005c57a76fe3",
+    "tools/scripts/seed_trial.py": "4ad8fe971f99af594bd7e2145f9cadd628ad9933629cf4d9cfcdef78756255a6",
+    "tools/scripts/qa_m1_monitor.py": "18ad03704aa3637fe86c85ae3c58a91e1b2f6594789b0121aa3045dc4c4e48ca",
+    "tools/scripts/test_scenario_p0.py": "1d79583c37143f9931e3b5acfa77dbded9896bcd4aba171df73d1070d92108f3"
+  },
+  "独立重跑": {
+    "命令": "python3 tools/scripts/test_scenario_p0.py",
+    "结果": "15项通过，退出0",
+    "可信性": "已核断言：真实调用协议类、runner.main及窗口统计，使用临时文件、模拟时钟和模拟Console；覆盖缺终态、未停服保留现场、启动异常恢复、旧协议与监控缺口。不是Java、PTY或真实系统采样测试。"
+  }
+}

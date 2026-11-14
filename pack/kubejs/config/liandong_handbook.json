@@ -3,7 +3,7 @@
   "sources": {
     "minecraft:iron_ingot": {"title": "铁锭", "lines": ["采集铁矿，原矿在熔炉中烧成铁锭", "采矿所得可同时推进采矿收藏"], "page": "col_mining"},
     "minecraft:copper_ingot": {"title": "铜锭", "lines": ["采集铜矿，原矿在熔炉中烧成铜锭", "采矿所得可同时推进采矿收藏"], "page": "col_mining"},
-    "create:andesite_alloy": {"title": "安山合金", "lines": ["工作台用安山岩和铁粒合成", "本人制作合金与传动杆可推进水轮研究", "收藏上交会消耗物品，晋升材料要另留"], "page": "handbook_tech"},
-    "ars_nouveau:source_gem": {"title": "魔源宝石", "lines": ["灌注室放入青金石或紫水晶碎片", "等待灌注完成，库存需为晋升另留", "本人放置灌注室并完成灌注可推进研究"], "page": "handbook_magic"}
+    "create:andesite_alloy": {"title": "安山合金", "lines": ["工作台用安山岩和铁粒合成", "本人制作合金与传动杆可推进水轮研究", "收藏上交前把晋升用合金移出主背包，系统不会自动留料"], "page": "handbook_tech"},
+    "ars_nouveau:source_gem": {"title": "魔源宝石", "lines": ["灌注室放入青金石或紫水晶碎片", "收藏上交前把晋升用宝石移出主背包，系统不会自动留料", "本人放置灌注室并完成灌注可推进研究"], "page": "handbook_magic"}
   }
 }

@@ -1,0 +1,161 @@
+{
+  "日期": "2026-11-14",
+  "阶段": "XH9首晋功能衔接有界实现",
+  "提交": {
+    "HEAD": "eb6446b74568fdc5aae3ac9600e17c26417a86de",
+    "源码证据基准": "2d701f6436bfb995c7ce4f750954b982bbb43e52",
+    "操作": "所有既有未提交成果保留；无提交、推送、部署或正式服操作"
+  },
+  "模型": {
+    "实施": "Codex当前入口，型号/推理档元数据未落盘，未知",
+    "独立复核": "本轮未派工、未做，待后续；不冒称原Terra或Sol身份",
+    "token_费用_缓存": null
+  },
+  "已存在并复用": [
+    "XHTrial真实伤害/探索记账、XHPromotion条件与LDShop原晋升交易均已实现，未验不等于缺代码。",
+    "试炼页原通用返回箭头已指向晋升；原档案已有能力描述，本次补显式推进和可点击使用入口。",
+    "LDServices原quote/confirm继续执行目的地安全、准入、价格及付款恢复校验；菜单仅复用quote生成确认页。"
+  ],
+  "实际改动": [
+    "试炼页新增显式晋升按钮；直接核对猎场I原报价，不再先在全部路线中找猎场；保留免费返程和已付行程入口。",
+    "本人探索所需步行与离落点距离读取XHHunting.cfg；按原即时路费加晋升费用显示留款与差额，只提醒，不新增门槛。",
+    "晋升成功页及原档案新增本阶科技/魔法/猎场II按钮，猎场按原available开关与quote生成确认页，关闭时保留理由。",
+    "原科技/魔法手册在晋升后显示研磨/压制许可和原笔记学习入口，标题与返回随阶位变为本阶档案；一阶研究指引与原强化说明保留。"
+  ],
+  "基础检查": {
+    "菜单node语法检查": "通过",
+    "git_diff_空白检查": "通过",
+    "实际函数抽取Node_VM": {
+      "通过": 13,
+      "临时脚本": "/tmp/xh9-stage-links-check.js",
+      "边界": "依赖与点击为模拟；仅静级，不等于Rhino、原生菜单或真实交易证明。报价不安全反证为模拟原quote抛错，不宣称重新验证原服务安全机制。",
+      "检查": [
+        "试炼展示当前权威距离、击杀及路费留款",
+        "试炼直接报价锁定猎场I且未扣钱/提门槛",
+        "猎场关闭不提供可执行报价，保留晋升/返程/已付路线",
+        "报价硬拒绝保留原试炼页及原状态",
+        "完成试炼可直达晋升且不自动交付",
+        "确认仍走原晋升交易，成功页立即提供二阶入口",
+        "晋升后科技入口可点击到研磨压制及正确标题返回",
+        "二阶档案新增入口无槽位冲突，保留强化说明",
+        "魔法入口接原笔记学习且不宣称已学法术",
+        "二阶猎场按钮只生成猎场II原报价",
+        "二阶路线关闭保留理由且不可点击",
+        "一阶档案与研究页不提前显示二阶入口",
+        "原下一步首晋后仍进入档案并明确三路选择"
+      ],
+      "脚本SHA256": "e45feac949fa883704d9bfed4d95511ad752936be485355a8573ed8be3a6a1e8"
+    },
+    "失败": "首跑轻检模拟Text组件未实现append而中断；修模拟一次后13项通过，产品代码未因该失败修改。交接落盘首轮Python输入编码失败、未执行写入，随后分段保存成功。"
+  },
+  "历史证据边界": "先前51/51对应5f145aba旧菜单源；前阶段最终58aac27f只补做语法等检查，本轮90d56121同样未原生重跑，不能沿用旧场景宣称最终全验。",
+  "未改与未执行": [
+    "无客户端/服务端启动、环境排障或采掘尝试；两轮止线和真实入口硬拒绝保持。",
+    "未改成长、价格、配方、晋升条件、权限、交易、玩家存档或真实断点；未新增模组、恢复Goal/F47/dispatch。",
+    "此前同UUID断点及全部原始证据保留；无世界操作，未重新计算世界哈希或声称机器空闲。"
+  ],
+  "未验与已知问题": [
+    "最终源原生菜单、自然猎场报价、本人试炼、首次晋升及二阶使用未验；原生独立复核、真实保存、端/人/久仍待。",
+    "自然主档仍Lv1/115XP/23铜，尚缺等级、收入与材料；两次采掘夹具失败不因本阶段换会话解除。",
+    "QA低温死亡/900秒未完、共享机器周期与持续权限旧缺口保留。",
+    "入口具体型号与档位不可核，独立验收门槛未满足；本轮自检不改变整卡待验。"
+  ],
+  "下一步": "由Dot安排后续少量真实功能缺口；若仅剩自然运行证据，按未验保留，不为凑工作重写或重启采掘测试。原生补证留给后续适合的针对性检查，不阻塞无关功能。",
+  "本轮精确写入范围": [
+    "pack/kubejs/server_scripts/22_guild_ui.js",
+    "docs/任务/XH9-文明手册首段.md",
+    "STATUS.md",
+    "docs/任务/README.md",
+    "tools/reports/xh9/首晋功能衔接认领.json",
+    "tools/reports/xh9/首晋功能衔接实现.json"
+  ],
+  "领前SHA256": {
+    "pack/kubejs/server_scripts/22_guild_ui.js": "58aac27f3b6bda9dec4753f74dcd10f071eee767fe11588afe85efd6622c1128",
+    "docs/任务/XH9-文明手册首段.md": "15704c6a6bdeff95aa24082f1ed80315d084c6804479e8857118102268e3381a",
+    "STATUS.md": "161fc6c44b33e6fe4ed4f423438bc5149ca514e3adb162fbc96c890b362c5f60",
+    "docs/任务/README.md": "c0b0ea32c71dd7e8aa6d617187f1e596241aab01f7ed6c2887429fb6ca34b16e"
+  },
+  "最终SHA256": {
+    "pack/kubejs/server_scripts/22_guild_ui.js": "90d56121e4b2d47a6b50d3f2393587cedcafd1c5b748e2811b1fbbdd66646974",
+    "docs/任务/XH9-文明手册首段.md": "970246a9e344e0dacf2a2da5b9ba1555467fe447787e02d62480da138e43f50b",
+    "STATUS.md": "72d0f5010403b23d9477e14f4447e86839dbe43076a99b0b8c1a159cc83f82d4",
+    "docs/任务/README.md": "b7d1036e7047d374130a403c3c70cbd9441ed8f18642c3a46dba0b1ec48e2040",
+    "tools/reports/xh9/首晋功能衔接认领.json": "a955a57262e37eba7229ac58c6b8d3e8475c28b23071bb2f13d7101806a33d7c"
+  },
+  "只读引用SHA256": {
+    "tools/scenarios/xh9.js": "ab9ecdf3d2a7431f3b96b54f8ba20bf43e4267046fdc6fc682e55db500b09903",
+    "pack/kubejs/config/liandong_handbook.json": "858fde24b3dfc9c893b6bb4c3a02862442a4b4baece73b36881ab7c2dba9cb4f",
+    "pack/kubejs/server_scripts/xh_promotion.js": "c3b1af315ec044d860f9538cf61e406eaa0b7b5b26683fcf8f5b2f2f98214404",
+    "pack/kubejs/server_scripts/xh_trial.js": "b57ee472878833d105a6e4cf0ff423696e2ca333616f4e96e0be1b1d9f2f412d",
+    "pack/kubejs/server_scripts/xh_services.js": "b348b9626ec9edb6334032e2605498c0c3df44c8fa82c72e7bcbd236f994f993",
+    "pack/kubejs/config/liandong_level.json": "db18c3737030125c810fd452c9f4baaafae1c30caa29baba91393b51943b87e4",
+    "pack/kubejs/config/liandong_hunting.json": "38bea473668bf9bf7164d4a4b279a22d3679b65be1d3a80a4d7ce678c782a9a8",
+    "pack/kubejs/config/liandong_access.json": "800a26eb6f77dda3fc864e52e81bcbc546064c62600f7e7783943df009b3677f"
+  },
+  "Dot同阶段续查": {
+    "结论": "现有入口与核心链路均有实现，未新增发现可从代码直接证实的M1功能缺失或接口阻断；因此没有继续修改游戏源，不扩M2。静查并不证明原生完整可玩。",
+    "实际写入": "仅本报告、XH9卡续查一行及STATUS当前结论；原功能代码与所有既有未提交保留。",
+    "接口核对": [
+      {
+        "环节": "出生与指引",
+        "依据": [
+          "40_station_intro.js:deliver及loggedIn",
+          "22_guild_ui.js:ensureMenu/giveMenu及loggedIn，main→next→skills/promotion",
+          "32_hints.js:物品/进度/等级提示及ldhints，liandong_hints.json:hint_hub"
+        ],
+        "边界": "开场沿用既有多人服口径，不恢复旧剧情或新增强制教程；实际新玩家视觉与无指引空档未测。"
+      },
+      {
+        "环节": "技能与收藏",
+        "依据": [
+          "24_skills.js:info/onLevel/payPending与puffish_skills/categories现有经验来源",
+          "25_skill_feedback.js:check/later与采集/制作/击杀回调",
+          "26_collections.js:count/preview/deposit/check/later及采集/登录/重生事件",
+          "22_guild_ui.js:skills/collections/collection"
+        ],
+        "边界": "实际原生来源、奖励和完整路线没有本轮复跑，不把静查标为自然完成。"
+      },
+      {
+        "环节": "第一笔收入",
+        "依据": [
+          "20_economy.js:todayOrders将首晋前starter_orders纳入当日单",
+          "liandong_economy.json:starter_orders为grain/building",
+          "22_guild_ui.js:orders→LDShop.transact(sell)",
+          "20_economy.js:sell分支核当日单/额度后模拟扣货给币，记录委托成长"
+        ],
+        "边界": "既有P1真实建设单收入22项与独立重交9项沿用；本轮不改价格、次数、日期、库存或账本。"
+      },
+      {
+        "环节": "生产到首晋",
+        "依据": [
+          "xh_research.js:crafted/placed/clicked→checkWater/step→issue/recover",
+          "xh_research.js:loggedIn恢复本人研究奖励",
+          "xh_trial.js:探索与伤害试炼记账",
+          "xh_promotion.js:progress/quote/validate/paid",
+          "20_economy.js:promotion分支扣料扣币签发凭证",
+          "22_guild_ui.js:材料来源/净需求/试炼/晋升/本阶入口"
+        ],
+        "边界": "已实现与未验分列；本人自然加工、猎场试炼、首次晋升与二阶使用未验。"
+      }
+    ],
+    "必要检查": "只读接口/配置与菜单SHA核对、JSON解析及差异检查；未启动游戏实例，未重复已通过13项模拟或建设测试基建。",
+    "剩余未验": [
+      "最终菜单源的Rhino与原生点击、实际猎场可达/报价/免费返程",
+      "同UUID自然等级/收入/余料、本人试炼→首晋→二阶使用的连续闭环",
+      "完整旅程存读/重启恢复与独立验收；旧局部保存证据保留",
+      "QA900秒/共享机器持续授权、客户端/真人/长期体验"
+    ],
+    "止线": "采掘两轮失败止线、真实入口硬拒绝、真实主档断点与所有原证据保持；无世界操作/提交/推送/部署/Goal或F47恢复。",
+    "只读源码SHA256": {
+      "pack/kubejs/server_scripts/40_station_intro.js": "70216ca994a5ff8927703638d4143f98ebb910df1d3805ab3da870abce050326",
+      "pack/kubejs/server_scripts/32_hints.js": "5dd56d6c1cd9033c23eeed44838a59be27a9ed9cff1d282b4453611a57686a15",
+      "pack/kubejs/config/liandong_hints.json": "b67b3e33892104b0344a45f417e6dc338725d3c91bcb3bf9b8bc83c2588e65c7",
+      "pack/kubejs/server_scripts/24_skills.js": "f69d148bbf4d4639c264c3983a69f04ec4661368172f61eb202fe197ac835456",
+      "pack/kubejs/server_scripts/25_skill_feedback.js": "651a8dae0828dbc23b16c2a14543dcfaf7d1d1d440a54fa6ea085f2a891ee87a",
+      "pack/kubejs/server_scripts/26_collections.js": "4c3c480ec56941c84e40583632be3cecaac64980011134fa068cc78837004b84",
+      "pack/kubejs/server_scripts/20_economy.js": "0db22232aceb74690ed5f8ed398aece0da6273cb91c993c85259fc5e85b522eb",
+      "pack/kubejs/config/liandong_economy.json": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
+      "pack/kubejs/server_scripts/xh_research.js": "a42408d35f9d4338b6e580e5130a20f20dc728f8438714542992ba59767072c4"
+    }
+  }
+}

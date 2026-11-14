@@ -1,0 +1,17 @@
+{
+  "时间": "2026-11-14T15:16:09.862718+08:00",
+  "HEAD": "eb6446b74568fdc5aae3ac9600e17c26417a86de",
+  "状态": "契约静态/离线完成；真实准入关闭、两轮止线保持",
+  "sha256": {
+    "STATUS.md": "d0547758f810b5a3866356d56d8ac088ab3e5a461e5199df616f0dd2850a396c",
+    "docs/任务/P20-M1持续实施与验收.md": "c27601b87f95fa49408a3ad654b3ac4c4a0d26138dd82c6ea757580bb7567bc6",
+    "docs/任务/README.md": "23c2d540076d5087e1f49c98020086ff5621cd6b3e2a0f1de993bb76869b4397",
+    "tools/scenarios/xh12_growth.js": "24b697720149d09cdac45e4df93d156f6f69a0f8c761ec4c9e9d8a6a7bb49dfb",
+    "tools/scripts/test_xh12_local_contract.js": "8f2cdb39496d643ca0c42cf0df1e1d9ff08a3a67c442ac43e79e012ecc10a87f",
+    "tools/reports/p20/p1/采掘安全局部独立复核.json": "0c056a63cae364ff02043cb1b8484ea5ef209206b6c93ad4ba420ed488cb2eb3",
+    "tools/reports/p20/p1/采掘安全局部离线反证.json": "21fcdf50b1550129b1b0ed3a5c36d82d2b7b390a18b4651cbc1ca638f73c018c",
+    "tools/reports/p20/p1/采掘安全局部认领.json": "dd9c5b5af372644ff7f9898d90aab9189122da86940664deb4a4921bf55d46ba",
+    "tools/reports/p20/p1/采掘安全局部边界核验.json": "d48c155f4ccfa0b7ca48a0213324f10b0d171c1f6c7458eeb7f8a7ed165e32f1",
+    "tools/reports/p20/p1/采掘安全局部阶段交接.json": "2d53f70be8d7b6b6e656620461542dc5f7413d466ec8470db8b4141b73780af9"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "time": "2026-11-14T13:58:32.540199+08:00",
+  "java": [],
+  "runner": [],
+  "remote_lock_exists": false,
+  "temporary_world_exists": false,
+  "server_properties_sha256": "e48e65bd6d07e1fd7fbe837ef55a91cf811e3ca62859787b1660bfadb8628df9",
+  "server_kjs": {
+    "server_scripts": {
+      "files": 25,
+      "sha256": "4c90587a60ef06b0b210effd05aadf417c71b7a8a5629ffbcefa317712619d2b"
+    },
+    "startup_scripts": {
+      "files": 2,
+      "sha256": "48e158e40d8d0b0468e23c02a32f60ea744a96c9df25fb9e4258fcfd16829bc2"
+    },
+    "config": {
+      "files": 24,
+      "sha256": "36ca8867b1e1040a09df7a917c77166f598fa04984afb832e89234f358fbc849"
+    },
+    "data": {
+      "files": 483,
+      "sha256": "4cb2406f760ecdd9fafa3bd4f53ccf9abd96b98b58dec512e29b144eda986a56"
+    },
+    "assets": {
+      "files": 111,
+      "sha256": "69fe5d085af9604cc2d57458f90269bcfdbd80242c3dd0e1a989f2c3b630b556"
+    }
+  },
+  "stage40": {
+    "files": 302,
+    "sha256": "0836eb3f39491ccddcdbf0466339eec9307a9337120237a196b0497f88f480d4"
+  },
+  "natural_master": {
+    "files": 315,
+    "sha256": "745aad1e421b17479365c34c89c45a28cfb0c8b5fe498c6446a620ff0a52d68f"
+  },
+  "run_rc": "0",
+  "恢复核对": {
+    "原自然stage40全部302文件一致": true,
+    "远端stage40和本地一致": true,
+    "pack全958文件保持": true,
+    "五KJS目录恢复": true,
+    "server_properties恢复": true,
+    "自然主档315文件保持": true,
+    "远端自然主档和本地一致": true,
+    "Java及runner已退": true,
+    "锁与临时世界已释放": true,
+    "复核退出码0": true
+  }
+}

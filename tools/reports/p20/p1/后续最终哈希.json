@@ -1,0 +1,28 @@
+{
+  "时间": "2026-11-14T14:43:50.008336+08:00",
+  "HEAD": "eb6446b74568fdc5aae3ac9600e17c26417a86de",
+  "阶段状态": "两轮夹具失败止线，原生关闭和恢复已完成，完整M1未完成",
+  "sha256": {
+    "AGENTS.md": "028a9c9aef219d5cad5c83af639e4d6a5197f06d5d04c45447699aa1dccc4a38",
+    "STATUS.md": "2db67cff57061a29defdc1c8a9d4064699f8077141410c0449ab89a797d44af5",
+    "docs/任务/P20-M1持续实施与验收.md": "a0f528f4b0a904f36dffe46033c26f1780e4459aa651631fe82d68ef1c713d47",
+    "docs/任务/XH12-首段闭环独立验收.md": "af8627d10d06f74d5309e49777e2ca7245b40b7d5644e8578fe2a40a48ebe768",
+    "docs/任务/README.md": "b29457cb5299557d748467bed4196809f1d53ff93a3d814fc8372c82c4127570",
+    "tools/reports/p20/持续断点.json": "ea5e909fa5ffdb96092a0420afaad9a45eb16b22fa5dc00fb6c343385bd30652",
+    "tools/scenarios/xh12_growth.js": "a1886113e0879de46f7b8e44e9bbe82edafc18e1912b7114d88999c146e04bcd",
+    "tools/reports/p20/p1/后续二败.json": "a28cf81675c1e82e88258de75560f0adecdaaac272ebef7cafeded89bd11b52e",
+    "tools/reports/p20/p1/后续地形候选.json": "73987bfe61ee6307031159687640dfe0a0aa287aafe26251d548e93016ff2312",
+    "tools/reports/p20/p1/后续收尾核验.json": "dc36de4a9d642c10259e5a16482db55242d8bac5b99a00f92119e4032e46cc2b",
+    "tools/reports/p20/p1/后续本地恢复.json": "8b6dbc4ce58f6fab0fd87f43af0dfc98ebd56cf3128824ffdee32f48c3550b25",
+    "tools/reports/p20/p1/后续自然断点哈希.json": "3d766eb0df2c31ffac47b3c1570b7922d7d51a41c9ec1beb05baf19c3e338591",
+    "tools/reports/p20/p1/后续认领.json": "5f2ab5883f2a71c89c791e832dced6dcf8c5edbf7a246968b06979fd0123341c",
+    "tools/reports/p20/p1/后续路线独立复核.json": "d28cfb08dc672de3134e672a743e0728c5746b15def7c7a8f7176d78ea80edd1",
+    "tools/reports/p20/p1/后续远端恢复.json": "d104355fae0cddfb580e8a8f84ceec7e8fbdd1bee956c93448bce794182c27a0",
+    "tools/reports/p20/p1/后续采铁路线.json": "0adc9b4b950150995adda4a9df95862812733cdca1f8ca7484789601b6145f18",
+    "tools/reports/p20/p1/后续阶段交接.json": "5ee6dbf31ba22d9db272bdb1a812bf26b06dfaf806b0b5863638749b604a52de",
+    "tools/reports/p20/p1/后续阶段结论.json": "d4881973e4c22235da17a46335b3f9d50df9a70adb83394b88e95c4c4b75905f",
+    "tools/reports/p20/p1/后续首败.json": "78ef7bd2bf889735d2c0e550a1bc8ff8d5df08c481cdebaca706585a23b6fcb3",
+    "tools/reports/scenario/xh12_growth-1114-1431.json": "f93007ec9eacc0d4c8dc987b3f996de69471e1a1cefb897e4ec846986e7233fd",
+    "tools/reports/scenario/xh12_growth-1114-1434.json": "042e15aad6fbb9d8a22f7e7ccbd70e75d20610f35c6e36fb7164477c6dedfde8"
+  }
+}

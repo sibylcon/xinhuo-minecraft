@@ -1,0 +1,27 @@
+{
+  "HEAD": "eb6446b74568fdc5aae3ac9600e17c26417a86de",
+  "时间": "2026-11-14T12:22:34.885497+08:00",
+  "sha256": {
+    "AGENTS.md": "ce37962f24268a4a19a5e139ad886dd1c9092b9f4b95dd7c50f0c4221e89b844",
+    "STATUS.md": "b2b1a7ff848172dd687053e1e196cc14c8e4a1b77462e47a30136b6addfc2e55",
+    "docs/任务/P20-M1持续实施与验收.md": "094166082e915220a9cf194c20f31835f481c05185760c785981104383590fe0",
+    "tools/reports/p20/p0/冒烟前.json": "f68f77bc7f4fe88e49d92f84e0e76fe8419b19ef42a554f5930189abfc5639b7",
+    "tools/reports/p20/p0/冒烟后.json": "305340cbfd4f1344990e45b9cf78b3789d32176341c1ad0f08a62bce8c50b1bb",
+    "tools/reports/p20/p0/冒烟结论.json": "883a6033aa2f10487dcf50db244139527d526fa1343a09c8793d847b15992747",
+    "tools/reports/p20/p0/收尾前STATUS.txt": "d30d40fe76b0e9294e1db074850e38adf2d055d607e9f5b2ffd323d14038ce56",
+    "tools/reports/p20/p0/独立复核.json": "7f5aabb8d23dc07c56f123098de666887df8c852e2192501b5bdf1c1d9858a5a",
+    "tools/reports/p20/p0/监控冒烟.json": "821caf24f6257e656100f41de56e4fe78d4d3ebd177f50119a1b31344bd8f5fd",
+    "tools/reports/p20/p0/确定性回归.json": "6aa392bfae9863242f1ea66dda7b7cf35da516841a6f3e983e7ef6c2ecf75705",
+    "tools/reports/p20/p0/认领.json": "e14b0f0d48fa9173f7567a798c74c53e4451eada1274365526ef056042f95746",
+    "tools/reports/p20/持续断点.json": "ea83913f212f94a3aa02009fdfa669023dbee5221c53ae0021801c066c697ea8",
+    "tools/reports/scenario/p0_failfast-1114-1218.json": "344bd14d65af5ca32c679685e1829c013f61abae423219dadc7872b22a6d8033",
+    "tools/reports/scenario/p0_failfast-1114-1218.log": "01cb994edb8bd53aba06401519d8f5dc51e27469249229cca5cf63e1f68746c7",
+    "tools/scenarios/p0_failfast.js": "321e1e87f31ec6ddf3b2c8b2fb2055accd62089bfd45b155aa7bc6c6631b08c4",
+    "tools/scenarios/qa_m1.js": "28ad2a603b7be6b71d20325ae558de768a2c14fd360bd13fc81aac4853bda049",
+    "tools/scripts/qa_m1_monitor.py": "18ad03704aa3637fe86c85ae3c58a91e1b2f6594789b0121aa3045dc4c4e48ca",
+    "tools/scripts/scenario.py": "551fa1c5702abbf43f4396cb37bc52ef555c2cbdd9e470541863005c57a76fe3",
+    "tools/scripts/seed_trial.py": "4ad8fe971f99af594bd7e2145f9cadd628ad9933629cf4d9cfcdef78756255a6",
+    "tools/scripts/test_qa_m1_p0.js": "23859aab7b31d85249886250324eb170d3272c2d22f55e6d1d27aa04fa6e2b0e",
+    "tools/scripts/test_scenario_p0.py": "1d79583c37143f9931e3b5acfa77dbded9896bcd4aba171df73d1070d92108f3"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "状态": "离线合成与静态复核通过；原生真实流程未验，异模型门槛未证",
+  "复核者": "gpt-6.1-terra/high，独立会话；实施入口型号/档位未知",
+  "范围": "本轮接线相对/tmp/xh12-pipeline-before差异；四文件及既有P0 runner路径，未审全部历史",
+  "版本SHA256": {
+    "tools/scripts/scenario.py": "0e757ee4310036a8de0679b5649ff791342ce854ea4375492110c03ec1ebe807",
+    "tools/scripts/xh12_finalize.py": "3898a7459d16d2a60e521af9dee866451f5aa8fe8413cce298fc28bb6ed86eae",
+    "tools/scenarios/xh12_growth.js": "eae59407f03151550fc075cb7e17188eb118dda675dc7f0eaee4d973af273ccd",
+    "tools/scripts/test_xh12_pipeline.py": "11aa83e6b13e0214d6058dcaa71238293c4f47f36c4edb98bd8b7a5cf1f28c0f"
+  },
+  "独立亲跑": {
+    "命令": "python3 tools/scripts/test_xh12_pipeline.py --json",
+    "结果": "最终32组通过，纯合成输入、Node与AST抽取，不导入或运行scenario.py；先前31组版本亦亲跑通过",
+    "额外反例": "退出收据run_id错绑返回unknown/exit_binding且成功断点为空；已存在候选哨兵文件拒绝覆写且字节保持",
+    "新增独立反例": "通过临时目录的符号链接指向留存世界内runner报告，wrapper返回output_inside_world；世界文件清单和哈希不变，未创建候选。"
+  },
+  "静态结论": [
+    "期望玩家完整NBT、组件栈和世界身份由移除前捕获，外审比对typed读回，不由读回值倒填",
+    "待审与completed分离，终态、源、原档、run、退出、留存树和玩家读回互相绑定；失败首因及缺证走失败或unknown",
+    "真实入口硬拒绝在占用、同步及Java之前，场景内硬拒绝和null准入保持，候选独占创建；非P20原有completed处理及P0路径差异保留"
+  ],
+  "限制": [
+    "未启动游戏、客户端、Java服务、runner主程序或远程；未做第三次真实测试，失败累计2",
+    "Rhino实际重载调用、完整NBT与组件保存默认值、玩家移除及停服锁时序、真实存读和整段流程未验",
+    "仅离线候选；不证明完整M1或真实准入，原生Goal仍paused；模型用量与费用未知"
+  ],
+  "基准": "HEAD eb6446b，源码证据基准2d701f6；既有未提交成果保留",
+  "先前31组版本": {
+    "tools/scripts/scenario.py": "eee19d9cd21550c43c3d2d32ccade1364d6a5aaf56dcb38e7450d4ecc2998989",
+    "tools/scripts/xh12_finalize.py": "3898a7459d16d2a60e521af9dee866451f5aa8fe8413cce298fc28bb6ed86eae",
+    "tools/scenarios/xh12_growth.js": "eae59407f03151550fc075cb7e17188eb118dda675dc7f0eaee4d973af273ccd",
+    "tools/scripts/test_xh12_pipeline.py": "ca9e368952f9205b75ea58b9ea33adf1086e3cd511b29ab6690ba064c34c983a"
+  },
+  "新增差异复核": "wrapper将输出限定系统临时目录或tools/reports/scenario，并将解析后输出路径排除留存世界；新建文件仍用独占模式。此为离线合成验证，非真实保存验证。"
+}

@@ -1,5 +1,6 @@
 // PHASES: setup,wait:120,measure_begin,wait:5,measure_probe,wait:900,measure_end
 // priority: -1000000
+// STATUS_PROTOCOL: 1
 // 隔离负载：预置物料、成熟作物、被动僵尸及资格只用于性能采样，不是自然旅程。
 var QAM1 = {
   active:false,
@@ -113,10 +114,85 @@ ServerEvents.commandRegistry(e => e.register(
     a.maxQueue=Math.max(a.maxQueue,remaining);
     if (remaining>0)throw Error(a.name+' outbound未排空 '+remaining);
   }
+  function measurementWindow() {
+    if (s.failureWindow) return s.failureWindow;
+    var started=typeof s.startNs==='number' && typeof s.startEpoch==='number';
+    var end=started ? (s.completed ? s.endNs : nanos()) : null;
+    return {
+      startEpochMs:started?s.startEpoch:null,
+      endEpochMs:started?s.startEpoch+(end-s.startNs)/1000000:null,
+      durationSeconds:started?(end-s.startNs)/1000000000:null,
+      requestedSeconds:900, completed:!!s.completed,
+      startTick:started?s.startTick:null,
+      lastCompleteTick:started&&s.samples&&s.samples.length?s.lastTick:null,
+      pendingPreTick:s.preTick===undefined?null:s.preTick
+    };
+  }
+  function status(state, failure) {
+    s.sequence=(s.sequence||0)+1;
+    JsonIO.write('kubejs/exported/scenario-status.json', {
+      version:1,run_id:LDScenarioRun.id,sequence:s.sequence,state:state,
+      failure:failure||null,measurement_window:measurementWindow()
+    });
+  }
+  function actorEvidence(a) {
+    var row={name:a.name,drained:a.drained,keepReceived:a.keepReceived,
+      keepReplied:a.keepReplied,teleportAck:a.teleportAck,
+      buffersReleased:a.buffersReleased,maxQueue:a.maxQueue};
+    try { row.state=basic(a); } catch (err) { row.state=null; row.stateError=String(err); }
+    try { row.cobblestone=collection(a.p,'cobblestone'); } catch (err) { row.cobblestone=null; row.cobblestoneError=String(err); }
+    try { row.wheat=collection(a.p,'wheat'); } catch (err) { row.wheat=null; row.wheatError=String(err); }
+    return row;
+  }
+  function writeFailure() {
+    try {
+      JsonIO.write('kubejs/exported/scenario-failure.json',s.failureEvidence);
+    } catch (err) {
+      s.failureEvidence.writeErrors.push('失败证据写入:'+String(err));
+    }
+  }
+  function fail(where,err) {
+    if (s.failureEvidence) return;
+    var cause={phase:where,message:String(err),stack:String(err.stack)};
+    try { cause.tick=Number(server.getTickCount()); } catch (ignored) { cause.tick=null; }
+    s.errors.push(cause);
+    s.active=false;
+    s.measuring=false;
+    s.armed=false;
+    var window=measurementWindow();
+    s.failureWindow=window;
+    s.failureEvidence={version:1,run_id:LDScenarioRun.id,failure:cause,
+      measurement_window:window,minuteActions:s.bins||null,
+      minuteSnapshots:s.minuteSnapshots||null,minuteProduction:s.production||null,
+      actors:s.actors.map(actorEvidence),startActors:s.startActors||null,
+      furnaces:s.furnaces.map(f=>({total:f.total,refilled:f.refilled})),
+      sampleColumns:['tick','preNs','tailNs','nativeNs'],rawTickSamples:s.samples||[],
+      pendingPreTick:window.pendingPreTick,cleanup:{attempted:false,errors:[]},writeErrors:[],
+      uncovered:'未完成的900秒及未采集时段不计通过；末尾未配对Pre不计完整tick。'};
+    writeFailure();
+    cause.evidenceWriteErrors=s.failureEvidence.writeErrors.slice();
+    try { status('failed',cause); } catch (writeErr) {
+      s.failureEvidence.writeErrors.push('失败状态写入:'+String(writeErr));
+    }
+    var errorsBefore=s.errors.length;
+    try { cleanup(); } catch (cleanupErr) { s.errors.push('清理异常:'+String(cleanupErr)); }
+    s.failureEvidence.cleanup={attempted:true,errors:s.errors.slice(errorsBefore)};
+    writeFailure();
+    cause.evidenceWriteErrors=s.failureEvidence.writeErrors.slice();
+    cause.cleanup=s.failureEvidence.cleanup;
+    try { status('failed',cause); } catch (writeErr) {
+      s.failureEvidence.writeErrors.push('最终失败状态写入:'+String(writeErr));
+      writeFailure();
+    }
+  }
   function onPre(event) {
     if (!s.active || !Objects.equals(event.getServer(),server)) return;
     try {
       var tick=Number(server.getTickCount()), now=nanos();
+      if (!s.lastHeartbeatNs || now-s.lastHeartbeatNs>=1000000000) {
+        status('running',null);
+        s.lastHeartbeatNs=now;
+      }
       if (s.armed) {
         s.armed=false;
         s.measuring=true;
@@ -131,9 +207,7 @@ ServerEvents.commandRegistry(e => e.register(
       s.preTick=tick;
       s.preNs=now;
     } catch (err) {
-      s.errors.push({phase:'onPre',message:String(err),stack:String(err.stack)});
-      s.active=false;
-      s.measuring=false;
+      fail('onPre',err);
     }
   }
   function captureTail(tick) {
@@ -321,16 +395,13 @@ ServerEvents.commandRegistry(e => e.register(
       }
       captureTail(tick);
     } catch (err) {
-      s.errors.push({
-        tick:Number(server.getTickCount()),
-        message:String(err),
-        stack:String(err.stack)
-      });
-      s.active=false;
+      fail('pulse',err);
       return;
     }
   }
   function cleanup() {
+    if (s.cleaned) return;
+    s.cleaned=true;
     s.active=false;
     s.measuring=false;
     s.armed=false;
@@ -365,6 +436,7 @@ ServerEvents.commandRegistry(e => e.register(
   }
   try{
     if (phase==='setup') {
+      status('running',null);
       s.notes['边界']='隔离世界，预制材料/成熟作物、命令原因无AI僵尸、普通玩家模拟连接；不代表自然旅程、自然怪分布、真实客户端或离线共有人持续压机。';
       var overworld=server.overworld(),
         hunting=null,
@@ -618,24 +690,12 @@ ServerEvents.commandRegistry(e => e.register(
       s.notes['分项未证']='离线合法共有人压机未接入；真实客户端出口、长期与自然成长未证。每分钟行动下限：采矿/采收各10，猎场移动20次且有效命中2次。TPS为完整采样tick数/Pre至末尾的单调秒；分钟按尾回调时间分桶，最后窗口含不超过末tick的超时。忙碌耗时覆盖Pre监听器至本脚本尾部，包含生产KJS尾调度和本场景负载；不含Pre监听器前、此采样点之后、其他脚本包后续回调、事件分发收尾及tick外主线程任务，不能代表全线程耗时。原生环单列。';
       cleanup();
       s.checks['资源清理无异常']=s.errors.length===0;
+      if (s.checks['资源清理无异常']) status('completed',null);
+      else throw Error('资源清理异常');
     } else throw Error('未知阶段 '+phase);
   } catch (err) {
     error=String(err);
-    s.errors.push({
-      phase:phase,
-      message:error,
-      stack:String(err.stack)
-    });
-    if (s.samples && !s.completed) {
-      s.notes['中断采样']={
-        startTick:s.startTick,
-        lastTick:s.lastTick,
-        sampleCount:s.samples.length,
-        sampleColumns:['tick','preNs','tailNs','nativeNs'],
-        rawTickSamples:s.samples
-      };
-    }
-    cleanup();
+    fail(phase,err);
   }
   s.notes['错误']=s.errors;
   JsonIO.write('kubejs/exported/scenario.json',{

@@ -1,0 +1,40 @@
+{
+  "server_properties_sha256": "e48e65bd6d07e1fd7fbe837ef55a91cf811e3ca62859787b1660bfadb8628df9",
+  "source_world": {
+    "sha256": "6d9256f6887b0ebe9c2da195ef3f5f19adae185c0e3dde01d6f96294ff6a171e",
+    "files": 72
+  },
+  "scripts": {
+    "server_scripts": {
+      "sha256": "9bac36f0bdbe580e7326a51824d633f846ff960c7ae440733a3b1f71534ca0c8",
+      "files": 25
+    },
+    "startup_scripts": {
+      "sha256": "0edaefb03f70a267f94aba57e38acca679402d1e83a3cbda63e0ac43f6acb658",
+      "files": 2
+    },
+    "config": {
+      "sha256": "206c8197f760bf77da56fa2b9fffe974948ed31bf3622b920b4ec7862549f824",
+      "files": 24
+    },
+    "data": {
+      "sha256": "23296c292a90344419fdcf1a01480e51b19f79927491c8d559cc02344dc46e92",
+      "files": 483
+    },
+    "assets": {
+      "sha256": "780615a93c12806aaf0656830b8fafedc08809610a7c2b8cddc4b11b3802de6f",
+      "files": 111
+    }
+  },
+  "temporary_world_exists": false,
+  "remote_lock_exists": false,
+  "java_pids": [],
+  "runner_pids": [],
+  "runner_exit_code": 1,
+  "restoration_matches": {
+    "server_properties_sha256": true,
+    "source_world": true,
+    "scripts": true
+  },
+  "captured_at": "2026-11-14T12:21:27.673648+08:00"
+}

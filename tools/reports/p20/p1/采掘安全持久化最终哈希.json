@@ -1,0 +1,19 @@
+{
+  "时间": "2026-11-14T15:35:28.686173+08:00",
+  "HEAD": "eb6446b74568fdc5aae3ac9600e17c26417a86de",
+  "状态": "外审离线实现完成；真实保存/集成未验，准入关闭、两轮止线保持",
+  "sha256": {
+    "STATUS.md": "424de6b7aefdfa0752418d329c6c904e138ca517620f3d884a0936d31aeaebbe",
+    "docs/任务/P20-M1持续实施与验收.md": "2b01ce89728b4cf15159eae932c07037c218fa14bb4af12433e5e2f0f395d08c",
+    "docs/任务/README.md": "4910ac8870a4c0a00dad12045530cbce16ea0d014f5eac980865488423e57984",
+    "tools/scripts/scenario.py": "c8464d4a7060b87223e197cf66eaa22921c2adb8c8b6fade216f9f2c0c2317a2",
+    "tools/scripts/xh12_finalize.py": "9af1b9748dce22eb90961f85694105602bceadcc639d31c9d44626a60ae7ed18",
+    "tools/scripts/test_xh12_finalize.py": "64925228eb6c6a5fbfc1cfcf75cb5a11d20a43d405219f5711ef4aec0d82505c",
+    "tools/reports/p20/p1/采掘安全持久化独立复核.json": "e5caaba4bdefbf47fee0405a54cace4bc973e18cc78cca16e1f2dff19cff7387",
+    "tools/reports/p20/p1/采掘安全持久化离线反证.json": "4f70debecc4282ab4e4f81d5223174f9e8dbcc74f3cdc2552d404a556af7de57",
+    "tools/reports/p20/p1/采掘安全持久化认领.json": "15e194043f27962934e40ba87d8c9ba399b36d801d575f1145d7a9d4f1f6bed1",
+    "tools/reports/p20/p1/采掘安全持久化边界核验.json": "d33293d46580acc5036beb1222d4ea9ce36c0e02a1139870dd8ed9a2fa8b8240",
+    "tools/reports/p20/p1/采掘安全持久化阶段交接.json": "d74d34d8da2f2990b55524748d3391921c555d7c5ed6916145a4da781175a19f",
+    "tools/reports/p20/p1/采掘安全持久化静态接口.json": "82c8a705bd502654af88e0d1d96723e971500f79f990ef7bb7446f4c7f69a489"
+  }
+}

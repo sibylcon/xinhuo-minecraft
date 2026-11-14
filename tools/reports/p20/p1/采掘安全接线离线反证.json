@@ -1,0 +1,582 @@
+{
+  "性质": "最终接线纯离线/合成输入；原生Rhino/保存/组件默认值仍未验，无真实授权或M1通过",
+  "passed": 32,
+  "tests": [
+    {
+      "name": "完整导出→退出→留存→外审候选；输出只新建且runner不改",
+      "expected": "local_complete",
+      "reason": null,
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "local_complete",
+        "successCheckpoint": {
+          "scope": "local_one_step",
+          "runId": "synthetic-offline-finalize",
+          "worldSha256": "3fb34562fb52393cbcd90e0de6e6476a82cad9ff1dee4df1eeded9df2c394e7d",
+          "playerFileSha256": "9efc952eb1ecad45200b76cbaa76de4574eec9e629206ad0fa144e65b235be0a",
+          "ledgerFileSha256": "0a7289bf21e446ad50c7190e3aaeca828eb505adb4e325b89ecf244ac73de15d",
+          "position": [
+            0.5,
+            82,
+            -0.5
+          ],
+          "failureCount": 2,
+          "fullMining": false,
+          "m1": false
+        },
+        "firstCause": null,
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false,
+        "run_id": "synthetic-offline-finalize",
+        "verifiedWorldSha256": "3fb34562fb52393cbcd90e0de6e6476a82cad9ff1dee4df1eeded9df2c394e7d",
+        "ledgerGeneration": 9
+      }
+    },
+    {
+      "name": "缺导出拒绝",
+      "expected": "unknown",
+      "reason": "pending_missing",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "pending_missing"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false
+      }
+    },
+    {
+      "name": "导出未知版本拒绝",
+      "expected": "unknown",
+      "reason": "pending_version",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "pending_version"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false
+      }
+    },
+    {
+      "name": "已完成冒充pending拒绝",
+      "expected": "unknown",
+      "reason": "pending_state_invalid",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "pending_state_invalid"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false
+      }
+    },
+    {
+      "name": "局部失败首因原样保留",
+      "expected": "failed",
+      "reason": "native-first",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "failed",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "failed",
+          "reason": "native-first",
+          "tick": 123
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false
+      }
+    },
+    {
+      "name": "局部未知首因原样保留",
+      "expected": "unknown",
+      "reason": "unknown-first",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "unknown-first"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false
+      }
+    },
+    {
+      "name": "runner失败优先，后续待审不能覆盖",
+      "expected": "failed",
+      "reason": "early-first",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "failed",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "failed",
+          "reason": "runner_first_failure",
+          "detail": {
+            "phase": "early",
+            "error": "early-first",
+            "checks": {}
+          }
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false
+      }
+    },
+    {
+      "name": "runner原始首因tick/time保留",
+      "expected": "failed",
+      "reason": "original",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "failed",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "failed",
+          "reason": "runner_first_failure",
+          "detail": {
+            "message": "original",
+            "tick": 7,
+            "time": 8
+          }
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false
+      }
+    },
+    {
+      "name": "未知run绑定拒绝",
+      "expected": "unknown",
+      "reason": "pending_metadata_binding",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "pending_metadata_binding"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false
+      }
+    },
+    {
+      "name": "错误源码版本拒绝",
+      "expected": "unknown",
+      "reason": "pending_metadata_binding",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "pending_metadata_binding"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false
+      }
+    },
+    {
+      "name": "依赖版本不明拒绝",
+      "expected": "unknown",
+      "reason": "dependency_changed",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "dependency_changed"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false
+      }
+    },
+    {
+      "name": "缺待审终态拒绝",
+      "expected": "unknown",
+      "reason": null,
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "'terminal_status'"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false
+      }
+    },
+    {
+      "name": "旧completed不能冒充待审终态",
+      "expected": "unknown",
+      "reason": "pending_terminal_status",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "pending_terminal_status"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false
+      }
+    },
+    {
+      "name": "缺退出收据拒绝",
+      "expected": "unknown",
+      "reason": null,
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "'process_exit'"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false
+      }
+    },
+    {
+      "name": "未退出拒绝",
+      "expected": "unknown",
+      "reason": "process_not_cleanly_stopped",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "process_not_cleanly_stopped"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false
+      }
+    },
+    {
+      "name": "非零退出拒绝",
+      "expected": "unknown",
+      "reason": "process_not_cleanly_stopped",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "process_not_cleanly_stopped"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false
+      }
+    },
+    {
+      "name": "未知PID拒绝",
+      "expected": "unknown",
+      "reason": "process_pid_unknown",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "process_pid_unknown"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false
+      }
+    },
+    {
+      "name": "没有留存拒绝",
+      "expected": "unknown",
+      "reason": "kept_world_missing",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "kept_world_missing"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false
+      }
+    },
+    {
+      "name": "缺原生组件栈拒绝",
+      "expected": "unknown",
+      "reason": "pending_stacks_missing",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "pending_stacks_missing"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false
+      }
+    },
+    {
+      "name": "重复原生栈槽位拒绝",
+      "expected": "unknown",
+      "reason": "pending_stack_slot",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "pending_stack_slot"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false
+      }
+    },
+    {
+      "name": "组件同值异型拒绝",
+      "expected": "unknown",
+      "reason": "pending_stack_mismatch",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "pending_stack_mismatch"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false
+      }
+    },
+    {
+      "name": "未知完整NBT拒绝",
+      "expected": "unknown",
+      "reason": null,
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "pending_player_tag"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false
+      }
+    },
+    {
+      "name": "未知世界身份拒绝",
+      "expected": "unknown",
+      "reason": "world_identity_mismatch",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "world_identity_mismatch"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false,
+        "run_id": "synthetic-offline-finalize"
+      }
+    },
+    {
+      "name": "错误留存树拒绝",
+      "expected": "unknown",
+      "reason": "kept_world_hash_mismatch",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "kept_world_hash_mismatch"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false,
+        "run_id": "synthetic-offline-finalize"
+      }
+    },
+    {
+      "name": "读回不一致不能倒填期望",
+      "expected": "unknown",
+      "reason": "complete_player_nbt_mismatch",
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "complete_player_nbt_mismatch"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false,
+        "run_id": "synthetic-offline-finalize"
+      }
+    },
+    {
+      "name": "留存缺锁拒绝且不补造",
+      "expected": "unknown",
+      "reason": null,
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "[Errno 2] No such file or directory: '/private/var/folders/50/9s92yzp52bl2ytdz7rb5wp300000gn/T/xh12-pipeline-jeqlpzyj/world/session.lock'"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false,
+        "run_id": "synthetic-offline-finalize"
+      }
+    },
+    {
+      "name": "账本损坏拒绝",
+      "expected": "unknown",
+      "reason": null,
+      "output": {
+        "version": 1,
+        "kind": "offline_local_audit_candidate",
+        "status": "unknown",
+        "successCheckpoint": null,
+        "firstCause": {
+          "kind": "unknown",
+          "reason": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+        },
+        "realExecutionAuthorized": false,
+        "failureCount": 2,
+        "miningComplete": false,
+        "m1Complete": false,
+        "run_id": "synthetic-offline-finalize"
+      }
+    },
+    {
+      "name": "纯导出拒绝失败状态/缺完整NBT/缺组件，不制造persist",
+      "output": {
+        "ok": false,
+        "error": "Error: pending_state_invalid"
+      }
+    },
+    {
+      "name": "pending仅P20接受/需导出/终态回退拒绝/completed不能绕外审/真实入口拒绝",
+      "output": "通过"
+    },
+    {
+      "name": "runner外审wrapper拒绝世界内输出且未改动世界",
+      "output": "output_inside_world"
+    },
+    {
+      "name": "原生导出适配JS mock：完整NBT/组件原样传递、未知世界字段拒绝（非Rhino）",
+      "output": {
+        "nativeCallsMockOnly": true,
+        "fullPlayerAndStackPreserved": true,
+        "unknownIdentityRejected": true
+      }
+    },
+    {
+      "name": "静态拒绝顺序及原生finish只导出pending",
+      "output": "通过"
+    }
+  ],
+  "source_sha256": {
+    "tools/scripts/scenario.py": "0e757ee4310036a8de0679b5649ff791342ce854ea4375492110c03ec1ebe807",
+    "tools/scripts/xh12_finalize.py": "3898a7459d16d2a60e521af9dee866451f5aa8fe8413cce298fc28bb6ed86eae",
+    "tools/scenarios/xh12_growth.js": "eae59407f03151550fc075cb7e17188eb118dda675dc7f0eaee4d973af273ccd",
+    "tools/scripts/test_xh12_pipeline.py": "11aa83e6b13e0214d6058dcaa71238293c4f47f36c4edb98bd8b7a5cf1f28c0f"
+  }
+}

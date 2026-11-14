@@ -1,0 +1,22 @@
+{
+  "时间": "11-14 17:08",
+  "任务": "XH9首晋功能衔接",
+  "授权": "Dot本轮转交用户继续实际功能开发、优先功能且只保留必要轻量检查",
+  "实施模型": "Codex入口型号与推理档未获可核元数据，未知",
+  "复核": "本轮不并发派工；独立复核与原生运行留待后续，当前仅实施自检",
+  "范围": [
+    "pack/kubejs/server_scripts/22_guild_ui.js",
+    "docs/任务/XH9-文明手册首段.md",
+    "STATUS.md",
+    "docs/任务/README.md",
+    "tools/reports/xh9/首晋功能衔接认领.json",
+    "tools/reports/xh9/首晋功能衔接实现.json"
+  ],
+  "领前SHA256": {
+    "pack/kubejs/server_scripts/22_guild_ui.js": "58aac27f3b6bda9dec4753f74dcd10f071eee767fe11588afe85efd6622c1128",
+    "docs/任务/XH9-文明手册首段.md": "15704c6a6bdeff95aa24082f1ed80315d084c6804479e8857118102268e3381a",
+    "STATUS.md": "161fc6c44b33e6fe4ed4f423438bc5149ca514e3adb162fbc96c890b362c5f60",
+    "docs/任务/README.md": "c0b0ea32c71dd7e8aa6d617187f1e596241aab01f7ed6c2887429fb6ca34b16e"
+  },
+  "约束": "保留所有既有修改；不改交易/权限/成长/价格/配方，不开游戏或采掘测试，不改真实断点，不提交推送部署"
+}
