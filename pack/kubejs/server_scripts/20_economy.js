@@ -22,6 +22,24 @@ var LDShop = (() => {
     return h>>>0;
   }
   var levelCfg = JSON.parse(String(JsonIO.readString('kubejs/config/liandong_level.json')));
+  var projectCfg = JSON.parse(String(JsonIO.readString('kubejs/config/liandong_economy.json'))).legacy_projects;
+  var ServerPlayer = Java.loadClass('net.minecraft.server.level.ServerPlayer');
+  var FakePlayer = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayer');
+  function projectView(p) {
+    var row = ledger && ledger.players[String(p.uuid)];
+    return copy(row && row.legacy_project || {version:1, active:null, completed:{}, lastStartWeek:null});
+  }
+  function projectDefinitions() { return copy(projectCfg); }
+  function projectPhase(active) {
+    for (var i=0;i<3;i++) if (!active.done[i][0] || !active.done[i][1]) return i;
+    return 3;
+  }
+  function projectValid(x) {
+    return x && x.version===1 && x.active && x.active.definition && x.active.definition.version===1 &&
+      x.active.definition.phases && x.active.definition.phases.length===3 && x.active.done && x.active.done.length===3 &&
+      x.active.done.every(r=>r && r.length===2) && x.active.definition.phases.every(r=>r.items && r.items.length===2) &&
+      x.active.definition.rewards && x.active.definition.rewards.length===2;
+  }
   function quota(p) {
     var q={daily_orders:cfg.daily_orders,daily_copper:cfg.daily_copper}, lv=LDLevel.level(p);
     (cfg.quota_tiers||[]).forEach(t=>{if(lv>=t.min_level)q=t;});return q;
@@ -42,7 +60,7 @@ var LDShop = (() => {
   }
   function todayOrders(p,date) {
     var lv=LDLevel.level(p), id=String(p.uuid), d=String(date||day());
-    var keys=Object.keys(cfg.orders).filter(k=>(cfg.orders[k].min_level||0)<=lv);
+    var keys=Object.keys(cfg.orders).filter(k=>(cfg.orders[k].min_level||0)<=lv && (cfg.orders[k].min_stage||0)<=LDLevel.stage(p));
     function ranked(seed) {return (a,b)=>{var diff=hash(seed+a)-hash(seed+b);return diff||a.localeCompare(b);};}
     keys.sort(ranked(id+'/'));
     // 首次晋升前保留生活与建设两个自给入口，其余名额沿原轮值。
@@ -51,6 +69,8 @@ var LDShop = (() => {
       var id = String(key);
       if (keys.indexOf(id) >= 0) starter.push(id);
     });
+    // 薪传三种供货自选；占用原有订单名额与每日额度，不创建额外收入池。
+    if (LDLevel.stage(p) >= 9) (cfg.legacy_orders || []).forEach(key => { if (keys.indexOf(String(key)) >= 0) starter.push(String(key)); });
     keys = keys.filter(k => starter.indexOf(k) < 0);
     var limit=quota(p).daily_orders-starter.length;
     if(keys.length<=limit)return starter.concat(keys);
@@ -224,6 +244,39 @@ var LDShop = (() => {
       g=isle&&isle.goods[ik[1]];if(!g)throw Error('没有这件货');
       if(typeof LDHub==='undefined'||!LDHub.isHub(p))throw Error('只有在主城的岛上才能找师傅买');
       money(a,-g.cost);add(a,g.item,g.count);
+    } else if(kind==='project_start' || kind==='project_deliver' || kind==='project_claim') {
+      if (!(p instanceof ServerPlayer) || p instanceof FakePlayer || p.isCreative() || p.isSpectator()) throw Error('请用本人生存角色办理薪传项目');
+      var project = next.legacy_project || {version:1, active:null, completed:{}, lastStartWeek:null};
+      if (project.version !== 1 || !project.completed) throw Error('项目存档版本不兼容，请联系管理员');
+      if (kind==='project_start') {
+        var startDay=day(), definition=projectCfg[String(key)];
+        if (LDLevel.stage(p)<9) throw Error('达到薪传阶后可以开始项目');
+        if (project.active) throw Error('请先完成当前项目再选择');
+        if (project.lastStartDay && String(project.lastStartDay)>=startDay) throw Error('今天已开始过项目，明天可再次选择');
+        if (!definition || definition.version!==1) throw Error('项目不可用');
+        project.active={id:String(key),token:String(Java.loadClass('java.util.UUID').randomUUID()),definition:copy(definition),done:[[false,false],[false,false],[false,false]]};
+        if (!projectValid(project)) throw Error('项目定义不兼容');
+        project.lastStartDay=startDay;
+      } else {
+        if (!projectValid(project)) throw Error('项目记录不可用，请联系管理员');
+        var parts=String(key).split('|'), active=project.active;
+        if (parts.length!==3 || parts[0]!==active.token) throw Error('项目已变化，请重新打开');
+        var index=Number(parts[2]), phase=projectPhase(active);
+        if (!Number.isInteger(index) || index<0 || index>1) throw Error('项目选项无效');
+        if (kind==='project_deliver') {
+          if (parts[1] !== String(phase)) throw Error('项目阶段已变化，请重新打开');
+          if (phase>=3 || active.done[phase][index]) throw Error('该项已交付或项目已完成');
+          var material=active.definition.phases[phase].items[index];
+          remove(a,material.id,Number(material.count));
+          active.done[phase][index]=true;
+        } else {
+          if (phase!==3 || parts[1]!=='claim') throw Error('请先完成全部阶段');
+          active.definition.rewards[index].items.forEach(row=>add(a,row.id,Number(row.count)));
+          project.completed[active.id]=Number(project.completed[active.id]||0)+1;
+          project.active=null;
+        }
+      }
+      next.legacy_project=project;
     } else if(kind==='promotion') {
       promotion=XHPromotion.validate(p,key);
       promotion.items.forEach(row=>remove(a,row.id,row.count));
@@ -278,12 +331,15 @@ var LDShop = (() => {
     savePlayer(server, p, saveAdapter);
     delete ledger.pending[id];persist();
     var delta = promotion ? -promotion.coins : service ? (kind === 'service' ? -service.cost : service.cost) :
-      kind === 'syssell' ? got : kind === 'sell' ? o.pay : kind === 'bounty' ? 0 : -g.cost;
+      kind === 'syssell' ? got : kind === 'sell' ? o.pay : kind === 'bounty' || kind.indexOf('project_') === 0 ? 0 : -g.cost;
     console.info('[ldtel] trade '+String(p.getGameProfile().getName())+' '+kind+' '+key+' '+delta);
     if(kind==='promotion')return '已晋升文明'+levelCfg.stage_names[promotion.target]+'，可使用本阶设备和装备。';
     if(kind==='service')return '行程已付款：'+service.name+'，'+service.cost+' 铜。';
     if(kind==='service_refund')return '行程已退款，返还 '+service.cost+' 铜。';
     if(kind==='bounty')return '本周悬赏奖励已领取：骸骨印记 ×'+g.count+'。';
+    if(kind==='project_start')return '项目已开始；按阶段交付材料。';
+    if(kind==='project_deliver')return '材料已交付，项目进度已记录。';
+    if(kind==='project_claim')return '项目完成，所选补给已领取。';
     if(kind==='syssell')return '成交，得 '+got+' 铜。现价 '+price(key,today)+' 铜。';
     if(kind==='sysbuy'||kind==='islebuy')return '购买成功。';
     return '成交'+(gained>0?'，'+cfg.skill_names[o.skill]+'经验 +'+gained:'')+'。今天 '+next.orders+'/'+quota(p).daily_orders+' 单，收入 '+next.earned+'/'+quota(p).daily_copper+' 铜。';
@@ -300,7 +356,7 @@ var LDShop = (() => {
     } catch (err) { console.error('[公会] 图形菜单打开失败，回退聊天菜单：'+err); }
     textMenu(p);
   }
-  return {quota:quota,bountyWeek:bountyWeek,bounties:bounties,bountyState:bountyState,bountyLocation:bountyLocation,load:load,recover:recover,transact:transact,menu:menu,textMenu:textMenu,today:day,todayOrders:todayOrders,category:category,cfg:cfg,cats:cats,snapshot:snapshot,apply:apply,savePlayer:savePlayer,balance:balance,money:money,price:price,featured:featured,getLedger:()=>ledger,persist:persist};
+  return {quota:quota,bountyWeek:bountyWeek,bounties:bounties,bountyState:bountyState,bountyLocation:bountyLocation,load:load,recover:recover,transact:transact,projectView:projectView,projectDefinitions:projectDefinitions,projectPhase:projectPhase,projectValid:projectValid,menu:menu,textMenu:textMenu,today:day,todayOrders:todayOrders,category:category,cfg:cfg,cats:cats,snapshot:snapshot,apply:apply,savePlayer:savePlayer,balance:balance,money:money,price:price,featured:featured,getLedger:()=>ledger,persist:persist};
 })();
 ServerEvents.loaded(e=>{LDShop.load(e.server);console.info('[公会] 账本已加载；订单与六系技能接口就绪');});
 PlayerEvents.loggedIn(e=>{LDShop.recover(e.player);});

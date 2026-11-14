@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "说明": "XH11首段已证使用端分项；required_stage为LDLevel.stage的零基索引。持续机器、背包换装和未列高阶通道仍待补证。",
+  "说明": "使用端分项；required_stage为LDLevel.stage零基索引。所列设备的玩家放置及右键入口沿现有检查；持续生产仅机械压机已实现提交核权，其他缓存、共有人和自动化未封口。",
   "items": [
     {
       "required_stage": 1,
@@ -29,6 +29,51 @@
         "minecraft:diamond_hoe"
       ],
       "依据": "XH1现行文明表开拓的钻石类装备；本批只证手持穿戴与近战入口"
+    },
+    {
+      "required_stage": 2,
+      "ids": [
+        "create:mechanical_mixer",
+        "create:encased_fan",
+        "create:mechanical_drill",
+        "create:mechanical_crafter",
+        "create:deployer",
+        "create:blaze_burner"
+      ],
+      "依据": "XH14精工批量搅拌、鼓风加工、钻探和装配；原生配方与既有高阶使用保留，持续生产归属覆盖仍仅压机已实现"
+    },
+    {
+      "required_stage": 2,
+      "ids": [
+        "ars_nouveau:apprentice_spell_book",
+        "irons_spellbooks:scroll_forge"
+      ],
+      "依据": "XH14精工低阶法术研究；学徒书保留原生升级与法术，卷轴锻造保留原生墨水及媒介"
+    },
+    {
+      "required_stage": 4,
+      "ids": [
+        "mekanism:metallurgic_infuser",
+        "mekanism:enrichment_chamber"
+      ],
+      "依据": "五阶基础工业关键设备：本人放置和右键沿现有使用端检查；持有、交易和普通原料生产不锁，持续生产与已有机器缓存未覆盖。"
+    },
+    {
+      "required_stage": 5,
+      "ids": [
+        "mekanism:basic_enriching_factory",
+        "mekanism:advanced_enriching_factory"
+      ],
+      "依据": "六阶富集工厂：仅列举真实玩家放置和右键入口；持续生产、自动输入与共享归属未覆盖。"
+    },
+    {
+      "required_stage": 6,
+      "ids": [
+        "ae2:crafting_unit",
+        "ae2:molecular_assembler",
+        "ae2:pattern_provider"
+      ],
+      "依据": "七阶自动合成的列举方块，仅玩家放置和右键入口；网络请求、其他接口、共享及旧资产运行未纳管。"
     }
   ],
   "iron_spells": {
@@ -41,6 +86,16 @@
     "ars_nouveau:glyph_heal": {
       "required_stage": 1,
       "依据": "开拓基础组合/辅助；Ars原生治疗为TWO，本批自我治疗收包路径"
+    },
+    "ars_nouveau:glyph_harvest": {
+      "required_stage": 1,
+      "依据": "XH14开拓生产辅助：土之精华与铁锄学习，配合新手书触碰收获；不替代本人研究"
+    }
+  },
+  "dimensions": {
+    "minecraft:the_nether": {
+      "required_stage": 2,
+      "依据": "XH14沿用十阶总设计：精工（三阶）起进入下界；已证三阶以上沿用原传送门和物资来源"
     }
   },
   "unproven": [
@@ -48,6 +103,9 @@
     "远程与被动伤害",
     "其他法术及自动施法",
     "持续生产/缓存/共享/自动请求",
-    "区域原生生成与掉落"
+    "区域原生生成与掉落",
+    "冶金灌注机与富集室的持续运行、已有机器、自动输入和共享归属",
+    "富集工厂持续生产、自动输入和共享归属；AE2普通存取与网络权限未纳管",
+    "AE2自动合成请求者及网络归属、其他接口、持续运行和失权未纳管"
   ]
 }

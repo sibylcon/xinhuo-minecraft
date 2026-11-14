@@ -21,6 +21,24 @@
       "min_z": -1024,
       "max_z": 1024,
       "tier": "HAVEN"
+    },
+    {
+      "dimension": "liandong:hunting",
+      "id": "hunting_3",
+      "min_x": -1024,
+      "max_x": 1024,
+      "min_z": -3072,
+      "max_z": -1088,
+      "tier": "FRONTIER"
+    },
+    {
+      "dimension": "liandong:hunting",
+      "id": "hunting_4",
+      "min_x": -1024,
+      "max_x": 1024,
+      "min_z": 1088,
+      "max_z": 3072,
+      "tier": "FRONTIER"
     }
   ]
 }

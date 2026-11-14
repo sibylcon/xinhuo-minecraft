@@ -28,7 +28,9 @@ var LDAccess = (() => {
     if (!(p instanceof ServerPlayer)) return;
     var held = itemStage(e.getItemStack());
     var target = requiredByItem[String(p.serverLevel().getBlock(e.getPos()).id)] || 0;
-    if (!allowed(p, target)) {
+    var workshop = target > 0 && typeof XHWorkshop !== 'undefined' &&
+      XHWorkshop.sharedInteraction(p, p.serverLevel().getBlockEntity(e.getPos()));
+    if (!allowed(p, target) && !workshop) {
       reject(e, target);
       return;
     }

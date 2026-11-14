@@ -5,159 +5,289 @@
   "hints": [
     {
       "id": "hint_tinder",
-      "trigger": { "item": "kubejs:tinder" },
+      "trigger": {
+        "item": "kubejs:tinder"
+      },
       "title": "火种",
-      "lines": ["灌注室放金锭，奥术基座放火把", "加压反应室转圆石，都能炼火种"]
+      "lines": [
+        "灌注室放金锭，奥术基座放火把",
+        "加压反应室转圆石，都能炼火种"
+      ]
     },
     {
       "id": "hint_hearth",
-      "trigger": { "item": "kubejs:hearth" },
+      "trigger": {
+        "item": "kubejs:hearth"
+      },
       "title": "心火炉",
-      "lines": ["放下右键，投火种加属性", "火候60才开炉，现在先攒火种"]
+      "lines": [
+        "放下右键，投火种加属性",
+        "火候60开炉；煎蛋等食物可登记典藏"
+      ]
     },
     {
       "id": "hint_mark_bone",
-      "trigger": { "item": "kubejs:mark_bone" },
+      "trigger": {
+        "item": "kubejs:mark_bone"
+      },
       "title": "骸骨印记",
-      "lines": ["亲手杀骷髅才会掉，留好", "凑6个加面包和铜币做门珍珠"]
+      "lines": [
+        "亲手杀骷髅才会掉，留好",
+        "凑6个加面包和铜币做门珍珠"
+      ]
     },
     {
       "id": "hint_mark_rot",
-      "trigger": { "item": "kubejs:mark_rot" },
+      "trigger": {
+        "item": "kubejs:mark_rot"
+      },
       "title": "腐朽印记",
-      "lines": ["亲手杀僵尸才会掉，留好", "凑6个加烤土豆和铜币做门"]
+      "lines": [
+        "亲手杀僵尸才会掉，留好",
+        "凑6个加烤土豆和铜币做门"
+      ]
     },
     {
       "id": "hint_mark_void",
-      "trigger": { "item": "kubejs:mark_void" },
+      "trigger": {
+        "item": "kubejs:mark_void"
+      },
       "title": "虚空印记",
-      "lines": ["虚空一族的怪亲手杀才掉", "凑6个加魔源宝石和铜币做门"]
+      "lines": [
+        "虚空一族的怪亲手杀才掉",
+        "凑6个加魔源宝石和铜币做门"
+      ]
     },
     {
       "id": "hint_gate_pearl",
-      "trigger": { "item": "gateways:gate_pearl" },
+      "trigger": {
+        "item": "gateways:gate_pearl"
+      },
       "title": "讨伐门",
-      "lines": ["对空地上的方块右键开门", "配方在菜单→挑战→讨伐门"]
+      "lines": [
+        "对空地上的方块右键开门",
+        "配方在菜单→挑战→讨伐门"
+      ]
     },
     {
       "id": "hint_token_bone",
-      "trigger": { "item": "kubejs:token_bone" },
+      "trigger": {
+        "item": "kubejs:token_bone"
+      },
       "title": "讨伐令",
-      "lines": ["初阶门打完给的奖励", "4块骸骨令合成镶孔符石"]
+      "lines": [
+        "初阶门打完给的奖励",
+        "4块骸骨令合成镶孔符石"
+      ]
     },
     {
       "id": "hint_token_rot",
-      "trigger": { "item": "kubejs:token_rot" },
+      "trigger": {
+        "item": "kubejs:token_rot"
+      },
       "title": "讨伐令",
-      "lines": ["初阶门打完给的奖励", "4块腐朽令换4瓶遗物经验"]
+      "lines": [
+        "初阶门打完给的奖励",
+        "4块腐朽令换4瓶遗物经验"
+      ]
     },
     {
       "id": "hint_token_void",
-      "trigger": { "item": "kubejs:token_void" },
+      "trigger": {
+        "item": "kubejs:token_void"
+      },
       "title": "讨伐令",
-      "lines": ["初阶门打完给的奖励", "4块虚空令换4块陈旧布匹"]
+      "lines": [
+        "初阶门打完给的奖励",
+        "4块虚空令换4块陈旧布匹"
+      ]
     },
     {
       "id": "hint_relic",
-      "trigger": { "item": "kubejs:epoch_relic_1" },
+      "trigger": {
+        "item": "kubejs:epoch_relic_1"
+      },
       "title": "初纪遗物",
-      "lines": ["终极门三首领掉，一次一件", "打开饰品栏装进纪元遗物槽"]
+      "lines": [
+        "终极门三首领掉，一次一件",
+        "打开饰品栏装进纪元遗物槽"
+      ]
     },
     {
       "id": "hint_epoch_tech",
-      "trigger": { "item": "create:precision_mechanism" },
+      "trigger": {
+        "item": "create:precision_mechanism"
+      },
       "title": "精密构件",
-      "lines": ["终极门科技料，要2个", "JEI 搜精密构件，看机械手序列装配"]
+      "lines": [
+        "终极门科技料，要2个",
+        "JEI 搜精密构件，看机械手序列装配"
+      ]
     },
     {
       "id": "hint_epoch_magic",
-      "trigger": { "item": "irons_spellbooks:arcane_ingot" },
+      "trigger": {
+        "item": "irons_spellbooks:arcane_ingot"
+      },
       "title": "奥术锭",
-      "lines": ["终极门魔法料，要2个", "8奥术源质加钢锭，工作台合"]
+      "lines": [
+        "终极门魔法料，要2个",
+        "8奥术源质加钢锭，工作台合"
+      ]
     },
     {
       "id": "hint_epoch_cook",
-      "trigger": { "item": "farmersdelight:steak_and_potatoes" },
+      "trigger": {
+        "item": "farmersdelight:steak_and_potatoes"
+      },
       "title": "牛排配马铃薯",
-      "lines": ["终极门烹饪料，要2份", "烤土豆牛排洋葱米饭加碗，台子合"]
+      "lines": [
+        "终极门烹饪料，要2份",
+        "烤土豆牛排洋葱米饭加碗，台子合"
+      ]
     },
     {
       "id": "hint_epoch_combat",
-      "trigger": { "item": "cataclysm:ignitium_ingot" },
+      "trigger": {
+        "item": "cataclysm:ignitium_ingot"
+      },
       "title": "腾炎锭",
-      "lines": ["终极门战斗料，要1个", "做炽燃余烬召焰魔，打死掉"]
+      "lines": [
+        "终极门战斗料，要1个",
+        "做炽燃余烬召焰魔，打死掉"
+      ]
     },
     {
       "id": "hint_lv60_museum",
-      "trigger": { "level": 60 },
-      "title": "典藏开了",
-      "lines": ["菜单→图鉴→典藏，点一键登记", "登记只看一眼，物品不消耗"]
-    },
-    {
-      "id": "hint_museum_food",
-      "trigger": { "item": "farmersdelight:fried_egg" },
-      "title": "煎蛋能进典藏",
-      "lines": ["煎蛋能登记进典藏，先别急着吃", "火候60后在菜单→图鉴→典藏登记"]
-    },
-    {
-      "id": "hint_lv60_hearth",
-      "trigger": { "level": 60 },
-      "title": "能开炉了",
-      "lines": ["火候60了，合成心火炉", "提前攒火种，JEI搜配方"]
+      "trigger": {
+        "level": 60
+      },
+      "title": "典藏与心火炉",
+      "lines": [
+        "菜单→图鉴→典藏，登记不消耗物品",
+        "火候60也可开炉；JEI搜心火炉"
+      ]
     },
     {
       "id": "hint_nether",
-      "trigger": { "advancement": "minecraft:story/enter_the_nether" },
+      "trigger": {
+        "advancement": "minecraft:story/enter_the_nether"
+      },
       "title": "到下界了",
-      "lines": ["下界焰魔掉腾炎锭", "带足火抗、食物和回程物资"]
+      "lines": [
+        "烈焰棒石英升级书，燃烧室炼黄铜",
+        "带足火抗、食物和回程物资"
+      ]
     },
     {
       "id": "hint_twilight",
-      "trigger": { "advancement": "twilightforest:root" },
+      "trigger": {
+        "advancement": "twilightforest:root"
+      },
       "title": "暮色森林",
-      "lines": ["走进暮色传送门，林子很深", "先找娜迦庭院，打赢娜迦"]
+      "lines": [
+        "走进暮色传送门，林子很深",
+        "先找娜迦庭院，打赢娜迦"
+      ]
     },
     {
       "id": "hint_end",
-      "trigger": { "advancement": "minecraft:story/enter_the_end" },
+      "trigger": {
+        "advancement": "minecraft:story/enter_the_end"
+      },
       "title": "到末地了",
-      "lines": ["先拆黑曜石柱上的水晶", "深层门珍珠要末影之眼"]
-    },
-    {
-      "id": "hint_lv10",
-      "trigger": { "level": 10 },
-      "title": "水轮",
-      "lines": ["该接水车和磨机了", "安山合金和铁留够再做"]
-    },
-    {
-      "id": "hint_lv30",
-      "trigger": { "level": 30 },
-      "title": "入火",
-      "lines": ["可以备火抗探下界了", "资源蜂和黄铜也都开了"]
+      "lines": [
+        "先拆黑曜石柱上的水晶",
+        "深层门珍珠要末影之眼"
+      ]
     },
     {
       "id": "hint_map",
-      "trigger": { "item": "minecraft:filled_map" },
+      "trigger": {
+        "item": "minecraft:filled_map"
+      },
       "title": "地图",
-      "lines": ["空白地图右键画出周围地形", "带红X的是探路图，跟着红X走"]
+      "lines": [
+        "空白地图右键画出周围地形",
+        "带红X的是探路图，跟着红X走"
+      ]
     },
     {
       "id": "hint_order",
-      "trigger": { "level": 3 },
+      "trigger": {
+        "level": 3
+      },
       "title": "委托",
-      "lines": ["每天4单委托，做完拿铜币", "菜单→委托，看今天收什么"]
+      "lines": [
+        "每天4单委托，做完拿铜币",
+        "菜单→委托，看今天收什么"
+      ]
     },
     {
       "id": "hint_order_wheat",
-      "trigger": { "item": "minecraft:wheat" },
+      "trigger": {
+        "item": "minecraft:wheat"
+      },
       "title": "小麦能交委托",
-      "lines": ["菜单→委托，看今天收什么", "凑够委托写的数量再交货"]
+      "lines": [
+        "菜单→委托看今天收什么；小麦凑够数量可换铜币",
+        "采收也会推进农耕收藏，先看委托再决定交货"
+      ]
+    },
+    {
+      "id": "hint_first_raw_iron",
+      "trigger": {
+        "item": "minecraft:raw_iron"
+      },
+      "title": "粗铁与采矿收藏",
+      "lines": [
+        "粗铁熔铁锭；晋升页查看材料缺口",
+        "亲自挖矿计收藏，交付前留足铁锭"
+      ]
+    },
+    {
+      "id": "hint_first_alloy",
+      "trigger": {
+        "item": "create:andesite_alloy"
+      },
+      "title": "水轮本人研究",
+      "lines": [
+        "文明晋升→本人研究，查看两路进度",
+        "本人制合金和轴，水轮通水后右键"
+      ]
+    },
+    {
+      "id": "hint_first_source_gem",
+      "trigger": {
+        "item": "ars_nouveau:source_gem"
+      },
+      "title": "灌注与晋升留料",
+      "lines": [
+        "文明晋升→本人研究，查看灌注进度",
+        "本人放室并完成灌注；晋升宝石自动留"
+      ]
+    },
+    {
+      "id": "hint_first_adventure",
+      "trigger": {
+        "item": "minecraft:iron_sword"
+      },
+      "title": "准备猎场冒险",
+      "lines": [
+        "文明晋升→猎场试炼，看本人要求",
+        "该页可查猎场I报价；晋升钱另留"
+      ]
     },
     {
       "id": "hint_hub",
-      "trigger": { "hub": true },
+      "trigger": {
+        "hub": true
+      },
       "title": "云上主城",
-      "lines": ["右键最右的星形菜单，传送页回野外", "出生点旁摆渡人去各岛，六岛师傅各卖各的"]
+      "lines": [
+        "右键最右的星形菜单，传送页回野外",
+        "出生点旁摆渡人去各岛，六岛师傅各卖各的"
+      ]
     }
   ]
 }

@@ -669,18 +669,25 @@ class Check:
         if len(details) != 10 or any(not all(r.get(k) for k in ('technology', 'magic', 'adventure', 'learn', 'growth', 'content', 'loop')) for r in details):
             self.fail(path, '十阶能力与机制验收标准缺项')
         promotions = civilization.get('promotions', {})
-        if set(promotions) != {'1'}:
-            self.fail(path, 'XH1仅定义首次晋升，后八阶条件归后续卡')
+        if set(promotions) != {'1', '2'}:
+            self.fail(path, 'XH14仅开放一至三阶两段晋升，四阶以上条件不属于本阶段')
+        for target in ('1', '2'):
+            promotion = promotions.get(target, {})
+            if (not promotion.get('enabled') or not promotion.get('id') or
+                    len(promotion.get('research_any', [])) < (2 if target == '1' else 1) or
+                    not promotion.get('trial') or not positive(promotion.get('coins'))):
+                self.fail(path, '晋升' + target + '研究、试炼或金币条件不完整')
+            if promotion.get('stage') != int(target) or promotion.get('level') != cfg['stages'][int(target)]:
+                self.fail(path, '晋升' + target + '目标阶位或等级门槛与文明表不一致')
+            materials = promotion.get('items', [])
+            if not materials or len({r.get('id') for r in materials}) != len(materials):
+                self.fail(path, '晋升' + target + '材料缺失或重复')
+            for row in materials:
+                self.ref('items', row.get('id'), path)
+                if not positive(row.get('count')):
+                    self.fail(path, '晋升' + target + '材料数量须为正整数')
+        # 首次研究经验仍只对应旧两条首晋路线，不把新增研究变成经验补级。
         rule = promotions.get('1', {})
-        if not rule.get('enabled') or not rule.get('id') or len(rule.get('research_any', [])) < 2 or not rule.get('trial') or not positive(rule.get('coins')):
-            self.fail(path, '首次晋升研究可选、试炼或金币条件不完整')
-        materials = rule.get('items', [])
-        if not materials or len({r.get('id') for r in materials}) != len(materials):
-            self.fail(path, '首次晋升材料缺失或重复')
-        for row in materials:
-            self.ref('items', row.get('id'), path)
-            if not positive(row.get('count')):
-                self.fail(path, '首次晋升材料数量须为正整数')
         skills = read(self.pack / 'kubejs/config/liandong_skills.json')['cats']
         cols = read(self.pack / 'kubejs/config/liandong_collections.json')['collections']
         if set(cfg.get('skill_directions', {})) != set(skills):

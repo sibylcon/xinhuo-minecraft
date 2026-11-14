@@ -1444,18 +1444,6 @@
   {
    "模组": "liandong",
    "通道": "交易",
-   "来源": "pack/kubejs/server_scripts/22_guild_ui.js#e38460cc0ef5d698",
-   "指纹": "de03e679208c3e78d0e4cbe787ff9fff58f3d957ef2da38e33f1f942b9592421",
-   "侧": "客户端",
-   "结论": "不需管",
-   "审查组": "liandong/交易",
-   "方向": "—",
-   "每日上限": "—",
-   "理由": "联动菜单显示行；不发钱"
-  },
-  {
-   "模组": "liandong",
-   "通道": "交易",
    "来源": "pack/kubejs/server_scripts/26_collections.js#52237299e592a0ef",
    "指纹": "8408e5a3b5159b95541cde1858665c032cb4f3651be83fd341fc96ba50ca849c",
    "侧": "玩家",
@@ -2003,14 +1991,178 @@
   {
    "模组": "liandong",
    "通道": "交易",
-   "来源": "pack/kubejs/server_scripts/26_collections.js#4ee363bd569d02f6",
-   "指纹": "15495a4392d399070147b9c3a36fe6da98e387403ef0a414c7573844bc22a1c0",
+   "来源": "pack/kubejs/server_scripts/22_guild_ui.js#a721a745dc966a04",
+   "域": [
+    "E"
+   ],
+   "证据": [
+    "if (best.kind === 'deposit') lines.push('上交会消耗物品；造机器和书的材料先移出主背包');"
+   ],
+   "物品": [],
+   "源指纹": "",
+   "指纹": "3c137765be91d7d463bc7eae99c9997fed3e8e1151624323d325a5e8c0276b60",
    "侧": "玩家",
    "结论": "不需管",
    "审查组": "liandong/交易",
-   "理由": "XH13收藏首段材料留用与来源说明，显示与接口导出；实际奖励沿既有一次领取账本。",
    "方向": "—",
-   "每日上限": "—"
+   "每日上限": "—",
+   "理由": "XH14收藏留料预览/说明与接口导出；不新发币、不改变档奖励，实际富余扣料共用depositPlan，领取沿原账本。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "交易",
+   "来源": "pack/kubejs/server_scripts/22_guild_ui.js#08519f9f41a1b6c6",
+   "域": [
+    "E"
+   ],
+   "证据": [
+    "var reserved = Object.keys(reserve).filter(function(id) { return collectionCfg.collections.some(function(c) { return c.kind === 'deposit' && c.targets.indexOf(id) >= 0; }); });"
+   ],
+   "物品": [],
+   "源指纹": "",
+   "指纹": "55096d90a0fd17ab84f7f164d96802f8d363c2969fb45ad4c930c0671e23a05f",
+   "侧": "玩家",
+   "结论": "不需管",
+   "审查组": "liandong/交易",
+   "方向": "—",
+   "每日上限": "—",
+   "理由": "XH14收藏留料预览/说明与接口导出；不新发币、不改变档奖励，实际富余扣料共用depositPlan，领取沿原账本。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "交易",
+   "来源": "pack/kubejs/server_scripts/26_collections.js#86d577d6e52c0333",
+   "域": [
+    "E"
+   ],
+   "证据": [
+    "var hint = row.first_segment, lines = [hint.source, hint.use, row.kind === 'deposit' ? '收藏自动预留当前晋升料；设备和研究用料另留' : hint.reserve];"
+   ],
+   "物品": [],
+   "源指纹": "",
+   "指纹": "7afa8b27120a4a39ad405342ad2a825193ac88137b7121aef9e0dec232a08f55",
+   "侧": "玩家",
+   "结论": "不需管",
+   "审查组": "liandong/交易",
+   "方向": "—",
+   "每日上限": "—",
+   "理由": "XH14收藏留料预览/说明与接口导出；不新发币、不改变档奖励，实际富余扣料共用depositPlan，领取沿原账本。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "交易",
+   "来源": "pack/kubejs/server_scripts/26_collections.js#e20aee5555265bdf",
+   "域": [
+    "E"
+   ],
+   "证据": [
+    "cfg: cfg, info: info, guidance: guidance, check: check, later: later, deposit: deposit, preview: preview, reservation: reservation, points: points, isFake: isFake,"
+   ],
+   "物品": [],
+   "源指纹": "",
+   "指纹": "bf533bbbfaa9daa45a6a29da2056e20bf62e0171a059aff2e282e8de0fe555e2",
+   "侧": "玩家",
+   "结论": "不需管",
+   "审查组": "liandong/交易",
+   "方向": "—",
+   "每日上限": "—",
+   "理由": "XH14收藏留料预览/说明与接口导出；不新发币、不改变档奖励，实际富余扣料共用depositPlan，领取沿原账本。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "交易",
+   "来源": "pack/kubejs/config/liandong_economy.json#17dc4ec2cf774726~8",
+   "指纹": "13a5a0ac023dd426169c4d8f97dad5a6888242a7246da5bf4057a45a369465e2",
+   "侧": "玩家",
+   "结论": "正常",
+   "审查组": "liandong/交易",
+   "方向": "入（系统回收）",
+   "每日上限": "全服共享同键销量；每批价格递减至0拒收，跨日销量减半；非无限日收入",
+   "理由": "copper_sheet：16铜板/3铜；扣实物后按price支付；详见20_economy.js的marketView/price/syssell。自然产量、玩家收益及多人竞争未验。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "交易",
+   "来源": "pack/kubejs/config/liandong_economy.json#a46cca998f807c4c",
+   "指纹": "1b4d0b70f938481670b33a27735267fd21bf9d6e21b2fa1404c966b4c7eed2d9",
+   "侧": "玩家",
+   "结论": "正常",
+   "审查组": "liandong/交易",
+   "方向": "入（委托报酬）",
+   "每日上限": "每人日4单/200铜；等级40及80额度另升；轮值出现且每单每日一次",
+   "理由": "milled_flour：32面粉/24铜，等级10；压板/磨粉/魔法墨水供应委托，扣实物后发铜；详见20_economy.js的todayOrders与sell。自然产量、玩家收益及多人竞争未验。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "交易",
+   "来源": "pack/kubejs/config/liandong_economy.json#a9c5dd1d8c31849e~10",
+   "指纹": "6730b9c7cc1eb601c5b5999bfd58a5259946bb9e568cfb9b8612b0ed0f3b3211",
+   "侧": "玩家",
+   "结论": "正常",
+   "审查组": "liandong/交易",
+   "方向": "入（系统回收）",
+   "每日上限": "全服共享同键销量；每批价格递减至0拒收，跨日销量减半；非无限日收入",
+   "理由": "quartz：16石英/4铜；扣实物后按price支付；详见20_economy.js的marketView/price/syssell。自然产量、玩家收益及多人竞争未验。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "交易",
+   "来源": "pack/kubejs/config/liandong_economy.json#a9c5dd1d8c31849e~8",
+   "指纹": "83090b932207324bd1396f6621ed1984f840a78a46b4f6110e3f61d3424a12db",
+   "侧": "玩家",
+   "结论": "正常",
+   "审查组": "liandong/交易",
+   "方向": "入（系统回收）",
+   "每日上限": "全服共享同键销量；每批价格递减至0拒收，跨日销量减半；非无限日收入",
+   "理由": "iron_sheet：8铁板/4铜；扣实物后按price支付；详见20_economy.js的marketView/price/syssell。自然产量、玩家收益及多人竞争未验。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "交易",
+   "来源": "pack/kubejs/config/liandong_economy.json#a9c5dd1d8c31849e~9",
+   "指纹": "c1c8805a5df31357694d766d078c0be7c9ddbace53592d693d370f9123067fc7",
+   "侧": "玩家",
+   "结论": "正常",
+   "审查组": "liandong/交易",
+   "方向": "入（系统回收）",
+   "每日上限": "全服共享同键销量；每批价格递减至0拒收，跨日销量减半；非无限日收入",
+   "理由": "flour：32面粉/4铜；扣实物后按price支付；详见20_economy.js的marketView/price/syssell。自然产量、玩家收益及多人竞争未验。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "交易",
+   "来源": "pack/kubejs/config/liandong_economy.json#b390a2013be7ce2c~4",
+   "指纹": "3ea1c0e2ceb73b10527c7ac704a975144086220d28cf091ded5c86244b0bb2fc",
+   "侧": "玩家",
+   "结论": "正常",
+   "审查组": "liandong/交易",
+   "方向": "入（系统回收）",
+   "每日上限": "全服共享同键销量；每批价格递减至0拒收，跨日销量减半；非无限日收入",
+   "理由": "common_ink：4普通墨水/6铜；扣实物后按price支付；详见20_economy.js的marketView/price/syssell。自然产量、玩家收益及多人竞争未验。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "交易",
+   "来源": "pack/kubejs/config/liandong_economy.json#c3e1784d4a9b99a9~3",
+   "指纹": "e6478e4e39c3a369f8a7fe1b198146b46f0ae9780b1713f3469b4c4a6228c8c5",
+   "侧": "玩家",
+   "结论": "正常",
+   "审查组": "liandong/交易",
+   "方向": "入（委托报酬）",
+   "每日上限": "每人日4单/200铜；等级40及80额度另升；轮值出现且每单每日一次",
+   "理由": "pressed_parts：8铁板/35铜，等级10；压板/磨粉/魔法墨水供应委托，扣实物后发铜；详见20_economy.js的todayOrders与sell。自然产量、玩家收益及多人竞争未验。"
+  },
+  {
+   "模组": "liandong",
+   "通道": "交易",
+   "来源": "pack/kubejs/config/liandong_economy.json#e11f0668364313a8~2",
+   "指纹": "d9b560b9921a0e0184a256352436125e92d4b8162f23730a6b84d88ffba19960",
+   "侧": "玩家",
+   "结论": "正常",
+   "审查组": "liandong/交易",
+   "方向": "入（委托报酬）",
+   "每日上限": "每人日4单/200铜；等级40及80额度另升；轮值出现且每单每日一次",
+   "理由": "scribe_ink：4普通墨水/45铜，等级25；压板/磨粉/魔法墨水供应委托，扣实物后发铜；详见20_economy.js的todayOrders与sell。自然产量、玩家收益及多人竞争未验。"
   }
  ],
  "补充": [

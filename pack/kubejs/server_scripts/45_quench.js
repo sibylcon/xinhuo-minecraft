@@ -5,6 +5,7 @@ var LDQuench = (() => {
   var words14 = JsonIO.read('kubejs/config/liandong_y14_text.json');
   var seen = {};
   var cfg = JsonIO.read('kubejs/config/liandong_quench.json');
+  var CombatRules = Java.loadClass('cn.xinhuo.compat.CombatRules');
   var Registries = Java.loadClass('net.minecraft.core.registries.Registries');
   var ResourceKey = Java.loadClass('net.minecraft.resources.ResourceKey');
   var RL = Java.loadClass('net.minecraft.resources.ResourceLocation');
@@ -58,6 +59,7 @@ var LDQuench = (() => {
   function preview(p) {
     var gear = p.getMainHandItem(), lv = level(p.server, gear);
     if (lv < 0 || lv >= cfg.max_level) return null;
+    if (lv >= Number(CombatRules.quenchLimit(p))) return null;
     var step = cfg.steps[lv];
     var parts = String(words14.quench_preview_component).replace('{level}', lv + 1)
       .replace('{fee}', step.fee).replace('{chance}', Math.round(step.chance * 100)).split('{material}');
@@ -112,6 +114,8 @@ var LDQuench = (() => {
   function charge(p) {
     var lv = level(p.server, p.getMainHandItem());
     if (lv < 0 || lv >= cfg.max_level) return {fee: 0};
+    if (lv >= Number(CombatRules.quenchLimit(p)))
+      return {fee: 0, failed: true, msg: '本阶淬炼上限 +' + Number(CombatRules.quenchLimit(p)) + '；已有等级保留，晋升后恢复生效。'};
     var step = cfg.steps[lv], mat = p.getOffHandItem();
     if (mat.isEmpty() || String(mat.id) !== step.material) return {fee: 0};
     var a = LDShop.snapshot(p);

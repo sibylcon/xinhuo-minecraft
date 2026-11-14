@@ -147,6 +147,24 @@
       "item_name": "魔法布",
       "min_level": 20
     },
+    "expedition_chicken": {
+      "name": "远征 · 牧场三明治",
+      "item": "farmersdelight:chicken_sandwich",
+      "count": 8,
+      "pay": 45,
+      "skill": "husbandry",
+      "item_name": "鸡肉三明治",
+      "min_level": 0
+    },
+    "expedition_fish": {
+      "name": "远征 · 渔港饭卷",
+      "item": "farmersdelight:cod_roll",
+      "count": 12,
+      "pay": 35,
+      "skill": "fishing",
+      "item_name": "鳕鱼卷",
+      "min_level": 0
+    },
     "stew": {
       "name": "热汤",
       "item": "farmersdelight:beef_stew",
@@ -272,6 +290,63 @@
       "count": 16,
       "pay": 120,
       "skill": "spellcraft"
+    },
+    "pressed_parts": {
+      "name": "工坊板件",
+      "item": "create:iron_sheet",
+      "count": 8,
+      "pay": 35,
+      "skill": "engineering",
+      "item_name": "铁板",
+      "min_level": 10
+    },
+    "milled_flour": {
+      "name": "磨坊备粮",
+      "item": "create:wheat_flour",
+      "count": 32,
+      "pay": 24,
+      "skill": "farming",
+      "item_name": "小麦面粉",
+      "min_level": 10
+    },
+    "scribe_ink": {
+      "name": "抄写室墨水",
+      "item": "irons_spellbooks:common_ink",
+      "count": 4,
+      "pay": 45,
+      "skill": "combat",
+      "item_name": "普通墨水",
+      "min_level": 25
+    },
+    "legacy_storage": {
+      "name": "薪传 · 远征储备",
+      "item": "minecraft:ender_chest",
+      "count": 4,
+      "pay": 45,
+      "skill": "engineering",
+      "item_name": "末影箱",
+      "min_level": 235,
+      "min_stage": 9
+    },
+    "legacy_library": {
+      "name": "薪传 · 图书室",
+      "item": "minecraft:bookshelf",
+      "count": 8,
+      "pay": 20,
+      "skill": "engineering",
+      "item_name": "书架",
+      "min_level": 235,
+      "min_stage": 9
+    },
+    "legacy_lighting": {
+      "name": "薪传 · 街道照明",
+      "item": "minecraft:lantern",
+      "count": 32,
+      "pay": 16,
+      "skill": "engineering",
+      "item_name": "灯笼",
+      "min_level": 235,
+      "min_stage": 9
     }
   },
   "goods": {},
@@ -570,6 +645,36 @@
         "item": "mekanism:steel_casing",
         "count": 4,
         "pay": 6
+      },
+      "iron_sheet": {
+        "name": "铁板",
+        "item": "create:iron_sheet",
+        "count": 8,
+        "pay": 4
+      },
+      "copper_sheet": {
+        "name": "铜板",
+        "item": "create:copper_sheet",
+        "count": 16,
+        "pay": 3
+      },
+      "flour": {
+        "name": "小麦面粉",
+        "item": "create:wheat_flour",
+        "count": 32,
+        "pay": 4
+      },
+      "common_ink": {
+        "name": "普通墨水",
+        "item": "irons_spellbooks:common_ink",
+        "count": 4,
+        "pay": 6
+      },
+      "quartz": {
+        "name": "下界石英",
+        "item": "minecraft:quartz",
+        "count": 16,
+        "pay": 4
       }
     },
     "market_k": 6,
@@ -799,11 +904,36 @@
     "island": "nw",
     "name": "林间工坊",
     "goods": {
-      "drive": {"name": "ME 驱动器", "item": "ae2:drive", "count": 1, "cost": 1500},
-      "provider": {"name": "ME 样板供应器", "item": "ae2:pattern_provider", "count": 1, "cost": 1200},
-      "shulker": {"name": "潜影壳", "item": "minecraft:shulker_shell", "count": 2, "cost": 800},
-      "pickup2": {"name": "高级拾取升级", "item": "sophisticatedbackpacks:advanced_pickup_upgrade", "count": 1, "cost": 600},
-      "template": {"name": "下界合金升级模板", "item": "minecraft:netherite_upgrade_smithing_template", "count": 1, "cost": 2500}
+      "drive": {
+        "name": "ME 驱动器",
+        "item": "ae2:drive",
+        "count": 1,
+        "cost": 1500
+      },
+      "provider": {
+        "name": "ME 样板供应器",
+        "item": "ae2:pattern_provider",
+        "count": 1,
+        "cost": 1200
+      },
+      "shulker": {
+        "name": "潜影壳",
+        "item": "minecraft:shulker_shell",
+        "count": 2,
+        "cost": 800
+      },
+      "pickup2": {
+        "name": "高级拾取升级",
+        "item": "sophisticatedbackpacks:advanced_pickup_upgrade",
+        "count": 1,
+        "cost": 600
+      },
+      "template": {
+        "name": "下界合金升级模板",
+        "item": "minecraft:netherite_upgrade_smithing_template",
+        "count": 1,
+        "cost": 2500
+      }
     }
   },
   "quota_tiers": [
@@ -821,5 +951,184 @@
   "starter_orders": [
     "grain",
     "building"
-  ]
+  ],
+  "legacy_orders": [
+    "legacy_storage",
+    "legacy_library",
+    "legacy_lighting"
+  ],
+  "legacy_projects": {
+    "workshop": {
+      "version": 1,
+      "revision": 2,
+      "name": "薪传工坊筹备",
+      "icon": "create:iron_sheet",
+      "description": "用工坊板材和魔源换一整套建材或远行用品。",
+      "phases": [
+        {
+          "name": "压制板材",
+          "items": [
+            {
+              "id": "create:iron_sheet",
+              "count": 4
+            },
+            {
+              "id": "create:copper_sheet",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "name": "魔源与采光",
+          "items": [
+            {
+              "id": "ars_nouveau:source_gem",
+              "count": 4
+            },
+            {
+              "id": "minecraft:glass",
+              "count": 16
+            }
+          ]
+        },
+        {
+          "name": "木料与照明",
+          "items": [
+            {
+              "id": "minecraft:oak_log",
+              "count": 16
+            },
+            {
+              "id": "minecraft:lantern",
+              "count": 4
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "name": "工坊建材包",
+          "items": [
+            {
+              "id": "minecraft:stone_bricks",
+              "count": 64
+            },
+            {
+              "id": "minecraft:glass",
+              "count": 64
+            },
+            {
+              "id": "minecraft:oak_log",
+              "count": 16
+            },
+            {
+              "id": "minecraft:torch",
+              "count": 32
+            }
+          ]
+        },
+        {
+          "name": "远行工具包",
+          "items": [
+            {
+              "id": "waystones:return_scroll",
+              "count": 1
+            },
+            {
+              "id": "minecraft:arrow",
+              "count": 32
+            },
+            {
+              "id": "minecraft:map",
+              "count": 1
+            },
+            {
+              "id": "cold_sweat:filled_waterskin",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    "expedition": {
+      "version": 1,
+      "revision": 2,
+      "name": "远征补给筹备",
+      "icon": "minecraft:ender_pearl",
+      "description": "用末地、魔艺和料理材料换成套远征消耗品。",
+      "phases": [
+        {
+          "name": "末地与工坊",
+          "items": [
+            {
+              "id": "minecraft:end_stone",
+              "count": 16
+            },
+            {
+              "id": "create:iron_sheet",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "name": "魔艺补给",
+          "items": [
+            {
+              "id": "ars_nouveau:source_gem",
+              "count": 4
+            },
+            {
+              "id": "irons_spellbooks:arcane_essence",
+              "count": 8
+            }
+          ]
+        },
+        {
+          "name": "食物与返程",
+          "items": [
+            {
+              "id": "farmersdelight:beef_stew",
+              "count": 4
+            },
+            {
+              "id": "minecraft:ender_pearl",
+              "count": 2
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "name": "返程与箭矢",
+          "items": [
+            {
+              "id": "waystones:return_scroll",
+              "count": 1
+            },
+            {
+              "id": "minecraft:arrow",
+              "count": 32
+            },
+            {
+              "id": "minecraft:map",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "name": "饮水与口粮",
+          "items": [
+            {
+              "id": "cold_sweat:filled_waterskin",
+              "count": 2
+            },
+            {
+              "id": "minecraft:bread",
+              "count": 16
+            }
+          ]
+        }
+      ]
+    }
+  }
 }

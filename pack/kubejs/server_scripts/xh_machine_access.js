@@ -72,21 +72,22 @@ var XHMachineAccess = (() => {
     return supports(disk.getCompound('data'), stage) ? {status: 'OFFLINE_VERIFIED', stage: stage} : unavailable('LOWER_BOUND_UNAVAILABLE');
   }
   function publish(server, uuid) {
-    if (server.getPlayerList().getPlayer(UUID.fromString(uuid))) return;
+    if (server.getPlayerList().getPlayer(UUID.fromString(uuid))) return true;
     var intents = records(server, INTENTS), certificates = records(server, CERTIFICATES);
-    if (!intents || !replaceable(certificates, uuid)) return;
+    if (!intents || !replaceable(certificates, uuid)) return true;
     var intent = intents.getCompound(uuid);
     if (!intent.contains('version', 3) || intent.getInt('version') !== 1 || String(intent.getString('rule')) !== String(rule) ||
-        String(intent.getString('player')) !== uuid || !intent.contains('stage', 3)) return;
+        String(intent.getString('player')) !== uuid || !intent.contains('stage', 3)) return true;
     IO.waitUntilIOWorkerComplete();
     var disk = Disk.readOffline(server, uuid), stage = Number(intent.getInt('stage'));
-    if (String(disk.getString('status')) !== 'READ_OK' || !supports(disk.getCompound('data'), stage)) return;
+    if (String(disk.getString('status')) !== 'READ_OK' || !supports(disk.getCompound('data'), stage)) return false;
     var certificate = intent.copy();
     certificate.putString('sha256', String(disk.getString('sha256')));
     certificates.put(uuid, certificate);
     server.persistentData.put(CERTIFICATES, certificates);
     intents.remove(uuid);
     server.persistentData.put(INTENTS, intents);
+    return true;
   }
   function prepare(player) {
     if (!real(player)) return null;
@@ -108,9 +109,18 @@ var XHMachineAccess = (() => {
   function logout(player) {
     var intent = prepare(player);
     if (!intent) return;
-    intent.server.scheduleInTicks(1, () => {
-      if (generations[intent.uuid] === intent.generation) publish(intent.server, intent.uuid);
-    });
+    // 首次下一 tick，失败后最多重试三次；每次仍走完整的落盘和下界核验。
+    var delays = [1, 20, 100, 400];
+    function attempt(index) {
+      intent.server.scheduleInTicks(delays[index], () => {
+        if (generations[intent.uuid] !== intent.generation) return;
+        var done = false;
+        try { done = publish(intent.server, intent.uuid); }
+        catch (err) { console.warn('[薪火] 离线设备资格暂不可核实 玩家=' + intent.uuid + ' 原因=' + err); }
+        if (!done && index + 1 < delays.length) attempt(index + 1);
+      });
+    }
+    attempt(0);
   }
   function stopping(server) {
     // 停服后可能没有下一tick，先保留已在线核实的签发意图，启动后核最终真实文件再签。

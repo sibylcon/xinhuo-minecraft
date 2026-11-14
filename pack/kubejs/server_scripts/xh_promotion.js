@@ -1,4 +1,4 @@
-// 首次晋升复用公会库存、钱币和玩家存档事务。
+// 晋升复用公会库存、钱币和玩家存档事务。
 var XHPromotion = (() => {
   var ServerPlayer = Java.loadClass('net.minecraft.server.level.ServerPlayer');
   var FakePlayer = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayer');
@@ -10,10 +10,13 @@ var XHPromotion = (() => {
     return p instanceof ServerPlayer && !(p instanceof FakePlayer) && p.gameMode.getGameModeForPlayer() === GameType.SURVIVAL;
   }
   function progress(p) {
-    var current = LDLevel.stage(p), rule = LDLevel.cfg.civilization.promotions['1'];
+    var current = LDLevel.stage(p), target = current + 1, rule = LDLevel.cfg.civilization.promotions[String(target)];
+    if (!rule) return {current: current, target: target, rule: null, available: false, closed: true,
+      level: LDLevel.level(p), research: null, trial: false, items: [], balance: LDShop.balance(LDShop.snapshot(p)),
+      missing: ['后续晋升尚未开放'], ready: false};
     var inventory = LDShop.snapshot(p);
     var research = rule.research_any.filter(id => XHResearch.completed(p, id))[0] || null;
-    var trial = typeof XHTrial !== 'undefined' && XHTrial.completed(p);
+    var trial = typeof XHTrial !== 'undefined' && XHTrial.completed(p, target);
     var items = rule.items.map(row => {
       var count = 0, sample = Item.of(row.id);
       inventory.forEach(stack => {
@@ -26,27 +29,31 @@ var XHPromotion = (() => {
     if (!eligible(p)) missing.push('请用本人生存角色办理晋升');
     if (p.persistentData.getCompound('ld_civilization').getInt('version') !== LDLevel.cfg.civilization.version)
       missing.push('阶位存档版本尚未就绪，请重新连接后再办理');
-    if (current !== 0) missing.push('本次首段晋升已完成');
     if (!rule.enabled) missing.push('本段晋升暂未开放');
     if (level < rule.level) missing.push('等级尚未达到 Lv' + rule.level);
     if (!research) missing.push('尚未完成本人研究');
-    if (!trial) missing.push('尚未完成猎场Ⅰ本人试炼');
+    if (!trial && (target === 8 || target === 9)) missing.push('尚未完成末地龙本人生存战斗试炼');
+    if (!trial && target === 7) missing.push('尚未完成末地本人步行探索');
+    if (!trial && target === 6) missing.push('尚未完成暮色本人步行探索');
+    if (!trial && target !== 6 && target !== 7 && target !== 8 && target !== 9) missing.push('尚未完成猎场' + (target === 1 ? 'Ⅰ' : target === 2 ? 'Ⅱ' : target === 3 ? 'Ⅲ及下界' : target === 5 ? 'Ⅳ自然骷髅' : 'Ⅳ') + '本人试炼');
     if (items.some(row => row.missing > 0)) missing.push('晋升材料不足，请按下方缺口留料');
     if (balance < rule.coins) missing.push('主背包硬币还差 ' + (rule.coins - balance) + ' 铜');
-    return {current: current, target: 1, rule: rule, level: level, research: research, trial: trial,
+    return {current: current, target: target, rule: rule, available: true, closed: false, level: level, research: research, trial: trial,
       items: items, balance: balance, missing: missing, ready: missing.length === 0};
   }
-  function signature() {
-    return JSON.stringify({version: LDLevel.cfg.civilization.version, rule: LDLevel.cfg.civilization.promotions['1']});
+  function signature(current, target) {
+    return JSON.stringify({version: LDLevel.cfg.civilization.version, current: current, target: target, rule: LDLevel.cfg.civilization.promotions[String(target)]});
   }
   function quote(p) {
-    var value = {id: String(Java.loadClass('java.util.UUID').randomUUID()), signature: signature()};
+    var current = LDLevel.stage(p), target = current + 1;
+    var value = {id: String(Java.loadClass('java.util.UUID').randomUUID()), current: current, target: target, signature: signature(current, target)};
     quotes[String(p.uuid)] = value;
     return {id: value.id};
   }
   function validate(p, token) {
     var offered = quotes[String(p.uuid)];
-    if (!offered || offered.id !== token || offered.signature !== signature())
+    if (!offered || offered.id !== token || offered.current !== LDLevel.stage(p) || offered.target !== offered.current + 1 ||
+        offered.signature !== signature(offered.current, offered.target))
       throw Error('晋升条件已变化，请重新查看并确认');
     var state = progress(p);
     if (!state.ready) throw Error(state.missing.join('，'));

@@ -58,7 +58,9 @@
     "husbandry": "agriculture",
     "engineering": "engineering",
     "sorcery": "magic",
-    "spellcraft": "magic"
+    "spellcraft": "magic",
+    "cuisine": "agriculture",
+    "crafting": "engineering"
   },
   "sources": {
     "skills": {
@@ -2818,7 +2820,7 @@
         "loop": "采集或探索取得投入，生产与实战消耗，产物用于研究、订单或下一阶准备",
         "research_direction": "批量加工/矿脉工程、低阶法术研究、生产委托方向",
         "trial_direction": "猎场II个人战斗及探索，随后开放下界与III区",
-        "status": "研究与试炼方向，材料归XH2，实际规则归M2/M3"
+        "status": "二阶本人研究和猎场II试炼达成后可正式晋升"
       },
       {
         "stage": 3,
@@ -2829,11 +2831,11 @@
         "adventure": "暮色前期、猎场 IV",
         "learn": "动能转电力或可持续魔源与仪式",
         "growth": "本阶等级资格、个人研究与收益可见，后续等级不自动授阶",
-        "content": "动能电力转换、初阶附魔工业；自动魔源、仪式；暮色前期、猎场 IV",
+        "content": "动能转电、初阶附魔工业；自动魔源与仪式；暮色前期、猎场 IV",
         "loop": "采集或探索取得投入，生产与实战消耗，产物用于研究、订单或下一阶准备",
         "research_direction": "动能发电/附魔工业、自动魔源/仪式方向",
         "trial_direction": "猎场III及下界个人探索考核，随后开放暮色前期与IV区",
-        "status": "研究与试炼方向，材料归XH2，实际规则归M2/M3"
+        "status": "三阶本人加工研究、猎场III及下界试炼和交付达成后可晋升；后续体验待验证"
       },
       {
         "stage": 4,
@@ -2841,29 +2843,29 @@
         "level": 70,
         "technology": "Mekanism 基础工业、初阶倍矿",
         "magic": "法术专精/合成",
-        "adventure": "地下花园初阶、猎场 V",
+        "adventure": "地下花园初阶、猎场 IV（猎场 V 尚未配置）",
         "learn": "倍矿工序或法术专精配方，核原料与副产物",
         "growth": "本阶等级资格、个人研究与收益可见，后续等级不自动授阶",
-        "content": "Mekanism 基础工业、初阶倍矿；法术专精/合成；地下花园初阶、猎场 V",
+        "content": "Mekanism 基础工业与初阶倍矿；原生法术、地下花园初阶与猎场 IV；猎场 V 尚未配置",
         "loop": "采集或探索取得投入，生产与实战消耗，产物用于研究、订单或下一阶准备",
         "research_direction": "基础工业倍矿、法术专精/合成、生活供应方向",
-        "trial_direction": "猎场IV及暮色前期个人考核，随后开放地下花园初阶与V区",
-        "status": "研究与试炼方向，材料归XH2，实际规则归M2/M3"
+        "trial_direction": "猎场IV个人步行探索及自然末影人有效参与；地下花园和猎场V不作为前置",
+        "status": "四阶本人制造研究、猎场IV个人试炼与交付达成后可晋升；原生工业和地下花园运行未验"
       },
       {
         "stage": 5,
         "name": "御能",
         "level": 100,
-        "technology": "高级工厂、柴油发电、AE2 基础存储",
+        "technology": "基础工厂升级、能源缓冲与 AE2 基础存储",
         "magic": "高级仪式/法术强化",
-        "adventure": "地下花园深层、猎场 VI",
-        "learn": "存储网络或高级仪式，理解容量与持续供能",
+        "adventure": "地下花园探索、猎场 IV（V/VI 尚未配置）",
+        "learn": "富集工厂与储能，探索 AE2 基础存储及其供电",
         "growth": "本阶等级资格、个人研究与收益可见，后续等级不自动授阶",
-        "content": "高级工厂、柴油发电、AE2 基础存储；高级仪式/法术强化；地下花园深层、猎场 VI",
+        "content": "Mekanism 富集工厂与能源缓冲；AE2 基础存储；地下花园原生装备与猎场 IV",
         "loop": "采集或探索取得投入，生产与实战消耗，产物用于研究、订单或下一阶准备",
-        "research_direction": "工厂与AE2基础存储、高级仪式/法术强化方向",
-        "trial_direction": "猎场V及地下花园初阶个人考核，随后开放深层与VI区",
-        "status": "研究与试炼方向，材料归XH2，实际规则归M2/M3"
+        "research_direction": "六阶后续研究尚未配置",
+        "trial_direction": "猎场 IV 本人再次步行并有效参与自然骷髅；不要求六阶设备或新世界",
+        "status": "五阶本人制造、猎场 IV 本人试炼与交付达成后可晋升；设备运行与实际体验未验"
       },
       {
         "stage": 6,
@@ -2877,8 +2879,8 @@
         "content": "高级矿物处理、AE2 自动合成；元素与维度材料；末地、暮色后段、猎场 VII",
         "loop": "采集或探索取得投入，生产与实战消耗，产物用于研究、订单或下一阶准备",
         "research_direction": "高级矿物与AE2自动合成、维度元素材料方向",
-        "trial_direction": "猎场VI及地下花园深层个人考核，随后开放末地/暮色后段与VII区",
-        "status": "研究与试炼方向，材料归XH2，实际规则归M2/M3"
+        "trial_direction": "六阶本人暮色步行探索；猎场VI/VII尚未配置",
+        "status": "六升七配置与七阶部分用途已落盘；运行与完整内容待验证"
       },
       {
         "stage": 7,
@@ -2892,8 +2894,8 @@
         "content": "高级电网/裂变、通量网络；复合仪式；高阶首领、猎场 VIII",
         "loop": "采集或探索取得投入，生产与实战消耗，产物用于研究、订单或下一阶准备",
         "research_direction": "裂变与电网、复合仪式及高阶供应方向",
-        "trial_direction": "猎场VII及已开放维度个人考核，随后开放VIII区",
-        "status": "研究与试炼方向，材料归XH2，实际规则归M2/M3"
+        "trial_direction": "七阶本人末地步行探索；猎场VIII尚未配置",
+        "status": "七升八和通量用途已配置；真实运行、共享及完整八阶未验"
       },
       {
         "stage": 8,
@@ -2907,7 +2909,7 @@
         "content": "聚变、MekaSuit 高阶研究；终局魔法研究；猎场 IX、最高级材料",
         "loop": "采集或探索取得投入，生产与实战消耗，产物用于研究、订单或下一阶准备",
         "research_direction": "聚变与MekaSuit、终局魔法与高阶战利品加工方向",
-        "trial_direction": "猎场VIII高阶首领个人有效参与，随后开放IX区",
+        "trial_direction": "八阶本人近战、原版弓弩或法术书投射物＋伤害参与末地战斗新龙；复召与原生阶段保留",
         "status": "研究与试炼方向，材料归XH2，实际规则归M2/M3"
       },
       {
@@ -2917,13 +2919,13 @@
         "technology": "全科技、文明工程",
         "magic": "终局法术",
         "adventure": "猎场 X、终局远征与公共传承",
-        "learn": "跨系统文明工程与公共传承，稳定完成终局循环",
+        "learn": "本人制作末影箱与书架，利用供货、建造与探索延续传承",
         "growth": "本阶等级资格、个人研究与收益可见，后续等级不自动授阶",
         "content": "全科技、文明工程；终局法术；猎场 X、终局远征与公共传承",
-        "loop": "采集或探索取得投入，生产与实战消耗，产物用于研究、订单或下一阶准备",
-        "research_direction": "跨科技魔法公共工程、终局远征与文明遗产方向",
-        "trial_direction": "猎场IX终局远征个人有效参与及公共传承贡献，随后开放X区",
-        "status": "研究与试炼方向，材料归XH2，实际规则归M2/M3"
+        "loop": "自选供货消耗成品换有限铜币；用收入购买建材或远征补给，自行建设和收藏",
+        "research_direction": "九阶本人亲手制作末影箱与书架；只记制造",
+        "trial_direction": "复用本人末地战斗新龙的有效贡献收据",
+        "status": "晋升与有限供货静态配置；公共建筑检测与完整终局未实现"
       }
     ],
     "promotions": {
@@ -2974,6 +2976,343 @@
           "minimum_damage_fraction": 0.25,
           "exploration_required": true
         }
+      },
+      "2": {
+        "stage": 2,
+        "id": "xh14:promotion_3_v1",
+        "enabled": true,
+        "level": 25,
+        "research_any": [
+          "xh14:research_workshop"
+        ],
+        "trial": "xh14:trial_hunting_2",
+        "coins": 250,
+        "items": [
+          {
+            "id": "create:iron_sheet",
+            "count": 8
+          },
+          {
+            "id": "create:copper_sheet",
+            "count": 8
+          },
+          {
+            "id": "ars_nouveau:source_gem",
+            "count": 8
+          },
+          {
+            "id": "minecraft:bone",
+            "count": 16
+          }
+        ],
+        "research_details": {
+          "xh14:research_workshop": "二阶本人亲手合成动力压印机与磨石，记录设备制造；不以购买或持有成品代替。"
+        },
+        "trial_details": "本人从猎场II安全落点实际步行探索，并对自然骷髅造成有效伤害。",
+        "trial_criteria": {
+          "dimension": "liandong:hunting",
+          "region": "hunting_2",
+          "entity": "minecraft:skeleton",
+          "spawn_reasons": [
+            "NATURAL",
+            "CHUNK_GENERATION"
+          ],
+          "kills": 3,
+          "minimum_damage_fraction": 0.25,
+          "exploration_required": true
+        }
+      },
+      "3": {
+        "stage": 3,
+        "id": "xh_stage4:promotion_v1",
+        "enabled": true,
+        "level": 45,
+        "research_any": [
+          "xh_stage4:research_processing"
+        ],
+        "trial": "xh_stage4:trial_hunting_3_nether",
+        "coins": 400,
+        "items": [
+          {
+            "id": "create:brass_ingot",
+            "count": 6
+          },
+          {
+            "id": "minecraft:quartz",
+            "count": 12
+          },
+          {
+            "id": "ars_nouveau:source_gem",
+            "count": 8
+          },
+          {
+            "id": "create:iron_sheet",
+            "count": 8
+          }
+        ],
+        "research_details": {
+          "xh_stage4:research_processing": "三阶本人亲手合成动力搅拌器和鼓风机，交易或持有成品不计。"
+        },
+        "trial_details": "本人步行探索猎场III并有效参与击败自然女巫，另在下界本人步行探索。",
+        "trial_criteria": {
+          "dimension": "liandong:hunting",
+          "region": "hunting_3",
+          "entity": "minecraft:witch",
+          "spawn_reasons": [
+            "NATURAL",
+            "CHUNK_GENERATION"
+          ],
+          "kills": 2,
+          "minimum_damage_fraction": 0.25,
+          "exploration_required": true,
+          "nether_walk_cm": 2400,
+          "nether_distance": 20
+        }
+      },
+      "4": {
+        "stage": 4,
+        "id": "xh_stage5:promotion_v1",
+        "enabled": true,
+        "level": 70,
+        "research_any": [
+          "xh_stage5:research_source_workshop"
+        ],
+        "trial": "xh_stage5:trial_hunting_4",
+        "coins": 500,
+        "items": [
+          {
+            "id": "createaddition:copper_wire",
+            "count": 8
+          },
+          {
+            "id": "minecraft:ender_pearl",
+            "count": 3
+          },
+          {
+            "id": "minecraft:quartz",
+            "count": 8
+          },
+          {
+            "id": "ars_nouveau:source_gem",
+            "count": 8
+          }
+        ],
+        "research_details": {
+          "xh_stage5:research_source_workshop": "四阶本人亲手合成农艺魔源链接器和魔源罐；仅证明制造，未证明运行。"
+        },
+        "trial_details": "本人步行探索猎场IV并有效参与击败自然末影人。",
+        "trial_criteria": {
+          "dimension": "liandong:hunting",
+          "region": "hunting_4",
+          "entity": "minecraft:enderman",
+          "spawn_reasons": [
+            "NATURAL",
+            "CHUNK_GENERATION"
+          ],
+          "kills": 2,
+          "minimum_damage_fraction": 0.25,
+          "exploration_required": true
+        }
+      },
+      "5": {
+        "stage": 5,
+        "id": "xh_stage6:promotion_v1",
+        "enabled": true,
+        "level": 100,
+        "research_any": [
+          "xh_stage6:research_industry"
+        ],
+        "trial": "xh_stage6:trial_hunting_4_skeleton",
+        "coins": 650,
+        "items": [
+          {
+            "id": "mekanism:ingot_steel",
+            "count": 8
+          },
+          {
+            "id": "mekanism:alloy_infused",
+            "count": 4
+          },
+          {
+            "id": "mekanism:basic_control_circuit",
+            "count": 4
+          },
+          {
+            "id": "ars_nouveau:source_gem",
+            "count": 8
+          }
+        ],
+        "research_details": {
+          "xh_stage6:research_industry": "五阶本人亲手合成冶金灌注机和富集室；仅证明制造，不证明供电或运行。"
+        },
+        "trial_details": "五阶本人从猎场IV安全落点再次步行探索，并有效参与击败自然骷髅。",
+        "trial_criteria": {
+          "dimension": "liandong:hunting",
+          "region": "hunting_4",
+          "entity": "minecraft:skeleton",
+          "spawn_reasons": [
+            "NATURAL",
+            "CHUNK_GENERATION"
+          ],
+          "kills": 3,
+          "minimum_damage_fraction": 0.25,
+          "exploration_required": true
+        }
+      },
+      "6": {
+        "stage": 6,
+        "id": "xh_stage7:promotion_v1",
+        "enabled": true,
+        "level": 130,
+        "research_any": [
+          "xh_stage7:research_storage"
+        ],
+        "trial": "xh_stage7:trial_twilight_walk",
+        "coins": 900,
+        "items": [
+          {
+            "id": "mekanism:alloy_reinforced",
+            "count": 4
+          },
+          {
+            "id": "mekanism:basic_control_circuit",
+            "count": 4
+          },
+          {
+            "id": "ae2:fluix_crystal",
+            "count": 8
+          },
+          {
+            "id": "ars_nouveau:source_gem",
+            "count": 8
+          }
+        ],
+        "research_details": {
+          "xh_stage7:research_storage": "六阶本人亲手合成 ME 驱动器和终端；仅证明制造，不证明供电、联网或运行。"
+        },
+        "trial_details": "六阶本人在暮色森林步行探索，累计至少24米并离起点至少20米。",
+        "trial_criteria": {
+          "dimension": "twilightforest:twilight_forest",
+          "walk_cm": 2400,
+          "distance": 20
+        }
+      },
+      "7": {
+        "stage": 7,
+        "id": "xh_stage8:promotion_v1",
+        "enabled": true,
+        "level": 165,
+        "research_any": [
+          "xh_stage8:research_synthesis"
+        ],
+        "trial": "xh_stage8:trial_end_walk",
+        "coins": 1500,
+        "items": [
+          {
+            "id": "mekanism:alloy_reinforced",
+            "count": 8
+          },
+          {
+            "id": "ae2:fluix_crystal",
+            "count": 8
+          },
+          {
+            "id": "minecraft:end_stone",
+            "count": 16
+          },
+          {
+            "id": "ars_nouveau:source_gem",
+            "count": 8
+          }
+        ],
+        "research_details": {
+          "xh_stage8:research_synthesis": "七阶本人合成净化室和AE2合成单元；只证明制造，不证明供电或运行。"
+        },
+        "trial_details": "七阶本人在末地生存步行64米且离起点48米，传送或跨维重新起步。",
+        "trial_criteria": {
+          "dimension": "minecraft:the_end",
+          "walk_cm": 6400,
+          "distance": 48
+        }
+      },
+      "8": {
+        "stage": 8,
+        "id": "xh_stage9:promotion_v1",
+        "enabled": true,
+        "level": 200,
+        "research_any": [
+          "xh_stage9:research_chemical_equipment"
+        ],
+        "trial": "xh_stage9:trial_dragon_melee_v1",
+        "coins": 2000,
+        "items": [
+          {
+            "id": "mekanism:alloy_reinforced",
+            "count": 8
+          },
+          {
+            "id": "mekanism:elite_control_circuit",
+            "count": 4
+          },
+          {
+            "id": "minecraft:end_stone",
+            "count": 32
+          },
+          {
+            "id": "ars_nouveau:source_gem",
+            "count": 8
+          }
+        ],
+        "research_details": {
+          "xh_stage9:research_chemical_equipment": "八阶本人亲手制造加压反应室与太阳能中子活化器；仅证明制造，不证明运行。"
+        },
+        "trial_details": "八阶生存玩家本人近战、原版弓弩射箭或法术书投射物＋伤害，对末地战斗新龙造成累计至少该龙最大生命20%的有效净伤害，并完成该龙的正常战斗死亡。",
+        "trial_criteria": {
+          "dimension": "minecraft:the_end",
+          "minimum_max_health_fraction": 0.2,
+          "source": "end_fight_created",
+          "damage": "direct_player_melee_or_personal_vanilla_arrow"
+        }
+      },
+      "9": {
+        "stage": 9,
+        "id": "xh_stage10:promotion_v1",
+        "enabled": true,
+        "level": 235,
+        "research_any": [
+          "xh_stage10:research_legacy_workshop"
+        ],
+        "trial": "xh_stage9:trial_dragon_melee_v1",
+        "coins": 2500,
+        "items": [
+          {
+            "id": "mekanism:elite_control_circuit",
+            "count": 4
+          },
+          {
+            "id": "minecraft:end_stone",
+            "count": 32
+          },
+          {
+            "id": "ars_nouveau:source_gem",
+            "count": 8
+          },
+          {
+            "id": "ae2:fluix_crystal",
+            "count": 8
+          }
+        ],
+        "research_details": {
+          "xh_stage10:research_legacy_workshop": "九阶本人亲手合成末影箱和书架；仅记制造，不判建筑或网络运行。"
+        },
+        "trial_details": "复用八升九已经签发的本人末地战斗新龙收据：生存近战、原版弓弩或法术书投射物＋伤害的有效净伤害至少该龙最大生命20%，正常战斗死亡；无收据仍须本人完成。",
+        "trial_criteria": {
+          "dimension": "minecraft:the_end",
+          "minimum_max_health_fraction": 0.2,
+          "source": "end_fight_created",
+          "damage": "direct_player_melee_or_personal_vanilla_arrow",
+          "reuse": "xh_stage9:trial_dragon_melee_v1"
+        }
       }
     }
   },
@@ -2989,7 +3328,12 @@
     "evidence_kind": "xh4:research-complete-v1",
     "research_directions": {
       "xh1:research_water_wheel": "engineering",
-      "xh1:research_source_gem": "magic"
+      "xh1:research_source_gem": "magic",
+      "xh_stage4:research_processing": "engineering",
+      "xh_stage5:research_source_workshop": "magic",
+      "xh_stage8:research_synthesis": "engineering",
+      "xh_stage9:research_chemical_equipment": "engineering",
+      "xh_stage10:research_legacy_workshop": "engineering"
     },
     "previous_pricing": {
       "xp_per_level": 100,

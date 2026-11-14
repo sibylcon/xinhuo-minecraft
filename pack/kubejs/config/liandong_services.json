@@ -43,6 +43,34 @@
         "y": 64,
         "z": 0
       }
+    },
+    "hunting_3": {
+      "name": "猎场 III",
+      "icon": "minecraft:blaze_powder",
+      "base": 100,
+      "stage": 2,
+      "enabled": true,
+      "destination": {
+        "type": "fixed",
+        "dim": "liandong:hunting",
+        "x": 0,
+        "y": 64,
+        "z": -1152
+      }
+    },
+    "hunting_4": {
+      "name": "猎场 IV",
+      "icon": "minecraft:ender_pearl",
+      "base": 125,
+      "stage": 3,
+      "enabled": true,
+      "destination": {
+        "type": "fixed",
+        "dim": "liandong:hunting",
+        "x": 0,
+        "y": 64,
+        "z": 1152
+      }
     }
   }
 }

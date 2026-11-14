@@ -1,5 +1,5 @@
 // PHASES: run
-// Y7：提示冷却只拦标题和声音、聊天行每条都发（60 级两条不再吞一条）；重生提醒同时进动作栏和聊天栏。
+// Y7：提示冷却只拦标题和声音、聊天行每条都发（不同来源提示不互吞）；重生提醒同时进动作栏和聊天栏。
 // 聊天包抓不到（夹具限制），用 fire() 返回值区分「弹了标题」与「只发聊天」：'chat' 只有在 p.tell 正常返回后才可能拿到，抛错会被 safe() 变成 false。
 ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
   .then(e.commands.argument('phase', Java.loadClass('com.mojang.brigadier.arguments.StringArgumentType').word())
@@ -18,8 +18,8 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
     var reset = function (who) { who.persistentData.putString('ld_hints', ''); };
     var online = function () { var p = LDTest.online(server); reset(p); return p; };
     try {
-      var a = byId('hint_lv60_museum'), b = byId('hint_lv60_hearth');
-      notes['两条60级提示'] = [!!a, !!b];
+      var a = byId('hint_lv60_museum'), b = byId('hint_hearth');
+      notes['等级及物品两条提示'] = [!!a, !!b];
       run('冷却只拦标题', function () {
         var p = online();
         var r1 = LDHints.fire(p, a), r2 = LDHints.fire(p, b);
@@ -33,7 +33,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
       run('升60走真实路径', function () {
         var q = online();
         LDHints.onLevel(q, 59, 60);
-        checks['升60两条都记账'] = has(q, 'hint_lv60_museum') && has(q, 'hint_lv60_hearth');
+        checks['升60合并提示记账'] = has(q, 'hint_lv60_museum');
         notes['升60记录'] = LDHints.shown(q).map(function (id) { return String(id); });
       });
       run('重生提醒', function () {

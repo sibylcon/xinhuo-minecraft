@@ -1,0 +1,87 @@
+{
+  "type": "gateways:normal",
+  "size": "small",
+  "color": "#805998",
+  "waves": [
+    {
+      "max_wave_time": 2400,
+      "setup_time": 100,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:witch",
+          "count": 1
+        },
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:zombie",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "max_wave_time": 2400,
+      "setup_time": 100,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:skeleton",
+          "count": 3
+        },
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:creeper",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "max_wave_time": 2400,
+      "setup_time": 100,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:witch",
+          "count": 1
+        },
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:skeleton",
+          "count": 2
+        },
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:spider",
+          "count": 3
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "minecraft:quartz",
+        "count": 4
+      }
+    },
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "irons_spellbooks:common_ink",
+        "count": 2
+      }
+    },
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "minecraft:redstone",
+        "count": 4
+      }
+    }
+  ],
+  "rules": {
+    "lives": 3,
+    "requires_nearby_player": true
+  }
+}

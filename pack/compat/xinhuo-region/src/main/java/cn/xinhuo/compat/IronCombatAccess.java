@@ -1,0 +1,151 @@
+package cn.xinhuo.compat;
+
+import io.redspace.ironsspellbooks.api.item.UpgradeData;
+import io.redspace.ironsspellbooks.api.magic.MagicData;
+import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
+import io.redspace.ironsspellbooks.api.spells.AbstractSpell;
+import io.redspace.ironsspellbooks.api.spells.CastSource;
+import io.redspace.ironsspellbooks.api.util.Utils;
+import io.redspace.ironsspellbooks.capabilities.magic.MagicManager;
+import io.redspace.ironsspellbooks.config.ServerConfigs;
+import io.redspace.ironsspellbooks.registries.ComponentRegistry;
+import io.redspace.ironsspellbooks.registries.MobEffectRegistry;
+import com.mojang.logging.LogUtils;
+import java.util.Map;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+
+/** No item/attribute writes: an effective view at Iron's actual power/cooldown consumers. */
+public final class IronCombatAccess {
+    public record Budget(double rawPower, double power, double cooldownFactor) {}
+    private IronCombatAccess() {}
+
+    public static Budget budget(ServerPlayer player, AbstractSpell spell) {
+        double power = player.getAttributeValue(AttributeRegistry.SPELL_POWER) * spell.getSchoolType().getPowerFor(player);
+        double factor = 2 - Utils.softCapFormula(player.getAttributeValue(AttributeRegistry.COOLDOWN_REDUCTION));
+        var r = CombatRules.limits(player);
+        if (r == null) return new Budget(power, power, factor);
+        if (!Double.isFinite(power) || !Double.isFinite(factor)) return new Budget(power, 1, 1);
+        double p = Math.min(Math.max(0, power - 1), r.powerMax() - 1);
+        double c = Math.min(Math.max(0, 1 - factor), r.cooldownMax());
+        double used = p / (r.powerMax() - 1) + c / r.cooldownMax();
+        double share = Math.max(1, used);
+        // Negative/debuffed values stay debuffed; this never raises a lawful native value.
+        return new Budget(power, power < 1 ? power : 1 + p / share, factor > 1 ? factor : 1 - c / share);
+    }
+
+    public static boolean protection(AbstractSpell spell) { return spell.getSpellId().equals(CombatRules.PROTECTION.spell()); }
+    public static boolean mayCast(ServerPlayer player, String spellId) {
+        if (!spellId.equals(CombatRules.PROTECTION.spell()) || CombatRules.limits(player) == null) return true;
+        if (!ProtectionReservations.real(player)) return true;
+        if (!ProtectionReservations.mayGrant(player, ProtectionReservations.Source.IRON_SHROUD)) return false;
+        if (MagicData.getPlayerMagicData(player).getPlayerCooldowns().isOnCooldown(
+            io.redspace.ironsspellbooks.api.registry.SpellRegistry.getSpell(spellId))) {
+            ProtectionReservations.hint(player, "深渊帷幕仍在原生冷却中；共享等待结束不代替法术冷却。");
+            return false;
+        }
+        return true;
+    }
+    public static double powerScale(ServerPlayer player, AbstractSpell spell) {
+        if (CombatRules.limits(player) == null) return 1;
+        Budget b = budget(player, spell);
+        if (!Double.isFinite(b.rawPower())) return 0;
+        return b.rawPower() > 0 ? b.power() / b.rawPower() : 1;
+    }
+    public static float spellPower(ServerPlayer player, AbstractSpell spell, int level, int base, int perLevel, float nativeValue) {
+        if (CombatRules.limits(player) == null) return nativeValue;
+        double value = nativeValue * powerScale(player, spell);
+        if (protection(spell)) {
+            var p = CombatRules.PROTECTION;
+            if (CombatRules.stage(player) < p.requiredStage()) return 0;
+            int effective = Math.min(level, p.levelMax());
+            double rawBase = base + perLevel * (level - 1), effectiveBase = base + perLevel * (effective - 1);
+            value = rawBase > 0 ? value * effectiveBase / rawBase : 0;
+            value = Math.min(value, p.secondsMax());
+        }
+        return Double.isFinite(value) ? (float) value : 0;
+    }
+    public static boolean controlledCooldown(Player player, CastSource source) {
+        return player instanceof ServerPlayer p && CombatRules.limits(p) != null && source != CastSource.SCROLL;
+    }
+    public static int cooldown(AbstractSpell spell, Player player, CastSource source, int nativeTicks) {
+        if (!(player instanceof ServerPlayer serverPlayer) || CombatRules.limits(serverPlayer) == null) return nativeTicks;
+        double sourceFactor = source == CastSource.SWORD ? ((Number) ServerConfigs.SWORDS_CD_MULTIPLIER.get()).doubleValue() : 1;
+        double ticks = spell.getSpellCooldown() * budget(serverPlayer, spell).cooldownFactor() * sourceFactor;
+        if (protection(spell)) {
+            int duration = (int) spell.getSpellPower(CombatRules.PROTECTION.levelMax(), player) * 20;
+            // Uses the same server/UUID/overworld clock as both exact grant reservations.
+            long wait = ProtectionReservations.view(serverPlayer).waitTicks();
+            ticks = Math.max(ticks, Math.max(duration + CombatRules.PROTECTION.gapSeconds() * 20L, wait));
+            // Native post-cast listeners must not replace an already stronger stored cooldown.
+            var stored = MagicData.getPlayerMagicData(serverPlayer).getPlayerCooldowns()
+                .getSpellCooldowns().get(spell.getSpellId());
+            if (stored != null) ticks = Math.max(ticks, stored.getCooldownRemaining());
+        }
+        int floor = (int) Math.min(Integer.MAX_VALUE, Math.max(0, Math.ceil(ticks)));
+        return Math.max(nativeTicks, floor);
+    }
+
+    /** Early denial for onCast paths, including scroll/sword/direct calls; not a reservation. */
+    public static boolean beginProtection(LivingEntity entity, AbstractSpell spell) {
+        return !(entity instanceof ServerPlayer player) || mayCast(player, spell.getSpellId());
+    }
+
+    /** Exact onCast/addEffect only. A reservation never authorizes an unknown existing effect. */
+    public static MobEffectInstance grantProtection(LivingEntity target, AbstractSpell spell, CastSource source, MobEffectInstance proposed) {
+        if (!(target instanceof ServerPlayer player) || !ProtectionReservations.real(player)
+            || !proposed.getEffect().equals(MobEffectRegistry.ABYSSAL_SHROUD)) return proposed;
+        if (!CombatRules.isLimitedStage(CombatRules.stage(player))) return proposed;
+        if (!mayCast(player, spell.getSpellId())) return null;
+        int duration = ProtectionReservations.reserve(player, ProtectionReservations.Source.IRON_SHROUD, proposed.getDuration());
+        if (duration == 0) return null;
+        // Reserve first: nested callbacks cannot spend the same window via either source.
+        // Keep waiting on any subsequent denial/cooldown failure/canceled add; never retry for free.
+        try {
+            var cooldowns = MagicData.getPlayerMagicData(player).getPlayerCooldowns();
+            int ticks = cooldown(spell, player, source, MagicManager.getEffectiveSpellCooldown(spell, player, source));
+            if (ticks <= 0 || cooldowns.isOnCooldown(spell)) return failedProtection(player);
+            cooldowns.addCooldown(spell, ticks);
+            cooldowns.syncToPlayer(player);
+            var stored = cooldowns.getSpellCooldowns().get(spell.getSpellId());
+            if (stored == null || stored.getCooldownRemaining() < ticks
+                || CombatRules.stage(player) < CombatRules.PROTECTION.requiredStage()
+                || ProtectionReservations.hasExistingEffect(player)) return failedProtection(player);
+        } catch (RuntimeException failure) {
+            LogUtils.getLogger().error("[薪火] 帷幕原生冷却登记失败，拒绝新增保护并保留共享等待", failure);
+            return failedProtection(player);
+        }
+        ProtectionReservations.hint(player, "帷幕已预留本次短保护：至多" + (duration / 20.0)
+            + "秒；仍需原生冷却，授予被取消也保留共享等待。");
+        return new MobEffectInstance(proposed.getEffect(), duration, proposed.getAmplifier(),
+            proposed.isAmbient(), proposed.isVisible(), proposed.showIcon());
+    }
+
+    private static MobEffectInstance failedProtection(ServerPlayer player) {
+        ProtectionReservations.hint(player, "帷幕本次未授予：原生冷却或授予条件未确认，共享等待保留；资源按原生流程处理。");
+        return null;
+    }
+
+    /** Only a real added cooldown upgrade is gated; scroll, repair and removal stay native. */
+    public static boolean mayTakeUpgrade(Player player, ItemStack input, ItemStack catalyst, ItemStack result) {
+        var key = catalyst.get(ComponentRegistry.UPGRADE_ORB_TYPE);
+        if (key == null || !key.location().toString().equals("irons_spellbooks:cooldown")) return true;
+        int before = cooldownUpgrades(input), after = cooldownUpgrades(result);
+        if (after <= before) return true;
+        if (!(player instanceof ServerPlayer serverPlayer)) return true; // client prediction; server is authoritative
+        var r = CombatRules.limits(serverPlayer);
+        boolean allowed = r == null || after <= r.upgradeMax();
+        if (!allowed) serverPlayer.displayClientMessage(Component.literal("本阶冷却升级已到上限；输入保留，已有升级按本阶能力生效。"), true);
+        return allowed;
+    }
+    private static int cooldownUpgrades(ItemStack stack) {
+        if (stack.isEmpty()) return 0;
+        return UpgradeData.getUpgradeData(stack).upgrades().entrySet().stream()
+            .filter(e -> e.getKey().unwrapKey().map(k -> k.location().toString().equals("irons_spellbooks:cooldown")).orElse(false))
+            .mapToInt(Map.Entry::getValue).sum();
+    }
+}

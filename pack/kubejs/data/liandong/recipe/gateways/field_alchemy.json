@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "gateways"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "liandong",
+  "key": {
+    "B": {
+      "item": "minecraft:bone"
+    },
+    "I": {
+      "item": "create:iron_sheet"
+    },
+    "S": {
+      "item": "ars_nouveau:source_gem"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "pattern": [
+    "BRB",
+    "ISI",
+    "BRB"
+  ],
+  "result": {
+    "components": {
+      "gateways:gateway": "liandong:field_alchemy"
+    },
+    "count": 1,
+    "id": "gateways:gate_pearl"
+  }
+}

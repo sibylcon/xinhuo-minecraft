@@ -193,6 +193,22 @@
       ],
       "max_level": 60,
       "curve": "50 + 10 * level ^ 2"
+    },
+    "cuisine": {
+      "name": "烹饪",
+      "how": "亲手合成鸡肉三明治或鳕鱼卷；锅取出与买入不计",
+      "per_level": [],
+      "per_five": [],
+      "max_level": 50,
+      "curve": "50 + 10 * level ^ 2"
+    },
+    "crafting": {
+      "name": "制作",
+      "how": "亲手首次制作工艺发现目标；每项一次",
+      "per_level": [],
+      "per_five": [],
+      "max_level": 50,
+      "curve": "50 + 10 * level ^ 2"
     }
   },
   "arcane_cast": {

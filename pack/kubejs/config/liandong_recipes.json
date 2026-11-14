@@ -1375,6 +1375,301 @@
         "count": 1,
         "id": "mekanism:purification_chamber"
       }
+    },
+    "liandong:field_arcane_essence": {
+      "type": "create:mixing",
+      "ingredients": [
+        {
+          "item": "minecraft:bone_meal"
+        },
+        {
+          "item": "minecraft:bone_meal"
+        },
+        {
+          "item": "minecraft:amethyst_shard"
+        },
+        {
+          "item": "ars_nouveau:source_gem"
+        }
+      ],
+      "results": [
+        {
+          "id": "irons_spellbooks:arcane_essence",
+          "count": 1
+        }
+      ]
+    },
+    "liandong:common_ink_mixing": {
+      "type": "create:mixing",
+      "ingredients": [
+        {
+          "item": "irons_spellbooks:arcane_essence"
+        },
+        {
+          "item": "minecraft:ink_sac"
+        },
+        {
+          "item": "minecraft:glass_bottle"
+        },
+        {
+          "type": "fluid_tag",
+          "fluid_tag": "c:water",
+          "amount": 250
+        }
+      ],
+      "results": [
+        {
+          "id": "irons_spellbooks:common_ink",
+          "count": 1
+        }
+      ]
+    },
+    "liandong:workshop/magebloom_fiber": {
+      "type": "create:cutting",
+      "ingredients": [
+        {
+          "item": "ars_nouveau:magebloom"
+        }
+      ],
+      "processing_time": 100,
+      "results": [
+        {
+          "id": "ars_nouveau:magebloom_fiber",
+          "count": 6
+        }
+      ]
+    },
+    "liandong:workshop/waxed_leather": {
+      "type": "create:compacting",
+      "ingredients": [
+        {
+          "item": "minecraft:rotten_flesh"
+        },
+        {
+          "item": "minecraft:rotten_flesh"
+        },
+        {
+          "item": "minecraft:rotten_flesh"
+        },
+        {
+          "item": "minecraft:rotten_flesh"
+        },
+        {
+          "tag": "liandong:wax"
+        },
+        {
+          "type": "fluid_tag",
+          "fluid_tag": "c:water",
+          "amount": 250
+        }
+      ],
+      "results": [
+        {
+          "id": "minecraft:leather",
+          "count": 1
+        }
+      ]
+    },
+    "liandong:workshop/pressed_magic_cloth": {
+      "type": "create:compacting",
+      "ingredients": [
+        {
+          "item": "irons_spellbooks:arcane_essence"
+        },
+        {
+          "item": "irons_spellbooks:arcane_essence"
+        },
+        {
+          "item": "ars_nouveau:magebloom_fiber"
+        },
+        {
+          "item": "ars_nouveau:magebloom_fiber"
+        },
+        {
+          "item": "ars_nouveau:magebloom_fiber"
+        },
+        {
+          "item": "ars_nouveau:magebloom_fiber"
+        }
+      ],
+      "results": [
+        {
+          "id": "irons_spellbooks:magic_cloth",
+          "count": 1
+        }
+      ]
+    },
+    "liandong:workshop/bone_shaft_arrows": {
+      "type": "create:compacting",
+      "ingredients": [
+        {
+          "item": "minecraft:bone"
+        },
+        {
+          "item": "minecraft:flint"
+        },
+        {
+          "item": "minecraft:feather"
+        }
+      ],
+      "results": [
+        {
+          "id": "minecraft:arrow",
+          "count": 8
+        }
+      ]
+    },
+    "liandong:awakening/fiber_copper_wire": {
+      "type": "create:compacting",
+      "ingredients": [
+        {
+          "item": "create:copper_sheet"
+        },
+        {
+          "item": "ars_nouveau:magebloom_fiber"
+        },
+        {
+          "item": "ars_nouveau:magebloom_fiber"
+        }
+      ],
+      "results": [
+        {
+          "id": "createaddition:copper_wire",
+          "count": 3
+        }
+      ]
+    },
+    "liandong:awakening/torchberry_spectral_arrows": {
+      "type": "create:compacting",
+      "ingredients": [
+        {
+          "item": "minecraft:arrow"
+        },
+        {
+          "item": "minecraft:arrow"
+        },
+        {
+          "item": "minecraft:arrow"
+        },
+        {
+          "item": "minecraft:arrow"
+        },
+        {
+          "item": "twilightforest:torchberries"
+        },
+        {
+          "item": "twilightforest:torchberries"
+        }
+      ],
+      "results": [
+        {
+          "id": "minecraft:spectral_arrow",
+          "count": 4
+        }
+      ]
+    },
+    "liandong:awakening/duskberry_honey_salad": {
+      "type": "create:mixing",
+      "ingredients": [
+        {
+          "item": "twilightforest:duskberry"
+        },
+        {
+          "item": "twilightforest:duskberry"
+        },
+        {
+          "item": "minecraft:apple"
+        },
+        {
+          "item": "minecraft:honey_bottle"
+        },
+        {
+          "item": "minecraft:bowl"
+        }
+      ],
+      "results": [
+        {
+          "id": "farmersdelight:fruit_salad",
+          "count": 1
+        }
+      ]
+    },
+    "liandong:cloggrum_energy_tablet": {
+      "type": "minecraft:crafting_shaped",
+      "category": "misc",
+      "pattern": [
+        "RCR",
+        "A A",
+        "RCR"
+      ],
+      "key": {
+        "R": {
+          "item": "minecraft:redstone"
+        },
+        "A": {
+          "item": "mekanism:alloy_infused"
+        },
+        "C": {
+          "item": "undergarden:cloggrum_ingot"
+        }
+      },
+      "result": {
+        "id": "mekanism:energy_tablet",
+        "count": 1
+      }
+    },
+    "liandong:end_stone_quartz_glass": {
+      "type": "create:mixing",
+      "ingredients": [
+        {
+          "item": "minecraft:end_stone"
+        },
+        {
+          "item": "minecraft:end_stone"
+        },
+        {
+          "tag": "ae2:all_quartz_dust"
+        },
+        {
+          "tag": "ae2:all_quartz_dust"
+        },
+        {
+          "tag": "c:glass_blocks/cheap"
+        }
+      ],
+      "results": [
+        {
+          "id": "ae2:quartz_glass",
+          "count": 4
+        }
+      ],
+      "heat_requirement": "heated"
+    },
+    "liandong:chorus_travel_salad": {
+      "type": "create:mixing",
+      "ingredients": [
+        {
+          "item": "minecraft:chorus_fruit"
+        },
+        {
+          "item": "minecraft:chorus_fruit"
+        },
+        {
+          "item": "minecraft:apple"
+        },
+        {
+          "item": "minecraft:bowl"
+        },
+        {
+          "item": "minecraft:bowl"
+        }
+      ],
+      "results": [
+        {
+          "id": "farmersdelight:fruit_salad",
+          "count": 2
+        }
+      ]
     }
   },
   "removed": [

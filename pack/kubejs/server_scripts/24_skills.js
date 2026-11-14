@@ -39,12 +39,17 @@ var LDSkills = (() => {
     return bonus(cat, newLv).map((b, i) => ({label: b.label, value: b.value - before[i].value, pct: b.pct}))
       .filter(b => b.value > 0).map(fmt);
   }
-  function copper(oldLv, newLv) { return (newLv * (newLv + 1) - oldLv * (oldLv + 1)) / 2 * cfg.coins_per_level; }
+  function copper(cat, oldLv, newLv) {
+    var n = (newLv * (newLv + 1) - oldLv * (oldLv + 1)) / 2 * cfg.coins_per_level;
+    // 料理专精每五级额外给一次生活经费，随既有已发等级与待发账本去重。
+    if (cat === 'cuisine' || cat === 'crafting') for (var i = 5; i <= newLv; i += 5) if (i > oldLv) n += 5 * i;
+    return n;
+  }
   function nextText(cat, lv, p) {
     if (lv >= cfg.cats[cat].max_level) return '已满级';
     if (lv >= (p ? rewardLimit(p) : cfg.reward_level_caps[cfg.reward_level_caps.length - 1]))
       return '经验继续累计；后续收益随文明阶位与对应内容开放';
-    return rewards(cat, lv, lv + 1).concat(['+' + copper(lv, lv + 1) + ' 铜']).join(' · ');
+    return rewards(cat, lv, lv + 1).concat(['+' + copper(cat, lv, lv + 1) + ' 铜']).join(' · ');
   }
   function apply(p) {
     cfg.arcane_migration.modifiers.forEach(row => {
@@ -97,7 +102,7 @@ var LDSkills = (() => {
     var paid = p.persistentData.getCompound('liandong_skill_reward_levels');
     oldLv = paid.getInt(cat); newLv = Math.min(newLv, rewardLimit(p));
     if (newLv <= oldLv) return '本阶收益已生效，经验继续保存';
-    var n = copper(oldLv, newLv);
+    var n = copper(cat, oldLv, newLv);
     paid.putInt(cat, newLv); p.persistentData.put('liandong_skill_reward_levels', paid);
     p.persistentData.putLong('liandong_skill_copper', Number(p.persistentData.getLong('liandong_skill_copper')) + n);
     var delivered = payPending(p);
@@ -258,3 +263,16 @@ PlayerEvents.loggedIn(e => { LDSkills.migrate(e.player); LDSkills.apply(e.player
 PlayerEvents.respawned(e => LDSkills.apply(e.player));
 BlockEvents.placed(e => LDSkills.markPlaced(e));
 BlockEvents.broken(e => { LDSkills.breakXp(e); LDSkills.harvest(e); });
+
+// 玩家手工制作两种完整口粮；按事件而非产物堆叠数量计，假玩家和同 tick 重复回调不计。
+var LDCuisineTicks = {};
+ItemEvents.crafted(e => {
+  var p = e.player, id = String(e.item.id);
+  if (!p || !p.isPlayer() || p.isCreative() || p instanceof Java.loadClass('net.neoforged.neoforge.common.util.FakePlayer')) return;
+  if (id !== 'farmersdelight:chicken_sandwich' && id !== 'farmersdelight:cod_roll') return;
+  var key = String(p.uuid), tick = Number(p.server.tickCount);
+  if (LDCuisineTicks[key] === tick) return;
+  LDCuisineTicks[key] = tick;
+  LDSkills.experience('cuisine').addTotal(p, 12);
+});
+PlayerEvents.loggedOut(e => { delete LDCuisineTicks[String(e.player.uuid)]; });

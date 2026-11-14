@@ -158,38 +158,87 @@ var LDCollections = (() => {
       if (current && samePlayer(current, task.player)) check(current);
     });
   }
-  function preview(p) {
-    if (isFake(p)) return [];
-    var rows = {};
-    for (var i = 0; i < 36; i++) {
-      var stack = p.getInventory().getItem(i), c = depositByItem[String(stack.id)];
-      if (stack.isEmpty() || !c) continue;
-      if (!rows[c.id]) rows[c.id] = {id: c.id, name: c.name, count: 0};
-      rows[c.id].count += Number(stack.getCount());
-    }
-    return Object.keys(rows).sort().map(function (id) { return rows[id]; });
+  // 只收普通成品的富余量：预留当前下一次晋升材料，满档收藏不再消耗。
+  function reservation(p) {
+    var rule = LDLevel.cfg.civilization.promotions[String(LDLevel.stage(p) + 1)], out = {};
+    if (rule && rule.enabled) rule.items.forEach(row => { out[String(row.id)] = Number(row.count); });
+    return out;
   }
-  function deposit(p) {
-    if (isFake(p)) return null;
-    var got = {}, parts = [];
+  function depositPlan(p) {
+    if (isFake(p)) return {rows: [], slots: [], kept: {}, special: {}, overflow: {}};
+    var reserve = reservation(p), capacity = {}, rows = {}, slots = [], keptItems = {}, special = {}, overflow = {};
+    var Stack = Java.loadClass('net.minecraft.world.item.ItemStack');
     for (var i = 0; i < 36; i++) {
-      var s = p.getInventory().getItem(i);
-      if (s.isEmpty()) continue;
-      var c = depositByItem[String(s.id)];
-      if (!c) continue;
-      var n = Number(s.getCount());
-      got[c.id] = (got[c.id] || 0) + n;
-      parts.push(c.name + '×' + n);
-      p.getInventory().setItem(i, Item.empty);
+      var stack = p.getInventory().getItem(i), id = String(stack.id), c = depositByItem[id];
+      if (stack.isEmpty() || !c) continue;
+      if (!Stack.isSameItemSameComponents(stack, Item.of(id))) {
+        special[id] = (special[id] || 0) + Number(stack.getCount());
+        continue;
+      }
+      if (capacity[c.id] === undefined) capacity[c.id] = Math.max(0, Number(c.tiers[c.tiers.length - 1]) - count(p, c));
+      var available = Number(stack.getCount()), kept = Math.min(available, reserve[id] || 0);
+      reserve[id] = Math.max(0, (reserve[id] || 0) - kept);
+      if (kept) keptItems[id] = (keptItems[id] || 0) + kept;
+      var n = Math.min(available - kept, capacity[c.id]);
+      if (available - kept - n > 0) overflow[id] = (overflow[id] || 0) + available - kept - n;
+      if (n <= 0) continue;
+      capacity[c.id] -= n;
+      if (!rows[c.id]) rows[c.id] = {id: c.id, name: c.name, count: 0, items: {}};
+      rows[c.id].count += n;
+      rows[c.id].items[id] = (rows[c.id].items[id] || 0) + n;
+      slots.push({slot: i, count: n, collection: c.id});
     }
-    if (!parts.length) {
-      p.tell(Text.gray('背包里没有可上交的东西'));
-      return '背包里没有可上交的东西';
+    return {rows: Object.keys(rows).sort().map(function (id) { return rows[id]; }), slots: slots,
+      kept: keptItems, special: special, overflow: overflow};
+  }
+  function preview(p) { return depositPlan(p).rows; }
+  // 预览只存于本次菜单内；复制36格组件，任何背包变化都需重新核对。
+  function depositState(p) {
+    return JSON.stringify({stage: LDLevel.stage(p), reserve: reservation(p),
+      progress: cfg.collections.map(c => [c.id, count(p, c), claimed(p, c.id)]),
+      points: points(p), milestones: Number(p.persistentData.getInt('liandong_col_points_claimed'))});
+  }
+  function quote(p) {
+    if (isFake(p)) throw Error('只有玩家本人可以预览收藏上交');
+    var owner = p, plan = depositPlan(p), state = depositState(p), signature = JSON.stringify(plan);
+    var menus = Java.loadClass('cn.xinhuo.compat.ServerMenus'), menuId = menus.containerId(p);
+    var inventory = [], used = false, Stack = Java.loadClass('net.minecraft.world.item.ItemStack');
+    for (var i = 0; i < 36; i++) inventory.push(p.getInventory().getItem(i).copy());
+    return {rows: plan.rows, kept: plan.kept, special: plan.special, overflow: plan.overflow,
+      reserve: reservation(p), stage: LDLevel.stage(p),
+      cancel: function () { used = true; },
+      consume: function (current) {
+        if (used) throw Error('本次预览已结束，请重新预览收藏上交');
+        used = true; // 校验失败也失效；重复请求不可消费同一预览。
+        if (!samePlayer(owner, current) || menus.containerId(current) !== menuId)
+          throw Error('本次菜单已关闭，请重新预览收藏上交');
+        if (state !== depositState(current))
+          throw Error('阶位或收藏进度已变化，本次未上交，请重新预览');
+        for (var j = 0; j < 36; j++) {
+          var stack = current.getInventory().getItem(j), before = inventory[j];
+          if (Number(stack.getCount()) !== Number(before.getCount()) || !Stack.isSameItemSameComponents(stack, before))
+            throw Error('背包已变化，本次未上交，请重新预览');
+        }
+        var currentPlan = depositPlan(current);
+        if (signature !== JSON.stringify(currentPlan)) throw Error('上交清单已变化，本次未上交，请重新预览');
+        return currentPlan;
+      }};
+  }
+  function deposit(p, request) {
+    if (isFake(p)) return null;
+    if (!request || typeof request.consume !== 'function') throw Error('请先预览并确认收藏上交');
+    var plan = request.consume(p);
+    if (!plan.rows.length) {
+      var empty = '没有可上交的富余材料；晋升留料、特殊物品和满档收藏已保留';
+      p.tell(Text.gray(empty));
+      return empty;
     }
     var tag = pile(p, 'liandong_col_deposit');
-    Object.keys(got).forEach(id => tag.putInt(id, tag.getInt(id) + got[id]));
+    plan.slots.forEach(row => { p.getInventory().getItem(row.slot).shrink(row.count); });
+    p.getInventory().setChanged();
+    plan.rows.forEach(row => { tag.putInt(row.id, tag.getInt(row.id) + row.count); });
     p.persistentData.put('liandong_col_deposit', tag);
-    var msg = '上交：' + parts.join('、');
+    var msg = '上交：' + plan.rows.map(row => row.name + '×' + row.count).join('、') + '；已保留晋升用料';
     p.tell(Text.green(msg));
     check(p);
     return msg;
@@ -202,13 +251,14 @@ var LDCollections = (() => {
         first_segment: c.first_segment || null};
     });
   }
-  function guidance(row) {
+  function guidance(row, p) {
     if (!row.first_segment) return [];
-    var hint = row.first_segment, lines = [hint.source, hint.use, hint.reserve];
+    var hint = row.first_segment, lines = [hint.source, hint.use, row.kind === 'deposit' ? '收藏自动预留当前晋升料；设备和研究用料另留' : hint.reserve];
     if (row.kind === 'deposit') {
-      var promotion = LDLevel.cfg.civilization.promotions['1'];
-      var reserve = promotion.items.filter(it => it.id === row.icon)[0];
-      if (reserve) lines.push('首次晋升另留 ' + row.name + '×' + reserve.count + '，上交会扣光主背包同类物品');
+      var promotion = LDLevel.cfg.civilization.promotions[String(p ? LDLevel.stage(p) + 1 : 1)];
+      var reserve = promotion ? promotion.items.filter(it => it.id === row.icon)[0] : null;
+      if (reserve) lines.push('收藏上交自动预留下次晋升所需 ' + row.name + '×' + reserve.count);
+      lines.push('只收未满档收藏的普通成品富余量，机器和法术书用料请自行另留');
       lines.push('上交累计与本人研究分别记录');
     }
     return lines;
@@ -263,7 +313,7 @@ var LDCollections = (() => {
     });
   });
   return {
-    cfg: cfg, info: info, guidance: guidance, check: check, later: later, deposit: deposit, preview: preview, points: points, isFake: isFake,
+    cfg: cfg, info: info, guidance: guidance, check: check, later: later, deposit: deposit, quote: quote, preview: preview, reservation: reservation, points: points, isFake: isFake,
     maxPoints: maxPoints, milestones: () => cfg.milestones,
     claimedMilestones: p => Number(p.persistentData.getInt('liandong_col_points_claimed')),
     skillName: skill => cfg.skill_names[skill],

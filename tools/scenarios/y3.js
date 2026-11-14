@@ -70,15 +70,15 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario')
           has('hint_mark_bone') && has('hint_mark_rot') && LDHints.shown(p).length === before + 2;
       });
       run('升级与进度', function () {
-        LDHints.onLevel(p, 9, 10);
-        checks['跨过十级收到水轮提示'] = has('hint_lv10');
+        LDHints.onLevel(p, 2, 3);
+        checks['跨过三级收到委托提示'] = has('hint_order');
         var before = LDHints.shown(p);
-        LDHints.onLevel(p, 10, 10);
+        LDHints.onLevel(p, 3, 3);
         checks['不升级不新增提示'] = same(before, LDHints.shown(p));
         LDHints.onAdvancement(p, 'minecraft:story/enter_the_nether');
         checks['下界进度记录提示'] = has('hint_nether');
         LDHints.onLevel(p, 59, 60);
-        checks['同级两条提示都记录'] = has('hint_lv60_museum') && has('hint_lv60_hearth');
+        checks['六十级合并提示记录'] = has('hint_lv60_museum');
       });
       run('菜单内容与聊天命令入口', function () {
         var g = open('hints'), hint = LDHints.cfg.hints.filter(h => h.id === 'hint_tinder')[0];

@@ -25,9 +25,9 @@ var LDGui = (() => {
   var CAT_ICON = {
     combat: 'minecraft:iron_sword', mining: 'minecraft:iron_pickaxe', farming: 'minecraft:wheat',
     fishing: 'minecraft:fishing_rod', husbandry: 'minecraft:lead', engineering: 'minecraft:iron_axe',
-    sorcery: 'ars_nouveau:novice_spell_book', spellcraft: 'irons_spellbooks:scroll_forge'
+    sorcery: 'ars_nouveau:novice_spell_book', spellcraft: 'irons_spellbooks:scroll_forge', cuisine: 'farmersdelight:chicken_sandwich', crafting: 'minecraft:crafting_table'
   };
-  var CAT_ORDER = ['combat', 'mining', 'farming', 'fishing', 'husbandry', 'engineering', 'sorcery', 'spellcraft'];
+  var CAT_ORDER = ['combat', 'mining', 'farming', 'fishing', 'husbandry', 'engineering', 'sorcery', 'spellcraft', 'cuisine', 'crafting'];
   // 按钮与场景共用这些模板，场景不得另抄一份命令。
   var COMMANDS = {
     home: 'home {home}', sethome: 'sethome {home}', back: 'back', rtp: 'rtp',
@@ -40,12 +40,12 @@ var LDGui = (() => {
   var ELEVATED = {crafting: true, stonecutter: true, anvil: true, smithing: true};
   var TITLES = {hub_warp: '城内摆渡',
     hub_plot: '房管 · 十二栋楼',
-    handbook_research: '本人研究', handbook_tech: '水轮动力', handbook_magic: '基础灌注', handbook_trial: '猎场试炼', handbook_materials: '晋升材料', handbook_source: '材料来路',
-    main: '联动菜单', atlas: '图鉴', challenge: '挑战', social: '伙伴与领地', next: '下一步', profile: '我的档案', promotion: '文明晋升', skills: '技能', orders: '委托', shop: '系统商店 · 买', shop_sell: '系统商店 · 卖',
+    workshop: '共享工坊', workshop_handoff: '选择交接队员', handbook_equipment: '装备与工坊', handbook_equipment_detail: '制作路线', handbook_research: '本人研究', handbook_tech: '水轮动力', handbook_gems: '神化强化', handbook_magic: '基础灌注', handbook_trial: '猎场试炼', handbook_materials: '晋升材料', handbook_source: '材料来路',
+    craft_discovery: '工艺发现', main: '联动菜单', atlas: '图鉴', challenge: '挑战', social: '伙伴与领地', next: '下一步', profile: '我的档案', promotion: '文明晋升', skills: '技能', orders: '委托', legacy_project: '薪传 · 项目筹备', shop: '系统商店 · 买', shop_sell: '系统商店 · 卖',
     travel: '传送', services: '旅行服务', service_confirm: '确认行程', homes: '我的家', home_detail: '家与远行点', home_confirm: '确认覆盖', tools: '随身工具',
     players: '在线玩家', team: '队伍', claim: '领地',
     bosses: '首领录', gates: '讨伐门', books: '指南书', hints: '提示记录', calendar: '日历', top: '排行榜',
-    collections: '收藏', col_mining: '收藏 · 采矿', col_engineering: '收藏 · 工程',
+    collections: '收藏', col_confirm: '确认收藏上交', col_mining: '收藏 · 采矿', col_engineering: '收藏 · 工程',
     col_farming: '收藏 · 农耕', col_combat: '收藏 · 战斗', col_fishing: '收藏 · 垂钓',
     col_husbandry: '收藏 · 畜牧', col_sorcery: '收藏 · 魔艺', col_points: '收藏点', museum: '典藏',
     museum_food: '典藏 · 料理', museum_fish: '典藏 · 鱼', museum_spell: '典藏 · 法术',
@@ -95,6 +95,10 @@ var LDGui = (() => {
     return !r || r.day !== LDShop.today() ? {orders: 0, earned: 0, used: {}} : r;
   }
   function coins(p) { return LDShop.balance(LDShop.snapshot(p)); }
+  function projectHistory(p) {
+    var state = LDShop.projectView(p), completed = state.completed || {};
+    return '个人完成：工坊 ' + Number(completed.workshop || 0) + ' 次 · 远征 ' + Number(completed.expedition || 0) + ' 次';
+  }
   function setLast(p, ok, msg) { last[String(p.uuid)] = {ok: ok, msg: String(msg)}; }
   // 只有脚本显式抛出的中文 Error 是玩家提示；运行时/Java 异常完整留日志。
   function failureMessage(err) {
@@ -130,6 +134,14 @@ var LDGui = (() => {
   function go(gui, st, p, page) {
     console.info('[ldtel] menu ' + nameOf(p) + ' ' + page);
     if (st.page !== page) delete last[String(p.uuid)];
+    if (page !== 'col_confirm' && st.pendingCollection) {
+      st.pendingCollection.cancel(); delete st.pendingCollection;
+    }
+    if (page === 'workshop' && st.page !== 'workshop' && st.page !== 'workshop_handoff') {
+      st.workshopSelection = null; st.workshopError = '';
+      try { st.workshopSelection = XHWorkshop.select(p); }
+      catch (err) { st.workshopError = failureMessage(err); }
+    }
     st.page = page; render(gui, st, p);
     safe('刷新', function () { gui.sync(); });
   }
@@ -163,17 +175,20 @@ var LDGui = (() => {
     p.connection.send(new ClosePacket(ServerMenus.containerId(p)));
     p.doCloseContainer();
   }
-  function closeButton(gui, p, x, y) {
-    var done = function () { close(p); };
+  function closeButton(gui, p, x, y, st) {
+    var done = function () {
+      if (st && st.pendingCollection) { st.pendingCollection.cancel(); delete st.pendingCollection; }
+      close(p);
+    };
     put(gui, x, y, Item.of('minecraft:barrier'), gold('关闭'), [yellow('点击执行')], done, done, done);
   }
   function chrome(gui, st, p, backTo) {
-    statusItem(gui, p); closeButton(gui, p, 8, 5);
+    statusItem(gui, p); closeButton(gui, p, 8, 5, st);
     var title = TITLES[st.page] || TITLES.main;
     if (LDLevel.stage(p) > 0 && st.page === 'handbook_tech') title = '科技 · 本阶生产';
     if (LDLevel.stage(p) > 0 && st.page === 'handbook_magic') title = '魔法 · 本阶入门';
     put(gui, 4, 0, Item.of('minecraft:paper'), gold(title), []);
-    put(gui, 0, 5, Item.of('minecraft:arrow'), gold('返回'), [yellow('点击打开')], function () { go(gui, st, p, backTo || 'main'); });
+    put(gui, 0, 5, Item.of('minecraft:arrow'), gold('返回'), [yellow(st.page === 'col_confirm' ? '返回不消耗物品' : '点击打开')], function () { go(gui, st, p, backTo || 'main'); });
   }
   function command(p, key, target) {
     if (!COMMANDS[key]) throw Error('未知菜单命令');
@@ -255,14 +270,14 @@ var LDGui = (() => {
     var lines = ['火候 ' + state.level + (state.level >= LDLevel.cfg.max_level ? ' · 已满级' : ' · 下一级还差 ' + LDLevel.toNext(p) + ' 经验'),
       '当前阶位 ' + (current + 1) + '阶 · ' + names[current] + ' · 可保存 ' + state.homes + ' 个家',
       '本阶能力 · ' + detail.technology + ' · ' + detail.magic + ' · ' + detail.adventure];
-    if (current + 1 < names.length) {
+    if (LDLevel.cfg.civilization.promotions[String(current + 1)]) {
       var target = current + 1, ability = LDLevel.cfg.civilization.details[target];
       lines.push('下一阶 ' + names[target] + ' · Lv' + LDLevel.cfg.stages[target] +
         (state.level >= LDLevel.cfg.stages[target] ? ' 等级资格已满足' : ' 还差 ' + (LDLevel.cfg.stages[target] - state.level) + ' 级'));
       lines.push('下一阶能力 · ' + ability.technology + ' · ' + ability.magic + ' · ' + ability.adventure);
       lines.push('晋升还须完成新版研究、个人试炼、材料与金币交付');
-      if (current === 0) lines = lines.concat(XHResearch.lines(p));
-    }
+      lines = lines.concat(XHResearch.lines(p));
+    } else lines.push('下一次晋升暂未配置；继续本阶生产与冒险');
     if (next) lines.push('下一便利：Lv' + next.level + ' 可保存' + next.homes + '个家 · 还差 ' + next.xp + ' 经验');
     else lines.push(state.level >= LDLevel.cfg.max_level ? '等级奖励已全部解锁' : '首批家数量便利已覆盖；后续等级继续给材料和属性');
     if (state.level < LDLevel.cfg.max_level) lines.push('当前升级需 ' + (LDLevel.requiredXp(state.level + 1) - LDLevel.requiredXp(state.level)) + ' 经验（逐级增加）');
@@ -287,7 +302,7 @@ var LDGui = (() => {
       var roleXp = Number(LDLevel.cfg.sources.collections.tiers[best.tier]);
       var action = group.actions[best.id];
       if (best.id === 'andesite_alloy' && (!LDAccess.allowed(p, LDAccess.itemStage(Item.of('create:water_wheel'))) || !LDAccess.allowed(p, LDAccess.itemStage(Item.of('create:millstone')))))
-        action = '手工制作安山合金；先把晋升料移出主背包，再交收藏';
+        action = '手工制作安山合金；收藏自动预留晋升料，设备用料另留';
       var lines = [action, best.count + '/' + best.next + ' · 还差 ' + missing,
         '本档收藏计入 +' + roleXp + ' 角色经验'];
       if (best.kind === 'deposit') lines.push('上交会消耗物品；造机器和书的材料先移出主背包');
@@ -349,25 +364,51 @@ var LDGui = (() => {
     }
   }
   function nextSteps(p) {
-    var state = XHPromotion.progress(p), now;
-    if (state.current > 0) now = {id:'stage_done', title:'眼前 · 看本阶能力', icon:'minecraft:book', page:'profile', lines:[gray('首段晋升已完成'), gray('从档案选择科技、魔法或猎场，试用本阶能力')]};
-    else if (state.level < state.rule.level) now = {id:'level', title:'眼前 · 积累火候', icon:'minecraft:iron_pickaxe', page:'skills', lines:[gray('当前 Lv' + state.level + '，晋升需要 Lv' + state.rule.level), gray('采集、技能和收藏都能带来成长')]};
-    else if (!state.research) now = {id:'research', title:'眼前 · 任选本人研究', icon:'minecraft:book', page:'handbook_research', lines:[gray('科技与魔法任选一路，本人完成动作')]};
-    else if (state.items.some(function(r) { return r.missing > 0; })) now = {id:'materials', title:'眼前 · 准备晋升材料', icon:'minecraft:iron_ingot', page:'handbook_materials', lines:[gray('查看实时缺口并点击材料看来源')]};
-    else if (state.balance < state.rule.coins) now = {id:'coins', title:'眼前 · 赚取晋升费用', icon:'lightmanscurrency:coin_copper', page:'orders', lines:[gray('主背包还差 ' + (state.rule.coins - state.balance) + ' 铜')]};
-    else if (!state.trial) {
-      var offer = LDServices.preview(p, 'hunting_1');
-      if (!offer.available) now = {id:'trial_wait', title:'眼前 · 继续积累火候', icon:'minecraft:iron_pickaxe', page:'skills', lines:[gray('猎场试炼尚未开放，先做其他准备')]};
-      else if (state.balance < offer.cost) now = {id:'travel_coins', title:'眼前 · 准备猎场路费', icon:'lightmanscurrency:coin_copper', page:'orders', lines:[gray('主背包还差 ' + (offer.cost - state.balance) + ' 铜')]};
-      else now = {id:'trial', title:'眼前 · 猎场本人试炼', icon:'minecraft:iron_sword', page:'handbook_trial', lines:[gray('查看探索和击败进度'), gray('如需乘驿站，路费 ' + offer.cost + ' 铜；晋升另留 ' + state.rule.coins + ' 铜')]};
-    }
-    else if (state.ready) now = {id:'ready', title:'眼前 · 办理晋升', icon:'minecraft:nether_star', page:'promotion', lines:[gray('查看条件并确认交付')]};
-    else now = {id:'blocked', title:'眼前 · 核对晋升资格', icon:'minecraft:paper', page:'promotion', lines:state.missing.slice(0, 2).map(gray)};
-    var side = collectionStep(p); side.title = '随手 · ' + side.title;
-    var long = state.current > 0 ? {id:'travel', title:'长期 · 探索与安全返程', icon:'minecraft:ender_pearl', page:'travel', lines:[gray('查看传送、回家和旅行服务')]} :
-      now.page === 'promotion' ? {id:'trial_info', title:'长期 · 回看猎场试炼', icon:'minecraft:iron_sword', page:'handbook_trial', lines:[gray('查看本人试炼记录')]} :
-      {id:'promotion', title:'长期 · 查看文明晋升', icon:'minecraft:nether_star', page:'promotion', lines:[gray('研究、试炼、等级与钱料实时核对')]};
-    return [now, side, long];
+    var state = XHPromotion.progress(p), side = collectionStep(p);
+    side.title = '收藏 · ' + side.title;
+    if (!state.rule && state.current >= 9) return [
+      {id:'legacy', title:'薪传 · 项目筹备', icon:'minecraft:lantern', page:'legacy_project', lines:[gray('选择工坊或远征项目，分阶段投入材料并选补给'), gray(projectHistory(p))]},
+      {id:'building', title:'建设 · 采购与布局', icon:'minecraft:stone_bricks', page:'shop', lines:[gray('用供货收入购买建材与补给；自行建设')]},
+      {id:'collection', title:'收藏 · 继续积累', icon:'minecraft:item_frame', page:'collections', lines:[gray('保留素材或交收藏，自己选择')]}, side];
+    if (!state.rule && state.current >= 7) return [
+      {id:'production', title:'工坊 · 通量供电与储能', icon:'fluxnetworks:flux_plug', page:'handbook_tech', lines:[gray('原生通量粉连接已有发电与工厂；运行待验证')]},
+      {id:'storage', title:'存储 · AE2 自动合成', icon:'ae2:molecular_assembler', page:'handbook_tech', lines:[gray('样板、供应器与装配室；共享和运行未验证')]},
+      {id:'adventure', title:'冒险 · 暮色黑暗高塔', icon:'twilightforest:magic_map', page:'handbook_trial', lines:[gray('远征准备、恶魂陷阱与战利品用途；推荐八阶')]},
+      {id:'income', title:'收入 · 委托与回收', icon:'lightmanscurrency:coin_copper', page:'orders', lines:[gray('先留设备和冒险用料')]}, side,
+      {id:'growth', title:'成长 · 技能与收藏', icon:'minecraft:iron_pickaxe', page:'skills', lines:[gray('继续积累等级；下次晋升尚未配置')]}];
+    if (!state.rule && state.current >= 6) return [
+      {id:'production', title:'工坊 · 净化室与高级矿物', icon:'mekanism:purification_chamber', page:'handbook_tech', lines:[gray('强化合金与进阶电路投入设备；运行待验证')]},
+      {id:'storage', title:'存储 · AE2 自动合成', icon:'ae2:molecular_assembler', page:'handbook_tech', lines:[gray('样板、供应器、装配室与合成单元；共享和运行未验证')]},
+      {id:'adventure', title:'冒险 · 末地与暮色', icon:'minecraft:ender_pearl', page:'travel', lines:[gray('入口目前无新增阶位硬门；先留好返程')]},
+      {id:'income', title:'收入 · 委托与回收', icon:'lightmanscurrency:coin_copper', page:'orders', lines:[gray('先留设备和冒险用料')]}, side,
+      {id:'growth', title:'成长 · 技能与收藏', icon:'minecraft:iron_pickaxe', page:'skills', lines:[gray('继续积累等级；下次晋升尚未配置')]}];
+    if (!state.rule && state.current >= 5) return [
+      {id:'production', title:'工坊 · 富集工厂与储能', icon:'mekanism:basic_enriching_factory', page:'handbook_tech', lines:[gray('富集工厂、储能与农产柴油机转电；运行待验证')]},
+      {id:'storage', title:'存储 · AE2 基础网络', icon:'ae2:drive', page:'handbook_tech', lines:[gray('存储元件、驱动器、终端与供电；实际运行待验证')]},
+      {id:'adventure', title:'冒险 · 地下花园', icon:'undergarden:catalyst', page:'handbook_trial', lines:[gray('Cloggrum 可制作能量板，原生装备路线保留')]},
+      {id:'income', title:'收入 · 委托与回收', icon:'lightmanscurrency:coin_copper', page:'orders', lines:[gray('先留设备、冒险与生产补给')]}, side,
+      {id:'growth', title:'成长 · 技能与收藏', icon:'minecraft:iron_pickaxe', page:'skills', lines:[gray('继续积累等级；下次晋升尚未配置')]}];
+    if (!state.rule && state.current >= 4) return [
+      {id:'production', title:'工坊 · 基础工业', icon:'mekanism:enrichment_chamber', page:'handbook_tech', lines:[gray('冶金灌注、富集与熔炼；运行待验证')]},
+      {id:'adventure', title:'冒险 · 地下花园', icon:'undergarden:catalyst', page:'handbook_trial', lines:[gray('原生催化剂、矿物与装备；实际旅行待验证')]},
+      {id:'income', title:'收入 · 委托与回收', icon:'lightmanscurrency:coin_copper', page:'orders', lines:[gray('先留生产与冒险补给')]}, side,
+      {id:'growth', title:'成长 · 技能与收藏', icon:'minecraft:iron_pickaxe', page:'skills', lines:[gray('继续积累等级；下次晋升尚未配置')]}];
+    if (!state.rule) return [
+      {id:'production', title:'工坊 · 动能转电', icon:'createaddition:alternator', page:'handbook_tech', lines:[gray('纤维与铜板压铜线，组装交流发电机')]},
+      {id:'magic', title:'魔法 · 自动魔源', icon:'ars_nouveau:agronomic_sourcelink', page:'handbook_magic', lines:[gray('农艺链接、魔源罐与作物接续原生魔源生产')]},
+      {id:'adventure', title:'冒险 · 猎场 IV 与暮色', icon:'minecraft:spectral_arrow', page:'handbook_trial', lines:[gray('猎场遗迹、混合敌人与暮色采集；出发前留好返程')]},
+      {id:'income', title:'收入 · 交付生产成果', icon:'lightmanscurrency:coin_copper', page:'orders', lines:[gray('委托与系统回收都有实际用途')]}, side,
+      {id:'growth', title:'成长 · 继续技能与收藏', icon:'minecraft:iron_pickaxe', page:'skills', lines:[gray('四阶继续积累等级与技能；下一次晋升尚未配置')]}];
+    var rule = state.rule, trialName = state.target >= 8 ? '末地龙本人战斗' : state.target === 7 ? '末地步行' : state.target === 6 ? '暮色步行' : state.target === 1 ? '猎场 I' : state.target === 2 ? '猎场 II' : state.target === 3 ? '猎场 III 与下界' : '猎场 IV';
+    var offer = state.target >= 6 ? null : LDServices.preview(p, rule.trial_criteria.region);
+    var rows = [
+      {id:'research', title:'研究 · ' + (state.research ? '已完成' : state.target === 1 ? '科技魔法任选' : state.target === 2 ? '制造加工设备' : state.target === 3 ? '制造搅拌器与鼓风机' : state.target === 9 ? '制造末影箱与书架' : state.target === 8 ? '制造化工设备' : state.target === 7 ? '制造净化室与合成单元' : state.target === 6 ? '制造驱动器与终端' : state.target === 5 ? '制造灌注机与富集室' : '制造魔源链接与罐'), icon:'minecraft:book', page:'handbook_research', lines:[gray(state.target === 1 ? '本人研究现在就能准备，不必等等级' : state.target === 2 ? '二阶亲手制造压机与磨石，完成设备研究' : state.target === 3 ? '三阶亲手制造动力搅拌器与鼓风机' : state.target === 9 ? '九阶本人亲手制造末影箱与书架' : state.target === 8 ? '八阶亲手制造加压反应室与太阳能中子活化器' : state.target === 7 ? '七阶亲手制造净化室与合成单元；只证明制造' : state.target === 6 ? '六阶亲手制造驱动器与终端；只证明制造' : state.target === 5 ? '五阶亲手制造灌注机与富集室；只证明制造' : '四阶亲手制造农艺魔源链接器与魔源罐；只证明制造')]},
+      {id:'materials', title:'材料 · ' + (state.items.some(function(r) { return r.missing > 0; }) ? '查看加工与留料' : '已备齐'), icon:'minecraft:iron_ingot', page:'handbook_materials', lines:[gray('实时交付缺口；点击每种材料查看来路')]},
+      {id:'coins', title:'收入 · ' + (state.balance < rule.coins ? '晋升还差 ' + (rule.coins - state.balance) + ' 铜' : '晋升费用已齐'), icon:'lightmanscurrency:coin_copper', page:'orders', lines:[gray('委托、系统回收和收藏奖励可并行'), gray('旅行路费另计，晋升需 ' + rule.coins + ' 铜')]},
+      {id:'trial', title:'冒险 · ' + trialName + (state.trial ? '试炼已齐' : '本人试炼'), icon:'minecraft:iron_sword', page:'handbook_trial', lines:[gray(state.target === 9 ? '复用本人此前有效末地龙战收据' : state.target === 8 ? '本人近战、原版弓弩或法术书参与末地龙战斗' : state.target >= 6 ? '本人步行探索；先留好返程点' : '探索与本人击败记录；不必等到晋升级别'), state.target >= 8 ? gray('认证本人近战、原版箭或指定法术有效贡献') : state.target === 7 ? gray('末地入口现无新增阶位硬门') : state.target === 6 ? gray('暮色入口现无新增阶位硬门') : offer.available ? gray('当前路费 ' + offer.cost + ' 铜，先留好返程点') : yellow(offer.reason)]}, side,
+      {id:state.ready ? 'ready' : 'level', title:state.ready ? '条件已齐 · 办理晋升' : '成长 · Lv' + state.level + ' / ' + rule.level, icon:'minecraft:nether_star', page:'promotion', lines:[gray(state.ready ? '核对材料和金币后确认交付' : '技能、采集与收藏积累火候，其他准备同时进行')]}];
+    if (state.ready) rows.unshift(rows.pop());
+    return rows;
   }
   function footprints(p) {
     return '足迹 ' + cfg.dims.map(function (d) {
@@ -414,8 +455,11 @@ var LDGui = (() => {
   }
   function gearLines(p, s) {
     if (!Ingredient.of(quench.weapon_tag).test(s) && !Ingredient.of(quench.armor_tag).test(s)) return [gray('不能淬炼')];
-    var n = LDQuench.level(p.server, s), lines = [yellow('淬炼 +' + n)];
+    var n = LDQuench.level(p.server, s), summary = XHCombat.summary(p);
+    var lines = [yellow('淬炼存储 +' + n + ' · 当前有效 +' + Math.min(n, summary.quenchLimit)),
+      gray('本阶有效及提交上限 +' + summary.quenchLimit + '；超出部分保留，开放后恢复')];
     if (n >= quench.max_level) lines.push(gray('已满 +' + quench.max_level));
+    else if (n >= summary.quenchLimit) lines.push(gray('本阶不能继续淬炼'));
     else {
       var step = quench.steps[n];
       lines.push(Text.gray(Text.of('下一级要 ').append(itemName(step.material)).append(Text.of(' ×1'))));
@@ -473,7 +517,7 @@ var LDGui = (() => {
     put(gui, 0, 1, Item.of('minecraft:lime_stained_glass_pane'), gold('成长'), []);
     var steps = safe('下一步', function () { return nextSteps(p); }, []);
     nav(gui, st, p, 'next', 2, 1, 'minecraft:compass', '下一步',
-      [gray(steps.length ? steps[0].title : '点开看看最近能做什么'), gray('点开看三条')]);
+      [gray(steps.length ? steps[0].title : '点开看看最近能做什么'), gray('研究、收入、收藏、材料与冒险可并行')]);
     nav(gui, st, p, 'skills', 3, 1, 'minecraft:iron_sword', '技能', rows.map(function (r, i) {
       return gray(r ? r.name + ' Lv.' + r.level : LDSkills.cfg.cats[CAT_ORDER[i]].name + ' 暂时读不到');
     }));
@@ -511,6 +555,7 @@ var LDGui = (() => {
     nav(gui, st, p, 'social', 2, 4, 'minecraft:white_banner', '伙伴与领地',
       [gray('在线 ' + p.server.getPlayerList().getPlayerCount() + ' 人'), gray(teamLine(t)), gray('已认领 ' + claimed(p) + ' 块')]);
     nav(gui, st, p, 'books', 3, 4, 'minecraft:book', '指南书', [gray(cfg.books.length + ' 本')]);
+    nav(gui, st, p, 'living_expedition', 5, 4, 'farmersdelight:chicken_sandwich', '生活 · 远征口粮', [gray('牧场三明治与渔港饭卷，带走或交轮值委托')]);
     put(gui, 4, 4, Item.of('minecraft:writable_book'), gold('更新记录'), changelogLines());
     closeButton(gui, p, 4, 5);
   }
@@ -537,7 +582,7 @@ var LDGui = (() => {
       [gray(bosses.some(function (b) { return b.count === null; }) ? '暂时读不到' :
         '已击败 ' + bosses.filter(function (b) { return b.count > 0; }).length + '/' + cfg.bosses.length)]);
     nav(gui, st, p, 'gates', 2, 2, cfg.gates.length ? Item.of('gateways:gate_pearl[gateways:gateway="' + cfg.gates[0] + '"]') : Item.of('gateways:gate_pearl'),
-      '讨伐门', [gray('拿门珍珠对空地右键，打完几波拿装备')]);
+      '讨伐门', [gray('原有讨伐与混合挑战；先看开门地点和共享奖励')]);
     nav(gui, st, p, 'epoch', 5, 2, LDEpoch.cfg.relic, LDEpoch.cfg.name + '·终极门',
       [gray('已备 ' + ep.ready + '/' + ep.total + ' 样'), gray('查看四料缺口与首获名单')]);
     var day = dayIndex(p), season = seasonData(p), tick = Number(p.server.overworld().getDayTime()) % 24000;
@@ -571,16 +616,17 @@ var LDGui = (() => {
       [gray('不在上面四料里，别混在一起'), gray('拿去合 Mek 终极电路'), gray('攒够2块再动')]);
   }
   function stageActions(gui, st, p, y) {
-    if (LDLevel.stage(p) < 1) return;
-    var detail = LDLevel.cfg.civilization.details[LDLevel.stage(p)];
+    var current = LDLevel.stage(p);
+    if (current < 1) return;
+    var detail = LDLevel.cfg.civilization.details[current];
     nav(gui, st, p, 'handbook_tech', 1, y, 'create:mechanical_press', '科技 · 本阶生产',
-      [gray(detail.technology), gray('查看已开放的研磨、压制与搭建指引')]);
+      [gray(detail.technology), gray('查看具体加工、研究与收益用途')]);
     nav(gui, st, p, 'handbook_magic', 4, y, 'ars_nouveau:worn_notebook', '魔法 · 本阶入门',
-      [gray(detail.magic), gray('查看基础灌注与法术学习入口')]);
-    var offer = LDServices.preview(p, 'hunting_2');
+      [gray(detail.magic), gray('查看法术书、学习材料与组合路线')]);
+    var key = current >= 3 ? 'hunting_4' : current >= 2 ? 'hunting_3' : 'hunting_2', offer = LDServices.preview(p, key);
     put(gui, 7, y, Item.of(offer.icon), gold(offer.name + ' · 查看报价'),
       [gray(detail.adventure), offer.available ? gray('当前路费 ' + offer.cost + ' 铜，确认前不扣费') : yellow(offer.reason)],
-      offer.available ? function () { quoteService(gui, st, p, 'hunting_2'); } : null);
+      offer.available ? function () { quoteService(gui, st, p, key); } : null);
     nav(gui, st, p, 'services', 7, 4, 'minecraft:map', '全部路线与已付行程', [gray('继续已付款行程、退款或查看其他路线')]);
   }
   function profile(gui, st, p) {
@@ -590,6 +636,52 @@ var LDGui = (() => {
     var reward = next ? Text.gray(Text.of('下档奖励 ' + next.level + ' 级：')).append(Text.gray(itemsText(next.items))) : gray('等级奖励已全部解锁');
     put(gui, 4, 1, head(nameOf(p)), gold(nameOf(p)), profileLines(p, rows).concat(LDLevel.parts(p).map(s =>
       gray(s.name + ' ' + s.got + (s.max === null ? '（每周前' + LDLevel.cfg.weekly_cap + '全额，之后20%）' : '/' + s.max) + ' · ' + s.how)), [reward, gray(footprints(p))]));
+    var combat = XHCombat.summary(p), protection = combat.protection;
+    var combatLines = [gray('火候存储 ' + combat.storedLevel + ' · 属性按有效等级 ' + combat.growthLevel + ' 计算'),
+      gray('技能收益本阶上限 ' + combat.skillLimit + ' · 淬炼上限 +' + combat.quenchLimit),
+      gray('资产、经验和存储等级保留；超阶贡献开放后恢复'),
+      gray('Iron 法强与冷却共享本阶空间；面板原值不是最终法术伤害'),
+      gray('神化普通输出、防护、回复共享专精空间；选择突出方向'),
+      gray('深渊帷幕：' + (protection.available ? '具备文明资格' : '尚无文明资格') + '；仍需学习、资源和原生冷却'),
+      gray(protection.nativeLaterStage ? '帷幕有效等级、持续与空窗按后续规则' :
+        '帷幕有效最高 ' + protection.effectiveLevelMax + ' 级 · 最长 ' + protection.durationSecondsMax + ' 秒 · 预留窗后等待 ' + protection.minimumGapSeconds + ' 秒'),
+      gray('旧/他源保护保持原生；只管两处今后新增授予'),
+      gray('神化普通属性按本阶保留专精收益；底装与原组件保留'),
+      gray('手套其他技能、圣坠其他能力及其余遗物未纳管'),
+      gray('Ars毒化、自动化、未知归属及神化隐藏能力仍未纳管')];
+    var ars = combat.ars;
+    combatLines.push(gray(ars.limited ? 'Ars伤害直伤：原生正收益共享基础值×' + ars.positiveMultiplierMax.toFixed(2) + '，负项另扣' : 'Ars本人直伤/治疗后续阶沿原生，尚未定平衡'));
+    combatLines.push(gray(ars.healAvailable ? (ars.limited ? 'Ars治疗/亡灵反转同档预算；治疗仍需研究、资源与原生资格' : 'Ars治疗仍需原生研究与资源') : 'Ars治疗与亡灵反转需二阶；旧书与组件保留'));
+    combatLines.push(gray('只管有明确本人归属的施法；实际伤害/回复还受目标和其他效果影响'));
+    var reduction = combat.apothic.damageReduction;
+    combatLines.push(gray(reduction.limited ? '神化独立减伤当前合计上限 ' + (100 * reduction.cap).toFixed(1) + '%（须匹配伤害）' : '独立减伤后续阶沿原生，尚未定平衡'));
+    combatLines.push(gray('神化护甲、生命、闪避与回复越多，额外减伤空间越小'));
+    combatLines.push(gray('基础护甲与保护附魔保留；上限不代表已装备的减伤'));
+    var rage = combat.relics.rageGlove;
+    combatLines.push(gray(rage.limited ? '狂怒手套直接攻击增量本阶至多 +' + (100 * rage.cap).toFixed(0) + '%（须原生能力生效）' : '狂怒手套后续阶沿原生，尚未定平衡'));
+    combatLines.push(gray('仅限手套该分支增量；不是整套伤害上限'));
+    combatLines.push(yellow('输出封顶后继续叠层，仍会增加原生受伤风险并刷新时间'));
+    combatLines.push(gray('停手待计时结束可退层；已有手套与交易均按本人当前阶'));
+    var locket = combat.relics.holyLocket;
+    combatLines.push(gray(locket.limited ? '圣坠新增保护：' + (locket.available ? '具备文明资格' : '需文明第' + (locket.requiredStage + 1) + '阶') +
+      '；仍需原生研究与击杀' : '圣坠后续阶新增保护沿原生，尚未定平衡'));
+    if (locket.limited) {
+      combatLines.push(gray('每次至多原生单次时长与' + locket.durationSecondsMax + '秒中的较小值；期间不续时'));
+      combatLines.push(gray('帷幕与多件圣坠共用等待；窗口后至少' + locket.minimumGapSeconds + '秒再授予'));
+      combatLines.push(gray(locket.initialized ? '共享授予等待约' + locket.waitSeconds + '秒（已有任一保护时仍拒绝）' :
+        '首次或重登/重生后首次尝试至少等待' + locket.minimumGapSeconds + '秒；旧计时继续保留'));
+      if (locket.existingEffectUnattributed) combatLines.push(yellow('已有帷幕/不灭保持原状；本桥不认来源，也不续时'));
+    }
+    combatLines.push(gray(locket.limited ? '帷幕与圣坠两处新增授予共享预约；取消也保留等待' :
+      '四阶起两处新授予沿原生；降阶后原有预约继续保留'));
+    combatLines.push(gray('已有、高阶及其他来源的保护未封顶，不保证全局空窗'));
+    combatLines.push(gray(locket.limited ? '帷幕仍受更严格原生冷却；重启无历史时保守等待' :
+      '后续阶新增保护未定平衡，仍需原生资格与资源'));
+    combatLines.push(gray('以下为部分普通词缀/宝石贡献（属性点，不是最终伤害）'));
+    combat.apothic.attributes.filter(function(a) { return a.raw > a.baseline + 0.000001; }).slice(0, 4).forEach(function(a) {
+      combatLines.push(Text.gray(Text.translate(a.translation)).append(gray(' · 当前贡献 +' + (a.effective - a.baseline).toFixed(3))));
+    });
+    put(gui, 0, 3, Item.of('minecraft:book'), gold('当前有效战力'), combatLines);
     [['HEAD', '头盔'], ['CHEST', '胸甲'], ['LEGS', '护腿'], ['FEET', '靴子']].forEach(function (a, i) {
       safe('装备 ' + a[0], function () {
         var s = p.getItemBySlot(ES[a[0]]);
@@ -608,25 +700,27 @@ var LDGui = (() => {
     ws.forEach(function (s, i) { put(gui, 5 + i, 3, s, null, gearLines(p, s)); });
     put(gui, 4, 4, Item.of('minecraft:smithing_table'), gold('怎么强化'),
       [gray('主手拿装备、副手拿淬炼料'), gray('蹲下右键锻造台'), gray('材料和每次手续费见上方装备'), gray('失败可能掉级、扣耐久，不会碎')]);
+    nav(gui, st, p, 'handbook_gems', 1, 4, 'apotheosis:gem_dust', '神化强化 · 操作与材料', [gray('查看重铸、镶嵌、宝石切割与本阶收益')]);
+    nav(gui, st, p, 'handbook_equipment', 4, 5, 'minecraft:diamond_chestplate', '装备与工坊 · 选一条制作路线', [gray('战士、魔艺护甲、铁魔法法袍、生产工具与材料加工')]);
     stageActions(gui, st, p, 2);
   }
   function promotion(gui, st, p) {
     var state = XHPromotion.progress(p), rule = state.rule;
-    if (state.current > 0) {
-      put(gui, 4, 2, Item.of('minecraft:nether_star'), green('首段晋升已完成'),
+    if (!rule) {
+      put(gui, 4, 2, Item.of('minecraft:nether_star'), green('本阶内容已开放'),
         levelData(p).lines.map(gray));
       stageActions(gui, st, p, 3);
       return;
     }
     var lines = [gray('等级 Lv' + state.level + ' / Lv' + rule.level),
-      state.research ? green('本人研究已完成') : yellow('本人研究尚未完成，水轮动力与基础灌注任选一路'),
-      state.trial ? green('猎场Ⅰ本人试炼已完成') : yellow('猎场Ⅰ本人试炼尚未完成'),
+      state.research ? green('本人研究已完成') : yellow(state.target === 1 ? '本人研究尚未完成，水轮动力与基础灌注任选一路' : state.target === 2 ? '本人研究尚未完成，请亲手制造二阶加工设备' : state.target === 3 ? '本人研究尚未完成，请亲手制造搅拌器与鼓风机' : state.target === 9 ? '本人研究尚未完成，请亲手制造末影箱和书架' : state.target === 8 ? '本人研究尚未完成，请亲手制造加压反应室与太阳能中子活化器' : state.target === 7 ? '本人研究尚未完成，请亲手制造净化室与合成单元' : state.target === 6 ? '本人研究尚未完成，请亲手制造驱动器与终端' : state.target === 5 ? '本人研究尚未完成，请亲手制造灌注机与富集室' : '本人研究尚未完成，请亲手制造农艺魔源链接器与魔源罐'),
+      state.trial ? green('本人试炼已完成') : yellow('本人试炼尚未完成'),
       gray('交付 ' + rule.coins + ' 铜 · 主背包 ' + state.balance + ' 铜')];
     state.items.forEach(row => lines.push(Text.gray(Text.of('材料 ').append(itemName(row.id))
       .append(Text.of(' ' + row.count + '/' + row.required + (row.missing ? ' · 还差 ' + row.missing : ' · 已备齐'))))));
     put(gui, 4, 1, Item.of('minecraft:nether_star'), gold('晋升' + LDLevel.cfg.stage_names[state.target]), lines);
     put(gui, 2, 3, Item.of('minecraft:lime_dye'), state.ready ? green('确认材料金币交付并晋升') : gray('条件尚未齐备'),
-      state.missing.length ? state.missing.map(yellow) : [yellow('交付上列材料和硬币，完成后立即获得本阶使用权')],
+      state.missing.length ? state.missing.map(yellow) : [yellow(state.target === 8 ? '交付钱料并晋升；装备防护与飞行仍按原生，整体强度未验' : '交付上列材料和硬币，完成后立即获得本阶使用权')],
       state.ready ? function () {
         var offered = st.promotionQuote;
         act(gui, st, p, function () {
@@ -635,8 +729,8 @@ var LDGui = (() => {
         });
       } : null);
     put(gui, 6, 3, Item.of('minecraft:book'), gold('本人研究与留料'), XHResearch.lines(p).map(gray));
-    nav(gui, st, p, 'handbook_research', 1, 2, 'minecraft:book', '两路本人研究', [gray('查看本人进度与材料来源')]);
-    nav(gui, st, p, 'handbook_trial', 3, 2, 'minecraft:iron_sword', '猎场试炼', [gray('查看本人探索和击败进度')]);
+    nav(gui, st, p, 'handbook_research', 1, 2, 'minecraft:book', state.target === 1 ? '两路本人研究' : state.target === 2 ? '二阶设备研究' : state.target === 3 ? '三阶加工研究' : state.target === 9 ? '九阶传承制造研究' : state.target === 8 ? '八阶化工设备制造研究' : state.target === 7 ? '七阶高级设备制造研究' : state.target === 6 ? '六阶存储设备制造研究' : state.target === 5 ? '五阶工业设备制造研究' : '四阶魔源设备制造研究', [gray('查看本人进度与材料来源')]);
+    nav(gui, st, p, 'handbook_trial', 3, 2, 'minecraft:iron_sword', state.target >= 8 ? '末地龙本人试炼' : state.target === 7 ? '末地步行试炼' : state.target === 6 ? '暮色步行试炼' : '猎场试炼', [gray('查看本人试炼进度')]);
     nav(gui, st, p, 'handbook_materials', 5, 2, 'minecraft:iron_ingot', '材料来路', [gray('点击每种材料查看取得方式')]);
     nav(gui, st, p, 'orders', 7, 2, 'lightmanscurrency:coin_copper', '赚取费用', [gray('主背包还差 ' + Math.max(0, rule.coins - state.balance) + ' 铜')]);
     st.promotionQuote = XHPromotion.quote(p);
@@ -645,75 +739,202 @@ var LDGui = (() => {
   function next(gui, st, p) {
     var rows = safe('下一步', function () { return nextSteps(p); }, []);
     console.info('[ldtel] next ' + nameOf(p) + ' ' + rows.map(function (r) { return r.id; }).join(','));
-    if (!rows.length) {
-      put(gui, 4, 2, Item.of('minecraft:compass'), gold('暂时没有推荐'), [gray('背包和等级还没给出建议')]);
-      return;
-    }
-    rows.slice(0, 3).forEach(function (r, i) {
-      var x = 2 + i * 2;
-      if (r.page) nav(gui, st, p, r.page, x, 2, r.icon, r.title, (r.lines || []).slice(0, 3).concat(cellNotes('next_page', r.page)));
-      else put(gui, x, 2, Item.of(r.icon), gold(r.title), r.lines || []);
+    rows.slice(0, 6).forEach(function (r, i) {
+      nav(gui, st, p, r.page, 1 + (i % 3) * 3, 1 + Math.floor(i / 3) * 2, r.icon, r.title, (r.lines || []).slice(0, 3));
     });
-    nav(gui, st, p, 'travel', 4, 4, 'minecraft:compass', '死亡后与回家', [gray('控制设置中可查看死亡历史按键与地点'), gray('找回自己的遗体；先确认沿途安全'), gray('旅行页可查看回家与上一个位置')]);
+    nav(gui, st, p, 'travel', 4, 4, 'minecraft:compass', '回家与死亡找回', [gray('出发前保存自己的家或远行点'), gray('查看死亡历史与遗体位置，先确认沿途安全')]);
   }
   function handbookResearch(gui, st, p) {
-    var lines = XHResearch.lines(p);
-    put(gui, 4, 1, Item.of('minecraft:book'), gold('本人研究 · 两路任选'), lines.map(gray));
-    nav(gui, st, p, 'handbook_tech', 2, 2, 'create:water_wheel', '科技 · 水轮动力', [gray('本人制作合金、传动杆，放置水轮并通水检查')]);
-    nav(gui, st, p, 'handbook_magic', 6, 2, 'ars_nouveau:imbuement_chamber', '魔法 · 基础灌注', [gray('本人放置灌注室并完成一次灌注')]);
-    nav(gui, st, p, 'handbook_materials', 4, 4, 'minecraft:iron_ingot', '晋升留料', [gray('无论选哪路，晋升仍需两类材料')]);
+    var state = XHPromotion.progress(p), first = state.current === 0;
+    put(gui, 4, 1, Item.of('minecraft:book'), gold(first ? '本人研究 · 两路任选' : state.current === 1 ? '本人研究 · 二阶设备制造' : state.current === 2 ? '本人研究 · 三阶加工设备' : state.current === 3 ? '本人研究 · 四阶魔源设备制造' : '本人研究记录'), XHResearch.lines(p).map(gray));
+    nav(gui, st, p, 'handbook_tech', 2, 2, first ? 'create:water_wheel' : 'create:mechanical_press', first ? '科技 · 水轮动力' : state.current === 1 ? '压机与磨石 · 本人制造' : state.current === 2 ? '搅拌器与鼓风机 · 本人制造' : state.current === 6 ? '高级设备 · 本人制造' : state.current >= 7 ? '化境 · 通量与储能' : state.current === 5 ? '存储设备 · 本人制造' : state.current === 4 ? '工业设备 · 本人制造' : '魔源设备 · 本人制造',
+      [gray(first ? '本人制作合金、传动杆，放置水轮并通水检查' : state.current === 1 ? '在二阶本人亲手合成两台设备；购买成品不记研究' : state.current === 2 ? '在三阶亲手合成搅拌器与鼓风机；购买不计' : state.current === 6 ? '七阶亲手制造净化室和合成单元；不证明运行' : state.current >= 7 ? '通量网络与储能路线；实际运行待验证' : state.current === 5 ? '六阶亲手制造驱动器与终端；不证明联网或运行' : state.current === 4 ? '五阶亲手制造灌注机与富集室；不证明运行' : '四阶亲手制造链接器与魔源罐；不证明运行')]);
+    nav(gui, st, p, 'handbook_magic', 6, 2, 'ars_nouveau:imbuement_chamber', first ? '魔法 · 基础灌注' : '魔法 · 辅助生产',
+      [gray(first ? '本人放置灌注室并完成一次灌注，可替代科技研究' : '魔源宝石继续留作晋升，法术辅助收获与探索')]);
+    nav(gui, st, p, 'handbook_materials', 4, 4, 'minecraft:iron_ingot', '晋升留料', [gray('核对当前晋升的交付材料与加工投入')]);
+  }
+  function handbookRoutes(gui, st, p, kind) {
+    var current = Math.min(kind === 'technology' || kind === 'adventure' ? 7 : 5, Number(LDLevel.stage(p)));
+    var routes = ((handbookCfg.routes || {})[kind] || []).filter(function (r) { return Number(r.stage) === current; });
+    var slots = routes.length === 4 ? [0, 2, 6, 8] : [1, 4, 7];
+    routes.slice(0, slots.length).forEach(function (r, i) {
+      var lines = r.lines.map(gray), x = slots[i];
+      if (r.page) nav(gui, st, p, r.page, x, 2, r.item, r.title, lines);
+      else put(gui, x, 2, Item.of(r.item), gold(r.title), lines);
+    });
   }
   function handbookTech(gui, st, p) {
     var current = LDLevel.stage(p);
     put(gui, 4, 1, Item.of('create:water_wheel'), gold(current > 0 ? '科技 · 本阶生产' : '水轮动力 · 本人研究'),
-      (current > 0 ? [LDLevel.cfg.civilization.details[current].technology, '已有水轮可继续供动力，无需重做首晋研究'] : XHResearch.lines(p).slice(0, 2)).map(gray));
-    put(gui, 2, 2, Item.of('create:andesite_alloy'), gold('安山合金与传动杆'), [gray('采安山岩和铁矿；铁锭合成铁粒'), gray('工作台以安山岩和铁粒合金，再合成传动杆'), gray('研究记录要求本人亲手制作')]);
-    put(gui, 6, 2, Item.of('create:water_wheel'), gold('搭建水轮'), [gray('木板和传动杆合成水轮'), gray('本人放置后引水使其转动，再右键检查')]);
-    if (current > 0) {
-      [['create:millstone', '研磨'], ['create:mechanical_press', '压制']].forEach(function (r, i) {
-        var required = LDAccess.itemStage(Item.of(r[0]));
-        put(gui, 2 + i * 4, 3, Item.of(r[0]), gold(r[1]), LDAccess.allowed(p, required) ?
-          [green('本阶已开放使用'), gray('在 JEI 搜索本物品查看制作与加工配方'), gray('按住 W 查看搭法，再接入已有旋转动力'), gray('产物可留作生产，或查看收藏与委托需求')] :
-          [yellow('需要文明' + LDLevel.cfg.stage_names[required])]);
+      (current > 0 ? [LDLevel.cfg.civilization.details[current].technology, '已有水轮继续供动力；JEI查看配方，按住W查看搭法'] : XHResearch.lines(p).slice(0, 2)).map(gray));
+    if (current === 0) {
+      put(gui, 2, 2, Item.of('create:andesite_alloy'), gold('安山合金与传动杆'), [gray('采安山岩和铁矿；铁锭拆铁粒'), gray('工作台用安山岩与铁粒合金，再合传动杆'), gray('本人亲手制作才计入水轮研究')]);
+      put(gui, 6, 2, Item.of('create:water_wheel'), gold('搭建水轮'), [gray('木板和传动杆合成水轮'), gray('本人放置后引水使其转动，再右键检查')]);
+    } else {
+      handbookRoutes(gui, st, p, 'technology');
+      nav(gui, st, p, 'handbook_research', 4, 3, 'minecraft:book', current === 1 ? '查看二阶本人制造研究' : current === 2 ? '查看三阶本人加工研究' : '查看本人研究', XHResearch.lines(p).slice(0, 3).map(gray));
+    }
+    nav(gui, st, p, 'workshop', 7, 1, 'mekanism:metallurgic_infuser', '共享工坊 · 设备管理', [gray('先看准附近灌注机或富集室，再打开菜单'), gray('登记、队伍共享、查看资格与交接')]);
+    put(gui, 1, 3, Item.of('minecraft:paper'), gold('压机离线运行'),
+      [gray('旧离线证书需本人上线核定，再正常下线重签'), gray('当前合法合格共有人可维持；无有效资格时压机拒绝运行')]);
+    nav(gui, st, p, 'handbook_gems', 0, 2, 'apotheosis:gem_dust', '神化强化 · 操作与材料', [gray('查看重铸、镶嵌、宝石切割与本阶收益')]);
+    nav(gui, st, p, 'tools', 1, 4, 'minecraft:crafting_table', '打开随身工具', [gray('工作台和其他工具入口')]);
+    nav(gui, st, p, 'handbook_materials', 4, 4, 'minecraft:iron_ingot', '晋升材料与加工', [gray('板材、宝石与骨料的实时缺口')]);
+    nav(gui, st, p, 'orders', 7, 4, 'lightmanscurrency:coin_copper', '生产成果换收入', [gray('委托看今日收货；交付前留好晋升与设备用料')]);
+    nav(gui, st, p, 'handbook_equipment', 4, 5, 'create:goggles', '装备与工坊 · 把材料做成用品', [gray('板件做工具，战利品做皮革、骨箭和法袍')]);
+    nav(gui, st, p, 'shop_sell', 7, 3, 'minecraft:hopper', '余量直接回收', [gray('板材、面粉、墨水和石英按当日报价回收'), gray('回收价格会递减，全服共用市场额度')]);
+  }
+  function workshop(gui, st, p) {
+    var selected = st.workshopSelection, lines = [];
+    if (selected) {
+      try { lines = XHWorkshop.selectedAction(p, selected, 'status', ''); }
+      catch (err) { lines = [failureMessage(err)]; }
+    } else lines = [st.workshopError || '未选中设备。', '关掉菜单，看准8格内设备，再用 /ld-workshop open 打开。'];
+    put(gui, 4, 1, Item.of(selected && selected.kind === 'mekanism:enrichment_chamber' ? 'mekanism:enrichment_chamber' : 'mekanism:metallurgic_infuser'), gold(selected ? '已选择 · ' + (selected.kind === 'mekanism:enrichment_chamber' ? '富集室' : '冶金灌注机') : '先选中设备'), lines.map(gray));
+    function button(x, y, icon, title, op, desc) {
+      put(gui, x, y, Item.of(icon), gold(title), desc.map(gray).concat([yellow('点击执行；会重新核对设备与身份')]), function () {
+        act(gui, st, p, function () { return XHWorkshop.selectedAction(p, st.workshopSelection, op, '').join(' '); });
       });
     }
-    nav(gui, st, p, 'tools', 2, 4, 'minecraft:crafting_table', '打开随身工具', [gray('工作台和其他工具入口')]);
-    nav(gui, st, p, 'col_engineering', 6, 4, 'minecraft:item_frame', '工程收藏', [gray('上交前把晋升所需移出主背包')]);
+    button(1, 2, 'minecraft:writable_book', '登记本人新放设备', 'register', ['本人达到设备资格并亲自放置；旧机不可认领']);
+    button(3, 2, 'minecraft:lime_dye', '共享给当前队伍', 'share', ['先在队伍页邀请队友；合格成员提供设备资格']);
+    button(5, 2, 'minecraft:red_dye', '关闭队伍共享', 'unshare', ['队伍成员由 FTB Teams 管理；已打开界面不会强关']);
+    button(7, 2, 'minecraft:chest', '接受管理交接', 'accept', ['须收到邀请；双方在线靠近，本人达到设备资格']);
+    nav(gui, st, p, 'workshop_handoff', 1, 3, 'minecraft:player_head', '向队员交接管理', [gray('选择在线队员发送60秒邀请'), gray('接收前设备仍由原管理者负责')]);
+    nav(gui, st, p, 'players', 4, 3, 'minecraft:white_banner', '邀请或管理队伍', [gray('在线玩家页右键邀请；移除用 FTB Teams')]);
+    put(gui, 7, 3, Item.of('minecraft:iron_ingot'), gold('合作做什么'), [gray('队友可供料取产；原生安全与领地规则仍生效'), gray('碳灌铁→钢粉→钢锭；钢与奥术精华做奥术锭'), gray('富集铁矿得铁粉，熔炼成锭；奥术锭可做法力戒指'), gray('本人制造研究不能由队友代签；实际运行待验证')]);
+    put(gui, 4, 4, Item.of('minecraft:book'), gold('如何选设备'), [gray('关闭菜单，看准8格内设备，输入 /ld-workshop open'), gray('或看准设备后从科技·本阶生产打开本页'), gray('原生物流和持续生产不由此管理；材料请双方约定')]);
+  }
+  function workshopHandoff(gui, st, p) {
+    var players = p.server.getPlayerList().getPlayers(), other = [];
+    for (var i = 0; i < players.size(); i++) if (String(players.get(i).uuid) !== String(p.uuid)) other.push(players.get(i));
+    other.sort(function (a, b) { return nameOf(a).localeCompare(nameOf(b)); });
+    if (!other.length) put(gui, 4, 2, Item.of('minecraft:paper'), gold('暂无其他在线玩家'), []);
+    other.slice(0, 28).forEach(function (q, i) {
+      var xy = grid(i), n = nameOf(q);
+      put(gui, xy[0], xy[1], head(n), gold(n), [gray('仅当前共享队员可收到邀请'), yellow('点击发送60秒交接邀请')], function () {
+        act(gui, st, p, function () { return XHWorkshop.selectedAction(p, st.workshopSelection, 'offer', n).join(' '); });
+      });
+    });
+  }
+  function handbookEquipment(gui, st, p) {
+    var current = Number(LDLevel.stage(p));
+    (handbookCfg.equipment.routes || []).slice(0, 6).forEach(function (r, i) {
+      var lines = r.summary.map(gray);
+      lines.push(current >= r.stage ? green('本阶建议路线，点击查看原料与步骤') : yellow('建议文明第' + (r.stage + 1) + '阶展开，可先预览备料'));
+      put(gui, 1 + (i % 3) * 3, 1 + Math.floor(i / 3) * 2, Item.of(r.item), gold(r.title), lines,
+        function () { st.equipmentRoute = r.id; go(gui, st, p, 'handbook_equipment_detail'); });
+    });
+    nav(gui, st, p, 'tools', 1, 4, 'minecraft:crafting_table', '随身工具', [gray('普通合成用工作台；机器与附魔装置须自己搭建')]);
+    nav(gui, st, p, 'gates', 4, 4, 'minecraft:crossbow', '材料与补给 · 混合讨伐', [gray('交叉火线、炼药伏击及原有门的钥匙、风险与奖励')]);
+    nav(gui, st, p, 'orders', 7, 4, 'lightmanscurrency:coin_copper', '富余再交委托', [gray('先留装备、晋升和研究用料；委托有轮值与额度')]);
+  }
+  function handbookEquipmentDetail(gui, st, p) {
+    var rows = handbookCfg.equipment.routes || [];
+    var r = rows.filter(function (row) { return row.id === st.equipmentRoute; })[0] || rows[0];
+    if (!r) return;
+    put(gui, 4, 0, Item.of(r.item), gold(r.title), [gray('建议文明第' + (r.stage + 1) + '阶展开；机器、装备与法术仍按各自本人资格及原生条件')]);
+    r.steps.slice(0, 6).forEach(function (step, i) {
+      put(gui, 1 + (i % 3) * 3, 1 + Math.floor(i / 3) * 2, Item.of(step.item), gold((i + 1) + '. ' + step.title), step.lines.map(gray));
+    });
+    nav(gui, st, p, 'tools', 1, 4, 'minecraft:crafting_table', '打开随身工具', [gray('JEI查配方；机器、附魔装置与机械合成须搭建')]);
+    nav(gui, st, p, 'books', 4, 4, 'ars_nouveau:worn_notebook', '原生指南 · 搭法与能力', [gray('法术学习、改衣台、魔源与设备原生要求')]);
+    nav(gui, st, p, 'handbook_gems', 7, 4, 'apotheosis:gem_dust', '强化现有装备', [gray('词缀重铸、镶嵌与宝石切割；淬炼回个人页')]);
+  }
+  function handbookGems(gui, st, p) {
+    var current = Number(LDLevel.stage(p));
+    var tiers = [
+      ['一阶 · 初试切割', '碎裂 → 开裂', '1宝石粉 + 3废金属或1旧布'],
+      ['二阶 · 精细打磨', '开裂 → 有瑕', '3宝石粉 + 9废金属、3旧布或1晶片'],
+      ['三阶 · 精工成型', '有瑕 → 正常', '5宝石粉 + 27废金属、9旧布或3晶片等']
+    ];
+    tiers.forEach(function (row, i) {
+      put(gui, 1 + i * 3, 1, Item.of('apotheosis:gem_dust'), gold(row[0]),
+        [gray(current >= i ? '本阶已开放此级切割' : '晋升至该阶后开放'), gray(row[1]), gray(row[2]), gray('两颗同种同纯度宝石合一；具体配方看JEI')]);
+    });
+    put(gui, 1, 3, Item.of('minecraft:anvil'), gold('重铸 · 选择词缀'),
+      [gray('重铸台按配方消耗材料与经验，部分配方需符印'), gray('可在原生选项中选择；工作台和材料决定可用配方')]);
+    put(gui, 4, 3, Item.of('minecraft:smithing_table'), gold('镶嵌与拆解'),
+      [gray('在锻造台将合适的宝石装入空孔'), gray('拆解宝石可得宝石粉；装备拆解可获得强化材料')]);
+    put(gui, 7, 3, Item.of('minecraft:diamond_chestplate'), gold('收益与晋升'),
+      [gray('普通词缀和宝石的输出、防护、回复共享本阶空间'), gray('一至三阶晋升后空间扩大，受限贡献可恢复'), gray('品质、孔位和宝石原样保留；特殊效果另按各自规则计算')]);
   }
   function handbookMagic(gui, st, p) {
     var current = LDLevel.stage(p);
     put(gui, 4, 1, Item.of('ars_nouveau:imbuement_chamber'), gold(current > 0 ? '魔法 · 本阶入门' : '基础灌注 · 本人研究'),
-      current > 0 ? [gray(LDLevel.cfg.civilization.details[current].magic), gray('阶位开放使用资格；法术仍需学习并准备施法材料')] :
+      current > 0 ? [gray(LDLevel.cfg.civilization.details[current].magic), gray('使用资格、书等级、已学法术与魔力均需满足')] :
         [gray(XHResearch.lines(p)[0]), gray(XHResearch.lines(p)[2])]);
-    put(gui, 2, 2, Item.of('ars_nouveau:archwood_planks'), gold('准备灌注室'), [gray('奥术木板和金锭在工作台合成灌注室'), gray('请本人放置灌注室')]);
-    put(gui, 6, 2, Item.of('ars_nouveau:source_gem'), gold('制作魔源宝石'), [gray('本人右键投入青金石或紫水晶碎片'), gray('等待灌注完成；魔源不足时需要时间积累'), gray('收藏上交前把晋升用宝石移出主背包')]);
-    if (current > 0) nav(gui, st, p, 'books', 4, 3, 'ars_nouveau:worn_notebook', '学习组合与辅助法术',
-      [gray('领取或翻阅新生魔艺笔记，查看法术制作与组合'), gray('从已学会、且本阶允许的法术开始')]);
-    nav(gui, st, p, 'books', 2, 4, 'minecraft:book', '打开指南书', [gray('查看模组入门说明')]);
-    nav(gui, st, p, 'col_sorcery', 6, 4, 'minecraft:item_frame', '魔艺收藏', [gray('上交前把晋升所需移出主背包')]);
+    if (current === 0) {
+      put(gui, 2, 2, Item.of('ars_nouveau:archwood_planks'), gold('准备灌注室'), [gray('奥术木板和金锭在工作台合成灌注室'), gray('请本人放置灌注室')]);
+      put(gui, 6, 2, Item.of('ars_nouveau:source_gem'), gold('制作魔源宝石'), [gray('本人右键投入青金石或紫晶碎片并等灌注完成'), gray('收藏会自动保留当前晋升用宝石，制书用料另留')]);
+    } else {
+      handbookRoutes(gui, st, p, 'magic');
+    }
+    put(gui, 4, 3, Item.of('minecraft:book'), gold('法术与当前有效战力'),
+      [gray('Iron法强与冷却共享本阶空间；面板原值不是最终法术伤害'),
+        gray('文明资格不代替已学法术、资源和原生冷却'), gray('帷幕与圣坠新增授予共用本人等待；旧状态保留'),
+        gray('成长、Iron与淬炼及部分神化/遗物/Ars能力已有预算；其余能力未全覆盖'),
+        gray('资产和存储等级保留；超阶贡献开放后恢复')]);
+    nav(gui, st, p, 'books', 2, 4, 'ars_nouveau:worn_notebook', '魔艺笔记与指南书', [gray('按原生手册学习法术制作与组合')]);
+    nav(gui, st, p, 'handbook_equipment', 4, 4, 'ars_nouveau:battlemage_robes', '制作护甲与丝线', [gray('法师之花、三种基底、改衣与三阶升级')]);
+    nav(gui, st, p, 'col_sorcery', 6, 4, 'minecraft:item_frame', '魔艺收藏', [gray('晋升材料自动预留；法术书和研究用料请另留')]);
   }
   function handbookTrial(gui, st, p) {
-    var t = XHTrial.progress(p), state = XHPromotion.progress(p), rule = state.rule.trial_criteria, offer = LDServices.preview(p, 'hunting_1');
-    put(gui, 4, 1, Item.of('minecraft:iron_sword'), gold('猎场 I · 本人试炼'), [gray('探索：' + (t.exploration ? '已完成' : '未完成')), gray('自然僵尸：' + t.kills + '/' + t.required), gray('本人有效伤害至少 ' + (Number(rule.minimum_damage_fraction) * 100) + '%'), offer.available ? green('旅行服务已开放 · ' + offer.cost + ' 铜') : yellow('当前未开放：' + offer.reason)]);
-    var policy = XHHunting.cfg;
-    put(gui, 4, 3, Item.of('minecraft:paper'), gold('如何计入'), [gray('本人从安全落点步行，离开安全区后探索'),
-      gray('累计步行至少 ' + (Number(policy.exploration_walk_cm) / 100) + ' 米，并离落点至少 ' + policy.exploration_distance + ' 米'),
-      gray('本人参与击败区域内自然生成的僵尸'), gray('命令怪、刷怪笼和队友独杀不计')]);
-    var feeLines = [gray('本次路费 ' + offer.cost + ' 铜；确认前不会扣钱')];
-    if (state.current === 0 && !t.completed) {
-      var budget = Number(state.rule.coins) + Number(offer.cost);
-      feeLines.push(gray('如需乘驿站，晋升另留 ' + state.rule.coins + ' 铜；合计 ' + budget + ' 铜'));
-      feeLines.push(gray('主背包 ' + state.balance + ' 铜，连同留款还差 ' + Math.max(0, budget - state.balance) + ' 铜'));
+    var state = XHPromotion.progress(p), active = !!state.rule;
+    var key = active && state.target < 6 ? state.rule.trial_criteria.region : 'hunting_4', offer = state.target >= 6 && active ? null : LDServices.preview(p, key);
+    if (active && (state.target === 8 || state.target === 9)) {
+      var dragon = XHTrial.progress(p, 8);
+      put(gui, 4, 1, Item.of('minecraft:dragon_head'), gold('末地龙 · 本人战斗试炼'), [gray('本人贡献：' + (dragon.completed ? '已完成' : '未完成')), gray('生存近战、原版弓弩或指定法术累计有效伤害达龙最大生命20%，并完成正常龙战'), gray(state.target === 9 ? '复用本人八升九已签发收据；无需重打' : '八阶即可完成；收据也可用于九升十'), gray('仅原生战斗新龙计入；旧龙可依原生复召仪式再挑战'), gray('原版弓松弦或手持弩对空使用；本人箭未转属才计'), gray('本人法术书对空施放：仅投射物＋伤害两符文；炮台不计'), gray('装备防护、飞行与整体战力尚未纳管或验证')]);
+      nav(gui, st, p, 'promotion', 4, 4, 'minecraft:nether_star', '查看晋升', [gray('研究、等级与钱料可并行准备')]);
+    } else if (active && state.target === 7) {
+      var end = XHTrial.progress(p, 7);
+      put(gui, 4, 1, Item.of('minecraft:end_stone'), gold('末地 · 本人步行试炼'), [gray('本人步行探索：' + (end.completed ? '已完成' : '未完成')), gray('生存模式累计步行64米且离起点48米；传送或跨维度重新起步'), gray('末地入口目前无新增阶位硬门；备好返程与防坠物资')]);
+      nav(gui, st, p, 'promotion', 4, 4, 'minecraft:nether_star', '查看晋升', [gray('研究、等级与钱料可并行准备')]);
+    } else if (active && state.target === 6) {
+      var twilight = XHTrial.progress(p, 6);
+      put(gui, 4, 1, Item.of('minecraft:compass'), gold('暮色 · 本人步行试炼'), [gray('本人步行探索：' + (twilight.completed ? '已完成' : '未完成')), gray('生存模式累计步行24米且离起点20米；传送或跨维度重新起步'), gray('暮色入口目前无新增阶位硬门；出发前留好返程点')]);
+      nav(gui, st, p, 'promotion', 4, 4, 'minecraft:nether_star', '查看晋升', [gray('研究、等级与钱料可并行准备')]);
+    } else if (active) {
+      var t = XHTrial.progress(p, state.target), rule = state.rule.trial_criteria;
+      put(gui, 4, 1, Item.of('minecraft:iron_sword'), gold(offer.name + ' · 本人试炼'),
+        [gray('探索：' + (t.exploration ? '已完成' : '未完成')), gray((state.target === 1 ? '自然僵尸' : state.target === 2 ? '自然骷髅' : state.target === 3 ? '自然女巫' : state.target === 5 ? '自然骷髅' : '自然末影人') + '：' + t.kills + '/' + t.required),
+          gray('本人有效伤害至少 ' + (Number(rule.minimum_damage_fraction) * 100) + '%'), state.target === 3 ? gray('下界本人步行探索：' + (t.nether ? '已完成' : '未完成')) : gray('本人探索和战斗均须完成'), offer.available ? green('旅行已开放 · ' + offer.cost + ' 铜') : yellow(offer.reason)]);
+      var policy = XHHunting.cfg;
+      put(gui, 4, 3, Item.of('minecraft:paper'), gold('如何计入'), [gray('本人从安全落点步行，离开安全区探索'),
+        gray('累计步行至少 ' + (Number(policy.exploration_walk_cm) / 100) + ' 米，并离落点至少 ' + policy.exploration_distance + ' 米'),
+        gray('本人参与击败本区自然生成的指定怪物'), gray('命令怪、刷怪笼和队友独杀不计')].concat(state.target === 3 ? [gray('下界另步行24米并离起点20米；传送需重新起步')] : []));
+      nav(gui, st, p, 'promotion', 4, 4, 'minecraft:nether_star', t.completed ? '试炼已齐 · 查看晋升' : '查看其他晋升条件', [gray('研究、等级与钱料可并行准备')]);
+    } else {
+      put(gui, 4, 1, Item.of('minecraft:netherrack'), gold(LDLevel.stage(p) >= 7 ? '冒险 · 暮色黑暗高塔' : LDLevel.stage(p) >= 4 ? '冒险 · 地下花园与猎场 IV' : '冒险 · 暮色前期与猎场 IV'), [gray(LDLevel.cfg.civilization.details[LDLevel.stage(p)].adventure), gray(LDLevel.stage(p) >= 7 ? '推荐八阶；不是新增硬门，真实远征与战斗待验证' : '猎场 IV 遗迹可提供随机补给；实际探索与返程待验证')]);
+      handbookRoutes(gui, st, p, 'adventure');
+      nav(gui, st, p, 'profile', 4, 3, 'minecraft:book', '回看本阶能力', [gray('查看本阶生产、魔法和冒险入口')]);
     }
-    if (offer.available) put(gui, 6, 4, Item.of('minecraft:ender_pearl'), gold('查看猎场 I 报价'), feeLines,
-      function () { quoteService(gui, st, p, 'hunting_1'); });
-    nav(gui, st, p, 'promotion', 4, 4, 'minecraft:nether_star', t.completed ? '试炼已齐 · 查看晋升' : '查看其他晋升条件',
-      t.completed ? [gray('试炼不会代扣晋升钱料，点击核对并确认交付')] : [gray('研究、等级与钱料可并行准备')]);
+    var feeLines = offer ? [gray('当前路费 ' + offer.cost + ' 铜；确认前不扣费')] : [];
+    if (active) feeLines.push(gray('晋升另留 ' + state.rule.coins + ' 铜；主背包 ' + state.balance + ' 铜'));
+    if (offer && offer.available) put(gui, 6, 4, Item.of('minecraft:ender_pearl'), gold('查看' + offer.name + '报价'), feeLines,
+      function () { quoteService(gui, st, p, key); });
     nav(gui, st, p, 'services', 7, 2, 'minecraft:map', '全部路线与已付行程', [gray('已有付款请在此继续行程或退款')]);
-    nav(gui, st, p, 'travel', 2, 4, 'minecraft:compass', '回家与安全返程', [gray('查看免费回主城和回野外入口')]);
+    nav(gui, st, p, 'travel', 2, 4, 'minecraft:compass', '回家与安全返程', [gray('出发前保存家；传送页可免费回主城'), gray('回野外返回进城前位置；回家沿用家冷却')]);
   }
   function handbookMaterials(gui, st, p) {
     var state = XHPromotion.progress(p);
+    if (!state.rule) {
+      put(gui, 4, 1, Item.of('minecraft:nether_star'), green('本轮晋升已完成'), [gray('下一次晋升暂未配置，继续生产与冒险')]);
+      stageActions(gui, st, p, 2);
+      return;
+    }
+    if (state.current === 1 || state.current === 2 || state.current === 3 || state.current === 4 || state.current === 5 || state.current === 6 || state.current === 7 || state.current === 8) {
+      put(gui, 4, 1, Item.of('minecraft:nether_star'), gold(state.current === 8 ? '十阶晋升 · 九阶备料' : state.current === 7 ? '九阶晋升 · 八阶备料' : state.current === 1 ? '三阶晋升 · 二阶备料' : state.current === 2 ? '四阶晋升 · 三阶备料' : state.current === 6 ? '八阶晋升 · 七阶备料' : state.current === 5 ? '七阶晋升 · 六阶备料' : state.current === 4 ? '六阶晋升 · 五阶备料' : '五阶晋升 · 四阶备料'), [gray('下方是主背包实时交付量；设备、燃料与研究用料另计'), gray(state.current === 8 ? '精英电路、末地石、魔源宝石与福鲁伊克斯按现有路线备齐' : state.current === 7 ? '强化合金、精英电路、末地石与魔源宝石按现有路线备齐' : state.current === 1 ? '两种板材用压机；宝石继续灌注；骨来自猎场 II' : state.current === 2 ? '黄铜加热搅拌；下界采石英；宝石灌注，铁板压制' : state.current === 6 ? '末地石采集；强化合金、福鲁伊克斯与魔源宝石按现有路线加工' : state.current === 5 ? '强化合金、基础电路、福鲁伊克斯与魔源宝石按现有路线加工' : state.current === 4 ? '钢、灌注合金与基础电路取自五阶工业；魔源宝石继续灌注' : '铜线加工、末影珍珠、石英与魔源宝石均可在四阶备齐')]);
+      state.items.forEach(function(row, i) {
+        var data = handbookCfg.sources[String(row.id)];
+        var lines = [gray('已有 ' + row.count + ' / 需要 ' + row.required + ' · 还差 ' + row.missing)];
+        if (data) lines = lines.concat(data.lines.map(gray));
+        put(gui, 1 + i * 2, 2, Item.of(row.id), itemName(row.id), lines, data ? function() { st.handbookSource = String(row.id); go(gui, st, p, 'handbook_source'); } : null);
+      });
+      nav(gui, st, p, 'orders', 3, 4, 'lightmanscurrency:coin_copper', '赚取晋升费用', [gray('需要 ' + state.rule.coins + ' 铜，已有 ' + state.balance + ' 铜')]);
+      nav(gui, st, p, 'promotion', 5, 4, 'minecraft:nether_star', '查看晋升', [gray('研究、试炼和钱料实时核对')]);
+      return;
+    }
     var missing = function(id) {
       var row = state.items.filter(function(r) { return String(r.id) === id; })[0];
       return row ? Number(row.missing) : 0;
@@ -736,7 +957,7 @@ var LDGui = (() => {
         gray('铁/铜需熔 ' + (ironSmelt + copperSmelt) + ' 次' + (mayNeedChamber ? '；若需新造灌注室另熔金 ' + goldSmelt + ' 次' : '')),
         gray('按上述条件合计 ' + smelts + ' 次；连续无空烧按煤计另缺 ' + coalGap),
         gray('已有可用灌注室免新造；工具、空烧、其他燃料、研究及收藏另计'),
-        yellow('系统不会自动留料；上交前先移出主背包')]);
+        yellow('收藏会预留交付材料；设备、燃料和研究用料请另留')]);
     state.items.forEach(function(row, i) {
       var data = handbookCfg.sources[String(row.id)];
       var lines = [gray('交付：已有 ' + row.count + ' / 需要 ' + row.required + ' · 还差 ' + row.missing)];
@@ -775,16 +996,18 @@ var LDGui = (() => {
   }
   function skills(gui, st, p) {
     var rows = skillsData(p);
-    var xs = [1, 3, 5, 7];
+    var xs = [2, 4, 6];
     CAT_ORDER.forEach(function (cat, i) {
-      var r = rows[i], x = xs[i % xs.length], y = 3 + Math.floor(i / xs.length);
+      var r = rows[i], x = xs[i % xs.length], y = 2 + Math.floor(i / xs.length);
       if (!r) { put(gui, x, y, Item.of(CAT_ICON[cat]), gold(LDSkills.cfg.cats[cat].name), [gray('暂时读不到')]); return; }
       var lines = safe('技能奖励 ' + cat, function () {
         var filled = r.max ? 10 : Math.max(0, Math.min(10, Math.floor(Number(r.cur) * 10 / Math.max(1, Number(r.need)))));
         var bar = green('▮'.repeat(filled)).append(gray('▮'.repeat(10 - filled)));
         bar.append(gray(r.max ? ' 已满级' : ' ' + r.cur + '/' + r.need));
         var a = [bar, gray('怎么涨：' + r.how)];
-        a.push(Text.of('现在：' + (r.effective === 0 ? '还没有加成' : LDSkills.bonus(cat, r.level, p).map(LDSkills.fmt).join(' · '))));
+        a.push(Text.of('现在：' + ((cat === 'cuisine' || cat === 'crafting') ? '升级领取铜币，不增加战斗属性' : (r.effective === 0 ? '还没有加成' : LDSkills.bonus(cat, r.level, p).map(LDSkills.fmt).join(' · ')))));
+        if (cat === 'cuisine' || cat === 'crafting') a.push(gray('每5级另得 5 × 该等级铜币，受本阶收益上限约束'));
+        if (cat === 'crafting') a.push(gray('首次发现 ' + LDCraftDiscovery.count(p) + '/' + LDCraftDiscovery.cfg.targets.length + '；点右侧图鉴查看选择'));
         a.push(gray('本阶收益生效至 ' + r.rewardLimit + ' 级 · 当前生效 ' + r.effective + ' 级'));
         a.push(yellow('下一级：' + LDSkills.nextText(cat, r.level, p)));
         var milestone = (Math.floor(r.level / 5) + 1) * 5;
@@ -798,7 +1021,34 @@ var LDGui = (() => {
       }, [gray('暂时读不到')]);
       put(gui, x, y, Item.of(CAT_ICON[cat]), gold(r.name + ' Lv.' + r.level + '/' + r.limit + (r.max ? ' · 满级' : '')), lines);
     });
-    put(gui, 4, 2, Item.of('minecraft:experience_bottle'), gold('技能平均 Lv.' + skillAverage(rows)), [gray('升级奖励自动生效，不用加点')]);
+    put(gui, 7, 1, Item.of('minecraft:experience_bottle'), gold('技能平均 Lv.' + skillAverage(rows)), [gray('十项已实现技能的原始等级平均；升级奖励自动生效')]);
+    nav(gui, st, p, 'craft_discovery', 6, 5, 'minecraft:crafting_table', '工艺发现 · 查看路线', [gray('亲手首作，每项一次；不替代晋升研究')]);
+  }
+  function craftDiscovery(gui, st, p) {
+    var rows = LDCraftDiscovery.cfg.targets, stage = LDLevel.stage(p);
+    rows.forEach(function (r, i) {
+      var complete = LDCraftDiscovery.done(p, r.id);
+      put(gui, 1 + i % 7, 1 + Math.floor(i / 7), Item.of(r.id), gold(r.name + (complete ? ' · 已发现' : ' · 可选')), [
+        gray(r.hint), gray('建议文明 ' + (r.suggested_stage + 1) + ' 阶；普通配方不锁定'),
+        gray(complete ? '本人首作已记录' : (stage < r.suggested_stage ? '可提前准备材料；亲手制作可记录' : '亲手制作一次获得120制作经验'))]);
+    });
+    put(gui, 4, 4, Item.of('minecraft:book'), gold('发现 ' + LDCraftDiscovery.count(p) + '/' + rows.length), [gray('选适合自己的路线，不要求全部完成'), gray('只认本人手工；购买、拾取和机器产物不计'), gray('新记录不追溯历史；不替代本人研究与试炼')]);
+  }
+  function livingExpedition(gui, st, p) {
+    put(gui, 2, 2, Item.of('farmersdelight:chicken_sandwich'), gold('牧场 · 鸡肉三明治'), [
+      gray('养鸡取鸡肉并烤熟；种粮、胡萝卜与叶菜'),
+      gray('工作台：面包、熟鸡肉、叶菜、胡萝卜各一份'),
+      gray('每份恢复10点饥饿；可自带或交8份轮值委托')]);
+    put(gui, 6, 2, Item.of('farmersdelight:cod_roll'), gold('渔港 · 鳕鱼卷'), [
+      gray('钓鳕鱼，切菜板用刀切为2片，另得骨粉'),
+      gray('厨锅煮熟米饭；工作台2鱼片加1熟米饭得2卷'),
+      gray('每卷恢复7点饥饿；可自带或交12卷轮值委托')]);
+    put(gui, 4, 3, Item.of('minecraft:paper'), gold('选择与供货'), [
+      gray('亲手合成这两种口粮可涨烹饪技能；买入和锅取出不计'),
+      gray('每次合成事件12经验；同刻最多记一次，不按成品数量乘算'),
+      gray('可留作远征口粮或交委托；订单轮值且共用每日额度'),
+      gray('查看配方书或JEI核对可替代食材；饭卷保留原生容器规则')]);
+    nav(gui, st, p, 'orders', 4, 4, 'minecraft:wheat', '查看今日委托', [gray('轮到时主背包交货，收入可买旅行物资')]);
   }
   function orders(gui, st, p) {
     var r = rec(p), daily = LDShop.todayOrders(p);
@@ -813,6 +1063,52 @@ var LDGui = (() => {
     if (r.orders >= LDShop.quota(p).daily_orders || daily.every(k => (r.used[k] || 0) >= 1))
       put(gui, 4, 2, Item.of('minecraft:clock'), gold('今日委托已完成'), [gray('北京时间明天零点换新委托')]);
     quotaItem(gui, p, 4, 3);
+    nav(gui, st, p, 'living_expedition', 2, 4, 'farmersdelight:cod_roll', '生活 · 远征口粮', [gray('查看牧场与渔港料理路线')]);
+    if (LDLevel.stage(p) >= 9 || LDShop.projectView(p).active)
+      nav(gui, st, p, 'legacy_project', 1, 4, 'minecraft:book', '薪传项目', [gray('个人筹备、分阶段交付与补给选择'), gray(projectHistory(p))]);
+    nav(gui, st, p, 'shop_sell', 7, 4, 'minecraft:hopper', '委托之外 · 系统回收', [gray('没有抽到生产委托时，查看余量回收报价'), gray('回收不替你留料，请先留晋升和设备所需')]);
+  }
+  function legacyProject(gui, st, p) {
+    var state = LDShop.projectView(p), defs = LDShop.projectDefinitions(), active = state.active;
+    if (Number(state.version) !== 1) {
+      put(gui, 4, 2, Item.of('minecraft:barrier'), red('项目记录版本不兼容'), [gray('请联系管理员，不会自动覆盖进度')]); return;
+    }
+    if (!active) {
+      ['workshop','expedition'].forEach(function(id, i) {
+        var d = defs[id], lines = [gray(d.description)];
+        d.phases.forEach(function(phase, n) { lines.push(Text.gray(Text.of((n+1) + '. ' + phase.name + '：').append(itemsText(phase.items)))); });
+        d.rewards.forEach(function(reward) { lines.push(Text.gray(Text.of('可选 ' + reward.name + '：').append(itemsText(reward.items)))); });
+        lines.push(gray('已完成 ' + Number(state.completed[id] || 0) + ' 次；每天最多开始一个项目'));
+        lines.push(gray('开始后不可换项目；材料交易或自行生产均可'));
+        put(gui, 2 + i * 4, 2, Item.of(d.icon), gold(d.name), lines, function() {
+          act(gui, st, p, function() { return LDShop.transact(p.server,p,'project_start',id); });
+        });
+      });
+      nav(gui, st, p, 'orders', 4, 4, 'minecraft:paper', '返回委托', [gray('项目不占每日委托单数，也不发金币')]); return;
+    }
+    if (!LDShop.projectValid(state)) {
+      put(gui, 4, 2, Item.of('minecraft:barrier'), red('项目记录不可用'), [gray('进度保留，请联系管理员')]); return;
+    }
+    var d = active.definition, phase = LDShop.projectPhase(active);
+    put(gui, 4, 0, Item.of(d.icon), gold(d.name), [gray('只记本人交付，不检测建筑或共有权'), gray('已完成项目 ' + Number(state.completed[active.id] || 0) + ' 次')]);
+    d.phases.forEach(function(row, i) {
+      put(gui, 1 + i * 3, 1, Item.of(i < phase ? 'minecraft:lime_dye' : i === phase ? 'minecraft:yellow_dye' : 'minecraft:gray_dye'), gold((i+1) + '. ' + row.name),
+        [gray(i < phase ? '已完成' : i === phase ? '正在筹备' : '等待前一阶段'), Text.gray(itemsText(row.items))]);
+    });
+    if (phase < 3) d.phases[phase].items.forEach(function(row, i) {
+      var done=active.done[phase][i];
+      put(gui, 3 + i * 2, 2, Item.of(row.id), itemName(row.id), [gray('本阶段交付 ' + row.count + ' 个'), done ? green('已交付') : yellow('点击从主背包交付'), gray('材料不足不会扣除；请先留自用材料')], done ? null : function() {
+        act(gui, st, p, function() { return LDShop.transact(p.server,p,'project_deliver',active.token+'|'+phase+'|'+i); });
+      });
+    });
+    else d.rewards.forEach(function(row, i) {
+      put(gui, 3 + i * 2, 2, Item.of(row.items[0].id), gold('领取 · ' + row.name), [Text.gray(itemsText(row.items)), yellow('二选一，领取后结算本项目'), gray('背包空间不足不会完成')], function() {
+        act(gui, st, p, function() { return LDShop.transact(p.server,p,'project_claim',active.token+'|claim|'+i); });
+      });
+    });
+    put(gui, 4, 3, Item.of('minecraft:paper'), gold(phase===3 ? '全部筹备完成' : '当前阶段 ' + (phase+1) + '/3'), [gray(phase===3 ? '请选择一组补给完成结算' : '两项均交付后进入下一阶段'), gray('材料可以交换；可独立完成；每天最多开始一个')]);
+    nav(gui, st, p, 'orders', 1, 4, 'minecraft:paper', '委托与供货', [gray('项目与每日委托分别记录')]);
+    nav(gui, st, p, 'shop', 7, 4, 'minecraft:bricks', '建材与补给', [gray('自行购买和建设')]);
   }
   function featuredLine() {
     return '今日高价：' + LDShop.featured().map(function (k) { return LDShop.cfg.system.sell[k].name; }).join('、');
@@ -893,7 +1189,7 @@ var LDGui = (() => {
     safe('主城格', function () {
       var inHub = String(p.serverLevel().dimension) === 'liandong:hub';
       put(gui, 4, 1, Item.of(inHub ? 'minecraft:oak_door' : 'minecraft:lodestone'), gold(inHub ? '回野外' : '回主城'),
-        inHub ? [gray('回到进城前的位置'), gray('没有记录就回床或世界出生点'), yellow('点击执行')] :
+        inHub ? [gray('回到进城前的位置，可能仍有危险'), gray('没有记录就回床或世界出生点'), yellow('点击执行')] :
           [gray('去云上的主城：出生点、商店、委托、讨伐门'), gray('回程用主城里的回野外'), yellow('点击执行')],
         function () {
           var ok = true, msg;
@@ -978,6 +1274,24 @@ var LDGui = (() => {
       setLast(p, false, msg); p.tell(red(msg)); console.warn('[菜单] 旅行服务 ' + err);
     }
   }
+  // 所有猎场报价入口共用同一份行前准备，确认付款前也可查看。
+  function huntingPreparation(key) {
+    var risks = {
+      hunting_1: 'I：僵尸、尸壳与蜘蛛；带护甲、武器和食物',
+      hunting_2: 'II：骷髅远射、流浪者迟缓及沼骸毒箭；用盾牌和掩体',
+      hunting_3: 'III：女巫药水、苦力怕与骷髅；保持距离、留好退路',
+      hunting_4: 'IV：远射、蜘蛛、爆炸、女巫药水与末影人；控制距离，准备牛奶和退路'
+    };
+    if (!risks[key]) return [];
+    var lines = [yellow(risks[key]), gray('备粮：种小麦做面包，或在系统商店购买'),
+      gray('备盾：木板与铁锭制作；铁桶可制作或在商店购买'),
+      gray('铁桶向牛取奶可清除药水效果，也会清除有益效果'),
+      gray('留意体温及天气；出发前保存家，低血量及时撤退'),
+      gray('传送页可免费回主城；回野外会回到进城前的位置')];
+    if (key === 'hunting_3') lines.push(gray('遗迹随机补给：石英可升级学徒书，墨水可做卷轴'));
+    if (key === 'hunting_4') lines.push(gray('遗迹随机补给铜板、魔花纤维、魔源、箭或墨水；自然怪物在暗处生成'));
+    return lines;
+  }
   function quoteService(gui, st, p, key) {
     act(gui, st, p, function () {
       st.pendingService = LDServices.quote(p, key); st.page = 'service_confirm';
@@ -987,11 +1301,11 @@ var LDGui = (() => {
   function services(gui, st, p) {
     Object.keys(LDServices.cfg.services).forEach(function (key, i) {
       var offer = LDServices.preview(p, key);
-      put(gui, 2 + i * 2, 1, Item.of(offer.icon), gold(offer.name), [
+      put(gui, 1 + (i % 4) * 2, 1 + Math.floor(i / 4), Item.of(offer.icon), gold(offer.name), [
         gray('基础 ' + offer.base + ' 铜 · 当前 ' + offer.cost + ' 铜'),
         gray('按综合等级折扣，最低六折'),
         offer.available ? yellow('点击核对行程，尚不扣费') : red(offer.reason)
-      ], offer.available ? function () {
+      ].concat(huntingPreparation(key)), offer.available ? function () {
         quoteService(gui, st, p, key);
       } : null);
     });
@@ -1017,7 +1331,7 @@ var LDGui = (() => {
       gray(request.destination.dim + ' · ' + Math.floor(request.destination.x) + ', ' + request.destination.y + ', ' + Math.floor(request.destination.z)),
       yellow('本次费用 ' + request.cost + ' 铜 · 主背包 ' + coins(p) + ' 铜'),
       gray('报价有效 ' + LDServices.cfg.quote_seconds + ' 秒，价格变化时重新报价'),
-      gray('钱包、银行、末影箱内的币不直接扣取')]);
+      gray('钱包、银行、末影箱内的币不直接扣取')].concat(huntingPreparation(request.key)));
     put(gui, 2, 3, Item.of('minecraft:lime_dye'), green('确认付款并出发'), [yellow('只扣本次报价，重复点击不重复扣费')], function () {
       serviceAction(p, function () { return LDServices.confirm(p, request.id); });
     });
@@ -1243,7 +1557,7 @@ var LDGui = (() => {
         state==='可领取' ? function(){act(gui,st,p,function(){return LDShop.transact(p.server,p,'bounty',b.id);});} : null);
     });
     nav(gui, st, p, 'gates', 7, 5, cfg.gates.length ? Item.of('gateways:gate_pearl[gateways:gateway="' + cfg.gates[0] + '"]') : Item.of('gateways:gate_pearl'),
-      '讨伐门', [gray('拿门珍珠对空地右键，打完几波拿装备')]);
+      '讨伐门', [gray('原有讨伐与混合挑战；先看开门地点和共享奖励')]);
   }
   // 讨伐令兑换直接读配方文件，避免菜单文案和配方各写一份。
   var TOKEN_RECIPES = ['bone', 'rot', 'void'];
@@ -1259,7 +1573,8 @@ var LDGui = (() => {
     return rows;
   }
   function gates(gui, st, p) {
-    cfg.gates.forEach(function (id, i) {
+    var size = 14, offset = Math.max(0, Math.min(Number(st.gateOffset) || 0, Math.floor((cfg.gates.length - 1) / size) * size));
+    cfg.gates.slice(offset, offset + size).forEach(function (id, i) {
       safe('讨伐门 ' + id, function () {
         var xy = grid(i), path = id.split(':')[1];
         var recipe = JSON.parse(String(JsonIO.readString('kubejs/data/liandong/recipe/gateways/' + path + '.json')));
@@ -1268,10 +1583,19 @@ var LDGui = (() => {
           return Text.gray(Text.of('').append(itemName(recipe.key[k].item)).append(Text.of(' ×' + n)));
         });
         var hints = [].concat(['bone_1', 'rot_1', 'void_1'].indexOf(path) >= 0 ? [gray('也可用6个讨伐印记做钥匙，见JEI')] : [], path.indexOf('boss_') >= 0 ? [gray('2条命，附近所有玩家共用')] : []);
-        put(gui, xy[0], xy[1], Item.of('gateways:gate_pearl[gateways:gateway="' + id + '"]'), null,
-          [gray('钥匙：')].concat(materials, [gray('在工作台做'), gray('拿门珍珠对空地上的方块右键开启讨伐')], hints));
+        var detail = (handbookCfg.challenges || {})[id];
+        var notes = detail ? detail.lines.map(gray) : [gray('在工作台做'), gray('拿门珍珠对空地上的方块右键开启讨伐')];
+        put(gui, xy[0], xy[1], Item.of('gateways:gate_pearl[gateways:gateway="' + id + '"]'), detail ? gold(detail.name) : null,
+          [gray('钥匙：')].concat(materials, notes, hints));
       });
     });
+    if (offset > 0) put(gui, 1, 4, Item.of('minecraft:arrow'), gold('上一页'), [gray('保留全部原有门与兑换入口')], function () {
+      st.gateOffset = offset - size; go(gui, st, p, 'gates');
+    });
+    if (offset + size < cfg.gates.length) put(gui, 7, 4, Item.of('minecraft:arrow'), gold('下一页'), [gray('继续看其余讨伐门')], function () {
+      st.gateOffset = offset + size; go(gui, st, p, 'gates');
+    });
+    nav(gui, st, p, 'handbook_equipment', 4, 4, 'minecraft:crafting_table', '奖励变装备与补给', [gray('板材、魔源、箭、墨水与工坊补给的去向')]);
     var tokens = tokenRows();
     if (tokens.length) {
       put(gui, 1, 3, Item.of('minecraft:paper'), gold('讨伐令兑换'),
@@ -1299,12 +1623,15 @@ var LDGui = (() => {
       });
     });
     nav(gui, st, p, 'hints', 4, 4, 'minecraft:paper', '提示记录',
-      [gray('已收到 ' + LDHints.shown(p).length + ' 条')]);
+      [gray('已收到 ' + hintRows(p).length + ' 条')]);
   }
-  function hints(gui, st, p) {
+  function hintRows(p) {
     var byId = {};
     LDHints.cfg.hints.forEach(hint => { byId[hint.id] = hint; });
-    var rows = LDHints.shown(p).filter(id => !!byId[id]).map(id => byId[id]);
+    return LDHints.shown(p).filter(id => !!byId[id]).map(id => byId[id]);
+  }
+  function hints(gui, st, p) {
+    var rows = hintRows(p);
     var size = 21, offset = Math.max(0, Math.min(Number(st.hintsOffset) || 0,
       Math.max(0, Math.floor((rows.length - 1) / size) * size)));
     st.hintsOffset = offset;
@@ -1408,52 +1735,86 @@ var LDGui = (() => {
       list.filter(function (r) { return r.first_segment; }).forEach(function (r) {
         lines.push(yellow('首段 · ' + r.name + ' ' + r.count + (r.next ? '/' + r.next : ' · 已满档')));
         lines.push(rewardLine(r.reward, LDCollections.skillName(r.skill)));
-        LDCollections.guidance(r).forEach(function (line) { lines.push(gray(line)); });
+        LDCollections.guidance(r, p).forEach(function (line) { lines.push(gray(line)); });
       });
       nav(gui, st, p, 'col_' + c.skill, c.x, c.y, c.icon,
         safe('收藏系名', function () { return LDCollections.skillName(c.skill); }, c.skill),
         lines);
     });
-    var offer = LDCollections.preview(p), signature = JSON.stringify(offer);
+    var offer = LDCollections.preview(p);
     var depositLines = [gray(y14.deposit_intro)];
-    offer.slice(0, 6).forEach(function (r) {
-      depositLines.push(gray(String(y14.deposit_row).replace('{name}', r.name).replace('{count}', r.count)));
+    offer.forEach(function (r) {
+      Object.keys(r.items).sort().forEach(function(id) {
+        depositLines.push(Text.gray(Text.of('').append(itemName(id)).append(Text.of('×' + r.items[id]))));
+      });
     });
     if (!offer.length) depositLines.push(gray(y14.deposit_empty));
-    if (offer.length > 6) depositLines.push(gray(String(y14.deposit_more).replace('{count}', offer.length - 6).replace('{total}', offer.length)));
     rows.filter(function (r) { return r.first_segment && r.kind === 'deposit'; }).forEach(function (r) {
       if (offer.some(function (o) { return o.id === r.id; }))
-        LDCollections.guidance(r).slice(2).forEach(function (line) { depositLines.push(yellow(line)); });
+        LDCollections.guidance(r, p).slice(2).forEach(function (line) { depositLines.push(yellow(line)); });
     });
-    if (offer.length) {
-      var promotionState = safe('收藏交后晋升差额', function () { return XHPromotion.progress(p); }, null);
-      if (promotionState && promotionState.current === 0) {
-        depositLines.push(yellow('若现在上交，首晋交付材料还差：'));
-        promotionState.items.forEach(function (item) {
-          // deposit 会清空主背包内命中收藏物品的全部堆；晋升只读取主背包。
-          var consumed = offer.some(function (o) {
-            return collectionCfg.collections.some(function (c) {
-              return c.kind === 'deposit' && c.id === o.id && c.targets.indexOf(String(item.id)) >= 0;
-            });
-          });
-          var after = consumed ? 0 : Number(item.count);
-          depositLines.push(Text.gray(Text.of('').append(itemName(item.id))
-            .append(Text.of(' 还差 ' + Math.max(0, Number(item.required) - after)))));
-        });
-      } else if (!promotionState) depositLines.push(red('晋升差额暂时读不到，请先查看晋升页'));
+    var reserve = LDCollections.reservation(p);
+    var reserved = Object.keys(reserve).filter(function(id) { return collectionCfg.collections.some(function(c) { return c.kind === 'deposit' && c.targets.indexOf(id) >= 0; }); });
+    if (reserved.length) {
+      depositLines.push(yellow('自动预留当前下一次晋升材料：'));
+      reserved.forEach(function(id) { depositLines.push(Text.gray(Text.of('').append(itemName(id)).append(Text.of('×' + reserve[id])))); });
     }
-    depositLines.push(yellow('不会自动预留；要保留的材料先移出主背包'));
+    depositLines.push(yellow('满档不再收料；特殊成分物品保留，制书与设备用料请另留'));
     depositLines.push(red(y14.deposit_warn));
-    put(gui, 1, 2, Item.of('minecraft:hopper'), gold('上交'), depositLines,
+    depositLines.push(yellow('点击先核对清单，确认前不扣料'));
+    put(gui, 1, 2, Item.of('minecraft:hopper'), gold('预览上交'), depositLines,
       function () { act(gui, st, p, function () {
-        if (JSON.stringify(LDCollections.preview(p)) !== signature) return y14.deposit_changed;
-        return LDCollections.deposit(p);
+        if (st.pendingCollection) st.pendingCollection.cancel();
+        st.pendingCollection = LDCollections.quote(p);
+        st.collectionMenu = ServerMenus.containerId(p);
+        st.collectionPage = 0; st.page = 'col_confirm';
+        return '请核对本次上交和保留数量，确认前不扣料';
       }); });
     var pts = safe('收藏点', function () { return LDCollections.points(p); }, 0);
     var got = safe('收藏里程碑', function () { return LDCollections.claimedMilestones(p); }, 0);
     nav(gui, st, p, 'col_points', 7, 2, 'minecraft:nether_star', '收藏点',
       [gray(pts + '/' + safe('收藏上限', function () { return LDCollections.maxPoints; }, 350) + ' 点'),
         gray('已领 ' + got + ' 个里程碑'), yellow('点击看全部里程碑')]);
+  }
+  function collectionConfirm(gui, st, p) {
+    var request = st.pendingCollection;
+    if (!request) { go(gui, st, p, 'collections'); return; }
+    var items = {}, total = 0;
+    request.rows.forEach(function (row) {
+      Object.keys(row.items).forEach(function (id) { items[id] = row.items[id]; total += row.items[id]; });
+    });
+    [request.kept, request.special, request.overflow].forEach(function (group) {
+      Object.keys(group).forEach(function (id) { if (items[id] === undefined) items[id] = 0; });
+    });
+    var ids = Object.keys(items).sort(), pages = Math.max(1, Math.ceil(ids.length / 21));
+    var page = Math.max(0, Math.min(Number(st.collectionPage || 0), pages - 1));
+    put(gui, 4, 0, Item.of('minecraft:paper'), gold('本次上交 ' + total + ' 件 · 清单 ' + (page + 1) + '/' + pages), [
+      gray('当前文明阶位 ' + request.stage + '；只处理主背包普通成品'),
+      yellow('绿色数字为上交数量；其余数量保留在背包'),
+      gray('未列出的物品全部保留；制书、研究和设备用料请另留'),
+      red('确认后消耗物品；背包、阶位或收藏变化时须重新预览')]);
+    ids.slice(page * 21, (page + 1) * 21).forEach(function (id, i) {
+      var kept = request.kept[id] || 0, special = request.special[id] || 0, overflow = request.overflow[id] || 0;
+      var lines = [green('本次上交 ×' + items[id]), gray('本次保留 ×' + (kept + special + overflow)),
+        gray('其中晋升留料 ×' + kept + '；特殊成分 ×' + special + '；满档余量 ×' + overflow)];
+      if (request.reserve[id]) lines.push(yellow('下次晋升需留 ×' + request.reserve[id] + '；当前普通物品已留 ×' + kept));
+      put(gui, 1 + (i % 7), 1 + Math.floor(i / 7), Item.of(id), Text.gold(itemName(id)), lines);
+    });
+    if (!ids.length) put(gui, 4, 2, Item.of('minecraft:hopper'), gold('没有可上交的材料'), [gray('当前没有富余的可交材料，返回后重新准备')]);
+    if (page > 0) put(gui, 1, 4, Item.of('minecraft:arrow'), gold('上一页'), [], function () {
+      st.collectionPage = page - 1; go(gui, st, p, 'col_confirm');
+    });
+    if (page + 1 < pages) put(gui, 7, 4, Item.of('minecraft:arrow'), gold('下一页'), [gray('继续核对清单，尚不扣料')], function () {
+      st.collectionPage = page + 1; go(gui, st, p, 'col_confirm');
+    });
+    put(gui, 3, 4, Item.of('minecraft:barrier'), gold('取消上交'), [gray('返回收藏，不消耗物品')], function () { go(gui, st, p, 'collections'); });
+    if (total > 0 && page === pages - 1) put(gui, 5, 4, Item.of('minecraft:lime_dye'), green('确认上交 ' + total + ' 件'), [
+      red('只消耗本次清单中的数量'), gray('状态变化整次取消，重复点击不重复交付')], function () {
+      if (st.page !== 'col_confirm' || st.pendingCollection !== request || ServerMenus.containerId(p) !== st.collectionMenu) return;
+      delete st.pendingCollection; // 先移除菜单请求，结果刷新不会生成新预览。
+      st.page = 'collections';
+      act(gui, st, p, function () { return LDCollections.deposit(p, request); });
+    });
   }
   function collection(gui, st, p, skill) {
     var rows = safe('收藏数据', function () { return LDCollections.info(p).filter(function (r) { return r.skill === skill; }); }, []);
@@ -1470,7 +1831,7 @@ var LDGui = (() => {
         lines.push(gray('已满 · ' + r.count));
       }
       if (r.kind === 'deposit') lines.push(yellow('在收藏页点上交'));
-      LDCollections.guidance(r).forEach(function (line) { lines.push(gray(line)); });
+      LDCollections.guidance(r, p).forEach(function (line) { lines.push(gray(line)); });
       put(gui, xy[0], xy[1], Item.of(r.icon), r.tier > 0 ? gold(title) : gray(title), lines);
     });
   }
@@ -1539,18 +1900,25 @@ var LDGui = (() => {
   function hearth(gui, st, p) {
     var min = Number(LDHearth.cfg.min_level), missing = Math.max(0, min - Number(LDLevel.level(p)));
     function percent(n) { return (n * 100).toFixed(2) + '%'; }
+    var combat = XHCombat.summary(p);
     LDHearth.BRANCHES.forEach(function (key, i) {
-      var b = LDHearth.cfg.branches[key], n = LDHearth.level(p, key), need = LDHearth.cost(n + 1);
-      var lines = [gray('当前 ' + n + ' 级'), green(b.label + ' +' + percent(LDHearth.effect(key, n))),
-        gray('下一级：' + b.label + ' +' + percent(LDHearth.effect(key, n + 1))), yellow('下一级花费：' + need + ' 火种')];
+      var b = LDHearth.cfg.branches[key], n = LDHearth.level(p, key), effective = XHCombat.hearthLevel(p, n);
+      var canInvest = XHCombat.hearthLevel(p, n + 1) >= n + 1, need = LDHearth.cost(n + 1);
+      var lines = [gray('存储 ' + n + ' 级 · 当前有效 ' + effective + ' 级'),
+        green('当前有效：' + b.label + ' +' + percent(LDHearth.effect(key, effective)))];
+      if (effective < n) lines.push(gray('已有投资保留，开放后恢复生效'));
       var next = null;
       b.nodes.forEach(function (node) {
-        if (n >= Number(node.level)) lines.push(green('已解锁 ' + node.level + ' 级：' + node.label));
+        if (effective >= Number(node.level)) lines.push(green('当前生效 ' + node.level + ' 级：' + node.label));
         else if (!next) next = node;
       });
-      if (next) lines.push(gray('下一节点 ' + next.level + ' 级：' + next.label + ' · 还差 ' + (Number(next.level) - n) + ' 级'));
-      else lines.push(gray('节点已全部解锁，仍可继续提升主属性'));
-      lines.push(missing > 0 ? red('火候 ' + min + ' 开炉，还差 ' + missing + ' 级') : yellow('点击投料，提升一级'));
+      if (next) lines.push(gray('下一有效节点 ' + next.level + ' 级：' + next.label));
+      else lines.push(gray('有效节点已全部解锁'));
+      if (!canInvest) lines.push(red('本阶暂不开放更多心火投资'));
+      else {
+        lines.push(gray('下一级：' + b.label + ' +' + percent(LDHearth.effect(key, n + 1))), yellow('下一级花费：' + need + ' 火种'));
+        lines.push(missing > 0 ? red('火候 ' + min + ' 开炉，还差 ' + missing + ' 级') : yellow('点击投料，提升一级'));
+      }
       put(gui, 2 + i, 1, Item.of(b.icon), gold(b.name + ' · 心火'), lines, function () {
         var reason = LDHearth.invest(p, key), ok = reason === null;
         var msg = ok ? b.name + ' · 心火升至 ' + LDHearth.level(p, key) + ' 级' : reason;
@@ -1560,12 +1928,13 @@ var LDGui = (() => {
       });
     });
     put(gui, 4, 3, Item.of('kubejs:tinder'), gold('背包火种：' + LDHearth.tinder(p)),
-      [gray('只统计主背包与快捷栏'), gray('每次点击只投一级；五个方向自由投入')]);
+      [gray('只统计主背包与快捷栏'), gray('每次点击只投一级；五个方向自由投入'),
+        gray(combat.hearthLimited ? '本阶心火有效最高 ' + combat.ironLimits.hearthLevelMax + ' 级；超阶投资保留，晋升恢复' : '已有心火按当前规则发挥')]);
   }
-  var PAGES = {handbook_research: handbookResearch, handbook_tech: handbookTech, handbook_magic: handbookMagic, handbook_trial: handbookTrial, handbook_materials: handbookMaterials, handbook_source: handbookSource, hub_warp: hubWarp, hub_plot: hubPlot, main: main, atlas: atlas, challenge: challenge, social: social, next: next, epoch: epoch, hearth: hearth, profile: profile, promotion: promotion, skills: skills, orders: orders, shop: shop, shop_sell: shopSell, travel: travel, services: services, service_confirm: serviceConfirm,
+  var PAGES = {craft_discovery: craftDiscovery, living_expedition: livingExpedition, workshop: workshop, workshop_handoff: workshopHandoff, handbook_equipment: handbookEquipment, handbook_equipment_detail: handbookEquipmentDetail, handbook_research: handbookResearch, handbook_tech: handbookTech, handbook_gems: handbookGems, handbook_magic: handbookMagic, handbook_trial: handbookTrial, handbook_materials: handbookMaterials, handbook_source: handbookSource, hub_warp: hubWarp, hub_plot: hubPlot, main: main, atlas: atlas, challenge: challenge, social: social, next: next, epoch: epoch, hearth: hearth, profile: profile, promotion: promotion, skills: skills, orders: orders, legacy_project: legacyProject, shop: shop, shop_sell: shopSell, travel: travel, services: services, service_confirm: serviceConfirm,
     tools: tools, homes: homes, home_detail: homeDetail, home_confirm: homeConfirm,
     players: players, team: team, claim: claim, bosses: bosses, gates: gates, books: books, hints: hints, calendar: calendar, top: top,
-    collections: collections, col_mining: (g, s, p) => collection(g, s, p, 'mining'),
+    collections: collections, col_confirm: collectionConfirm, col_mining: (g, s, p) => collection(g, s, p, 'mining'),
     col_engineering: (g, s, p) => collection(g, s, p, 'engineering'),
     col_farming: (g, s, p) => collection(g, s, p, 'farming'),
     col_combat: (g, s, p) => collection(g, s, p, 'combat'),
@@ -1585,6 +1954,13 @@ var LDGui = (() => {
     isle_engineering: (g, s, p) => isle(g, s, p, 'engineering'),
     isle_arcana: (g, s, p) => isle(g, s, p, 'arcana')};
   function backPage(page, p) {
+    if (page === 'craft_discovery') return 'skills';
+    if (page === 'living_expedition') return 'orders';
+    if (page === 'workshop_handoff') return 'workshop';
+    if (page === 'workshop') return 'handbook_tech';
+    if (page === 'legacy_project') return 'orders';
+    if (page === 'handbook_equipment_detail') return 'handbook_equipment';
+    if (page === 'handbook_equipment' || page === 'handbook_gems') return 'profile';
     if (page === 'handbook_source') return 'handbook_materials';
     if (page === 'handbook_tech' || page === 'handbook_magic') return LDLevel.stage(p) > 0 ? 'profile' : 'handbook_research';
     if (page.indexOf('handbook_') === 0) return 'promotion';
@@ -1652,6 +2028,10 @@ var LDGui = (() => {
     }
     delete last[String(p.uuid)];
     var st = {page: page || 'main'}, holder = {};
+    if (st.page === 'workshop') {
+      try { st.workshopSelection = XHWorkshop.select(p); }
+      catch (err) { st.workshopError = failureMessage(err); }
+    }
     console.info('[ldtel] menu ' + nameOf(p) + ' ' + st.page);
     try {
       p.openChestGUI(gold(TITLES[st.page] || TITLES.main), 6, function (gui) {

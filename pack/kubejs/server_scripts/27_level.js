@@ -11,6 +11,7 @@ var LDLevel = (() => {
   var Ranks = Java.loadClass('dev.ftb.mods.ftbranks.api.FTBRanksAPI');
   var Essentials = Java.loadClass('dev.ftb.mods.ftbessentials.config.FTBEConfig');
   var FakePlayer = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayer');
+  var CombatRules = Java.loadClass('cn.xinhuo.compat.CombatRules');
   var skillCaps = {};
   LDSkills.CATS.forEach(cat => {
     skillCaps[cat] = integer(JSON.parse(String(JsonIO.readString('kubejs/data/liandong/puffish_skills/categories/' + cat + '/experience.json'))).level_limit);
@@ -249,9 +250,15 @@ var LDLevel = (() => {
     // 旧liandong_level_claimed等键原样保留。
     return true;
   }
+  function attributeLevel(p) {
+    var lv = level(p), current = stage(p);
+    return CombatRules.GROWTH_STAGE_BAND && CombatRules.isLimitedStage(current)
+      ? Math.min(lv, Number(cfg.stages[current + 1]) - 1) : lv;
+  }
   function apply(p) {
     if (isFake(p)) return;
-    var lv = level(p);
+    // The stored level and XP remain permanent; only this source's effective contribution is tiered.
+    var lv = attributeLevel(p);
     cfg.attributes.forEach((b, i) => {
       var h = Reg.ATTRIBUTE.getHolder(RL.parse(b.attr));
       if (!h.isPresent()) throw Error('角色属性未注册：' + b.attr);
@@ -455,7 +462,7 @@ var LDLevel = (() => {
     if (gateIds[id] || journeyIds[id]) refresh(e.player);
   }
   return {requiredXp: requiredXp, maxXp: maxXp, cfg: cfg, journey: journey, snapshot: snapshot, parts: parts, xp: xp, level: level, toNext: toNext, directions: directions, stage: stage,
-    stored: stored, refresh: refresh, setup: setup, migrate: migrate, legacyLevel: legacyLevel, apply: apply, award: award, week: week,
+    stored: stored, refresh: refresh, setup: setup, migrate: migrate, legacyLevel: legacyLevel, apply: apply, attributeLevel: attributeLevel, award: award, week: week,
     verifiedStage: verifiedStage, validStageEvidence: validStageEvidence,
     conveniences: conveniences, nextConvenience: nextConvenience, homeLimit: homeLimit, refreshConveniences: refreshConveniences, isFake: isFake,
     research: research, onBreak: onBreak, creditedXp: creditedXp, onAdvancement: onAdvancement, isBoss: entity => !!bossIds[String(entity.type)]};

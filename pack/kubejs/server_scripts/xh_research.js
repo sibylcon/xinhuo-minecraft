@@ -3,6 +3,8 @@ var XHResearch = (() => {
   var ServerPlayer = Java.loadClass('net.minecraft.server.level.ServerPlayer');
   var FakePlayer = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayer');
   var water = 'xh1:research_water_wheel', magic = 'xh1:research_source_gem';
+  var workshop = 'xh14:research_workshop', processing = 'xh_stage4:research_processing', sourceWorkshop = 'xh_stage5:research_source_workshop', industry = 'xh_stage6:research_industry', storage = 'xh_stage7:research_storage', synthesis = 'xh_stage8:research_synthesis', nuclear = 'xh_stage9:research_chemical_equipment';
+  var legacy = 'xh_stage10:research_legacy_workshop';
   var wheel = 'create:water_wheel', chamber = 'ars_nouveau:imbuement_chamber';
   var waterReceipts = 'xh7_verified_water_v1';
   var pending = {}, byPosition = {}, placedNow = {}, retryRefresh = {}, Objects = Java.loadClass('java.util.Objects');
@@ -55,13 +57,79 @@ var XHResearch = (() => {
     proof.putInt('version', LDLevel.cfg.civilization.version); proof.putBoolean('completed', true);
     proof.putString('player', String(p.uuid)); proof.putString('research', id);
     proof.putString('kind', LDLevel.cfg.growth.evidence_kind);
-    proof.putString('receipt', 'xh7:' + (id === water ? 'water_wheel' : 'source_gem') + '/' + String(p.uuid));
-    root.put(id, proof); p.persistentData.put('ld_research', root); recover(p);
+    proof.putString('receipt', 'xh7:' + (id === water ? 'water_wheel' : id === magic ? 'source_gem' : id === workshop ? 'workshop' : id === processing ? 'processing' : id === industry ? 'industry' : id === storage ? 'storage' : id === synthesis ? 'synthesis' : id === nuclear ? 'chemical_equipment' : id === legacy ? 'legacy_workshop' : 'source_workshop') + '/' + String(p.uuid));
+    root.put(id, proof); p.persistentData.put('ld_research', root);
+    if (id === legacy) p.tell('§a薪传研究已记录：本人制造末影箱和书架；未判定建筑建成。');
+    if (id === nuclear) p.tell('§a本人化工设备制造研究已记录；这只证明制造，设备运行与安全另行确认。');
+    if (id === synthesis) p.tell('§a本人高级设备制造研究已完成；供电与运行需另行确认。');
+    if (id === storage) p.tell('§a本人 AE2 存储设备制造研究已完成；供电、联网与运行需另行确认。');
+    if (id === industry) p.tell('§a本人基础工业设备制造研究已完成；供电和运行需另行确认。');
+    if (id === sourceWorkshop) p.tell('§a本人魔源设备制造研究已完成；设备运行需另行确认。');
+    if (id === processing) p.tell('§a本人加工研究已完成：动力搅拌器与鼓风机。');
+    if (id === workshop) p.tell('§a本人设备制造研究已完成：动力压印机与磨石。');
+    recover(p);
   }
   function checkWater(p) { var d = data(p); if (d.getBoolean('alloy') && d.getBoolean('shaft') && d.getBoolean('power')) issue(p, water); }
   function crafted(e) {
     var p = e.player; if (!eligible(p)) return;
-    var id = String(e.item.id); if (id !== 'create:andesite_alloy' && id !== 'create:shaft') return;
+    var id = String(e.item.id);
+    if (id === 'minecraft:ender_chest' || id === 'minecraft:bookshelf') {
+      if (LDLevel.stage(p) < 8) return;
+      mark(p, id === 'minecraft:ender_chest' ? 'legacy_chest' : 'legacy_bookshelf');
+      var legacyActions = data(p);
+      if (legacyActions.getBoolean('legacy_chest') && legacyActions.getBoolean('legacy_bookshelf')) issue(p, legacy);
+      return;
+    }
+    if (id === 'mekanism:pressurized_reaction_chamber' || id === 'mekanism:solar_neutron_activator') {
+      if (LDLevel.stage(p) < 7) return;
+      mark(p, id === 'mekanism:pressurized_reaction_chamber' ? 'chemical_reaction' : 'chemical_activator');
+      var chemicalActions = data(p);
+      if (chemicalActions.getBoolean('chemical_reaction') && chemicalActions.getBoolean('chemical_activator')) issue(p, nuclear);
+      return;
+    }
+    if (id === 'ae2:crafting_unit' || id === 'mekanism:purification_chamber') {
+      if (LDLevel.stage(p) < 6) return;
+      mark(p, id === 'ae2:crafting_unit' ? 'synthesis_unit' : 'synthesis_purifier');
+      var synthesisActions = data(p);
+      if (synthesisActions.getBoolean('synthesis_unit') && synthesisActions.getBoolean('synthesis_purifier')) issue(p, synthesis);
+      return;
+    }
+    if (id === 'ae2:drive' || id === 'ae2:terminal') {
+      if (LDLevel.stage(p) < 5) return;
+      mark(p, id === 'ae2:drive' ? 'storage_drive' : 'storage_terminal');
+      var storageActions = data(p);
+      if (storageActions.getBoolean('storage_drive') && storageActions.getBoolean('storage_terminal')) issue(p, storage);
+      return;
+    }
+    if (id === 'mekanism:metallurgic_infuser' || id === 'mekanism:enrichment_chamber') {
+      if (LDLevel.stage(p) < 4) return;
+      mark(p, id === 'mekanism:metallurgic_infuser' ? 'industry_infuser' : 'industry_enrichment');
+      var industryActions = data(p);
+      if (industryActions.getBoolean('industry_infuser') && industryActions.getBoolean('industry_enrichment')) issue(p, industry);
+      return;
+    }
+    if (id === 'ars_nouveau:agronomic_sourcelink' || id === 'ars_nouveau:source_jar') {
+      if (LDLevel.stage(p) < 3) return;
+      mark(p, id === 'ars_nouveau:agronomic_sourcelink' ? 'source_link' : 'source_jar');
+      var sourceActions = data(p);
+      if (sourceActions.getBoolean('source_link') && sourceActions.getBoolean('source_jar')) issue(p, sourceWorkshop);
+      return;
+    }
+    if (id === 'create:mechanical_mixer' || id === 'create:encased_fan') {
+      if (LDLevel.stage(p) < 2) return;
+      mark(p, id === 'create:mechanical_mixer' ? 'processing_mixer' : 'processing_fan');
+      var action3 = data(p);
+      if (action3.getBoolean('processing_mixer') && action3.getBoolean('processing_fan')) issue(p, processing);
+      return;
+    }
+    if (id === 'create:mechanical_press' || id === 'create:millstone') {
+      if (LDLevel.stage(p) < 1) return;
+      mark(p, id === 'create:mechanical_press' ? 'workshop_press' : 'workshop_mill');
+      var action = data(p);
+      if (action.getBoolean('workshop_press') && action.getBoolean('workshop_mill')) issue(p, workshop);
+      return;
+    }
+    if (id !== 'create:andesite_alloy' && id !== 'create:shaft') return;
     recover(p);
     mark(p, id === 'create:shaft' ? 'shaft' : 'alloy'); checkWater(p);
   }
@@ -144,6 +212,17 @@ var XHResearch = (() => {
   }
   function lines(p) {
     var d = data(p), ok = s => d.getBoolean(s) ? '已完成' : '未完成';
+    if (LDLevel.stage(p) === 4) return ['五阶本人制造研究' + (completed(p, industry) ? '已完成' : '未完成') + '：亲手合成冶金灌注机' + ok('industry_infuser') + '、富集室' + ok('industry_enrichment') + '；仅记制造，不记运行。', '猎场 IV 再次本人步行并有效参与自然骷髅；留钢锭、灌注合金、基础电路与魔源宝石。'];
+    if (LDLevel.stage(p) === 5) return ['六阶本人存储制造研究' + (completed(p, storage) ? '已完成' : '未完成') + '：亲手合成 ME 驱动器' + ok('storage_drive') + '、终端' + ok('storage_terminal') + '；仅记制造，不记联网或运行。', '暮色本人步行探索；留强化合金、基础电路、福鲁伊克斯水晶和魔源宝石。'];
+    if (LDLevel.stage(p) === 6) return ['七阶本人高级制造研究' + (completed(p, synthesis) ? '已完成' : '未完成') + '：亲手合成净化室' + ok('synthesis_purifier') + '、AE2合成单元' + ok('synthesis_unit') + '；仅记制造，不记运行。', '末地本人步行探索；留强化合金、福鲁伊克斯水晶、末地石和魔源宝石。'];
+    if (LDLevel.stage(p) === 8) return ['九阶本人传承制造研究' + (completed(p, legacy) ? '已完成' : '未完成') + '：亲手合成末影箱' + ok('legacy_chest') + '、书架' + ok('legacy_bookshelf') + '；仅记制造，不判建筑。', '复用本人末地龙战收据；Lv235及钱料齐备后可晋升。'];
+    if (LDLevel.stage(p) >= 9) return ['薪传供货：委托页自选末影箱、书架或灯笼；交付消耗成品，收入受每日额度限制。', '收入可买石砖、玻璃、地图或补给；自行建造、交易或收藏，不自动认定公共建筑。'];
+    if (LDLevel.stage(p) >= 7) return ['八阶本人化工设备制造研究' + (completed(p, nuclear) ? '已记录' : '未完成') + '：亲手合成加压反应室' + ok('chemical_reaction') + '、太阳能中子活化器' + ok('chemical_activator') + '；仅记制造。', '晋升还需本人近战或原版弓弩参与末地龙、Lv200与钱料；运行及装备强度未验证。'];
+    if (LDLevel.stage(p) === 3) return ['四阶本人制造研究' + (completed(p, sourceWorkshop) ? '已完成' : '未完成') + '：亲手合成农艺魔源链接器' + ok('source_link') + '、魔源罐' + ok('source_jar') + '；仅记制造，不记运行。', '猎场 IV 本人步行探索并有效参与自然末影人；留铜线、末影珍珠、石英和魔源宝石。'];
+    if (LDLevel.stage(p) === 2) return ['三阶本人加工研究' + (completed(p, processing) ? '已完成' : '未完成') + '：亲手合成动力搅拌器' + ok('processing_mixer') + '、鼓风机' + ok('processing_fan') + '。',
+      '猎场 III 本人步行探索并参与击败自然女巫；另在下界本人步行探索。晋升留黄铜、石英、魔源宝石与铁板。'];
+    if (LDLevel.stage(p) >= 1) return ['设备制造研究' + (completed(p, workshop) ? '已完成' : '未完成') + '：二阶本人亲手合成动力压印机' + ok('workshop_press') + '、磨石' + ok('workshop_mill') + '。',
+      '猎场 II：从安全落点步行探索，并参与击败自然骷髅；压制铁板、铜板与魔源宝石、骨头请为晋升留料。'];
     var promotion = LDLevel.cfg.civilization.promotions['1'], items = promotion.items, criteria = promotion.trial_criteria;
     var need = id => { var r = items.filter(x => x.id === id)[0]; return r ? Number(r.count) : 0; };
     return ['本人研究（两路任选） · 水轮' + (completed(p, water) ? '已完成' : '未完成') + ' / 灌注' + (completed(p, magic) ? '已完成' : '未完成'),

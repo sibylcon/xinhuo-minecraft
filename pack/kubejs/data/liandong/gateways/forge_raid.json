@@ -1,0 +1,73 @@
+{
+  "type": "gateways:normal",
+  "size": "small",
+  "color": "#C46B36",
+  "waves": [
+    {
+      "max_wave_time": 2400,
+      "setup_time": 100,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:pillager",
+          "count": 2
+        },
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:spider",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "max_wave_time": 2400,
+      "setup_time": 100,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:pillager",
+          "count": 2
+        },
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:vindicator",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "max_wave_time": 2400,
+      "setup_time": 100,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:pillager",
+          "count": 3
+        },
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:vindicator",
+          "count": 2
+        },
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:spider",
+          "count": 2
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "irons_spellbooks:arcane_essence",
+        "count": 8
+      }
+    }
+  ],
+  "rules": {
+    "lives": 3,
+    "requires_nearby_player": true
+  }
+}

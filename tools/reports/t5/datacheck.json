@@ -1,6 +1,6 @@
 {
-  "通过": true,
-  "引用数": 2178,
+  "通过": false,
+  "引用数": 2193,
   "材料锁": [
     {
       "材料": "apotheosis:arcane_sands",
@@ -53,12 +53,12 @@
   "系统商店": {
     "岛上专卖": 36,
     "系统出售": 22,
-    "系统收购": 25,
+    "系统收购": 30,
     "价格回升参数": 6,
     "今日高价数量": 3
   },
   "首次提示": {
-    "条数": 26
+    "条数": 30
   },
   "收藏": {
     "收藏": 71,
@@ -130,18 +130,59 @@
   },
   "钱流水账": {
     "订单个人日限额": 1600,
-    "收购全服当日软上限": 1664,
-    "三样高价保守上界": 1782,
+    "收购全服当日软上限": 2032,
+    "三样高价保守上界": 2103,
     "market_k": 6,
     "今日高价": [
-      "string",
-      "casing",
-      "eye"
+      "eye",
+      "pearl",
+      "source"
     ],
     "收藏铜币": 29110,
     "满冲手续费": 228
   },
-  "错误": [],
+  "错误": [
+    {
+      "位置": "pack/kubejs/config/liandong_hints.json",
+      "问题": "首次提示不能超过26条：当前30"
+    },
+    {
+      "位置": "pack/kubejs/config/liandong_hints.json/hint_first_raw_iron",
+      "问题": "正文超过22字：粗铁熔成铁锭；菜单→文明晋升→晋升材料查看本人缺口"
+    },
+    {
+      "位置": "pack/kubejs/config/liandong_hints.json/hint_first_raw_iron",
+      "问题": "正文超过22字：亲自挖铁矿可推进采矿收藏；交付前先留晋升所需铁锭"
+    },
+    {
+      "位置": "pack/kubejs/config/liandong_hints.json/hint_first_alloy",
+      "问题": "标题超过8字：安山合金与水轮研究"
+    },
+    {
+      "位置": "pack/kubejs/config/liandong_hints.json/hint_first_alloy",
+      "问题": "正文超过22字：水轮研究只记本人亲手制作合金、传动杆并放置通水检查；晋升合金另留"
+    },
+    {
+      "位置": "pack/kubejs/config/liandong_hints.json/hint_first_source_gem",
+      "问题": "标题超过8字：灌注研究与晋升留料"
+    },
+    {
+      "位置": "pack/kubejs/config/liandong_hints.json/hint_first_source_gem",
+      "问题": "正文超过22字：菜单→指南书→本人研究：本人放置灌注室并完成一次灌注可走魔法路线"
+    },
+    {
+      "位置": "pack/kubejs/config/liandong_hints.json/hint_first_source_gem",
+      "问题": "正文超过22字：魔源宝石也是首晋材料；查看文明晋升页的实时缺口后再安排收藏上交"
+    },
+    {
+      "位置": "pack/kubejs/config/liandong_hints.json/hint_first_adventure",
+      "问题": "正文超过22字：菜单→文明晋升→猎场试炼查看本人探索与战斗要求"
+    },
+    {
+      "位置": "pack/kubejs/config/liandong_hints.json/hint_first_adventure",
+      "问题": "正文超过22字：在该页查看猎场 I 报价；路费与晋升金币分开准备"
+    }
+  ],
   "提示": [],
   "范围": "T5 数据引用、材料自然来源、进度父链、自有语言键、关键开关与V1数值总账；K3 面板引用和系统商店价格；T9 钱流水账（收入上限／手续费递增／收购价不高于订单价）；不代表好玩或自然生成实测。",
   "边界": [

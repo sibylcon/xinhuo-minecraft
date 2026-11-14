@@ -2,6 +2,8 @@
 // 生物来源迁移由 XH6 实证后逐项切换，现有生成、刷怪笼、召唤与掉落继续供应。
 var XHWorldRules = (() => {
   var cfg = JsonIO.read('kubejs/config/liandong_worlds.json');
+  var access = JSON.parse(String(JsonIO.readString('kubejs/config/liandong_access.json')));
+  var Player = Java.loadClass('net.minecraft.server.level.ServerPlayer');
   var MobEffects = Java.loadClass('net.minecraft.world.effect.MobEffects');
   var CompoundTag = Java.loadClass('net.minecraft.nbt.CompoundTag');
   var Result = Java.loadClass('net.neoforged.neoforge.event.entity.living.MobEffectEvent$Applicable$Result');
@@ -36,6 +38,16 @@ var XHWorldRules = (() => {
     if (cfg.prevent_raids && home(p.level)) p.removeEffect(MobEffects.RAID_OMEN);
   }
 
+  // 原生跨维度事件覆盖传送门及其他正常 changeDimension 入口；既有高阶按本人有效阶位放行。
+  function travel(e) {
+    var p = e.getEntity();
+    if (!(p instanceof Player)) return;
+    var rule = (access.dimensions || {})[String(e.getDimension().location())];
+    if (!rule || Number(LDLevel.stage(p)) >= Number(rule.required_stage)) return;
+    e.setCanceled(true);
+    p.displayClientMessage(Text.of('进入下界需要文明' + LDLevel.cfg.stage_names[Number(rule.required_stage)] + '，请先在文明手册完成晋升。').red(), true);
+  }
+
   function tick(server) {
     if (!cfg.enabled || server.tickCount % Math.max(1, Number(cfg.raid_check_ticks)) !== 0) return;
     server.players.forEach(clearOmen);
@@ -43,8 +55,9 @@ var XHWorldRules = (() => {
   }
 
   return {cfg: cfg, home: home, explosion: explosion, applicable: applicable,
-    stopRaids: stopRaids, clearOmen: clearOmen, tick: tick};
+    stopRaids: stopRaids, clearOmen: clearOmen, travel: travel, tick: tick};
 })();
+NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent'), e => XHWorldRules.travel(e));
 NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.event.level.ExplosionEvent$Detonate'), e => XHWorldRules.explosion(e));
 NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.event.entity.living.MobEffectEvent$Applicable'), e => XHWorldRules.applicable(e));
 PlayerEvents.loggedIn(e => XHWorldRules.clearOmen(e.player));

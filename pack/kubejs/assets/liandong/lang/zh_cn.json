@@ -300,5 +300,8 @@
  "item.kubejs.epoch_relic_1.desc": "改打法：更脆，也更狠。一次只生效一件。",
  "item.kubejs.tinder": "火种",
  "block.kubejs.hearth": "心火炉",
- "item.kubejs.tinder.desc": "把多余的东西炼成它，投进炉子"
+ "item.kubejs.tinder.desc": "把多余的东西炼成它，投进炉子",
+ "liandong.forge_raid": "断弩突围",
+ "liandong.field_crossfire": "交叉火线",
+ "liandong.field_alchemy": "炼药伏击"
 }

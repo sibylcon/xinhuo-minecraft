@@ -1,0 +1,272 @@
+{
+  "version": 7,
+  "说明": "XH22首版：前三阶按本人有效阶计算；不改组件、经验、投资和晋升。后续阶暂沿原值，未定平衡。神化普通属性单独核来源贡献并共享专精空间，Iron另有法强/冷却预算；修改需重启兼容模组。 狂怒手套仅直接攻击增量按当前本人阶消费，受伤代价和其他技能保持原生。 圣坠ascension与帷幕onCast两处新授予共用本人预约；旧状态和他源保持原生，不宣称全无敌封顶。 Ars仅明确PlayerCaster在线本人上下文的伤害直伤/治疗/亡灵反转消费；毒化、自动化及未知归属不纳管。",
+  "growth_attributes_stage_band": true,
+  "stages": [
+    {
+      "stage": 0,
+      "power_multiplier_max": 1.35,
+      "cooldown_reduction_max": 0.1,
+      "quench_level_max": 3,
+      "hearth_level_max": 5,
+      "cooldown_upgrade_max": 0
+    },
+    {
+      "stage": 1,
+      "power_multiplier_max": 1.65,
+      "cooldown_reduction_max": 0.2,
+      "quench_level_max": 3,
+      "hearth_level_max": 10,
+      "cooldown_upgrade_max": 1
+    },
+    {
+      "stage": 2,
+      "power_multiplier_max": 2.0,
+      "cooldown_reduction_max": 0.3,
+      "quench_level_max": 6,
+      "hearth_level_max": 20,
+      "cooldown_upgrade_max": 2
+    }
+  ],
+  "protection": {
+    "spell": "irons_spellbooks:abyssal_shroud",
+    "required_stage": 2,
+    "effective_level_max": 1,
+    "duration_seconds_max": 12,
+    "minimum_gap_seconds": 20
+  },
+  "依据": {
+    "法强冷却": "二阶现有20级法术技能约加0.20基础法强，另有等级和装备；首版保留空间。归一化法强提升与冷却缩减之和最多1，不同时发满两项独立上限；原生减益不抬高。数值是本轮保守设计，非实测定案。",
+    "淬炼": "废金属用于+1至3，二阶尚无搅拌使用权；三阶加热搅拌产布接+4至6。天然和交易可提前获得，故实际生效与提交读同一上限。",
+    "心火": "有效投资5/10/20级；沿原公式和节点，已有投资在当前阶有意义且有界，升阶恢复；新投资仍需原Lv60并遵守有效级上限。",
+    "保护": "三阶帷幕仅发挥一级，新增持续不超过原生且至多12秒；与圣坠新增授予共用本人窗口及其后至少20秒等待。准确onCast授予点先预约再登记并核实原生冷却，保留更严格冷却和原生消耗；卷轴、剑及进入该onCast的直接施放均受控，不能据此声称所有入口等价。旧/他源效果消费不取消。",
+    "冷却升级": "二阶每件1级、三阶2级，仍服从原生每件所有升级类型共享上限；旧高等级不删，效果受全身预算。这是本轮设计，不是此前三阶提案。",
+    "神化属性": "仅普通AttributeAffix、AttributeBonus和MultiAttrBonus生成的精确属性+修饰ID。底值保留基础、非目标来源及所有负面；正贡献各按额度封顶，再归一至2份专精空间，允许一两项突出，防止三类全部独立堆满。Iron属性归既有法强/冷却预算；隐藏事件能力、Ars其他路线及其他Relics技能未覆盖；狂怒手套直接攻击增量另有独立规则。候选数值待实际反馈。",
+    "普通冷却": "前三阶非卷轴addCooldown即使Pre取消也执行阶段下界与原生同步；卷轴一次性资源维持原生普通冷却豁免。帷幕授予点独立登记原生冷却，不受卷轴豁免。当前未证已有取消事件触发者。",
+    "独立减伤": "DamageReductionAffix / DamageReductionBonus原生匹配后，单次伤害的全部正减伤乘积合计封顶10/15/20%，再除以(1+神化普通生存有效标准额度之和)。基础护甲与保护附魔不占额度；普通属性优先，独立减伤补充，避免全向生存同时堆满。跨伤害类型若同时匹配仍共用一次上限；负向/其他来源不改。保守候选，未做实战平衡。",
+    "狂怒手套": "一至三阶直接攻击分支正向总增量上限30/45/60%，与神化普通攻击单项额度同档，低于Iron法强35/65/100%，为基础近战、淬炼与其他来源保留空间；不是全套伤害上限，不占神化共享额度。仅精确输出写点，不改层数、计时、经验、组件及原受伤代价；输出封顶后继续叠层可能只增加风险。高阶/FakePlayer/异常输入原生；旧装交易按当前本人阶。工程首版，未做实战平衡。",
+    "圣坠": "与帷幕同为三阶资格；两处准确新增授予共用本人UUID预约、服务器生命周期及主世界gameTime。单次不超过原生且至多12秒，已预留窗口后至少20秒才能从任一来源再授予；不续时、不叠多件。任一帷幕/不灭存在均拒新授予，只延后等待，不删改/截短/认来源。首次或更换玩家实体后首次尝试至少等待20秒，保留更晚截止；取消授予或冷却失败不回滚预约，不写持久档案。四阶起新授予原生，升阶不清旧预约；降阶不裁旧状态。其他来源合并续时、隐藏队列、高阶遗留及离线恢复未纳管，不能保证全局保护上限或全局空窗。阶段策略失败沿用stage0回退。工程首版，非实战平衡。",
+    "Ars真人符文": "伤害直伤及治疗/亡灵反转按原生基础值的1.35/1.65/2倍分配正向总空间，普通增幅、直伤的SpellStats.damageModifier及SPELL_DAMAGE_BONUS、随机正收益共用；原生净增幅项、damageModifier项、净法伤属性及随机项中的负值另扣且不抬高原拟弱值。仅准确两effect/PlayerCaster/在线本人/PLAYER/非castingTile上下文；二阶治疗门延伸至onResolve消费，学徒书三阶与研究原门不动。默认伤害基础5，对应6.75/8.25/10；治疗基础3，合法二三阶4.95/6；这是事件前直伤和heal调用参数预算，非最终伤害/回复上限。二阶魔艺技能20级原生加算1.2，伤害仍留2.05点组合空间；魔心火直接增强Iron，不当作Ars增益。与Iron35/65/100%同档，防止法伤属性与增幅独立堆满。毒化、其他法术/附属、FakePlayer/TileCaster/TURRET/未知及后续伤害治疗监听器不纳管；未改变自动化所有权或封禁炮台。候选未做实战平衡。"
+  },
+  "apothic_attributes": {
+    "shared_capacity": 2,
+    "attributes": [
+      {
+        "attribute": "minecraft:generic.attack_damage",
+        "unit": "relative",
+        "caps": [
+          0.3,
+          0.45,
+          0.6
+        ]
+      },
+      {
+        "attribute": "minecraft:generic.attack_speed",
+        "unit": "relative",
+        "caps": [
+          0.1,
+          0.15,
+          0.2
+        ]
+      },
+      {
+        "attribute": "apothic_attributes:crit_chance",
+        "unit": "flat",
+        "caps": [
+          0.08,
+          0.12,
+          0.16
+        ]
+      },
+      {
+        "attribute": "apothic_attributes:crit_damage",
+        "unit": "flat",
+        "caps": [
+          0.25,
+          0.4,
+          0.6
+        ]
+      },
+      {
+        "attribute": "apothic_attributes:armor_pierce",
+        "unit": "flat",
+        "caps": [
+          2,
+          4,
+          6
+        ]
+      },
+      {
+        "attribute": "apothic_attributes:armor_shred",
+        "unit": "flat",
+        "caps": [
+          0.08,
+          0.12,
+          0.18
+        ]
+      },
+      {
+        "attribute": "apothic_attributes:prot_pierce",
+        "unit": "flat",
+        "caps": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "attribute": "apothic_attributes:prot_shred",
+        "unit": "flat",
+        "caps": [
+          0.05,
+          0.08,
+          0.12
+        ]
+      },
+      {
+        "attribute": "apothic_attributes:current_hp_damage",
+        "unit": "flat",
+        "caps": [
+          0.01,
+          0.02,
+          0.03
+        ]
+      },
+      {
+        "attribute": "apothic_attributes:fire_damage",
+        "unit": "flat",
+        "caps": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "attribute": "apothic_attributes:cold_damage",
+        "unit": "flat",
+        "caps": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "attribute": "apothic_attributes:arrow_damage",
+        "unit": "relative",
+        "caps": [
+          0.2,
+          0.3,
+          0.4
+        ]
+      },
+      {
+        "attribute": "apothic_attributes:projectile_damage",
+        "unit": "relative",
+        "caps": [
+          0.15,
+          0.25,
+          0.35
+        ]
+      },
+      {
+        "attribute": "minecraft:generic.armor",
+        "unit": "flat",
+        "caps": [
+          2,
+          4,
+          6
+        ]
+      },
+      {
+        "attribute": "minecraft:generic.armor_toughness",
+        "unit": "flat",
+        "caps": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "attribute": "minecraft:generic.max_health",
+        "unit": "flat",
+        "caps": [
+          4,
+          6,
+          8
+        ]
+      },
+      {
+        "attribute": "apothic_attributes:dodge_chance",
+        "unit": "flat",
+        "caps": [
+          0.03,
+          0.05,
+          0.08
+        ]
+      },
+      {
+        "attribute": "apothic_attributes:life_steal",
+        "unit": "flat",
+        "caps": [
+          0.02,
+          0.035,
+          0.05
+        ]
+      },
+      {
+        "attribute": "apothic_attributes:overheal",
+        "unit": "flat",
+        "caps": [
+          0.02,
+          0.035,
+          0.05
+        ]
+      },
+      {
+        "attribute": "apothic_attributes:healing_received",
+        "unit": "relative",
+        "caps": [
+          0.1,
+          0.15,
+          0.2
+        ]
+      }
+    ]
+  },
+  "apothic_damage_reduction": {
+    "caps": [
+      0.1,
+      0.15,
+      0.2
+    ],
+    "survival_attributes": [
+      "minecraft:generic.armor",
+      "minecraft:generic.armor_toughness",
+      "minecraft:generic.max_health",
+      "apothic_attributes:dodge_chance",
+      "apothic_attributes:life_steal",
+      "apothic_attributes:overheal",
+      "apothic_attributes:healing_received"
+    ]
+  },
+  "relics_rage_glove": {
+    "direct_bonus_caps": [
+      0.3,
+      0.45,
+      0.6
+    ]
+  },
+  "relics_holy_locket": {
+    "required_stage": 2,
+    "duration_seconds_max": 12,
+    "minimum_gap_seconds": 20
+  },
+  "ars_player_effects": {
+    "heal_required_stage": 1,
+    "positive_multiplier_caps": [
+      1.35,
+      1.65,
+      2.0
+    ]
+  }
+}

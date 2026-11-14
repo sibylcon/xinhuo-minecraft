@@ -1,0 +1,87 @@
+{
+  "type": "gateways:normal",
+  "size": "small",
+  "color": "#B89B72",
+  "waves": [
+    {
+      "max_wave_time": 2400,
+      "setup_time": 100,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:skeleton",
+          "count": 3
+        },
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:spider",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "max_wave_time": 2400,
+      "setup_time": 100,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:stray",
+          "count": 2
+        },
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:zombie",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "max_wave_time": 2400,
+      "setup_time": 100,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:skeleton",
+          "count": 3
+        },
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:bogged",
+          "count": 2
+        },
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:spider",
+          "count": 2
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "create:iron_sheet",
+        "count": 4
+      }
+    },
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "ars_nouveau:source_gem",
+        "count": 2
+      }
+    },
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "minecraft:arrow",
+        "count": 8
+      }
+    }
+  ],
+  "rules": {
+    "lives": 3,
+    "requires_nearby_player": true
+  }
+}

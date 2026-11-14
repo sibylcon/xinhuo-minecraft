@@ -1,0 +1,15 @@
+{
+  "title": "制作",
+  "description": "亲手首次制作工艺发现目标获得经验；每5级获得少量铜币。",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:crafting_table"
+    }
+  },
+  "background": "minecraft:textures/block/stone.png",
+  "unlocked_by_default": true,
+  "starting_points": 0,
+  "spent_points_limit": 0,
+  "exclusive_root": false
+}

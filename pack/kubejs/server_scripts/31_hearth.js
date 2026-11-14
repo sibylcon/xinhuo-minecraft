@@ -5,6 +5,7 @@ var LDHearth = (() => {
   var Reg = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries');
   var Modifier = Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier');
   var Op = Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation');
+  var CombatRules = Java.loadClass('cn.xinhuo.compat.CombatRules');
   var BRANCHES = ['war', 'magic', 'tech', 'farm', 'explore'];
   function level(p, branch) { return Math.max(0, Number(p.persistentData.getCompound('ld_hearth').getInt(branch))); }
   // next 是将要达到的级数，第一档为 (1+1)² = 4。
@@ -31,6 +32,7 @@ var LDHearth = (() => {
     }
     BRANCHES.forEach(function (key) {
       var branch = cfg.branches[key], n = level(p, key);
+      n = Number(CombatRules.hearthLevel(p, n));
       write(branch.attr, key, effect(key, n), branch.op);
       branch.nodes.forEach(function (node) {
         write(node.attr, key + '_n' + node.level, n >= Number(node.level) ? Number(node.amount) : 0, node.op);
@@ -43,6 +45,8 @@ var LDHearth = (() => {
     var lv = Number(LDLevel.level(p)), min = Number(cfg.min_level);
     if (lv < min) return '火候 ' + min + ' 开炉，还差 ' + (min - lv) + ' 级';
     var n = level(p, branch), need = cost(n + 1), held = tinder(p);
+    if (Number(CombatRules.hearthLevel(p, n + 1)) < n + 1)
+      return '本阶暂不开放更多心火投资；已有投资保留，晋升到开放阶段后恢复。';
     if (held < need) return '火种不足：需要 ' + need + '，背包有 ' + held;
     var root = p.persistentData.getCompound('ld_hearth').copy();
     root.putInt(branch, n + 1);

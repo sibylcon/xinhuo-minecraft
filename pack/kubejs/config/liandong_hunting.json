@@ -25,6 +25,27 @@
         "minecraft:stray",
         "minecraft:bogged"
       ]
+    },
+    "hunting_3": {
+      "stage": 2,
+      "loot_table": "liandong:hunting/supply_3",
+      "monsters": [
+        "minecraft:zombie",
+        "minecraft:skeleton",
+        "minecraft:creeper",
+        "minecraft:witch"
+      ]
+    },
+    "hunting_4": {
+      "stage": 3,
+      "loot_table": "liandong:hunting/supply_4",
+      "monsters": [
+        "minecraft:skeleton",
+        "minecraft:spider",
+        "minecraft:creeper",
+        "minecraft:witch",
+        "minecraft:enderman"
+      ]
     }
   }
 }

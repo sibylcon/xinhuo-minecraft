@@ -94,7 +94,8 @@
     "mowziesmobs:ferrous_wroughtnaut", "mowziesmobs:frostmaw", "mowziesmobs:umvuthi", "mowziesmobs:sculptor",
     "undergarden:forgotten_guardian", "irons_spellbooks:dead_king", "irons_spellbooks:fire_boss"
   ],
-  "gates": ["liandong:rot_1", "liandong:rot_2", "liandong:bone_1", "liandong:bone_2", "liandong:void_1", "liandong:void_2", "liandong:deep", "liandong:boss_ignis", "liandong:boss_monstrosity", "liandong:boss_harbinger", "liandong:boss_maledictus", "liandong:boss_remnant", "liandong:boss_frostmaw"],
+  "gates": [
+    "liandong:forge_raid", "liandong:field_crossfire", "liandong:field_alchemy","liandong:rot_1", "liandong:rot_2", "liandong:bone_1", "liandong:bone_2", "liandong:void_1", "liandong:void_2", "liandong:deep", "liandong:boss_ignis", "liandong:boss_monstrosity", "liandong:boss_harbinger", "liandong:boss_maledictus", "liandong:boss_remnant", "liandong:boss_frostmaw"],
   "books": [
     {"name": "神化编年史", "icon": "minecraft:enchanted_book", "patchouli": "apotheosis:apoth_chronicle"},
     {"name": "铁魔法指南", "icon": "minecraft:amethyst_shard", "patchouli": "irons_spellbooks:iss_guide_book"},

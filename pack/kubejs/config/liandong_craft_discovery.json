@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "xp_each": 120,
+  "targets": [
+    {
+      "id": "create:cogwheel",
+      "name": "齿轮",
+      "suggested_stage": 0,
+      "hint": "轴与木板；传递动力"
+    },
+    {
+      "id": "create:turntable",
+      "name": "转台",
+      "suggested_stage": 0,
+      "hint": "木台阶与轴；旋转展示与工坊"
+    },
+    {
+      "id": "create:portable_storage_interface",
+      "name": "移动存储接口",
+      "suggested_stage": 2,
+      "hint": "安山机壳与溜槽；移动工坊搬运"
+    },
+    {
+      "id": "mekanism:metallurgic_infuser",
+      "name": "冶金灌注机",
+      "suggested_stage": 4,
+      "hint": "铁、锇、红石与熔炉；制造合金"
+    },
+    {
+      "id": "mekanism:energy_tablet",
+      "name": "能量板",
+      "suggested_stage": 4,
+      "hint": "灌注合金、金锭、红石；储能材料"
+    },
+    {
+      "id": "mekanism:enrichment_chamber",
+      "name": "富集仓",
+      "suggested_stage": 4,
+      "hint": "钢机壳、基础电路与合金；矿物加工"
+    },
+    {
+      "id": "ae2:charger",
+      "name": "充能器",
+      "suggested_stage": 2,
+      "hint": "铜锭与铁锭；充能赛特斯石英"
+    },
+    {
+      "id": "ae2:drive",
+      "name": "ME驱动器",
+      "suggested_stage": 5,
+      "hint": "工程处理器、福鲁伊克斯线缆与铁；存储"
+    },
+    {
+      "id": "ae2:crafting_unit",
+      "name": "合成单元",
+      "suggested_stage": 6,
+      "hint": "计算和逻辑处理器、线缆、铁；自动合成"
+    },
+    {
+      "id": "ars_nouveau:source_jar",
+      "name": "魔源罐",
+      "suggested_stage": 1,
+      "hint": "魔木台阶与玻璃；储存魔源"
+    },
+    {
+      "id": "ars_nouveau:agronomic_sourcelink",
+      "name": "农艺魔源器",
+      "suggested_stage": 3,
+      "hint": "魔源宝石、金锭与小麦；农业产生魔源"
+    },
+    {
+      "id": "ars_nouveau:arcane_pedestal",
+      "name": "奥术基座",
+      "suggested_stage": 3,
+      "hint": "魔源石、金粒与魔源宝石；仪式材料"
+    },
+    {
+      "id": "irons_spellbooks:copper_spell_book",
+      "name": "铜制法术书",
+      "suggested_stage": 0,
+      "hint": "铜锭、线和纸；携带法术"
+    },
+    {
+      "id": "irons_spellbooks:alchemist_cauldron",
+      "name": "炼金锅",
+      "suggested_stage": 3,
+      "hint": "铁锭、炼药锅、奥术和余烬精华；酿墨"
+    },
+    {
+      "id": "irons_spellbooks:arcane_anvil",
+      "name": "奥术铁砧",
+      "suggested_stage": 4,
+      "hint": "紫水晶块、钻石、铁砧与深板岩；法术书加工"
+    },
+    {
+      "id": "farmersdelight:cooking_pot",
+      "name": "烹饪锅",
+      "suggested_stage": 0,
+      "hint": "砖、木铲、铁锭与水桶；锅料理"
+    },
+    {
+      "id": "handcrafted:oak_chair",
+      "name": "橡木椅",
+      "suggested_stage": 0,
+      "hint": "橡木板、台阶与木棍；家具（一次产两张）"
+    }
+  ]
+}
