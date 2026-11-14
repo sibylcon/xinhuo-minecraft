@@ -1,0 +1,11 @@
+{
+  "性质": "本轮唯一空白隔离世界源，不覆盖旧档",
+  "源目录": "test-server/xh12-origin-20261114-021253",
+  "源目录初始内容": [],
+  "结束保存目录": "test-server/xh12-stage-20261114-021253",
+  "主城副本": "ops/hub/lihuajing3/dimension-1.21.1",
+  "主城树SHA256": "81afec106e65b8a2511c6de14d56e3b0d5acd7aae36c1d0b59947bfba633d131",
+  "场景": "tools/scenarios/xh12_front.js",
+  "场景SHA256": "a014b4529f94f7a2fd980db8946e5b640a1005c7f84e0c82c85fb57036758e27",
+  "约束": "只添加已验主城维度副本；主世界从空目录由正常生成器创建，不提供主线物、金币或凭证。结束后从保留档读取玩家UUID、种子和.dat哈希。"
+}

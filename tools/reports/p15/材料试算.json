@@ -1,0 +1,5545 @@
+{
+  "口径": "静态空间门槛敏感性试算。其他首领/机器沿旧同序阶，A–F和晋升料未定，不能据此判十阶全部可达。未改pack与progression.py。",
+  "参数": {
+    "维度零起始": {
+      "_说明": "维度 → 实际阶段（05 §9.4）。群系按命名空间和 is_nether/is_end 标签归维度。",
+      "overworld": 0,
+      "twilight": 3,
+      "nether": 2,
+      "undergarden": 4,
+      "end": 6
+    },
+    "等级门槛": [
+      0,
+      10,
+      25,
+      45,
+      70,
+      100,
+      130,
+      165,
+      200,
+      235
+    ],
+    "实体改动": {
+      "minecraft:shulker": 6
+    },
+    "命名空间改动": {
+      "twilightforest": 3,
+      "undergarden": 4
+    },
+    "代码来源改动": {
+      "minecraft:dragon_head": 6,
+      "twilightforest:*": 3
+    },
+    "箱子规则": [
+      [
+        "(nether(?!ite)|bastion|ruined_portal_nether)",
+        2
+      ],
+      [
+        "(end_city|/end(/|$)|end_castle)",
+        6
+      ],
+      [
+        "^lootr:chests/elytra",
+        6
+      ],
+      [
+        "ancient_city",
+        4
+      ],
+      [
+        "^irons_spellbooks:chests/citadel",
+        2
+      ],
+      [
+        "^dungeons_arise:",
+        2
+      ],
+      [
+        "^twilightforest:.*(aurora|troll|final_castle|darktower|dark_tower)",
+        3
+      ],
+      [
+        "^twilightforest:.*(stronghold|labyrinth|tower_library|tower_room|hydra)",
+        3
+      ],
+      [
+        "^cataclysm:",
+        3
+      ],
+      [
+        "^undergarden:",
+        4
+      ]
+    ]
+  },
+  "旧有阶段物品数": 12046,
+  "试算有阶段物品数": 12046,
+  "变化数": 777,
+  "变化物品": [
+    {
+      "id": "apothic_enchanting:draconic_endshelf",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 6,
+      "依据": "配方 apothic_enchanting:draconic_endshelf（minecraft:crafting）"
+    },
+    {
+      "id": "ars_elemental:air_upstream",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 ars_elemental:air_upstream（ars_nouveau:enchanting_apparatus）"
+    },
+    {
+      "id": "ars_nouveau:glyph_glide",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 ars_nouveau:glyph_glide（ars_nouveau:glyph）"
+    },
+    {
+      "id": "ars_nouveau:thread_gliding",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 ars_nouveau:thread_gliding（ars_nouveau:enchanting_apparatus）"
+    },
+    {
+      "id": "cataclysm:ignitium_elytra_chestplate",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 cataclysm:weapon_infusion/ignitium_elytra_chestplate（cataclysm:weapon_fusion）"
+    },
+    {
+      "id": "cataclysm:void_eye",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 cataclysm:void_eye（minecraft:crafting）"
+    },
+    {
+      "id": "create_connected:fan_ending_catalyst_dragon_head",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 6,
+      "依据": "配方 create_connected:item_application/ending_catalyst_dragon_head_from_empty（create:item_application）"
+    },
+    {
+      "id": "mekanism:advanced_induction_cell",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:induction/cell/advanced（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:advanced_induction_provider",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:induction/provider/advanced（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:alloy_atomic",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 liandong:alloy_atomic（create:mixing）"
+    },
+    {
+      "id": "mekanism:antiprotonic_nucleosynthesizer",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:antiprotonic_nucleosynthesizer（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:atomic_disassembler",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:atomic_disassembler（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:basic_induction_cell",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:induction/cell/basic（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:basic_induction_provider",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:induction/provider/basic（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:chemical_crystallizer",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:chemical_crystallizer（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:chemical_dissolution_chamber",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:chemical_dissolution_chamber（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:chemical_washer",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:chemical_washer（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:crystal_copper",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:processing/copper/crystal/from_slurry（mekanism:crystallizing）"
+    },
+    {
+      "id": "mekanism:crystal_gold",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:processing/gold/crystal/from_slurry（mekanism:crystallizing）"
+    },
+    {
+      "id": "mekanism:crystal_iron",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:processing/iron/crystal/from_slurry（mekanism:crystallizing）"
+    },
+    {
+      "id": "mekanism:crystal_lead",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:processing/lead/crystal/from_slurry（mekanism:crystallizing）"
+    },
+    {
+      "id": "mekanism:crystal_osmium",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:processing/osmium/crystal/from_slurry（mekanism:crystallizing）"
+    },
+    {
+      "id": "mekanism:crystal_tin",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:processing/tin/crystal/from_slurry（mekanism:crystallizing）"
+    },
+    {
+      "id": "mekanism:crystal_uranium",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:processing/uranium/crystal/from_slurry（mekanism:crystallizing）"
+    },
+    {
+      "id": "mekanism:digital_miner",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:digital_miner（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:dimensional_stabilizer",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:dimensional_stabilizer（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:dust_lithium",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:crystallizing/lithium（mekanism:crystallizing）"
+    },
+    {
+      "id": "mekanism:elite_induction_cell",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:induction/cell/elite（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:elite_induction_provider",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:induction/provider/elite（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:hdpe_elytra",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:hdpe_elytra（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:hydrofluoric_acid_bucket",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 装桶 mekanism:hydrofluoric_acid_bucket（桶）"
+    },
+    {
+      "id": "mekanism:isotopic_centrifuge",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:isotopic_centrifuge（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:meka_tool",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:meka_tool（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:mekasuit_bodyarmor",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:mekasuit_bodyarmor（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:mekasuit_boots",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:mekasuit_boots（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:mekasuit_helmet",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:mekasuit_helmet（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:mekasuit_pants",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:mekasuit_pants（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:modification_station",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:modification_station（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:module_blasting_unit",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:module_blasting_unit（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:module_charge_distribution_unit",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:module_charge_distribution_unit（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:module_elytra_unit",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:module_elytra_unit（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:module_energy_unit",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:module_energy_unit（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:module_fortune_unit",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:module_fortune_unit（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:module_frost_walker_unit",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:module_frost_walker_unit（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:module_gravitational_modulating_unit",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:module_gravitational_modulating_unit（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:module_gyroscopic_stabilization_unit",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:module_gyroscopic_stabilization_unit（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:module_hydraulic_propulsion_unit",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:module_hydraulic_propulsion_unit（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:module_hydrostatic_repulsor_unit",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:module_hydrostatic_repulsor_unit（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:module_inhalation_purification_unit",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:module_inhalation_purification_unit（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:module_jetpack_unit",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:module_jetpack_unit（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:module_locomotive_boosting_unit",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:module_locomotive_boosting_unit（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:module_magnetic_attraction_unit",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:module_magnetic_attraction_unit（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:module_motorized_servo_unit",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:module_motorized_servo_unit（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:module_nutritional_injection_unit",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:module_nutritional_injection_unit（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:module_silk_touch_unit",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:module_silk_touch_unit（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:module_soul_surfer_unit",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:module_soul_surfer_unit（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:module_teleportation_unit",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:module_teleportation_unit（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:module_vein_mining_unit",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:module_vein_mining_unit（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:module_vision_enhancement_unit",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:module_vision_enhancement_unit（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:pellet_antimatter",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:processing/lategame/antimatter_pellet/from_gas（mekanism:crystallizing）"
+    },
+    {
+      "id": "mekanism:pellet_plutonium",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:processing/lategame/plutonium_pellet/from_reaction（mekanism:reaction）"
+    },
+    {
+      "id": "mekanism:pellet_polonium",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:processing/lategame/polonium_pellet/from_reaction（mekanism:reaction）"
+    },
+    {
+      "id": "mekanism:portable_qio_dashboard",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:portable_qio_dashboard（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:portable_teleporter",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:portable_teleporter（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:qio_dashboard",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:qio_dashboard（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:qio_drive_array",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:qio_drive_array（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:qio_drive_base",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:qio_drive_base（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:qio_drive_hyper_dense",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:qio_drive_hyper_dense（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:qio_drive_supermassive",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:qio_drive_supermassive（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:qio_drive_time_dilating",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:qio_drive_time_dilating（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:qio_exporter",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:qio_exporter（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:qio_importer",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:qio_importer（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:qio_redstone_adapter",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:qio_redstone_adapter（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:quantum_entangloporter",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:quantum_entangloporter（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:reprocessed_fissile_fragment",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:processing/uranium/reprocessing/from_plutonium（mekanism:injecting）"
+    },
+    {
+      "id": "mekanism:robit",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:robit（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:sps_casing",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:sps_casing（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:sps_port",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:sps_port（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:supercharged_coil",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:supercharged_coil（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:teleportation_core",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:teleportation_core（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:teleporter",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:teleporter（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:ultimate_bin",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:bin/ultimate（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:ultimate_chemical_tank",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:chemical_tank/ultimate（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:ultimate_combining_factory",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:factory/ultimate/combining（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:ultimate_compressing_factory",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:factory/ultimate/compressing（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:ultimate_control_circuit",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 liandong:ultimate_circuit（minecraft:crafting_shaped）"
+    },
+    {
+      "id": "mekanism:ultimate_crushing_factory",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:factory/ultimate/crushing（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:ultimate_energy_cube",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:energy_cube/ultimate（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:ultimate_enriching_factory",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:factory/ultimate/enriching（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:ultimate_fluid_tank",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:fluid_tank/ultimate（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:ultimate_induction_cell",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:induction/cell/ultimate（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:ultimate_induction_provider",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:induction/provider/ultimate（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:ultimate_infusing_factory",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:factory/ultimate/infusing（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:ultimate_injecting_factory",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:factory/ultimate/injecting（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:ultimate_logistical_transporter",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:transmitter/logistical_transporter/ultimate（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:ultimate_mechanical_pipe",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:transmitter/mechanical_pipe/ultimate（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:ultimate_pressurized_tube",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:transmitter/pressurized_tube/ultimate（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:ultimate_purifying_factory",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:factory/ultimate/purifying（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:ultimate_sawing_factory",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:factory/ultimate/sawing（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:ultimate_smelting_factory",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:factory/ultimate/smelting（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:ultimate_thermodynamic_conductor",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:transmitter/thermodynamic_conductor/ultimate（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:ultimate_tier_installer",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:tier_installer/ultimate（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:ultimate_universal_cable",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanism:transmitter/universal_cable/ultimate（minecraft:crafting）"
+    },
+    {
+      "id": "mekanism:uranium_hexafluoride_bucket",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 装桶 mekanism:uranium_hexafluoride_bucket（桶）"
+    },
+    {
+      "id": "mekanismgenerators:fission_fuel_assembly",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 liandong:fission_fuel_assembly（minecraft:crafting_shaped）"
+    },
+    {
+      "id": "mekanismgenerators:fusion_reactor_controller",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanismgenerators:reactor/controller（minecraft:crafting）"
+    },
+    {
+      "id": "mekanismgenerators:fusion_reactor_frame",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanismgenerators:reactor/frame（minecraft:crafting）"
+    },
+    {
+      "id": "mekanismgenerators:fusion_reactor_logic_adapter",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanismgenerators:reactor/logic_adapter（minecraft:crafting）"
+    },
+    {
+      "id": "mekanismgenerators:fusion_reactor_port",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanismgenerators:reactor/port（minecraft:crafting）"
+    },
+    {
+      "id": "mekanismgenerators:module_geothermal_generator_unit",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanismgenerators:module_geothermal_generator_unit（minecraft:crafting）"
+    },
+    {
+      "id": "mekanismgenerators:module_solar_recharging_unit",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 mekanismgenerators:module_solar_recharging_unit（minecraft:crafting）"
+    },
+    {
+      "id": "minecraft:dragon_head",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 6,
+      "依据": "等级奖励：等级 100 奖励"
+    },
+    {
+      "id": "minecraft:elytra",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "钓鱼：Tide 钓鱼 crates/end"
+    },
+    {
+      "id": "minecraft:shulker_box",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 minecraft:shulker_box（minecraft:crafting）"
+    },
+    {
+      "id": "minecraft:shulker_shell",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "钓鱼：Tide 钓鱼 crates/end"
+    },
+    {
+      "id": "minecraft:spire_armor_trim_smithing_template",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "箱子：minecraft:chests/end_city_treasure"
+    },
+    {
+      "id": "productivebeesgenesis:ultimate_mek_apiary_factory",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 productivebeesgenesis:factory/ultimate/mek_apiary（minecraft:crafting）"
+    },
+    {
+      "id": "productivebeesgenesis:ultimate_mek_centrifuge_factory",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 productivebeesgenesis:factory/ultimate/mek_centrifuge（minecraft:crafting）"
+    },
+    {
+      "id": "sophisticatedstorage:copper_shulker_box",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 sophisticatedstorage:copper_shulker_from_copper_chest（minecraft:crafting）"
+    },
+    {
+      "id": "sophisticatedstorage:diamond_shulker_box",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 sophisticatedstorage:diamond_shulker_box（minecraft:crafting）"
+    },
+    {
+      "id": "sophisticatedstorage:gold_shulker_box",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 sophisticatedstorage:gold_shulker_from_gold_chest（minecraft:crafting）"
+    },
+    {
+      "id": "sophisticatedstorage:iron_shulker_box",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 sophisticatedstorage:iron_shulker_box_from_copper_shulker_box（minecraft:crafting）"
+    },
+    {
+      "id": "sophisticatedstorage:netherite_shulker_box",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 sophisticatedstorage:netherite_shulker_from_netherite_chest（minecraft:crafting）"
+    },
+    {
+      "id": "sophisticatedstorage:shulker_box",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "配方 sophisticatedstorage:shulker_from_chest（minecraft:crafting）"
+    },
+    {
+      "id": "supplementaries:dragon_banner_pattern",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 6,
+      "依据": "配方 supplementaries:dragon_banner_pattern（minecraft:crafting）"
+    },
+    {
+      "id": "supplementaries:twilightforest/cannon_boat_canopy",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 supplementaries:cannon_boat_canopy（minecraft:crafting）"
+    },
+    {
+      "id": "supplementaries:twilightforest/cannon_boat_dark",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 supplementaries:cannon_boat_dark（minecraft:crafting）"
+    },
+    {
+      "id": "supplementaries:twilightforest/cannon_boat_mangrove",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 supplementaries:cannon_boat_mangrove（minecraft:crafting）"
+    },
+    {
+      "id": "supplementaries:twilightforest/cannon_boat_mining",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 supplementaries:cannon_boat_mining（minecraft:crafting）"
+    },
+    {
+      "id": "supplementaries:twilightforest/cannon_boat_sorting",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 supplementaries:cannon_boat_sorting（minecraft:crafting）"
+    },
+    {
+      "id": "supplementaries:twilightforest/cannon_boat_time",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 supplementaries:cannon_boat_time（minecraft:crafting）"
+    },
+    {
+      "id": "supplementaries:twilightforest/cannon_boat_transformation",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 supplementaries:cannon_boat_transformation（minecraft:crafting）"
+    },
+    {
+      "id": "supplementaries:twilightforest/cannon_boat_twilight_oak",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 supplementaries:cannon_boat_twilight_oak/twilightforest/twilight_oak（minecraft:crafting）"
+    },
+    {
+      "id": "supplementaries:twilightforest/way_sign_canopy",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 supplementaries:way_sign_canopy（minecraft:crafting）"
+    },
+    {
+      "id": "supplementaries:twilightforest/way_sign_dark",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 supplementaries:way_sign_dark（minecraft:crafting）"
+    },
+    {
+      "id": "supplementaries:twilightforest/way_sign_mangrove",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 supplementaries:way_sign_mangrove（minecraft:crafting）"
+    },
+    {
+      "id": "supplementaries:twilightforest/way_sign_mining",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 supplementaries:way_sign_mining（minecraft:crafting）"
+    },
+    {
+      "id": "supplementaries:twilightforest/way_sign_sorting",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 supplementaries:way_sign_sorting（minecraft:crafting）"
+    },
+    {
+      "id": "supplementaries:twilightforest/way_sign_time",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 supplementaries:way_sign_time（minecraft:crafting）"
+    },
+    {
+      "id": "supplementaries:twilightforest/way_sign_transformation",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 supplementaries:way_sign_transformation（minecraft:crafting）"
+    },
+    {
+      "id": "supplementaries:twilightforest/way_sign_twilight_oak",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 supplementaries:way_sign_twilight_oak/twilightforest/twilight_oak（minecraft:crafting）"
+    },
+    {
+      "id": "supplementaries:undergarden/cannon_boat_ancient_root",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 supplementaries:cannon_boat_ancient_root（minecraft:crafting）"
+    },
+    {
+      "id": "supplementaries:undergarden/cannon_boat_grongle",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 supplementaries:cannon_boat_grongle（minecraft:crafting）"
+    },
+    {
+      "id": "supplementaries:undergarden/cannon_boat_wigglewood",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 supplementaries:cannon_boat_wigglewood（minecraft:crafting）"
+    },
+    {
+      "id": "supplementaries:undergarden/way_sign_ancient_root",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 supplementaries:way_sign_ancient_root（minecraft:crafting）"
+    },
+    {
+      "id": "supplementaries:undergarden/way_sign_grongle",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 supplementaries:way_sign_grongle（minecraft:crafting）"
+    },
+    {
+      "id": "supplementaries:undergarden/way_sign_wigglewood",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 supplementaries:way_sign_wigglewood（minecraft:crafting）"
+    },
+    {
+      "id": "tide:amber_rockfish_bucket",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "钓鱼：Tide 钓鱼 fish/void/amber_rockfish"
+    },
+    {
+      "id": "tide:chorus_cod_bucket",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "钓鱼：Tide 钓鱼 fish/void/chorus_cod"
+    },
+    {
+      "id": "tide:dragon_fish_bucket",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "钓鱼：Tide 钓鱼 fish/void/dragon_fish"
+    },
+    {
+      "id": "tide:dutchman_sock_bucket",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "钓鱼：Tide 钓鱼 fish/void/dutchman_sock"
+    },
+    {
+      "id": "tide:elytrout_bucket",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "钓鱼：Tide 钓鱼 fish/void/elytrout"
+    },
+    {
+      "id": "tide:ender_glider_bucket",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "钓鱼：Tide 钓鱼 fish/void/ender_glider"
+    },
+    {
+      "id": "tide:enderfin_bucket",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "钓鱼：Tide 钓鱼 fish/void/enderfin"
+    },
+    {
+      "id": "tide:endergazer_bucket",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "钓鱼：Tide 钓鱼 fish/void/endergazer"
+    },
+    {
+      "id": "tide:mantyvern_bucket",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "钓鱼：Tide 钓鱼 fish/void/mantyvern"
+    },
+    {
+      "id": "tide:pale_clubfish_bucket",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "钓鱼：Tide 钓鱼 fish/void/pale_clubfish"
+    },
+    {
+      "id": "tide:red_40_bucket",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "钓鱼：Tide 钓鱼 fish/void/red_40"
+    },
+    {
+      "id": "tide:snatcher_squid_bucket",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "钓鱼：Tide 钓鱼 fish/void/snatcher_squid"
+    },
+    {
+      "id": "tide:violet_carp_bucket",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "钓鱼：Tide 钓鱼 fish/void/violet_carp"
+    },
+    {
+      "id": "tide:voidseeker_bucket",
+      "旧阶序号": 4,
+      "同序迁移新阶": 5,
+      "空间门槛试算新阶": 7,
+      "依据": "钓鱼：Tide 钓鱼 fish/void/voidseeker"
+    },
+    {
+      "id": "twilightforest:arctic_boots",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:equipment/arctic_boots（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:arctic_chestplate",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:equipment/arctic_chestplate（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:arctic_fur",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "掉落：twilightforest:winter_wolf 自然刷新于 twilightforest:snowy_forest"
+    },
+    {
+      "id": "twilightforest:arctic_fur_block",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:compressed_blocks/arctic_fur_block（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:arctic_helmet",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:equipment/arctic_helmet（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:arctic_leggings",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:equipment/arctic_leggings（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:armor_shard",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "掉落：twilightforest:lower_goblin_knight（无自然刷新记录，按命名空间）"
+    },
+    {
+      "id": "twilightforest:armor_shard_cluster",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:material/armor_shard_cluster（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:blackberry_bush",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:blackberry_bushes"
+    },
+    {
+      "id": "twilightforest:block_and_chain",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:equipment/block_and_chain（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:blueberry_bush",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:blueberry_bushes"
+    },
+    {
+      "id": "twilightforest:bold_castle_brick_pillar",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:stonecutting/castle_brick/bold_castle_brick_pillar（minecraft:stonecutting）"
+    },
+    {
+      "id": "twilightforest:bold_castle_brick_stairs",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:stonecutting/castle_brick/bold_castle_brick_stairs（minecraft:stonecutting）"
+    },
+    {
+      "id": "twilightforest:bold_castle_brick_tile",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:stonecutting/cracked_castle_brick/bold_castle_brick_tile（minecraft:stonecutting）"
+    },
+    {
+      "id": "twilightforest:borer_essence",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "掉落：twilightforest:towerwood_borer（无自然刷新记录，按命名空间）"
+    },
+    {
+      "id": "twilightforest:brittle_potion_flask",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "箱子：twilightforest:chests/tower_potion"
+    },
+    {
+      "id": "twilightforest:canopy_banister",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/canopy_banister（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:canopy_boat",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:canopy_boat（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:canopy_bookshelf",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "箱子：twilightforest:chests/tower_library"
+    },
+    {
+      "id": "twilightforest:canopy_button",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/canopy_planks_to_canopy_button（create:cutting）"
+    },
+    {
+      "id": "twilightforest:canopy_chest",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/canopy_chest（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:canopy_chest_boat",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:canopy_chest_boat（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:canopy_door",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/canopy_door（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:canopy_drying_rack",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/canopy_drying_rack（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:canopy_fence",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/canopy_planks_to_canopy_fence（create:cutting）"
+    },
+    {
+      "id": "twilightforest:canopy_fence_gate",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/canopy_planks_to_canopy_fence_gate（create:cutting）"
+    },
+    {
+      "id": "twilightforest:canopy_hanging_sign",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/canopy_hanging_sign（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:canopy_leaves",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:tree/firefly_canopy_tree"
+    },
+    {
+      "id": "twilightforest:canopy_log",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:tree/firefly_canopy_tree"
+    },
+    {
+      "id": "twilightforest:canopy_planks",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/canopy_planks（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:canopy_pressure_plate",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/canopy_plate（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:canopy_sapling",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：挖 twilightforest:canopy_leaves（twilightforest:tree/firefly_canopy_tree）"
+    },
+    {
+      "id": "twilightforest:canopy_sign",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/canopy_sign（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:canopy_slab",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/canopy_slab（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:canopy_stairs",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/canopy_stairs（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:canopy_trapdoor",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/canopy_trapdoor（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:canopy_trapped_chest",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/canopy_trapped_chest（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:canopy_window",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:canopy_window（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:canopy_window_pane",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:canopy_window_pane（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:canopy_wood",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:tree/firefly_canopy_tree"
+    },
+    {
+      "id": "twilightforest:carminite",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:material/carminite（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:carminite_block",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:compressed_blocks/carminite_block（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:carminite_builder",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:carminite_builder（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:carminite_reactor",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:carminite_reactor（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:castle_brick",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：暮色结构（锚点 code_sources 阶3）"
+    },
+    {
+      "id": "twilightforest:castle_brick_stairs",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:castleblock/castle_brick_stairs（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:castle_roof_tile",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:stonecutting/encased_castle_brick_pillar/castle_roof_tile（minecraft:stonecutting）"
+    },
+    {
+      "id": "twilightforest:charm_of_keeping_1",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "箱子：twilightforest:fallen_trunk_loot（结构 twilightforest:fallen_trunk）"
+    },
+    {
+      "id": "twilightforest:charm_of_keeping_2",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:charm_of_keeping_2（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:charm_of_keeping_3",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:charm_of_keeping_3（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:charm_of_life_1",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "箱子：twilightforest:fallen_trunk_loot（结构 twilightforest:fallen_trunk）"
+    },
+    {
+      "id": "twilightforest:charm_of_life_2",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:charm_of_life_2（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:cicada_jar",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:cicada_lamppost"
+    },
+    {
+      "id": "twilightforest:cooked_meef",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:food/campfired_meef（minecraft:campfire_cooking）"
+    },
+    {
+      "id": "twilightforest:cooked_venison",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:food/smelted_venison（minecraft:smelting）"
+    },
+    {
+      "id": "twilightforest:copper_oreberry",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:copper_oreberries"
+    },
+    {
+      "id": "twilightforest:cracked_castle_brick",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:castleblock/smelted_cracked_castle_brick（minecraft:smelting）"
+    },
+    {
+      "id": "twilightforest:cracked_castle_brick_stairs",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:stonecutting/cracked_castle_brick/cracked_castle_brick_stairs（minecraft:stonecutting）"
+    },
+    {
+      "id": "twilightforest:cracked_etched_nagastone",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:nagastone/smelted_cracked_etched_nagastone（minecraft:smelting）"
+    },
+    {
+      "id": "twilightforest:cracked_mazestone",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:maze_stone/smelted_maze_stone_cracked（minecraft:smelting）"
+    },
+    {
+      "id": "twilightforest:cracked_nagastone_stairs_left",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:stonecutting/cracked_etched_nagastone/cracked_nagastone_stairs_left（minecraft:stonecutting）"
+    },
+    {
+      "id": "twilightforest:cracked_nagastone_stairs_right",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:stonecutting/cracked_etched_nagastone/cracked_nagastone_stairs_right（minecraft:stonecutting）"
+    },
+    {
+      "id": "twilightforest:cracked_towerwood",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/smoked_cracked_towerwood（minecraft:smoking）"
+    },
+    {
+      "id": "twilightforest:cracked_underbrick",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:smelted_cracked_underbrick（minecraft:smelting）"
+    },
+    {
+      "id": "twilightforest:crown_splinter",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "箱子：twilightforest:chests/tower_potion"
+    },
+    {
+      "id": "twilightforest:crumble_horn",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "掉落：twilightforest:questing_ram_rewards（无自然刷新记录，按命名空间）"
+    },
+    {
+      "id": "twilightforest:cut_mazestone",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:stonecutting/mazestone_mosaic/cut_mazestone（minecraft:stonecutting）"
+    },
+    {
+      "id": "twilightforest:dark_banister",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/dark_banister（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:dark_boat",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:dark_boat（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:dark_button",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/dark_button（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:dark_chest",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/dark_chest（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:dark_chest_boat",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:dark_chest_boat（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:dark_door",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/dark_door（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:dark_drying_rack",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/dark_drying_rack（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:dark_fence",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/dark_planks_to_dark_fence（create:cutting）"
+    },
+    {
+      "id": "twilightforest:dark_fence_gate",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/dark_gate（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:dark_hanging_sign",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/dark_hanging_sign（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:dark_leaves",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:tree/darkwood_lantern_tree（未找到放置群系，按 ID 猜）"
+    },
+    {
+      "id": "twilightforest:dark_log",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:tree/darkwood_lantern_tree（未找到放置群系，按 ID 猜）"
+    },
+    {
+      "id": "twilightforest:dark_planks",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/dark_planks（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:dark_pressure_plate",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/dark_plate（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:dark_sign",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/dark_planks_to_dark_sign（create:cutting）"
+    },
+    {
+      "id": "twilightforest:dark_slab",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/dark_planks_to_dark_slab（create:cutting）"
+    },
+    {
+      "id": "twilightforest:dark_stairs",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/dark_stairs（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:dark_trapdoor",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/dark_planks_to_dark_trapdoor（create:cutting）"
+    },
+    {
+      "id": "twilightforest:dark_trapped_chest",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/dark_trapped_chest（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:dark_wood",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:tree/darkwood_lantern_tree（未找到放置群系，按 ID 猜）"
+    },
+    {
+      "id": "twilightforest:darkwood_sapling",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：挖 twilightforest:dark_leaves（twilightforest:tree/darkwood_lantern_tree（未找到放置群系，按 ID 猜））"
+    },
+    {
+      "id": "twilightforest:deadrock",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:troll_cave_mycelium（未找到放置群系，按 ID 猜）"
+    },
+    {
+      "id": "twilightforest:decorative_mazestone",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:stonecutting/mazestone_border/decorative_mazestone（minecraft:stonecutting）"
+    },
+    {
+      "id": "twilightforest:encased_castle_brick_pillar",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:stonecutting/castle_brick/encased_castle_brick_pillar（minecraft:stonecutting）"
+    },
+    {
+      "id": "twilightforest:encased_castle_brick_stairs",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:stonecutting/castle_brick/encased_castle_brick_stairs（minecraft:stonecutting）"
+    },
+    {
+      "id": "twilightforest:encased_castle_brick_tile",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:stonecutting/castle_brick/encased_castle_brick_tile（minecraft:stonecutting）"
+    },
+    {
+      "id": "twilightforest:encased_fire_jet",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:encased_fire_jet（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:encased_smoker",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:encased_smoker（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:encased_towerwood",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:stonecutting/dark_log/encased_towerwood（minecraft:stonecutting）"
+    },
+    {
+      "id": "twilightforest:essence_oreberry",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:essence_oreberries"
+    },
+    {
+      "id": "twilightforest:etched_nagastone",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：暮色结构（锚点 code_sources 阶3）"
+    },
+    {
+      "id": "twilightforest:fallen_leaves",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:fallen_leaves"
+    },
+    {
+      "id": "twilightforest:fiddlehead",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:fiddlehead"
+    },
+    {
+      "id": "twilightforest:fire_jet",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:smoker"
+    },
+    {
+      "id": "twilightforest:firefly",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:tree/firefly_canopy_tree"
+    },
+    {
+      "id": "twilightforest:firefly_jar",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:firefly_lamppost"
+    },
+    {
+      "id": "twilightforest:firefly_particle_spawner",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:firefly_particle_spawner（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:gelatinous_maze_slime_drop",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:gelatinous_maze_slime_drop（twilightforest:drying）"
+    },
+    {
+      "id": "twilightforest:giant_pickaxe",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "掉落：twilightforest:giant_miner（无自然刷新记录，按命名空间）"
+    },
+    {
+      "id": "twilightforest:giant_sword",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "掉落：twilightforest:armored_giant（无自然刷新记录，按命名空间）"
+    },
+    {
+      "id": "twilightforest:gold_oreberry",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:gold_oreberries"
+    },
+    {
+      "id": "twilightforest:greater_potion_flask",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "箱子：twilightforest:chests/tower_potion"
+    },
+    {
+      "id": "twilightforest:hollow_canopy_log",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：挖 twilightforest:hollow_canopy_log_horizontal（twilightforest:canopy_fallen_log）"
+    },
+    {
+      "id": "twilightforest:hollow_dark_log",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:stonecutting/dark_log/hollow_dark_log（minecraft:stonecutting）"
+    },
+    {
+      "id": "twilightforest:hollow_mangrove_log",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：挖 twilightforest:hollow_mangrove_log_horizontal（twilightforest:mangrove_fallen_log）"
+    },
+    {
+      "id": "twilightforest:hollow_mining_log",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:stonecutting/mining_log/hollow_mining_log（minecraft:stonecutting）"
+    },
+    {
+      "id": "twilightforest:hollow_oak_sapling",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "箱子：twilightforest:fallen_trunk_loot（结构 twilightforest:fallen_trunk）"
+    },
+    {
+      "id": "twilightforest:hollow_sorting_log",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:stonecutting/sorting_log/hollow_sorting_log（minecraft:stonecutting）"
+    },
+    {
+      "id": "twilightforest:hollow_time_log",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:stonecutting/time_log/hollow_time_log（minecraft:stonecutting）"
+    },
+    {
+      "id": "twilightforest:hollow_transformation_log",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:stonecutting/transformation_log/hollow_transformation_log（minecraft:stonecutting）"
+    },
+    {
+      "id": "twilightforest:hollow_twilight_oak_log",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：挖 twilightforest:hollow_twilight_oak_log_horizontal（twilightforest:tf_oak_fallen_log）"
+    },
+    {
+      "id": "twilightforest:huge_lily_pad",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:huge_lily_pad"
+    },
+    {
+      "id": "twilightforest:huge_mushgloom",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:mushroom/big_mushgloom（未找到放置群系，按 ID 猜）"
+    },
+    {
+      "id": "twilightforest:huge_mushgloom_stem",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:mushroom/big_mushgloom（未找到放置群系，按 ID 猜）"
+    },
+    {
+      "id": "twilightforest:huge_water_lily",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:huge_water_lily"
+    },
+    {
+      "id": "twilightforest:iron_oreberry",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:iron_oreberries"
+    },
+    {
+      "id": "twilightforest:ironwood_axe",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:equipment/ironwood_axe（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:ironwood_block",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:compressed_blocks/ironwood_block（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:ironwood_boots",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:equipment/ironwood_boots（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:ironwood_chestplate",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:equipment/ironwood_chestplate（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:ironwood_helmet",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:equipment/ironwood_helmet（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:ironwood_hoe",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:equipment/ironwood_hoe（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:ironwood_ingot",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:material/blasted_ironwood_ingot（minecraft:blasting）"
+    },
+    {
+      "id": "twilightforest:ironwood_leggings",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:equipment/ironwood_leggings（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:ironwood_pickaxe",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:equipment/ironwood_pickaxe（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:ironwood_shovel",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:equipment/ironwood_shovel（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:ironwood_sword",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:equipment/ironwood_sword（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:knight_phantom_banner_pattern",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:knight_phantom_banner_pattern（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:knight_phantom_trophy",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "掉落：twilightforest:knight_phantom_defeated（无自然刷新记录，按命名空间）"
+    },
+    {
+      "id": "twilightforest:knightmetal_axe",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "掉落：首领 twilightforest:knight_phantom"
+    },
+    {
+      "id": "twilightforest:knightmetal_block",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:compressed_blocks/knightmetal_block（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:knightmetal_boots",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:equipment/knightmetal_boots（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:knightmetal_chestplate",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:equipment/knightmetal_chestplate（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:knightmetal_helmet",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:equipment/knightmetal_helmet（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:knightmetal_ingot",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:material/blasted_knightmetal_ingot（minecraft:blasting）"
+    },
+    {
+      "id": "twilightforest:knightmetal_leggings",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:equipment/knightmetal_leggings（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:knightmetal_pickaxe",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "掉落：首领 twilightforest:knight_phantom"
+    },
+    {
+      "id": "twilightforest:knightmetal_ring",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:equipment/knightmetal_ring（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:knightmetal_shield",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:equipment/knightmetal_shield（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:knightmetal_sword",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "掉落：首领 twilightforest:knight_phantom"
+    },
+    {
+      "id": "twilightforest:liveroot",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：挖 twilightforest:liveroot_block（twilightforest:ore/wood_roots_spread）"
+    },
+    {
+      "id": "twilightforest:liveroot_block",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:ore/wood_roots_spread"
+    },
+    {
+      "id": "twilightforest:magic_beans",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "掉落：twilightforest:troll（无自然刷新记录，按命名空间）"
+    },
+    {
+      "id": "twilightforest:magic_map",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "箱子：twilightforest:chests/tower_room"
+    },
+    {
+      "id": "twilightforest:magic_map_focus",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "掉落：twilightforest:death_tome（无自然刷新记录，按命名空间）"
+    },
+    {
+      "id": "twilightforest:maloberry_bush",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:maloberry_bushes"
+    },
+    {
+      "id": "twilightforest:mangrove_banister",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/mangrove_banister（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mangrove_boat",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:mangrove_boat（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mangrove_button",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/mangrove_button（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mangrove_chest",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/mangrove_chest（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mangrove_chest_boat",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:mangrove_chest_boat（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mangrove_door",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/mangrove_door（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mangrove_drying_rack",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/mangrove_drying_rack（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mangrove_fence",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/mangrove_fence（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mangrove_fence_gate",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/mangrove_gate（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mangrove_hanging_sign",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/mangrove_hanging_sign（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mangrove_leaves",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:tree/mangrove_tree"
+    },
+    {
+      "id": "twilightforest:mangrove_log",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:mangrove_fallen_log"
+    },
+    {
+      "id": "twilightforest:mangrove_planks",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/mangrove_planks（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mangrove_pressure_plate",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/mangrove_plate（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mangrove_root",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:tree/mangrove_tree"
+    },
+    {
+      "id": "twilightforest:mangrove_sapling",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：挖 twilightforest:mangrove_leaves（twilightforest:tree/mangrove_tree）"
+    },
+    {
+      "id": "twilightforest:mangrove_sign",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/mangrove_sign（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mangrove_slab",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/mangrove_slab（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mangrove_stairs",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/mangrove_stairs（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mangrove_trapdoor",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/mangrove_trapdoor（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mangrove_trapped_chest",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/mangrove_trapped_chest（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mangrove_wood",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:tree/mangrove_tree"
+    },
+    {
+      "id": "twilightforest:mason_jar",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:mason_jar（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mayapple",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:mayapple"
+    },
+    {
+      "id": "twilightforest:maze_map",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:maze_map（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:maze_map_focus",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "掉落：twilightforest:minotaur（无自然刷新记录，按命名空间）"
+    },
+    {
+      "id": "twilightforest:maze_slime_ball",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "掉落：twilightforest:maze_slime（无自然刷新记录，按命名空间）"
+    },
+    {
+      "id": "twilightforest:maze_slime_block",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:compressed_blocks/maze_slime（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mazestone",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：暮色结构（锚点 code_sources 阶3）"
+    },
+    {
+      "id": "twilightforest:mazestone_border",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:stonecutting/mazestone/mazestone_border（minecraft:stonecutting）"
+    },
+    {
+      "id": "twilightforest:mazestone_brick",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:stonecutting/mazestone/mazestone_brick（minecraft:stonecutting）"
+    },
+    {
+      "id": "twilightforest:mazestone_mosaic",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:stonecutting/mazestone/mazestone_mosaic（minecraft:stonecutting）"
+    },
+    {
+      "id": "twilightforest:meef_jerky",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:meef_jerky（twilightforest:drying）"
+    },
+    {
+      "id": "twilightforest:mining_banister",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/mining_banister（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mining_boat",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:mining_boat（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mining_button",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/mining_button（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mining_chest",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/mining_chest（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mining_chest_boat",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:mining_chest_boat（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mining_door",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/mining_door（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mining_drying_rack",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/mining_drying_rack（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mining_fence",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/mining_fence（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mining_fence_gate",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/mining_gate（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mining_hanging_sign",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/mining_hanging_sign（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mining_leaves",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:tree/mining_tree（未找到放置群系，按 ID 猜）"
+    },
+    {
+      "id": "twilightforest:mining_log",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:tree/mining_tree（未找到放置群系，按 ID 猜）"
+    },
+    {
+      "id": "twilightforest:mining_planks",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/mining_planks（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mining_pressure_plate",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/mining_plate（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mining_sign",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/mining_planks_to_mining_sign（create:cutting）"
+    },
+    {
+      "id": "twilightforest:mining_slab",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/mining_planks_to_mining_slab（create:cutting）"
+    },
+    {
+      "id": "twilightforest:mining_stairs",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/mining_stairs（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mining_trapdoor",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/mining_trapdoor（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mining_trapped_chest",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/mining_trapped_chest（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mining_wood",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:tree/mining_tree（未找到放置群系，按 ID 猜）"
+    },
+    {
+      "id": "twilightforest:moonworm_queen",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 4,
+      "依据": "箱子：twilightforest:chests/tower_room"
+    },
+    {
+      "id": "twilightforest:moss_patch",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：挖 twilightforest:hollow_spruce_log_horizontal（twilightforest:spruce_fallen_log）"
+    },
+    {
+      "id": "twilightforest:moss_soup",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:moss_soup（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mossy_castle_brick",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:castleblock/mossy_castle_brick（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mossy_castle_brick_stairs",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:castleblock/mossy_castle_brick_stairs（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mossy_etched_nagastone",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:nagastone/mossy_etched_nagastone（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mossy_mazestone",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:maze_stone/mossy_mazestone（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mossy_nagastone_stairs_left",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:stonecutting/mossy_etched_nagastone/mossy_nagastone_stairs_left（minecraft:stonecutting）"
+    },
+    {
+      "id": "twilightforest:mossy_nagastone_stairs_right",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:stonecutting/mossy_nagastone_stairs_left/mossy_nagastone_stairs_right（minecraft:stonecutting）"
+    },
+    {
+      "id": "twilightforest:mossy_towerwood",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/mossy_towerwood（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mossy_underbrick",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:mossy_underbrick（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:mushgloom",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:mushgloom_cluster"
+    },
+    {
+      "id": "twilightforest:music_disc_home",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "箱子：twilightforest:chests/basement"
+    },
+    {
+      "id": "twilightforest:music_disc_radiance",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "箱子：twilightforest:chests/basement"
+    },
+    {
+      "id": "twilightforest:music_disc_superstitious",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "箱子：twilightforest:fallen_trunk_loot（结构 twilightforest:fallen_trunk）"
+    },
+    {
+      "id": "twilightforest:mystic_crown",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:mystic_crown（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:nagastone_stairs_left",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:stonecutting/etched_nagastone/nagastone_stairs_left（minecraft:stonecutting）"
+    },
+    {
+      "id": "twilightforest:nagastone_stairs_right",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:nagastone/nagastone_stairs_right（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:ore_map",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:ore_map（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:peacock_feather_fan",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 4,
+      "依据": "箱子：twilightforest:chests/tower_room"
+    },
+    {
+      "id": "twilightforest:quest_ram_trophy",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "掉落：twilightforest:questing_ram_rewards（无自然刷新记录，按命名空间）"
+    },
+    {
+      "id": "twilightforest:rainbow_oak_leaves",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:tree/rainbow_oak"
+    },
+    {
+      "id": "twilightforest:rainbow_oak_sapling",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：挖 twilightforest:rainbow_oak_leaves（twilightforest:tree/rainbow_oak）"
+    },
+    {
+      "id": "twilightforest:raspberry_bush",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:raspberry_bushes"
+    },
+    {
+      "id": "twilightforest:raven_feather",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "箱子：twilightforest:chests/tower_jars"
+    },
+    {
+      "id": "twilightforest:raw_ironwood",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:material/raw_ironwood（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:raw_meef",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "掉落：twilightforest:minotaur（无自然刷新记录，按命名空间）"
+    },
+    {
+      "id": "twilightforest:raw_venison",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "掉落：twilightforest:deer 自然刷新于 twilightforest:dense_forest"
+    },
+    {
+      "id": "twilightforest:reappearing_block",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:reappearing_block（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:root",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:hollow_stump"
+    },
+    {
+      "id": "twilightforest:root_strand",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:plant_roots"
+    },
+    {
+      "id": "twilightforest:rope",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:tree/firefly_canopy_tree"
+    },
+    {
+      "id": "twilightforest:shika_senbei",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "箱子：twilightforest:fallen_trunk_loot（结构 twilightforest:fallen_trunk）"
+    },
+    {
+      "id": "twilightforest:smoker",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:smoker"
+    },
+    {
+      "id": "twilightforest:sorting_banister",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/sorting_banister（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:sorting_boat",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:sorting_boat（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:sorting_button",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/sorting_planks_to_sorting_button（create:cutting）"
+    },
+    {
+      "id": "twilightforest:sorting_chest",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/sorting_chest（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:sorting_chest_boat",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:sorting_chest_boat（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:sorting_door",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/sorting_door（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:sorting_drying_rack",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/sorting_drying_rack（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:sorting_fence",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/sorting_planks_to_sorting_fence（create:cutting）"
+    },
+    {
+      "id": "twilightforest:sorting_fence_gate",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/sorting_planks_to_sorting_fence_gate（create:cutting）"
+    },
+    {
+      "id": "twilightforest:sorting_hanging_sign",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/sorting_hanging_sign（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:sorting_leaves",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:tree/sorting_tree（未找到放置群系，按 ID 猜）"
+    },
+    {
+      "id": "twilightforest:sorting_log",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：挖 twilightforest:sorting_log_core（twilightforest:tree/sorting_tree（未找到放置群系，按 ID 猜））"
+    },
+    {
+      "id": "twilightforest:sorting_log_core",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:tree/sorting_tree（未找到放置群系，按 ID 猜）"
+    },
+    {
+      "id": "twilightforest:sorting_planks",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/create/tag_runtime_generated/compat/twilightforest/sorting_to_sorting_planks（create:cutting）"
+    },
+    {
+      "id": "twilightforest:sorting_pressure_plate",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/sorting_plate（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:sorting_sign",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/sorting_sign（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:sorting_slab",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/sorting_planks_to_sorting_slab（create:cutting）"
+    },
+    {
+      "id": "twilightforest:sorting_stairs",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/sorting_stairs（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:sorting_trapdoor",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/sorting_planks_to_sorting_trapdoor（create:cutting）"
+    },
+    {
+      "id": "twilightforest:sorting_trapped_chest",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/sorting_trapped_chest（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:sorting_wood",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/sorting_wood（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:stripped_canopy_log",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/canopy_log_to_stripped_canopy_log（create:cutting）"
+    },
+    {
+      "id": "twilightforest:stripped_canopy_wood",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/canopy_wood_to_stripped_canopy_wood（create:cutting）"
+    },
+    {
+      "id": "twilightforest:stripped_dark_log",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/dark_log_to_stripped_dark_log（create:cutting）"
+    },
+    {
+      "id": "twilightforest:stripped_dark_wood",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/dark_wood_to_stripped_dark_wood（create:cutting）"
+    },
+    {
+      "id": "twilightforest:stripped_mangrove_log",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/mangrove_log_to_stripped_mangrove_log（create:cutting）"
+    },
+    {
+      "id": "twilightforest:stripped_mangrove_wood",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/mangrove_wood_to_stripped_mangrove_wood（create:cutting）"
+    },
+    {
+      "id": "twilightforest:stripped_mining_log",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/mining_log_to_stripped_mining_log（create:cutting）"
+    },
+    {
+      "id": "twilightforest:stripped_mining_wood",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/mining_wood_to_stripped_mining_wood（create:cutting）"
+    },
+    {
+      "id": "twilightforest:stripped_sorting_log",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/sorting_log_to_stripped_sorting_log（create:cutting）"
+    },
+    {
+      "id": "twilightforest:stripped_sorting_wood",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/sorting_wood_to_stripped_sorting_wood（create:cutting）"
+    },
+    {
+      "id": "twilightforest:stripped_time_log",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/time_log_to_stripped_time_log（create:cutting）"
+    },
+    {
+      "id": "twilightforest:stripped_time_wood",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/time_wood_to_stripped_time_wood（create:cutting）"
+    },
+    {
+      "id": "twilightforest:stripped_transformation_log",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/transformation_log_to_stripped_transformation_log（create:cutting）"
+    },
+    {
+      "id": "twilightforest:stripped_transformation_wood",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/transformation_wood_to_stripped_transformation_wood（create:cutting）"
+    },
+    {
+      "id": "twilightforest:stripped_twilight_oak_log",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/twilight_oak_log_to_stripped_twilight_oak_log（create:cutting）"
+    },
+    {
+      "id": "twilightforest:stripped_twilight_oak_wood",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/twilight_oak_wood_to_stripped_twilight_oak_wood（create:cutting）"
+    },
+    {
+      "id": "twilightforest:tanned_leather",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:tanned_leather（twilightforest:drying）"
+    },
+    {
+      "id": "twilightforest:tannin",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:tannin（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:thick_castle_brick",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:castleblock/thick_castle_brick（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:time_banister",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/time_banister（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:time_boat",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:time_boat（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:time_button",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/time_planks_to_time_button（create:cutting）"
+    },
+    {
+      "id": "twilightforest:time_chest",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/time_chest（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:time_chest_boat",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:time_chest_boat（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:time_door",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/time_door（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:time_drying_rack",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/time_drying_rack（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:time_fence",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/time_fence（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:time_fence_gate",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/time_gate（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:time_hanging_sign",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/time_hanging_sign（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:time_leaves",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:tree/time_tree（未找到放置群系，按 ID 猜）"
+    },
+    {
+      "id": "twilightforest:time_log",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:tree/time_tree（未找到放置群系，按 ID 猜）"
+    },
+    {
+      "id": "twilightforest:time_planks",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/time_planks（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:time_pressure_plate",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/time_plate（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:time_sign",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/time_planks_to_time_sign（create:cutting）"
+    },
+    {
+      "id": "twilightforest:time_slab",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/time_planks_to_time_slab（create:cutting）"
+    },
+    {
+      "id": "twilightforest:time_stairs",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/time_stairs（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:time_trapdoor",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/time_trapdoor（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:time_trapped_chest",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/time_trapped_chest（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:time_wood",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:tree/time_tree（未找到放置群系，按 ID 猜）"
+    },
+    {
+      "id": "twilightforest:torchberries",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：挖 twilightforest:torchberry_plant（twilightforest:torch_berries）"
+    },
+    {
+      "id": "twilightforest:torchberry_plant",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:torch_berries"
+    },
+    {
+      "id": "twilightforest:towerwood",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "掉落：twilightforest:carminite_golem（无自然刷新记录，按命名空间）"
+    },
+    {
+      "id": "twilightforest:transformation_banister",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/transformation_banister（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:transformation_boat",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:transformation_boat（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:transformation_button",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/transformation_button（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:transformation_chest",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/transformation_chest（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:transformation_chest_boat",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:transformation_chest_boat（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:transformation_door",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/transformation_door（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:transformation_drying_rack",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/transformation_drying_rack（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:transformation_fence",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/transformation_planks_to_transformation_fence（create:cutting）"
+    },
+    {
+      "id": "twilightforest:transformation_fence_gate",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/transformation_planks_to_transformation_fence_gate（create:cutting）"
+    },
+    {
+      "id": "twilightforest:transformation_hanging_sign",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/transformation_hanging_sign（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:transformation_leaves",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:tree/transformation_tree（未找到放置群系，按 ID 猜）"
+    },
+    {
+      "id": "twilightforest:transformation_log",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：挖 twilightforest:transformation_log_core（twilightforest:tree/transformation_tree（未找到放置群系，按 ID 猜））"
+    },
+    {
+      "id": "twilightforest:transformation_log_core",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:tree/transformation_tree（未找到放置群系，按 ID 猜）"
+    },
+    {
+      "id": "twilightforest:transformation_planks",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/transformation_planks（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:transformation_powder",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 4,
+      "依据": "箱子：twilightforest:chests/tower_room"
+    },
+    {
+      "id": "twilightforest:transformation_pressure_plate",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/transformation_planks_to_transformation_pressure_plate（create:cutting）"
+    },
+    {
+      "id": "twilightforest:transformation_sign",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/transformation_sign（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:transformation_slab",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/transformation_planks_to_transformation_slab（create:cutting）"
+    },
+    {
+      "id": "twilightforest:transformation_stairs",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/transformation_stairs（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:transformation_trapdoor",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/transformation_trapdoor（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:transformation_trapped_chest",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/transformation_trapped_chest（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:transformation_wood",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:tree/transformation_tree（未找到放置群系，按 ID 猜）"
+    },
+    {
+      "id": "twilightforest:travellers_belt",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:equipment/travellers_belt（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:travellers_boots",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:equipment/travellers_boots（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:travellers_gloves",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:equipment/travellers_gloves（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:travellers_goggles",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:equipment/travellers_goggles（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:travellers_vest",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:equipment/travellers_vest（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:travellers_wings",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:equipment/travellers_wings（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:treated_leather",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:treated_leather（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:trollvidr",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:troll_roots"
+    },
+    {
+      "id": "twilightforest:twilight_oak_banister",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/twilight_oak_banister（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:twilight_oak_boat",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:twilight_oak_boat（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:twilight_oak_button",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/twilight_oak_button（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:twilight_oak_chest",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/twilight_oak_chest（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:twilight_oak_chest_boat",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:twilight_oak_chest_boat（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:twilight_oak_door",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/twilight_oak_planks_to_twilight_oak_door（create:cutting）"
+    },
+    {
+      "id": "twilightforest:twilight_oak_drying_rack",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/twilight_oak_drying_rack（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:twilight_oak_fence",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/twilight_oak_planks_to_twilight_oak_fence（create:cutting）"
+    },
+    {
+      "id": "twilightforest:twilight_oak_fence_gate",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/twilight_oak_gate（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:twilight_oak_hanging_sign",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/twilight_oak_hanging_sign（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:twilight_oak_leaves",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:hollow_stump"
+    },
+    {
+      "id": "twilightforest:twilight_oak_log",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:hollow_stump"
+    },
+    {
+      "id": "twilightforest:twilight_oak_planks",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/twilight_oak_planks（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:twilight_oak_pressure_plate",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/twilight_oak_planks_to_twilight_oak_pressure_plate（create:cutting）"
+    },
+    {
+      "id": "twilightforest:twilight_oak_sapling",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：挖 twilightforest:twilight_oak_leaves（twilightforest:hollow_stump）"
+    },
+    {
+      "id": "twilightforest:twilight_oak_sign",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/twilight_oak_planks_to_twilight_oak_sign（create:cutting）"
+    },
+    {
+      "id": "twilightforest:twilight_oak_slab",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/twilight_oak_slab（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:twilight_oak_stairs",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 create:cutting/runtime_generated/compat/twilightforest/twilight_oak_planks_to_twilight_oak_stairs（create:cutting）"
+    },
+    {
+      "id": "twilightforest:twilight_oak_trapdoor",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/twilight_oak_trapdoor（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:twilight_oak_trapped_chest",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:wood/twilight_oak_trapped_chest（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:twilight_oak_wood",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:hollow_stump"
+    },
+    {
+      "id": "twilightforest:uberous_soil",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：twilightforest:uberous_soil_patch_small（未找到放置群系，按 ID 猜）"
+    },
+    {
+      "id": "twilightforest:uncrafting_table",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:uncrafting_table（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:underbrick",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "世界：暮色结构（锚点 code_sources 阶3）"
+    },
+    {
+      "id": "twilightforest:underbrick_floor",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:stonecutting/underbrick/underbrick_floor（minecraft:stonecutting）"
+    },
+    {
+      "id": "twilightforest:vanishing_block",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:vanishing_block（minecraft:crafting）"
+    },
+    {
+      "id": "twilightforest:venison_jerky",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:venison_jerky（twilightforest:drying）"
+    },
+    {
+      "id": "twilightforest:worn_castle_brick",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:stonecutting/castle_brick/worn_castle_brick（minecraft:stonecutting）"
+    },
+    {
+      "id": "twilightforest:worn_castle_brick_stairs",
+      "旧阶序号": 1,
+      "同序迁移新阶": 2,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 twilightforest:stonecutting/castle_brick/worn_castle_brick_stairs（minecraft:stonecutting）"
+    },
+    {
+      "id": "undergarden:amorous_bristle",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:amorous_bristle_patch"
+    },
+    {
+      "id": "undergarden:ancient_root",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:ancient_root"
+    },
+    {
+      "id": "undergarden:ancient_root_boat",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:ancient_root_boat（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:ancient_root_button",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:ancient_root_button（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:ancient_root_chest_boat",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:ancient_root_chest_boat（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:ancient_root_door",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:ancient_root_door（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:ancient_root_fence",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:ancient_root_fence（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:ancient_root_fence_gate",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:ancient_root_fence_gate（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:ancient_root_hanging_sign",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:ancient_root_hanging_sign（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:ancient_root_planks",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "箱子：undergarden:chests/denizen_camp"
+    },
+    {
+      "id": "undergarden:ancient_root_pressure_plate",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:ancient_root_pressure_plate（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:ancient_root_sign",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:ancient_root_sign（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:ancient_root_slab",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:ancient_root_slab（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:ancient_root_stairs",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:ancient_root_stairs（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:ancient_root_trapdoor",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:ancient_root_trapdoor（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:ashen_deepturf",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:ashen_deepturf_patch"
+    },
+    {
+      "id": "undergarden:ashen_deepturf_block",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:blisterberry_bush_patch"
+    },
+    {
+      "id": "undergarden:blisterberry",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：挖 undergarden:blisterberry_bush（undergarden:blisterberry_bush_patch）"
+    },
+    {
+      "id": "undergarden:blisterbomb",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:blisterbomb（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:blood_globule",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：挖 undergarden:engorged_blood_mushroom_cap（undergarden:huge_blood_mushroom）"
+    },
+    {
+      "id": "undergarden:blood_mushroom",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:blood_mushroom_patch"
+    },
+    {
+      "id": "undergarden:blood_mushroom_cap",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:huge_blood_mushroom"
+    },
+    {
+      "id": "undergarden:blood_mushroom_stem",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:huge_blood_mushroom"
+    },
+    {
+      "id": "undergarden:bloody_stew",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:bloody_stew（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:blue_mogmoss",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "掉落：undergarden:smog_mog 自然刷新于 undergarden:barren_abyss"
+    },
+    {
+      "id": "undergarden:blue_mogmoss_rug",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:blue_mogmoss_rug（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:boomgourd",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:boomgourd（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:brute_tusk",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "掉落：undergarden:brute 自然刷新于 undergarden:dense_forest"
+    },
+    {
+      "id": "undergarden:butterbunch",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:butterbunch_patch"
+    },
+    {
+      "id": "undergarden:chiseled_depthrock_bricks",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:depthrock_bricks_to_chiseled_depthrock_bricks_stonecutting（minecraft:stonecutting）"
+    },
+    {
+      "id": "undergarden:chiseled_shiverstone_bricks",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:chiseled_shiverstone_bricks（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:cloggrum_axe",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "箱子：undergarden:chests/catacombs"
+    },
+    {
+      "id": "undergarden:cloggrum_bars",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:cloggrum_bars（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:cloggrum_block",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:cloggrum_block（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:cloggrum_boots",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:cloggrum_boots（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:cloggrum_bucket",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:cloggrum_bucket（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:cloggrum_chestplate",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:cloggrum_chestplate（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:cloggrum_helmet",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:cloggrum_helmet（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:cloggrum_hoe",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:cloggrum_hoe（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:cloggrum_ingot",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:blast_depthrock_cloggrum_ore（minecraft:blasting）"
+    },
+    {
+      "id": "undergarden:cloggrum_lantern",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:cloggrum_lantern（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:cloggrum_leggings",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:cloggrum_leggings（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:cloggrum_nugget",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "箱子：undergarden:chests/catacombs"
+    },
+    {
+      "id": "undergarden:cloggrum_pickaxe",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "箱子：undergarden:chests/depleted_mine/normal"
+    },
+    {
+      "id": "undergarden:cloggrum_shield",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:cloggrum_shield（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:cloggrum_shovel",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "箱子：undergarden:chests/depleted_mine/normal"
+    },
+    {
+      "id": "undergarden:cloggrum_sword",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "箱子：undergarden:chests/catacombs"
+    },
+    {
+      "id": "undergarden:cloggrum_tile_slab",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:cloggrum_tile_slab（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:cloggrum_tile_stairs",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:cloggrum_tile_stairs（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:cloggrum_tiles",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:cloggrum_tiles（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:coarse_deepsoil",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:bog_delta"
+    },
+    {
+      "id": "undergarden:cracked_depthrock_bricks",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:ruins"
+    },
+    {
+      "id": "undergarden:cracked_shiverstone_bricks",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:smelt_shiverstone_bricks（minecraft:smelting）"
+    },
+    {
+      "id": "undergarden:crumbling_catalyst",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:crumbling_catalyst（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:deepsoil",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：挖 undergarden:ashen_deepturf_block（undergarden:blisterberry_bush_patch）"
+    },
+    {
+      "id": "undergarden:deepturf",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:deepturf_patch"
+    },
+    {
+      "id": "undergarden:deepturf_block",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:depthrock_pebble_patch"
+    },
+    {
+      "id": "undergarden:denizen_mask",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "箱子：undergarden:chests/denizen_camp"
+    },
+    {
+      "id": "undergarden:denizen_totem",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "箱子：undergarden:chests/denizen_camp"
+    },
+    {
+      "id": "undergarden:depthrock",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:ditchbulb_patch"
+    },
+    {
+      "id": "undergarden:depthrock_bed",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:depthrock_bed（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:depthrock_brick_slab",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:depthrock_bricks_to_depthrock_brick_slab_stonecutting（minecraft:stonecutting）"
+    },
+    {
+      "id": "undergarden:depthrock_brick_stairs",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:depthrock_brick_stairs_stonecutting（minecraft:stonecutting）"
+    },
+    {
+      "id": "undergarden:depthrock_brick_wall",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:depthrock_brick_wall_stonecutting（minecraft:stonecutting）"
+    },
+    {
+      "id": "undergarden:depthrock_bricks",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:ruins"
+    },
+    {
+      "id": "undergarden:depthrock_button",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:depthrock_button（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:depthrock_cloggrum_ore",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:cloggrum_ore"
+    },
+    {
+      "id": "undergarden:depthrock_coal_ore",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:coal_ore"
+    },
+    {
+      "id": "undergarden:depthrock_diamond_ore",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:diamond_ore"
+    },
+    {
+      "id": "undergarden:depthrock_gold_ore",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:gold_ore"
+    },
+    {
+      "id": "undergarden:depthrock_iron_ore",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:iron_ore"
+    },
+    {
+      "id": "undergarden:depthrock_pebble",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：挖 undergarden:depthrock_pebbles（undergarden:depthrock_pebble_patch）"
+    },
+    {
+      "id": "undergarden:depthrock_pressure_plate",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:depthrock_pressure_plate（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:depthrock_regalium_ore",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:regalium_ore"
+    },
+    {
+      "id": "undergarden:depthrock_slab",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:depthrock_slab（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:depthrock_stairs",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:depthrock_stairs（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:depthrock_tile_slab",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:depthrock_tile_slab_stonecutting（minecraft:stonecutting）"
+    },
+    {
+      "id": "undergarden:depthrock_tile_stairs",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:depthrock_tile_stairs（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:depthrock_tiles",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:depthrock_tiles（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:depthrock_utherium_ore",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:utherium_ore"
+    },
+    {
+      "id": "undergarden:depthrock_wall",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:depthrock_wall_stonecutting（minecraft:stonecutting）"
+    },
+    {
+      "id": "undergarden:ditchbulb",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：挖 undergarden:ditchbulb_plant（undergarden:ditchbulb_patch）"
+    },
+    {
+      "id": "undergarden:ditchbulb_paste",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:ditchbulb_paste（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:dreadrock",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:ditchbulb_patch"
+    },
+    {
+      "id": "undergarden:dreadrock_brick_slab",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:dreadrock_brick_slab_stonecutting（minecraft:stonecutting）"
+    },
+    {
+      "id": "undergarden:dreadrock_brick_stairs",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:dreadrock_brick_stairs_stonecutting（minecraft:stonecutting）"
+    },
+    {
+      "id": "undergarden:dreadrock_brick_wall",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:dreadrock_brick_wall_stonecutting（minecraft:stonecutting）"
+    },
+    {
+      "id": "undergarden:dreadrock_bricks",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:dreadrock_bricks（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:dreadrock_button",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:dreadrock_button（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:dreadrock_pressure_plate",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:dreadrock_pressure_plate（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:dreadrock_rogdorium_ore",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:rogdorium_ore"
+    },
+    {
+      "id": "undergarden:dreadrock_slab",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:dreadrock_slab（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:dreadrock_stairs",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:dreadrock_stairs_stonecutting（minecraft:stonecutting）"
+    },
+    {
+      "id": "undergarden:dreadrock_utherium_ore",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:utherium_ore"
+    },
+    {
+      "id": "undergarden:dreadrock_wall",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:dreadrock_wall（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:droopvine_item",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：挖 undergarden:droopvine（undergarden:droopvine）"
+    },
+    {
+      "id": "undergarden:dweller_steak",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "箱子：undergarden:chests/depleted_mine/normal"
+    },
+    {
+      "id": "undergarden:engorged_blood_mushroom_cap",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:huge_blood_mushroom"
+    },
+    {
+      "id": "undergarden:forgotten_axe",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:forgotten_axe_smithing（minecraft:smithing）"
+    },
+    {
+      "id": "undergarden:forgotten_block",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 undergarden:forgotten_block（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:forgotten_hoe",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:forgotten_hoe_smithing（minecraft:smithing）"
+    },
+    {
+      "id": "undergarden:forgotten_ingot",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 4,
+      "依据": "配方 undergarden:forgotten_nugget_to_ingot（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:forgotten_nugget",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 4,
+      "依据": "掉落：首领 undergarden:forgotten_guardian"
+    },
+    {
+      "id": "undergarden:forgotten_pickaxe",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "箱子：undergarden:chests/depleted_mine/mound"
+    },
+    {
+      "id": "undergarden:forgotten_shovel",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:forgotten_shovel_smithing（minecraft:smithing）"
+    },
+    {
+      "id": "undergarden:forgotten_sword",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:forgotten_sword_smithing（minecraft:smithing）"
+    },
+    {
+      "id": "undergarden:forgotten_upgrade_smithing_template",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "箱子：undergarden:chests/catacombs"
+    },
+    {
+      "id": "undergarden:froststeel_axe",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:froststeel_axe（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:froststeel_block",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:froststeel_block（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:froststeel_boots",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:froststeel_boots（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:froststeel_chestplate",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:froststeel_chestplate（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:froststeel_helmet",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:froststeel_helmet（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:froststeel_hoe",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:froststeel_hoe（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:froststeel_ingot",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:smelt_shiverstone_froststeel_ore（minecraft:smelting）"
+    },
+    {
+      "id": "undergarden:froststeel_leggings",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:froststeel_leggings（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:froststeel_nugget",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "箱子：undergarden:chests/catacombs"
+    },
+    {
+      "id": "undergarden:froststeel_pickaxe",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:froststeel_pickaxe（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:froststeel_shovel",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:froststeel_shovel（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:froststeel_sword",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:froststeel_sword（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:frozen_deepturf",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:frozen_deepturf_patch"
+    },
+    {
+      "id": "undergarden:glitterkelp",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:glitterkelp"
+    },
+    {
+      "id": "undergarden:gloomgourd",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:gloomgourd_patch"
+    },
+    {
+      "id": "undergarden:gloomgourd_pie",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:gloomgourd_pie（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:gloomgourd_seeds",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:gloomgourd_seeds（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:gloomper_leg",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:smoke_gloomper_leg（minecraft:smoking）"
+    },
+    {
+      "id": "undergarden:goo_ball",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "掉落：undergarden:scintling（无自然刷新记录，按命名空间）"
+    },
+    {
+      "id": "undergarden:goo_block",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:goo_block（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:grongle_boat",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:grongle_boat（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:grongle_button",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 create:cutting/runtime_generated/compat/undergarden/grongle_planks_to_grongle_button（create:cutting）"
+    },
+    {
+      "id": "undergarden:grongle_chest_boat",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:grongle_chest_boat（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:grongle_door",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 create:cutting/runtime_generated/compat/undergarden/grongle_planks_to_grongle_door（create:cutting）"
+    },
+    {
+      "id": "undergarden:grongle_fence",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 create:cutting/runtime_generated/compat/undergarden/grongle_planks_to_grongle_fence（create:cutting）"
+    },
+    {
+      "id": "undergarden:grongle_fence_gate",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 create:cutting/runtime_generated/compat/undergarden/grongle_planks_to_grongle_fence_gate（create:cutting）"
+    },
+    {
+      "id": "undergarden:grongle_hanging_sign",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:grongle_hanging_sign（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:grongle_leaves",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:grongle_bush"
+    },
+    {
+      "id": "undergarden:grongle_log",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:grongle_bush"
+    },
+    {
+      "id": "undergarden:grongle_planks",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:grongle_planks（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:grongle_pressure_plate",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:grongle_pressure_plate（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:grongle_sapling",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：挖 undergarden:grongle_leaves（undergarden:grongle_bush）"
+    },
+    {
+      "id": "undergarden:grongle_sign",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:grongle_sign（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:grongle_slab",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:grongle_slab（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:grongle_stairs",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:grongle_stairs（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:grongle_trapdoor",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 create:cutting/runtime_generated/compat/undergarden/grongle_planks_to_grongle_trapdoor（create:cutting）"
+    },
+    {
+      "id": "undergarden:grongle_wood",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:grongle_wood（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:indigo_mushroom",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：挖 undergarden:indigo_mushroom_cap（undergarden:huge_indigo_mushroom）"
+    },
+    {
+      "id": "undergarden:indigo_mushroom_cap",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:huge_indigo_mushroom"
+    },
+    {
+      "id": "undergarden:indigo_mushroom_stem",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:huge_indigo_mushroom"
+    },
+    {
+      "id": "undergarden:indigo_stew",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:indigo_stew（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:infuser",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:infuser（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:ink_mushroom",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：挖 undergarden:ink_mushroom_cap（undergarden:huge_ink_mushroom）"
+    },
+    {
+      "id": "undergarden:ink_mushroom_cap",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:huge_ink_mushroom"
+    },
+    {
+      "id": "undergarden:ink_mushroom_stem",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:huge_ink_mushroom"
+    },
+    {
+      "id": "undergarden:inky_stew",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:inky_stew（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:miserabell",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:miserabell_patch"
+    },
+    {
+      "id": "undergarden:mogmoss",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "掉落：undergarden:mog 自然刷新于 undergarden:dense_forest"
+    },
+    {
+      "id": "undergarden:mogmoss_rug",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:mogmoss_rug（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:music_disc_mammoth",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "掉落：undergarden:mysterious_pot（无自然刷新记录，按命名空间）"
+    },
+    {
+      "id": "undergarden:music_disc_relict",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "掉落：undergarden:mysterious_pot（无自然刷新记录，按命名空间）"
+    },
+    {
+      "id": "undergarden:polished_depthrock",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:ruins"
+    },
+    {
+      "id": "undergarden:polished_depthrock_slab",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:polished_depthrock_to_polished_depthrock_slab_stonecutting（minecraft:stonecutting）"
+    },
+    {
+      "id": "undergarden:polished_depthrock_stairs",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:polished_depthrock_to_polished_depthrock_stairs_stonecutting（minecraft:stonecutting）"
+    },
+    {
+      "id": "undergarden:polished_depthrock_wall",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:polished_depthrock_wall（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:puff_mushroom",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：挖 undergarden:puff_mushroom_cap（undergarden:huge_puff_mushroom）"
+    },
+    {
+      "id": "undergarden:puff_mushroom_cap",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:huge_puff_mushroom"
+    },
+    {
+      "id": "undergarden:puff_mushroom_stem",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:huge_puff_mushroom"
+    },
+    {
+      "id": "undergarden:raw_cloggrum",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：挖 undergarden:depthrock_cloggrum_ore（undergarden:cloggrum_ore）"
+    },
+    {
+      "id": "undergarden:raw_cloggrum_block",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:raw_cloggrum_block（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:raw_dweller_meat",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "箱子：undergarden:chests/denizen_camp"
+    },
+    {
+      "id": "undergarden:raw_froststeel",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：挖 undergarden:shiverstone_froststeel_ore（undergarden:froststeel_ore）"
+    },
+    {
+      "id": "undergarden:raw_froststeel_block",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:raw_froststeel_block（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:raw_gloomper_leg",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "掉落：undergarden:gloomper 自然刷新于 undergarden:dense_forest"
+    },
+    {
+      "id": "undergarden:regalium_block",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:regalium_block（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:regalium_crystal",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：挖 undergarden:depthrock_regalium_ore（undergarden:regalium_ore）"
+    },
+    {
+      "id": "undergarden:roasted_underbeans",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:smelt_underbeans（minecraft:smelting）"
+    },
+    {
+      "id": "undergarden:rogdorium",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：挖 undergarden:dreadrock_rogdorium_ore（undergarden:rogdorium_ore）"
+    },
+    {
+      "id": "undergarden:rogdorium_block",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:rogdorium_block（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:rogdorium_nugget",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:rogdorium_to_nugget（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:rotten_blisterberry",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：挖 undergarden:blisterberry_bush（undergarden:blisterberry_bush_patch）"
+    },
+    {
+      "id": "undergarden:sediment",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:depthrock_pebble_patch"
+    },
+    {
+      "id": "undergarden:sediment_glass",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:sediment_glass（minecraft:smelting）"
+    },
+    {
+      "id": "undergarden:sediment_glass_pane",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:sediment_glass_pane（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:seeping_ink",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:huge_ink_mushroom"
+    },
+    {
+      "id": "undergarden:shard_torch",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:shard_torch（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:shimmerweed",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:shimmerweed_patch"
+    },
+    {
+      "id": "undergarden:shiverstone",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:shiverstone_rock"
+    },
+    {
+      "id": "undergarden:shiverstone_brick_slab",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:shiverstone_brick_slab_stonecutting（minecraft:stonecutting）"
+    },
+    {
+      "id": "undergarden:shiverstone_brick_stairs",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:shiverstone_bricks_to_shiverstone_brick_stairs_stonecutting（minecraft:stonecutting）"
+    },
+    {
+      "id": "undergarden:shiverstone_brick_wall",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:shiverstone_brick_wall_stonecutting（minecraft:stonecutting）"
+    },
+    {
+      "id": "undergarden:shiverstone_bricks",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:shiverstone_bricks（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:shiverstone_button",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:shiverstone_button（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:shiverstone_cloggrum_ore",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:cloggrum_ore"
+    },
+    {
+      "id": "undergarden:shiverstone_coal_ore",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:coal_ore"
+    },
+    {
+      "id": "undergarden:shiverstone_diamond_ore",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:diamond_ore"
+    },
+    {
+      "id": "undergarden:shiverstone_froststeel_ore",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:froststeel_ore"
+    },
+    {
+      "id": "undergarden:shiverstone_iron_ore",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:iron_ore"
+    },
+    {
+      "id": "undergarden:shiverstone_pressure_plate",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:shiverstone_pressure_plate（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:shiverstone_regalium_ore",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:regalium_ore"
+    },
+    {
+      "id": "undergarden:shiverstone_slab",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:shiverstone_slab_stonecutting（minecraft:stonecutting）"
+    },
+    {
+      "id": "undergarden:shiverstone_stairs",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:shiverstone_stairs_stonecutting（minecraft:stonecutting）"
+    },
+    {
+      "id": "undergarden:shiverstone_utherium_ore",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:utherium_ore"
+    },
+    {
+      "id": "undergarden:shiverstone_wall",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:shiverstone_wall_stonecutting（minecraft:stonecutting）"
+    },
+    {
+      "id": "undergarden:slingshot",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:slingshot（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:slop_bowl",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "箱子：undergarden:chests/catacombs"
+    },
+    {
+      "id": "undergarden:smog_vent",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:smog_vent"
+    },
+    {
+      "id": "undergarden:smogstem_leaves",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:smogstem_bush"
+    },
+    {
+      "id": "undergarden:smogstem_log",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:smogstem_bush"
+    },
+    {
+      "id": "undergarden:smogstem_sapling",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：挖 undergarden:smogstem_leaves（undergarden:smogstem_bush）"
+    },
+    {
+      "id": "undergarden:spear",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:spear（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:stripped_grongle_log",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 create:cutting/runtime_generated/compat/undergarden/grongle_log_to_stripped_grongle_log（create:cutting）"
+    },
+    {
+      "id": "undergarden:stripped_grongle_wood",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 create:cutting/runtime_generated/compat/undergarden/grongle_wood_to_stripped_grongle_wood（create:cutting）"
+    },
+    {
+      "id": "undergarden:stripped_smogstem_log",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 create:cutting/runtime_generated/compat/undergarden/smogstem_log_to_stripped_smogstem_log（create:cutting）"
+    },
+    {
+      "id": "undergarden:stripped_wigglewood_log",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 create:cutting/runtime_generated/compat/undergarden/wigglewood_log_to_stripped_wigglewood_log（create:cutting）"
+    },
+    {
+      "id": "undergarden:stripped_wigglewood_wood",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 create:cutting/runtime_generated/compat/undergarden/wigglewood_wood_to_stripped_wigglewood_wood（create:cutting）"
+    },
+    {
+      "id": "undergarden:tall_deepturf",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:tall_deepturf_patch"
+    },
+    {
+      "id": "undergarden:tall_shimmerweed",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:tall_shimmerweed_patch"
+    },
+    {
+      "id": "undergarden:tremblecrust_utherium_ore",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:utherium_ore"
+    },
+    {
+      "id": "undergarden:twistytwig",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：挖 undergarden:wigglewood_leaves（undergarden:tall_wigglewood_tree）"
+    },
+    {
+      "id": "undergarden:underbean_on_a_stick",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:underbean_on_a_stick（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:underbeans",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：挖 undergarden:underbean_bush（undergarden:underbean_bush_patch）"
+    },
+    {
+      "id": "undergarden:utheric_cluster",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：挖 undergarden:depthrock_utherium_ore（undergarden:utherium_ore）"
+    },
+    {
+      "id": "undergarden:utheric_shard",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "箱子：undergarden:chests/catacombs"
+    },
+    {
+      "id": "undergarden:utherium_axe",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:utherium_axe（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:utherium_block",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:utherium_block（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:utherium_boots",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:utherium_boots（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:utherium_chestplate",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:utherium_chestplate（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:utherium_crystal",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:utheric_cluster_to_utherium_crystal_infusing（undergarden:infusing）"
+    },
+    {
+      "id": "undergarden:utherium_growth",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:ceiling_utherium_growth"
+    },
+    {
+      "id": "undergarden:utherium_helmet",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:utherium_helmet（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:utherium_hoe",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:utherium_hoe（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:utherium_leggings",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:utherium_leggings（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:utherium_pickaxe",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:utherium_pickaxe（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:utherium_shovel",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:utherium_shovel（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:utherium_sword",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:utherium_sword（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:veil_mushroom",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：挖 undergarden:veil_mushroom_cap（undergarden:huge_veil_mushroom）"
+    },
+    {
+      "id": "undergarden:veil_mushroom_cap",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:huge_veil_mushroom"
+    },
+    {
+      "id": "undergarden:veil_mushroom_stem",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:huge_veil_mushroom"
+    },
+    {
+      "id": "undergarden:veiled_stew",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:veiled_stew（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:wigglewood_boat",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:wigglewood_boat（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:wigglewood_button",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 create:cutting/runtime_generated/compat/undergarden/wigglewood_planks_to_wigglewood_button（create:cutting）"
+    },
+    {
+      "id": "undergarden:wigglewood_chest_boat",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:wigglewood_chest_boat（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:wigglewood_door",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:wigglewood_door（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:wigglewood_fence",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:wigglewood_fence（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:wigglewood_fence_gate",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 create:cutting/runtime_generated/compat/undergarden/wigglewood_planks_to_wigglewood_fence_gate（create:cutting）"
+    },
+    {
+      "id": "undergarden:wigglewood_hanging_sign",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:wigglewood_hanging_sign（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:wigglewood_leaves",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:tall_wigglewood_tree"
+    },
+    {
+      "id": "undergarden:wigglewood_log",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：undergarden:tall_wigglewood_tree"
+    },
+    {
+      "id": "undergarden:wigglewood_planks",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:wigglewood_planks（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:wigglewood_pressure_plate",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 create:cutting/runtime_generated/compat/undergarden/wigglewood_planks_to_wigglewood_pressure_plate（create:cutting）"
+    },
+    {
+      "id": "undergarden:wigglewood_sapling",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "世界：挖 undergarden:wigglewood_leaves（undergarden:tall_wigglewood_tree）"
+    },
+    {
+      "id": "undergarden:wigglewood_sign",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:wigglewood_sign（minecraft:crafting）"
+    },
+    {
+      "id": "undergarden:wigglewood_slab",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 create:cutting/runtime_generated/compat/undergarden/wigglewood_planks_to_wigglewood_slab（create:cutting）"
+    },
+    {
+      "id": "undergarden:wigglewood_stairs",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 create:cutting/runtime_generated/compat/undergarden/wigglewood_planks_to_wigglewood_stairs（create:cutting）"
+    },
+    {
+      "id": "undergarden:wigglewood_trapdoor",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 create:cutting/runtime_generated/compat/undergarden/wigglewood_planks_to_wigglewood_trapdoor（create:cutting）"
+    },
+    {
+      "id": "undergarden:wigglewood_wood",
+      "旧阶序号": 2,
+      "同序迁移新阶": 3,
+      "空间门槛试算新阶": 5,
+      "依据": "配方 undergarden:wigglewood_wood（minecraft:crafting）"
+    }
+  ],
+  "A方法反证": {
+    "声明": "提案图，~p15不是游戏注册物品，仅证明原求解器能报告断链。",
+    "正常目标新阶": 1,
+    "删除环节": "p15:a_machine",
+    "删除后目标可达": false,
+    "通过": true
+  },
+  "未解析类型": {
+    "create:compacting": 3,
+    "create:mixing": 16,
+    "mekanism:crystallizing": 10,
+    "createdieselgenerators:casting": 1,
+    "minecraft:crafting": 2,
+    "naturalist:net": 1,
+    "apothic_enchanting:infusion": 1
+  },
+  "盲点": [
+    "solve台账兜底阶0",
+    "incomplete/unprocessed配料槽可跳过",
+    "milestones写死range(8)",
+    "required_tier/研究/试炼/晋升/维护约束未建图",
+    "世界门槛变化不能替代生产与使用权限实测"
+  ]
+}

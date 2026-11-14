@@ -66,7 +66,15 @@ ServerEvents.commandRegistry(e=>e.register(e.commands.literal('ld-scenario').the
     var after=world.getBlockEntity(s.wheel);p.setItemInHand(Hand.MAIN_HAND,Item.empty);var outcome=String(right(p,s.wheel));
     c['本人真实同tick放置及右键保留原BE']=Number(server.tickCount)===s.startTick&&!!placed&&same(placed,after)&&same(s.be,after)&&String(world.getBlock(s.wheel.x,s.wheel.y,s.wheel.z).id)==='create:water_wheel';
     n['真实右键结果']=outcome;observe('操作结束tick0');
-    [1,2,3,5,10].forEach(k=>laterObserve(k,'操作后tick'+k));
+    // 按服务端实际tick ID逐tick采样。KJS 的计划时钟在 RETURN 更新；
+    // 控制台命令发生在 tickAll 之前时，scheduleInTicks(1) 可在同一服务端tick触发。
+    var sampleTick=function(){
+      if(!s.active)return;
+      var delta=Number(server.tickCount)-s.startTick;
+      if([1,2,3,5,10].indexOf(delta)>=0)observe('操作后tick'+delta);
+      if(delta<10)server.scheduleInTicks(1,sampleTick);
+    };
+    server.scheduleInTicks(1,sampleTick);
     var old=p;server.getPlayerList().remove(old);var connections=server.getConnection().getConnections();s.wasRegistered=connections.contains(s.connection);
     if(s.wasRegistered)connections.remove(s.connection);
     s.old=old;s.oldNbt=String(old.persistentData);s.oldTick=Number(old.tickCount);s.oldDisk=disk(old);s.player=null;
@@ -77,15 +85,15 @@ ServerEvents.commandRegistry(e=>e.register(e.commands.literal('ld-scenario').the
     var placement=s.trace.filter(v=>v.label==='placed入参'),clicked=s.trace.filter(v=>v.label==='clicked入参');
     c['实际placed和clicked事件均进入公开入口']=placement.length===1&&clicked.length===1&&placement[0].player===s.uuid&&clicked[0].player===s.uuid;
     c['逐tick样本完整且记录准确时差']=[1,2,3,5,10].every(k=>s.trace.some(v=>v.label==='操作后tick'+k&&v.delta===k));
-    c['验证前后同tick各条件已记录']=!!before&&!!after2&&before.delta===2&&after2.delta===2;
+    c['计划2tick验证前后在同一实际tick依序观测']=!!before&&!!after2&&before.tick===after2.tick&&s.trace.indexOf(before)<s.trace.indexOf(after2);
     var clickBefore=s.trace.filter(v=>v.label==='clicked调用前')[0];
     c['操作时本人放置记录与临时归属条件']=placement.length===1&&clicked.length===1&&!!clickBefore&&clickBefore.sameBE&&clickBefore.owner===''&&clickBefore.delta===0;
     c['观测过程无异常']=s.errors.length===0;
     c['离线旧对象和实际文件未被修改']=String(s.old.persistentData)===s.oldNbt&&Number(s.old.tickCount)===s.oldTick&&disk(s.old)===s.oldDisk&&!server.getPlayerList().getPlayer(s.profile.getId());
-    if(before&&after2&&before.delta===2&&after2.delta===2){
+    if(before&&after2&&before.tick===after2.tick&&s.trace.indexOf(before)<s.trace.indexOf(after2)){
       var valid=before.sameBE&&before.owner===s.uuid&&before.speed!==0&&before.flow!==0&&before.cfgVersion===after2.cfgVersion&&before.cfgKind===after2.cfgKind;
       var signed=after2.receiptPower&&after2.receiptVersion===before.cfgVersion&&after2.receiptKind===before.cfgKind;
-      n['验证边界判定']={conditionsAtPreCallback:valid,receiptAtPostCallback:signed,before:before,after:after2};
+      n['验证边界判定']={scheduledDelayTicks:2,actualServerTickDelta:before.delta,conditionsAtPreCallback:valid,receiptAtPostCallback:signed,before:before,after:after2};
       c['两tick条件与离线收据一致']=valid?signed:!after2.receiptPower;
     }
     var SP=Java.loadClass('net.minecraft.server.level.ServerPlayer'),CI=Java.loadClass('net.minecraft.server.level.ClientInformation'),Common=Java.loadClass('net.minecraft.server.network.CommonListenerCookie');

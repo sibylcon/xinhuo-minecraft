@@ -1,0 +1,13 @@
+{
+  "状态": "真实隔离正控制独立8/8通过；原独立33过1败保留，旧失败根因仍未证。",
+  "执行": "Terra/xhigh，Sol所写场景的异模型亲跑；成本未知。",
+  "命令": "LD_TEST_HOST=ld-test tools/scripts/remote.sh scenario xh11_mining_drops",
+  "场景sha256": "a9d71888a84cd46434b18a676cddc8a96bf45c28667430cd1219ea3d4a14d10e",
+  "生产源": {"xh_access.js": "f22b418c515c369dd05e11822ac758b42f0adf29b31019efcd16586c9d516609", "本地兼容jar": "9e2cb7130197ad51baa073a33d3a6c3d6b6e2bced16351e5746a3051e6359642"},
+  "报告": "tools/reports/scenario/xh11_mining_drops-1114-0856.json",
+  "报告sha256": "6457cf7f8cbd79ddb6ddccb7ea8f87692540f51bcb033204881948de8997b941",
+  "日志sha256": "41f53d951d05162dd784c38d930e001a09029ad99a9e4e39a7832a7f276643c1",
+  "结果": "退出0，去重8/8。普通生存玩家同一合法钻石镐分别先direct后START/STOP、先START/STOP后direct，四次石头均真实破坏并各得1圆石，工具保留；HarvestCheck、BlockDrops、ItemJoin在HIGHEST/LOWEST记录，receiveCanceled=true。准备角色资格、工具与目标石为夹具。",
+  "日志": "相对作者0841报告新增签名为HTTP request timed out及Supplementaries贡献者信息获取失败，各属实际隔离轮次日志，保留给QA，不把已有错误自动判无害；单次TPS 20不代替性能验收。",
+  "边界": "不覆盖原33过1失败或据此认定其根因；不证明完整自然晋升、多人、图形客户端与长期体验。"
+}

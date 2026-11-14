@@ -1,0 +1,75 @@
+{
+  "时间": "2026-11-14",
+  "任务": "P15d 原生上下文载体后续核查",
+  "执行": "gpt-6.1-terra/xhigh，Sol 有界派工",
+  "费用": "未知",
+  "结论": "未找到已验证且符合现有限制、能在神化原生调用内部替换三个上下文并传递替身来源的载体。此为针对已查入口的静态能力缺口，不宣称已穷尽所有152个模组或证明不存在其他入口。无新增可合法执行的闭环载体，不重复旧失败，不占测试服。XH6 固定区隔离依赖未通过。",
+  "核查范围": "实际测试服现存144个服务端jar的压缩目录按 classfilter、coremods、transformer、instrumentation、agent、mixin相关名字筛选；非全152模组功能穷举。重点反查Apotheosis、KubeJS、NeoForge event bus和spark jar。沿用p15d-技术定案的实际行为及旧动态证据。",
+  "哈希": {
+    "任务卡写前": "488d15c907888d960424119e8e9740d0d0c5e538e9dbd8f2c24bc984850d5c0e",
+    "Apotheosis-1.21.1-8.9.0.jar": "23a8b4a21d0d8744f097c77c8a96fcba14c4b95f3b1bb542412f40dab272872e",
+    "kubejs-neoforge-2101.7.2-build.377.jar": "df9a8458b1f83fed06ba54684977911795a5153a462b81a610895f5b1f2f0cbf",
+    "spark-1.10.124-neoforge.jar": "647e8a81afbe414dba1df4ba15fd06c5d32d4cb544e68828405e8e074c2e16db",
+    "bus-8.0.5.jar": "705e24f37752809499a5cd0c7dd31eaabf3d933c5d3b2060168e94e9ef62593a",
+    "_lib.js": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898"
+  },
+  "新证据": [
+    {
+      "入口": "KubeJS NativeEvents.onEvent",
+      "证据": "NativeEventWrapper.onEvent 对每个事件类及优先级建监听集合，通过 IEventBus.addListener(priority,false,eventClass,consumer) 注册；接口不提供神化方法局部变量或上下文参数替换。",
+      "结论": "可以监听前后事件，不等同包装原监听器内部调用。"
+    },
+    {
+      "入口": "NeoForge IEventBus.unregister",
+      "证据": "unregister(Object) 以注册对象为键从 EventBus.listeners 移除对应列表并逐个注销；神化 finalizeMobSpawns 和 delayedEliteMobs 均为 ApothMobEvents 实例方法。finalizeMobSpawns 只接 FinalizeSpawnEvent，三个调度子方法私有。",
+      "结论": "即使取得真实注册实例并把监听搬到脚本，原入口仍不能传入 GenContext；复制私有调度违背本批限制，还可能移除同一对象其他事件。未尝试在运行中注销。"
+    },
+    {
+      "入口": "上下文对象",
+      "证据": "GenContext 是 final record，六项字段 final；公开构造器能复制属性但没有将新实例送进原方法局部变量的已知现有入口。standalone 将 stages 固定为空集。",
+      "结论": "Java签名和构造器可见不构成脚本桥接成功或原流程替换成功。"
+    },
+    {
+      "入口": "死亡 GLM",
+      "证据": "ContextualLootModifier 的两参数 doApply 为 protected final，bytecode 1 调 GenContext.forLoot，结果存在本地，非空后交三参数 doApply；LivingDropsEvent 发生在原选择之后是已有实测边界。",
+      "结论": "取消或替换实体死亡掉落结果不能证明 GLM 内原生装备与宝石按出生区选择。"
+    },
+    {
+      "入口": "已有字节码工具",
+      "证据": "测试服 spark jar 内有重定位的 ByteBuddy agent 类；此次名称筛选其主要为 agent 类，非证明已有现成业务注入配置。KubeJS 内置 classfilter 对 org.objectweb.asm、org.spongepowered.asm、net.neoforged.coremod 和 cpw.mods.modlauncher 标 deny，Java.lang 默认 deny；实际服务端jar内 Apotheosis 与 Placebo 的 META-INF/coremods.json 为空对象。",
+      "结论": "已有代理或启动期转换机制不等于项目获准动态重定义目标类；利用 attach 重新定义同样属于兼容补丁，当前指令明确禁止绕过授权。没有执行 attach、重定义或修改 jar。内置 filter 静态配置也不等于已全面证明所有可用入口。"
+    }
+  ],
+  "兼容适配的具体触点_仅供单独授权后评估": [
+    {
+      "位置": "ApothMobEvents.finalizeMobSpawns",
+      "触点": "bytecode 111 的 forPlayerAtPos 调用返回、存入局部变量之前；以原上下文复制 rand/luck/dimension/biome/stages，仅替换来源怪物固定 tier。",
+      "注意": "保持无玩家提前返回和神化 trySpawnInvader/tryAugmentations/trySpawnElite 调用顺序；原实体生成前持久标记区域和版本，具体注入点及模组重入待设计。"
+    },
+    {
+      "位置": "ApothMobEvents.delayedEliteMobs",
+      "触点": "bytecode 120 的 forPlayerAtPos 调用返回、存入局部变量之前；依据加入的怪物的出生标记替换 tier。",
+      "注意": "维持原寻找玩家、空玩家及初始化和重载条件。"
+    },
+    {
+      "位置": "ContextualLootModifier.doApply(ObjectArrayList,LootContext)",
+      "触点": "bytecode 1 的 forLoot 返回后，以 LootContext.THIS_ENTITY 查询被杀实体来源并仅替换非空上下文 tier。",
+      "注意": "严格限定已标记死亡怪；非死亡loot、其他GLM与无玩家条件保留原样，保留随机数、luck、维度、生物群系及 stages。"
+    },
+    {
+      "位置": "ApothMobEvents.trySpawnInvader",
+      "触点": "bytecode 345 createBoss 返回替身后、409 addFreshEntityWithPassengers 加世界前，从原实体复制来源并视规则传播实际乘客。",
+      "注意": "Invader.createBoss 内 loadEntityRecursive 后会 initBoss 且可能读取附加 NBT；生成装备上下文在上述创建前必须已替换，此处只补实体身份传递。必须核提前创建和可能嵌套事件、失败分支、UUID与多乘客，勿按邻近实体猜测。"
+    }
+  ],
+  "新增模组和边界": "概念上可评估单一专用兼容模组（现行清单152→153）提供精确局部返回值/参数插入及实体来源持久化；需要用户另行授权新增模组及兼容补丁，技术形式与实际可用性尚未验证。这里没有生成或实施补丁，也未证明该形式是唯一可能方案。原调度与普通区域路径应不复制、不重跑、不全局改变玩家 tier。",
+  "验证": "本批运行 handoff_check.sh，核本模型和测试机状态；使用 JDK21 javap -c -p 查以上类，Python zipfile 只读 jar 清单与内嵌配置，sha256 核证；没有新动态探针、没有起服。静态偏移仅适用于所记 jar 哈希。",
+  "未测": [
+    "三个上下文替换实际运行和脚本桥接",
+    "替身及乘客持久继承、嵌套、重载",
+    "精英真实初始化及掉落地面产物",
+    "跨区不同玩家真实击杀、其他模组与普通区域回归",
+    "独立复核、概率分布、端/人/久"
+  ],
+  "下一步": "交 Sol 评估真实边界并推进不依赖 XH6 的已授权工作；如有完全不同且可证明满足限制的现有入口再设计最小动态探针，起服先协调与冻结快照；涉及新增模组或补丁按用户权限另办。"
+}

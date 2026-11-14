@@ -1,0 +1,31 @@
+{
+  "复核者": "gpt-6.1-sol / xhigh，独立于Terra实现",
+  "结果": {
+    "通过": 17,
+    "失败": 0,
+    "证据等级": "对"
+  },
+  "报告": {
+    "路径": "tools/reports/scenario/lib_keepalive_review-1114-0302.json",
+    "SHA256": "4f2634ac793565cfd222e35e6a7f323e43abde6b66352e49a128354496dbb900"
+  },
+  "源哈希": {
+    "tools/scenarios/_lib.js": "9304f383e689e048dc5bddd78097e1131ebc96bd15a5d4bf9dd9c01db9bc711f",
+    "tools/scenarios/lib_keepalive.js": "cd6c83058ceea262e55133d224c5b63dc399105ea67a51cb5ed73b4a8706564d",
+    "tools/scenarios/lib_keepalive_review.js": "2d06b22119c371fbde50d331a96923a025395fce515d5909b87ef0c3c842f1a4",
+    "pack/mods/xinhuo-region-0.1.0.jar": "f12c1f83ea771cfa606058d3dd6e800d4ed7d2ab88148f02f4f7cc0f91a181ec"
+  },
+  "实际重跑": "LD_TEST_HOST=ld-test tools/scripts/remote.sh scenario lib_keepalive_review --dim ops/hub/lihuajing3/dimension-1.21.1",
+  "场景差异": "保留原断言，仅将最后阶段等待15秒延至30秒。首跑在动作链205tick时过早读取，原生动作需221tick；旧失败报告lib_keepalive-1114-0207.json保留。",
+  "已证": [
+    "自然连接与玩家tick、重登连接仅注册一次",
+    "72.268秒保持在线，服务端真实KeepAlive四收四应，1次位置确认",
+    "40秒后真实行走、原生计时挖草土、自然拾取1泥土、清理连接注册"
+  ],
+  "边界": [
+    "仅在线模拟客户端夹具的原生连接与普通生存动作，尚未代表完整自然主线或真人体验",
+    "生产游戏未添加主动保活逻辑；模拟客户端场景按服务器实际挑战回包",
+    "日志仍有既有30种签名，未据此宣称全部ERROR清零"
+  ],
+  "成本": "token、缓存、费用未知"
+}

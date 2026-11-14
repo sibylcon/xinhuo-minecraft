@@ -1,0 +1,3023 @@
+{
+  "性质": "同UUID连续保存真实消耗，在线核原实体后本人清顶追矿",
+  "源档": "test-server/xh12-stage37-20261114-143000",
+  "保留档": "test-server/xh12-stage38-20261114-150000",
+  "测试机": "ld-test",
+  "玩家UUID": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+  "源玩家sha256": "f42453e68320b775d6a1a419e942eac175d39e7a83925155820cadb63841eb54",
+  "源level.datsha256": "0d2458ae206025335848eae742aa03913a7fc7c421c8fa805b7d414a84bf37e6",
+  "源实体区块sha256": "d2c91dfea09f7a11562523ef2498d9b79671297be20bce298ff87c181344ca3a",
+  "新玩家sha256": "8ce612359a536c195d30b8afdd8dd9f756837fc0b900255e88a7041d1f13baa9",
+  "新level.datsha256": "5c15a526acd8831984fc6c83c82b15d83eb5cfe5c5cd18693826a77d0abcac4f",
+  "玩家最终状态": {
+    "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+    "dimension": "minecraft:overworld",
+    "x": -878.5,
+    "y": 83,
+    "z": 192.5,
+    "creative": false,
+    "spectator": false,
+    "fakePlayer": false,
+    "op": false,
+    "permissions": {
+      "level0": true,
+      "level1": false,
+      "level2": false,
+      "level3": false,
+      "level4": false
+    },
+    "health": 20,
+    "maxHealth": 20,
+    "food": 20,
+    "saturation": 4,
+    "online": true,
+    "level": 1,
+    "stage": 0,
+    "balance": 5,
+    "xp": 94,
+    "researchWater": true,
+    "researchMagic": false,
+    "inventory": [
+      {
+        "slot": 0,
+        "id": "tide:fishing_journal",
+        "count": 1,
+        "damage": 0,
+        "maxDamage": 0
+      },
+      {
+        "slot": 1,
+        "id": "touhou_little_maid:smart_slab_init",
+        "count": 1,
+        "damage": 0,
+        "maxDamage": 0
+      },
+      {
+        "slot": 2,
+        "id": "patchouli:guide_book",
+        "count": 1,
+        "damage": 0,
+        "maxDamage": 0
+      },
+      {
+        "slot": 3,
+        "id": "supplementaries:fire_pit",
+        "count": 1,
+        "damage": 0,
+        "maxDamage": 0
+      },
+      {
+        "slot": 4,
+        "id": "minecraft:white_bed",
+        "count": 1,
+        "damage": 0,
+        "maxDamage": 0
+      },
+      {
+        "slot": 5,
+        "id": "ars_nouveau:worn_notebook",
+        "count": 1,
+        "damage": 0,
+        "maxDamage": 0
+      },
+      {
+        "slot": 6,
+        "id": "minecraft:iron_pickaxe",
+        "count": 1,
+        "damage": 165,
+        "maxDamage": 250
+      },
+      {
+        "slot": 7,
+        "id": "minecraft:cobblestone",
+        "count": 58,
+        "damage": 0,
+        "maxDamage": 0
+      },
+      {
+        "slot": 8,
+        "id": "kubejs:server_menu",
+        "count": 1,
+        "damage": 0,
+        "maxDamage": 0
+      },
+      {
+        "slot": 9,
+        "id": "minecraft:torch",
+        "count": 30,
+        "damage": 0,
+        "maxDamage": 0
+      },
+      {
+        "slot": 10,
+        "id": "minecraft:flint",
+        "count": 1,
+        "damage": 0,
+        "maxDamage": 0
+      },
+      {
+        "slot": 11,
+        "id": "minecraft:gravel",
+        "count": 2,
+        "damage": 0,
+        "maxDamage": 0
+      },
+      {
+        "slot": 12,
+        "id": "lightmanscurrency:coin_copper",
+        "count": 5,
+        "damage": 0,
+        "maxDamage": 0
+      },
+      {
+        "slot": 13,
+        "id": "farmersdelight:cabbage_seeds",
+        "count": 1,
+        "damage": 0,
+        "maxDamage": 0
+      },
+      {
+        "slot": 14,
+        "id": "minecraft:stick",
+        "count": 1,
+        "damage": 0,
+        "maxDamage": 0
+      },
+      {
+        "slot": 15,
+        "id": "minecraft:stone_pickaxe",
+        "count": 1,
+        "damage": 44,
+        "maxDamage": 131
+      },
+      {
+        "slot": 16,
+        "id": "minecraft:crafting_table",
+        "count": 1,
+        "damage": 0,
+        "maxDamage": 0
+      },
+      {
+        "slot": 17,
+        "id": "minecraft:iron_ingot",
+        "count": 2,
+        "damage": 0,
+        "maxDamage": 0
+      },
+      {
+        "slot": 18,
+        "id": "minecraft:coal",
+        "count": 3,
+        "damage": 0,
+        "maxDamage": 0
+      },
+      {
+        "slot": 19,
+        "id": "minecraft:smooth_basalt",
+        "count": 3,
+        "damage": 0,
+        "maxDamage": 0
+      },
+      {
+        "slot": 20,
+        "id": "minecraft:copper_ingot",
+        "count": 3,
+        "damage": 0,
+        "maxDamage": 0
+      },
+      {
+        "slot": 21,
+        "id": "minecraft:wooden_pickaxe",
+        "count": 1,
+        "damage": 22,
+        "maxDamage": 59
+      },
+      {
+        "slot": 22,
+        "id": "minecraft:bucket",
+        "count": 1,
+        "damage": 0,
+        "maxDamage": 0
+      },
+      {
+        "slot": 23,
+        "id": "minecraft:cobblestone",
+        "count": 51,
+        "damage": 0,
+        "maxDamage": 0
+      },
+      {
+        "slot": 24,
+        "id": "minecraft:dirt",
+        "count": 11,
+        "damage": 0,
+        "maxDamage": 0
+      },
+      {
+        "slot": 25,
+        "id": "create:shaft",
+        "count": 7,
+        "damage": 0,
+        "maxDamage": 0
+      },
+      {
+        "slot": 26,
+        "id": "minecraft:iron_nugget",
+        "count": 5,
+        "damage": 0,
+        "maxDamage": 0
+      },
+      {
+        "slot": 27,
+        "id": "minecraft:raw_copper",
+        "count": 34,
+        "damage": 0,
+        "maxDamage": 0
+      },
+      {
+        "slot": 28,
+        "id": "minecraft:cobblestone",
+        "count": 62,
+        "damage": 0,
+        "maxDamage": 0
+      },
+      {
+        "slot": 29,
+        "id": "create:andesite_alloy",
+        "count": 2,
+        "damage": 0,
+        "maxDamage": 0
+      },
+      {
+        "slot": 30,
+        "id": "minecraft:raw_iron",
+        "count": 2,
+        "damage": 0,
+        "maxDamage": 0
+      }
+    ],
+    "tick": 4720,
+    "ms": 1794617472016
+  },
+  "动作与耗时": [
+    {
+      "action": "原生加载同一生存玩家",
+      "elapsedMs": 5570,
+      "tick": 1,
+      "state": {
+        "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+        "dimension": "minecraft:overworld",
+        "x": -875.5,
+        "y": 84,
+        "z": 191.4,
+        "creative": false,
+        "spectator": false,
+        "fakePlayer": false,
+        "op": false,
+        "permissions": {
+          "level0": true,
+          "level1": false,
+          "level2": false,
+          "level3": false,
+          "level4": false
+        },
+        "health": 20,
+        "maxHealth": 20,
+        "food": 20,
+        "saturation": 4,
+        "online": true,
+        "level": 1,
+        "stage": 0,
+        "balance": 5,
+        "xp": 82,
+        "researchWater": true,
+        "researchMagic": false,
+        "inventory": [
+          {
+            "slot": 0,
+            "id": "tide:fishing_journal",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 1,
+            "id": "touhou_little_maid:smart_slab_init",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 2,
+            "id": "patchouli:guide_book",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 3,
+            "id": "supplementaries:fire_pit",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 4,
+            "id": "minecraft:white_bed",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 5,
+            "id": "ars_nouveau:worn_notebook",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 6,
+            "id": "minecraft:iron_pickaxe",
+            "count": 1,
+            "damage": 153,
+            "maxDamage": 250
+          },
+          {
+            "slot": 7,
+            "id": "minecraft:cobblestone",
+            "count": 59,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 8,
+            "id": "kubejs:server_menu",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 9,
+            "id": "minecraft:torch",
+            "count": 30,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 10,
+            "id": "minecraft:flint",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 11,
+            "id": "minecraft:gravel",
+            "count": 2,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 12,
+            "id": "lightmanscurrency:coin_copper",
+            "count": 5,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 13,
+            "id": "farmersdelight:cabbage_seeds",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 14,
+            "id": "minecraft:stick",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 15,
+            "id": "minecraft:stone_pickaxe",
+            "count": 1,
+            "damage": 44,
+            "maxDamage": 131
+          },
+          {
+            "slot": 16,
+            "id": "minecraft:crafting_table",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 17,
+            "id": "minecraft:iron_ingot",
+            "count": 2,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 18,
+            "id": "minecraft:coal",
+            "count": 3,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 19,
+            "id": "minecraft:smooth_basalt",
+            "count": 3,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 20,
+            "id": "minecraft:copper_ingot",
+            "count": 3,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 21,
+            "id": "minecraft:wooden_pickaxe",
+            "count": 1,
+            "damage": 22,
+            "maxDamage": 59
+          },
+          {
+            "slot": 22,
+            "id": "minecraft:bucket",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 23,
+            "id": "minecraft:cobblestone",
+            "count": 51,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 24,
+            "id": "minecraft:dirt",
+            "count": 11,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 25,
+            "id": "create:shaft",
+            "count": 7,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 26,
+            "id": "minecraft:iron_nugget",
+            "count": 5,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 27,
+            "id": "minecraft:raw_copper",
+            "count": 2,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 28,
+            "id": "minecraft:cobblestone",
+            "count": 62,
+            "damage": 0,
+            "maxDamage": 0
+          }
+        ],
+        "tick": 1,
+        "ms": 1794617224866
+      },
+      "detail": null
+    },
+    {
+      "action": "模拟客户端就绪",
+      "elapsedMs": 7114,
+      "tick": 8,
+      "state": {
+        "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+        "dimension": "minecraft:overworld",
+        "x": -875.5,
+        "y": 84,
+        "z": 191.4,
+        "creative": false,
+        "spectator": false,
+        "fakePlayer": false,
+        "op": false,
+        "permissions": {
+          "level0": true,
+          "level1": false,
+          "level2": false,
+          "level3": false,
+          "level4": false
+        },
+        "health": 20,
+        "maxHealth": 20,
+        "food": 20,
+        "saturation": 4,
+        "online": true,
+        "level": 1,
+        "stage": 0,
+        "balance": 5,
+        "xp": 82,
+        "researchWater": true,
+        "researchMagic": false,
+        "inventory": [
+          {
+            "slot": 0,
+            "id": "tide:fishing_journal",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 1,
+            "id": "touhou_little_maid:smart_slab_init",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 2,
+            "id": "patchouli:guide_book",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 3,
+            "id": "supplementaries:fire_pit",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 4,
+            "id": "minecraft:white_bed",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 5,
+            "id": "ars_nouveau:worn_notebook",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 6,
+            "id": "minecraft:iron_pickaxe",
+            "count": 1,
+            "damage": 153,
+            "maxDamage": 250
+          },
+          {
+            "slot": 7,
+            "id": "minecraft:cobblestone",
+            "count": 59,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 8,
+            "id": "kubejs:server_menu",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 9,
+            "id": "minecraft:torch",
+            "count": 30,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 10,
+            "id": "minecraft:flint",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 11,
+            "id": "minecraft:gravel",
+            "count": 2,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 12,
+            "id": "lightmanscurrency:coin_copper",
+            "count": 5,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 13,
+            "id": "farmersdelight:cabbage_seeds",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 14,
+            "id": "minecraft:stick",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 15,
+            "id": "minecraft:stone_pickaxe",
+            "count": 1,
+            "damage": 44,
+            "maxDamage": 131
+          },
+          {
+            "slot": 16,
+            "id": "minecraft:crafting_table",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 17,
+            "id": "minecraft:iron_ingot",
+            "count": 2,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 18,
+            "id": "minecraft:coal",
+            "count": 3,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 19,
+            "id": "minecraft:smooth_basalt",
+            "count": 3,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 20,
+            "id": "minecraft:copper_ingot",
+            "count": 3,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 21,
+            "id": "minecraft:wooden_pickaxe",
+            "count": 1,
+            "damage": 22,
+            "maxDamage": 59
+          },
+          {
+            "slot": 22,
+            "id": "minecraft:bucket",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 23,
+            "id": "minecraft:cobblestone",
+            "count": 51,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 24,
+            "id": "minecraft:dirt",
+            "count": 11,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 25,
+            "id": "create:shaft",
+            "count": 7,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 26,
+            "id": "minecraft:iron_nugget",
+            "count": 5,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 27,
+            "id": "minecraft:raw_copper",
+            "count": 2,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 28,
+            "id": "minecraft:cobblestone",
+            "count": 62,
+            "damage": 0,
+            "maxDamage": 0
+          }
+        ],
+        "tick": 8,
+        "ms": 1794617226208
+      },
+      "detail": null
+    },
+    {
+      "action": "同一玩家旧档连续",
+      "elapsedMs": 8650,
+      "tick": 18,
+      "state": {
+        "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+        "dimension": "minecraft:overworld",
+        "x": -875.5,
+        "y": 84,
+        "z": 191.4,
+        "creative": false,
+        "spectator": false,
+        "fakePlayer": false,
+        "op": false,
+        "permissions": {
+          "level0": true,
+          "level1": false,
+          "level2": false,
+          "level3": false,
+          "level4": false
+        },
+        "health": 20,
+        "maxHealth": 20,
+        "food": 20,
+        "saturation": 4,
+        "online": true,
+        "level": 1,
+        "stage": 0,
+        "balance": 5,
+        "xp": 82,
+        "researchWater": true,
+        "researchMagic": false,
+        "inventory": [
+          {
+            "slot": 0,
+            "id": "tide:fishing_journal",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 1,
+            "id": "touhou_little_maid:smart_slab_init",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 2,
+            "id": "patchouli:guide_book",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 3,
+            "id": "supplementaries:fire_pit",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 4,
+            "id": "minecraft:white_bed",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 5,
+            "id": "ars_nouveau:worn_notebook",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 6,
+            "id": "minecraft:iron_pickaxe",
+            "count": 1,
+            "damage": 153,
+            "maxDamage": 250
+          },
+          {
+            "slot": 7,
+            "id": "minecraft:cobblestone",
+            "count": 59,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 8,
+            "id": "kubejs:server_menu",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 9,
+            "id": "minecraft:torch",
+            "count": 30,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 10,
+            "id": "minecraft:flint",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 11,
+            "id": "minecraft:gravel",
+            "count": 2,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 12,
+            "id": "lightmanscurrency:coin_copper",
+            "count": 5,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 13,
+            "id": "farmersdelight:cabbage_seeds",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 14,
+            "id": "minecraft:stick",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 15,
+            "id": "minecraft:stone_pickaxe",
+            "count": 1,
+            "damage": 44,
+            "maxDamage": 131
+          },
+          {
+            "slot": 16,
+            "id": "minecraft:crafting_table",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 17,
+            "id": "minecraft:iron_ingot",
+            "count": 2,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 18,
+            "id": "minecraft:coal",
+            "count": 3,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 19,
+            "id": "minecraft:smooth_basalt",
+            "count": 3,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 20,
+            "id": "minecraft:copper_ingot",
+            "count": 3,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 21,
+            "id": "minecraft:wooden_pickaxe",
+            "count": 1,
+            "damage": 22,
+            "maxDamage": 59
+          },
+          {
+            "slot": 22,
+            "id": "minecraft:bucket",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 23,
+            "id": "minecraft:cobblestone",
+            "count": 51,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 24,
+            "id": "minecraft:dirt",
+            "count": 11,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 25,
+            "id": "create:shaft",
+            "count": 7,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 26,
+            "id": "minecraft:iron_nugget",
+            "count": 5,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 27,
+            "id": "minecraft:raw_copper",
+            "count": 2,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 28,
+            "id": "minecraft:cobblestone",
+            "count": 62,
+            "damage": 0,
+            "maxDamage": 0
+          }
+        ],
+        "tick": 18,
+        "ms": 1794617227753
+      },
+      "detail": null
+    },
+    {
+      "action": "在线记录包围盒及原掉落",
+      "elapsedMs": 12062,
+      "tick": 50,
+      "state": {
+        "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+        "dimension": "minecraft:overworld",
+        "x": -875.5,
+        "y": 84,
+        "z": 191.4,
+        "creative": false,
+        "spectator": false,
+        "fakePlayer": false,
+        "op": false,
+        "permissions": {
+          "level0": true,
+          "level1": false,
+          "level2": false,
+          "level3": false,
+          "level4": false
+        },
+        "health": 20,
+        "maxHealth": 20,
+        "food": 20,
+        "saturation": 4,
+        "online": true,
+        "level": 1,
+        "stage": 0,
+        "balance": 5,
+        "xp": 82,
+        "researchWater": true,
+        "researchMagic": false,
+        "inventory": [
+          {
+            "slot": 0,
+            "id": "tide:fishing_journal",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 1,
+            "id": "touhou_little_maid:smart_slab_init",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 2,
+            "id": "patchouli:guide_book",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 3,
+            "id": "supplementaries:fire_pit",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 4,
+            "id": "minecraft:white_bed",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 5,
+            "id": "ars_nouveau:worn_notebook",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 6,
+            "id": "minecraft:iron_pickaxe",
+            "count": 1,
+            "damage": 153,
+            "maxDamage": 250
+          },
+          {
+            "slot": 7,
+            "id": "minecraft:cobblestone",
+            "count": 59,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 8,
+            "id": "kubejs:server_menu",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 9,
+            "id": "minecraft:torch",
+            "count": 30,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 10,
+            "id": "minecraft:flint",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 11,
+            "id": "minecraft:gravel",
+            "count": 2,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 12,
+            "id": "lightmanscurrency:coin_copper",
+            "count": 5,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 13,
+            "id": "farmersdelight:cabbage_seeds",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 14,
+            "id": "minecraft:stick",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 15,
+            "id": "minecraft:stone_pickaxe",
+            "count": 1,
+            "damage": 44,
+            "maxDamage": 131
+          },
+          {
+            "slot": 16,
+            "id": "minecraft:crafting_table",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 17,
+            "id": "minecraft:iron_ingot",
+            "count": 2,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 18,
+            "id": "minecraft:coal",
+            "count": 3,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 19,
+            "id": "minecraft:smooth_basalt",
+            "count": 3,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 20,
+            "id": "minecraft:copper_ingot",
+            "count": 3,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 21,
+            "id": "minecraft:wooden_pickaxe",
+            "count": 1,
+            "damage": 22,
+            "maxDamage": 59
+          },
+          {
+            "slot": 22,
+            "id": "minecraft:bucket",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 23,
+            "id": "minecraft:cobblestone",
+            "count": 51,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 24,
+            "id": "minecraft:dirt",
+            "count": 11,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 25,
+            "id": "create:shaft",
+            "count": 7,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 26,
+            "id": "minecraft:iron_nugget",
+            "count": 5,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 27,
+            "id": "minecraft:raw_copper",
+            "count": 2,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 28,
+            "id": "minecraft:cobblestone",
+            "count": 62,
+            "damage": 0,
+            "maxDamage": 0
+          }
+        ],
+        "tick": 50,
+        "ms": 1794617231130
+      },
+      "detail": {
+        "bbox": [
+          -875.8000000119209,
+          84.0,
+          191.09999998807908,
+          -875.1999999880791,
+          85.79999995231628,
+          191.70000001192093
+        ],
+        "stoneRay": {
+          "hit": [
+            -876,
+            85,
+            190
+          ],
+          "face": "south"
+        },
+        "blocks": [
+          {
+            "pos": [
+              -877.0,
+              83.0,
+              189.0
+            ],
+            "id": "minecraft:stone",
+            "full": true
+          },
+          {
+            "pos": [
+              -876.0,
+              83.0,
+              189.0
+            ],
+            "id": "minecraft:stone",
+            "full": true
+          },
+          {
+            "pos": [
+              -875.0,
+              83.0,
+              189.0
+            ],
+            "id": "minecraft:stone",
+            "full": true
+          },
+          {
+            "pos": [
+              -877.0,
+              83.0,
+              190.0
+            ],
+            "id": "minecraft:copper_ore",
+            "full": true
+          },
+          {
+            "pos": [
+              -876.0,
+              83.0,
+              190.0
+            ],
+            "id": "minecraft:air",
+            "full": false
+          },
+          {
+            "pos": [
+              -875.0,
+              83.0,
+              190.0
+            ],
+            "id": "minecraft:stone",
+            "full": true
+          },
+          {
+            "pos": [
+              -877.0,
+              83.0,
+              191.0
+            ],
+            "id": "minecraft:copper_ore",
+            "full": true
+          },
+          {
+            "pos": [
+              -876.0,
+              83.0,
+              191.0
+            ],
+            "id": "minecraft:copper_ore",
+            "full": true
+          },
+          {
+            "pos": [
+              -875.0,
+              83.0,
+              191.0
+            ],
+            "id": "minecraft:stone",
+            "full": true
+          },
+          {
+            "pos": [
+              -877.0,
+              83.0,
+              192.0
+            ],
+            "id": "minecraft:copper_ore",
+            "full": true
+          },
+          {
+            "pos": [
+              -876.0,
+              83.0,
+              192.0
+            ],
+            "id": "minecraft:copper_ore",
+            "full": true
+          },
+          {
+            "pos": [
+              -875.0,
+              83.0,
+              192.0
+            ],
+            "id": "minecraft:stone",
+            "full": true
+          },
+          {
+            "pos": [
+              -877.0,
+              84.0,
+              189.0
+            ],
+            "id": "minecraft:stone",
+            "full": true
+          },
+          {
+            "pos": [
+              -876.0,
+              84.0,
+              189.0
+            ],
+            "id": "minecraft:stone",
+            "full": true
+          },
+          {
+            "pos": [
+              -875.0,
+              84.0,
+              189.0
+            ],
+            "id": "minecraft:stone",
+            "full": true
+          },
+          {
+            "pos": [
+              -877.0,
+              84.0,
+              190.0
+            ],
+            "id": "minecraft:stone",
+            "full": true
+          },
+          {
+            "pos": [
+              -876.0,
+              84.0,
+              190.0
+            ],
+            "id": "minecraft:air",
+            "full": false
+          },
+          {
+            "pos": [
+              -875.0,
+              84.0,
+              190.0
+            ],
+            "id": "minecraft:stone",
+            "full": true
+          },
+          {
+            "pos": [
+              -877.0,
+              84.0,
+              191.0
+            ],
+            "id": "minecraft:air",
+            "full": false
+          },
+          {
+            "pos": [
+              -876.0,
+              84.0,
+              191.0
+            ],
+            "id": "minecraft:air",
+            "full": false
+          },
+          {
+            "pos": [
+              -875.0,
+              84.0,
+              191.0
+            ],
+            "id": "minecraft:air",
+            "full": false
+          },
+          {
+            "pos": [
+              -877.0,
+              84.0,
+              192.0
+            ],
+            "id": "minecraft:stone",
+            "full": true
+          },
+          {
+            "pos": [
+              -876.0,
+              84.0,
+              192.0
+            ],
+            "id": "minecraft:stone",
+            "full": true
+          },
+          {
+            "pos": [
+              -875.0,
+              84.0,
+              192.0
+            ],
+            "id": "minecraft:stone",
+            "full": true
+          },
+          {
+            "pos": [
+              -877.0,
+              85.0,
+              189.0
+            ],
+            "id": "minecraft:gravel",
+            "full": true
+          },
+          {
+            "pos": [
+              -876.0,
+              85.0,
+              189.0
+            ],
+            "id": "minecraft:gravel",
+            "full": true
+          },
+          {
+            "pos": [
+              -875.0,
+              85.0,
+              189.0
+            ],
+            "id": "minecraft:stone",
+            "full": true
+          },
+          {
+            "pos": [
+              -877.0,
+              85.0,
+              190.0
+            ],
+            "id": "minecraft:stone",
+            "full": true
+          },
+          {
+            "pos": [
+              -876.0,
+              85.0,
+              190.0
+            ],
+            "id": "minecraft:stone",
+            "full": true
+          },
+          {
+            "pos": [
+              -875.0,
+              85.0,
+              190.0
+            ],
+            "id": "minecraft:stone",
+            "full": true
+          },
+          {
+            "pos": [
+              -877.0,
+              85.0,
+              191.0
+            ],
+            "id": "minecraft:air",
+            "full": false
+          },
+          {
+            "pos": [
+              -876.0,
+              85.0,
+              191.0
+            ],
+            "id": "minecraft:air",
+            "full": false
+          },
+          {
+            "pos": [
+              -875.0,
+              85.0,
+              191.0
+            ],
+            "id": "minecraft:air",
+            "full": false
+          },
+          {
+            "pos": [
+              -877.0,
+              85.0,
+              192.0
+            ],
+            "id": "minecraft:stone",
+            "full": true
+          },
+          {
+            "pos": [
+              -876.0,
+              85.0,
+              192.0
+            ],
+            "id": "minecraft:stone",
+            "full": true
+          },
+          {
+            "pos": [
+              -875.0,
+              85.0,
+              192.0
+            ],
+            "id": "minecraft:stone",
+            "full": true
+          },
+          {
+            "pos": [
+              -877.0,
+              86.0,
+              189.0
+            ],
+            "id": "minecraft:gravel",
+            "full": true
+          },
+          {
+            "pos": [
+              -876.0,
+              86.0,
+              189.0
+            ],
+            "id": "minecraft:gravel",
+            "full": true
+          },
+          {
+            "pos": [
+              -875.0,
+              86.0,
+              189.0
+            ],
+            "id": "minecraft:stone",
+            "full": true
+          },
+          {
+            "pos": [
+              -877.0,
+              86.0,
+              190.0
+            ],
+            "id": "minecraft:stone",
+            "full": true
+          },
+          {
+            "pos": [
+              -876.0,
+              86.0,
+              190.0
+            ],
+            "id": "minecraft:stone",
+            "full": true
+          },
+          {
+            "pos": [
+              -875.0,
+              86.0,
+              190.0
+            ],
+            "id": "minecraft:stone",
+            "full": true
+          },
+          {
+            "pos": [
+              -877.0,
+              86.0,
+              191.0
+            ],
+            "id": "minecraft:stone",
+            "full": true
+          },
+          {
+            "pos": [
+              -876.0,
+              86.0,
+              191.0
+            ],
+            "id": "minecraft:stone",
+            "full": true
+          },
+          {
+            "pos": [
+              -875.0,
+              86.0,
+              191.0
+            ],
+            "id": "minecraft:stone",
+            "full": true
+          },
+          {
+            "pos": [
+              -877.0,
+              86.0,
+              192.0
+            ],
+            "id": "minecraft:stone",
+            "full": true
+          },
+          {
+            "pos": [
+              -876.0,
+              86.0,
+              192.0
+            ],
+            "id": "minecraft:stone",
+            "full": true
+          },
+          {
+            "pos": [
+              -875.0,
+              86.0,
+              192.0
+            ],
+            "id": "minecraft:stone",
+            "full": true
+          }
+        ],
+        "drop": {
+          "uuid": "7268f111-2e52-451b-bee3-c71d0cf9f57e",
+          "item": "minecraft:raw_copper",
+          "count": 2,
+          "age": 393,
+          "ageError": null,
+          "pos": [
+            -875.875,
+            83.0,
+            190.875
+          ]
+        }
+      }
+    },
+    {
+      "action": "真实追取保存的原粗铜实体",
+      "elapsedMs": 25176,
+      "tick": 179,
+      "state": {
+        "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+        "dimension": "minecraft:overworld",
+        "x": -875.5,
+        "y": 83,
+        "z": 190.5,
+        "creative": false,
+        "spectator": false,
+        "fakePlayer": false,
+        "op": false,
+        "permissions": {
+          "level0": true,
+          "level1": false,
+          "level2": false,
+          "level3": false,
+          "level4": false
+        },
+        "health": 20,
+        "maxHealth": 20,
+        "food": 20,
+        "saturation": 4,
+        "online": true,
+        "level": 1,
+        "stage": 0,
+        "balance": 5,
+        "xp": 82,
+        "researchWater": true,
+        "researchMagic": false,
+        "inventory": [
+          {
+            "slot": 0,
+            "id": "tide:fishing_journal",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 1,
+            "id": "touhou_little_maid:smart_slab_init",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 2,
+            "id": "patchouli:guide_book",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 3,
+            "id": "supplementaries:fire_pit",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 4,
+            "id": "minecraft:white_bed",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 5,
+            "id": "ars_nouveau:worn_notebook",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 6,
+            "id": "minecraft:iron_pickaxe",
+            "count": 1,
+            "damage": 154,
+            "maxDamage": 250
+          },
+          {
+            "slot": 7,
+            "id": "minecraft:cobblestone",
+            "count": 60,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 8,
+            "id": "kubejs:server_menu",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 9,
+            "id": "minecraft:torch",
+            "count": 30,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 10,
+            "id": "minecraft:flint",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 11,
+            "id": "minecraft:gravel",
+            "count": 2,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 12,
+            "id": "lightmanscurrency:coin_copper",
+            "count": 5,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 13,
+            "id": "farmersdelight:cabbage_seeds",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 14,
+            "id": "minecraft:stick",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 15,
+            "id": "minecraft:stone_pickaxe",
+            "count": 1,
+            "damage": 44,
+            "maxDamage": 131
+          },
+          {
+            "slot": 16,
+            "id": "minecraft:crafting_table",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 17,
+            "id": "minecraft:iron_ingot",
+            "count": 2,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 18,
+            "id": "minecraft:coal",
+            "count": 3,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 19,
+            "id": "minecraft:smooth_basalt",
+            "count": 3,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 20,
+            "id": "minecraft:copper_ingot",
+            "count": 3,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 21,
+            "id": "minecraft:wooden_pickaxe",
+            "count": 1,
+            "damage": 22,
+            "maxDamage": 59
+          },
+          {
+            "slot": 22,
+            "id": "minecraft:bucket",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 23,
+            "id": "minecraft:cobblestone",
+            "count": 51,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 24,
+            "id": "minecraft:dirt",
+            "count": 11,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 25,
+            "id": "create:shaft",
+            "count": 7,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 26,
+            "id": "minecraft:iron_nugget",
+            "count": 5,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 27,
+            "id": "minecraft:raw_copper",
+            "count": 4,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 28,
+            "id": "minecraft:cobblestone",
+            "count": 62,
+            "damage": 0,
+            "maxDamage": 0
+          }
+        ],
+        "tick": 179,
+        "ms": 1794617244177
+      },
+      "detail": {
+        "uuid": "7268f111-2e52-451b-bee3-c71d0cf9f57e",
+        "before": 2,
+        "after": 4,
+        "expectedCount": 2,
+        "elapsedMs": 25175
+      }
+    },
+    {
+      "action": "真实取得本人煤铁铜",
+      "elapsedMs": 81023,
+      "tick": 1280,
+      "state": {
+        "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+        "dimension": "minecraft:overworld",
+        "x": -878.5,
+        "y": 83,
+        "z": 192.5,
+        "creative": false,
+        "spectator": false,
+        "fakePlayer": false,
+        "op": false,
+        "permissions": {
+          "level0": true,
+          "level1": false,
+          "level2": false,
+          "level3": false,
+          "level4": false
+        },
+        "health": 20,
+        "maxHealth": 20,
+        "food": 20,
+        "saturation": 4,
+        "online": true,
+        "level": 1,
+        "stage": 0,
+        "balance": 5,
+        "xp": 94,
+        "researchWater": true,
+        "researchMagic": false,
+        "inventory": [
+          {
+            "slot": 0,
+            "id": "tide:fishing_journal",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 1,
+            "id": "touhou_little_maid:smart_slab_init",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 2,
+            "id": "patchouli:guide_book",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 3,
+            "id": "supplementaries:fire_pit",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 4,
+            "id": "minecraft:white_bed",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 5,
+            "id": "ars_nouveau:worn_notebook",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 6,
+            "id": "minecraft:iron_pickaxe",
+            "count": 1,
+            "damage": 165,
+            "maxDamage": 250
+          },
+          {
+            "slot": 7,
+            "id": "minecraft:cobblestone",
+            "count": 58,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 8,
+            "id": "kubejs:server_menu",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 9,
+            "id": "minecraft:torch",
+            "count": 30,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 10,
+            "id": "minecraft:flint",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 11,
+            "id": "minecraft:gravel",
+            "count": 2,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 12,
+            "id": "lightmanscurrency:coin_copper",
+            "count": 5,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 13,
+            "id": "farmersdelight:cabbage_seeds",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 14,
+            "id": "minecraft:stick",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 15,
+            "id": "minecraft:stone_pickaxe",
+            "count": 1,
+            "damage": 44,
+            "maxDamage": 131
+          },
+          {
+            "slot": 16,
+            "id": "minecraft:crafting_table",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 17,
+            "id": "minecraft:iron_ingot",
+            "count": 2,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 18,
+            "id": "minecraft:coal",
+            "count": 3,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 19,
+            "id": "minecraft:smooth_basalt",
+            "count": 3,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 20,
+            "id": "minecraft:copper_ingot",
+            "count": 3,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 21,
+            "id": "minecraft:wooden_pickaxe",
+            "count": 1,
+            "damage": 22,
+            "maxDamage": 59
+          },
+          {
+            "slot": 22,
+            "id": "minecraft:bucket",
+            "count": 1,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 23,
+            "id": "minecraft:cobblestone",
+            "count": 51,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 24,
+            "id": "minecraft:dirt",
+            "count": 11,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 25,
+            "id": "create:shaft",
+            "count": 7,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 26,
+            "id": "minecraft:iron_nugget",
+            "count": 5,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 27,
+            "id": "minecraft:raw_copper",
+            "count": 34,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 28,
+            "id": "minecraft:cobblestone",
+            "count": 62,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 29,
+            "id": "create:andesite_alloy",
+            "count": 2,
+            "damage": 0,
+            "maxDamage": 0
+          },
+          {
+            "slot": 30,
+            "id": "minecraft:raw_iron",
+            "count": 2,
+            "damage": 0,
+            "maxDamage": 0
+          }
+        ],
+        "tick": 1280,
+        "ms": 1794617300021
+      },
+      "detail": {
+        "coal": 3,
+        "copper": 34,
+        "iron": 2
+      }
+    }
+  ],
+  "在线几何和原掉落": {
+    "bbox": [
+      -875.8000000119209,
+      84.0,
+      191.09999998807908,
+      -875.1999999880791,
+      85.79999995231628,
+      191.70000001192093
+    ],
+    "stoneRay": {
+      "hit": [
+        -876,
+        85,
+        190
+      ],
+      "face": "south"
+    },
+    "blocks": [
+      {
+        "pos": [
+          -877.0,
+          83.0,
+          189.0
+        ],
+        "id": "minecraft:stone",
+        "full": true
+      },
+      {
+        "pos": [
+          -876.0,
+          83.0,
+          189.0
+        ],
+        "id": "minecraft:stone",
+        "full": true
+      },
+      {
+        "pos": [
+          -875.0,
+          83.0,
+          189.0
+        ],
+        "id": "minecraft:stone",
+        "full": true
+      },
+      {
+        "pos": [
+          -877.0,
+          83.0,
+          190.0
+        ],
+        "id": "minecraft:copper_ore",
+        "full": true
+      },
+      {
+        "pos": [
+          -876.0,
+          83.0,
+          190.0
+        ],
+        "id": "minecraft:air",
+        "full": false
+      },
+      {
+        "pos": [
+          -875.0,
+          83.0,
+          190.0
+        ],
+        "id": "minecraft:stone",
+        "full": true
+      },
+      {
+        "pos": [
+          -877.0,
+          83.0,
+          191.0
+        ],
+        "id": "minecraft:copper_ore",
+        "full": true
+      },
+      {
+        "pos": [
+          -876.0,
+          83.0,
+          191.0
+        ],
+        "id": "minecraft:copper_ore",
+        "full": true
+      },
+      {
+        "pos": [
+          -875.0,
+          83.0,
+          191.0
+        ],
+        "id": "minecraft:stone",
+        "full": true
+      },
+      {
+        "pos": [
+          -877.0,
+          83.0,
+          192.0
+        ],
+        "id": "minecraft:copper_ore",
+        "full": true
+      },
+      {
+        "pos": [
+          -876.0,
+          83.0,
+          192.0
+        ],
+        "id": "minecraft:copper_ore",
+        "full": true
+      },
+      {
+        "pos": [
+          -875.0,
+          83.0,
+          192.0
+        ],
+        "id": "minecraft:stone",
+        "full": true
+      },
+      {
+        "pos": [
+          -877.0,
+          84.0,
+          189.0
+        ],
+        "id": "minecraft:stone",
+        "full": true
+      },
+      {
+        "pos": [
+          -876.0,
+          84.0,
+          189.0
+        ],
+        "id": "minecraft:stone",
+        "full": true
+      },
+      {
+        "pos": [
+          -875.0,
+          84.0,
+          189.0
+        ],
+        "id": "minecraft:stone",
+        "full": true
+      },
+      {
+        "pos": [
+          -877.0,
+          84.0,
+          190.0
+        ],
+        "id": "minecraft:stone",
+        "full": true
+      },
+      {
+        "pos": [
+          -876.0,
+          84.0,
+          190.0
+        ],
+        "id": "minecraft:air",
+        "full": false
+      },
+      {
+        "pos": [
+          -875.0,
+          84.0,
+          190.0
+        ],
+        "id": "minecraft:stone",
+        "full": true
+      },
+      {
+        "pos": [
+          -877.0,
+          84.0,
+          191.0
+        ],
+        "id": "minecraft:air",
+        "full": false
+      },
+      {
+        "pos": [
+          -876.0,
+          84.0,
+          191.0
+        ],
+        "id": "minecraft:air",
+        "full": false
+      },
+      {
+        "pos": [
+          -875.0,
+          84.0,
+          191.0
+        ],
+        "id": "minecraft:air",
+        "full": false
+      },
+      {
+        "pos": [
+          -877.0,
+          84.0,
+          192.0
+        ],
+        "id": "minecraft:stone",
+        "full": true
+      },
+      {
+        "pos": [
+          -876.0,
+          84.0,
+          192.0
+        ],
+        "id": "minecraft:stone",
+        "full": true
+      },
+      {
+        "pos": [
+          -875.0,
+          84.0,
+          192.0
+        ],
+        "id": "minecraft:stone",
+        "full": true
+      },
+      {
+        "pos": [
+          -877.0,
+          85.0,
+          189.0
+        ],
+        "id": "minecraft:gravel",
+        "full": true
+      },
+      {
+        "pos": [
+          -876.0,
+          85.0,
+          189.0
+        ],
+        "id": "minecraft:gravel",
+        "full": true
+      },
+      {
+        "pos": [
+          -875.0,
+          85.0,
+          189.0
+        ],
+        "id": "minecraft:stone",
+        "full": true
+      },
+      {
+        "pos": [
+          -877.0,
+          85.0,
+          190.0
+        ],
+        "id": "minecraft:stone",
+        "full": true
+      },
+      {
+        "pos": [
+          -876.0,
+          85.0,
+          190.0
+        ],
+        "id": "minecraft:stone",
+        "full": true
+      },
+      {
+        "pos": [
+          -875.0,
+          85.0,
+          190.0
+        ],
+        "id": "minecraft:stone",
+        "full": true
+      },
+      {
+        "pos": [
+          -877.0,
+          85.0,
+          191.0
+        ],
+        "id": "minecraft:air",
+        "full": false
+      },
+      {
+        "pos": [
+          -876.0,
+          85.0,
+          191.0
+        ],
+        "id": "minecraft:air",
+        "full": false
+      },
+      {
+        "pos": [
+          -875.0,
+          85.0,
+          191.0
+        ],
+        "id": "minecraft:air",
+        "full": false
+      },
+      {
+        "pos": [
+          -877.0,
+          85.0,
+          192.0
+        ],
+        "id": "minecraft:stone",
+        "full": true
+      },
+      {
+        "pos": [
+          -876.0,
+          85.0,
+          192.0
+        ],
+        "id": "minecraft:stone",
+        "full": true
+      },
+      {
+        "pos": [
+          -875.0,
+          85.0,
+          192.0
+        ],
+        "id": "minecraft:stone",
+        "full": true
+      },
+      {
+        "pos": [
+          -877.0,
+          86.0,
+          189.0
+        ],
+        "id": "minecraft:gravel",
+        "full": true
+      },
+      {
+        "pos": [
+          -876.0,
+          86.0,
+          189.0
+        ],
+        "id": "minecraft:gravel",
+        "full": true
+      },
+      {
+        "pos": [
+          -875.0,
+          86.0,
+          189.0
+        ],
+        "id": "minecraft:stone",
+        "full": true
+      },
+      {
+        "pos": [
+          -877.0,
+          86.0,
+          190.0
+        ],
+        "id": "minecraft:stone",
+        "full": true
+      },
+      {
+        "pos": [
+          -876.0,
+          86.0,
+          190.0
+        ],
+        "id": "minecraft:stone",
+        "full": true
+      },
+      {
+        "pos": [
+          -875.0,
+          86.0,
+          190.0
+        ],
+        "id": "minecraft:stone",
+        "full": true
+      },
+      {
+        "pos": [
+          -877.0,
+          86.0,
+          191.0
+        ],
+        "id": "minecraft:stone",
+        "full": true
+      },
+      {
+        "pos": [
+          -876.0,
+          86.0,
+          191.0
+        ],
+        "id": "minecraft:stone",
+        "full": true
+      },
+      {
+        "pos": [
+          -875.0,
+          86.0,
+          191.0
+        ],
+        "id": "minecraft:stone",
+        "full": true
+      },
+      {
+        "pos": [
+          -877.0,
+          86.0,
+          192.0
+        ],
+        "id": "minecraft:stone",
+        "full": true
+      },
+      {
+        "pos": [
+          -876.0,
+          86.0,
+          192.0
+        ],
+        "id": "minecraft:stone",
+        "full": true
+      },
+      {
+        "pos": [
+          -875.0,
+          86.0,
+          192.0
+        ],
+        "id": "minecraft:stone",
+        "full": true
+      }
+    ],
+    "drop": {
+      "uuid": "7268f111-2e52-451b-bee3-c71d0cf9f57e",
+      "item": "minecraft:raw_copper",
+      "count": 2,
+      "age": 393,
+      "ageError": null,
+      "pos": [
+        -875.875,
+        83.0,
+        190.875
+      ]
+    }
+  },
+  "原掉落追取": {
+    "uuid": "7268f111-2e52-451b-bee3-c71d0cf9f57e",
+    "before": 2,
+    "after": 4,
+    "expectedCount": 2,
+    "elapsedMs": 25175
+  },
+  "矿道修复": [
+    {
+      "pos": [
+        -878.0,
+        82.0,
+        191.0
+      ],
+      "before": 175,
+      "after": 174,
+      "tick": 1025
+    },
+    {
+      "pos": [
+        -878.0,
+        83.0,
+        191.0
+      ],
+      "before": 174,
+      "after": 173,
+      "tick": 1026
+    },
+    {
+      "pos": [
+        -877.0,
+        82.0,
+        191.0
+      ],
+      "before": 173,
+      "after": 172,
+      "tick": 1038
+    },
+    {
+      "pos": [
+        -877.0,
+        83.0,
+        191.0
+      ],
+      "before": 172,
+      "after": 171,
+      "tick": 1039
+    }
+  ],
+  "真实采矿": [
+    {
+      "block": "minecraft:stone",
+      "item": "minecraft:cobblestone",
+      "pos": [
+        -876.0,
+        85.0,
+        190.0
+      ],
+      "aim": [
+        -875.5,
+        85.5,
+        190.5
+      ],
+      "before": 172,
+      "startTick": 51,
+      "startMs": 12218,
+      "toolBefore": 153,
+      "toolMax": 250,
+      "stopTick": 91,
+      "brokenTick": 92,
+      "after": 173,
+      "toolAfter": 154,
+      "endMs": 20485
+    },
+    {
+      "block": "minecraft:copper_ore",
+      "item": "minecraft:raw_copper",
+      "pos": [
+        -877.0,
+        83.0,
+        190.0
+      ],
+      "aim": [
+        -876.01,
+        83.02,
+        190.5
+      ],
+      "before": 4,
+      "startTick": 180,
+      "startMs": 25250,
+      "toolBefore": 154,
+      "toolMax": 250,
+      "stopTick": 220,
+      "brokenTick": 221,
+      "after": 9,
+      "toolAfter": 155,
+      "endMs": 29671
+    },
+    {
+      "block": "minecraft:stone",
+      "item": "minecraft:cobblestone",
+      "pos": [
+        -877.0,
+        84.0,
+        190.0
+      ],
+      "aim": [
+        -876.5,
+        84.5,
+        190.5
+      ],
+      "before": 173,
+      "startTick": 262,
+      "startMs": 30322,
+      "toolBefore": 155,
+      "toolMax": 250,
+      "stopTick": 302,
+      "brokenTick": 303,
+      "after": 174,
+      "toolAfter": 156,
+      "endMs": 34199
+    },
+    {
+      "block": "minecraft:copper_ore",
+      "item": "minecraft:raw_copper",
+      "pos": [
+        -877.0,
+        83.0,
+        191.0
+      ],
+      "aim": [
+        -876.5,
+        83.5,
+        191.5
+      ],
+      "before": 9,
+      "startTick": 355,
+      "startMs": 34792,
+      "toolBefore": 156,
+      "toolMax": 250,
+      "stopTick": 395,
+      "brokenTick": 396,
+      "after": 14,
+      "toolAfter": 157,
+      "endMs": 39248
+    },
+    {
+      "block": "minecraft:copper_ore",
+      "item": "minecraft:raw_copper",
+      "pos": [
+        -877.0,
+        82.0,
+        191.0
+      ],
+      "aim": [
+        -876.5,
+        82.5,
+        191.5
+      ],
+      "before": 14,
+      "startTick": 437,
+      "startMs": 39279,
+      "toolBefore": 157,
+      "toolMax": 250,
+      "stopTick": 477,
+      "brokenTick": 478,
+      "after": 17,
+      "toolAfter": 158,
+      "endMs": 42923,
+      "recovered": 45276
+    },
+    {
+      "block": "minecraft:stone",
+      "item": "minecraft:cobblestone",
+      "pos": [
+        -878.0,
+        83.0,
+        191.0
+      ],
+      "aim": [
+        -877.5,
+        83.5,
+        191.5
+      ],
+      "before": 174,
+      "startTick": 566,
+      "startMs": 45328,
+      "toolBefore": 158,
+      "toolMax": 250,
+      "stopTick": 606,
+      "brokenTick": 607,
+      "after": 175,
+      "toolAfter": 159,
+      "endMs": 49376
+    },
+    {
+      "block": "minecraft:copper_ore",
+      "item": "minecraft:raw_copper",
+      "pos": [
+        -878.0,
+        82.0,
+        191.0
+      ],
+      "aim": [
+        -877.5,
+        82.5,
+        191.5
+      ],
+      "before": 17,
+      "startTick": 648,
+      "startMs": 49422,
+      "toolBefore": 159,
+      "toolMax": 250,
+      "stopTick": 688,
+      "brokenTick": 689,
+      "after": 22,
+      "toolAfter": 160,
+      "endMs": 53474
+    },
+    {
+      "block": "minecraft:copper_ore",
+      "item": "minecraft:raw_copper",
+      "pos": [
+        -877.0,
+        83.0,
+        192.0
+      ],
+      "aim": [
+        -876.5,
+        83.5,
+        192.5
+      ],
+      "before": 22,
+      "startTick": 730,
+      "startMs": 53523,
+      "toolBefore": 160,
+      "toolMax": 250,
+      "stopTick": 770,
+      "brokenTick": 771,
+      "after": 26,
+      "toolAfter": 161,
+      "endMs": 57571
+    },
+    {
+      "block": "minecraft:copper_ore",
+      "item": "minecraft:raw_copper",
+      "pos": [
+        -877.0,
+        82.0,
+        192.0
+      ],
+      "aim": [
+        -876.5,
+        82.5,
+        192.5
+      ],
+      "before": 26,
+      "startTick": 812,
+      "startMs": 57622,
+      "toolBefore": 161,
+      "toolMax": 250,
+      "stopTick": 852,
+      "brokenTick": 853,
+      "after": 29,
+      "toolAfter": 162,
+      "endMs": 61673
+    },
+    {
+      "block": "minecraft:copper_ore",
+      "item": "minecraft:raw_copper",
+      "pos": [
+        -878.0,
+        82.0,
+        192.0
+      ],
+      "aim": [
+        -877.5,
+        82.02,
+        192.01
+      ],
+      "before": 29,
+      "startTick": 905,
+      "startMs": 62272,
+      "toolBefore": 162,
+      "toolMax": 250,
+      "stopTick": 945,
+      "brokenTick": 946,
+      "after": 34,
+      "toolAfter": 163,
+      "endMs": 66323
+    },
+    {
+      "block": "minecraft:iron_ore",
+      "item": "minecraft:raw_iron",
+      "pos": [
+        -880.0,
+        84.0,
+        193.0
+      ],
+      "aim": [
+        -879.5,
+        84.5,
+        193.5
+      ],
+      "before": 0,
+      "startTick": 1116,
+      "startMs": 72824,
+      "toolBefore": 163,
+      "toolMax": 250,
+      "stopTick": 1156,
+      "brokenTick": 1157,
+      "after": 1,
+      "toolAfter": 164,
+      "endMs": 76871
+    },
+    {
+      "block": "minecraft:iron_ore",
+      "item": "minecraft:raw_iron",
+      "pos": [
+        -880.0,
+        83.0,
+        193.0
+      ],
+      "aim": [
+        -879.5,
+        83.5,
+        193.5
+      ],
+      "before": 1,
+      "startTick": 1198,
+      "startMs": 76921,
+      "toolBefore": 164,
+      "toolMax": 250,
+      "stopTick": 1238,
+      "brokenTick": 1239,
+      "after": 2,
+      "toolAfter": 165,
+      "endMs": 80971
+    }
+  ],
+  "结果": "15/15、退出0；在线AABB符合估算，原UUID粗铜实体Age393、2枚，实际下阶拾取后背包2→4且原实体消失；本人继续真实采煤铁铜并修复矿道。",
+  "新增签名": [
+    "Caused by: java.net.ConnectException: HTTP connect timed out",
+    "Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out",
+    "[SupplementariesCreditsFetcher/WARN] [Supplementaries/]: Failed to fetch contributors data from url https://raw.githubusercontent.com/MehVahdJukaar/Supplementar",
+    "[Thread-N/INFO] [STDERR/]: [java.lang.Throwable:printStackTrace:N]: java.net.ConnectException: Connection timed out",
+    "java.net.http.HttpConnectTimeoutException: HTTP connect timed out",
+    "java.net.http.HttpTimeoutException: request timed out"
+  ],
+  "耗时": "冷启动89秒；脚本至最终状态窗口252.72秒含等待，原生矿料完成于脚本81.023秒；连同失败首轮另计，不代表真人连续体验。",
+  "收支": "本人前轮2圆石上坡；本轮自然采3石、真实放4圆石修路，圆石172→171；原掉落追回2粗铜，本轮末粗铜34、粗铁2、煤3、2铁锭、3铜锭、5铜；XP82→94，生命/饥饿20、饱和4，铁镐损153→165/250，研究保留。",
+  "报告": "tools/reports/xh12/自然前段追矿留料.json",
+  "源快照": "tools/reports/xh12/自然前段追矿续档源快照.json",
+  "下一步": "自然熔炼并保留13铜锭以补足16铜，补足12枚以上铁锭、合金、魔源宝石、等级、金币与本人猎场试炼。",
+  "边界": "本人研究已成但独立★另验；原实体与源档完整保留，本轮读取的源实体区块哈希不变；本卡整体/晋升未通过。",
+  "额外实际库存": "stage37无安山合金，stage38背包出现2安山合金；期间没有夹具给物/合成。当前全局discover_ore 3%附加表含1–2合金，是可能来源；本轮未逐个记录该额外掉落实体，不能断言确源或算本人制作。"
+}

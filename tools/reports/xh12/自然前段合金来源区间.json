@@ -1,0 +1,195 @@
+{
+  "source": "tools/reports/xh12/自然前段追矿留料.json",
+  "sourceSha256": "26862175c346d8cb92e66cbfff3980e8326319597989bfb068f620cdb5cc2e57",
+  "inventoryTimeline": [
+    {
+      "action": "原生加载同一生存玩家",
+      "tick": 1,
+      "elapsedMs": 5570,
+      "andesiteAlloy": 0
+    },
+    {
+      "action": "模拟客户端就绪",
+      "tick": 8,
+      "elapsedMs": 7114,
+      "andesiteAlloy": 0
+    },
+    {
+      "action": "同一玩家旧档连续",
+      "tick": 18,
+      "elapsedMs": 8650,
+      "andesiteAlloy": 0
+    },
+    {
+      "action": "在线记录包围盒及原掉落",
+      "tick": 50,
+      "elapsedMs": 12062,
+      "andesiteAlloy": 0
+    },
+    {
+      "action": "真实追取保存的原粗铜实体",
+      "tick": 179,
+      "elapsedMs": 25176,
+      "andesiteAlloy": 0
+    },
+    {
+      "action": "真实取得本人煤铁铜",
+      "tick": 1280,
+      "elapsedMs": 81023,
+      "andesiteAlloy": 2
+    }
+  ],
+  "candidateInterval": {
+    "afterTick": 179,
+    "throughTick": 1280,
+    "knownAlloyBefore": 0,
+    "knownAlloyAfter": 2,
+    "events": [
+      {
+        "block": "minecraft:copper_ore",
+        "pos": [
+          -877.0,
+          83.0,
+          190.0
+        ],
+        "startTick": 180,
+        "brokenTick": 221,
+        "endMs": 29671
+      },
+      {
+        "block": "minecraft:stone",
+        "pos": [
+          -877.0,
+          84.0,
+          190.0
+        ],
+        "startTick": 262,
+        "brokenTick": 303,
+        "endMs": 34199
+      },
+      {
+        "block": "minecraft:copper_ore",
+        "pos": [
+          -877.0,
+          83.0,
+          191.0
+        ],
+        "startTick": 355,
+        "brokenTick": 396,
+        "endMs": 39248
+      },
+      {
+        "block": "minecraft:copper_ore",
+        "pos": [
+          -877.0,
+          82.0,
+          191.0
+        ],
+        "startTick": 437,
+        "brokenTick": 478,
+        "endMs": 42923
+      },
+      {
+        "block": "minecraft:stone",
+        "pos": [
+          -878.0,
+          83.0,
+          191.0
+        ],
+        "startTick": 566,
+        "brokenTick": 607,
+        "endMs": 49376
+      },
+      {
+        "block": "minecraft:copper_ore",
+        "pos": [
+          -878.0,
+          82.0,
+          191.0
+        ],
+        "startTick": 648,
+        "brokenTick": 689,
+        "endMs": 53474
+      },
+      {
+        "block": "minecraft:copper_ore",
+        "pos": [
+          -877.0,
+          83.0,
+          192.0
+        ],
+        "startTick": 730,
+        "brokenTick": 771,
+        "endMs": 57571
+      },
+      {
+        "block": "minecraft:copper_ore",
+        "pos": [
+          -877.0,
+          82.0,
+          192.0
+        ],
+        "startTick": 812,
+        "brokenTick": 853,
+        "endMs": 61673
+      },
+      {
+        "block": "minecraft:copper_ore",
+        "pos": [
+          -878.0,
+          82.0,
+          192.0
+        ],
+        "startTick": 905,
+        "brokenTick": 946,
+        "endMs": 66323
+      },
+      {
+        "block": "minecraft:iron_ore",
+        "pos": [
+          -880.0,
+          84.0,
+          193.0
+        ],
+        "startTick": 1116,
+        "brokenTick": 1157,
+        "endMs": 76871
+      },
+      {
+        "block": "minecraft:iron_ore",
+        "pos": [
+          -880.0,
+          83.0,
+          193.0
+        ],
+        "startTick": 1198,
+        "brokenTick": 1239,
+        "endMs": 80971
+      }
+    ]
+  },
+  "ruleSources": [
+    {
+      "path": "pack/kubejs/data/neoforge/loot_modifiers/global_loot_modifiers.json",
+      "sha256": "162c6cba8a4127b9a4ceb3c156bdbdb1440e8086962feb7953e67cace9b5dd9d"
+    },
+    {
+      "path": "pack/kubejs/data/liandong/loot_modifiers/discover_ore.json",
+      "sha256": "78b8d5ad51a600a796894acd374f535fa36fb63f81fa4218afbec900ba7de016"
+    },
+    {
+      "path": "pack/kubejs/data/liandong/loot_table/discover/ore.json",
+      "sha256": "05a38592f19dffec9f7d254c3b177db95a2359f5bc7ed0f16ea65465e42ed11d"
+    }
+  ],
+  "rule": "登记的 discover_ore 对铜矿、铁矿战利品表匹配；此外要求 3% 随机、玩家与非精准采集，附加表含 1–2 安山合金。",
+  "conclusion": "该规则是候选；阶段逐矿记录不含合金库存逐项快照、合金实体 UUID 或生成/拾取来源，不能确定具体矿块和确切来源。保留实际 2 合金，单独区别于本人合成研究记录。",
+  "toolEvidence": {
+    "source": "stage37 原玩家存档离线 NBT，iron_pickaxe Slot 6",
+    "sha256": "f42453e68320b775d6a1a419e942eac175d39e7a83925155820cadb63841eb54",
+    "components": {
+      "minecraft:damage": 153
+    },
+    "enchantments": "该物品 components 未见附魔字段；stage38 逐矿记录同槽铁镐损耗 153→165，符合非精准采集候选条件；不证明随机命中或该实体来源。"
+  }
+}

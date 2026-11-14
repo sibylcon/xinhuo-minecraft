@@ -1,0 +1,18 @@
+{
+  "源世界": "test-server/xh12-stage5-20261114-024649",
+  "目标保留世界": "test-server/xh12-stage6-20261114-025328",
+  "原玩家UUID": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+  "原玩家SHA256": "4a2e0d4ff40bc02b89e42c55ceff731d1dd16678e90543dab6da7c7cad565cf2",
+  "原levelSHA256": "e6af1c88704f833f1c42ef935478871f69a16a912f82c3dd38bb56c767cab120",
+  "世界种子": "-6521183219356209939",
+  "pack文件数": 939,
+  "pack树SHA256": "ecbbe3fcc6192134877240c54501198f5092f5e8398c8fe46d2075feea7edb93",
+  "关键文件SHA256": {
+    "tools/scenarios/_lib.js": "9304f383e689e048dc5bddd78097e1131ebc96bd15a5d4bf9dd9c01db9bc711f",
+    "tools/scenarios/xh12_front.js": "b48956837a9513c7ed9d2cec992442cf0f06a95346f48afd90f8311576336181",
+    "test-server/mods/xinhuo-region-0.1.0.jar": "f12c1f83ea771cfa606058d3dd6e800d4ed7d2ab88148f02f4f7cc0f91a181ec",
+    "pack/kubejs/server_scripts/xh_access.js": "af838ae8e90387dbaaf059de5c3c74678d3c7232e72c9f8cf3173efaecac1da4",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "e0f9a4818e67ba998e8c5b148f34cb8ad5371001aeba9935da56b8b648589240",
+    "pack/kubejs/config/liandong_economy.json": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2"
+  }
+}

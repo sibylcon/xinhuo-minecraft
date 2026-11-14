@@ -1,0 +1,11 @@
+{
+  "任务": "XH6一区和二区原生自然刷怪独立观察准备",
+  "执行": "gpt-6.1-terra/xhigh，费用未知；Sol独立复核",
+  "场景": "tools/scenarios/xh6_natural.js",
+  "场景SHA256": "bd448fa36df5be9c69c14491567b2e4cbabee4e173c389a4f6588011de1264c5",
+  "静检": "Node语法通过，已扫禁止的Rhino易错映射；GameRules与EntityJoinLevelEvent方法按实际jar核对。尚未启动，不能作为自然刷怪证据。",
+  "夹具": "临时隔离世界的主世界共享日时设夜晚并核猎场实际时刻；两条独立在线模拟连接分别站在一区与二区，二区阶段和经验作为能力准备。只读实际jar确认DerivedLevelData.setDayTime为空，故不能只设置自定义维度时钟。仅监听自然tick，不调用生成实体方法、不使用召唤命令、不调出生概率。",
+  "断言": "FinalizeSpawnEvent的NATURAL同UUID关联未取消的EntityJoin事件及后续世界实体查询；逐只核来源理由、区ID、HAVEN及相应名单，两区各至少一只。取消仍入世、缺来源、错区档或名单外视为反证。",
+  "首次失败与修复": "tools/reports/scenario/xh6_natural-1114-0422.json：加载java.lang.Exception被KubeJS classfilter拒绝，脚本未注册、未进入观察。按Sol裁定去掉非验收前置的堆栈辅助诊断，不更改白名单或jar。",
+  "边界": "未核NaturalSpawner调用栈，不排除其他模组以NATURAL理由生成。有限观察无实体只说明本次未证；不宣称自然频率或完整无供料开局。等待隔离机释放后按新证据定向复测。"
+}

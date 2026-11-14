@@ -1,0 +1,19 @@
+{
+  "状态": "只读结构与数学下界候选；未做耗时实测，不修改生产。",
+  "执行": "Terra/xhigh，Sol派工；成本未知。",
+  "源": {
+    "27_level.js": "52b1b383afa55251f98d3d1a9839bd42a3593f26c252eec015c59fe372079878",
+    "xh_machine_access.js": "1613abc60a5d96da85e64bffe9a6f034fb755305baf215d5126239bcad18309b",
+    "liandong_level.json": "db18c3737030125c810fd452c9f4baaafae1c30caa29baba91393b51943b87e4"
+  },
+  "调用链": "xh_machine_access.js:149–164按设备/实时队伍成员依次检查，:56–61在线真实生存玩家每次调用LDLevel.stage；27_level.js:166–176调用verifiedStage及level，:115–121调用xp，:114无条件先creditedXp，:107–112调用earnedParts(41–88)。一次level不是重复调用多次xp，但每次授权重扫一次；运行压机周期门、皮带持物等触点可能重复调用。离线成员另每次读取真实玩家文件、解压并校验SHA。",
+  "全量工作": "当前配置71种收藏×各档、27首领统计、17网关和295旅程进度、335奖励项、8技能类别及方向；进度读取调用getOrStartProgress，可能涉及注册表、原生统计/进度和对象分配。此为调用结构，不是性能采样结果。",
+  "数学候选": "设文明版匹配，配置stages非空且门槛有效，cap=min(integer(record.stage),integer(record.verified_max),stages.length-1)，h=min(maxXp(),integer(ld_growth_xp))。当cap>0且h>=requiredXp(stages[cap])，原xp=min(maxXp,max(creditedXp,h))保证原level满足cap所需等级，原eligible>=cap，故最终stage数值必为cap；cap=0时返回数值必为0。每次读取当前文明和高水位，不跨tick缓存；不满足须回原stage完整计算。对于仅比较required，cap<required可保守否定；其余证据不足回原路径。",
+  "约束与风险": [
+    "原LDLevel.stage仅检查CIV版本，不调用migrate，也不自行检查growth/migration版本和snapshot.ready；离线supports的额外检查不能无证改写在线语义。",
+    "跳过earnedParts虽可证明数值下界，但原路径可能抛配置/技能异常或产生进度对象读取副作用；PressAccess对RuntimeException拒绝。快速肯定若跳过原本异常，可能错误放行，必须单独证明异常等价或建立经批准的保守策略及完整回归。",
+    "不能缓存旧资格；任何本人体制/已证最高阶/配置变更及共有人移除应立即反映。只在当前主线程直接读取，配置未知或下界不足不判无资格，回原路径。",
+    "单次8秒只推进2tick并不能归因于本调用链。需用隔离、同一线程边界的细分计时和真实jcmd线程栈、完整QA混合负载共同定位；观察夹具本身耗时亦需分开。"
+  ],
+  "验收候选": "同玩家逐次对照原stage/授权输出及异常：版本未知、迁移未完成、快照未就绪、空/负/超大CIV、高水位刚好阈值及差一、配置异常、成长迟到、降阶恢复、在线离线和实时成员变更。此处未实施任何优化。"
+}

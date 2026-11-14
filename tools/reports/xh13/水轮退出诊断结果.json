@@ -1,0 +1,18 @@
+{
+  "状态": "逐tick隔离诊断去重15/15通过；原两轮止线与失败保留，Sol终核。",
+  "执行": "Terra/xhigh，Sol派工；成本未知。",
+  "旧结果": "tools/reports/xh13/延迟动作首轮.json 和 延迟动作二轮.json 保留；二轮离线水轮收据3项失败，未据本轮倒推其根因。原准备场景sha256 6f75e48555d6180d4f764057d3e3587b7a2561bb63b0b17b8d8f32b00bd3d563。",
+  "诊断": {
+    "命令": "LD_TEST_HOST=ld-test tools/scripts/remote.sh scenario xh13_water_deferred_review",
+    "场景sha256": "ed2760f2848fde3ff955bdfb5bae2469168c1e0a1eda518ffa977fcb08cfabdf",
+    "游戏源xh_research.js": "a42408d35f9d4338b6e580e5130a20f20dc728f8438714542992ba59767072c4",
+    "报告": "tools/reports/scenario/xh13_water_deferred_review-1114-0858.json",
+    "报告sha256": "e02446e0995fb3825ce645f41f000781500f28ecf820e1daed21c9bb6b88d285",
+    "日志sha256": "07f8926a22c999425c9486be268cd58946ea21af54096555bb4c0d4ffe97d027",
+    "结果": "退出0，最终去重15/15；跨阶段累计34不等于34个独立断言。普通生存玩家真实放置和点击后同tick离线，旧玩家NBT、tick与实际退出文件保持；同UUID真实重登，恢复本人研究及15成长；重复右键与跨tick不重复发奖。",
+    "真实时序": "tick23放置和本人点击，同BE、临时owner空、speed0、flow0；计划scheduleInTicks(2)的前后夹在tick24，实际server tick差1。前夹记录同BE、本人owner、speed8/flow1、version1/kind有效、收据空且本人离线；后夹同tick已有相同版本kind的power收据且本人仍离线。实际tick1/2/3/5/10样本均记录。未修改生产验证窗口、未代签收据。",
+    "日志": "相对旧0623报告新增Supplementaries贡献者外联失败1种签名；原ERROR未据此当无害。单次主世界TPS20不等于性能验收。"
+  },
+  "环境与边界": "水源、材料及合金/轴研究标志为夹具；离线移除模拟连接后复用同连接真实登录，不代表真人断线。未证自然研究路径、验证前重启、异常断电或长期运行；不会推定旧失败原因。",
+  "交接": "报告回拉后ld-test已核空闲无锁，按排程交Sol共享机周期。"
+}

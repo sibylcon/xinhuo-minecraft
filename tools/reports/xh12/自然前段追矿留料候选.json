@@ -1,0 +1,288 @@
+{
+  "性质": "从stage37实际位置及保存地形粗采样32操作的候选，不代表真实AABB、碰撞或掉落",
+  "region_sha256": "54fae87e5cbbaee62f424bca889d38fe97b42c812ba81a3fcba6f20c0cfec2a9",
+  "ops": [
+    {
+      "ore": {
+        "pos": [
+          -876,
+          85,
+          190
+        ],
+        "id": "minecraft:stone",
+        "item": "minecraft:cobblestone"
+      }
+    },
+    {
+      "q": [
+        -875.5,
+        83,
+        190.5
+      ]
+    },
+    {
+      "pickup": true
+    },
+    {
+      "ore": {
+        "pos": [
+          -877,
+          83,
+          190
+        ],
+        "aim": [
+          -876.01,
+          83.02,
+          190.5
+        ],
+        "id": "minecraft:copper_ore",
+        "item": "minecraft:raw_copper"
+      }
+    },
+    {
+      "ore": {
+        "pos": [
+          -877,
+          84,
+          190
+        ],
+        "id": "minecraft:stone",
+        "item": "minecraft:cobblestone"
+      }
+    },
+    {
+      "q": [
+        -876.5,
+        83,
+        190.5
+      ]
+    },
+    {
+      "ore": {
+        "pos": [
+          -877,
+          83,
+          191
+        ],
+        "id": "minecraft:copper_ore",
+        "item": "minecraft:raw_copper"
+      }
+    },
+    {
+      "ore": {
+        "pos": [
+          -877,
+          82,
+          191
+        ],
+        "id": "minecraft:copper_ore",
+        "item": "minecraft:raw_copper",
+        "pending": true
+      }
+    },
+    {
+      "q": [
+        -876.5,
+        82,
+        191.5
+      ]
+    },
+    {
+      "pickup": true
+    },
+    {
+      "ore": {
+        "pos": [
+          -878,
+          83,
+          191
+        ],
+        "id": "minecraft:stone",
+        "item": "minecraft:cobblestone"
+      }
+    },
+    {
+      "ore": {
+        "pos": [
+          -878,
+          82,
+          191
+        ],
+        "id": "minecraft:copper_ore",
+        "item": "minecraft:raw_copper"
+      }
+    },
+    {
+      "ore": {
+        "pos": [
+          -877,
+          83,
+          192
+        ],
+        "id": "minecraft:copper_ore",
+        "item": "minecraft:raw_copper"
+      }
+    },
+    {
+      "ore": {
+        "pos": [
+          -877,
+          82,
+          192
+        ],
+        "id": "minecraft:copper_ore",
+        "item": "minecraft:raw_copper"
+      }
+    },
+    {
+      "q": [
+        -877.5,
+        82,
+        191.5
+      ]
+    },
+    {
+      "ore": {
+        "pos": [
+          -878,
+          82,
+          192
+        ],
+        "aim": [
+          -877.5,
+          82.02,
+          192.01
+        ],
+        "id": "minecraft:copper_ore",
+        "item": "minecraft:raw_copper"
+      }
+    },
+    {
+      "q": [
+        -876.5,
+        82,
+        191.5
+      ]
+    },
+    {
+      "q": [
+        -876.5,
+        83,
+        190.5
+      ]
+    },
+    {
+      "q": [
+        -875.5,
+        83,
+        190.5
+      ]
+    },
+    {
+      "place": [
+        -878,
+        82,
+        191
+      ]
+    },
+    {
+      "place": [
+        -878,
+        83,
+        191
+      ]
+    },
+    {
+      "q": [
+        -876.5,
+        83,
+        190.5
+      ]
+    },
+    {
+      "place": [
+        -877,
+        82,
+        191
+      ]
+    },
+    {
+      "place": [
+        -877,
+        83,
+        191
+      ]
+    },
+    {
+      "q": [
+        -875.5,
+        83,
+        190.5
+      ]
+    },
+    {
+      "q": [
+        -875.5,
+        84,
+        191.5
+      ]
+    },
+    {
+      "q": [
+        -876.5,
+        84,
+        191.5
+      ]
+    },
+    {
+      "q": [
+        -877.5,
+        84,
+        191.5
+      ]
+    },
+    {
+      "q": [
+        -878.5,
+        84,
+        191.5
+      ]
+    },
+    {
+      "q": [
+        -878.5,
+        83,
+        192.5
+      ]
+    },
+    {
+      "ore": {
+        "pos": [
+          -880,
+          84,
+          193
+        ],
+        "id": "minecraft:iron_ore",
+        "item": "minecraft:raw_iron"
+      }
+    },
+    {
+      "ore": {
+        "pos": [
+          -880,
+          83,
+          193
+        ],
+        "id": "minecraft:iron_ore",
+        "item": "minecraft:raw_iron"
+      }
+    }
+  ],
+  "static_errors": [],
+  "end": [
+    -878.5,
+    83,
+    192.5
+  ],
+  "边界": "真实玩家在线包围盒、掉落UUID和年龄、原生clip/动作/自然拾取必须实测。"
+}

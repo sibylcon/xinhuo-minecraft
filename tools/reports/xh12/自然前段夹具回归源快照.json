@@ -1,0 +1,12 @@
+{
+  "算法": "相对路径排序，每项UTF8路径、NUL、内容SHA256、换行后整体SHA256",
+  "pack文件数": 930,
+  "pack树SHA256": "799d38d34d7fbb751b641af100fe6f68f251380c60ffe01426c0262fdd310fe0",
+  "关键文件SHA256": {
+    "tools/scenarios/_lib.js": "9304f383e689e048dc5bddd78097e1131ebc96bd15a5d4bf9dd9c01db9bc711f",
+    "tools/scenarios/lib.js": "86fec0f40c60d1ae4d2412a075bc730bcc601d20c7055252b0f0684b663b553b",
+    "tools/scenarios/xh12_front.js": "1e96c094f5e08e1841f9d23ca22a6648e7a5183afe79680468e186ff61f8c6f1",
+    "test-server/mods/xinhuo-region-0.1.0.jar": "6d0a167788b96435c37877e314bce55f0464f5d181f0338ba9fafbb938b8a09e",
+    "pack/config/xinhuo_region.json": "ccca96556188c51658e4d267f7490b8d74bab5f012f1299a116c879cdbe4e590"
+  }
+}

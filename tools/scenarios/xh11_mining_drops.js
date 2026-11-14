@@ -1,23 +1,31 @@
 // PHASES: setup,wait:3,run,wait:15,finish
 // Sol对独立失败的定向定位，先direct再START并反序各一次，事件只读。
 // 隔离能力测试。工具、阶位和目标石块为准备，破坏使用原生 START/STOP 管线。
-var XHMining = {cases: [], active: false, sequence: 0, players: [], errors: [], trace: []};
+var XHMining = {cases: [], active: false, sequence: 0, players: [], errors: [], trace: [], listeners: []};
 
 var XHMiningPriority = Java.loadClass('net.neoforged.bus.api.EventPriority');
+function XHMiningListen(priority, eventClass, callback) {
+  var bus = Java.loadClass('net.neoforged.neoforge.common.NeoForge').EVENT_BUS;
+  var Consumer = Java.loadClass('java.util.function.Consumer');
+  var listener = new Consumer({accept: callback});
+  bus.addListener(priority, true, eventClass, listener);
+  XHMining.listeners.push(listener);
+}
+
 function XHMiningObserve(priority, label) {
-  NativeEvents.onEvent(priority, Java.loadClass('net.neoforged.neoforge.event.entity.player.PlayerEvent$HarvestCheck'), event => {
+  XHMiningListen(priority, Java.loadClass('net.neoforged.neoforge.event.entity.player.PlayerEvent$HarvestCheck'), event => {
     if (!XHMining.currentCase || !XHMining.player || String(event.getEntity().uuid) !== String(XHMining.player.uuid)) return;
     XHMining.trace.push({event: 'HarvestCheck', priority: label, row: XHMining.currentCase, canHarvest: event.canHarvest(),
       position: String(event.getPos()), block: String(event.getTargetBlock())});
   });
-  NativeEvents.onEvent(priority, Java.loadClass('net.neoforged.neoforge.event.level.BlockDropsEvent'), event => {
+  XHMiningListen(priority, Java.loadClass('net.neoforged.neoforge.event.level.BlockDropsEvent'), event => {
     var breaker = event.getBreaker();
     if (!XHMining.currentCase || !breaker || String(breaker.uuid) !== String(XHMining.player.uuid)) return;
     var items = []; event.getDrops().forEach(entity => items.push({id: String(entity.getItem().id), count: Number(entity.getItem().getCount())}));
     XHMining.trace.push({event: 'BlockDrops', priority: label, row: XHMining.currentCase, cancelled: event.isCanceled(),
       position: String(event.getPos()), tool: String(event.getTool().id), items: items});
   });
-  NativeEvents.onEvent(priority, Java.loadClass('net.neoforged.neoforge.event.entity.EntityJoinLevelEvent'), event => {
+  XHMiningListen(priority, Java.loadClass('net.neoforged.neoforge.event.entity.EntityJoinLevelEvent'), event => {
     if (!XHMining.currentCase || !(event.getEntity() instanceof Java.loadClass('net.minecraft.world.entity.item.ItemEntity'))) return;
     var entity = event.getEntity();
     XHMining.trace.push({event: 'ItemJoin', priority: label, row: XHMining.currentCase, cancelled: event.isCanceled(),
@@ -187,12 +195,16 @@ ServerEvents.commandRegistry(event => event.register(event.commands.literal('ld-
           XHMining.cases.forEach(row => {checks[row.name] = row.passed;});
           notes['真实破坏与掉落'] = XHMining.cases;
           notes['夹具异常'] = XHMining.errors;
+          notes['事件观察'] = 'HIGHEST与LOWEST均显式receiveCanceled=true，取消后的事件仍参与只读观察。';
           notes['边界'] = '工具、阶位、目标石与支撑面是隔离准备。原生生存游戏模式执行START/STOP，直接destroyBlock仅反证最终事件，非自然晋升或资源获取路线。';
         }
       } catch (err) {error = String(err); notes['堆栈'] = String(err.stack);}
       finally {
         if (phase === 'finish' || error) {
           XHMining.active = false;
+          var bus = Java.loadClass('net.neoforged.neoforge.common.NeoForge').EVENT_BUS;
+          XHMining.listeners.forEach(listener => bus.unregister(listener));
+          XHMining.listeners = [];
           if (XHMining.heartbeat) XHMining.heartbeat.active = false;
           var cleanup = LDTest.cleanup(server);
           world.getBlock(x + 1, y, z).set('minecraft:air');

@@ -1,0 +1,49 @@
+{
+  "时间": "2026-11-14",
+  "执行": "gpt-6.1-terra/xhigh，费用未知",
+  "判定": "已证安身阶可通过原生shift快捷槽点击穿受限钻石胸甲且总量未变；普通鼠标穿戴、降阶后伤害与附魔、重登均未测。两轮夹具止线交Sol处理。",
+  "首轮": "tools/reports/scenario/xh11_armor_probe-1114-0338.json：基准generic伤害失败，没记录伤害状态。场景SHA 75984e4ea9fbea14bfc5dfd8d0909d19b049e4588cab251108a9193d6c96726e。",
+  "第二轮": "tools/reports/scenario/xh11_armor_probe-1114-0342.json：清首登抗性后基准resistance=null、护甲0、生命21到21、generic伤害返回false；同阶段InventoryMenu快捷点击后安身阶胸甲穿上、胸甲总量1。后续阶段因基准失败跳过。场景SHA 9bb293dc15f9ba434401e7c8d7c58029ad7cece5e749fbee3d957f231f842243。",
+  "边界": "隔离生存ServerPlayer及原生InventoryMenu.clicked，物品和资格预设；没有setItemSlot伪造穿戴。受伤根因未定位：出生保护、维度切换及其他原生或模组条件待逐项区分。",
+  "静态证据": [
+    "LivingEquipmentChangeEvent不是可取消事件，PlayerContainerEvent仅Open/Close；二者均非通用槽点击取消接口。",
+    "InventoryMenu的ArmorSlot.mayPlace调用stack.canEquip(slot,owner)；AbstractContainerMenu常见槽放置和moveItemStackTo存在mayPlace调用，快捷移动走后者。其他容器、数字键与替代装备路径须单测。",
+    "LivingEntity.collectEquipmentChanges将新旧装备比较后通知事件、移除/添加属性；把局部有效stack替换可能同时影响客户端装备同步和其他模组所见事件，还存在降阶至下一tick的窗口。",
+    "EnchantmentHelper.runIterationOnEquipment按所有槽取真实stack并运行附魔，getDamageProtection、isImmuneToDamage等复用；只过滤护甲属性不足以阻断保护附魔或其他效果。全局伪造getItemBySlot会影响真实库存和交互，不建议。"
+  ],
+  "源和场景哈希": {
+    "xh_access.js": "af838ae8e90387dbaaf059de5c3c74678d3c7232e72c9f8cf3173efaecac1da4",
+    "liandong_access.json": "800a26eb6f77dda3fc864e52e81bcbc546064c62600f7e7783943df009b3677f",
+    "_lib.js": "9304f383e689e048dc5bddd78097e1131ebc96bd15a5d4bf9dd9c01db9bc711f",
+    "pack树第1轮": "28b9c3e263a584795df6e5d0265547a1f4575360b147fd01a2a799255103a68d",
+    "pack树第2轮": "76b38f7fba8627dabc942b6e7ee5f478908eaafc38af70be2791a05d4cfc762e"
+  },
+  "错误差集": {
+    "基线": "tools/reports/scenario/lib_keepalive_review-1114-0302.json",
+    "新增": {
+      "[SupplementariesCreditsFetcher/WARN] [Supplementaries/]: Failed to fetch contributors data from url https://raw.githubusercontent.com/MehVahdJukaar/Supplementar": 1,
+      "java.net.http.HttpConnectTimeoutException: HTTP connect timed out": 1,
+      "Caused by: java.net.http.HttpConnectTimeoutException: HTTP connect timed out": 1,
+      "Caused by: java.net.ConnectException: HTTP connect timed out": 1,
+      "[Server thread/ERROR] [ne.ne.fm.co.as.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/RecipeBookCategories for invalid dist DEDICATE": 1
+    },
+    "说明": "场景显式读取inventoryMenu以执行原生槽点击会引入已知配方书类ERROR；不遮蔽日志，其他签名见原始报告。"
+  },
+  "未测": [
+    "低阶鼠标及数字键换装",
+    "实际护甲/保护IV伤害、已穿降阶恢复及重登",
+    "真实客户端和自然晋升",
+    "修复后异模型独立复核"
+  ],
+  "接续": "Sol接手已证快捷穿戴缺口及伤害夹具诊断；本报告补记静态入口与已穿效果候选及不足，后续对修复源做异模型真实动作独立复核。",
+  "补充静态字节码": {
+    "核验jar": {
+      "neoforge-21.1.264-server.jar": "0268b2905672e236bf53a60e2560c6621f4b1ff80fc0512ba8e47dcce25e57fe",
+      "server-1.21.1-20240808.144430-srg.jar": "26ca9c40d7e1681190b428583c38816852218e78df3f8bdb60a59a78503aec71"
+    },
+    "背包入口": "ArmorSlot.mayPlace(ItemStack)先调用ItemStack.canEquip(slot, owner)。AbstractContainerMenu.moveItemStackTo空槽分支offset 268先调用Slot.mayPlace，offset 297才setByPlayer；对InventoryMenu真实快捷穿戴的可维护候选是在ArmorSlot.mayPlace定点追加复用既有LDLevel.stage及access配置的服务端资格判定。不得复制配置或拦截mayPickup；手持、其他槽/容器、数字键、模组自动穿戴与客户端同步须分别验证。",
+    "已穿属性候选及风险": "LivingEntity.collectEquipmentChanges在offset 101取当前槽栈，比较后同时发送LivingEquipmentChangeEvent、加入变更map并移除/添加装备属性；handleEquipmentChanges使用该map发送ClientboundSetEquipmentPacket并把相同栈拷贝写为lastArmor。定点替空可形成可恢复的有效装备属性快照候选，但也会广播虚假空槽及发送虚假装备事件，改变其他模组感知；属性到下一次检测才更新，是否满足即时降阶未证，不能单独定案。切勿全局伪造getItemBySlot影响存档、交易和库存。",
+    "附魔与直接效果漏口": "EnchantmentHelper.runIterationOnEquipment offset 25直接读真实槽；getDamageProtection、isImmuneToDamage、tickEffects及部分事件走该入口，局部Redirect可作为候选；但getEnchantmentLevel通过Enchantment.getSlotItems另取栈，单栈runLocationChangedEffects/stopLocationBasedEffects也绕过迭代器。旧装备属性处理lambda会调用单栈stopLocationBasedEffects，新装备处理调用runLocationChangedEffects；降阶时已生效的地点效果也需按真实状态清理并恢复。Player.turtleHelmetTick、飞行检测和LivingEntity.canFreeze等另有真实槽读取；Inventory.tick遍历全部库存，对非空物品调用inventoryTick。其他模组可用事件、自己的读取及tick，不能由两个重定向推断全部效果失效。",
+    "建议边界": "先由Sol基于现配置四种钻石盔甲定向实施背包入口并单独复核正常鼠标、快捷/数字键及无损取出。已穿效果如要达成全效果暂停，先确定实际支持的效果集合和合法转移/恢复方案，逐路径覆盖或设计持久无损隔离；满包、重登、异常中断、原生绑定附魔与模组监听都需要证据。对钻石盔甲属性及保护IV的局部有效视图方案可作为实验，不应标注全模组完成。"
+  }
+}

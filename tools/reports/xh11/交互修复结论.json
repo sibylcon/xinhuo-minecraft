@@ -1,0 +1,33 @@
+{
+  "时间": "2026-11-14",
+  "实现": "gpt-6.1-sol/xhigh",
+  "独立复核": "gpt-6.1-terra/xhigh",
+  "费用": "未知",
+  "被修正顾问基准": "58134a77c136afec0c7610a35798f3537b718a0d",
+  "源SHA256": "2d26b2988b865b679e921e74ff9b7aaec362f68fa06baf9b375ba1dc22d46dd2",
+  "改动": "普通目标保留useBlock，只拒绝受限手持物useItem；受限目标继续按有效阶位拒绝。一次tick后在未开新菜单时给手持物缺阶提示。",
+  "自测": {
+    "命令": "LD_TEST_HOST=ld-test tools/scripts/remote.sh scenario xh11_interact",
+    "最终报告": "tools/reports/scenario/xh11_interact-1114-0120.json",
+    "通过": 22,
+    "失败": 0,
+    "场景SHA256": "00b66b6300941482726bc705fecf5099b3e05b4d46ebded66d437f15cab0e959",
+    "失败历史": [
+      "0108清理掩盖closeContainer不可见异常",
+      "0111捕获同一Rhino不可见方法，按既有doCloseContainer更换后0120通过"
+    ]
+  },
+  "独立局部": {
+    "原报告": "tools/reports/scenario/xh11_interact_review-1114-0117.json",
+    "通过": 29,
+    "失败": 2,
+    "边界": "两项失败是错误的合法副手压机PASS基线，实际合法useOn会放置/因占位失败。源未按错误期望改变。29项按实际子项采用，整场未过。"
+  },
+  "已证": "低阶持钻石剑或压机可打开普通箱子/工作台且不消耗手持物，受限放置/穿戴/攻击及受限目标仍被拦，预设开拓同物可放。",
+  "未测": [
+    "延迟提示阶段独立亲跑",
+    "客户端预测及真实副手回退",
+    "整张XH11其它入口、持续授权和完整M1",
+    "端/人/久"
+  ]
+}

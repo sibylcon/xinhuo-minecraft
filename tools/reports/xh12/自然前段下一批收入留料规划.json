@@ -1,0 +1,39 @@
+{
+  "性质": "未执行；基于实际stage39失败档原版统计和源码配置，不计已成交收入，路径非真人探索。",
+  "world": "xh12-stage39-20261114-090625",
+  "coin_balance_last_online": 5,
+  "prePromotionRequirements": {
+    "iron_ingot": 16,
+    "copper_ingot": 16,
+    "andesite_alloy": 8,
+    "source_gem": 4,
+    "coins": 100,
+    "level": 10
+  },
+  "sourceSavedStats": {
+    "stone": 257,
+    "coal_ore": 8,
+    "iron_ore": 8,
+    "copper_ore": 10,
+    "birch_log": 7
+  },
+  "collectionState": {
+    "claimed_cobblestone_tier": 1,
+    "coal_tier1_target": 32,
+    "coal_remaining_from_stat": 24,
+    "cobblestone_tier2_target": 500,
+    "note": "原版统计与放置账本须以实际游戏系统领取结算为准。"
+  },
+  "possibleActions": [
+    "以真实步行与射线采本人旧通道附近候选煤，优先保留燃料；推进煤收藏32而非凭数量推定所得。",
+    "本人原生炉熔64自然圆石，再真实工作台合成64石砖，建设订单真实交付；静态配置16铜，实际菜单及当日资格为准。",
+    "探安全矿路补铁与青金石，金币用于本人猎场I和晋升，研发物料与订单卖料不能重复计数。"
+  ],
+  "sourceConfig": {
+    "economy": "pack/kubejs/config/liandong_economy.json",
+    "collections": "pack/kubejs/config/liandong_collections.json",
+    "level": "pack/kubejs/config/liandong_level.json",
+    "orderCalendar": "Asia/Shanghai真实日历，非MC日；初阶粮仓和建设为固定候选，其他轮值以菜单当日实测。"
+  },
+  "risk": "炼64石正常需8煤等价燃料，炉内余额按实际计；补铁还需要燃料。产出、消耗、奖励和耗时以原生场景记录。"
+}

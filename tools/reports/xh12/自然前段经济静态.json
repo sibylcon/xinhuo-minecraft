@@ -1,0 +1,114 @@
+{
+  "级别": "静态配置推算，不代表玩家可达或实际收支",
+  "来源哈希": {
+    "pack/kubejs/config/liandong_economy.json": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
+    "pack/kubejs/config/liandong_services.json": "c7a2616afd52ff1e561df3fcbf81bdeb85cf9c02ba3fe593aa22c0a555217a4d",
+    "pack/kubejs/config/liandong_level.json": "a51951cf2a86e80fa5df7bd8430b0c40302134d01f68df71ec4655305e65d6ee",
+    "pack/kubejs/server_scripts/xh_services.js": "b348b9626ec9edb6334032e2605498c0c3df44c8fa82c72e7bcbd236f994f993"
+  },
+  "固定新手订单": {
+    "grain": {
+      "name": "粮仓补给",
+      "item": "minecraft:wheat",
+      "count": 32,
+      "pay": 20,
+      "skill": "farming",
+      "item_name": "小麦",
+      "min_level": 0
+    },
+    "building": {
+      "name": "建设石材",
+      "item": "minecraft:stone_bricks",
+      "count": 64,
+      "pay": 16,
+      "skill": "engineering",
+      "item_name": "石砖",
+      "min_level": 0
+    }
+  },
+  "固定双单合计铜": 36,
+  "新手日上限": {
+    "订单": 4,
+    "铜": 200
+  },
+  "晋升配置": {
+    "stage": 1,
+    "id": "xh1:promotion_2_v1",
+    "enabled": true,
+    "level": 10,
+    "research_any": [
+      "xh1:research_water_wheel",
+      "xh1:research_source_gem"
+    ],
+    "trial": "xh1:trial_hunting_1",
+    "coins": 100,
+    "items": [
+      {
+        "id": "minecraft:iron_ingot",
+        "count": 16
+      },
+      {
+        "id": "minecraft:copper_ingot",
+        "count": 16
+      },
+      {
+        "id": "create:andesite_alloy",
+        "count": 8
+      },
+      {
+        "id": "ars_nouveau:source_gem",
+        "count": 4
+      }
+    ],
+    "research_details": {
+      "xh1:research_water_wheel": "本人搭建有水推动的水轮动力并完成安山合金、传动杆基础制造，XH13/XH7核真实动作",
+      "xh1:research_source_gem": "本人搭建灌注室并用青金石或紫水晶完成一次基础灌注，XH13/XH7核真实动作"
+    },
+    "trial_details": "本人进入猎场I并完成一次有效探索，在该区击败3只自然僵尸；每只均由本人实际攻击且有效伤害占比至少25%。购买掉落、机械击杀、队友独杀不计。XH6/XH7签发与核验，正式接线修改判据时必须更换rule.id。",
+    "trial_criteria": {
+      "dimension": "liandong:hunting",
+      "region": "hunting_1",
+      "region_status": "正式ID，待XH6配置激活",
+      "entity": "minecraft:zombie",
+      "spawn_reasons": [
+        "NATURAL",
+        "CHUNK_GENERATION"
+      ],
+      "kills": 3,
+      "minimum_damage_fraction": 0.25,
+      "exploration_required": true
+    }
+  },
+  "收费旅行": {
+    "public_spawn": {
+      "name": "生存公共驿站",
+      "icon": "minecraft:compass",
+      "base": 20,
+      "stage": 0,
+      "enabled": true,
+      "destination": {
+        "type": "spawn",
+        "dim": "minecraft:overworld"
+      }
+    },
+    "hunting_1": {
+      "name": "猎场 I",
+      "icon": "minecraft:iron_sword",
+      "base": 50,
+      "stage": 0,
+      "enabled": false,
+      "reason": "猎场尚在建设，正式入口随猎场开放",
+      "destination": null
+    },
+    "hunting_2": {
+      "name": "猎场 II",
+      "icon": "minecraft:shield",
+      "base": 75,
+      "stage": 1,
+      "enabled": false,
+      "reason": "猎场尚在建设，正式入口随猎场开放",
+      "destination": null
+    }
+  },
+  "限制": "固定双单36铜低于晋升费100铜，其他轮值订单、收藏和路径收入未实测，不能判无解；猎场I配置为关闭，实际旅程未验证。"
+}

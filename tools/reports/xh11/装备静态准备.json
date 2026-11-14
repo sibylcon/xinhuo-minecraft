@@ -1,0 +1,32 @@
+{
+  "时间": "2026-11-14T04:56:32.561103+08:00",
+  "执行": "Terra/xhigh",
+  "当前进度": "源码和场景静态准备；未发布 KJS、未集成 Mixin、未运行",
+  "sha256": {
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/EquipmentAccess.java": "f350c99f955e6086d042231cb9b872f852d927a8fc67dd229eb5dc8b5384e099",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/ArmorSlotAccessMixin.java": "5c868768c313737eff6eaf9bbb0fc4872501fee9852d49584719e94c68f53ca3",
+    "tools/scenarios/xh11_equipment.js": "c855b774d3123c5b6c9d796a6efb2e547b54d9bd684585814f9b6f7020fde2a5",
+    "/tmp/xh_equipment_checkpoint.js": "73b9b456cfbe874e4bb6ee81b5008f9ae353eb9a8d180ce8c479d6210e4259d6"
+  },
+  "验证": [
+    "全部兼容模组 Java 使用实际 NeoForge/Minecraft 依赖 javac --release 21 临时编译成功",
+    "候选脚本和场景 node --check 成功",
+    "实际字节码：ArmorSlot.mayPlace 与 Player.setItemSlot；LivingEntity.detectEquipmentUpdates 调用原生属性与附魔变更",
+    "离线玩家NBT构造未知版本反证已写入场景并通过语法检查，尚未运行",
+    "修复多条记录后项损坏时前项提前变更：对副本完整校验后提交，重编译通过；已增有效pending在前/坏条在后反证，未运行",
+    "重生冲突tag相同复用、不同封存两个原始tag并拒绝自动发还，已编译；直接方法反证已写但未运行，真实重生未测",
+    "实际NeoForge patched ArmorItem.dispenseArmor 的 ItemStack.canEquip 在 split 前；已定向redirect并在场景直接调用原生入口验拒绝及合法穿入，未运行",
+    "首轮低阶槽位与合资格槽位通过，发射器资格对照失败且目标非空未证；诊断场景已补坐标、UUID和原生canEquip，尚未复测。",
+    "依据已证传送回包问题，隔离准备改用connection.teleport及确认最新位置包，增加目标框与canEquip诊断；假设未动态确认。",
+    "重生首轮17过1失败；NeoForge实际 handleClientCommand 将 PlayerList.respawn 返回值写入连接player，而 LDTest.respawn 漏此引用。本人场景据实补写并新增tick/存储/背包诊断，尚待第二轮。"
+  ],
+  "边界": [
+    "未知或损坏暂存返回 unsupported_storage 或 ambiguous_storage，原数据不改，不宣称脱装成功",
+    "正常路径、槽位注入、真实伤害、暂存与重登、重生复制均未运行",
+    "其他模组直接写玩家装备、图形客户端和真人未覆盖",
+    "发射器 ArmorItem.dispenseArmor 实际先 split 后 setItemSlot，绕过槽位注入；当前依赖下一玩家 tick 回收，瞬时生效与实际物品行为尚未动态验证。直接取消 setter 可能丢物，单拦 canTakeItem 可能触发原生发射至地面。",
+    "异常用离线新UUID玩家自身NBT；构造可能创建测试服统计及进度缓存，限隔离测试，非只读。",
+    "直接调用原生 dispenseArmor 不覆盖真实方块触发及其 fallback 掉落；直接setter同tick受伤入口已写测试但未运行。"
+  ],
+  "集成": "Sol注册 ArmorSlotAccessMixin、ArmorSlotAccessMixin$EquipmentChangesInvoker、ArmorSlotAccessMixin$ArmorDispenseMixin 并构建jar；候选KJS含伤害HIGHEST前原生退装，全部尚未启动验证"
+}

@@ -1,0 +1,16 @@
+{
+  "模型": "gpt-6.1-sol/xhigh",
+  "输入": {
+    "pack/kubejs/server_scripts/xh_access.js": "2d26b2988b865b679e921e74ff9b7aaec362f68fa06baf9b375ba1dc22d46dd2",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "3646ca5a412f38f70d158346371c65dcc05a76fa08045640a01561e87ac31d08",
+    "pack/mods/xinhuo-region-0.1.0.jar": "6d0a167788b96435c37877e314bce55f0464f5d181f0338ba9fafbb938b8a09e"
+  },
+  "既有class": {
+    "cn/xinhuo/region/RegionMod.class": "a3677a5406a663b6287d03233a350b4826588bf1c46454ef67b6dd1ccf500324",
+    "cn/xinhuo/region/RegionRules$Config.class": "737e75c0528729fc35829412a5882e6e5bf80e56ba345318d8fc7e4d20fd3f6a",
+    "cn/xinhuo/region/RegionRules$Region.class": "8ed56d4c58324902ad97862cdaac46f77d8534a54c3a70cc046ac09d7561ba0f",
+    "cn/xinhuo/region/RegionRules.class": "1ab60e041a5da3499628ca6e11670079cec844f0417d1b332a4782adbcfb2cca",
+    "cn/xinhuo/region/mixin/LootMixin.class": "59430c087c75255f01cb84925b3069660fb622f9ff4871eec91798d55c1e0c6d",
+    "cn/xinhuo/region/mixin/MobEventsMixin.class": "d8bc84d0e66a64834009b82c395e9407c1c2575ba65fcd4306057ddad07fc750"
+  }
+}

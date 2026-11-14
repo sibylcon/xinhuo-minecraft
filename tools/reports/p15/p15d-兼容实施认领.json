@@ -1,0 +1,25 @@
+{
+  "执行": "gpt-6.1-terra/xhigh",
+  "费用": "未知",
+  "初始文件": {
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/RegionMod.java": "不存在",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/RegionRules.java": "不存在",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/MobEventsMixin.java": "不存在",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/LootMixin.java": "不存在",
+    "pack/compat/xinhuo-region/src/main/resources/META-INF/neoforge.mods.toml": "不存在",
+    "pack/compat/xinhuo-region/src/main/resources/xinhuo_region.mixins.json": "不存在",
+    "pack/compat/xinhuo-region/build.sh": "不存在",
+    "pack/compat/xinhuo-region/README.md": "不存在",
+    "pack/config/xinhuo_region.json": "不存在",
+    "pack/mods/xinhuo-region-0.1.0.jar": "不存在",
+    "tools/scenarios/p15d_context.js": "不存在",
+    "tools/reports/p15/p15d-兼容实施认领.json": "不存在",
+    "tools/reports/p15/p15d-兼容实施结论.json": "不存在",
+    "pack/compat/xinhuo-region/fixtures/p15d-test-config.json": "不存在（认领时整个模块目录不存在）",
+    "pack/compat/xinhuo-region/fixtures/boss-test/**": "不存在（认领时整个模块目录不存在）",
+    "pack/compat/xinhuo-region/fixtures/loot-test/**": "不存在（认领时整个模块目录不存在）",
+    "tools/reports/p15/p15d-兼容实施首领准备.json": "不存在（认领时不存在同前缀报告）"
+  },
+  "约束": "限定文件范围；未经协调不推送jar或起服",
+  "临时构建目录": "pack/compat/xinhuo-region/build/，认领时不存在；脚本构建后删除"
+}

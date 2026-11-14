@@ -1,0 +1,39 @@
+{
+  "任务": "XH6 首两区施工快照",
+  "执行": "gpt-6.1-terra/xhigh；费用未知",
+  "状态": "施工中；语法与模拟合同通过，游戏未验收，旅行服务暂时关闭",
+  "静态验证": [
+    "服务端和启动脚本语法通过",
+    "651个JSON解析通过",
+    "12个Node模拟分支反例通过，不代表游戏事件"
+  ],
+  "tick说明": "仅猎场内玩家每10 tick采样，检查位置、权限和原生行走统计；用于限定无对应数据事件的区域进入及连续探索。性能和真实移动未验证。",
+  "待验证": [
+    "实际落点、付款及安全返回",
+    "自然刷怪、精英、入侵及冷却",
+    "跨区真实攻击、拾取和领奖",
+    "真实步行与个人试炼合流",
+    "自然遗迹及Lootr双人开箱",
+    "血月范围、客户端、多人和长期性能"
+  ],
+  "当前文件sha256": {
+    "pack/config/xinhuo_region.json": "1a416d7ae93293aefac29e99025fdd96c3a05569f808c4a97072a7d9c926b749",
+    "pack/kubejs/config/liandong_hunting.json": "eb7ff74fe42da67aade8f13fcb195d41c6a9a2753428404c0e1d04052a4c9945",
+    "pack/kubejs/config/liandong_services.json": "0fa54c1f16952159974ad9fc312868c265543a4d7f06a38d5186a5a21c39ae6e",
+    "pack/kubejs/server_scripts/xh_hunting.js": "8fc79935d8c710617c964901ccf5d6fb48f67acb299c5754539d97b077826de6",
+    "pack/kubejs/server_scripts/xh_trial.js": "74ea4453ebf4130c36111f79833306e4b3ec6ff300d0aab195bcf9fee5d57da0",
+    "pack/kubejs/server_scripts/xh_research.js": "3345e8bdce8b42b12a7696c90d094165f960ad162cd1b8e4875b8a14f09bb803",
+    "pack/kubejs/data/liandong/dimension/hunting.json": "2c4d03d2dc0ede2794b16a692f270d4d211a2e50f0fd9e68d53e6e94e02afaf4",
+    "pack/kubejs/data/liandong/dimension_type/hunting.json": "3bbda98255cec4083d86edd19e16321fdd0a11a453ee184e0059a045cd117c55",
+    "pack/kubejs/data/liandong/worldgen/biome/hunting.json": "a32537be61d0e79362e1f8def4018401099e3addd949c30d6b905fb4ca86551b",
+    "pack/kubejs/data/minecraft/tags/worldgen/biome/has_structure/ruined_portal_standard.json": "b947b783d2e3c989efa52e273bd82c25e4dc01f199e36eacb7ebbcc37b7ee969",
+    "pack/kubejs/data/enhancedcelestials/enhancedcelestials/lunar/event/hunting_blood_moon.json": "30eaa4772faaa8465d6de1c428f9ac90542deecedb117e28e32c18705762a4a2",
+    "tools/scenarios/xh6.js": "bdc79876f64841c7a0c9713490b90588ac69c34ec1d2730e484013f3bcc37bfb",
+    "pack/kubejs/data/liandong/enhancedcelestials/lunar/dimension_settings/hunting.json": "96b4dba07c7c48b3a5840f805ec5a49b9d7ddc9b00b17a386de1d7b0402ccb9c",
+    "pack/kubejs/data/liandong/tags/worldgen/structure/hunting_ruin.json": "824abb93612a77c76f5e8b5d9b92087e2b78c9aeb1030ac377a151819d5574bb",
+    "pack/kubejs/data/liandong/apothic_elites/hunting/hunting_zombie.json": "e8c3a2d723c0896a5aba76ba36d683728efe2707d862f77256cf365079f8729e",
+    "pack/kubejs/data/liandong/apothic_elites/hunting/hunting_archer.json": "a21cace5e76b9654fd5563578449de4516e2deacde4c82abddbce08051fe5eb3",
+    "pack/kubejs/data/liandong/apothic_invaders/hunting/hunting_archer.json": "7a2a4a997c23308a2bf3d593f696402358a1aabd902fd99af84ed7f0d60a0b03",
+    "pack/kubejs/data/apotheosis/data_maps/dimension_type/invader_spawn_rules.json": "5fe5ba9b8fabd1cb9c5fc4bdc58cb805118aedcc91f3382ff0700b16b6954523"
+  }
+}

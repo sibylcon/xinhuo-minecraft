@@ -1,0 +1,17 @@
+{
+  "任务": "XH6首次隔离启动异常",
+  "执行": "gpt-6.1-terra/xhigh，费用未知",
+  "命令": "LD_TEST_HOST=ld-win tools/scripts/remote.sh scenario xh6",
+  "退出": "1；服务端异常退出，scenario.py未能写正常结论",
+  "证据": "ld-win test-server/crash-reports/crash-2026-11-14_03.10.52-server.txt，SHA256 784f92a06c8d0a4e3fa72a10650209dee6f8e86ffc3c402e01e9a1e32e593ce8",
+  "异常": "Enhanced Celestials 6.0.2.5，liandong:hunting，Forecast cannot be empty",
+  "已观察": "服务端加载猎场事件；日志显示实际旅行菜单点击并记录 -50 铜，玩家到达猎场坐标后崩溃；未得到完整场景断言，不能视为旅行事务验收。",
+  "静态依据": "checkEmptyForecastOrThrow 对空预报且year_length > max_days_between抛异常；默认100 > 98。随机无命中的具体原因尚未证明。",
+  "修复": "仅猎场设置将max_days设为100；猎场血月改phase 0、chance 1.0，至少间隔4夜。其余世界不变，周期尚未实证。",
+  "恢复": "测试机无锁、无scenario-tmp，server.properties为world/true/16；区域配置与pack哈希一致。",
+  "新文件哈希": {
+    "维度设置": "7446932b08cd89b3ecc690146478fd40a81bbedfb12db02a0877127b4d85be6c",
+    "血月": "d63d827b32a9af68a8ba5a878f27e2b2024b367fa6d09ac509bc31755a8080ff",
+    "场景": "bdc79876f64841c7a0c9713490b90588ac69c34ec1d2730e484013f3bcc37bfb"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "复核者": "gpt-6.1-sol / xhigh，异于Terra实施",
+  "范围": "正式双HAVEN/真实支付/步行探索/本人攻击/地表原生结构+生产首次开箱专表/Lootr双人/运行态GLM/跨区/返回原家",
+  "准备边界": "资格、钱币、显式NATURAL原因和血量为准备；地表外8格原生传送准备，再实际移动。不是完整自然旅程。",
+  "场景差异": "沿作者已记录失败后的原生teleport候选，改在独立tick回包确认并记录前后位置与tick，后续再开始步行；最后等待15延至30秒，保留原断言，菜单点击与槽快照改用同一原生ServerMenus桥接。",
+  "SHA256": {
+    "pack/kubejs/server_scripts/xh_hunting.js": "9d16dc63ee3d7feea6a6905cba3356410f4730655ae7797c17efee3206b576a2",
+    "pack/kubejs/server_scripts/xh_trial.js": "b57ee472878833d105a6e4cf0ff423696e2ca333616f4e96e0be1b1d9f2f412d",
+    "pack/kubejs/config/liandong_hunting.json": "38bea473668bf9bf7164d4a4b279a22d3679b65be1d3a80a4d7ce678c782a9a8",
+    "pack/config/xinhuo_region.json": "5cce72e4a6fb1a920e264532acaf3dd4950cc3ff200774727f9b9d9bede1837e",
+    "pack/kubejs/config/liandong_services.json": "0fa54c1f16952159974ad9fc312868c265543a4d7f06a38d5186a5a21c39ae6e",
+    "pack/kubejs/data/liandong/dimension/hunting.json": "7b4b378a13ee318982d2075b02e7423e4fced910716985f7396ed360c180b52c",
+    "pack/kubejs/data/liandong/worldgen/structure/hunting_ruin.json": "c8ebd45a827d468f6053147084850146d72387caaa625685caf727aee30946ec",
+    "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json": "29b180aef764db3c8b4dc4e22f3635d23c48fad0b07c122b7de70e7c591655f5",
+    "pack/kubejs/data/liandong/loot_table/hunting/supply_1.json": "dc062bc880cbe972fee6a9c66ead4736d6386924124f93d4d7cd009758235d5c",
+    "pack/kubejs/data/liandong/loot_table/hunting/supply_2.json": "64482a027f0b42765503b88120625ad165dcd53b55d17a37957910691635708c",
+    "pack/mods/xinhuo-region-0.1.0.jar": "e41e4e17a2d6ffff6467b25ca098aa27c6c9e12b07da1f79790076c82fbc7484",
+    "tools/scenarios/_lib.js": "9304f383e689e048dc5bddd78097e1131ebc96bd15a5d4bf9dd9c01db9bc711f",
+    "tools/scenarios/xh6.js": "6d4f5b4501a5cac9d7c8b6e3cd0f659d2e9d3ea80a60f936c7e0d0f4bd194bde",
+    "tools/scenarios/xh6_review.js": "3ca7b2b9bbb69f733847f4672f7702db4de8ae7b0bc15e73eb8492ed77e44152"
+  },
+  "第二轮源SHA256": {
+    "pack/kubejs/server_scripts/xh_hunting.js": "657a814f12fee1a159653b6805bf8716bcd9ee8a605ddec098a9e3aa8019a784",
+    "pack/kubejs/server_scripts/xh_trial.js": "b57ee472878833d105a6e4cf0ff423696e2ca333616f4e96e0be1b1d9f2f412d",
+    "pack/kubejs/config/liandong_hunting.json": "38bea473668bf9bf7164d4a4b279a22d3679b65be1d3a80a4d7ce678c782a9a8",
+    "pack/config/xinhuo_region.json": "5cce72e4a6fb1a920e264532acaf3dd4950cc3ff200774727f9b9d9bede1837e",
+    "pack/kubejs/config/liandong_services.json": "0fa54c1f16952159974ad9fc312868c265543a4d7f06a38d5186a5a21c39ae6e",
+    "pack/kubejs/data/liandong/dimension/hunting.json": "7b4b378a13ee318982d2075b02e7423e4fced910716985f7396ed360c180b52c",
+    "pack/kubejs/data/liandong/worldgen/structure/hunting_ruin.json": "c8ebd45a827d468f6053147084850146d72387caaa625685caf727aee30946ec",
+    "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json": "29b180aef764db3c8b4dc4e22f3635d23c48fad0b07c122b7de70e7c591655f5",
+    "pack/kubejs/data/liandong/loot_table/hunting/supply_1.json": "dc062bc880cbe972fee6a9c66ead4736d6386924124f93d4d7cd009758235d5c",
+    "pack/kubejs/data/liandong/loot_table/hunting/supply_2.json": "64482a027f0b42765503b88120625ad165dcd53b55d17a37957910691635708c",
+    "pack/mods/xinhuo-region-0.1.0.jar": "e41e4e17a2d6ffff6467b25ca098aa27c6c9e12b07da1f79790076c82fbc7484",
+    "tools/scenarios/_lib.js": "9304f383e689e048dc5bddd78097e1131ebc96bd15a5d4bf9dd9c01db9bc711f",
+    "tools/scenarios/xh6.js": "6d4f5b4501a5cac9d7c8b6e3cd0f659d2e9d3ea80a60f936c7e0d0f4bd194bde",
+    "tools/scenarios/xh6_review.js": "3ca7b2b9bbb69f733847f4672f7702db4de8ae7b0bc15e73eb8492ed77e44152"
+  },
+  "第二轮说明": "原作者修ResourceKey.equals为ID值验证，原场景断言保持；联合新GUI及挖掘源静态检查通过。"
+}

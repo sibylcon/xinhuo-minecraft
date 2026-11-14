@@ -1,0 +1,49 @@
+{
+  "模型": "gpt-6.1-sol/xhigh独立亲跑；区域实现gpt-6.1-terra/xhigh",
+  "成本": "未知",
+  "普通生成与宝石": {
+    "报告": "tools/reports/scenario/p15d_context_review-1114-0149.json",
+    "SHA256": "93bbdc8178ac2a336bd1d5b6e1f5e848a140392e9cc397143631352408de3a00",
+    "阶段断言通过": 21,
+    "阶段断言失败": 0,
+    "去重断言名称": 20,
+    "阶段异常": {}
+  },
+  "精英与替身": {
+    "报告": "tools/reports/scenario/p15d_boss-1114-0220.json",
+    "SHA256": "0091ca0cb08f57b8ead41aed1816662bec9059eda31775eaaccd5d86273afc98",
+    "阶段断言通过": 18,
+    "阶段断言失败": 0,
+    "去重断言名称": 17,
+    "阶段异常": {}
+  },
+  "证据等级": "对，隔离真实对象/原生tick；生成原因与概率为夹具条件",
+  "关键结果": [
+    "异档近邻的低区护甲2、高区22，四次跨区真实攻击致死",
+    "低区出生在高区由异档玩家击杀仍掉CRACKED，高区出生跨到低区仍掉PERFECT，四个地面实体与死亡事件UUID一致",
+    "精英延迟与入侵者两区石剑/铁剑按区域，替身及鸡乘客在加入事件前持有来源，每区唯一替身",
+    "实体NBT存读来源保持，regionAt副本不可改配置，原null上下文保持null"
+  ],
+  "源": {
+    "pack/compat/xinhuo-region/src/main/resources/xinhuo_region.mixins.json": "276d94391be78c0825b93b2d4df0228618e4209603d2e034c56234924b3a32b7",
+    "pack/compat/xinhuo-region/src/main/resources/META-INF/neoforge.mods.toml": "58a25bf8651550a74fcf3f3cf8080136767de2f4187bcfb66cdc49ec395eb51e",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/ServerMenus.java": "f66aa51bbfc5123bb0f60863a310235055a5d0eac938a27ed64ebf5e62fb368a",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/RegionMod.java": "e6ee5e48ff8452bcba5936d425a066330a485e8648b93c63b3d0b8b579b2b6f4",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/RegionRules.java": "9dfdd81bdbd4582107c35010ddaa002c291157f5cae67d4493ca28366c5df277",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/LootMixin.java": "e02172ef83b07e62e483e6a69c9621fd78f6cfd3ce4802ec4c94894cb3703df0",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/MobEventsMixin.java": "da85e85006a4c2634d79d36646a3dc491087d79f7cdd08f546431465e252ee3d"
+  },
+  "当前jar": {
+    "路径": "pack/mods/xinhuo-region-0.1.0.jar",
+    "SHA256": "f12c1f83ea771cfa606058d3dd6e800d4ed7d2ab88148f02f4f7cc0f91a181ec",
+    "沿用说明": "普通/宝石测试jar为6d0a1677，首领为f12c1f83；后者只增加ServerMenus，全部既有区域class字节比对不变，见XH11认领。"
+  },
+  "恢复": "ld-test配置已按pack原文件恢复为ccca9655；后续每轮仍核恢复。",
+  "未测": [
+    "正式猎场I/II与自然世界生成",
+    "自然概率分布和冷却实测",
+    "区块及跨Java恢复",
+    "非本次路径的伤害/战利品、真人与图形端"
+  ],
+  "接续": "XH6可复用以上实际已证入口，完整猎场集成继续按原卡验证。"
+}

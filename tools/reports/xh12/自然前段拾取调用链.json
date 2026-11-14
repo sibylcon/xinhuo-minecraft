@@ -1,0 +1,19 @@
+{
+  "性质": "只读原版1.21.1字节码定位，非NeoForge运行时已复核结论",
+  "输入SHA256": {
+    "test-server/libraries/net/minecraft/server/1.21.1-20240808.144430/server-1.21.1-20240808.144430-slim.jar": "659cfec827631791508b58754bbaeb4061b80cd653ce5e3b8e3ef15d875ae45f",
+    "test-server/libraries/net/minecraft/server/1.21.1-20240808.144430/server-1.21.1-20240808.144430-mappings.txt": "9d0b04bead421c8229aff14b534432bbc927bea642e7c8593d1276b8df8ba53f"
+  },
+  "方法": "仓库Java21 javap -p -c与同版本混淆映射；对应项为art.c,vt.b,aru.d,aqv.m,cmx.l,btn.l,cmx.m_,cmx.d,sw.c,aur.a",
+  "证据链": [
+    "GameTestHelper.makeMockServerPlayerInLevel(sw.c) 构建Connection和EmbeddedChannel并调用PlayerList.placeNewPlayer；该方法中添加PlayerList.players，未见添加ServerConnectionListener.connections。",
+    "ServerConnectionListener.tick(art.c)遍历connections并调用已连接Connection.tick(vt.b)。",
+    "Connection.tick(vt.b)调用TickablePacketListener.tick(wn.d)；ServerGamePacketListenerImpl.tick(aru.d)偏移74-78调用ServerPlayer.doTick(aqv.m)。",
+    "ServerPlayer.doTick(aqv.m)调用Player.tick(cmx.l)，再调用LivingEntity.tick(btn.l)，其中偏移171虚调用aiStep。",
+    "Player.aiStep(cmx.m_)按膨胀包围盒查附近实体，调用Player.touch(cmx.d)继而Entity.playerTouch。",
+    "tools/scenarios/f36.js与f37.js注明GameTest连接不自行tick；前述在线player.tickCount增加不足证明doTick调用。"
+  ],
+  "待运行时验证": "检查原生connections列表是否已含目标连接、重登后绑定，确认没有重复注册或重复tick；仅在隔离场景注册并结束准确移除，重跑自然动作与拾取。不得直接playerTouch或给予物品。",
+  "已实测反例": "tools/reports/xh12/自然前段追取复测.json：原始盒相交10次仍无拾取。",
+  "限制": "Mixin和环境可能改变调用链；缺少运行时列表及tick对照，不能直接判根因、游戏故障或修复完成。"
+}

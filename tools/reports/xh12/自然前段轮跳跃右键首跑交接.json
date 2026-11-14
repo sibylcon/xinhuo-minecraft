@@ -1,0 +1,184 @@
+{
+  "性质": "续档夹具把自然增加的经验误写旧值，setup止步",
+  "源世界": "test-server/xh12-stage33-20261114-123000",
+  "保留世界": "test-server/xh12-stage34-20261114-130000",
+  "源玩家sha256": "b0819000342a1e0259238cc2cf5a39e743e0ea72baa4264f617975b4419c9489",
+  "源level.datsha256": "1228d40c5954815f270e81fb977b8423cfbb436b1ce97670da3489284f028fa8",
+  "新玩家sha256": "19624414592ec37ef2f03b59161e75486c5c1daee61be2f8937be74b97e39e6f",
+  "新level.datsha256": "23b48c03f680871ff43f01646df45ebd355f50500f3f9b4c1fe54283ec18565",
+  "证据": "前轮动作记录开始XP60，真实导流后水轮转动时及最终状态XP63，researchWater=false；本轮误用XP60检查，未执行跳跃右键。增加来源未进一步归因。",
+  "前轮真实终态": {
+    "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+    "dimension": "minecraft:overworld",
+    "x": -848.5,
+    "y": 65,
+    "z": 209.5,
+    "creative": false,
+    "spectator": false,
+    "fakePlayer": false,
+    "op": false,
+    "permissions": {
+      "level0": true,
+      "level1": false,
+      "level2": false,
+      "level3": false,
+      "level4": false
+    },
+    "health": 20,
+    "maxHealth": 20,
+    "online": true,
+    "level": 1,
+    "stage": 0,
+    "balance": 5,
+    "xp": 63,
+    "researchWater": false,
+    "researchMagic": false,
+    "inventory": [
+      {
+        "slot": 0,
+        "id": "tide:fishing_journal",
+        "count": 1
+      },
+      {
+        "slot": 1,
+        "id": "touhou_little_maid:smart_slab_init",
+        "count": 1
+      },
+      {
+        "slot": 2,
+        "id": "patchouli:guide_book",
+        "count": 1
+      },
+      {
+        "slot": 3,
+        "id": "supplementaries:fire_pit",
+        "count": 1
+      },
+      {
+        "slot": 4,
+        "id": "minecraft:white_bed",
+        "count": 1
+      },
+      {
+        "slot": 5,
+        "id": "ars_nouveau:worn_notebook",
+        "count": 1
+      },
+      {
+        "slot": 6,
+        "id": "minecraft:iron_pickaxe",
+        "count": 1
+      },
+      {
+        "slot": 7,
+        "id": "minecraft:cobblestone",
+        "count": 61
+      },
+      {
+        "slot": 8,
+        "id": "kubejs:server_menu",
+        "count": 1
+      },
+      {
+        "slot": 9,
+        "id": "minecraft:torch",
+        "count": 30
+      },
+      {
+        "slot": 10,
+        "id": "minecraft:flint",
+        "count": 1
+      },
+      {
+        "slot": 11,
+        "id": "minecraft:gravel",
+        "count": 2
+      },
+      {
+        "slot": 12,
+        "id": "lightmanscurrency:coin_copper",
+        "count": 5
+      },
+      {
+        "slot": 13,
+        "id": "farmersdelight:cabbage_seeds",
+        "count": 1
+      },
+      {
+        "slot": 14,
+        "id": "minecraft:stick",
+        "count": 1
+      },
+      {
+        "slot": 15,
+        "id": "minecraft:stone_pickaxe",
+        "count": 1
+      },
+      {
+        "slot": 16,
+        "id": "minecraft:crafting_table",
+        "count": 1
+      },
+      {
+        "slot": 17,
+        "id": "minecraft:iron_ingot",
+        "count": 2
+      },
+      {
+        "slot": 18,
+        "id": "minecraft:coal",
+        "count": 1
+      },
+      {
+        "slot": 19,
+        "id": "minecraft:smooth_basalt",
+        "count": 3
+      },
+      {
+        "slot": 20,
+        "id": "minecraft:copper_ingot",
+        "count": 3
+      },
+      {
+        "slot": 21,
+        "id": "minecraft:wooden_pickaxe",
+        "count": 1
+      },
+      {
+        "slot": 22,
+        "id": "minecraft:bucket",
+        "count": 1
+      },
+      {
+        "slot": 23,
+        "id": "minecraft:cobblestone",
+        "count": 51
+      },
+      {
+        "slot": 24,
+        "id": "minecraft:dirt",
+        "count": 11
+      },
+      {
+        "slot": 25,
+        "id": "create:shaft",
+        "count": 7
+      },
+      {
+        "slot": 26,
+        "id": "minecraft:iron_nugget",
+        "count": 5
+      },
+      {
+        "slot": 28,
+        "id": "minecraft:cobblestone",
+        "count": 62
+      }
+    ],
+    "tick": 353,
+    "ms": 1794613820767
+  },
+  "结果": "setup 6通过2失败，退出1，连接清理通过；原档哈希不变。",
+  "报告": "tools/reports/xh12/自然前段轮跳跃右键首跑.json",
+  "下一步": "按前轮真实XP63修正夹具断言后定向重试，不修改游戏数据或补级。"
+}

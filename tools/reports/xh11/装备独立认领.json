@@ -1,0 +1,12 @@
+{
+  "复核者": "gpt-6.1-sol / xhigh，源码实现Terra，Sol技术取舍与集成",
+  "源SHA256": {
+    "tools/scenarios/xh11_equipment.js": "e525da24e17220302991933c7e029bee66cf0a9fb6189057715c454ecf6163e3",
+    "tools/scenarios/xh11_equipment_review.js": "7a60c8e5da2ec12d29c07991d6d86ba4adc1604c0ff4df186a8e0f3b7d06fd81",
+    "pack/kubejs/server_scripts/xh_equipment.js": "73b9b456cfbe874e4bb6ee81b5008f9ae353eb9a8d180ce8c479d6210e4259d6",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/EquipmentAccess.java": "f350c99f955e6086d042231cb9b872f852d927a8fc67dd229eb5dc8b5384e099",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/ArmorSlotAccessMixin.java": "5c868768c313737eff6eaf9bbb0fc4872501fee9852d49584719e94c68f53ca3",
+    "pack/mods/xinhuo-region-0.1.0.jar": "ce71ac5e2996e244c24a075176467bd5ccbcfc6ce61437dfca4b82d253c842e4"
+  },
+  "边界": "保留作者全部断言，新增只读事件轨迹；物品资格为隔离准备，不是自然旅程。"
+}

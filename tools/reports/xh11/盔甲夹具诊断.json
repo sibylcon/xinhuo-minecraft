@@ -1,0 +1,28 @@
+{
+  "执行": "gpt-6.1-sol / xhigh，费用未知",
+  "报告": "tools/reports/scenario/xh11_armor_diagnose-1114-0348.json",
+  "报告SHA256": "16b63e6541c2d6a101095257ac406d9a0f7c7b39038c1f289f3e60da582ba474",
+  "通过": 17,
+  "边界": "生产权限源只读。物品与资格为准备，槽点击及伤害管线为原生动作。",
+  "已证": [
+    "安身shift和鼠标真实穿钻石胸甲，物品总量均为1。",
+    "长等待后baseline玩家tick76，抗性和切维状态均未阻止，generic实际伤害10。",
+    "保护IV胸甲在合法和降阶时护甲8、保护4、实际generic伤害9一致。恢复后物品及效果仍在。"
+  ],
+  "下一步": "第二轮保留原断言，改用准备的僵尸来源mobAttack伤害，实读BYPASSES_ARMOR标签，延长自然tick等待且回应原生KeepAlive。",
+  "来源限制": "首轮运行前脚本hash未单独保存，原报告保留。本轮诊断不作修复验收。",
+  "首轮失败详情": [
+    "裸身及未附魔钻石胸甲受到generic伤害均10，护甲减伤断言失败。",
+    "重登后tick36时伤害返回false，最后伤害有效合取失败。"
+  ],
+  "失败": 2,
+  "第二轮": {
+    "报告": "tools/reports/scenario/xh11_armor_diagnose-1114-0355.json",
+    "SHA256": "9851da2ec56701faa6e31ab83d8f6d150d30f96a9abc32a4a1f7118f35f2f86f",
+    "通过": 19,
+    "失败": 0,
+    "脚本SHA256": "80ba0affeffe2877e7c0f2c8a8e16e88cd1b3f2357ace97a9915881ef2ec4068",
+    "说明": "保留原断言，只改物理mobAttack来源、读取原生标签和延长两次等待，真实连接回复保活。"
+  },
+  "第二轮已证": "generic原生BYPASSES_ARMOR为true、mobAttack为false。裸身实际6伤害；低阶钻石胸甲实际减伤；保护IV合法/降阶/恢复及重登实际减伤一致，现有权限已穿缺口成立。"
+}

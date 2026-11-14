@@ -1,0 +1,11 @@
+{
+  "任务": "XH6猎场候选专表与Lootr全局注入反证",
+  "执行": "gpt-6.1-terra/xhigh，费用未知",
+  "报告": "tools/reports/scenario/xh6-1114-0337.json",
+  "报告SHA256": "d5fbfb52bad10e3acd7a9f19fd95581f5c12fbad01c3e41d279c29c1fde2f180",
+  "测试时数据": "两区均HAVEN；一区自然结构原生Lootr箱在首次开启前由夹具替换为liandong:hunting/supply_1，表类型minecraft:chest。",
+  "结果": "26项通过、1项失败；双玩家各自右键、取空和重开不重复通过，但其中一人取得候选表外touhou_little_maid:power_point，不能声称专表完全隔离。因断言失败终止，后续抽样、二区和跨区测试未运行。",
+  "根因证据": "实际模组jar的touhou_little_maid:chest_power_point是neoforge:add_table，其条件touhou_little_maid:loot_table_type按被查询表的参数集合类型匹配minecraft:chest，不要求原版表ID。LightmansCurrency的CoinsInChestsModifier按表ID查tier列表，Relics运行时依配置匹配表、维度和群系，其他原版表注入也多按ID匹配；只换路径不足以隔离所有注入。",
+  "新方案待验": "仅含静态物品的两张候选表改为minecraft:generic参数集合；原版LootContextParamSets将其注册为ALL_PARAMS。需要实跑Lootr真实CHEST上下文、玩家与位置参数、两表抽样及各全局修改器，证明兼容性和实际结果；这仍不是生产自然结构接线。",
+  "恢复": "ld-win停服、UNLOCKED/IDLE、临时世界清理，测试区域配置与pack哈希一致。"
+}

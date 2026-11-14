@@ -1,0 +1,12 @@
+{
+  "任务": "XH6第二次隔离启动异常",
+  "执行": "gpt-6.1-terra/xhigh，费用未知",
+  "命令": "LD_TEST_HOST=ld-win tools/scripts/remote.sh scenario xh6",
+  "退出": "1；服务端异常后场景等待超时，没有完整断言结果",
+  "证据": "ld-win test-server/crash-reports/crash-2026-11-14_03.14.40-server.txt，SHA256 9ec534de34bad557d7013c9794a0e25688081f51f74ea0e31cceec6fee01992a",
+  "异常": "猎场实体自然出生处理时，KubeJS将实体getType结果映射为minecraft:horse标识，调用getCategory失败。",
+  "观察": "维度加载、菜单付款后出现该错误；本轮未再观察到首次的空预报异常，但单次不能证明其长期行为。",
+  "测试快照": "max_days=year=100；血月概率1、仅月相0；该强制概率不代表正式设置，也不能据此证明仅max_days改变足够。",
+  "后续修复": "分类按实体ID从原生ENTITY_TYPE注册表取EntityType再调用getCategory；恢复血月概率0.1及全部8个月相，仅保留max_days=100。37个JS语法和651个JSON静检通过；游戏内反证待做。",
+  "恢复": "场景结束后测试机无锁、无临时场景世界，server.properties为world/true/16；区域配置与pack哈希一致。"
+}

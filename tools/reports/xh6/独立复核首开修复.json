@@ -1,0 +1,9 @@
+{
+  "任务": "XH6生产Lootr首次开启缺陷修复",
+  "执行": "gpt-6.1-terra/xhigh，费用未知；问题由Sol独立场景发现并定位",
+  "失败报告": "tools/reports/scenario/xh6_review-1114-0408.json",
+  "报告SHA256": "d92f15bcb97875cc0c79b2a790845252fca145ea6d9925f4cbf09dc453a83e5a",
+  "已证": "独立场景本人真实移动100tick到地表Lootr箱；生产右键事件已写入一区专表，但首次开箱和双方取空重开两项失败。日志明确显示ResourceKey.equals在Rhino不可调用；生产事件先写表再异常、取消首次右键，第二位玩家因为表已切换而可开。",
+  "修复": "写入后读取ResourceKey.location()并与目标配置ID字符串比较，保留写后验证和异常时取消开启；没有改断言或要求玩家双击。xh_hunting.js SHA256 657a814f12fee1a159653b6805bf8716bcd9ee8a605ddec098a9e3aa8019a784。",
+  "验证": "37个服务端/启动JS和655个JSON静检通过；修后独立原断言、完整开箱与跨区回归仍待Sol亲跑，不提前判通过。"
+}

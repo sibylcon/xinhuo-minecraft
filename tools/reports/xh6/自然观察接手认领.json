@@ -1,0 +1,14 @@
+{
+  "执行": "gpt-6.1-sol / xhigh，费用未知",
+  "作者前两轮": "classfilter禁止辅助Exception；匿名GameTestHelper$2.isCreative恒true。均未取得自然怪观察结论。",
+  "本轮": "仅夹具：LDTest.online后原生relogin换普通ServerPlayer、两人实际状态逐项记录，隔离世界夜晚/普通难度，保留原来源与名单、实体存在断言。",
+  "SHA256": {
+    "tools/scenarios/xh6_natural.js": "bd448fa36df5be9c69c14491567b2e4cbabee4e173c389a4f6588011de1264c5",
+    "tools/scenarios/xh6_natural_review.js": "561efcf19a2b9bac247892eabb9105590fb55da1447aadb16e07eab0c2c2d3cd",
+    "tools/scenarios/_lib.js": "9304f383e689e048dc5bddd78097e1131ebc96bd15a5d4bf9dd9c01db9bc711f",
+    "pack/kubejs/server_scripts/xh_hunting.js": "657a814f12fee1a159653b6805bf8716bcd9ee8a605ddec098a9e3aa8019a784",
+    "pack/kubejs/server_scripts/xh_trial.js": "b57ee472878833d105a6e4cf0ff423696e2ca333616f4e96e0be1b1d9f2f412d",
+    "pack/config/xinhuo_region.json": "5cce72e4a6fb1a920e264532acaf3dd4950cc3ff200774727f9b9d9bede1837e",
+    "pack/mods/xinhuo-region-0.1.0.jar": "e41e4e17a2d6ffff6467b25ca098aa27c6c9e12b07da1f79790076c82fbc7484"
+  }
+}

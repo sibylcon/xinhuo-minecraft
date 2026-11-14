@@ -1,0 +1,23 @@
+{
+  "静态自查": {
+    "正文小于8000字节": true,
+    "矩阵120格": true,
+    "矩阵键无重复": true,
+    "变阶列表计数": true,
+    "断链反证": true,
+    "pack哈希未变": true,
+    "运行探测通过": false,
+    "独立复核完成": false
+  },
+  "pack变化": [],
+  "复算输入SHA256": {
+    "tools/scripts/progression.py": "e3bc3bab779f1d08adf1c6c2b88a4279c62add8844cc75be18b5332beffc560a",
+    "tools/scripts/progression_anchors.json": "b7fc2d2bce20ed53f27cde963ba11bfaafef4564cc59271ab59af9eb11fe4e35",
+    "tools/scripts/item_ledger.json": "10040675a0c963e28ca833833d509ee3bc052721912915c2818539c7c93dc594",
+    "tools/reports/costaudit/x4dump.json": "2a92c1bc8b49fae8dfd0da880cc99aaf602d9cd087993ef5b7963f3f49f96233",
+    "tools/reports/costaudit/full.json": "64e4ded3a6597b81ebb101097c4106e7f9e623fd550f7a547ad447612c0d7c68",
+    "tools/reports/costaudit/spawndump.json": "b5fd7097dee18fb219f1ea6b90656721ab277c92c1be7b41c56a780a36429a32",
+    "tools/reports/o11/边界.json": "6cb2d77f0315f2bf36e8bec9bc706d8e000201c7ce1e9aeba66e4760da6ccd74"
+  },
+  "备注": "静态自查不替代运行验收，整体暂停需总监；remote.sh按既有流程回拉reports，源基线以pack文件SHA为准。"
+}

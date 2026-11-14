@@ -1,0 +1,38 @@
+{
+  "范围": [
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/ServerMenus.java",
+    "pack/mods/xinhuo-region-0.1.0.jar",
+    "test-server/mods/xinhuo-region-0.1.0.jar"
+  ],
+  "原jarSHA256": "f12c1f83ea771cfa606058d3dd6e800d4ed7d2ab88148f02f4f7cc0f91a181ec",
+  "原classSHA256": {
+    "cn/xinhuo/compat/ServerMenus.class": "7dc108ea785d1689e4adb982bec37e364dff2e2a73c742b17d0e0fc85c100423",
+    "cn/xinhuo/region/RegionMod.class": "a3677a5406a663b6287d03233a350b4826588bf1c46454ef67b6dd1ccf500324",
+    "cn/xinhuo/region/RegionRules$Config.class": "737e75c0528729fc35829412a5882e6e5bf80e56ba345318d8fc7e4d20fd3f6a",
+    "cn/xinhuo/region/RegionRules$Region.class": "8ed56d4c58324902ad97862cdaac46f77d8534a54c3a70cc046ac09d7561ba0f",
+    "cn/xinhuo/region/RegionRules.class": "1ab60e041a5da3499628ca6e11670079cec844f0417d1b332a4782adbcfb2cca",
+    "cn/xinhuo/region/mixin/LootMixin.class": "59430c087c75255f01cb84925b3069660fb622f9ff4871eec91798d55c1e0c6d",
+    "cn/xinhuo/region/mixin/MobEventsMixin.class": "d8bc84d0e66a64834009b82c395e9407c1c2575ba65fcd4306057ddad07fc750"
+  },
+  "原因": "自然背包与盔甲场景直接反射InventoryMenu导致RecipeBookCategories dedicated-server类加载错误。扩大既有菜单标量桥接，实际点击仍走当前原生菜单clicked。",
+  "现有证据": [
+    "tools/reports/xh12/自然前段留石寻木交接.json",
+    "tools/reports/xh11/提示与日志独立复核.json"
+  ],
+  "作者": "gpt-6.1-sol / xhigh，成本未知",
+  "独立复核": "Terra/xhigh用实际槽点击和同档自然合成亲跑，新jar后核来源类字节保持不变。",
+  "新jarSHA256": "e41e4e17a2d6ffff6467b25ca098aa27c6c9e12b07da1f79790076c82fbc7484",
+  "新classSHA256": {
+    "cn/xinhuo/compat/ServerMenus.class": "84df0145cbf5c92c42cdeca5e22abcd2954faeeb4f1b6c067a4a421f0aca585e",
+    "cn/xinhuo/region/RegionMod.class": "a3677a5406a663b6287d03233a350b4826588bf1c46454ef67b6dd1ccf500324",
+    "cn/xinhuo/region/RegionRules$Config.class": "737e75c0528729fc35829412a5882e6e5bf80e56ba345318d8fc7e4d20fd3f6a",
+    "cn/xinhuo/region/RegionRules$Region.class": "8ed56d4c58324902ad97862cdaac46f77d8534a54c3a70cc046ac09d7561ba0f",
+    "cn/xinhuo/region/RegionRules.class": "1ab60e041a5da3499628ca6e11670079cec844f0417d1b332a4782adbcfb2cca",
+    "cn/xinhuo/region/mixin/LootMixin.class": "59430c087c75255f01cb84925b3069660fb622f9ff4871eec91798d55c1e0c6d",
+    "cn/xinhuo/region/mixin/MobEventsMixin.class": "d8bc84d0e66a64834009b82c395e9407c1c2575ba65fcd4306057ddad07fc750"
+  },
+  "变化class": [
+    "cn/xinhuo/compat/ServerMenus.class"
+  ],
+  "区域class不变": true
+}

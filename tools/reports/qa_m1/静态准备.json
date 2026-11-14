@@ -1,0 +1,51 @@
+{
+  "状态": "静态候选完成，未起服，等待 Sol 分配机器及独立亲跑",
+  "执行": "gpt-6.1-terra/xhigh；费用未知",
+  "认领": {
+    "tools/scenarios/qa_m1.js": "原不存在",
+    "tools/scripts/qa_m1_monitor.py": "原不存在",
+    "docs/任务/QA-M1-本地混合负载.md": "ce44abd09ea7ffd48d4286fb79333b64ca1274b5ec905385f2b1592aec11782e"
+  },
+  "实现": [
+    "五名不同姓名与 UUID 的普通生存 ServerPlayer 各有独立内存连接；处理心跳和传送确认，readOutbound逐包排空，Rhino无异常成员判断后release引用计数对象，返回true才记实际释放。固定工具槽和空手槽如被占用先无损迁移，背包无空位则停止，并核起始/末尾实体币。",
+    "三名角色以原生 GameMode 破坏准备的石头和成熟小麦，每分钟记录动作、在线 tick、收藏及成长快照。",
+    "两名角色在猎场 I 按网络移动包移动并攻击 COMMAND 原因的无 AI 夹具僵尸，记录移动、命中、击杀及来源；不代表自然试炼。",
+    "预备原料的原生熔炉持续产铁并记录补料及产出；离线合法共有人压机未接入，整项 M1 不可据此判通过。",
+    "预热120秒；measure_begin仅布防，下一次Native Pre开始连续900秒，最低脚本优先级ServerEvents.tick尾回调先运行场景负载再记录同tick Pre、尾时间与原生环。布防后5秒探针核角色、活动、错误及两个连续样本，成功后再等待900秒；计量期间不重置，采满自动停止。",
+    "只读监控指定 PID、jstat、内存、磁盘文件长度和主机网卡；不启动服务器、不创建端口或另造调度。",
+    "三名采集者按主世界共享出生点派生相距24格的隔离高空工位，原生熔炉靠近第一工位；避开已知远端新chunk同步生成watchdog，但具体区块载入状态仍待运行核对。"
+  ],
+  "静检": [
+    "node --check tools/scenarios/qa_m1.js 通过",
+    "Python ast.parse 与 compile 通过；qa_m1_monitor.py --help 通过",
+    "静扫未见 getUUID、getClass、closeContainer；spawn 和 setNoAi 为明确记录的隔离夹具",
+    "javap确认MinecraftServer tick环、ServerTickEvent.Pre/getServer及现装Guava Ticker.systemTicker().read()公开；Ticker实现调用System.nanoTime。KubeJS classfilter禁止net.minecraft.Util与io.netty，Guava未遭该过滤规则拒绝。运行态仍待验证。",
+    "本次以javap确认ServerTickEvent.Pre及getServer公开；静扫没有scheduleInTicks递归，node语法通过。实际注册顺序、配对与900秒覆盖仍待独立亲跑。",
+    "Rhino JavaMembers.get找不到成员返回NOT_FOUND；已有50_hub.js对Java成员用typeof检查。出站处理对普通Packet不调用缺失方法、不再用每包异常；返回true才计数。"
+  ],
+  "建议运行": [
+    "机锁及源快照确认后：LD_TEST_HOST=ld-test tools/scripts/remote.sh scenario qa_m1 --keep-world <不存在的隔离副本名>",
+    "隔离服务器启动后，在远端 minecraft 目录另开进程：python3 tools/scripts/qa_m1_monitor.py --pid <本轮Java PID> --world test-server/scenario-tmp --output tools/reports/qa_m1/os-本轮.json --seconds 1200；尽早启动并以场景时间核实覆盖。",
+    "runner 报告与 monitor 输出分别回拉；正常停服后对保留世界副本另外记录大小。"
+  ],
+  "边界": [
+    "预备角色、物资、成熟作物和无 AI 怪只用于隔离负载，不代表自然旅程、自然试炼或真实客户端。",
+    "网卡是主机全部流量，模拟连接不出网；真实客户端出口、长期体验及异常退出恢复未证。",
+    "五连接 17 分钟、动作可达和权限、逐 tick 环槽边界、真实监控成本、运行性能、错误差集及离线压机均未运行验证。",
+    "夹具人工刷新与采样会影响负载；应保留补料、异常及动作速率，失败不能放宽断言。",
+    "忙碌时间仅从本Native Pre监听器到本脚本KJS尾采样；不覆盖该Pre监听器前、采样点后、其他脚本包后续回调/事件分发收尾和tick外主线程任务，不能称全线程耗时；原生环另列。最后一窗含末尾不足1 tick超时。",
+    "本卡计时顺序由同模型Terra辅助静核，不是异模型独立★通过；Sol实际亲跑与样本核验仍待完成。"
+  ],
+  "SHA256": {
+    "tools/scenarios/qa_m1.js": "ffe1172fe096203c88936bdf4309db6d624f06109e2bb674eb99d3a1b2659819",
+    "tools/scripts/qa_m1_monitor.py": "2472bf49843e9d2c8afd9dd6c7475d258d347202863a6d7cc343e2e6ec7e0fa4",
+    "tools/scenarios/_lib.js": "91e5ef493b36c6e3a35d1f2ae35195e351f57ce2d0d2d4068b4d58e400b57af1",
+    "tools/scripts/scenario.py": "a203de26a3ba8427ecbf4f742b6fe4277e166209e6dde86cb0d65b975550cb08"
+  },
+  "历史哈希": {
+    "排版前": "719cf2095a7008fe36d0f5a66468d4787f04628829fbd3a93fe75f084232b5e2",
+    "纯排版": "9b1e430f4aef8909cf7140c2232f702f0d819fe74afe1b0e925d9f221725ff24",
+    "固定工具与空手槽": "7b853f8f9b14329d5298b605b16ee7c9ef28af58d1108d2a0bd3d42aa782c52b",
+    "原生与忙碌双时序": "5fa2116ce2b48d12033f0e7c9e2ae9eafc867c58438f1eba3fd2ed7f9b6d4061"
+  }
+}

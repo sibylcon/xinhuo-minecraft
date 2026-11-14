@@ -1,0 +1,18 @@
+{
+  "任务": "猎场专表全局战利品修改器静态复核",
+  "范围": "tools/reports/xh6/全局掉落声明静核.json所列本地jar与pack的188条声明；178条按Lootr CHEST上下文和generic表的声明根条件初步排除，以下10条需读实现。静态声明不等同最终运行时启用名单。",
+  "逐项": {
+    "apotheosis:affix_conversion": "实际类先按表路径模式匹配；.*会匹配专表，后续仅转换LootCategory.forItem非NONE且未带词缀的装备。当前候选物是否均为NONE须运行态核。",
+    "apotheosis:affix_loot_injection": "实际LootPatternMatcher对路径整串匹配；定义仅minecraft/chests.*、任意命名空间chests.*和twilightforest/structures.*，专表路径hunting/supply_1或2不匹配。",
+    "apotheosis:gem_loot_injection": "与装备注入同样按域与路径整串匹配上述chests.*及暮色structures.*，专表不匹配。",
+    "apotheosis:affix_hook": "实际实现仅对TOOL或DIRECT_ATTACKING_ENTITY存在时处理；Lootr DefaultLootFiller只提供ORIGIN、THIS_ENTITY和luck。",
+    "apothic_enchanting:warden_tendril": "实际实现只处理精确ID minecraft:entities/warden，专表不匹配。",
+    "lightmanscurrency:coins_in_chests": "实际实现通过GetChestPoolLevel匹配配置中的表ID；当前lightmanscurrency-common.txt T1–T6列表不含两张专表。",
+    "lightmanscurrency:additions/netherite_wallet_in_bastions": "仅targets minecraft:chests/bastion_treasure，不匹配。",
+    "lightmanscurrency:additions/ender_dragon_wallet_in_end_cities": "仅targets minecraft:chests/end_city_treasure，不匹配。",
+    "relics:relic_loot": "实际实现先检查ORIGIN与THIS_ENTITY，再按各遗物运行态条目的表ID、实体维度和群系Java正则依次匹配；仅靠专表ID与100次采样不能排除通配规则。已在下一轮场景准备遍历IRelicItem.getLootData的实际条目反证，尚未执行。",
+    "supplementaries:replace_rope": "实际实现按配置，仅对所得物品属于supplementaries:ropes标签时替换或移除；六种候选物标签归属待运行态核。"
+  },
+  "实际反例": "touhou_little_maid:chest_power_point按被查LootTable参数类型minecraft:chest触发；chest型专表已在双人开箱实际出现额外物，见tools/reports/xh6/专表第一次反证.json。generic候选两表各100次无额外物，见专表第二次反证.json，仍需上述运行态反证。",
+  "其他风险": "其他模组条件配置、动态数据包和未来模组清单变化会改变结论；需对本次实际运行时ResourceManager声明重新对账。"
+}

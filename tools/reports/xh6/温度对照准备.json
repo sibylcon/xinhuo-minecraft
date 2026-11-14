@@ -1,0 +1,11 @@
+{
+  "状态": "原生温度短时对照候选静检完成，尚未起服，待Sol安排测试机。",
+  "模型": "Terra/xhigh，成本未知。",
+  "场景": "tools/scenarios/xh6_temperature_review.js",
+  "sha256": "ff6de04b86b659a4affd774efdaa8170a69e7715907525ef260699ecc2957ef1",
+  "静检": "node --check通过。基于现装ColdSweat-2.4.5.jar的公开Temperature、Trait、TempModifier和WorldHelper方法静核；Rhino运行与实际对照仍待。",
+  "动作": "隔离世界中搜索已加载且露天的真实overworld plains，两个不同profile的普通生存ServerPlayer及独立模拟连接，分别置于平原和liandong:hunting相同y=67，记录进入事件、初始与至少30玩家tick后的WORLD/BODY/FREEZING_POINT/RATE、WORLD/RATE所有modifier ID/NBT/上次输入输出、原生biome范围与天气/日时/天空/维度；没有平原则停止，不替换群系。小平台/玩家/坐标为夹具，不设置体温、气候、免疫或保暖装备。",
+  "服务端源码": "ColdSweat EntityTempManager.Events.initModifiersOnEntity处理EntityJoinLevelEvent，服务端且温度启用的LivingEntity若有temperature cap则gather/set modifiers，再TaskScheduler.scheduleServer(...,1)更新cap和温度；此入口未见依赖客户端主动请求，是否真实触发及客户端模组握手仍待运行核对。",
+  "已知差异": "猎场temperature0.8/downfall0.4与原版plains相同；本包plains显式0.95–1.0 MC而猎场未列；rate=0的温带实体气候限定overworld，猎场不匹配。默认缺项有按原版群系计算的回退范围，不能凭死亡记录断言是唯一原因。",
+  "边界": "模拟连接、隔离玩家和短时诊断，不代表客户端握手、长时生存或最终修复。保留QA原失败及ERROR差集。"
+}

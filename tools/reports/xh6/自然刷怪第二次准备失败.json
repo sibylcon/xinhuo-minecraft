@@ -1,0 +1,12 @@
+{
+  "任务": "XH6 NATURAL事件观察第二轮准备失败",
+  "执行": "gpt-6.1-terra/xhigh，费用未知",
+  "报告": "tools/reports/scenario/xh6_natural-1114-0429.json",
+  "报告SHA256": "dca70ee4df909ada1ba89e01fb9e9c4a2d78280f64c66388819ef51d4675b329",
+  "结果": "正式维度、双连接、二区预设、自然刷怪游戏规则和夜晚18188通过；两人在线生存且位于对应区的组合断言失败，未进入后续45秒观察，不能据此判断是否自然刷怪。",
+  "只读根因": "javap实际MC jar的GameTestHelper$2.isCreative()硬编码返回true；LDTest.online()返回该子类，仅setGameMode(SURVIVAL)不能改变isCreative结果。该事实解释了至少生存子条件失败；组合断言没有逐人状态与坐标，其他子条件仍未知。LDTest.relogin会重建普通ServerPlayer，是已有一号玩家实测路线。",
+  "关联风险": "Sol地表独立场景的第二位玩家同样是LDTest.online后仅setGameMode；已交Sol核实其生存资格，现有结果不能称第二玩家真实生存状态。",
+  "其他观察": "日志显示迁移后猎场候选liandong:hunting_blood_moon已注册，主世界候选未含血月；这不是长周期触发概率证明。",
+  "止线": "首轮脚本类过滤失败、次轮玩家准备断言失败，夹具两轮止线已交Sol评估，未经新派工不自行重复。",
+  "恢复": "ld-win已停服、UNLOCKED/IDLE、临时世界清理，区域配置与pack一致。"
+}

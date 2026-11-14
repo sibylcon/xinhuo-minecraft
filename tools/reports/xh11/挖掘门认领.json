@@ -1,0 +1,17 @@
+{
+  "作者": "gpt-6.1-sol / xhigh，成本未知",
+  "独立复核": "gpt-6.1-terra / xhigh，完成实施后原生真实破坏亲跑",
+  "范围": [
+    "pack/kubejs/server_scripts/xh_access.js",
+    "tools/scenarios/xh11_mining.js",
+    "tools/scenarios/xh11_mining_review.js",
+    "tools/reports/xh11/"
+  ],
+  "原因": "既有名单含钻石工具但尚无挖掘入口，补原生左键动作及最终破坏鉴权，复用有效阶位，不改资源、门槛或数值。",
+  "认领SHA256": {
+    "pack/kubejs/server_scripts/xh_access.js": "af838ae8e90387dbaaf059de5c3c74678d3c7232e72c9f8cf3173efaecac1da4",
+    "pack/kubejs/config/liandong_access.json": "800a26eb6f77dda3fc864e52e81bcbc546064c62600f7e7783943df009b3677f",
+    "tools/scenarios/_lib.js": "9304f383e689e048dc5bddd78097e1131ebc96bd15a5d4bf9dd9c01db9bc711f",
+    "pack/mods/xinhuo-region-0.1.0.jar": "e41e4e17a2d6ffff6467b25ca098aa27c6c9e12b07da1f79790076c82fbc7484"
+  }
+}

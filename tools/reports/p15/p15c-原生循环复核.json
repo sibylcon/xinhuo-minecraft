@@ -1,0 +1,35 @@
+{
+  "时间": "2026-11-14T08:14:00.900882",
+  "实际执行者": "Sol/xhigh独立亲跑，作者Terra/xhigh",
+  "jar": "9e2cb7130197ad51baa073a33d3a6c3d6b6e2bced16351e5746a3051e6359642",
+  "报告": "tools/reports/scenario/p15c_press_submit_review-1114-0810.json",
+  "结果": "14项通过，2项失败，未完成整套验收",
+  "已证": "实际生存放置三机、未知周期NBT反证、世界/盆直接拒绝提交；原生皮带运输输入及盆、带运行至104tick失权后不耗料不产物并保持暂停。",
+  "失败": "世界模式speed0、ticks0、场内input0且未触发临界失权，尚未判断为生产缺陷。盆/带104真实到达，未因世界失败继续恢复。",
+  "下一步": "优先补世界chunk实体tick/压机电机/输入加入证据，仅修夹具真实加载范围；不改生产源或原守恒断言。原KJS泛型直调失败保留。",
+  "强载后复核": {
+    "报告": "tools/reports/scenario/p15c_press_submit_review-1114-0825.json",
+    "结果": "14过2败，world press0/motor-64；盆/带104tick正常暂停保料。",
+    "源证": "Create现场loadWithComponents仅清理并恢复局部动网字段，不能完整恢复全局网络；仍不能将本次零速直接归因该操作。WORLD扫描需物品onGround，构造初始随机速度可能漂离。",
+    "下一候选": "未知NBT反证使用专用第4压机，三自然机不load；world物料原地零初速与实心平台，保留全部原断言及实际物品/玩家状态诊断，未跑。"
+  },
+  "第4机隔离后": {
+    "报告": "tools/reports/scenario/p15c_press_submit_review-1114-0838.json",
+    "结果": "三自然机均-64，未知版本反证通过；inputs因夹具setDeltaMovement三参接口不存在而失败7过2败，未进入循环。",
+    "修正": "Sol夹具三参setDeltaMovement在Rhino中不可调用；实际原生Entity公有单参Vec3和三double重载均存在，不能误称Java没有该方法。正核KJS映射接口再采用适用路径；新候选未跑，生产源未改。",
+    "边界": "本轮支持隔离现场NBT恢复后正常机动力存在，不能把前两轮零速全部归因为load。所有失败与原守恒断言保留。"
+  },
+  "最新完整复核": {
+    "报告": "tools/reports/scenario/p15c_press_submit_review-1114-0852.json",
+    "报告SHA256": "12f1f91826f6e6be6087f87be8b01b2f2e8652654f442df775ab5b995be5ebac",
+    "累计通过": 30,
+    "去重通过": 23,
+    "失败": 0,
+    "实际执行": "Sol/xhigh独立亲跑，Java门作者Terra/xhigh",
+    "结果": "地面物品/盆/皮带均104tick失权暂停保料，恢复恰一次；皮带120失权持久标记及恢复恰一次/自然清标记通过。未知周期999原样保留拒绝。",
+    "夹具边界": "准备Predicate及全部材料/资格，world物料原地零初速、5×5平台；未知NBT独立第四机，三自然机不load。未接真实身份默认策略/离线共有人，未覆盖真实重启或断电。",
+    "修复事实": "三参运动调用在Rhino不可用，最终用EntityKJS已提供的motionX/Y/Z属性置零成功。Java原生三参重载实际存在，先前不可调用仅为脚本入口事实。",
+    "场景SHA256": "13c98a6b1f1653dcaa03678d217a28043f5ae127d23ae8132b2c852bfe1c339c",
+    "jarSHA256": "9e2cb7130197ad51baa073a33d3a6c3d6b6e2bced16351e5746a3051e6359642"
+  }
+}

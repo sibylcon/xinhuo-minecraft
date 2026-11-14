@@ -1,0 +1,32 @@
+{
+  "执行": "Terra/xhigh，Sol独立复核",
+  "时间": "2026-11-14T04:50:30.468293+08:00",
+  "认领完整文件及初始SHA256": {
+    "pack/kubejs/server_scripts/xh_equipment.js": null,
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/EquipmentAccess.java": null,
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/ArmorSlotAccessMixin.java": null,
+    "tools/scenarios/xh11_equipment.js": null,
+    "tools/reports/xh11/装备认领与方案.json": null
+  },
+  "只读依赖SHA256": {
+    "pack/kubejs/server_scripts/xh_access.js": "f22b418c515c369dd05e11822ac758b42f0adf29b31019efcd16586c9d516609",
+    "pack/kubejs/server_scripts/27_level.js": "85471972eece7ee2ef291930c5334cd333aca257166ac3228a14b7c7c112a100",
+    "pack/compat/xinhuo-region/src/main/resources/xinhuo_region.mixins.json": "276d94391be78c0825b93b2d4df0228618e4209603d2e034c56234924b3a32b7"
+  },
+  "方案": [
+    "仅对四件钻石甲调用现有LDAccess与LDLevel判定，原生盔甲槽拒绝不合格穿入；额外入口依据字节码确认。",
+    "服务端周期及登录检查已穿装备，通过原生槽位变更清除全部装备及附魔效果；原物返回本人背包或玩家原生持久存储，有空间后只归还一次。",
+    "保存原生组件和耐久；校验版本和解析失败时保留原始数据并报告，不丢到地面；审查保存时序和异常回滚。",
+    "Java先临时编译，自有范围外Mixin配置和jar由Sol集成；形成完整脚本及构建后才供其他场景同步。"
+  ],
+  "风险待证": [
+    "原生槽位方法与失权后装备更新入口、KubeJS回调兼容性、存档恢复与异常分支需真实测试；当前尚无运行证据。"
+  ],
+  "补充范围记录": {
+    "tools/reports/xh11/装备静态准备.json": "属于已授权装备*.json；创建前未在最初清单逐项记录及留初始哈希，无法据此证明该路径原始状态。",
+    "tools/reports/xh11/装备自测首轮.json": "授权装备*.json；创建前断言路径不存在，故初始SHA256为空。",
+    "tools/reports/xh11/装备自测二轮.json": "授权装备*.json；创建前断言路径不存在，初始SHA256为空。",
+    "tools/reports/xh11/装备重生自测首轮.json": "授权装备*.json；创建前断言路径不存在，初始SHA256为空。",
+    "tools/reports/xh11/装备重生定向复测.json": "授权装备*.json；创建前断言路径不存在，初始SHA256为空。"
+  }
+}

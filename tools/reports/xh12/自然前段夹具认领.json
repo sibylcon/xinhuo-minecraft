@@ -1,0 +1,12 @@
+{
+  "模型": "gpt-6.1-terra/xhigh",
+  "范围": "Sol指定的完整连接可选生命周期修复",
+  "领卡SHA256": {
+    "tools/scenarios/_lib.js": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898",
+    "tools/scenarios/lib.js": "5987353e4058894fd2eac6b49191975995610280c0413904588342ba4c74eb6e",
+    "tools/scenarios/xh12_front.js": "3697cb80a7d21c72d0c72838a0fe9a3d83a60b5951fe04f1ce051fbfac4faa3e",
+    "docs/任务/XH12-首段闭环独立验收.md": "dfd1abd37b9d8dcfd1d1c781b204201108e11eac3429b82af030c5622413a362"
+  },
+  "字节码": "原版ServerConnectionListener构造以Collections.synchronizedList(Lists.newArrayList())构建connections，getConnections返回该列表；Connection.isConnected检查channel非空且isOpen。EmbeddedChannel运行时仍须验证。",
+  "限制": "新版连接须无重复注册、重登复用、由服务器tick、清理只移除自身新增项；超过30秒keepalive未测。"
+}

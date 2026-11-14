@@ -1,0 +1,41 @@
+{
+  "状态": "本地自测通过，待Sol异模型独立复核",
+  "模型": "gpt-6.1-terra/xhigh",
+  "领卡哈希": {
+    "tools/scenarios/_lib.js": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898",
+    "tools/scenarios/lib.js": "5987353e4058894fd2eac6b49191975995610280c0413904588342ba4c74eb6e",
+    "tools/scenarios/xh12_front.js": "3697cb80a7d21c72d0c72838a0fe9a3d83a60b5951fe04f1ce051fbfac4faa3e",
+    "docs/任务/XH12-首段闭环独立验收.md": "dfd1abd37b9d8dcfd1d1c781b204201108e11eac3429b82af030c5622413a362"
+  },
+  "最终文件SHA256": {
+    "tools/scenarios/_lib.js": "9304f383e689e048dc5bddd78097e1131ebc96bd15a5d4bf9dd9c01db9bc711f",
+    "tools/scenarios/lib.js": "86fec0f40c60d1ae4d2412a075bc730bcc601d20c7055252b0f0684b663b553b",
+    "tools/scenarios/xh12_front.js": "1e96c094f5e08e1841f9d23ca22a6648e7a5183afe79680468e186ff61f8c6f1"
+  },
+  "静态检查": "node --check 三脚本退出0；原版连接列表为同步可变表，isConnected检查channel.isOpen",
+  "原生回归": {
+    "报告": "tools/reports/xh12/自然前段夹具回归.json",
+    "结果": "12/12，20 TPS，退出0；原断言保留，默认不注册，显式单次注册、重登复用及清理移除"
+  },
+  "原生采集": {
+    "报告": "tools/reports/xh12/自然前段连接采集.json",
+    "快照": "tools/reports/xh12/自然前段连接采集源快照.json",
+    "结果": "14/14，20 TPS，退出0；生存模式真实移动、120 tick破坏、下降及泥土自然拾取0至1",
+    "玩家连接存续秒": 19.048
+  },
+  "日志": "lib相对旧追取新增3种认证公钥读取超时及异常链；采集相对lib无新增；签名分别33和30。",
+  "未测": [
+    "Sol异模型独立亲跑",
+    "通用夹具自动保活及更长持续运行",
+    "真实客户端及人/久",
+    "自然木材、制作、收入、留料和完整晋升"
+  ],
+  "成本": "未知",
+  "独立长连接场景": {
+    "脚本SHA256": "cd6c83058ceea262e55133d224c5b63dc399105ea67a51cb5ed73b4a8706564d",
+    "报告": "tools/reports/xh12/自然前段长保活复测.json",
+    "源快照": "tools/reports/xh12/自然前段长保活复测源快照.json",
+    "结果": "17/17，20 TPS，退出0；在线56.387秒，实际挑战回应3/3，长在线后真实草土采集、自然拾取与清理通过",
+    "边界": "保活回包只在该独立场景实现，并非通用夹具自动保活；未测试更长时间及断网。"
+  }
+}

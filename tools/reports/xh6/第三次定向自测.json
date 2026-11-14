@@ -1,0 +1,11 @@
+{
+  "任务": "XH6第三次隔离自测",
+  "执行": "gpt-6.1-terra/xhigh，费用未知",
+  "报告": "tools/reports/scenario/xh6-1114-0319.json",
+  "结果": "9项通过、4项失败，完整场景停止于spawnchecks；无完整付款、探索或战斗验收。",
+  "已观察": "猎场维度注册、安全点与两档位匹配、一阶二区报价拒绝通过。马、牛、一区名单僵尸、一区名单外骷髅、二区名单骷髅、二区名单外僵尸和安全点僵尸七个实际FinalizeSpawnEvent的取消标志均符合预期；但允许项在同一tick以世界实体查询均未看到，不能证明允许实体已实际加入世界。",
+  "事件范围": "EntityType.spawn显式NATURAL，不能视为无干预自然刷怪。",
+  "原因待证": "远端夹具仅对反证坐标调用getChunk，未强载且远离玩家；实际PersistentEntitySectionManager以Visibility.isAccessible决定startTracking，可能导致不可见。下一版在测试开始前强载并等真实tick，需再次实测才能判定。",
+  "血月": "概率0.1、全部八相、max_days=year=100；本次短时未重现空预报异常，不证明长周期或实际触发。",
+  "恢复": "ld-win已停服、UNLOCKED/IDLE，临时世界清理，server.properties world/true/20，测试区域配置与pack SHA256 1a416d7ae93293aefac29e99025fdd96c3a05569f808c4a97072a7d9c926b749一致。"
+}

@@ -1,0 +1,15 @@
+{
+  "算法": "按相对路径排序，对每项追加UTF8路径、NUL、内容SHA256、换行，再计算SHA256",
+  "pack文件数": 891,
+  "pack树SHA256": "75a4f482bca1631666043f21b489be4f81487ef36f74f499833dbf70e82a99ed",
+  "关键文件SHA256": {
+    "tools/scenarios/xh12_front.js": "51ebdd41ab37cf2fcadafcd5667ea4b39f9f3d5f08ba03de8daa2f5e72328e04",
+    "tools/scenarios/_lib.js": "83d03c8809aa61da361db95d33394932a71ef0e644bc6ee5a21f0966d05cf898",
+    "test-server/mods/xinhuo-region-0.1.0.jar": "6d0a167788b96435c37877e314bce55f0464f5d181f0338ba9fafbb938b8a09e",
+    "pack/config/xinhuo_region.json": "ccca96556188c51658e4d267f7490b8d74bab5f012f1299a116c879cdbe4e590",
+    "pack/kubejs/server_scripts/xh_access.js": "2d26b2988b865b679e921e74ff9b7aaec362f68fa06baf9b375ba1dc22d46dd2",
+    "pack/kubejs/server_scripts/20_economy.js": "0db22232aceb74690ed5f8ed398aece0da6273cb91c993c85259fc5e85b522eb",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "3646ca5a412f38f70d158346371c65dcc05a76fa08045640a01561e87ac31d08",
+    "pack/kubejs/server_scripts/xh_promotion.js": "c3b1af315ec044d860f9538cf61e406eaa0b7b5b26683fcf8f5b2f2f98214404"
+  }
+}

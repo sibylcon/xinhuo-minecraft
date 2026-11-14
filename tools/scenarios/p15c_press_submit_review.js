@@ -35,7 +35,6 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario').t
       var EntityItem=Java.loadClass('net.minecraft.world.entity.item.ItemEntity');
       var AABB=Java.loadClass('net.minecraft.world.phys.AABB');
       var Stack=Java.loadClass('com.simibubi.create.content.kinetics.belt.transport.TransportedItemStack');
-      var List=Java.loadClass('java.util.ArrayList');
       var Behaviour=Java.loadClass('com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour');
       var Scroll=Java.loadClass('com.simibubi.create.foundation.blockEntity.behaviour.scrollValue.ScrollValueBehaviour');
       var Hand=Java.loadClass('net.minecraft.world.InteractionHand');
@@ -85,7 +84,12 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario').t
           P15PressAccess.install(P15TestPredicate);
           var spawn=world.getSharedSpawnPos(),base=(spawn.x>>4)*16+4,z=(spawn.z>>4)*16+4,y=222;
           s.work=[{name:'世界',x:base,y:y,z:z,expected:1},{name:'盆',x:base+16,y:y,z:z,expected:9},{name:'皮带',x:base+32,y:y,z:z,expected:1}];
-          s.work.forEach(row=>{row.key=key(row.x,row.y,row.z);s.policy[row.key]=false;});
+          s.forced=[];
+          s.work.forEach(row=>{
+            row.key=key(row.x,row.y,row.z);s.policy[row.key]=false;
+            for(var cx=(row.x>>4)-1;cx<=(row.x>>4)+1;cx++)for(var cz=(row.z>>4)-1;cz<=(row.z>>4)+1;cz++)
+              if(world.setChunkForced(cx,cz,true))s.forced.push([cx,cz]);
+          });
           var p=LDTest.online(server,{stayInWorld:true,tickConnection:true});p=LDTest.relogin(server,p);s.player=p;p.setGameMode(GT.SURVIVAL);
           s.keep={active:true,seen:{},positions:{}};
           s.scan=function(){var current=s.player,h=s.keep,KO=Java.loadClass('net.minecraft.network.protocol.common.ClientboundKeepAlivePacket'),KI=Java.loadClass('net.minecraft.network.protocol.common.ServerboundKeepAlivePacket');
@@ -97,8 +101,16 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario').t
           p.persistentData.putLong('ld_growth_retained_xp',LDLevel.requiredXp(10));p.persistentData.putInt('ld_growth_version',LDLevel.cfg.growth.version);
           var civ=new NBT();civ.putInt('version',LDLevel.cfg.civilization.version);civ.putInt('stage',1);civ.putInt('verified_max',1);p.persistentData.put('ld_civilization',civ);
           s.work.forEach(row=>{checks[row.name+'玩家真实放置压机']=placePress(p,row);motor(row.x+1,row.y,row.z);});
+          s.probe={name:'未知存档',x:base+48,y:y,z:z};
+          s.probe.key=key(s.probe.x,s.probe.y,s.probe.z);
+          s.policy[s.probe.key]=false;
+          var probeChunkX=s.probe.x>>4,probeChunkZ=s.probe.z>>4;
+          if(world.setChunkForced(probeChunkX,probeChunkZ,true))s.forced.push([probeChunkX,probeChunkZ]);
+          checks['未知存档独立工位真实放置']=placePress(p,s.probe);
+          motor(s.probe.x+1,s.probe.y,s.probe.z);
           var w=s.work[0],bas=s.work[1],belt=s.work[2];
-          world.getBlock(w.x,w.y-2,w.z).set('minecraft:stone');
+          for(var floorX=-2;floorX<=2;floorX++)for(var floorZ=-2;floorZ<=2;floorZ++)
+            world.getBlock(w.x+floorX,w.y-2,w.z+floorZ).set('minecraft:stone');
           world.getBlock(bas.x,bas.y-2,bas.z).set('create:basin');
           world.getBlock(belt.x,belt.y-2,belt.z-2).set('create:shaft',{axis:'x'});
           world.getBlock(belt.x,belt.y-2,belt.z+2).set('create:shaft',{axis:'x'});
@@ -108,8 +120,9 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario').t
           world.getBlock(belt.x,belt.y-2,belt.z-3).set('minecraft:stone');world.getBlock(belt.x,belt.y-2,belt.z+3).set('minecraft:stone');
           notes['准备边界']='玩家的有效阶与全部物料为夹具准备；压机由生存角色实际useItemOn放置，电机/盆/皮带为隔离布置；Predicate仅测试通道，不是实际授权账本。';
         } else if(phase==='invalid'){
-          var w=s.work[0],wp=world.getBlockEntity(new P15Pos(w.x,w.y,w.z));
+          var w=s.probe,wp=world.getBlockEntity(new P15Pos(w.x,w.y,w.z));
           var original=wp.saveWithFullMetadata(world.registryAccess()),saved=original.copy(),badState=new NBT();
+          notes['未知工位原生动力']={speed:Number(wp.getSpeed()),nbtSpeed:Number(original.getFloat('Speed')),source:String(original.get('Source')),network:String(original.get('Network'))};
           badState.putInt('version',999);badState.putString('marker','unchanged');saved.put('XinhuoPressGate',badState);
           var item=new EntityItem(world,w.x+0.5,w.y-0.75,w.z+0.5,Item.of('minecraft:iron_ingot'));
           try {
@@ -122,7 +135,11 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario').t
           } finally {s.policy[w.key]=false;wp.loadWithComponents(original,world.registryAccess());}
         } else if(phase==='inputs'){
           checkpoint('新建世界输入');var w=s.work[0],bas=s.work[1],belt=s.work[2];
-          var item=new EntityItem(world,w.x+0.5,w.y-0.75,w.z+0.5,Item.of('minecraft:iron_ingot'));world.addFreshEntity(item);
+          notes['三机自然tick准备']=s.work.map(row=>{var press=world.getBlockEntity(new P15Pos(row.x,row.y,row.z)),motor=world.getBlockEntity(new P15Pos(row.x+1,row.y,row.z));return {name:row.name,position:[row.x,row.y,row.z],loaded:world.hasChunkAt(new P15Pos(row.x,row.y,row.z)),press:String(world.getBlock(row.x,row.y,row.z).id),pressSpeed:Number(press.getSpeed()),motor:String(world.getBlock(row.x+1,row.y,row.z).id),motorSpeed:motor?Number(motor.getSpeed()):null};});
+          var item=new EntityItem(world,w.x+0.5,w.y-0.75,w.z+0.5,Item.of('minecraft:iron_ingot'));
+          item.motionX=0;item.motionY=0;item.motionZ=0;w.item=item;
+          var joined=world.addFreshEntity(item);notes['世界实际输入']={joined:joined,removed:item.isRemoved(),uuid:String(item.uuid),position:[Number(item.getX()),Number(item.getY()),Number(item.getZ())]};
+          if(!joined)throw Error('世界原料未进入实际世界');
           var wp=world.getBlockEntity(new P15Pos(w.x,w.y,w.z));
           checkpoint('世界模拟与提交');checks['失权世界模拟匹配且实际提交被拒']=wp.tryProcessInWorld(item,true)&&!wp.tryProcessInWorld(item,false)&&String(item.getItem().id)==='minecraft:iron_ingot'&&Number(item.getItem().getCount())===1;
           checkpoint('盆输入');var basin=world.getBlockEntity(new P15Pos(bas.x,bas.y-2,bas.z));basin.getInputInventory().insertItem(0,Item.of('minecraft:iron_ingot',9),false);
@@ -139,6 +156,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario').t
           notes['皮带直调边界']='原KJS泛型tryProcessOnBelt直调两轮未完整返回，原失败保留。本轮投入实际原生BeltInventory，由自然回调执行模拟、暂停、恢复和提交；直调反证不计通过。';
           checkpoint('插入原生运输库存');beltInventory.addItem(transported);
           checkpoint('启动自然加工观察');s.work.forEach(row=>{s.policy[row.key]=true;});s.active=true;
+          notes['世界物料准备边界']='隔离能力物料原地零初速度投入，5×5实心地板防随机漂落；三台自然循环机不执行现场NBT load，未知周期反证使用独立第四台。';
           notes['皮带实际准备']={controller:String(controller.getBlockPos()),length:length,movement:move};
         } else if(phase==='stopped'){
           s.active=false;
@@ -146,6 +164,17 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario').t
             var be=world.getBlockEntity(new P15Pos(row.x,row.y,row.z)),b=be.getPressingBehaviour(),now=count(row);
             checks[row.name+'临界失权已触发']=!!row.stopped&&row.before>=100&&row.before<120&&Number(be.getSpeed())!==0;
             checks[row.name+'失权不耗料不产物']=!!row.stopped&&now.input===row.expected&&now.output===0&&b.running&&Number(b.runningTicks)===row.before;
+            if(row.name==='世界'&&row.item){
+              var entity=row.item;
+              var actualInput={uuid:String(entity.uuid),alive:entity.isAlive(),removed:entity.isRemoved(),
+                position:[Number(entity.getX()),Number(entity.getY()),Number(entity.getZ())],
+                box:String(entity.getBoundingBox()),stack:String(entity.getItem()),
+                motion:[Number(entity.motionX),Number(entity.motionY),Number(entity.motionZ)],
+                playerPosition:[Number(s.player.getX()),Number(s.player.getY()),Number(s.player.getZ())]};
+              try{actualInput.onGround=entity.onGround();actualInput.removalReason=String(entity.getRemovalReason());}
+              catch(diagnosticError){actualInput.optionalDiagnosticError=String(diagnosticError);}
+              notes['世界实际输入终态']=actualInput;
+            }
             notes[row.name+'失权快照']={before:row.before,stopTick:row.stopTick,after:Number(b.runningTicks),speed:Number(be.getSpeed()),contents:now};
           });
           s.work.forEach(row=>{if(row.name==='盆')s.secondary[row.key]=true;else s.policy[row.key]=true;});
@@ -186,6 +215,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario').t
           s.active=false;if(s.keep)s.keep.active=false;
           // 清空本隔离用例的许可，沿用已建回调直至进程正常关闭。
           s.policy={};s.secondary={};s.round120=false;P15PressAccess.install(P15TestPredicate);
+          if(s.forced){s.forced.forEach(chunk=>world.setChunkForced(chunk[0],chunk[1],false));s.forced=[];}
           try{LDTest.cleanup(server);}catch(cleanup){notes['清理异常']=String(cleanup);checks['清理成功']=false;}
         }
       }

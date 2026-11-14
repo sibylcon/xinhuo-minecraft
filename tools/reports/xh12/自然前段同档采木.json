@@ -1,0 +1,881 @@
+{
+  "scenario": "xh12_front",
+  "world": "xh12-stage-20261114-021253",
+  "time": "1114-0226",
+  "boot_seconds": 26,
+  "kept_world": "/home/wsluser/minecraft/test-server/xh12-stage2-20261114-022637",
+  "datapack": null,
+  "dim": null,
+  "kept_dim": null,
+  "synced_from_pack": [
+    "server_scripts/20_economy.js",
+    "server_scripts/22_guild_ui.js",
+    "server_scripts/24_skills.js",
+    "server_scripts/25_skill_feedback.js",
+    "server_scripts/26_collections.js",
+    "server_scripts/27_level.js",
+    "server_scripts/28_arcane.js",
+    "server_scripts/29_museum.js",
+    "server_scripts/40_station_intro.js",
+    "server_scripts/44_spawn_safety.js",
+    "server_scripts/45_quench.js",
+    "server_scripts/50_hub.js",
+    "server_scripts/52_training_dummy.js",
+    "server_scripts/53_legacy_charm.js",
+    "server_scripts/54_effect_guard.js",
+    "server_scripts/xh_access.js",
+    "server_scripts/xh_promotion.js",
+    "server_scripts/xh_research.js",
+    "server_scripts/xh_services.js",
+    "server_scripts/xh_trial.js",
+    "server_scripts/xh_world_rules.js",
+    "startup_scripts/00_components.js",
+    "config/common.json",
+    "config/liandong_access.json",
+    "config/liandong_collections.json",
+    "config/liandong_dummy.json",
+    "config/liandong_economy.json",
+    "config/liandong_hints.json",
+    "config/liandong_hub.json",
+    "config/liandong_journey.json",
+    "config/liandong_level.json",
+    "config/liandong_menu.json",
+    "config/liandong_project.json",
+    "config/liandong_services.json",
+    "config/liandong_skills.json",
+    "config/liandong_spawn_safety.json",
+    "config/liandong_worlds.json",
+    "config/liandong_y14_text.json",
+    "config/web_server.json",
+    "data/apotheosis/purity_weights/weights.json",
+    "data/apotheosis/rarities/mythic.json",
+    "data/apotheosis/recipe/salvaging/affix_item/mythic.json",
+    "data/apotheosis/tags/potion/potion_charm_blacklist.json",
+    "data/enhancedcelestials/enhancedcelestials/lunar/event/blood_moon.json",
+    "data/enhancedcelestials/enhancedcelestials/lunar/event/super_blood_moon.json",
+    "data/liandong/advancement/journey/backpack.json",
+    "data/liandong/advancement/journey/barrel.json",
+    "data/liandong/advancement/journey/bee_cage.json",
+    "data/liandong/advancement/journey/bread.json",
+    "data/liandong/advancement/journey/centrifuge.json",
+    "data/liandong/advancement/journey/door.json",
+    "data/liandong/advancement/journey/explore/biome/ars_nouveau/archwood_forest.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/badlands.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/bamboo_jungle.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/basalt_deltas.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/beach.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/birch_forest.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/cherry_grove.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/crimson_forest.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/dark_forest.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/desert.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/dripstone_caves.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/flower_forest.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/forest.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/frozen_peaks.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/ice_spikes.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/jungle.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/lush_caves.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/mangrove_swamp.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/meadow.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/mushroom_fields.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/nether_wastes.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/old_growth_birch_forest.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/old_growth_pine_taiga.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/plains.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/river.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/savanna.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/snowy_plains.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/soul_sand_valley.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/sunflower_plains.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/swamp.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/taiga.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/warped_forest.json",
+    "data/liandong/advancement/journey/explore/biome/terralith/amethyst_canyon.json",
+    "data/liandong/advancement/journey/explore/biome/terralith/amethyst_rainforest.json",
+    "data/liandong/advancement/journey/explore/biome/terralith/ancient_sands.json",
+    "data/liandong/advancement/journey/explore/biome/terralith/blooming_valley.json",
+    "data/liandong/advancement/journey/explore/biome/terralith/desert_oasis.json",
+    "data/liandong/advancement/journey/explore/biome/terralith/lavender_forest.json",
+    "data/liandong/advancement/journey/explore/biome/terralith/moonlight_grove.json",
+    "data/liandong/advancement/journey/explore/biome/terralith/orchid_swamp.json",
+    "data/liandong/advancement/journey/explore/biome/terralith/sakura_valley.json",
+    "data/liandong/advancement/journey/explore/biome/terralith/volcanic_crater.json",
+    "data/liandong/advancement/journey/explore/biome/terralith/yellowstone.json",
+    "data/liandong/advancement/journey/explore/biome/terralith/yosemite_cliffs.json",
+    "data/liandong/advancement/journey/explore/biome/twilightforest/clearing.json",
+    "data/liandong/advancement/journey/explore/biome/twilightforest/firefly_forest.json",
+    "data/liandong/advancement/journey/explore/biome/twilightforest/forest.json",
+    "data/liandong/advancement/journey/explore/biome/twilightforest/lake.json",
+    "data/liandong/advancement/journey/explore/biome/twilightforest/mushroom_forest.json",
+    "data/liandong/advancement/journey/explore/biome/twilightforest/oak_savannah.json",
+    "data/liandong/advancement/journey/explore/biome/twilightforest/stream.json",
+    "data/liandong/advancement/journey/explore/biome/undergarden/ancient_sea.json",
+    "data/liandong/advancement/journey/explore/biome/undergarden/blood_mushroom_bog.json",
+    "data/liandong/advancement/journey/explore/biome/undergarden/dense_forest.json",
+    "data/liandong/advancement/journey/explore/biome/undergarden/forgotten_field.json",
+    "data/liandong/advancement/journey/explore/biome/undergarden/frostfields.json",
+    "data/liandong/advancement/journey/explore/biome/undergarden/gronglegrowth.json",
+    "data/liandong/advancement/journey/explore/biome/undergarden/indigo_mushroom_bog.json",
+    "data/liandong/advancement/journey/explore/biome/undergarden/puff_mushroom_forest.json",
+    "data/liandong/advancement/journey/explore/biome/undergarden/smogstem_forest.json",
+    "data/liandong/advancement/journey/explore/biome/undergarden/wigglewood_forest.json",
+    "data/liandong/advancement/journey/explore/structure/archwood.json",
+    "data/liandong/advancement/journey/explore/structure/bastion.json",
+    "data/liandong/advancement/journey/explore/structure/cabin.json",
+    "data/liandong/advancement/journey/explore/structure/desert_temple.json",
+    "data/liandong/advancement/journey/explore/structure/fortress.json",
+    "data/liandong/advancement/journey/explore/structure/frostmaw.json",
+    "data/liandong/advancement/journey/explore/structure/grove.json",
+    "data/liandong/advancement/journey/explore/structure/hedge.json",
+    "data/liandong/advancement/journey/explore/structure/hut.json",
+    "data/liandong/advancement/journey/explore/structure/jungle_temple.json",
+    "data/liandong/advancement/journey/explore/structure/labyrinth.json",
+    "data/liandong/advancement/journey/explore/structure/large_hill.json",
+    "data/liandong/advancement/journey/explore/structure/lich_tower.json",
+    "data/liandong/advancement/journey/explore/structure/mage_tower.json",
+    "data/liandong/advancement/journey/explore/structure/manor.json",
+    "data/liandong/advancement/journey/explore/structure/medium_hill.json",
+    "data/liandong/advancement/journey/explore/structure/mineshaft.json",
+    "data/liandong/advancement/journey/explore/structure/mining_outpost.json",
+    "data/liandong/advancement/journey/explore/structure/monastery.json",
+    "data/liandong/advancement/journey/explore/structure/monument.json",
+    "data/liandong/advancement/journey/explore/structure/naga_courtyard.json",
+    "data/liandong/advancement/journey/explore/structure/ocean_ruin.json",
+    "data/liandong/advancement/journey/explore/structure/outpost.json",
+    "data/liandong/advancement/journey/explore/structure/portal.json",
+    "data/liandong/advancement/journey/explore/structure/pyromancer.json",
+    "data/liandong/advancement/journey/explore/structure/quest_grove.json",
+    "data/liandong/advancement/journey/explore/structure/refinery.json",
+    "data/liandong/advancement/journey/explore/structure/ruins.json",
+    "data/liandong/advancement/journey/explore/structure/shipwreck.json",
+    "data/liandong/advancement/journey/explore/structure/small_dungeon.json",
+    "data/liandong/advancement/journey/explore/structure/sunken_tower.json",
+    "data/liandong/advancement/journey/explore/structure/trial.json",
+    "data/liandong/advancement/journey/explore/structure/twilight_hill.json",
+    "data/liandong/advancement/journey/explore/structure/ug_camp.json",
+    "data/liandong/advancement/journey/explore/structure/ug_catacombs.json",
+    "data/liandong/advancement/journey/explore/structure/ug_mine.json",
+    "data/liandong/advancement/journey/explore/structure/ug_vestige.json",
+    "data/liandong/advancement/journey/explore/structure/village.json",
+    "data/liandong/advancement/journey/explore/structure/wrought.json",
+    "data/liandong/advancement/journey/explore_tier_0_born_in_chaos_v1.json",
+    "data/liandong/advancement/journey/explore_tier_0_born_in_chaos_v1_part_2.json",
+    "data/liandong/advancement/journey/explore_tier_0_minecraft.json",
+    "data/liandong/advancement/journey/explore_tier_0_nova_structures.json",
+    "data/liandong/advancement/journey/explore_tier_0_nova_structures_part_2.json",
+    "data/liandong/advancement/journey/explore_tier_0_supplementaries.json",
+    "data/liandong/advancement/journey/explore_tier_0_terralith.json",
+    "data/liandong/advancement/journey/explore_tier_0_terralith_part_2.json",
+    "data/liandong/advancement/journey/explore_tier_1_ae2.json",
+    "data/liandong/advancement/journey/explore_tier_1_betterdungeons.json",
+    "data/liandong/advancement/journey/explore_tier_1_betterwitchhuts.json",
+    "data/liandong/advancement/journey/explore_tier_1_born_in_chaos_v1.json",
+    "data/liandong/advancement/journey/explore_tier_1_born_in_chaos_v1_part_2.json",
+    "data/liandong/advancement/journey/explore_tier_1_butchery.json",
+    "data/liandong/advancement/journey/explore_tier_1_dungeons_arise.json",
+    "data/liandong/advancement/journey/explore_tier_1_friendsandfoes.json",
+    "data/liandong/advancement/journey/explore_tier_1_minecraft.json",
+    "data/liandong/advancement/journey/explore_tier_1_nova_structures.json",
+    "data/liandong/advancement/journey/explore_tier_1_nova_structures_part_2.json",
+    "data/liandong/advancement/journey/explore_tier_1_supplementaries.json",
+    "data/liandong/advancement/journey/explore_tier_2_apotheosis.json",
+    "data/liandong/advancement/journey/explore_tier_2_apotheosis_part_2.json",
+    "data/liandong/advancement/journey/explore_tier_2_ars_additions.json",
+    "data/liandong/advancement/journey/explore_tier_2_betterstrongholds.json",
+    "data/liandong/advancement/journey/explore_tier_2_irons_spellbooks.json",
+    "data/liandong/advancement/journey/explore_tier_2_irons_spellbooks_part_2.json",
+    "data/liandong/advancement/journey/explore_tier_2_nova_structures.json",
+    "data/liandong/advancement/journey/explore_tier_2_nova_structures_part_2.json",
+    "data/liandong/advancement/journey/explore_tier_3_born_in_chaos_v1.json",
+    "data/liandong/advancement/journey/explore_tier_3_dungeons_arise.json",
+    "data/liandong/advancement/journey/explore_tier_3_dungeons_arise_part_2.json",
+    "data/liandong/advancement/journey/explore_tier_3_nova_structures.json",
+    "data/liandong/advancement/journey/explore_tier_4_cataclysm.json",
+    "data/liandong/advancement/journey/explore_tier_4_cataclysm_part_2.json",
+    "data/liandong/advancement/journey/explore_tier_4_minecraft.json",
+    "data/liandong/advancement/journey/furnace.json",
+    "data/liandong/advancement/journey/waterskin.json",
+    "data/liandong/gateways/boss_harbinger.json",
+    "data/liandong/gateways/boss_remnant.json",
+    "data/liandong/gateways/epoch_1.json",
+    "data/liandong/loot_table/tier/tier_1.json",
+    "data/liandong/loot_table/tier/tier_2.json",
+    "data/liandong/loot_table/tier/tier_3.json",
+    "data/liandong/loot_table/tier/tier_4.json",
+    "data/liandong/neoforge/biome_modifier/wild_rice_waterside.json",
+    "data/liandong/puffish_skills/categories/arcane/category.json",
+    "data/liandong/puffish_skills/categories/arcane/experience.json",
+    "data/liandong/puffish_skills/categories/combat/category.json",
+    "data/liandong/puffish_skills/categories/combat/experience.json",
+    "data/liandong/puffish_skills/categories/engineering/category.json",
+    "data/liandong/puffish_skills/categories/engineering/experience.json",
+    "data/liandong/puffish_skills/categories/farming/category.json",
+    "data/liandong/puffish_skills/categories/farming/experience.json",
+    "data/liandong/puffish_skills/categories/fishing/category.json",
+    "data/liandong/puffish_skills/categories/fishing/experience.json",
+    "data/liandong/puffish_skills/categories/husbandry/category.json",
+    "data/liandong/puffish_skills/categories/husbandry/experience.json",
+    "data/liandong/puffish_skills/categories/mining/category.json",
+    "data/liandong/puffish_skills/categories/mining/experience.json",
+    "data/liandong/puffish_skills/categories/sorcery/category.json",
+    "data/liandong/puffish_skills/categories/sorcery/connections.json",
+    "data/liandong/puffish_skills/categories/sorcery/definitions.json",
+    "data/liandong/puffish_skills/categories/sorcery/experience.json",
+    "data/liandong/puffish_skills/categories/sorcery/skills.json",
+    "data/liandong/puffish_skills/categories/spellcraft/category.json",
+    "data/liandong/puffish_skills/categories/spellcraft/connections.json",
+    "data/liandong/puffish_skills/categories/spellcraft/definitions.json",
+    "data/liandong/puffish_skills/categories/spellcraft/experience.json",
+    "data/liandong/puffish_skills/categories/spellcraft/skills.json",
+    "data/liandong/puffish_skills/config.json",
+    "data/liandong/worldgen/configured_feature/patch_wild_rice_waterside.json",
+    "data/liandong/worldgen/placed_feature/patch_wild_rice_waterside.json",
+    "assets/kubejs/textures/block/hearth.png",
+    "assets/kubejs/textures/item/epoch_relic_1.png",
+    "assets/kubejs/textures/item/mark_bone.png",
+    "assets/kubejs/textures/item/mark_rot.png",
+    "assets/kubejs/textures/item/mark_void.png",
+    "assets/kubejs/textures/item/resonant_mechanism.png",
+    "assets/kubejs/textures/item/sealed_component.png",
+    "assets/kubejs/textures/item/server_menu.png",
+    "assets/kubejs/textures/item/tinder.png",
+    "assets/kubejs/textures/item/token_bone.png",
+    "assets/kubejs/textures/item/token_rot.png",
+    "assets/kubejs/textures/item/token_void.png",
+    "assets/puffish_skills/lang/zh_cn.json"
+  ],
+  "phases": {
+    "setup": {
+      "checks": {
+        "读取旧档零余额一级安身": true,
+        "读取旧档生存模式": true,
+        "旧档开局物品数量一致": true,
+        "旧档经验和研究连续": true,
+        "连接原生列表恰有一次": true
+      },
+      "notes": {
+        "载体边界": "单独模拟连接载体已退出；普通ServerPlayer直接placeNewPlayer读取现有UUID存档，未先移除或保存未加载玩家。"
+      },
+      "error": ""
+    },
+    "client": {
+      "checks": {
+        "生存玩家连接一致": true
+      },
+      "notes": {},
+      "error": ""
+    },
+    "resume": {
+      "checks": {
+        "旧档位置与背包保持": true
+      },
+      "notes": {},
+      "error": ""
+    },
+    "start": {
+      "checks": {
+        "路线搜索已启动": true
+      },
+      "notes": {},
+      "error": ""
+    },
+    "finish": {
+      "checks": {
+        "自然采木并真实合成工作台": true,
+        "挑战回复无缺失": true,
+        "玩家仍在线生存": true,
+        "清理连接": true
+      },
+      "notes": {
+        "玩家最终状态": {
+          "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+          "dimension": "minecraft:overworld",
+          "x": -851.31,
+          "y": 84,
+          "z": 191.5,
+          "creative": false,
+          "online": true,
+          "level": 1,
+          "stage": 0,
+          "balance": 0,
+          "xp": 10,
+          "researchWater": false,
+          "researchMagic": false,
+          "inventory": [
+            {
+              "slot": 0,
+              "id": "tide:fishing_journal",
+              "count": 1
+            },
+            {
+              "slot": 1,
+              "id": "touhou_little_maid:smart_slab_init",
+              "count": 1
+            },
+            {
+              "slot": 2,
+              "id": "patchouli:guide_book",
+              "count": 1
+            },
+            {
+              "slot": 3,
+              "id": "supplementaries:fire_pit",
+              "count": 1
+            },
+            {
+              "slot": 4,
+              "id": "minecraft:white_bed",
+              "count": 1
+            },
+            {
+              "slot": 5,
+              "id": "ars_nouveau:worn_notebook",
+              "count": 1
+            },
+            {
+              "slot": 7,
+              "id": "minecraft:crafting_table",
+              "count": 1
+            },
+            {
+              "slot": 8,
+              "id": "kubejs:server_menu",
+              "count": 1
+            }
+          ],
+          "tick": 1943,
+          "ms": 1794594522631
+        },
+        "动作与耗时": [
+          {
+            "action": "原生加载同一生存玩家",
+            "elapsedMs": 1349,
+            "tick": 1,
+            "state": {
+              "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+              "dimension": "minecraft:overworld",
+              "x": -851.32,
+              "y": 84,
+              "z": 191.5,
+              "creative": false,
+              "online": true,
+              "level": 1,
+              "stage": 0,
+              "balance": 0,
+              "xp": 10,
+              "researchWater": false,
+              "researchMagic": false,
+              "inventory": [
+                {
+                  "slot": 0,
+                  "id": "tide:fishing_journal",
+                  "count": 1
+                },
+                {
+                  "slot": 1,
+                  "id": "touhou_little_maid:smart_slab_init",
+                  "count": 1
+                },
+                {
+                  "slot": 2,
+                  "id": "patchouli:guide_book",
+                  "count": 1
+                },
+                {
+                  "slot": 3,
+                  "id": "supplementaries:fire_pit",
+                  "count": 1
+                },
+                {
+                  "slot": 4,
+                  "id": "minecraft:white_bed",
+                  "count": 1
+                },
+                {
+                  "slot": 5,
+                  "id": "ars_nouveau:worn_notebook",
+                  "count": 1
+                },
+                {
+                  "slot": 8,
+                  "id": "kubejs:server_menu",
+                  "count": 1
+                }
+              ],
+              "tick": 1,
+              "ms": 1794594427025
+            },
+            "detail": null
+          },
+          {
+            "action": "模拟客户端就绪",
+            "elapsedMs": 2478,
+            "tick": 22,
+            "state": {
+              "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+              "dimension": "minecraft:overworld",
+              "x": -851.32,
+              "y": 84,
+              "z": 191.5,
+              "creative": false,
+              "online": true,
+              "level": 1,
+              "stage": 0,
+              "balance": 0,
+              "xp": 10,
+              "researchWater": false,
+              "researchMagic": false,
+              "inventory": [
+                {
+                  "slot": 0,
+                  "id": "tide:fishing_journal",
+                  "count": 1
+                },
+                {
+                  "slot": 1,
+                  "id": "touhou_little_maid:smart_slab_init",
+                  "count": 1
+                },
+                {
+                  "slot": 2,
+                  "id": "patchouli:guide_book",
+                  "count": 1
+                },
+                {
+                  "slot": 3,
+                  "id": "supplementaries:fire_pit",
+                  "count": 1
+                },
+                {
+                  "slot": 4,
+                  "id": "minecraft:white_bed",
+                  "count": 1
+                },
+                {
+                  "slot": 5,
+                  "id": "ars_nouveau:worn_notebook",
+                  "count": 1
+                },
+                {
+                  "slot": 8,
+                  "id": "kubejs:server_menu",
+                  "count": 1
+                }
+              ],
+              "tick": 22,
+              "ms": 1794594428141
+            },
+            "detail": null
+          },
+          {
+            "action": "同一玩家旧档连续",
+            "elapsedMs": 3606,
+            "tick": 42,
+            "state": {
+              "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+              "dimension": "minecraft:overworld",
+              "x": -851.32,
+              "y": 84,
+              "z": 191.5,
+              "creative": false,
+              "online": true,
+              "level": 1,
+              "stage": 0,
+              "balance": 0,
+              "xp": 10,
+              "researchWater": false,
+              "researchMagic": false,
+              "inventory": [
+                {
+                  "slot": 0,
+                  "id": "tide:fishing_journal",
+                  "count": 1
+                },
+                {
+                  "slot": 1,
+                  "id": "touhou_little_maid:smart_slab_init",
+                  "count": 1
+                },
+                {
+                  "slot": 2,
+                  "id": "patchouli:guide_book",
+                  "count": 1
+                },
+                {
+                  "slot": 3,
+                  "id": "supplementaries:fire_pit",
+                  "count": 1
+                },
+                {
+                  "slot": 4,
+                  "id": "minecraft:white_bed",
+                  "count": 1
+                },
+                {
+                  "slot": 5,
+                  "id": "ars_nouveau:worn_notebook",
+                  "count": 1
+                },
+                {
+                  "slot": 8,
+                  "id": "kubejs:server_menu",
+                  "count": 1
+                }
+              ],
+              "tick": 42,
+              "ms": 1794594429280
+            },
+            "detail": null
+          },
+          {
+            "action": "发现树冠木材候选",
+            "elapsedMs": 6786,
+            "tick": 136,
+            "state": {
+              "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+              "dimension": "minecraft:overworld",
+              "x": -851.32,
+              "y": 84,
+              "z": 191.5,
+              "creative": false,
+              "online": true,
+              "level": 1,
+              "stage": 0,
+              "balance": 0,
+              "xp": 10,
+              "researchWater": false,
+              "researchMagic": false,
+              "inventory": [
+                {
+                  "slot": 0,
+                  "id": "tide:fishing_journal",
+                  "count": 1
+                },
+                {
+                  "slot": 1,
+                  "id": "touhou_little_maid:smart_slab_init",
+                  "count": 1
+                },
+                {
+                  "slot": 2,
+                  "id": "patchouli:guide_book",
+                  "count": 1
+                },
+                {
+                  "slot": 3,
+                  "id": "supplementaries:fire_pit",
+                  "count": 1
+                },
+                {
+                  "slot": 4,
+                  "id": "minecraft:white_bed",
+                  "count": 1
+                },
+                {
+                  "slot": 5,
+                  "id": "ars_nouveau:worn_notebook",
+                  "count": 1
+                },
+                {
+                  "slot": 8,
+                  "id": "kubejs:server_menu",
+                  "count": 1
+                }
+              ],
+              "tick": 136,
+              "ms": 1794594432459
+            },
+            "detail": {
+              "x": -851,
+              "y": 84,
+              "z": 191,
+              "id": "minecraft:birch_log",
+              "pathSteps": 0
+            }
+          },
+          {
+            "action": "徒手采木并自然拾取",
+            "elapsedMs": 15874,
+            "tick": 321,
+            "state": {
+              "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+              "dimension": "minecraft:overworld",
+              "x": -851.31,
+              "y": 84,
+              "z": 191.5,
+              "creative": false,
+              "online": true,
+              "level": 1,
+              "stage": 0,
+              "balance": 0,
+              "xp": 10,
+              "researchWater": false,
+              "researchMagic": false,
+              "inventory": [
+                {
+                  "slot": 0,
+                  "id": "tide:fishing_journal",
+                  "count": 1
+                },
+                {
+                  "slot": 1,
+                  "id": "touhou_little_maid:smart_slab_init",
+                  "count": 1
+                },
+                {
+                  "slot": 2,
+                  "id": "patchouli:guide_book",
+                  "count": 1
+                },
+                {
+                  "slot": 3,
+                  "id": "supplementaries:fire_pit",
+                  "count": 1
+                },
+                {
+                  "slot": 4,
+                  "id": "minecraft:white_bed",
+                  "count": 1
+                },
+                {
+                  "slot": 5,
+                  "id": "ars_nouveau:worn_notebook",
+                  "count": 1
+                },
+                {
+                  "slot": 6,
+                  "id": "minecraft:birch_log",
+                  "count": 1
+                },
+                {
+                  "slot": 8,
+                  "id": "kubejs:server_menu",
+                  "count": 1
+                }
+              ],
+              "tick": 321,
+              "ms": 1794594441534
+            },
+            "detail": {
+              "id": "minecraft:birch_log",
+              "before": 0,
+              "after": 1
+            }
+          },
+          {
+            "action": "背包原生合成木板",
+            "elapsedMs": 15898,
+            "tick": 321,
+            "state": {
+              "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+              "dimension": "minecraft:overworld",
+              "x": -851.31,
+              "y": 84,
+              "z": 191.5,
+              "creative": false,
+              "online": true,
+              "level": 1,
+              "stage": 0,
+              "balance": 0,
+              "xp": 10,
+              "researchWater": false,
+              "researchMagic": false,
+              "inventory": [
+                {
+                  "slot": 0,
+                  "id": "tide:fishing_journal",
+                  "count": 1
+                },
+                {
+                  "slot": 1,
+                  "id": "touhou_little_maid:smart_slab_init",
+                  "count": 1
+                },
+                {
+                  "slot": 2,
+                  "id": "patchouli:guide_book",
+                  "count": 1
+                },
+                {
+                  "slot": 3,
+                  "id": "supplementaries:fire_pit",
+                  "count": 1
+                },
+                {
+                  "slot": 4,
+                  "id": "minecraft:white_bed",
+                  "count": 1
+                },
+                {
+                  "slot": 5,
+                  "id": "ars_nouveau:worn_notebook",
+                  "count": 1
+                },
+                {
+                  "slot": 7,
+                  "id": "minecraft:birch_planks",
+                  "count": 4
+                },
+                {
+                  "slot": 8,
+                  "id": "kubejs:server_menu",
+                  "count": 1
+                }
+              ],
+              "tick": 321,
+              "ms": 1794594441559
+            },
+            "detail": {
+              "id": "minecraft:birch_planks",
+              "count": 4
+            }
+          },
+          {
+            "action": "背包原生合成工作台",
+            "elapsedMs": 15948,
+            "tick": 321,
+            "state": {
+              "uuid": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+              "dimension": "minecraft:overworld",
+              "x": -851.31,
+              "y": 84,
+              "z": 191.5,
+              "creative": false,
+              "online": true,
+              "level": 1,
+              "stage": 0,
+              "balance": 0,
+              "xp": 10,
+              "researchWater": false,
+              "researchMagic": false,
+              "inventory": [
+                {
+                  "slot": 0,
+                  "id": "tide:fishing_journal",
+                  "count": 1
+                },
+                {
+                  "slot": 1,
+                  "id": "touhou_little_maid:smart_slab_init",
+                  "count": 1
+                },
+                {
+                  "slot": 2,
+                  "id": "patchouli:guide_book",
+                  "count": 1
+                },
+                {
+                  "slot": 3,
+                  "id": "supplementaries:fire_pit",
+                  "count": 1
+                },
+                {
+                  "slot": 4,
+                  "id": "minecraft:white_bed",
+                  "count": 1
+                },
+                {
+                  "slot": 5,
+                  "id": "ars_nouveau:worn_notebook",
+                  "count": 1
+                },
+                {
+                  "slot": 7,
+                  "id": "minecraft:crafting_table",
+                  "count": 1
+                },
+                {
+                  "slot": 8,
+                  "id": "kubejs:server_menu",
+                  "count": 1
+                }
+              ],
+              "tick": 321,
+              "ms": 1794594441611
+            },
+            "detail": {
+              "remainingPlanks": 0
+            }
+          }
+        ],
+        "搜索": {
+          "origin": {
+            "x": -852,
+            "y": 84,
+            "z": 191
+          },
+          "nodes": 1,
+          "found": {
+            "x": -851,
+            "y": 85,
+            "z": 191,
+            "id": "minecraft:birch_log",
+            "node": 0
+          },
+          "path": [],
+          "elapsedMs": 9
+        },
+        "采集": {
+          "id": "minecraft:birch_log",
+          "before": 0,
+          "startTick": 141,
+          "startMs": 1794594432665,
+          "stopTick": 261,
+          "after": 1,
+          "blockAfter": "minecraft:air"
+        },
+        "射线首个命中": {
+          "x": -851,
+          "y": 85,
+          "z": 191,
+          "id": "minecraft:birch_log"
+        },
+        "状态": "自然木材与基础合成完成",
+        "异常": null,
+        "保活": {
+          "received": 6,
+          "replied": 6,
+          "error": null
+        },
+        "证据边界": "模拟玩家脚本实测；同UUID原生读入旧档，不重新发物或补主线资格；本轮动作耗时包含程序搜索与调度，不代表真人体验。订单、金币收入、研究、试炼和晋升未测。",
+        "清理": []
+      },
+      "error": ""
+    }
+  },
+  "overworld_tps": 20.0,
+  "error_signatures": {
+    "ain/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER ": 1,
+    "ain/WARN] ixin/]: Error loading class: net/minecraft/client/gui/screens/Screen (java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/scr": 1,
+    "ain/WARN] ixin/]: Error loading class: me/jellysquid/mods/lithium/common/ai/pathing/PathNodeDefaults (java.lang.ClassNotFoundException: me.jellysquid.mods.lithi": 2,
+    "ain/WARN] ixin/]: Error loading class: dev/simulated_team/simulated/content/blocks/throttle_lever/ThrottleLeverBlock (java.lang.ClassNotFoundException: dev.simu": 1,
+    "ain/WARN] ixin/]: Error loading class: org/violetmoon/quark/content/tweaks/module/GoldToolsHaveFortuneModule (java.lang.ClassNotFoundException: org.violetmoon.q": 2,
+    "ain/WARN] ixin/]: Error loading class: com/bonker/stardewfishing/common/FishingHookLogic (java.lang.ClassNotFoundException: com.bonker.stardewfishing.common.Fis": 1,
+    "ain/WARN] ixin/]: Error loading class: io/github/cotrinN/cem/content/block/harvester/EnchantableHarvesterMovementBehaviour (java.lang.ClassNotFoundException: io": 1,
+    "ain/WARN] ixin/]: Error loading class: mezz/jei/common/network/packets/PacketRecipeTransfer (java.lang.ClassNotFoundException: mezz.jei.common.network.packets.P": 1,
+    "ain/WARN] ixin/]: Error loading class: com/mrbysco/spoiled/config/SpoiledConfigCache (java.lang.ClassNotFoundException: com.mrbysco.spoiled.config.SpoiledConfig": 1,
+    "ain/WARN] ixin/]: Error loading class: dev/simulated_team/simulated/content/blocks/docking_connector/DockingConnectorBlockEntity (java.lang.ClassNotFoundExcepti": 1,
+    "ain/WARN] ixin/]: Error loading class: dev/ryanhcode/sable/api/SubLevelAssemblyHelper (java.lang.ClassNotFoundException: dev.ryanhcode.sable.api.SubLevelAssembl": 1,
+    "ain/WARN] ixin/]: Error loading class: com/mojang/blazeNd/platform/InputConstants$Key (java.lang.ClassNotFoundException: com.mojang.blazeNd.platform.InputConsta": 1,
+    "ain/WARN] ixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$ScheduledForRemoval (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiS": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_amber_fa": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_slate_fa": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_rose_fan": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_mint_fan": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_tan_fan_": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_indigo_f": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_navy_fan": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_coral_fa": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_forest_f": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_aqua_fan": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_ginger_f": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:createdieselgenerators:blocks/andesite_gir": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_maroon_f": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_olive_fa": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_verdant_": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_beige_fa": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_teal_fan": 1,
+    "[Server thread/ERROR] [ne.ne.fm.co.as.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/RecipeBookCategories for invalid dist DEDICATE": 1
+  }
+}

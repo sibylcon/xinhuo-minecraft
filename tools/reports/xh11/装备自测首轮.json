@@ -1,0 +1,47 @@
+{
+  "报告": "tools/reports/scenario/xh11_equipment-1114-0511.json",
+  "报告SHA256": "886f95d067211652502b80ac984ab1438b9454e7d88ea1aad85b6ea8ec50b635",
+  "源码与构建": {
+    "jar": "ce71ac5e2996e244c24a075176467bd5ccbcfc6ce61437dfca4b82d253c842e4",
+    "脚本": "73b9b456cfbe874e4bb6ee81b5008f9ae353eb9a8d180ce8c479d6210e4259d6",
+    "场景": "175c852a18005d06a8ff3a98b6b58ad4c59b50ee6a2eedea2a0f0bace03f64a6"
+  },
+  "阶段": {
+    "setup": {
+      "checks": {
+        "联网模拟玩家与场地准备": true
+      },
+      "notes": {},
+      "error": ""
+    },
+    "ready": {
+      "checks": {
+        "生存玩家与未穿戴初态": true
+      },
+      "notes": {},
+      "error": ""
+    },
+    "low": {
+      "checks": {
+        "低阶原生发射入口拒绝穿入且未拆物": true,
+        "合资格原生发射入口能实际穿入": false,
+        "低阶拒绝槽位及快捷 minecraft:diamond_helmet": true,
+        "低阶拒绝槽位及快捷 minecraft:diamond_chestplate": true,
+        "低阶拒绝槽位及快捷 minecraft:diamond_leggings": true,
+        "低阶拒绝槽位及快捷 minecraft:diamond_boots": true,
+        "合资格真实穿入保护四且耐久保留": true
+      },
+      "notes": {},
+      "error": ""
+    }
+  },
+  "结论": "脚本启动加载，真实玩家登录；8项通过、1项失败，后续因失败跳过。四件槽位/快捷拒绝及合资格槽穿通过；低阶发射入口不拆物断言未确认玩家在目标框中，不能视为非空目标证据。合资格发射入口失败，缺目标位置、canEquip细节，原因未定。",
+  "未测": [
+    "后续伤害与真实脱装",
+    "满包和真实重登",
+    "未知/损坏记录",
+    "重生冲突",
+    "发射器方块与fallback",
+    "独立复核"
+  ]
+}

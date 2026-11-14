@@ -1,0 +1,47 @@
+{
+  "状态": "首轮观察到2实际tick后停止；有界tick就绪与观察器计时修正已静检，待Sol协调定向复跑",
+  "执行": "gpt-6.1-terra/xhigh；费用未知；本轮未改游戏源或共享夹具",
+  "场景": "tools/scenarios/p15c_machine_cycle_review.js",
+  "场景SHA256": "a937a6894b4ea6c62c27a89664b54b87007c7c8cd9837de4596ac41b5a3c76b4",
+  "设计": [
+    "使用两个不同 UUID 的普通生存 ServerPlayer 和真实 FTB 队伍；本人实际右键放置压机，核下一 tick 的队伍及放置者绑定。保留现有 XHMachineAccess 策略，不安装测试 Predicate。",
+    "隔离准备 64 RPM 创造电机及置物台，按真实压机轴选择电机位置；每次均由本人真实右键将铁锭投入置物台。没有主动 start 或直接调用 tryProcess 充当加工。",
+    "首轮本人零阶、在线队员开拓，自然 BELT 周期到 100–119 后将队员降阶；观察至少 20 tick 不推进且一铁锭不变，再仅恢复队员，核自然完成和恰有一片铁。",
+    "真实右键取出第一片后，为投料临时将本人设为开拓；第二次投铁后队员真实退出、本人成零阶。实际等待 OFFLINE_VERIFIED，本人零阶下由真实离线共有人维持原生周期。",
+    "第二轮到 100–119 后，对该隔离离线成员实际 player.dat 的 KubeJS 数据加入非资格标记；核文件 SHA 变化、FILE_CHANGED、实际暂停及料不变。仅恢复在线本人后核第二片恰一次，离线队员不重登、不主动另存。",
+    "每次统计置物台原生 9 槽、附近 ItemEntity 和两个真实玩家对象的背包，前后分列具体物品，防止只看台面漏算重复产物。队员退出后保留的是之前真实在线对象，不构造离线影子角色；该角色未参与投料。",
+    "每轮触发暂停后由服务端tick观察器记录达到至少20真实tick的ready快照；runner对应等待40墙钟秒，仍未就绪时保留原>=20断言并失败，不进行恢复。",
+    "Guava单调时钟分别统计测试tick_observer、snapshot、amount、主动allowed和stageFor调用的次数、总耗时、最大值及前10个样本；包含关系嵌套不可相加，不能等同生产门所有调用。"
+  ],
+  "静态依据": [
+    "已装 Create 6.0.10 的 DepotItemHandler.getSlots 返回9，getStackInSlot(0)读取台面，1至8读取 processingOutputBuffer；能将主槽与缓冲分别纳入计数。",
+    "MechanicalPressBlock.getRotationAxis 由真实放置后的 horizontal_facing 轴决定，场景读取实际方块状态后选择对应相邻电机，不重新放置压机以免破坏归属。",
+    "FTB 真实建队、离线证书与真实文件变化读取方法复用 p15c_machine_auth_review；其先前局部结果不等于本次自然周期通过。",
+    "node --check 通过；静扫未见 getClass、getYRot、setDeltaMovement、被禁 Netty/Util、测试 Predicate 安装、压机 start 或 tryProcess。CompoundTag.getUUID 用于读取持久绑定，沿用已证实际权限场景，不是被禁止的 player.getUUID。",
+    "runner末尾20 TPS来自原生环，KubeJS尾回调不计入该环；不能据此断定观察器或生产权限调用没有开销。"
+  ],
+  "运行命令": "由 Sol 安排机器与源快照后：LD_TEST_HOST=ld-test tools/scripts/remote.sh scenario p15c_machine_cycle_review",
+  "未测": [
+    "本轮未启动测试服；组队与归属、置物台输入、离线签证、临界暂停和两个自然产出断言均尚未执行。",
+    "仅准备置物台 BELT 模式，不替代世界物品、盆、移动皮带、重启/掉电、多玩家客户端和长期验收；准备的资格与物料不是自然晋升证据。",
+    "压机实际朝向、电机速度、两位模拟连接保活、Rhino 的库存行为访问和真实机器门仍待首次动态核实；失败保留证据。",
+    "新有界就绪逻辑与观察器计时尚未运行；40秒墙钟仍不保证20 tick，如未到即据实失败。"
+  ],
+  "源SHA256": {
+    "tools/scenarios/p15c_machine_auth_review.js": "fca9c2e3cd244ed61f6db5cbea48ee8b256c607c5f1851338e04120363bedfd5",
+    "tools/scenarios/p15c_press_gate.js": "dfa8fb7321658190582f2841149588b282fc84703020a080c9a0fc4d7d2a0cd2",
+    "tools/scenarios/_lib.js": "91e5ef493b36c6e3a35d1f2ae35195e351f57ce2d0d2d4068b4d58e400b57af1",
+    "pack/kubejs/server_scripts/xh_machine_access.js": "1613abc60a5d96da85e64bffe9a6f034fb755305baf215d5126239bcad18309b",
+    "pack/mods/xinhuo-region-0.1.0.jar": "9e2cb7130197ad51baa073a33d3a6c3d6b6e2bced16351e5746a3051e6359642"
+  },
+  "首轮证据": {
+    "报告": "tools/reports/scenario/p15c_machine_cycle_review-1114-0901.json",
+    "sha256": "305ef3b86b1ff594bccf99a7d69267c52c485c1a6aac19b294f7dc723fb8ec00",
+    "前": "serverTick 30；BELT 104；owner 0/member 1；allowed true；铁1片0",
+    "立即": "serverTick 30；owner 0/member 0；allowed false；BELT 104；铁1片0",
+    "后": "serverTick 32；owner 0/member 0；allowed false；BELT 104；铁1片0",
+    "结论": "原联合断言唯一不满足的是至少20真实tick，实际只跨2 tick；未证明20 tick稳定、不判定生产门故障。wait:8为墙钟，启动日志有8435ms卡顿但缺线程栈，不能断言本阶段卡顿源。"
+  },
+  "复测与诊断": "在Sol排机后复用同场景；若触发first_input或second_input后40秒等待窗口内仍明显停顿，由Sol核对该轮Java PID和机器锁后只读运行 /opt/jdk21/bin/jcmd <PID> Thread.print -l，必要时间隔数秒再取一次；保存时刻与输出，避免仅凭单次环均值归因。",
+  "历史场景SHA256": "4ac148040f8647b4d73da0b953059c46f44adce5aaca5c0d323341591bf36ae0"
+}

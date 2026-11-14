@@ -1,0 +1,552 @@
+{
+  "性质": "stage37保存世界只读几何诊断；AABB按原版站立尺寸估算，不能伪称已在线读取",
+  "world": "test-server/xh12-stage37-20261114-143000",
+  "region_sha256": "54fae87e5cbbaee62f424bca889d38fe97b42c812ba81a3fcba6f20c0cfec2a9",
+  "entities_sha256": "d2c91dfea09f7a11562523ef2498d9b79671297be20bce298ff87c181344ca3a",
+  "saved_pos": [
+    -875.5,
+    84.0,
+    191.4
+  ],
+  "on_ground": 1,
+  "standing_default_width_height": [
+    0.6000000238418579,
+    1.7999999523162842
+  ],
+  "standing_size_evidence": "Player.STANDING_DIMENSIONS字节码为0.6f×1.8f；存档未见generic.scale属性或持久化Pose，实际在线姿态/缩放仍需原生getBoundingBox复核",
+  "estimated_saved_aabb_minmax": [
+    -875.8000000119209,
+    84.0,
+    191.09999998807908,
+    -875.1999999880791,
+    85.79999995231628,
+    191.70000001192093
+  ],
+  "estimated_failed_frame2_aabb_minmax": [
+    -875.8000000119209,
+    84.0,
+    190.99999998807908,
+    -875.1999999880791,
+    85.79999995231628,
+    191.60000001192094
+  ],
+  "nearby_blocks": [
+    {
+      "pos": [
+        -877,
+        82,
+        189
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -876,
+        82,
+        189
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -875,
+        82,
+        189
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -877,
+        82,
+        190
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -876,
+        82,
+        190
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -875,
+        82,
+        190
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -877,
+        82,
+        191
+      ],
+      "id": "minecraft:copper_ore"
+    },
+    {
+      "pos": [
+        -876,
+        82,
+        191
+      ],
+      "id": "minecraft:copper_ore"
+    },
+    {
+      "pos": [
+        -875,
+        82,
+        191
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -877,
+        82,
+        192
+      ],
+      "id": "minecraft:copper_ore"
+    },
+    {
+      "pos": [
+        -876,
+        82,
+        192
+      ],
+      "id": "minecraft:copper_ore"
+    },
+    {
+      "pos": [
+        -875,
+        82,
+        192
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -877,
+        83,
+        189
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -876,
+        83,
+        189
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -875,
+        83,
+        189
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -877,
+        83,
+        190
+      ],
+      "id": "minecraft:copper_ore"
+    },
+    {
+      "pos": [
+        -876,
+        83,
+        190
+      ],
+      "id": "minecraft:air"
+    },
+    {
+      "pos": [
+        -875,
+        83,
+        190
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -877,
+        83,
+        191
+      ],
+      "id": "minecraft:copper_ore"
+    },
+    {
+      "pos": [
+        -876,
+        83,
+        191
+      ],
+      "id": "minecraft:copper_ore"
+    },
+    {
+      "pos": [
+        -875,
+        83,
+        191
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -877,
+        83,
+        192
+      ],
+      "id": "minecraft:copper_ore"
+    },
+    {
+      "pos": [
+        -876,
+        83,
+        192
+      ],
+      "id": "minecraft:copper_ore"
+    },
+    {
+      "pos": [
+        -875,
+        83,
+        192
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -877,
+        84,
+        189
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -876,
+        84,
+        189
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -875,
+        84,
+        189
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -877,
+        84,
+        190
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -876,
+        84,
+        190
+      ],
+      "id": "minecraft:air"
+    },
+    {
+      "pos": [
+        -875,
+        84,
+        190
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -877,
+        84,
+        191
+      ],
+      "id": "minecraft:air"
+    },
+    {
+      "pos": [
+        -876,
+        84,
+        191
+      ],
+      "id": "minecraft:air"
+    },
+    {
+      "pos": [
+        -875,
+        84,
+        191
+      ],
+      "id": "minecraft:air"
+    },
+    {
+      "pos": [
+        -877,
+        84,
+        192
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -876,
+        84,
+        192
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -875,
+        84,
+        192
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -877,
+        85,
+        189
+      ],
+      "id": "minecraft:gravel"
+    },
+    {
+      "pos": [
+        -876,
+        85,
+        189
+      ],
+      "id": "minecraft:gravel"
+    },
+    {
+      "pos": [
+        -875,
+        85,
+        189
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -877,
+        85,
+        190
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -876,
+        85,
+        190
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -875,
+        85,
+        190
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -877,
+        85,
+        191
+      ],
+      "id": "minecraft:air"
+    },
+    {
+      "pos": [
+        -876,
+        85,
+        191
+      ],
+      "id": "minecraft:air"
+    },
+    {
+      "pos": [
+        -875,
+        85,
+        191
+      ],
+      "id": "minecraft:air"
+    },
+    {
+      "pos": [
+        -877,
+        85,
+        192
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -876,
+        85,
+        192
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -875,
+        85,
+        192
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -877,
+        86,
+        189
+      ],
+      "id": "minecraft:gravel"
+    },
+    {
+      "pos": [
+        -876,
+        86,
+        189
+      ],
+      "id": "minecraft:gravel"
+    },
+    {
+      "pos": [
+        -875,
+        86,
+        189
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -877,
+        86,
+        190
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -876,
+        86,
+        190
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -875,
+        86,
+        190
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -877,
+        86,
+        191
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -876,
+        86,
+        191
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -875,
+        86,
+        191
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -877,
+        86,
+        192
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -876,
+        86,
+        192
+      ],
+      "id": "minecraft:stone"
+    },
+    {
+      "pos": [
+        -875,
+        86,
+        192
+      ],
+      "id": "minecraft:stone"
+    }
+  ],
+  "candidate_stone": [
+    -876,
+    85,
+    190
+  ],
+  "candidate_stone_ray_sampling": [
+    {
+      "pos": [
+        -876,
+        85,
+        191
+      ],
+      "id": "minecraft:air",
+      "t": 0.0
+    },
+    {
+      "pos": [
+        -876,
+        85,
+        190
+      ],
+      "id": "minecraft:stone",
+      "t": 0.4445
+    }
+  ],
+  "pending_item": {
+    "id": "minecraft:raw_copper",
+    "count": 2,
+    "position": [
+      -875.875,
+      83,
+      190.875
+    ],
+    "age": 344,
+    "pickup_delay": 0
+  },
+  "说明": "第2帧估算包围盒前缘z≈190.999999988并覆盖y=85，与头顶石相交，符合noCollision=false；本格精确形状和射线仍需原生在线验证。自然开顶并下阶追取是候选，不能直接获取或删除掉落。"
+}

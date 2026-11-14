@@ -1,0 +1,12 @@
+{
+  "依据": "Sol复核权威22b第14节与22a规划：一、二阶均HAVEN，三、四阶才是FRONTIER；此前FRONTIER二区指令已纠正。",
+  "改动": "hunting_2正式档位改HAVEN；精英白骨射手的可选装备与权重改为HAVEN/#haven_ranged，实体仍为二区远程名单。Apotheosis实际jar内haven/ranged/leather与chain均标记haven_ranged。",
+  "入侵者": "Apotheosis实际jar的原生维度spawn rule中HAVEN概率为0；猎场数据映射全档位先设0并移除此前自建FRONTIER入侵候选。未提前开放FRONTIER，正式首两区自然入侵不启用。",
+  "历史": "tools/reports/xh6/第六次二区回程自测.json及其FRONTIER结果保留为技术历史，只证明旧准备配置能力，不能作为正式二区档位验收。",
+  "静检": "37个服务端与启动脚本node --check通过，652个KubeJS及区域JSON解析通过。正式HAVEN生成、精英、掉落和完整场景待动态复验。",
+  "哈希": {
+    "pack/config/xinhuo_region.json": "5cce72e4a6fb1a920e264532acaf3dd4950cc3ff200774727f9b9d9bede1837e",
+    "pack/kubejs/data/liandong/apothic_elites/hunting/hunting_archer.json": "834351fb8f2ebf5ffc01322a7950075af7dc725a698676bd708cddce299fa767",
+    "pack/kubejs/data/apotheosis/data_maps/dimension_type/invader_spawn_rules.json": "3866ec823b72297123c24b4fb6bd0b502a76e664e404b851b283f65606d3f895"
+  }
+}

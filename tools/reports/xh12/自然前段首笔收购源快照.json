@@ -1,0 +1,22 @@
+{
+  "源世界": "test-server/xh12-stage6-20261114-025328",
+  "目标保留世界": "test-server/xh12-stage7-20261114-032200",
+  "原玩家UUID": "57f26225-4ce0-4331-9dfa-1208fc496ad3",
+  "原玩家SHA256": "ea999f84728ac2e0ae12f4abb7878b0064c6b2b71f9176e1751f47be1c502687",
+  "原levelSHA256": "8f72c9d01e31a8630548b02570d57015de9e6f73834926c9ccb4ef81acefaca0",
+  "世界种子": "-6521183219356209939",
+  "pack文件数": 939,
+  "pack树SHA256": "a09b41e6a972d287132e93befb2e82e5dd11d794fe090c66ab1e1c94dbb9946c",
+  "算法": "按相对路径排序，依次拼接 UTF-8 相对路径、NUL 和文件 SHA256 原始字节，再计算 SHA256；同步前读取",
+  "关键文件SHA256": {
+    "tools/scenarios/xh12_front.js": "1edee030ca353cbde0f143cddbf5a90c5e87c65b9889a6e1d3b3f1eaee66865b",
+    "tools/scenarios/_lib.js": "9304f383e689e048dc5bddd78097e1131ebc96bd15a5d4bf9dd9c01db9bc711f",
+    "pack/kubejs/server_scripts/xh_access.js": "af838ae8e90387dbaaf059de5c3c74678d3c7232e72c9f8cf3173efaecac1da4",
+    "pack/kubejs/server_scripts/xh_hunting.js": "aa21f3562a2340769e06fad2e9c0b15825e096054ce7a2ce89007e72e1455404",
+    "pack/kubejs/server_scripts/20_economy.js": "0db22232aceb74690ed5f8ed398aece0da6273cb91c993c85259fc5e85b522eb",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "e0f9a4818e67ba998e8c5b148f34cb8ad5371001aeba9935da56b8b648589240",
+    "pack/kubejs/config/liandong_economy.json": "059db8b78ca4164eea0c32f4743694c40fcdea35ba61a711a02fb2daa36503e2",
+    "test-server/mods/xinhuo-region-0.1.0.jar": "f12c1f83ea771cfa606058d3dd6e800d4ed7d2ab88148f02f4f7cc0f91a181ec"
+  },
+  "说明": "关键文件哈希同步完成后从 ld-win 实际快照读取；猎场维度仍待独立验证，旅行入口关闭。"
+}
