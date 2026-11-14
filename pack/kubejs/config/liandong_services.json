@@ -21,30 +21,28 @@
       "icon": "minecraft:iron_sword",
       "base": 50,
       "stage": 0,
-      "enabled": false,
+      "enabled": true,
       "destination": {
         "type": "fixed",
         "dim": "liandong:hunting",
         "x": -128,
         "y": 64,
         "z": 0
-      },
-      "reason": "猎场正在本地验证"
+      }
     },
     "hunting_2": {
       "name": "猎场 II",
       "icon": "minecraft:shield",
       "base": 75,
       "stage": 1,
-      "enabled": false,
+      "enabled": true,
       "destination": {
         "type": "fixed",
         "dim": "liandong:hunting",
         "x": 128,
         "y": 64,
         "z": 0
-      },
-      "reason": "猎场正在本地验证"
+      }
     }
   }
 }

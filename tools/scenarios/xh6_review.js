@@ -43,6 +43,7 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario').t
           XH6Test.home={dim:String(p.serverLevel().dimension),x:Number(p.getX()),y:Number(p.getY()),z:Number(p.getZ())};
           XH6Test.homeSet=server.getCommands().performPrefixedCommand(p.createCommandSourceStack(),'sethome home');
           XH6Test.oldEnabled={one:LDServices.cfg.services.hunting_1.enabled,two:LDServices.cfg.services.hunting_2.enabled};
+          checks['本地配置两路服务已启用']=XH6Test.oldEnabled.one===true&&XH6Test.oldEnabled.two===true;
           LDServices.cfg.services.hunting_1.enabled=true; LDServices.cfg.services.hunting_2.enabled=true;
           p.getInventory().clearContent(); p.getInventory().setItem(0,Item.of('lightmanscurrency:coin_gold',2));
           XH6Test.before=Number(LDShop.balance(LDShop.snapshot(p)));

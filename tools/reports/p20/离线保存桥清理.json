@@ -1,0 +1,38 @@
+{
+  "状态": "本地清理与编译完成；未启动隔离服，等待Sol独立运行正常重启只读证书2项",
+  "执行": "gpt-6.1-terra/xhigh；费用未知",
+  "改动": [
+    "删除OfflineStageData.saveOnline方法及只供该方法使用的6个import；readOffline、ruleFingerprint及其辅助方法Java源码未改。",
+    "删除PlayerSaveAccessMixin.java与xinhuo_region.mixins.json注册；保留KubeJS构建依赖、离线权限脚本、其他源及接口。"
+  ],
+  "认领哈希": {
+    "旧jar": "b9d5e7e588be248318718e9f3c72ec0ba7c8088995b6fb9dae904c63efe344e8",
+    "OfflineStageData.java": "44b7261011e9e84ec194ec3efc4482fe5b28953e12a6eaf68984c4f51f448237",
+    "PlayerSaveAccessMixin.java": "14ae12e406c4ca6eb7d70cf22e66e90e61ab55f17b1b22e01e50cfa115786fbb",
+    "xinhuo_region.mixins.json": "541916ccd80e0a91febede3996a629366893a053e166fa0baddfaeff447f78d6",
+    "build.sh_只读": "123bc216baf6dc577ea64a21e8a743367c6b5d9588e2c38a69eb3ac6f98c71de"
+  },
+  "校验": [
+    "清理前旧jar类字节扫描：saveOnline及PlayerSaveAccessMixin符号只存在这两个目标类，未发现其他本模组类调用。",
+    "清理后扫描pack/compat/xinhuo-region/src、pack/kubejs、tools/scenarios，无saveOnline、PlayerSaveAccessMixin或xinhuo$savePlayer引用；历史文档与报告按史实保留。",
+    "bash pack/compat/xinhuo-region/build.sh退出0；仅有PressGateMixin现有弃用API提示。",
+    "旧jar18个类，新jar17个；唯一删除PlayerSaveAccessMixin.class，唯一内容变化OfflineStageData.class，另外16个class逐字节完全一致，无新增类。",
+    "因常量池与ldc/ldc_w索引重排，OfflineStageData.class内保留方法字节不宣称逐字节相同；readOffline及ruleFingerprint源代码均未改，后续须实测。",
+    "本地pack与test-server jar复制后逐字节一致；未修改第三方jar、共享build脚本、KubeJS脚本或服务器。"
+  ],
+  "最终哈希": {
+    "pack/mods/xinhuo-region-0.1.0.jar": "9e2cb7130197ad51baa073a33d3a6c3d6b6e2bced16351e5746a3051e6359642",
+    "test-server/mods/xinhuo-region-0.1.0.jar": "9e2cb7130197ad51baa073a33d3a6c3d6b6e2bced16351e5746a3051e6359642",
+    "OfflineStageData.java": "1ff7393b63647fc879b645665aabede70b234859a22e7d532fcb4b9be8536083",
+    "xinhuo_region.mixins.json": "190caa839c3770a95c45f62220f66bec6ee26ee27052ece149859030db583cd7"
+  },
+  "未测": [
+    "本轮未起服，Mixin实际启动与readOffline/ruleFingerprint运行时均未验；Sol将异模型重跑现有正常停服新进程只读证书2项。",
+    "索引、服务配置及P20总台账由Sol维护，本报告不宣称发布或正式服变更。"
+  ],
+  "Sol独立亲跑": {
+    "报告": "tools/reports/scenario/p15c_machine_auth_review-1114-0814.json",
+    "结果": "退出0，去重2/2；新Java在任何测试玩家登录前OFFLINE_VERIFIED/stage1且跨tick保持。",
+    "边界": "正常停止的隔离世界，资格为准备；异常断电和完整自然晋升未证。"
+  }
+}

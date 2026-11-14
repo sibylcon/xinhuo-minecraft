@@ -1,0 +1,1011 @@
+{
+  "scenario": "xh13_logout_review",
+  "world": "t1-new-20261027",
+  "time": "1114-0816",
+  "boot_seconds": 91,
+  "kept_world": null,
+  "datapack": null,
+  "dim": null,
+  "kept_dim": null,
+  "synced_from_pack": [
+    "server_scripts/20_economy.js",
+    "server_scripts/22_guild_ui.js",
+    "server_scripts/24_skills.js",
+    "server_scripts/25_skill_feedback.js",
+    "server_scripts/26_collections.js",
+    "server_scripts/27_level.js",
+    "server_scripts/28_arcane.js",
+    "server_scripts/29_museum.js",
+    "server_scripts/40_station_intro.js",
+    "server_scripts/44_spawn_safety.js",
+    "server_scripts/45_quench.js",
+    "server_scripts/50_hub.js",
+    "server_scripts/52_training_dummy.js",
+    "server_scripts/53_legacy_charm.js",
+    "server_scripts/54_effect_guard.js",
+    "server_scripts/xh_access.js",
+    "server_scripts/xh_equipment.js",
+    "server_scripts/xh_hunting.js",
+    "server_scripts/xh_machine_access.js",
+    "server_scripts/xh_promotion.js",
+    "server_scripts/xh_research.js",
+    "server_scripts/xh_services.js",
+    "server_scripts/xh_trial.js",
+    "server_scripts/xh_world_rules.js",
+    "startup_scripts/00_components.js",
+    "config/common.json",
+    "config/liandong_access.json",
+    "config/liandong_collections.json",
+    "config/liandong_dummy.json",
+    "config/liandong_economy.json",
+    "config/liandong_handbook.json",
+    "config/liandong_hints.json",
+    "config/liandong_hub.json",
+    "config/liandong_hunting.json",
+    "config/liandong_journey.json",
+    "config/liandong_level.json",
+    "config/liandong_menu.json",
+    "config/liandong_project.json",
+    "config/liandong_services.json",
+    "config/liandong_skills.json",
+    "config/liandong_spawn_safety.json",
+    "config/liandong_worlds.json",
+    "config/liandong_y14_text.json",
+    "config/web_server.json",
+    "data/apotheosis/data_maps/dimension_type/invader_spawn_rules.json",
+    "data/apotheosis/purity_weights/weights.json",
+    "data/apotheosis/rarities/mythic.json",
+    "data/apotheosis/recipe/salvaging/affix_item/mythic.json",
+    "data/apotheosis/tags/potion/potion_charm_blacklist.json",
+    "data/enhancedcelestials/enhancedcelestials/lunar/event/blood_moon.json",
+    "data/enhancedcelestials/enhancedcelestials/lunar/event/super_blood_moon.json",
+    "data/liandong/advancement/journey/backpack.json",
+    "data/liandong/advancement/journey/barrel.json",
+    "data/liandong/advancement/journey/bee_cage.json",
+    "data/liandong/advancement/journey/bread.json",
+    "data/liandong/advancement/journey/centrifuge.json",
+    "data/liandong/advancement/journey/door.json",
+    "data/liandong/advancement/journey/explore/biome/ars_nouveau/archwood_forest.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/badlands.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/bamboo_jungle.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/basalt_deltas.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/beach.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/birch_forest.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/cherry_grove.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/crimson_forest.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/dark_forest.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/desert.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/dripstone_caves.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/flower_forest.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/forest.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/frozen_peaks.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/ice_spikes.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/jungle.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/lush_caves.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/mangrove_swamp.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/meadow.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/mushroom_fields.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/nether_wastes.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/old_growth_birch_forest.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/old_growth_pine_taiga.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/plains.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/river.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/savanna.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/snowy_plains.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/soul_sand_valley.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/sunflower_plains.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/swamp.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/taiga.json",
+    "data/liandong/advancement/journey/explore/biome/minecraft/warped_forest.json",
+    "data/liandong/advancement/journey/explore/biome/terralith/amethyst_canyon.json",
+    "data/liandong/advancement/journey/explore/biome/terralith/amethyst_rainforest.json",
+    "data/liandong/advancement/journey/explore/biome/terralith/ancient_sands.json",
+    "data/liandong/advancement/journey/explore/biome/terralith/blooming_valley.json",
+    "data/liandong/advancement/journey/explore/biome/terralith/desert_oasis.json",
+    "data/liandong/advancement/journey/explore/biome/terralith/lavender_forest.json",
+    "data/liandong/advancement/journey/explore/biome/terralith/moonlight_grove.json",
+    "data/liandong/advancement/journey/explore/biome/terralith/orchid_swamp.json",
+    "data/liandong/advancement/journey/explore/biome/terralith/sakura_valley.json",
+    "data/liandong/advancement/journey/explore/biome/terralith/volcanic_crater.json",
+    "data/liandong/advancement/journey/explore/biome/terralith/yellowstone.json",
+    "data/liandong/advancement/journey/explore/biome/terralith/yosemite_cliffs.json",
+    "data/liandong/advancement/journey/explore/biome/twilightforest/clearing.json",
+    "data/liandong/advancement/journey/explore/biome/twilightforest/firefly_forest.json",
+    "data/liandong/advancement/journey/explore/biome/twilightforest/forest.json",
+    "data/liandong/advancement/journey/explore/biome/twilightforest/lake.json",
+    "data/liandong/advancement/journey/explore/biome/twilightforest/mushroom_forest.json",
+    "data/liandong/advancement/journey/explore/biome/twilightforest/oak_savannah.json",
+    "data/liandong/advancement/journey/explore/biome/twilightforest/stream.json",
+    "data/liandong/advancement/journey/explore/biome/undergarden/ancient_sea.json",
+    "data/liandong/advancement/journey/explore/biome/undergarden/blood_mushroom_bog.json",
+    "data/liandong/advancement/journey/explore/biome/undergarden/dense_forest.json",
+    "data/liandong/advancement/journey/explore/biome/undergarden/forgotten_field.json",
+    "data/liandong/advancement/journey/explore/biome/undergarden/frostfields.json",
+    "data/liandong/advancement/journey/explore/biome/undergarden/gronglegrowth.json",
+    "data/liandong/advancement/journey/explore/biome/undergarden/indigo_mushroom_bog.json",
+    "data/liandong/advancement/journey/explore/biome/undergarden/puff_mushroom_forest.json",
+    "data/liandong/advancement/journey/explore/biome/undergarden/smogstem_forest.json",
+    "data/liandong/advancement/journey/explore/biome/undergarden/wigglewood_forest.json",
+    "data/liandong/advancement/journey/explore/structure/archwood.json",
+    "data/liandong/advancement/journey/explore/structure/bastion.json",
+    "data/liandong/advancement/journey/explore/structure/cabin.json",
+    "data/liandong/advancement/journey/explore/structure/desert_temple.json",
+    "data/liandong/advancement/journey/explore/structure/fortress.json",
+    "data/liandong/advancement/journey/explore/structure/frostmaw.json",
+    "data/liandong/advancement/journey/explore/structure/grove.json",
+    "data/liandong/advancement/journey/explore/structure/hedge.json",
+    "data/liandong/advancement/journey/explore/structure/hut.json",
+    "data/liandong/advancement/journey/explore/structure/jungle_temple.json",
+    "data/liandong/advancement/journey/explore/structure/labyrinth.json",
+    "data/liandong/advancement/journey/explore/structure/large_hill.json",
+    "data/liandong/advancement/journey/explore/structure/lich_tower.json",
+    "data/liandong/advancement/journey/explore/structure/mage_tower.json",
+    "data/liandong/advancement/journey/explore/structure/manor.json",
+    "data/liandong/advancement/journey/explore/structure/medium_hill.json",
+    "data/liandong/advancement/journey/explore/structure/mineshaft.json",
+    "data/liandong/advancement/journey/explore/structure/mining_outpost.json",
+    "data/liandong/advancement/journey/explore/structure/monastery.json",
+    "data/liandong/advancement/journey/explore/structure/monument.json",
+    "data/liandong/advancement/journey/explore/structure/naga_courtyard.json",
+    "data/liandong/advancement/journey/explore/structure/ocean_ruin.json",
+    "data/liandong/advancement/journey/explore/structure/outpost.json",
+    "data/liandong/advancement/journey/explore/structure/portal.json",
+    "data/liandong/advancement/journey/explore/structure/pyromancer.json",
+    "data/liandong/advancement/journey/explore/structure/quest_grove.json",
+    "data/liandong/advancement/journey/explore/structure/refinery.json",
+    "data/liandong/advancement/journey/explore/structure/ruins.json",
+    "data/liandong/advancement/journey/explore/structure/shipwreck.json",
+    "data/liandong/advancement/journey/explore/structure/small_dungeon.json",
+    "data/liandong/advancement/journey/explore/structure/sunken_tower.json",
+    "data/liandong/advancement/journey/explore/structure/trial.json",
+    "data/liandong/advancement/journey/explore/structure/twilight_hill.json",
+    "data/liandong/advancement/journey/explore/structure/ug_camp.json",
+    "data/liandong/advancement/journey/explore/structure/ug_catacombs.json",
+    "data/liandong/advancement/journey/explore/structure/ug_mine.json",
+    "data/liandong/advancement/journey/explore/structure/ug_vestige.json",
+    "data/liandong/advancement/journey/explore/structure/village.json",
+    "data/liandong/advancement/journey/explore/structure/wrought.json",
+    "data/liandong/advancement/journey/explore_tier_0_born_in_chaos_v1.json",
+    "data/liandong/advancement/journey/explore_tier_0_born_in_chaos_v1_part_2.json",
+    "data/liandong/advancement/journey/explore_tier_0_minecraft.json",
+    "data/liandong/advancement/journey/explore_tier_0_nova_structures.json",
+    "data/liandong/advancement/journey/explore_tier_0_nova_structures_part_2.json",
+    "data/liandong/advancement/journey/explore_tier_0_supplementaries.json",
+    "data/liandong/advancement/journey/explore_tier_0_terralith.json",
+    "data/liandong/advancement/journey/explore_tier_0_terralith_part_2.json",
+    "data/liandong/advancement/journey/explore_tier_1_ae2.json",
+    "data/liandong/advancement/journey/explore_tier_1_betterdungeons.json",
+    "data/liandong/advancement/journey/explore_tier_1_betterwitchhuts.json",
+    "data/liandong/advancement/journey/explore_tier_1_born_in_chaos_v1.json",
+    "data/liandong/advancement/journey/explore_tier_1_born_in_chaos_v1_part_2.json",
+    "data/liandong/advancement/journey/explore_tier_1_butchery.json",
+    "data/liandong/advancement/journey/explore_tier_1_dungeons_arise.json",
+    "data/liandong/advancement/journey/explore_tier_1_friendsandfoes.json",
+    "data/liandong/advancement/journey/explore_tier_1_minecraft.json",
+    "data/liandong/advancement/journey/explore_tier_1_nova_structures.json",
+    "data/liandong/advancement/journey/explore_tier_1_nova_structures_part_2.json",
+    "data/liandong/advancement/journey/explore_tier_1_supplementaries.json",
+    "data/liandong/advancement/journey/explore_tier_2_apotheosis.json",
+    "data/liandong/advancement/journey/explore_tier_2_apotheosis_part_2.json",
+    "data/liandong/advancement/journey/explore_tier_2_ars_additions.json",
+    "data/liandong/advancement/journey/explore_tier_2_betterstrongholds.json",
+    "data/liandong/advancement/journey/explore_tier_2_irons_spellbooks.json",
+    "data/liandong/advancement/journey/explore_tier_2_irons_spellbooks_part_2.json",
+    "data/liandong/advancement/journey/explore_tier_2_nova_structures.json",
+    "data/liandong/advancement/journey/explore_tier_2_nova_structures_part_2.json",
+    "data/liandong/advancement/journey/explore_tier_3_born_in_chaos_v1.json",
+    "data/liandong/advancement/journey/explore_tier_3_dungeons_arise.json",
+    "data/liandong/advancement/journey/explore_tier_3_dungeons_arise_part_2.json",
+    "data/liandong/advancement/journey/explore_tier_3_nova_structures.json",
+    "data/liandong/advancement/journey/explore_tier_4_cataclysm.json",
+    "data/liandong/advancement/journey/explore_tier_4_cataclysm_part_2.json",
+    "data/liandong/advancement/journey/explore_tier_4_minecraft.json",
+    "data/liandong/advancement/journey/furnace.json",
+    "data/liandong/advancement/journey/waterskin.json",
+    "data/liandong/apothic_elites/hunting/hunting_archer.json",
+    "data/liandong/apothic_elites/hunting/hunting_zombie.json",
+    "data/liandong/dimension/hunting.json",
+    "data/liandong/dimension_type/hunting.json",
+    "data/liandong/enhancedcelestials/lunar/dimension_settings/hunting.json",
+    "data/liandong/enhancedcelestials/lunar/event/hunting_blood_moon.json",
+    "data/liandong/gateways/boss_harbinger.json",
+    "data/liandong/gateways/boss_remnant.json",
+    "data/liandong/gateways/epoch_1.json",
+    "data/liandong/loot_table/hunting/supply_1.json",
+    "data/liandong/loot_table/hunting/supply_2.json",
+    "data/liandong/loot_table/tier/tier_1.json",
+    "data/liandong/loot_table/tier/tier_2.json",
+    "data/liandong/loot_table/tier/tier_3.json",
+    "data/liandong/loot_table/tier/tier_4.json",
+    "data/liandong/neoforge/biome_modifier/wild_rice_waterside.json",
+    "data/liandong/puffish_skills/categories/arcane/category.json",
+    "data/liandong/puffish_skills/categories/arcane/experience.json",
+    "data/liandong/puffish_skills/categories/combat/category.json",
+    "data/liandong/puffish_skills/categories/combat/experience.json",
+    "data/liandong/puffish_skills/categories/engineering/category.json",
+    "data/liandong/puffish_skills/categories/engineering/experience.json",
+    "data/liandong/puffish_skills/categories/farming/category.json",
+    "data/liandong/puffish_skills/categories/farming/experience.json",
+    "data/liandong/puffish_skills/categories/fishing/category.json",
+    "data/liandong/puffish_skills/categories/fishing/experience.json",
+    "data/liandong/puffish_skills/categories/husbandry/category.json",
+    "data/liandong/puffish_skills/categories/husbandry/experience.json",
+    "data/liandong/puffish_skills/categories/mining/category.json",
+    "data/liandong/puffish_skills/categories/mining/experience.json",
+    "data/liandong/puffish_skills/categories/sorcery/category.json",
+    "data/liandong/puffish_skills/categories/sorcery/connections.json",
+    "data/liandong/puffish_skills/categories/sorcery/definitions.json",
+    "data/liandong/puffish_skills/categories/sorcery/experience.json",
+    "data/liandong/puffish_skills/categories/sorcery/skills.json",
+    "data/liandong/puffish_skills/categories/spellcraft/category.json",
+    "data/liandong/puffish_skills/categories/spellcraft/connections.json",
+    "data/liandong/puffish_skills/categories/spellcraft/definitions.json",
+    "data/liandong/puffish_skills/categories/spellcraft/experience.json",
+    "data/liandong/puffish_skills/categories/spellcraft/skills.json",
+    "data/liandong/puffish_skills/config.json",
+    "data/liandong/tags/worldgen/structure/hunting_ruin.json",
+    "data/liandong/worldgen/biome/hunting.json",
+    "data/liandong/worldgen/configured_feature/patch_wild_rice_waterside.json",
+    "data/liandong/worldgen/placed_feature/patch_wild_rice_waterside.json",
+    "data/liandong/worldgen/structure/hunting_ruin.json",
+    "data/liandong/worldgen/structure_set/hunting_ruins.json",
+    "data/minecraft/tags/worldgen/biome/has_structure/ruined_portal_standard.json",
+    "assets/kubejs/textures/block/hearth.png",
+    "assets/kubejs/textures/item/epoch_relic_1.png",
+    "assets/kubejs/textures/item/mark_bone.png",
+    "assets/kubejs/textures/item/mark_rot.png",
+    "assets/kubejs/textures/item/mark_void.png",
+    "assets/kubejs/textures/item/resonant_mechanism.png",
+    "assets/kubejs/textures/item/sealed_component.png",
+    "assets/kubejs/textures/item/server_menu.png",
+    "assets/kubejs/textures/item/tinder.png",
+    "assets/kubejs/textures/item/token_bone.png",
+    "assets/kubejs/textures/item/token_rot.png",
+    "assets/kubejs/textures/item/token_void.png",
+    "assets/puffish_skills/lang/zh_cn.json"
+  ],
+  "phases": {
+    "setup": {
+      "checks": {
+        "在线生存玩家与场地就绪": true,
+        "未登记原生玩家同步收藏入口仍可用": true
+      },
+      "notes": {},
+      "error": ""
+    },
+    "cut": {
+      "checks": {
+        "在线生存玩家与场地就绪": true,
+        "未登记原生玩家同步收藏入口仍可用": true,
+        "首档准备未领且种植计数49": true,
+        "真实START收割成熟小麦并达到50": true,
+        "成熟麦真实采集即时增加3农耕经验": true,
+        "真实收割同tick退出并重登入服": true,
+        "重登后领取仍在等待tick": true
+      },
+      "notes": {
+        "首档动作前后": {
+          "moneyBefore": 0,
+          "moneyAfterHarvest": 0,
+          "moneyAfterRelog": 0,
+          "xpBefore": 0,
+          "xpAfterHarvest": 3,
+          "xpAfterRelog": 3,
+          "claimedAfterRelog": 0
+        },
+        "首档夹具": "预设成熟作物计数49、随后真实 START 收割；未模拟49次自然收成。"
+      },
+      "error": ""
+    },
+    "after": {
+      "checks": {
+        "在线生存玩家与场地就绪": true,
+        "未登记原生玩家同步收藏入口仍可用": true,
+        "首档准备未领且种植计数49": true,
+        "真实START收割成熟小麦并达到50": true,
+        "成熟麦真实采集即时增加3农耕经验": true,
+        "真实收割同tick退出并重登入服": true,
+        "重登后领取仍在等待tick": true,
+        "当前玩家首档只收5铜及10农耕经验": true,
+        "旧退出对象未被延迟回调修改": true,
+        "退出时真实玩家文件未被影子回调覆写": true
+      },
+      "notes": {
+        "首档动作前后": {
+          "moneyBefore": 0,
+          "moneyAfterHarvest": 0,
+          "moneyAfterRelog": 0,
+          "xpBefore": 0,
+          "xpAfterHarvest": 3,
+          "xpAfterRelog": 3,
+          "claimedAfterRelog": 0
+        },
+        "首档夹具": "预设成熟作物计数49、随后真实 START 收割；未模拟49次自然收成。"
+      },
+      "error": ""
+    },
+    "respawn": {
+      "checks": {
+        "在线生存玩家与场地就绪": true,
+        "未登记原生玩家同步收藏入口仍可用": true,
+        "首档准备未领且种植计数49": true,
+        "真实START收割成熟小麦并达到50": true,
+        "成熟麦真实采集即时增加3农耕经验": true,
+        "真实收割同tick退出并重登入服": true,
+        "重登后领取仍在等待tick": true,
+        "当前玩家首档只收5铜及10农耕经验": true,
+        "旧退出对象未被延迟回调修改": true,
+        "退出时真实玩家文件未被影子回调覆写": true,
+        "重复排队不重复发放首档": true,
+        "第二档真实START收割达到250": true,
+        "收割同tick真实重生替换玩家": true
+      },
+      "notes": {
+        "首档动作前后": {
+          "moneyBefore": 0,
+          "moneyAfterHarvest": 0,
+          "moneyAfterRelog": 0,
+          "xpBefore": 0,
+          "xpAfterHarvest": 3,
+          "xpAfterRelog": 3,
+          "claimedAfterRelog": 0
+        },
+        "首档夹具": "预设成熟作物计数49、随后真实 START 收割；未模拟49次自然收成。",
+        "重生分量": {
+          "before": {
+            "tick": 98,
+            "playerTick": 67,
+            "harvested": 250,
+            "claimed": 1,
+            "data": "{ld_civilization:{legacy_level:0,legacy_stage:0,stage:0,verified_max:0,version:1},ld_growth_balance_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_retained_xp:0L,ld_growth_version:2,ld_growth_xp:5L,ld_hub_seen:1b,ld_legacy_xp:0L,ld_level_activity_totals:{agriculture:1L},ld_level_week:{last_activity:\"minecraft:overworld/-240/220/48/undefined\",remainder:0,used:1,week:2967L},ld_migration_version:2,liandong_col_claimed:{wheat:1},liandong_col_harvest:{wheat:250},liandong_skill_reward_levels:{combat:0,engineering:0,farming:0,fishing:0,husbandry:0,mining:0,sorcery:0,spellcraft:0},liandong_skill_split:{completed:1b,old_level:0,old_total:0,sorcery_after_level:0,sorcery_before:0,sorcery_before_level:0,sorcery_target:0,spellcraft_after_level:0,spellcraft_before:0,spellcraft_before_level:0,spellcraft_target:0,version:2},liandong_skill_version:2,liandong_skills_v1:1b,liandong_station_intro:1b}",
+            "dim": "minecraft:overworld"
+          },
+          "after": {
+            "tick": 98,
+            "playerTick": 0,
+            "sameObject": false,
+            "online": true,
+            "listenerCurrent": true,
+            "harvested": 250,
+            "claimed": 1,
+            "data": "{ld_civilization:{legacy_level:0,legacy_stage:0,stage:0,verified_max:0,version:1},ld_growth_balance_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_retained_xp:0L,ld_growth_version:2,ld_growth_xp:5L,ld_hub_seen:1b,ld_legacy_xp:0L,ld_level_activity_totals:{agriculture:1L},ld_level_week:{last_activity:\"minecraft:overworld/-240/220/48/undefined\",remainder:0,used:1,week:2967L},ld_migration_version:2,liandong_col_claimed:{wheat:1},liandong_col_harvest:{wheat:250},liandong_skill_reward_levels:{combat:0,engineering:0,farming:0,fishing:0,husbandry:0,mining:0,sorcery:0,spellcraft:0},liandong_skill_split:{completed:1b,old_level:0,old_total:0,sorcery_after_level:0,sorcery_before:0,sorcery_before_level:0,sorcery_target:0,spellcraft_after_level:0,spellcraft_before:0,spellcraft_before_level:0,spellcraft_target:0,version:2},liandong_skill_version:2,liandong_skills_v1:1b,liandong_station_intro:1b}",
+            "dim": "minecraft:overworld"
+          }
+        },
+        "第二档夹具": "预设累计249后真实 START 收割；死亡由测试伤害准备，不模拟正常战斗致死。"
+      },
+      "error": ""
+    },
+    "repeat_prepare": {
+      "checks": {
+        "在线生存玩家与场地就绪": true,
+        "未登记原生玩家同步收藏入口仍可用": true,
+        "首档准备未领且种植计数49": true,
+        "真实START收割成熟小麦并达到50": true,
+        "成熟麦真实采集即时增加3农耕经验": true,
+        "真实收割同tick退出并重登入服": true,
+        "重登后领取仍在等待tick": true,
+        "当前玩家首档只收5铜及10农耕经验": true,
+        "旧退出对象未被延迟回调修改": true,
+        "退出时真实玩家文件未被影子回调覆写": true,
+        "重复排队不重复发放首档": true,
+        "第二档真实START收割达到250": true,
+        "收割同tick真实重生替换玩家": true,
+        "重生连接推进新玩家且旧玩家不再tick": true,
+        "重生后当前玩家补领二档": true,
+        "重生回调仅用新实体且旧背包不发钱": true
+      },
+      "notes": {
+        "首档动作前后": {
+          "moneyBefore": 0,
+          "moneyAfterHarvest": 0,
+          "moneyAfterRelog": 0,
+          "xpBefore": 0,
+          "xpAfterHarvest": 3,
+          "xpAfterRelog": 3,
+          "claimedAfterRelog": 0
+        },
+        "首档夹具": "预设成熟作物计数49、随后真实 START 收割；未模拟49次自然收成。",
+        "重生分量": {
+          "before": {
+            "tick": 98,
+            "playerTick": 67,
+            "harvested": 250,
+            "claimed": 1,
+            "data": "{ld_civilization:{legacy_level:0,legacy_stage:0,stage:0,verified_max:0,version:1},ld_growth_balance_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_retained_xp:0L,ld_growth_version:2,ld_growth_xp:5L,ld_hub_seen:1b,ld_legacy_xp:0L,ld_level_activity_totals:{agriculture:1L},ld_level_week:{last_activity:\"minecraft:overworld/-240/220/48/undefined\",remainder:0,used:1,week:2967L},ld_migration_version:2,liandong_col_claimed:{wheat:1},liandong_col_harvest:{wheat:250},liandong_skill_reward_levels:{combat:0,engineering:0,farming:0,fishing:0,husbandry:0,mining:0,sorcery:0,spellcraft:0},liandong_skill_split:{completed:1b,old_level:0,old_total:0,sorcery_after_level:0,sorcery_before:0,sorcery_before_level:0,sorcery_target:0,spellcraft_after_level:0,spellcraft_before:0,spellcraft_before_level:0,spellcraft_target:0,version:2},liandong_skill_version:2,liandong_skills_v1:1b,liandong_station_intro:1b}",
+            "dim": "minecraft:overworld"
+          },
+          "after": {
+            "tick": 98,
+            "playerTick": 0,
+            "sameObject": false,
+            "online": true,
+            "listenerCurrent": true,
+            "harvested": 250,
+            "claimed": 1,
+            "data": "{ld_civilization:{legacy_level:0,legacy_stage:0,stage:0,verified_max:0,version:1},ld_growth_balance_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_retained_xp:0L,ld_growth_version:2,ld_growth_xp:5L,ld_hub_seen:1b,ld_legacy_xp:0L,ld_level_activity_totals:{agriculture:1L},ld_level_week:{last_activity:\"minecraft:overworld/-240/220/48/undefined\",remainder:0,used:1,week:2967L},ld_migration_version:2,liandong_col_claimed:{wheat:1},liandong_col_harvest:{wheat:250},liandong_skill_reward_levels:{combat:0,engineering:0,farming:0,fishing:0,husbandry:0,mining:0,sorcery:0,spellcraft:0},liandong_skill_split:{completed:1b,old_level:0,old_total:0,sorcery_after_level:0,sorcery_before:0,sorcery_before_level:0,sorcery_target:0,spellcraft_after_level:0,spellcraft_before:0,spellcraft_before_level:0,spellcraft_target:0,version:2},liandong_skill_version:2,liandong_skills_v1:1b,liandong_station_intro:1b}",
+            "dim": "minecraft:overworld"
+          }
+        },
+        "第二档夹具": "预设累计249后真实 START 收割；死亡由测试伤害准备，不模拟正常战斗致死。",
+        "重生等待后": {
+          "tick": 103,
+          "playerTick": 5,
+          "oldPlayerTick": 67,
+          "harvested": 250,
+          "claimed": 2,
+          "money": 15,
+          "xp": 46,
+          "dim": "liandong:hub"
+        },
+        "重生共享NBT与真实目标": {
+          "sharedRawData": true,
+          "trace": [
+            {
+              "old": false,
+              "current": true,
+              "tick": 98
+            }
+          ],
+          "oldMoneyBefore": 0,
+          "oldMoneyAfter": 0,
+          "oldDataBefore": "{ld_civilization:{legacy_level:0,legacy_stage:0,stage:0,verified_max:0,version:1},ld_growth_balance_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_retained_xp:0L,ld_growth_version:2,ld_growth_xp:5L,ld_hub_seen:1b,ld_legacy_xp:0L,ld_level_activity_totals:{agriculture:1L},ld_level_week:{last_activity:\"minecraft:overworld/-240/220/48/undefined\",remainder:0,used:1,week:2967L},ld_migration_version:2,liandong_col_claimed:{wheat:1},liandong_col_harvest:{wheat:250},liandong_skill_reward_levels:{combat:0,engineering:0,farming:0,fishing:0,husbandry:0,mining:0,sorcery:0,spellcraft:0},liandong_skill_split:{completed:1b,old_level:0,old_total:0,sorcery_after_level:0,sorcery_before:0,sorcery_before_level:0,sorcery_target:0,spellcraft_after_level:0,spellcraft_before:0,spellcraft_before_level:0,spellcraft_target:0,version:2},liandong_skill_version:2,liandong_skills_v1:1b,liandong_station_intro:1b}",
+          "oldDataAfter": "{ld_civilization:{legacy_level:0,legacy_stage:0,stage:0,verified_max:0,version:1},ld_growth_balance_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_retained_xp:0L,ld_growth_version:2,ld_growth_xp:13L,ld_hints:\"hint_hub\",ld_hub_seen:1b,ld_legacy_xp:0L,ld_level_activity_totals:{agriculture:1L},ld_level_week:{last_activity:\"minecraft:overworld/-240/220/48/undefined\",remainder:0,used:1,week:2967L},ld_migration_version:2,liandong_col_claimed:{wheat:2},liandong_col_harvest:{wheat:250},liandong_skill_reward_levels:{combat:0,engineering:0,farming:0,fishing:0,husbandry:0,mining:0,sorcery:0,spellcraft:0},liandong_skill_split:{completed:1b,old_level:0,old_total:0,sorcery_after_level:0,sorcery_before:0,sorcery_before_level:0,sorcery_target:0,spellcraft_after_level:0,spellcraft_before:0,spellcraft_before_level:0,spellcraft_target:0,version:2},liandong_skill_version:2,liandong_skills_v1:1b,liandong_station_intro:1b}"
+        },
+        "二档重复检查基线": {
+          "tick": 103,
+          "claimed": 2,
+          "money": 15,
+          "farmingXp": 46
+        }
+      },
+      "error": ""
+    },
+    "boss_prepare": {
+      "checks": {
+        "在线生存玩家与场地就绪": true,
+        "未登记原生玩家同步收藏入口仍可用": true,
+        "首档准备未领且种植计数49": true,
+        "真实START收割成熟小麦并达到50": true,
+        "成熟麦真实采集即时增加3农耕经验": true,
+        "真实收割同tick退出并重登入服": true,
+        "重登后领取仍在等待tick": true,
+        "当前玩家首档只收5铜及10农耕经验": true,
+        "旧退出对象未被延迟回调修改": true,
+        "退出时真实玩家文件未被影子回调覆写": true,
+        "重复排队不重复发放首档": true,
+        "第二档真实START收割达到250": true,
+        "收割同tick真实重生替换玩家": true,
+        "重生连接推进新玩家且旧玩家不再tick": true,
+        "重生后当前玩家补领二档": true,
+        "重生回调仅用新实体且旧背包不发钱": true,
+        "二档重复检查已跨tick": true,
+        "二档重复检查不重复发放": true
+      },
+      "notes": {
+        "首档动作前后": {
+          "moneyBefore": 0,
+          "moneyAfterHarvest": 0,
+          "moneyAfterRelog": 0,
+          "xpBefore": 0,
+          "xpAfterHarvest": 3,
+          "xpAfterRelog": 3,
+          "claimedAfterRelog": 0
+        },
+        "首档夹具": "预设成熟作物计数49、随后真实 START 收割；未模拟49次自然收成。",
+        "重生分量": {
+          "before": {
+            "tick": 98,
+            "playerTick": 67,
+            "harvested": 250,
+            "claimed": 1,
+            "data": "{ld_civilization:{legacy_level:0,legacy_stage:0,stage:0,verified_max:0,version:1},ld_growth_balance_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_retained_xp:0L,ld_growth_version:2,ld_growth_xp:5L,ld_hub_seen:1b,ld_legacy_xp:0L,ld_level_activity_totals:{agriculture:1L},ld_level_week:{last_activity:\"minecraft:overworld/-240/220/48/undefined\",remainder:0,used:1,week:2967L},ld_migration_version:2,liandong_col_claimed:{wheat:1},liandong_col_harvest:{wheat:250},liandong_skill_reward_levels:{combat:0,engineering:0,farming:0,fishing:0,husbandry:0,mining:0,sorcery:0,spellcraft:0},liandong_skill_split:{completed:1b,old_level:0,old_total:0,sorcery_after_level:0,sorcery_before:0,sorcery_before_level:0,sorcery_target:0,spellcraft_after_level:0,spellcraft_before:0,spellcraft_before_level:0,spellcraft_target:0,version:2},liandong_skill_version:2,liandong_skills_v1:1b,liandong_station_intro:1b}",
+            "dim": "minecraft:overworld"
+          },
+          "after": {
+            "tick": 98,
+            "playerTick": 0,
+            "sameObject": false,
+            "online": true,
+            "listenerCurrent": true,
+            "harvested": 250,
+            "claimed": 1,
+            "data": "{ld_civilization:{legacy_level:0,legacy_stage:0,stage:0,verified_max:0,version:1},ld_growth_balance_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_retained_xp:0L,ld_growth_version:2,ld_growth_xp:5L,ld_hub_seen:1b,ld_legacy_xp:0L,ld_level_activity_totals:{agriculture:1L},ld_level_week:{last_activity:\"minecraft:overworld/-240/220/48/undefined\",remainder:0,used:1,week:2967L},ld_migration_version:2,liandong_col_claimed:{wheat:1},liandong_col_harvest:{wheat:250},liandong_skill_reward_levels:{combat:0,engineering:0,farming:0,fishing:0,husbandry:0,mining:0,sorcery:0,spellcraft:0},liandong_skill_split:{completed:1b,old_level:0,old_total:0,sorcery_after_level:0,sorcery_before:0,sorcery_before_level:0,sorcery_target:0,spellcraft_after_level:0,spellcraft_before:0,spellcraft_before_level:0,spellcraft_target:0,version:2},liandong_skill_version:2,liandong_skills_v1:1b,liandong_station_intro:1b}",
+            "dim": "minecraft:overworld"
+          }
+        },
+        "第二档夹具": "预设累计249后真实 START 收割；死亡由测试伤害准备，不模拟正常战斗致死。",
+        "重生等待后": {
+          "tick": 103,
+          "playerTick": 5,
+          "oldPlayerTick": 67,
+          "harvested": 250,
+          "claimed": 2,
+          "money": 15,
+          "xp": 46,
+          "dim": "liandong:hub"
+        },
+        "重生共享NBT与真实目标": {
+          "sharedRawData": true,
+          "trace": [
+            {
+              "old": false,
+              "current": true,
+              "tick": 98
+            }
+          ],
+          "oldMoneyBefore": 0,
+          "oldMoneyAfter": 0,
+          "oldDataBefore": "{ld_civilization:{legacy_level:0,legacy_stage:0,stage:0,verified_max:0,version:1},ld_growth_balance_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_retained_xp:0L,ld_growth_version:2,ld_growth_xp:5L,ld_hub_seen:1b,ld_legacy_xp:0L,ld_level_activity_totals:{agriculture:1L},ld_level_week:{last_activity:\"minecraft:overworld/-240/220/48/undefined\",remainder:0,used:1,week:2967L},ld_migration_version:2,liandong_col_claimed:{wheat:1},liandong_col_harvest:{wheat:250},liandong_skill_reward_levels:{combat:0,engineering:0,farming:0,fishing:0,husbandry:0,mining:0,sorcery:0,spellcraft:0},liandong_skill_split:{completed:1b,old_level:0,old_total:0,sorcery_after_level:0,sorcery_before:0,sorcery_before_level:0,sorcery_target:0,spellcraft_after_level:0,spellcraft_before:0,spellcraft_before_level:0,spellcraft_target:0,version:2},liandong_skill_version:2,liandong_skills_v1:1b,liandong_station_intro:1b}",
+          "oldDataAfter": "{ld_civilization:{legacy_level:0,legacy_stage:0,stage:0,verified_max:0,version:1},ld_growth_balance_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_retained_xp:0L,ld_growth_version:2,ld_growth_xp:13L,ld_hints:\"hint_hub\",ld_hub_seen:1b,ld_legacy_xp:0L,ld_level_activity_totals:{agriculture:1L},ld_level_week:{last_activity:\"minecraft:overworld/-240/220/48/undefined\",remainder:0,used:1,week:2967L},ld_migration_version:2,liandong_col_claimed:{wheat:2},liandong_col_harvest:{wheat:250},liandong_skill_reward_levels:{combat:0,engineering:0,farming:0,fishing:0,husbandry:0,mining:0,sorcery:0,spellcraft:0},liandong_skill_split:{completed:1b,old_level:0,old_total:0,sorcery_after_level:0,sorcery_before:0,sorcery_before_level:0,sorcery_target:0,spellcraft_after_level:0,spellcraft_before:0,spellcraft_before_level:0,spellcraft_target:0,version:2},liandong_skill_version:2,liandong_skills_v1:1b,liandong_station_intro:1b}"
+        },
+        "二档重复检查基线": {
+          "tick": 103,
+          "claimed": 2,
+          "money": 15,
+          "farmingXp": 46
+        },
+        "二档重复检查结果": {
+          "tick": 171,
+          "elapsedTicks": 68,
+          "claimed": 2,
+          "money": 15,
+          "farmingXp": 46
+        }
+      },
+      "error": ""
+    },
+    "boss": {
+      "checks": {
+        "在线生存玩家与场地就绪": true,
+        "未登记原生玩家同步收藏入口仍可用": true,
+        "首档准备未领且种植计数49": true,
+        "真实START收割成熟小麦并达到50": true,
+        "成熟麦真实采集即时增加3农耕经验": true,
+        "真实收割同tick退出并重登入服": true,
+        "重登后领取仍在等待tick": true,
+        "当前玩家首档只收5铜及10农耕经验": true,
+        "旧退出对象未被延迟回调修改": true,
+        "退出时真实玩家文件未被影子回调覆写": true,
+        "重复排队不重复发放首档": true,
+        "第二档真实START收割达到250": true,
+        "收割同tick真实重生替换玩家": true,
+        "重生连接推进新玩家且旧玩家不再tick": true,
+        "重生后当前玩家补领二档": true,
+        "重生回调仅用新实体且旧背包不发钱": true,
+        "二档重复检查已跨tick": true,
+        "二档重复检查不重复发放": true,
+        "首领攻击在同一主世界且近距": true,
+        "首领武器占用真实空热栏且钱包物品无损": true,
+        "生存玩家真实攻击击败首领": true,
+        "击杀同tick退出重登入服": true
+      },
+      "notes": {
+        "首档动作前后": {
+          "moneyBefore": 0,
+          "moneyAfterHarvest": 0,
+          "moneyAfterRelog": 0,
+          "xpBefore": 0,
+          "xpAfterHarvest": 3,
+          "xpAfterRelog": 3,
+          "claimedAfterRelog": 0
+        },
+        "首档夹具": "预设成熟作物计数49、随后真实 START 收割；未模拟49次自然收成。",
+        "重生分量": {
+          "before": {
+            "tick": 98,
+            "playerTick": 67,
+            "harvested": 250,
+            "claimed": 1,
+            "data": "{ld_civilization:{legacy_level:0,legacy_stage:0,stage:0,verified_max:0,version:1},ld_growth_balance_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_retained_xp:0L,ld_growth_version:2,ld_growth_xp:5L,ld_hub_seen:1b,ld_legacy_xp:0L,ld_level_activity_totals:{agriculture:1L},ld_level_week:{last_activity:\"minecraft:overworld/-240/220/48/undefined\",remainder:0,used:1,week:2967L},ld_migration_version:2,liandong_col_claimed:{wheat:1},liandong_col_harvest:{wheat:250},liandong_skill_reward_levels:{combat:0,engineering:0,farming:0,fishing:0,husbandry:0,mining:0,sorcery:0,spellcraft:0},liandong_skill_split:{completed:1b,old_level:0,old_total:0,sorcery_after_level:0,sorcery_before:0,sorcery_before_level:0,sorcery_target:0,spellcraft_after_level:0,spellcraft_before:0,spellcraft_before_level:0,spellcraft_target:0,version:2},liandong_skill_version:2,liandong_skills_v1:1b,liandong_station_intro:1b}",
+            "dim": "minecraft:overworld"
+          },
+          "after": {
+            "tick": 98,
+            "playerTick": 0,
+            "sameObject": false,
+            "online": true,
+            "listenerCurrent": true,
+            "harvested": 250,
+            "claimed": 1,
+            "data": "{ld_civilization:{legacy_level:0,legacy_stage:0,stage:0,verified_max:0,version:1},ld_growth_balance_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_retained_xp:0L,ld_growth_version:2,ld_growth_xp:5L,ld_hub_seen:1b,ld_legacy_xp:0L,ld_level_activity_totals:{agriculture:1L},ld_level_week:{last_activity:\"minecraft:overworld/-240/220/48/undefined\",remainder:0,used:1,week:2967L},ld_migration_version:2,liandong_col_claimed:{wheat:1},liandong_col_harvest:{wheat:250},liandong_skill_reward_levels:{combat:0,engineering:0,farming:0,fishing:0,husbandry:0,mining:0,sorcery:0,spellcraft:0},liandong_skill_split:{completed:1b,old_level:0,old_total:0,sorcery_after_level:0,sorcery_before:0,sorcery_before_level:0,sorcery_target:0,spellcraft_after_level:0,spellcraft_before:0,spellcraft_before_level:0,spellcraft_target:0,version:2},liandong_skill_version:2,liandong_skills_v1:1b,liandong_station_intro:1b}",
+            "dim": "minecraft:overworld"
+          }
+        },
+        "第二档夹具": "预设累计249后真实 START 收割；死亡由测试伤害准备，不模拟正常战斗致死。",
+        "重生等待后": {
+          "tick": 103,
+          "playerTick": 5,
+          "oldPlayerTick": 67,
+          "harvested": 250,
+          "claimed": 2,
+          "money": 15,
+          "xp": 46,
+          "dim": "liandong:hub"
+        },
+        "重生共享NBT与真实目标": {
+          "sharedRawData": true,
+          "trace": [
+            {
+              "old": false,
+              "current": true,
+              "tick": 98
+            }
+          ],
+          "oldMoneyBefore": 0,
+          "oldMoneyAfter": 0,
+          "oldDataBefore": "{ld_civilization:{legacy_level:0,legacy_stage:0,stage:0,verified_max:0,version:1},ld_growth_balance_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_retained_xp:0L,ld_growth_version:2,ld_growth_xp:5L,ld_hub_seen:1b,ld_legacy_xp:0L,ld_level_activity_totals:{agriculture:1L},ld_level_week:{last_activity:\"minecraft:overworld/-240/220/48/undefined\",remainder:0,used:1,week:2967L},ld_migration_version:2,liandong_col_claimed:{wheat:1},liandong_col_harvest:{wheat:250},liandong_skill_reward_levels:{combat:0,engineering:0,farming:0,fishing:0,husbandry:0,mining:0,sorcery:0,spellcraft:0},liandong_skill_split:{completed:1b,old_level:0,old_total:0,sorcery_after_level:0,sorcery_before:0,sorcery_before_level:0,sorcery_target:0,spellcraft_after_level:0,spellcraft_before:0,spellcraft_before_level:0,spellcraft_target:0,version:2},liandong_skill_version:2,liandong_skills_v1:1b,liandong_station_intro:1b}",
+          "oldDataAfter": "{ld_civilization:{legacy_level:0,legacy_stage:0,stage:0,verified_max:0,version:1},ld_growth_balance_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_retained_xp:0L,ld_growth_version:2,ld_growth_xp:13L,ld_hints:\"hint_hub\",ld_hub_seen:1b,ld_legacy_xp:0L,ld_level_activity_totals:{agriculture:1L},ld_level_week:{last_activity:\"minecraft:overworld/-240/220/48/undefined\",remainder:0,used:1,week:2967L},ld_migration_version:2,liandong_col_claimed:{wheat:2},liandong_col_harvest:{wheat:250},liandong_skill_reward_levels:{combat:0,engineering:0,farming:0,fishing:0,husbandry:0,mining:0,sorcery:0,spellcraft:0},liandong_skill_split:{completed:1b,old_level:0,old_total:0,sorcery_after_level:0,sorcery_before:0,sorcery_before_level:0,sorcery_target:0,spellcraft_after_level:0,spellcraft_before:0,spellcraft_before_level:0,spellcraft_target:0,version:2},liandong_skill_version:2,liandong_skills_v1:1b,liandong_station_intro:1b}"
+        },
+        "二档重复检查基线": {
+          "tick": 103,
+          "claimed": 2,
+          "money": 15,
+          "farmingXp": 46
+        },
+        "二档重复检查结果": {
+          "tick": 171,
+          "elapsedTicks": 68,
+          "claimed": 2,
+          "money": 15,
+          "farmingXp": 46
+        },
+        "首领武器准备前后": {
+          "selectedBefore": 0,
+          "selectedAfter": 2,
+          "emptySlot": 2,
+          "moneyBefore": 15,
+          "moneyAfter": 15,
+          "hotbarBefore": [
+            {
+              "slot": 0,
+              "id": "lightmanscurrency:coin_iron",
+              "count": 1
+            },
+            {
+              "slot": 1,
+              "id": "lightmanscurrency:coin_copper",
+              "count": 5
+            },
+            {
+              "slot": 2,
+              "id": "minecraft:air",
+              "count": 0
+            },
+            {
+              "slot": 3,
+              "id": "minecraft:air",
+              "count": 0
+            },
+            {
+              "slot": 4,
+              "id": "minecraft:air",
+              "count": 0
+            },
+            {
+              "slot": 5,
+              "id": "minecraft:air",
+              "count": 0
+            },
+            {
+              "slot": 6,
+              "id": "minecraft:air",
+              "count": 0
+            },
+            {
+              "slot": 7,
+              "id": "minecraft:air",
+              "count": 0
+            },
+            {
+              "slot": 8,
+              "id": "minecraft:air",
+              "count": 0
+            }
+          ],
+          "hotbarAfter": [
+            {
+              "slot": 0,
+              "id": "lightmanscurrency:coin_iron",
+              "count": 1
+            },
+            {
+              "slot": 1,
+              "id": "lightmanscurrency:coin_copper",
+              "count": 5
+            },
+            {
+              "slot": 2,
+              "id": "minecraft:stone_sword",
+              "count": 1
+            },
+            {
+              "slot": 3,
+              "id": "minecraft:air",
+              "count": 0
+            },
+            {
+              "slot": 4,
+              "id": "minecraft:air",
+              "count": 0
+            },
+            {
+              "slot": 5,
+              "id": "minecraft:air",
+              "count": 0
+            },
+            {
+              "slot": 6,
+              "id": "minecraft:air",
+              "count": 0
+            },
+            {
+              "slot": 7,
+              "id": "minecraft:air",
+              "count": 0
+            },
+            {
+              "slot": 8,
+              "id": "minecraft:air",
+              "count": 0
+            }
+          ],
+          "otherSlotsUnchanged": true
+        },
+        "首领夹具": "远古守卫者由隔离世界生成并设为1生命，击杀使用实际生存玩家攻击。"
+      },
+      "error": ""
+    },
+    "finish": {
+      "checks": {
+        "在线生存玩家与场地就绪": true,
+        "未登记原生玩家同步收藏入口仍可用": true,
+        "首档准备未领且种植计数49": true,
+        "真实START收割成熟小麦并达到50": true,
+        "成熟麦真实采集即时增加3农耕经验": true,
+        "真实收割同tick退出并重登入服": true,
+        "重登后领取仍在等待tick": true,
+        "当前玩家首档只收5铜及10农耕经验": true,
+        "旧退出对象未被延迟回调修改": true,
+        "退出时真实玩家文件未被影子回调覆写": true,
+        "重复排队不重复发放首档": true,
+        "第二档真实START收割达到250": true,
+        "收割同tick真实重生替换玩家": true,
+        "重生连接推进新玩家且旧玩家不再tick": true,
+        "重生后当前玩家补领二档": true,
+        "重生回调仅用新实体且旧背包不发钱": true,
+        "二档重复检查已跨tick": true,
+        "二档重复检查不重复发放": true,
+        "首领攻击在同一主世界且近距": true,
+        "首领武器占用真实空热栏且钱包物品无损": true,
+        "生存玩家真实攻击击败首领": true,
+        "击杀同tick退出重登入服": true,
+        "首领延迟回调绑定重登玩家": true,
+        "首领真实统计与成长有效": true,
+        "首领旧对象与磁盘不被回调改写": true
+      },
+      "notes": {
+        "首档动作前后": {
+          "moneyBefore": 0,
+          "moneyAfterHarvest": 0,
+          "moneyAfterRelog": 0,
+          "xpBefore": 0,
+          "xpAfterHarvest": 3,
+          "xpAfterRelog": 3,
+          "claimedAfterRelog": 0
+        },
+        "首档夹具": "预设成熟作物计数49、随后真实 START 收割；未模拟49次自然收成。",
+        "重生分量": {
+          "before": {
+            "tick": 98,
+            "playerTick": 67,
+            "harvested": 250,
+            "claimed": 1,
+            "data": "{ld_civilization:{legacy_level:0,legacy_stage:0,stage:0,verified_max:0,version:1},ld_growth_balance_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_retained_xp:0L,ld_growth_version:2,ld_growth_xp:5L,ld_hub_seen:1b,ld_legacy_xp:0L,ld_level_activity_totals:{agriculture:1L},ld_level_week:{last_activity:\"minecraft:overworld/-240/220/48/undefined\",remainder:0,used:1,week:2967L},ld_migration_version:2,liandong_col_claimed:{wheat:1},liandong_col_harvest:{wheat:250},liandong_skill_reward_levels:{combat:0,engineering:0,farming:0,fishing:0,husbandry:0,mining:0,sorcery:0,spellcraft:0},liandong_skill_split:{completed:1b,old_level:0,old_total:0,sorcery_after_level:0,sorcery_before:0,sorcery_before_level:0,sorcery_target:0,spellcraft_after_level:0,spellcraft_before:0,spellcraft_before_level:0,spellcraft_target:0,version:2},liandong_skill_version:2,liandong_skills_v1:1b,liandong_station_intro:1b}",
+            "dim": "minecraft:overworld"
+          },
+          "after": {
+            "tick": 98,
+            "playerTick": 0,
+            "sameObject": false,
+            "online": true,
+            "listenerCurrent": true,
+            "harvested": 250,
+            "claimed": 1,
+            "data": "{ld_civilization:{legacy_level:0,legacy_stage:0,stage:0,verified_max:0,version:1},ld_growth_balance_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_retained_xp:0L,ld_growth_version:2,ld_growth_xp:5L,ld_hub_seen:1b,ld_legacy_xp:0L,ld_level_activity_totals:{agriculture:1L},ld_level_week:{last_activity:\"minecraft:overworld/-240/220/48/undefined\",remainder:0,used:1,week:2967L},ld_migration_version:2,liandong_col_claimed:{wheat:1},liandong_col_harvest:{wheat:250},liandong_skill_reward_levels:{combat:0,engineering:0,farming:0,fishing:0,husbandry:0,mining:0,sorcery:0,spellcraft:0},liandong_skill_split:{completed:1b,old_level:0,old_total:0,sorcery_after_level:0,sorcery_before:0,sorcery_before_level:0,sorcery_target:0,spellcraft_after_level:0,spellcraft_before:0,spellcraft_before_level:0,spellcraft_target:0,version:2},liandong_skill_version:2,liandong_skills_v1:1b,liandong_station_intro:1b}",
+            "dim": "minecraft:overworld"
+          }
+        },
+        "第二档夹具": "预设累计249后真实 START 收割；死亡由测试伤害准备，不模拟正常战斗致死。",
+        "重生等待后": {
+          "tick": 103,
+          "playerTick": 5,
+          "oldPlayerTick": 67,
+          "harvested": 250,
+          "claimed": 2,
+          "money": 15,
+          "xp": 46,
+          "dim": "liandong:hub"
+        },
+        "重生共享NBT与真实目标": {
+          "sharedRawData": true,
+          "trace": [
+            {
+              "old": false,
+              "current": true,
+              "tick": 98
+            }
+          ],
+          "oldMoneyBefore": 0,
+          "oldMoneyAfter": 0,
+          "oldDataBefore": "{ld_civilization:{legacy_level:0,legacy_stage:0,stage:0,verified_max:0,version:1},ld_growth_balance_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_retained_xp:0L,ld_growth_version:2,ld_growth_xp:5L,ld_hub_seen:1b,ld_legacy_xp:0L,ld_level_activity_totals:{agriculture:1L},ld_level_week:{last_activity:\"minecraft:overworld/-240/220/48/undefined\",remainder:0,used:1,week:2967L},ld_migration_version:2,liandong_col_claimed:{wheat:1},liandong_col_harvest:{wheat:250},liandong_skill_reward_levels:{combat:0,engineering:0,farming:0,fishing:0,husbandry:0,mining:0,sorcery:0,spellcraft:0},liandong_skill_split:{completed:1b,old_level:0,old_total:0,sorcery_after_level:0,sorcery_before:0,sorcery_before_level:0,sorcery_target:0,spellcraft_after_level:0,spellcraft_before:0,spellcraft_before_level:0,spellcraft_target:0,version:2},liandong_skill_version:2,liandong_skills_v1:1b,liandong_station_intro:1b}",
+          "oldDataAfter": "{ld_civilization:{legacy_level:0,legacy_stage:0,stage:0,verified_max:0,version:1},ld_growth_balance_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_migration:{previous_credited:0L,previous_high_water:0L,previous_level:0,previous_stage:0,previous_verified_max:0,previous_version:0,previous_xp:0L,retained_xp:0L,time:1794615484553L},ld_growth_retained_xp:0L,ld_growth_version:2,ld_growth_xp:13L,ld_hints:\"hint_hub\",ld_hub_seen:1b,ld_legacy_xp:0L,ld_level_activity_totals:{agriculture:1L},ld_level_week:{last_activity:\"minecraft:overworld/-240/220/48/undefined\",remainder:0,used:1,week:2967L},ld_migration_version:2,liandong_col_claimed:{wheat:2},liandong_col_harvest:{wheat:250},liandong_skill_reward_levels:{combat:0,engineering:0,farming:0,fishing:0,husbandry:0,mining:0,sorcery:0,spellcraft:0},liandong_skill_split:{completed:1b,old_level:0,old_total:0,sorcery_after_level:0,sorcery_before:0,sorcery_before_level:0,sorcery_target:0,spellcraft_after_level:0,spellcraft_before:0,spellcraft_before_level:0,spellcraft_target:0,version:2},liandong_skill_version:2,liandong_skills_v1:1b,liandong_station_intro:1b}"
+        },
+        "二档重复检查基线": {
+          "tick": 103,
+          "claimed": 2,
+          "money": 15,
+          "farmingXp": 46
+        },
+        "二档重复检查结果": {
+          "tick": 171,
+          "elapsedTicks": 68,
+          "claimed": 2,
+          "money": 15,
+          "farmingXp": 46
+        },
+        "首领武器准备前后": {
+          "selectedBefore": 0,
+          "selectedAfter": 2,
+          "emptySlot": 2,
+          "moneyBefore": 15,
+          "moneyAfter": 15,
+          "hotbarBefore": [
+            {
+              "slot": 0,
+              "id": "lightmanscurrency:coin_iron",
+              "count": 1
+            },
+            {
+              "slot": 1,
+              "id": "lightmanscurrency:coin_copper",
+              "count": 5
+            },
+            {
+              "slot": 2,
+              "id": "minecraft:air",
+              "count": 0
+            },
+            {
+              "slot": 3,
+              "id": "minecraft:air",
+              "count": 0
+            },
+            {
+              "slot": 4,
+              "id": "minecraft:air",
+              "count": 0
+            },
+            {
+              "slot": 5,
+              "id": "minecraft:air",
+              "count": 0
+            },
+            {
+              "slot": 6,
+              "id": "minecraft:air",
+              "count": 0
+            },
+            {
+              "slot": 7,
+              "id": "minecraft:air",
+              "count": 0
+            },
+            {
+              "slot": 8,
+              "id": "minecraft:air",
+              "count": 0
+            }
+          ],
+          "hotbarAfter": [
+            {
+              "slot": 0,
+              "id": "lightmanscurrency:coin_iron",
+              "count": 1
+            },
+            {
+              "slot": 1,
+              "id": "lightmanscurrency:coin_copper",
+              "count": 5
+            },
+            {
+              "slot": 2,
+              "id": "minecraft:stone_sword",
+              "count": 1
+            },
+            {
+              "slot": 3,
+              "id": "minecraft:air",
+              "count": 0
+            },
+            {
+              "slot": 4,
+              "id": "minecraft:air",
+              "count": 0
+            },
+            {
+              "slot": 5,
+              "id": "minecraft:air",
+              "count": 0
+            },
+            {
+              "slot": 6,
+              "id": "minecraft:air",
+              "count": 0
+            },
+            {
+              "slot": 7,
+              "id": "minecraft:air",
+              "count": 0
+            },
+            {
+              "slot": 8,
+              "id": "minecraft:air",
+              "count": 0
+            }
+          ],
+          "otherSlotsUnchanged": true
+        },
+        "首领夹具": "远古守卫者由隔离世界生成并设为1生命，击杀使用实际生存玩家攻击。",
+        "首领刷新观测": [
+          {
+            "old": false,
+            "current": false,
+            "tick": 257
+          },
+          {
+            "old": false,
+            "current": true,
+            "tick": 257
+          }
+        ],
+        "证据边界": "真实动作均为隔离夹具；未测自然路线、真人网络、断电或完整机器鉴权。"
+      },
+      "error": ""
+    }
+  },
+  "overworld_tps": 20.0,
+  "error_signatures": {
+    "ain/ERROR] [common.asm.RuntimeDistCleaner/DISTXFORM]: Attempted to load class net/minecraft/client/gui/screens/Screen for invalid dist DEDICATED_SERVER ": 1,
+    "ain/WARN] ixin/]: Error loading class: net/minecraft/client/gui/screens/Screen (java.lang.RuntimeException: Attempted to load class net/minecraft/client/gui/scr": 1,
+    "ain/WARN] ixin/]: Error loading class: me/jellysquid/mods/lithium/common/ai/pathing/PathNodeDefaults (java.lang.ClassNotFoundException: me.jellysquid.mods.lithi": 2,
+    "ain/WARN] ixin/]: Error loading class: dev/simulated_team/simulated/content/blocks/throttle_lever/ThrottleLeverBlock (java.lang.ClassNotFoundException: dev.simu": 1,
+    "ain/WARN] ixin/]: Error loading class: org/violetmoon/quark/content/tweaks/module/GoldToolsHaveFortuneModule (java.lang.ClassNotFoundException: org.violetmoon.q": 2,
+    "ain/WARN] ixin/]: Error loading class: com/bonker/stardewfishing/common/FishingHookLogic (java.lang.ClassNotFoundException: com.bonker.stardewfishing.common.Fis": 1,
+    "ain/WARN] ixin/]: Error loading class: io/github/cotrinN/cem/content/block/harvester/EnchantableHarvesterMovementBehaviour (java.lang.ClassNotFoundException: io": 1,
+    "ain/WARN] ixin/]: Error loading class: mezz/jei/common/network/packets/PacketRecipeTransfer (java.lang.ClassNotFoundException: mezz.jei.common.network.packets.P": 1,
+    "ain/WARN] ixin/]: Error loading class: com/mrbysco/spoiled/config/SpoiledConfigCache (java.lang.ClassNotFoundException: com.mrbysco.spoiled.config.SpoiledConfig": 1,
+    "ain/WARN] ixin/]: Error loading class: dev/simulated_team/simulated/content/blocks/docking_connector/DockingConnectorBlockEntity (java.lang.ClassNotFoundExcepti": 1,
+    "ain/WARN] ixin/]: Error loading class: dev/ryanhcode/sable/api/SubLevelAssemblyHelper (java.lang.ClassNotFoundException: dev.ryanhcode.sable.api.SubLevelAssembl": 1,
+    "ain/WARN] ixin/]: Error loading class: com/mojang/blazeNd/platform/InputConstants$Key (java.lang.ClassNotFoundException: com.mojang.blazeNd.platform.InputConsta": 1,
+    "ain/WARN] ixin/]: Error loading class: org/jetbrains/annotations/ApiStatus$ScheduledForRemoval (java.lang.ClassNotFoundException: org.jetbrains.annotations.ApiS": 1,
+    "[SupplementariesCreditsFetcher/WARN] [Supplementaries/]: Failed to fetch contributors data from url https://raw.githubusercontent.com/MehVahdJukaar/Supplementar": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_amber_fa": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_slate_fa": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_rose_fan": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_mint_fan": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_tan_fan_": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_indigo_f": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_navy_fan": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_coral_fa": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_forest_f": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_aqua_fan": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_ginger_f": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:createdieselgenerators:blocks/andesite_gir": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_maroon_f": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_olive_fa": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_verdant_": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_beige_fa": 1,
+    "[Worker-Main-N/ERROR] inecraft/LootDataType]: Couldn't parse element ResourceKeyinecraft:root / minecraft:loot_table]:create_connected:blocks/dye_depot_teal_fan": 1
+  }
+}

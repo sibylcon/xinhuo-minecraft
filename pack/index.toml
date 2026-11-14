@@ -730,7 +730,7 @@ hash = "7891ce6fa960896cb6250122cb60ae36abab7be1eb87dcd6c5fe3bc90720fca7"
 
 [[files]]
 file = "kubejs/config/liandong_services.json"
-hash = "0fa54c1f16952159974ad9fc312868c265543a4d7f06a38d5186a5a21c39ae6e"
+hash = "3dfc502ec7ba4fa2f3b44d9d040db3405225079b23df95f31df2941c0219b589"
 
 [[files]]
 file = "kubejs/config/liandong_skills.json"
@@ -3666,7 +3666,7 @@ metafile = true
 
 [[files]]
 file = "mods/xinhuo-region-0.1.0.jar"
-hash = "b9d5e7e588be248318718e9f3c72ec0ba7c8088995b6fb9dae904c63efe344e8"
+hash = "9e2cb7130197ad51baa073a33d3a6c3d6b6e2bced16351e5746a3051e6359642"
 
 [[files]]
 file = "mods/yungs-api.pw.toml"

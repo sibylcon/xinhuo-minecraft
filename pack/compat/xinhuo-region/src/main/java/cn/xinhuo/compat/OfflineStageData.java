@@ -1,7 +1,5 @@
 package cn.xinhuo.compat;
 
-import cn.xinhuo.region.mixin.PlayerSaveAccessMixin;
-import dev.latvian.mods.kubejs.core.EntityKJS;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -19,11 +17,7 @@ import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.players.PlayerList;
 import net.minecraft.world.level.storage.LevelResource;
-import net.neoforged.neoforge.common.IOUtilities;
-import net.neoforged.neoforge.common.util.FakePlayer;
 
 /**
  * Narrow, explicit player-file bridge. It does not calculate or authorize a stage.
@@ -68,53 +62,6 @@ public final class OfflineStageData {
         // No tick can interleave on the main thread, but a synchronous callback must not
         // allow a snapshot to be used as offline if the same UUID became online.
         if (server.getPlayerList().getPlayer(uuid) != null) return status("PLAYER_ONLINE", uuid);
-        return result;
-    }
-
-    /**
-     * Save one currently registered real player through native PlayerList.save, wait for
-     * NeoForge's IO worker, and compare the actual KubeJS data on disk with an independent
-     * copy of the player's current raw KubeJS data. A matching older file is indistinguishable
-     * from a no-op save: SAVE_MATCHED asserts data equality, not a new durable write or fsync.
-     */
-    public static CompoundTag saveOnline(ServerPlayer player) {
-        if (player == null) return status("INVALID_PLAYER", null);
-        MinecraftServer server = player.getServer();
-        if (server == null) return status("INVALID_SERVER", null);
-        if (!server.isSameThread()) return status("WRONG_THREAD", null);
-        UUID uuid = player.getUUID();
-        PlayerList players = server.getPlayerList();
-        if (players == null) return status("SERVER_NOT_READY", uuid);
-        if (player instanceof FakePlayer || players.getPlayer(uuid) != player) return status("PLAYER_NOT_ONLINE", uuid);
-        if (!((Object) player instanceof EntityKJS)) return status("KUBEJS_UNAVAILABLE", uuid);
-        EntityKJS kjs = (EntityKJS) (Object) player;
-        CompoundTag raw;
-        try {
-            raw = kjs.kjs$getRawPersistentData();
-        } catch (RuntimeException failure) {
-            return status("KUBEJS_UNAVAILABLE", uuid);
-        }
-        if (raw == null || raw.isEmpty()) return status("KUBEJS_DATA_MISSING", uuid);
-        CompoundTag expected = raw.copy();
-        if (!((Object) players instanceof PlayerSaveAccessMixin)) return status("SAVE_INVOKER_UNAVAILABLE", uuid);
-        try {
-            ((PlayerSaveAccessMixin) (Object) players).xinhuo$savePlayer(player);
-            IOUtilities.waitUntilIOWorkerComplete();
-        } catch (RuntimeException failure) {
-            return status("SAVE_OR_WAIT_ERROR", uuid);
-        }
-        if (players.getPlayer(uuid) != player) return status("PLAYER_NOT_ONLINE", uuid);
-        CompoundTag now;
-        try {
-            now = kjs.kjs$getRawPersistentData();
-        } catch (RuntimeException failure) {
-            return status("KUBEJS_UNAVAILABLE", uuid);
-        }
-        if (now == null || !expected.equals(now)) return status("MEMORY_CHANGED", uuid);
-        CompoundTag result = readSnapshot(server, uuid);
-        if (!"READ_OK".equals(result.getString("status"))) return result;
-        if (!expected.equals(result.getCompound("data"))) return status("SAVE_MISMATCH", uuid);
-        result.putString("status", "SAVE_MATCHED");
         return result;
     }
 

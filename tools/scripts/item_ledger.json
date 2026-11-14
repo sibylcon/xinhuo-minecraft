@@ -37169,11 +37169,11 @@
    "模组": "xinhuo_region",
    "通道": "复制物品",
    "来源": "test-server/mods/xinhuo-region-0.1.0.jar!/cn/xinhuo/compat/OfflineStageData.class",
-   "指纹": "bf5a0f928a9395a56d0988a51d714e7beac41024abfd1ea645cc7716a2e41998",
+   "指纹": "0e3ef33d6fc88e67717772231a745a9390aeac65f86f45031f5b71865c45f4c8",
    "侧": "内部元数据",
    "结论": "不需管",
    "审查组": "P20/P15c-11-14",
-   "理由": "copy仅隔离KubeJSPersistentData和读取快照，纯读玩家实际文件用于有效阶下界；saveOnline亦只原生保存现有玩家数据，无物品合成/返还接口。该单人保存API未进入实际策略，后续收敛另记。"
+   "理由": "copy仅隔离从实际玩家文件解码的KubeJSPersistentData，返回同份文件SHA及纯读快照。未使用的saveOnline及专属Mixin已删除；无物品合成、返还或保存接口。"
   },
   {
    "模组": "xinhuo_region",

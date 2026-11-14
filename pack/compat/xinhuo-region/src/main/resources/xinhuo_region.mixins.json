@@ -11,8 +11,7 @@
     "ArmorSlotAccessMixin$ArmorDispenseMixin",
     "PressGateMixin",
     "PressGateMixin$Commit",
-    "PressBeltGateMixin",
-    "PlayerSaveAccessMixin"
+    "PressBeltGateMixin"
   ],
   "injectors": {
     "defaultRequire": 1

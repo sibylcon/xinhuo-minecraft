@@ -1,0 +1,29 @@
+{
+  "状态": "定向复核对级通过；Sol终核及同一M1自然路线仍待。",
+  "执行模型": "Terra/xhigh，Sol派工；实际成本未知。",
+  "原始失败保留": {
+    "场景sha256": "0f61e2e5e6f39af306d4a651de47e7aac48e2970517ee1b81eea6d01ef62772b",
+    "报告": "tools/reports/scenario/xh13_logout_review-1114-0651.json",
+    "报告sha256": "33f380fad9f04354b0f61f8bc21f92caba5f1d9955d5d0c7247111fdd2c4b1c1",
+    "结果": "去重23项22真1假；末项合取横跨首领武器准备、击杀、重登，且未记录末态分量，不删除、不将覆币推断为已证根因。"
+  },
+  "定向复核": {
+    "命令": "LD_TEST_HOST=ld-test tools/scripts/remote.sh scenario xh13_logout_review",
+    "场景": "tools/scenarios/xh13_logout_review.js",
+    "场景sha256": "65e67572f3b418d08fcae5cb29c94201001ab2ab24b7a025d411bab47029f7e6",
+    "报告": "tools/reports/scenario/xh13_logout_review-1114-0816.json",
+    "报告sha256": "33192622b1aa3a73030a5ef070a38b473befb5c5fa41f37995d43a804f7ca269",
+    "日志sha256": "060aebac173d7e5752a3fbb683125a3fb89f7e021b0593429954eceb8cbedf3c",
+    "结果": "退出0，最终去重25/25；阶段累计113通过不能当独立113项。重复领取原合取完整保留、移到首领动作前，tick103至171的claimed=2、余额15、农耕经验46均不变。空热栏2放石剑前后余额15，其他36槽保留；槽0为1铁币、槽1为5铜币。原真攻击、立即重登、首领后当前对象刷新、旧对象与实际玩家文件未改和成长至少80均通过。",
+    "日志与性能": "相对0651报告ERROR签名差集0；本轮单次主世界20 TPS，既有错误未因此认定无害，不能作为性能验收。",
+    "释放": "报告回拉后remote.sh status为测试服空闲且无锁，已交natural_front。"
+  },
+  "源哈希": {
+    "25_skill_feedback.js": "651a8dae0828dbc23b16c2a14543dcfaf7d1d1d440a54fa6ea085f2a891ee87a",
+    "26_collections.js": "4c3c480ec56941c84e40583632be3cecaac64980011134fa068cc78837004b84",
+    "27_level.js": "52b1b383afa55251f98d3d1a9839bd42a3593f26c252eec015c59fe372079878",
+    "xh_research.js": "a42408d35f9d4338b6e580e5130a20f20dc728f8438714542992ba59767072c4",
+    "本地兼容jar": "9e2cb7130197ad51baa073a33d3a6c3d6b6e2bced16351e5746a3051e6359642"
+  },
+  "边界": "接近门槛的统计、首领和装备均为隔离夹具；未证明自然旅程、真人网络、断电或长期行为。水轮延迟动作另有未完独立诊断，不因本结果标为通过。"
+}
