@@ -1,0 +1,23 @@
+{
+  "等级": "静",
+  "研究变化": "target8仅在chemical研究旁添加enchanter_bow研究，新rule为xh_stage9:promotion_v2_magic_choice；工业研究不失效，MR1/MG1/MG2及target9保留",
+  "旧晋升资格": "精确target8+当前v2_magic_choice+旧v1+chemical才兼容；沿原version/player/记录与当前level/research/trial/committed/receipt/coins/items全部核验。旧v1不能用新魔法冒充，跨目标或错规则不放行；不补发或迁移资产。",
+  "旧报价": "xh_promotion.js signature包括完整rule；原规则报价失配时validate拒绝，须重开页面报价，不能跨规则签约。",
+  "进行中资产事务": "20/CR1和xh_promotion未改；不扫改旧pending/实际账证，不证明所有崩溃持久性。",
+  "旧装备": "原装置升级旧弓keepNbtOfReagent=true保留；新原料配方不消耗旧弓、不删旧组件。旧施法弓无追认，取新研究须重造一把，未承诺旧法术自动搬迁。",
+  "全局证书指纹": "OfflineStageData.ruleFingerprint对整27_level.js+加载JSON配置+整xh_machine_access.js做SHA。此包改整27与加载配置，因此所有旧指纹机器离线资格证及签发意向失配，不只八阶/魔法玩家；未因兼容旧晋升收据而自动兼容离线证。",
+  "正常重签": "本人符合当前资格后正常上线、正常下线，沿原loggedIn失效/prepare/logout有界重试publish重签；当前合法在线本人或当前指纹的合格共有人可依原政策维持。无人可证明资格时拒绝，不静默续旧证。真实重签/共享/长期运行未验。",
+  "原生材料变化": "新增普通原料手合可免装置搭建，原源成本0；精华每次仍耗中央宝石与2000源，基座催化可复用。八阶研究守卫不等于对整个原生物品新增制作/使用阶门。",
+  "检查保护SHA256": {
+    "pack/kubejs/server_scripts/xh_promotion.js": "93aa98bcf6cbecfdddf392c9aacbe20319f67af9a499fd237c7726b222ba88a4",
+    "pack/kubejs/server_scripts/20_economy.js": "998f1e0026c9fcd23c86d84a67ef39bda6571c96e5af204bff0a6e6bf82fc9af",
+    "pack/kubejs/server_scripts/xh_machine_access.js": "8e65f680a578a717beef90347bd3fc6ed0e98e09c336b74de6f01cbbb61d3426",
+    "pack/kubejs/server_scripts/xh_workshop.js": "aeee704bd35c20bedfeba353e65f7c43de8d8242b38a2a1320711d65a560f450",
+    "pack/kubejs/server_scripts/xh_trial.js": "452dcfc26b0cbe2a7c98e0d2d66017eb4068b502324db4dfb46e51895ec055f0",
+    "pack/kubejs/config/liandong_combat_rules.json": "f6f8d5e31c1956b623721f284c483639a7b549ca2b040459b0bf3dfd9312e610",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/OfflineStageData.java": "7d872e190b71e39700a92b505ad930589f786c0ae9ddf9f4da94dbde2c579892",
+    "pack/mods/xinhuo-region-0.1.0.jar": "00b38f9355cbc04308538fabc15255040376f3f0dec4d7c6b05fda30fbb6ea09",
+    "tools/scripts/datacheck.py": "9be01fc61f7059358866c50541269a79edc01cf2da829dd78850f4e1de289690"
+  },
+  "未执行": "未读写真玩家/世界/账本/证书/采掘断点，未直接写离线证或签发意向；不启游戏、不推送部署、不恢复Goal/F47。"
+}

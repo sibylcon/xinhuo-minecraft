@@ -1,0 +1,32 @@
+{
+  "时间UTC": "2026-11-15T10:04:05.109072+00:00",
+  "HEAD": "314b922affe64f52d08ca322c35fd5d9fd4f8f1e",
+  "状态": "冻结释放，仅静，未提交",
+  "游戏源与两索引和独审一致": true,
+  "文件SHA256": {
+    "pack/kubejs/config/liandong_level.json": "5e24c8303df453974d1e9e9db3290c72ee0eed594d4e7d6f4cf6bd0f4a4541da",
+    "pack/kubejs/server_scripts/xh_research.js": "5056d51e031c114cea837bb644e8a746264fb4c9c9e232d975d115bbc46f206f",
+    "pack/kubejs/server_scripts/27_level.js": "ff0f8c285b2700c0c80098d83fd367334eaea3ac8eff0df1e1715b625de3d630",
+    "pack/kubejs/config/liandong_handbook.json": "ccc6394075695f50e4ae3110955c334b4b532f524b304034dc0ac0ee7c6e8f64",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "62c81a608af93f30fd284124817701d267606086be4bc6c588e17b7f420f28c9",
+    "pack/index.toml": "c47ce27d38d63b16dd9d843ab61a565b2d3a4ac903b042f4efdf8e536d37809b",
+    "pack/pack.toml": "77d54de4ed8f0c7c776dd961cf02090ac127728612f7b8bc6df7abf7500ef0d4",
+    "docs/任务/MG2-七阶魔法能力成长.md": "b3ef22a569cdd53b81f61b0d695413b8263a898b9ff10d118d32639eff4a4d31",
+    "STATUS.md": "9ed5a53e41ec028f86a2d0d1cbd43716c691cf19201ec153c9d67535ae0803e7",
+    "docs/任务/README.md": "200bcb867692b4e2d01a5130201180140b6264f8ab86883f9043d4c5374c7458",
+    "tools/reports/stage-eight-magic-growth/索引与保护核查.json": "38bfebc9d7c587a4349d92b90b7fd4302890edb59be89d7796e73931bae64f4c",
+    "tools/reports/stage-eight-magic-growth/必要反例.json": "c4b3071c71480ec71bcbdab9852501a42bf0d4c6fe730327927d90d6933c612f",
+    "tools/reports/stage-eight-magic-growth/完整交接.json": "a2613d6d337883d0930d3ad0ec09bbe53e109ee8852c53e6130039bb6b5dae2d",
+    "tools/reports/stage-eight-magic-growth/流程与材料用途.md": "ce5764378d32887f60c65b7f6298047700a350e684246daba8e6c43e5ed9919d",
+    "tools/reports/stage-eight-magic-growth/旧资格与资产影响.json": "9485e62a4e4e46b2bab323bed9ffb45e89b28f23a7a712a48f4c6ba73e7460b8",
+    "tools/reports/stage-eight-magic-growth/认领基准.json": "c604c0b4724718e9f5ebaf35c640760246d3daf8d04145cb6440f52f0bec7366",
+    "tools/reports/stage-eight-magic-growth/必要轻检.json": "ad4f289c06c6ff1f06c03e47e8f786e7137778639dfd02f21ac5643ef8c5cdf2",
+    "tools/reports/stage-eight-magic-growth/接口核实.json": "cd968254a4a00850c2abb93bd5de1ac009d49f9d1e021577d1fcfa725e865e7b",
+    "tools/reports/stage-eight-magic-growth/待复核冻结SHA.json": "05a737c25e025b38bebb4922b36e39d45b74d956c35b4952b8005c03bb21f6d2",
+    "tools/reports/stage-eight-magic-growth/原生能力与配方确证.json": "b752a7bd42d55452ba46b7ad11a3d57590544aa704ce55409283bafcaec9d77e",
+    "tools/reports/stage-eight-magic-growth/独立复核/旧规则标量反例.js": "0decb7a987e45c09513afc9a7fabf7e6dcf86fdef1a1a5a25c86d082353c1430",
+    "tools/reports/stage-eight-magic-growth/独立复核/整包静审.json": "203dfbffc53515949eec4970eea095daa7b53386f44df709f85386ef0b6a36f7"
+  },
+  "最终索引SHA256": "c47ce27d38d63b16dd9d843ab61a565b2d3a4ac903b042f4efdf8e536d37809b",
+  "边界": "真实事件/运行/正式异模型/恢复/多人/体验未验；不能用本清单替代完整包发布验收"
+}

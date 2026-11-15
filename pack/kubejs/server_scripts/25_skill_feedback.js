@@ -36,7 +36,7 @@ var LDSkillFeedback = (() => {
     if (leveled) p.server.runCommandSilent('playsound minecraft:entity.player.levelup player ' + p.username + ' ' + p.x + ' ' + p.y + ' ' + p.z + ' 0.6 1.2');
   }
   function check(p) {
-    if (!p || !p.isPlayer()) return;
+    if (!p || !p.isPlayer() || LDShop.hasPending(p)) return;
     LDSkills.migrate(p);
     LDSkills.payPending(p);
     var key = String(p.uuid), old = seen[key], now = {};

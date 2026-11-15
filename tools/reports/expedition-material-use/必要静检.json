@@ -1,0 +1,183 @@
+{
+  "证据级别": "静，仅本批必要自检，不冒称独立或运行",
+  "检查": [
+    {
+      "检查": "仅新增一条配方",
+      "结果": "通过"
+    },
+    {
+      "检查": "旧配方和删除清单完整保留",
+      "结果": "通过"
+    },
+    {
+      "检查": "精确九物品消费输入",
+      "结果": "通过"
+    },
+    {
+      "检查": "仅原生一级模块一个，无容器/流体/概率副产",
+      "结果": "通过"
+    },
+    {
+      "检查": "加热压合类型及字段",
+      "结果": "通过"
+    },
+    {
+      "检查": "保留原生结果启用条件",
+      "结果": "通过"
+    },
+    {
+      "检查": "原生铁块配方未被移除或覆盖",
+      "结果": "通过"
+    },
+    {
+      "检查": "Create参数codec字段和Basin允许热要求",
+      "结果": "通过"
+    },
+    {
+      "检查": "原生模块倍率2构造证据",
+      "结果": "通过"
+    },
+    {
+      "检查": "原生转仓一换三且另耗五木板",
+      "结果": "通过"
+    },
+    {
+      "检查": "原生反转三换一且另耗皮革和四线",
+      "结果": "通过"
+    },
+    {
+      "检查": "拆解支线金属预算，三件可对应84铁等值",
+      "结果": "通过"
+    },
+    {
+      "检查": "手册只追加本条路线，旧字段不改",
+      "结果": "通过"
+    },
+    {
+      "检查": "六卡范围/每卡有实际步骤",
+      "结果": "通过"
+    },
+    {
+      "检查": "新增页已分发且有两条可发现入口",
+      "结果": "通过"
+    },
+    {
+      "检查": "22旧函数和所有非本批行为逐字保留",
+      "结果": "通过"
+    },
+    {
+      "检查": "冻结后实现三源SHA未改",
+      "结果": "通过"
+    },
+    {
+      "检查": "20/CR1/晋升研究/技能收藏/CP等11项已认领核心文件SHA保持",
+      "结果": "通过"
+    },
+    {
+      "检查": "外部变化仅管理两页，保留其当前成果",
+      "结果": "通过"
+    },
+    {
+      "检查": "索引分母保持927且仅三项更新",
+      "结果": "通过"
+    },
+    {
+      "检查": "927索引逐文件SHA和父hash一致",
+      "结果": "通过"
+    },
+    {
+      "检查": "外部apothic目录不被索引收录",
+      "结果": "通过"
+    },
+    {
+      "检查": "22脚本node语法",
+      "结果": "通过"
+    },
+    {
+      "检查": "任务卡格式",
+      "结果": "通过"
+    },
+    {
+      "检查": "本批五游戏文件diff空白检查",
+      "结果": "通过"
+    }
+  ],
+  "通过": 25,
+  "索引条目": 927,
+  "索引本批改项": [
+    "kubejs/config/liandong_handbook.json",
+    "kubejs/config/liandong_recipes.json",
+    "kubejs/server_scripts/22_guild_ui.js"
+  ],
+  "保护": {
+    "pack/kubejs/config/liandong_economy.json": {
+      "开工": "a4e9c723f44ed02025a7c19dba8b3491127645604f40618b8a2acee526ed2f55",
+      "当前": "a4e9c723f44ed02025a7c19dba8b3491127645604f40618b8a2acee526ed2f55"
+    },
+    "pack/kubejs/server_scripts/10_recipes.js": {
+      "开工": "7d06f793ca9b333a32fab4395572cd885487ef10ce8f5a7832f10ac0ad220c09",
+      "当前": "7d06f793ca9b333a32fab4395572cd885487ef10ce8f5a7832f10ac0ad220c09"
+    },
+    "pack/kubejs/server_scripts/21_economy_recipes.js": {
+      "开工": "aa5a2b727e60c64964f2c79543a825ed34d61d9528566df74929ed7f7ee146fb",
+      "当前": "aa5a2b727e60c64964f2c79543a825ed34d61d9528566df74929ed7f7ee146fb"
+    },
+    "pack/kubejs/server_scripts/20_economy.js": {
+      "开工": "998f1e0026c9fcd23c86d84a67ef39bda6571c96e5af204bff0a6e6bf82fc9af",
+      "当前": "998f1e0026c9fcd23c86d84a67ef39bda6571c96e5af204bff0a6e6bf82fc9af"
+    },
+    "pack/kubejs/server_scripts/27_level.js": {
+      "开工": "f4eb4d51eadf273aac7b935502187c37d8018d1c76fcb4e1ac4a2c3a1fe19a82",
+      "当前": "f4eb4d51eadf273aac7b935502187c37d8018d1c76fcb4e1ac4a2c3a1fe19a82"
+    },
+    "pack/kubejs/server_scripts/24_skills.js": {
+      "开工": "a4620dc9f52992d7c64ca463c4bf74d2a805b34ddd63af962630955cf67eaefe",
+      "当前": "a4620dc9f52992d7c64ca463c4bf74d2a805b34ddd63af962630955cf67eaefe"
+    },
+    "pack/kubejs/server_scripts/26_collections.js": {
+      "开工": "47a64609bdcaa4129c2d1dd8f8249e228cd9b50517bcb25a9187978b16d162fa",
+      "当前": "47a64609bdcaa4129c2d1dd8f8249e228cd9b50517bcb25a9187978b16d162fa"
+    },
+    "pack/kubejs/server_scripts/xh_research.js": {
+      "开工": "4afa0f39e5688895eb81a4cca1f82ceee80e9027df8929cf6d9a3e8069736a8b",
+      "当前": "4afa0f39e5688895eb81a4cca1f82ceee80e9027df8929cf6d9a3e8069736a8b"
+    },
+    "pack/kubejs/config/liandong_level.json": {
+      "开工": "1057021af70446ac574fefe9430aedd92c64380f7134a8729e058f81bcfb3950",
+      "当前": "1057021af70446ac574fefe9430aedd92c64380f7134a8729e058f81bcfb3950"
+    },
+    "docs/项目管理/data.json": {
+      "开工": "494dfefada116c9fb16fe5599cfeab1f9f4cad530aa69ec879bfc6056809c050",
+      "当前": "8535ea4f5b327f106577cfa7e511bc1e9b43eb7c70d94928b3f7ab0004835340"
+    },
+    "docs/项目管理/index.html": {
+      "开工": "3fbdeb3f1ebeb852c7b23f231465ca8ddd19df1227b853947664a3e630875651",
+      "当前": "b49c629e4b1c6ae0bb91590b3039b777398b2128d96da84e41a2cfb4a222536c"
+    },
+    "pack/kubejs/server_scripts/xh_cooperative_plans.js": {
+      "开工": "03600252a9e4c3f6e49f5752ae605388dfac1932a6bba5c1a688bfcd0f0eb7f9",
+      "当前": "03600252a9e4c3f6e49f5752ae605388dfac1932a6bba5c1a688bfcd0f0eb7f9"
+    },
+    "pack/kubejs/server_scripts/xh_cooperative_project.js": {
+      "开工": "f225da8ba6507f9c2c58d6aeb3dd84a8eda6ef6efbf4249d8e0e1490ac320e23",
+      "当前": "f225da8ba6507f9c2c58d6aeb3dd84a8eda6ef6efbf4249d8e0e1490ac320e23"
+    }
+  },
+  "外部并发变化": {
+    "docs/项目管理/data.json": {
+      "开工": "494dfefada116c9fb16fe5599cfeab1f9f4cad530aa69ec879bfc6056809c050",
+      "当前": "8535ea4f5b327f106577cfa7e511bc1e9b43eb7c70d94928b3f7ab0004835340"
+    },
+    "docs/项目管理/index.html": {
+      "开工": "3fbdeb3f1ebeb852c7b23f231465ca8ddd19df1227b853947664a3e630875651",
+      "当前": "b49c629e4b1c6ae0bb91590b3039b777398b2128d96da84e41a2cfb4a222536c"
+    }
+  },
+  "过程校正": "第一次保护断言捕获项目管理两页外部变化；未回滚或写这两页，改为与本批源码保护分列，不放宽本批源哈希约束。",
+  "明确未验": [
+    "实际codec/Rhino",
+    "自然取壳/设备扣料及缺热不足满仓",
+    "模块安装/卸载/堆叠/拆解/共享",
+    "全经济特殊回收/市场与体验"
+  ]
+}

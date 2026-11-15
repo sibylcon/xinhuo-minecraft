@@ -1,0 +1,46 @@
+{
+  "状态": "P1最小修复落盘并冻结，必要编译及静态路径自检通过，待原独立窗口核最终差异；未称独立通过",
+  "UTC": "2026-11-15T02:25:25.712373+00:00",
+  "基线": "main 314b922affe64f52d08ca322c35fd5d9fd4f8f1e +全部既有未提交",
+  "原缺陷": "GUI/配置/滴管只核当前资格未绑定当前菜单，关/切菜单后的坐标包仍可达材料消费；保留原复核和初版快照",
+  "修改": [
+    "WorkshopMenuAccess新增consumeAllowed：当前MekanismTileContainer且getTileEntity == 目标、原生stillValid和当前资格全部有效",
+    "stillValid RETURN继续只用原allowed(false)，不调用consumeAllowed/stillValid，避免递归",
+    "四种消费调用点Gui/GuiItem/Lookup(BlockPos)/Dropper改用consumeAllowed；long客户端物流查找注入删除",
+    "上下文拒绝不主动关菜单或读写carried/槽位/机内材料；失权依旧下次原生tick关闭"
+  ],
+  "非菜单边界": "安装原生配置器/配置卡useOn不走这些GUI包；客户端long和其它设备不加菜单限制，详见PacketUtils调用审计.json",
+  "验证": "首次必要编译成功；实际jar字节码守卫顺序/五Mixin调用及10项静态案例核对；仅jar及上层索引同步，全919文件SHA匹配，CR1/CC1保护一致；非玩家/菜单对象运行测试",
+  "已知命令失败": "一次Python语法错误整体未执行，修正后索引/保护完成；无业务编译失败或不确定写入",
+  "未覆盖": [
+    "关闭又重开同一实体后的旧包（无会话id）",
+    "原生Mixin应用、真实迟到包/滴管/关界面/多人/归还",
+    "生产缓存/自动物流/旧机/其它设备/未知第三方路径、性能/能源/端人久"
+  ],
+  "报告": [
+    "修复说明.md",
+    "修复差异.json",
+    "反例与构建核对.json",
+    "PacketUtils调用审计.json",
+    "索引与保护.json",
+    "认领哈希.json"
+  ],
+  "旧证据": [
+    "初版最终哈希.json",
+    "初版完整交接.json",
+    "初版实现与边界.md",
+    "初版独立复核重点.md",
+    "tools/reports/workshop-live-access-review/复核结论.md"
+  ],
+  "最终SHA": "../最终哈希.json（根workshop-live-access/最新清单），覆盖当前源码、jar索引、卡及修复报告；初版清单单列保留",
+  "独立复核": "请原Terra入口核两Java最小diff及当前jar，重点亲核关闭/切换菜单、替换实体拒绝与合法本人/共有人维持、无递归/不改carried；实际异模型条件仍未知",
+  "边界": "未起服/客户端/模拟玩家/真实档写入/提交推送部署，Goal paused，F47停用；无新增费用、审批拒绝/待批准动作",
+  "实际模型/档": "不可核，不冒记；复核者仍由原窗口独立承担",
+  "源码与产物SHA256": {
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/WorkshopMenuAccess.java": "0006bd5291ae30532b505936f30b0b205e671d27c812c95dd6457af616786ef2",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/WorkshopMenuMixin.java": "48c38550cd9175b7e2ac55d530136d949c1963089d24dd36d33a11fd03ba9636",
+    "pack/mods/xinhuo-region-0.1.0.jar": "f784c8cdc99675625498b95f9619204316c48c4f3066d707fb03de29c1a510be",
+    "pack/index.toml": "f75836063aabdb4c914d30842e1499b6f7c0c284426cd7244b8427cbe51584f9",
+    "pack/pack.toml": "b21589b34361c1c5c7298f63dca2bda22a3377bf4b7fe860d8974cbf5d923028"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "time": "2026-11-15T05:52:02.038233+00:00",
+  "状态": "冻结释放，仅静",
+  "sha256": {
+    "STATUS.md": "94675d5275c7aecd8a74d71f2fc670ccdeff9ecb1da01123a8d04ee8be89651c",
+    "docs/任务/README.md": "7f2f4adfe9be04cbb2e1ed53e953a93b142a1bdfaed947a985a1b0dd38eed705",
+    "docs/任务/BP1-蜂场生活生产.md": "2a2a0e5d0ba764f22abf8a484b2f268bacec5a1aadff198fb6ddbf0744d55e7f",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "35b783fb05c8e38ef9bafd3bf1ea9ce4d4372bc221ac54dee9bb9d9c24b6e0c8",
+    "pack/kubejs/config/liandong_handbook.json": "39b8765d1244111cd0f45c5bc6585dc620b334c8042bb0c4f2e70d57c191dd5f",
+    "pack/kubejs/config/liandong_menu.json": "7d23c0818873bdb428d2f9256c52019ac6650050a6f75d3594078bd84c0ea401",
+    "pack/kubejs/assets/liandong/lang/zh_cn.json": "1fb57334ee8d46546e8a5cb369b8cd5611d966a2118af4b53e93ba7ca13f5b1f",
+    "pack/index.toml": "12259def48c88196bdf5c0ea5bd2ef7c21806ae6f294421eeec5dc3792d3a8e4",
+    "pack/pack.toml": "3de5e899efa4a6429831ffe08911d14b325ff3bb68bd8ab96fddc36c21d082d2",
+    "tools/reports/bee-production-loop/原生数据摘录.json": "e05a816a52d1a67a0bd5d997b997274eeed77dd25782f3ccd82faddfe2689647",
+    "tools/reports/bee-production-loop/原生路线复核.md": "e173fa319297d429fa0a7249d15bcc2cc8ee9d61cdb7d5393043901ecf998b67",
+    "tools/reports/bee-production-loop/既有成果保持.json": "d279bd0440485a9bb25b9a6aeb6f6f1fb51f2e3c93ea64ef8d016096284c1744",
+    "tools/reports/bee-production-loop/必要轻检.json": "c297ed00f526461fdb9832866a415721566310412baa31634bbc538fae0d8f34",
+    "tools/reports/bee-production-loop/已装依据与用途.json": "4f4749da12dbcf6634511384224b96ac584fdca846afe7aec31ab0810e6a20f5",
+    "tools/reports/bee-production-loop/路线用途与成本.md": "b163122183150f0d643f5413e093146dee6dc699c6e248cc7cb22a3a16a8c4c3",
+    "tools/reports/bee-production-loop/整包交接.md": "ff77a316aa0520af5c6e80799debea6f02fc347d6197acbd1e9108b7a6e6b351",
+    "tools/reports/salvage-resource-loop/整包交接.md": "f70f10d70d251b5c2b7acbd66c33f71b465cc1dfca19c0754a68d5dd53d174dc"
+  },
+  "保护": {
+    "pack/kubejs/server_scripts/20_economy.js": {
+      "sha256": "ef8d99eec6c8c42aaff5a1a97d10c9a8ed4c5686be2bf0341aad0f2db602e36b",
+      "与认领一致": true
+    },
+    "pack/kubejs/server_scripts/24_skills.js": {
+      "sha256": "78ca22988be6422eaca675bdff01cac11c02eef8bc48ae2785189a49b861d24e",
+      "与认领一致": true
+    },
+    "pack/kubejs/server_scripts/29_craft_discovery.js": {
+      "sha256": "927c2ee0a404143315fd61c39bda2409f4a9043f27e21114bdbb682fbd71a0b1",
+      "与认领一致": true
+    },
+    "pack/kubejs/server_scripts/27_level.js": {
+      "sha256": "111b02de947d9022c2b4c5ba5d3bf3870c33429e3635fc0d96a07ca1933c7063",
+      "与认领一致": true
+    },
+    "pack/kubejs/server_scripts/26_collections.js": {
+      "sha256": "47a64609bdcaa4129c2d1dd8f8249e228cd9b50517bcb25a9187978b16d162fa",
+      "与认领一致": true
+    },
+    "pack/kubejs/config/liandong_recipes.json": {
+      "sha256": "bb9af8ebd02961206a2817f3f946432ce6b80cf69c42d9bf82eccb02f9b9925a",
+      "与认领一致": true
+    },
+    "pack/defaultconfigs/productivebeesgenesis-gameplay-server.toml": {
+      "sha256": "6852e6b1f4a4ddd379c1ab8cc79f225f18306356b8a7f7db0ee9c33100d82a3a",
+      "与认领一致": true
+    }
+  },
+  "只改变游戏文件": [
+    "pack/kubejs/config/liandong_handbook.json",
+    "pack/kubejs/server_scripts/22_guild_ui.js",
+    "pack/index.toml",
+    "pack/pack.toml"
+  ],
+  "保留但未收索引": "未跟踪apothic_invaders；网页外部变化不写",
+  "模型/档位/费用": "实施及复核入口不可核；一次Terra/high请求不等于实际身份；用量/缓存/费用未知"
+}

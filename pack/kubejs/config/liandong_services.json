@@ -71,6 +71,20 @@
         "y": 64,
         "z": 1152
       }
+    },
+    "hunting_5": {
+      "name": "猎场 V · 双线遗迹",
+      "icon": "minecraft:shield",
+      "base": 150,
+      "stage": 4,
+      "enabled": true,
+      "destination": {
+        "type": "fixed",
+        "dim": "liandong:hunting",
+        "x": 2176,
+        "y": 64,
+        "z": 0
+      }
     }
   }
 }

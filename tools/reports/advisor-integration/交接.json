@@ -1,0 +1,64 @@
+{
+  "状态": "有界串行整合已完成并冻结；两卡仅标局部静核/整合完成，完整四阶与正式验收未完成",
+  "当前提交": "314b922affe64f52d08ca322c35fd5d9fd4f8f1e",
+  "分支": "main",
+  "实际实施模型与推理档": "本入口具体型号/档位不可核；体检会话元数据不可读，不冒认Sol/high。",
+  "复核身份说明": "协调方明确复核入口Terra，CR1报告记gpt-6.1-terra且档不可核；CB4报告保留其自身身份不可核说明。实施身份仍不可核，正式双方异模型条件未证。",
+  "用量与费用": "未知，不估算",
+  "读取的复核结论": [
+    "tools/reports/craft-recovery-review/复核结论.md",
+    "tools/reports/stage4-combat-review/复核结论.md"
+  ],
+  "开查冻结证据": "CR1原16项、CB4四项SHA全匹配；当前CR1非本轮授权写集11项与CB4四实现继续匹配。本轮有意更新共享状态/任务卡及索引，原冻结报告不改写，按本轮最终哈希接续。",
+  "本轮完整写入范围": [
+    "pack/index.toml",
+    "pack/pack.toml",
+    "pack/kubejs/server_scripts/22_guild_ui.js",
+    "pack/kubejs/config/liandong_handbook.json",
+    "STATUS.md",
+    "docs/任务/README.md",
+    "docs/任务/CR1-奖励恢复资产一致性.md",
+    "docs/任务/CB4-启灵能力衔接.md",
+    "tools/reports/advisor-integration/"
+  ],
+  "合并范围": [
+    "仅UI/手册、两卡、任务板、STATUS、两层索引及本批报告；未继续修改CR1事务/技能/datacheck或CB4 Java/配置/摘要/jar实现。",
+    "UI继续读取实际XHCombat.summary版本8的阶段与预算，四阶显示沿用三阶已知预算，五阶起说明本批受控来源原生；技能上限等仍独立生效。",
+    "四阶宝石切割允许NORMAL→FLAWLESS、拒绝FLAWLESS→PERFECT，增加既有空槽切割说明卡；五阶起本分支按原生配方。",
+    "手册同步四阶已识别淬炼、心火、神化减伤、狂怒及Ars直伤/治疗范围，明确上限相同不代表最终伤害或护甲相同。",
+    "旧装备、组件、经验与投资保留，但当前有效贡献可下降；高基础法术/装备资格、未知归属和未覆盖能力不宣称完成。",
+    "CR1仅局部静核支持新事务不再恢复旧技能快照；旧未提交pending保留待核，原生import奖励重建/副作用、跨存档保存与重启仍未实证。"
+  ],
+  "索引结果": {
+    "总条目": 919,
+    "开始哈希不一致": [
+      "mods/xinhuo-region-0.1.0.jar",
+      "kubejs/config/liandong_combat_rules.json",
+      "kubejs/server_scripts/xh_combat_rules.js"
+    ],
+    "开始缺失": [],
+    "本轮替换hash条目": [
+      "mods/xinhuo-region-0.1.0.jar",
+      "kubejs/config/liandong_combat_rules.json",
+      "kubejs/server_scripts/xh_combat_rules.js",
+      "kubejs/server_scripts/22_guild_ui.js",
+      "kubejs/config/liandong_handbook.json"
+    ],
+    "新增或删除条目": 0,
+    "最后全部既有索引与上层hash一致": true,
+    "其他旧问题": "未发现其他已有索引不一致或缺失；这不是全包发布/来源/玩法检查。",
+    "方式": "保留packwiz hash-format/metafile等所有字段；定点替换五个必要hash与pack.toml上层hash；未全量refresh，未收录compat/或未跟踪apothic_invaders。"
+  },
+  "必要检查": "必要检查.json：20项语法/JSON/引用/说明结构/冻结文件/索引/diff检查通过；未重跑事务/战力整套测试。",
+  "早轮检查记录": "保护文件同哈希断言因项目管理两页在01:21:30 UTC外部更新而失败。未改断言掩盖变化；单独保留保护文件变化.json，最终检查分为神化数据哈希保持和外部变化留证，未覆盖或回退两页。",
+  "保留的无关成果": "docs/项目管理/data.json、index.html最新外部改动原样保留并排除整合；未跟踪pack/kubejs/data/liandong/apothic_invaders/保持认领哈希，不纳索引。",
+  "剩余未验与下一批边界": [
+    "CR1旧未提交pending无法自动无损归因，继续留证待核；下批可针对真实原生import奖励重建、异步IO屏障、跨档保存/重启在获准隔离环境核实，不操作真实档。",
+    "CB4只接已知既有来源；高基础法术/装备资格及未知路径未全覆盖，五阶本批来源回原生的衔接缺口仍在，不能称完整四阶或全系统封口。",
+    "Mixin实际加载、Rhino/UI显示、玩家扣料/发币/施法/保护/旧装换阶重登及整体平衡、真人和长期体验未验。",
+    "正式双方异模型身份条件未证；未执行全量datacheck、构建、重打分发包或发布验收。",
+    "本轮止于串行整合，不自动扩事务/战力功能或测试系统；后续有意义批次由Dot依证据协调。"
+  ],
+  "边界": "未启动客户端/游戏服/反应堆/模拟玩家，未改真实存档或断点，未恢复Goal/F47/dispatch，未commit/push/deploy；无审批拒绝或待审批操作。",
+  "冻结时间UTC": "2026-11-15T01:23:11.183876+00:00"
+}

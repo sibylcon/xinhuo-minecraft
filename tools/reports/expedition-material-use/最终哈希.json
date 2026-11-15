@@ -1,0 +1,31 @@
+{
+  "时间": "2026-11-15T16:24:14.585561",
+  "基准提交": "314b922affe64f52d08ca322c35fd5d9fd4f8f1e",
+  "文件": {
+    "pack/kubejs/config/liandong_recipes.json": "b04ee72fab92f8179c0241fe6873324527b67dd59773bd33eef2eff3326da7a4",
+    "pack/kubejs/config/liandong_handbook.json": "34367397365bccb4abc15faff56cb89eeb511148870a6977e8101cb4c695997b",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "22123b79313d00b33057950a4700bbcd6cc5ee178ed6f80d3fc7054e57ef00b4",
+    "pack/index.toml": "39ab098275e77c16b012c658532a067567d760fcb873bf6b7e2b3ee2faabc2be",
+    "pack/pack.toml": "9dbc84eb89f1b9990e9b6dbc31d987daaa13686ee0e4c09fdbe9cd88a8b2b358",
+    "docs/任务/EM1-远征壳材装载选择.md": "f689adbc6ddb6cabff36f328e0e0456c047a063750b4876ef477f5a76240bb64",
+    "STATUS.md": "88f9244dafffeb96fd5140d7f6bbb6748acc1135f58c85a49715e8931ae6aac7",
+    "docs/任务/README.md": "eb50859e4c22b65da33ce94e5faeb609ff089b67f8b8c2fb25dd7a62f4895771"
+  },
+  "核心保护": {
+    "pack/kubejs/config/liandong_economy.json": "a4e9c723f44ed02025a7c19dba8b3491127645604f40618b8a2acee526ed2f55",
+    "pack/kubejs/server_scripts/10_recipes.js": "7d06f793ca9b333a32fab4395572cd885487ef10ce8f5a7832f10ac0ad220c09",
+    "pack/kubejs/server_scripts/21_economy_recipes.js": "aa5a2b727e60c64964f2c79543a825ed34d61d9528566df74929ed7f7ee146fb",
+    "pack/kubejs/server_scripts/20_economy.js": "998f1e0026c9fcd23c86d84a67ef39bda6571c96e5af204bff0a6e6bf82fc9af",
+    "pack/kubejs/server_scripts/27_level.js": "f4eb4d51eadf273aac7b935502187c37d8018d1c76fcb4e1ac4a2c3a1fe19a82",
+    "pack/kubejs/server_scripts/24_skills.js": "a4620dc9f52992d7c64ca463c4bf74d2a805b34ddd63af962630955cf67eaefe",
+    "pack/kubejs/server_scripts/26_collections.js": "47a64609bdcaa4129c2d1dd8f8249e228cd9b50517bcb25a9187978b16d162fa",
+    "pack/kubejs/server_scripts/xh_research.js": "4afa0f39e5688895eb81a4cca1f82ceee80e9027df8929cf6d9a3e8069736a8b",
+    "pack/kubejs/config/liandong_level.json": "1057021af70446ac574fefe9430aedd92c64380f7134a8729e058f81bcfb3950",
+    "pack/kubejs/server_scripts/xh_cooperative_plans.js": "03600252a9e4c3f6e49f5752ae605388dfac1932a6bba5c1a688bfcd0f0eb7f9",
+    "pack/kubejs/server_scripts/xh_cooperative_project.js": "f225da8ba6507f9c2c58d6aeb3dd84a8eda6ef6efbf4249d8e0e1490ac320e23"
+  },
+  "外部管理两页_本批未写且保留": {
+    "docs/项目管理/data.json": "133a10e8300808ff87ce14e75a72e120061ae07c03999b252884a26761d7729a",
+    "docs/项目管理/index.html": "7481173019dafecfc7324c49651666e0f87f557f9a811987aaa13298a8e6683c"
+  }
+}

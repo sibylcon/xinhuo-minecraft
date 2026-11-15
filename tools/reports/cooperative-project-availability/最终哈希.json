@@ -1,0 +1,12 @@
+{
+  "pack/kubejs/server_scripts/xh_cooperative_project.js": "98a1c40049970f871a7a88d9c521b55e779265ce7b4b62cb73438acf9adc6df7",
+  "pack/kubejs/server_scripts/20_economy.js": "998f1e0026c9fcd23c86d84a67ef39bda6571c96e5af204bff0a6e6bf82fc9af",
+  "pack/kubejs/server_scripts/22_guild_ui.js": "3662149a071865e02dc77d7ea81d826239ef71de31b8f75df9972cb364a494b9",
+  "pack/kubejs/config/liandong_cooperative_project.json": "a17530524f563e0861d79fea4cc34db17abba07bfa853ebae056a4eed1051a25",
+  "pack/index.toml": "56c6721d13b97ac650669f8b2c43e099594c67cf33fd63f27d9aeb491be05b5e",
+  "pack/pack.toml": "1f62f60aade190efade42db58aeba7ce353dd720939120adc35ab6a562180330",
+  "STATUS.md": "1b7218a95b5175d7c219ab56919cce7061b5706ad2f749d92890ddb1a9f92b53",
+  "docs/任务/CP3-协作未决依赖隔离.md": "6e04abc1bfd8eb01b30986ba6f19516a2e280ef86e0091b0d8b29f178c73cccb",
+  "tools/reports/cooperative-project-availability/独立整包资产静审.md": "95f8098318d1bfbe2acd43bd879a1ee60686fab12ebccb845c408a681707c88c",
+  "tools/reports/cooperative-project-availability/完整交接.json": "5d01e59b50fa287ceb197f24dd2b3b456783bb75a90ef3455a6d63ee9c06f51f"
+}

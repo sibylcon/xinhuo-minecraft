@@ -1,0 +1,1817 @@
+{
+  "时间UTC": "2026-11-15T11:32:08.483545+00:00",
+  "授权范围": "用户经Dot明确授权归档项目成果并普通提交/推送核实origin/main；不开发、不部署、不联系顾问。",
+  "审阅固定点": "包含本文件及完整顾问交接的提交；准确SHA与远端读回结果在完成后交付，不伪造自引用SHA。",
+  "原HEAD": "314b922affe64f52d08ca322c35fd5d9fd4f8f1e",
+  "分支": "main",
+  "origin": "git@github.com:sibylcon/xinhuo-minecraft.git",
+  "提交前远端只读核实": "origin/main=314b922affe64f52d08ca322c35fd5d9fd4f8f1e；默认网络DNS失败后以授权网络权限重试成功。",
+  "冻结前置": {
+    "主thread": "6af994e5-967c-8191-8cc9-c705cce500f8",
+    "turn": "01a1deed-b19b-744d-b825-3de4963a7d84",
+    "主状态": "completed/idle",
+    "唯一子thread": "6af99508-925c-8191-96cc-25bda10da0d6",
+    "子状态": "completed/idle",
+    "独立状态读取及协调确认": "均确认写入结束，无在途源码任务；ER1完整交接时间11:22:12UTC。",
+    "ER1新增玩法": 0,
+    "包源冻结文件": 1041,
+    "接管冻结差异": []
+  },
+  "实际模型与用量": "当前入口元数据未落盘；实际型号、推理档、用量费用不可核，不冒认模型或正式异模型复核。",
+  "汇总窗口实际写入": "仅新完整顾问交接、本验证清单、STATUS与任务板总入口；没有修改游戏源或玩法。",
+  "提交数量（包含本文件）": 212,
+  "数量拆分": {
+    "授权原修改": 39,
+    "新任务卡": 37,
+    "新包源码数据": 20,
+    "新顾问交接": 1,
+    "本清单": 1,
+    "阶段定稿报告": 114
+  },
+  "选入报告体积": 559604,
+  "报告阅读边界": "历史哈希只证明原快照；后续共享文件以本次清单和包含提交为准。未整目录加入反编译、第三方原件、缓存或原始存档；未选报告仅本地追溯。",
+  "公开内容核验": "新增文本个人绝对路径、常见令牌及私钥模式无命中；选入报告和新卡邮箱/IP模式无命中。本次未读写凭据文件。",
+  "必要核验": {
+    "JSON文件解析": 104,
+    "JS语法": 15,
+    "Python_AST": true,
+    "九段晋升结构问题": [],
+    "索引条目": 931,
+    "索引逐文件SHA256匹配": true,
+    "父hash一致": true,
+    "索引文件均在本提交或已跟踪": true,
+    "apothic_invaders未收录": true,
+    "ER1冻结包文件": 1041,
+    "游戏源本汇总新增修改": [],
+    "游戏源本汇总新增文件": [],
+    "原152清单未改变": true,
+    "自有兼容JAR": {
+      "classes": 103,
+      "业务资源": [
+        "META-INF/neoforge.mods.toml",
+        "xinhuo_region.mixins.json"
+      ],
+      "另含": "META-INF/MANIFEST.MF",
+      "ZIP完整": true,
+      "sha256": "d18fca6a7cf2b66493c3ad89143233e7a88c4c5f5cf03e86da23bc1d361d13c9"
+    },
+    "新顾问交接链接缺失": [],
+    "新增内容个人路径密钥模式": [],
+    "修改空白检查": true,
+    "检查工具修正": "初检将ZIP manifest计入业务资源导致103class/2资源断言失败；核实资源清单后按103class+2业务资源+ZIP manifest复核，通过。没有改JAR/源码或放宽游戏断言，前面已通过的语法/JSON未重跑。",
+    "暂存空白检查": {
+      "默认结果": "仅原UC1家族覆盖.tsv的153行CRLF被报行尾空白，非末尾空格；保留冻结报告原字节。",
+      "确认CRLF行": 153,
+      "命令": "git -c core.fsmonitor=false -c core.whitespace=cr-at-eol diff --cached --check",
+      "结果": true
+    },
+    "JSON计数说明": "原103份已解析，加生成后单独解析的本清单1份；无新增游戏数据检查范围。"
+  },
+  "检查工具已知失败": [
+    "JAR初检误将ZIP manifest计入两份业务资源，按实际清单修正统计后通过，没有改JAR或游戏断言。",
+    "首次长中文shell here-doc在Python解析阶段报Non-UTF-8，未执行写入；改用落盘UTF-8脚本生成本清单。"
+  ],
+  "排除并保持原样": [
+    "docs/项目管理/data.json及index.html：用户外部持续更新，不stage、不覆盖、不回滚。",
+    "logs/：非必要本机日志，不上传。",
+    "pack/kubejs/data/liandong/apothic_invaders/：未授权，现场只有hunting空目录，未入931索引。",
+    "ops/、真实玩家与世界存档、账本/证书、自然续档断点、凭据密钥、缓存、临时构建、下载的第三方大二进制。",
+    "其它未选本地调查、反编译和原始材料继续保留，不删除。"
+  ],
+  "未验": [
+    "全量datacheck、全量回归与分发包",
+    "游戏/Rhino/Mixin/codec实际加载",
+    "真人制造/战斗/经济与配方全闭包",
+    "共享持续生产/撤权恢复/真实资产保存故障及重启",
+    "多人、客户端、长期体验和容量",
+    "完整M1、完整十阶与152模组全部机制融合"
+  ],
+  "提交前清单": [
+    {
+      "path": "STATUS.md",
+      "change": "M",
+      "bytes": 25043,
+      "sha256": "f9b088b771e704957678fa0fe2d50de9ee1023a4ffdc5018846d963cee5227db"
+    },
+    {
+      "path": "docs/任务/AC1-高阶围猎制造循环.md",
+      "change": "A",
+      "bytes": 4540,
+      "sha256": "d6515f7bd25d1e7520e66167e6929cdf2679917d993f01514bf7360e35d45cf0"
+    },
+    {
+      "path": "docs/任务/AE1-暮境迷阵.md",
+      "change": "A",
+      "bytes": 1029,
+      "sha256": "54c02bb6c1a5d3058ff0f08a13874c5dc7b75381de188a58fca1fe0e9dac47e1"
+    },
+    {
+      "path": "docs/任务/AI1-跨模组本人身份一致性.md",
+      "change": "A",
+      "bytes": 5541,
+      "sha256": "abbb6e74e32e950d6709d78cb2893256616abc8215b2601d6abbbe0528f008da"
+    },
+    {
+      "path": "docs/任务/BI1-配装有效贡献对照.md",
+      "change": "A",
+      "bytes": 3697,
+      "sha256": "7c865ce4591ac0c9436dedea79a622f4e828fbc982dcbb5ce5323902ed96f6fa"
+    },
+    {
+      "path": "docs/任务/BP1-蜂场生活生产.md",
+      "change": "A",
+      "bytes": 4576,
+      "sha256": "2a2a0e5d0ba764f22abf8a484b2f268bacec5a1aadff198fb6ddbf0744d55e7f"
+    },
+    {
+      "path": "docs/任务/CB4-启灵能力衔接.md",
+      "change": "A",
+      "bytes": 3451,
+      "sha256": "aa4d23814d994fe5138b66059fef74bb18ed241edb32236d819c4c421238fdee"
+    },
+    {
+      "path": "docs/任务/CC1-中高阶连续能力.md",
+      "change": "A",
+      "bytes": 3619,
+      "sha256": "9f7b563761feb0c961b57b24bf4d55e46bd18326e3a0b1485ca1e6f20fa5f767"
+    },
+    {
+      "path": "docs/任务/CD1-收藏材料分配.md",
+      "change": "A",
+      "bytes": 5063,
+      "sha256": "242f134dcf71048c3453bbc24395261be9f308c388bb146fa25172745e088e3f"
+    },
+    {
+      "path": "docs/任务/CG1-工艺成长有限闭环.md",
+      "change": "A",
+      "bytes": 4881,
+      "sha256": "7b0e1dfaff03a4589dc643c611593caf4e996480331bed656eeae13d1b504edf"
+    },
+    {
+      "path": "docs/任务/CP1-协作补给点筹备.md",
+      "change": "A",
+      "bytes": 5184,
+      "sha256": "fc37f48811582536d0a06347e4236920d947ec1b222ec644c0487ca979aa4054"
+    },
+    {
+      "path": "docs/任务/CP2-协作恢复可用性.md",
+      "change": "A",
+      "bytes": 3816,
+      "sha256": "693ed7969c2e4b413d5b53af93acb87dd43bd3a5332dc81ce04cabbce44cfb52"
+    },
+    {
+      "path": "docs/任务/CP3-协作未决依赖隔离.md",
+      "change": "A",
+      "bytes": 4501,
+      "sha256": "6e04abc1bfd8eb01b30986ba6f19516a2e280ef86e0091b0d8b29f178c73cccb"
+    },
+    {
+      "path": "docs/任务/CP4-自愿共同筹备清单.md",
+      "change": "A",
+      "bytes": 5172,
+      "sha256": "bd4445b5c9782522e8682ff7ad6dada0687c7c524d4548576b8d954c2b6a6e2c"
+    },
+    {
+      "path": "docs/任务/CR1-奖励恢复资产一致性.md",
+      "change": "A",
+      "bytes": 5594,
+      "sha256": "42c6a2ea2f5f3eec27fa2fca50bc263869dffeb1920356446752d94bde61a98c"
+    },
+    {
+      "path": "docs/任务/CU1-料理多路线成长.md",
+      "change": "A",
+      "bytes": 5085,
+      "sha256": "3df3fbed461f04491e2b3df108df5c5becaaf39d8f0b33101db3884e0203b54f"
+    },
+    {
+      "path": "docs/任务/EC1-远征消耗品生产循环.md",
+      "change": "A",
+      "bytes": 4171,
+      "sha256": "338ed3e40a4718035d84f7e3ceca0dbff10407e2724c1e1e09dded1737396c4c"
+    },
+    {
+      "path": "docs/任务/EL1-中高阶配装循环.md",
+      "change": "A",
+      "bytes": 2133,
+      "sha256": "85bae87ceee8eedc99fc4d433815fbdc2835b8fd468b64cb254ecad140b81602"
+    },
+    {
+      "path": "docs/任务/EM1-远征壳材装载选择.md",
+      "change": "A",
+      "bytes": 5495,
+      "sha256": "f689adbc6ddb6cabff36f328e0e0456c047a063750b4876ef477f5a76240bb64"
+    },
+    {
+      "path": "docs/任务/EP1-远征目标与本人整备.md",
+      "change": "A",
+      "bytes": 3992,
+      "sha256": "3851598bb1db701d0078ca70f5611d94abf98dee9bb005b74e5a901a6ea19fe4"
+    },
+    {
+      "path": "docs/任务/ER1-远征战利品再加工循环.md",
+      "change": "A",
+      "bytes": 3729,
+      "sha256": "15968f5706e6ba1735f9777ab086263397f99d9e8d49b525ffeecd98ba288b06"
+    },
+    {
+      "path": "docs/任务/FP1-生活生产.md",
+      "change": "A",
+      "bytes": 1354,
+      "sha256": "77b49df12f548fcacd6ff513090ff4b5283636fec97a1540102ac6fb8b93b4d9"
+    },
+    {
+      "path": "docs/任务/HA1-高阶整套防护.md",
+      "change": "A",
+      "bytes": 3691,
+      "sha256": "6d88fcb5aee9302888626dfcd1a4a971138eace04a4c6a7a0ca1e815dce39ec4"
+    },
+    {
+      "path": "docs/任务/HX1-中高阶猎场探索.md",
+      "change": "A",
+      "bytes": 4734,
+      "sha256": "50d8f00089d5be4a3d1dd64888cf100677284953adb38004f1d526939df16a99"
+    },
+    {
+      "path": "docs/任务/LP1-薪传专精项目.md",
+      "change": "A",
+      "bytes": 5330,
+      "sha256": "0c89710822aedd6b3b47e982a75b344f465332ce7cf9b905cb30702c4ca4b2d0"
+    },
+    {
+      "path": "docs/任务/MC1-关键制造链可达性.md",
+      "change": "A",
+      "bytes": 3691,
+      "sha256": "035db2c028204c21ae07a5aa1ac907e4e7bfec6febbad210651d2ef4a90d3cf3"
+    },
+    {
+      "path": "docs/任务/MG1-中高阶魔法生产成长.md",
+      "change": "A",
+      "bytes": 5577,
+      "sha256": "5e7e9398a57b0d2d6ae901a32f0f0bf5ac5cc69417ef2fac7a3c84fa6939ed23"
+    },
+    {
+      "path": "docs/任务/MG2-七阶魔法能力成长.md",
+      "change": "A",
+      "bytes": 4889,
+      "sha256": "b3ef22a569cdd53b81f61b0d695413b8263a898b9ff10d118d32639eff4a4d31"
+    },
+    {
+      "path": "docs/任务/MG3-八阶魔法装备成长.md",
+      "change": "A",
+      "bytes": 5053,
+      "sha256": "14e676a0efe93b0f7abe8088275c9ed83c1db56e2abf2ab92b0c2577db301ec8"
+    },
+    {
+      "path": "docs/任务/MP1-仪式魔源远征生产.md",
+      "change": "A",
+      "bytes": 3981,
+      "sha256": "5310c5830f5d4ee8520cd7a5595166adf03b9888aa0d9a3d504783f8cb233101"
+    },
+    {
+      "path": "docs/任务/MR1-中期魔法研究替代.md",
+      "change": "A",
+      "bytes": 5203,
+      "sha256": "bbf1c8f89211aba75a7145d51f19ff4f73f8856d9e76767f69876afd1da6c1b6"
+    },
+    {
+      "path": "docs/任务/MS1-魔法本人消费路径.md",
+      "change": "A",
+      "bytes": 2038,
+      "sha256": "0647da9da2ebb71b584d56e5d8df70c551f1a053499cfde2aa4e6b2f119b8f5d"
+    },
+    {
+      "path": "docs/任务/README.md",
+      "change": "M",
+      "bytes": 32831,
+      "sha256": "88423072ebd01c2f87bf01628bde295dfc410b71e7ba47607558ac962cecbcc9"
+    },
+    {
+      "path": "docs/任务/RP1-仪式生产补给.md",
+      "change": "A",
+      "bytes": 1978,
+      "sha256": "07b5aa114e8824069bcbff3055c719dc2ca03ffa89c949fcf3cf7b3bfb08f640"
+    },
+    {
+      "path": "docs/任务/UC1-当前全包融合接续.md",
+      "change": "A",
+      "bytes": 3852,
+      "sha256": "d7a022edbafa1e0a939b16463e0ae6f2edf79a7c1be25c53f5f6029f6c769ebb"
+    },
+    {
+      "path": "docs/任务/WLA1-共享工坊持续交互.md",
+      "change": "A",
+      "bytes": 5110,
+      "sha256": "20fa798a8b4fa21b18c34225261d3a4f552a2b5b8040464081fd792707a301b6"
+    },
+    {
+      "path": "docs/任务/WM1-共享工坊操作闭环.md",
+      "change": "A",
+      "bytes": 2636,
+      "sha256": "5028046db5c6bfbe11eb4e58771606b9801b25efcb74faaf3403e755d379099b"
+    },
+    {
+      "path": "docs/任务/WP1-可信共享工坊生产.md",
+      "change": "A",
+      "bytes": 5107,
+      "sha256": "3b30e7c2f87ea715867a545790321fcd57b403c40923ed0f251e6d177c7295ea"
+    },
+    {
+      "path": "docs/任务/WP2-离线资格核验工作量.md",
+      "change": "A",
+      "bytes": 5429,
+      "sha256": "32ac12182552ef05b65a83d4fe45cdbd9a36250ed7088936d181bf8261fb8536"
+    },
+    {
+      "path": "docs/复审/2026-11-15-全模组融合完整成果与顾问议题.md",
+      "change": "A",
+      "bytes": 25099,
+      "sha256": "32bf2b1e392e19d0774525c584f1639a8d6757af4256389d464c4e9acce7f751"
+    },
+    {
+      "path": "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/ApothicCombatAccess.java",
+      "change": "M",
+      "bytes": 7043,
+      "sha256": "e6c898f6a1853f1b7fd3f41b8060daa9b360924795a2208ce1a7af55cdb6591d"
+    },
+    {
+      "path": "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/ArsCombatAccess.java",
+      "change": "M",
+      "bytes": 4819,
+      "sha256": "7f40365c5dec09a5cb413359a37c509bbf57043de2f96aa03457d797dd92277e"
+    },
+    {
+      "path": "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/CombatRules.java",
+      "change": "M",
+      "bytes": 15457,
+      "sha256": "f5a9b2d11d5331d354e2d95e7e5298a606534f3d11758736bc19cc541e28029e"
+    },
+    {
+      "path": "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/EquipmentAbilityAccess.java",
+      "change": "A",
+      "bytes": 3795,
+      "sha256": "52c422ee01b5be21f4d6c98b595cf4982b05141554ef0b3d28295f0467b059d4"
+    },
+    {
+      "path": "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/ExactProofCache.java",
+      "change": "A",
+      "bytes": 3790,
+      "sha256": "2f957b8033ba603878ed86914b450f40adc99fb78848b19771f791ca903669a9"
+    },
+    {
+      "path": "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/IronCombatAccess.java",
+      "change": "M",
+      "bytes": 11845,
+      "sha256": "6c592cf9d43b8c989c3a950360f968c9bebd354f300a2c81fc8b939db59ac593"
+    },
+    {
+      "path": "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/MekaDefenseAccess.java",
+      "change": "A",
+      "bytes": 2194,
+      "sha256": "f8b7bc9746b0520b05d8d0c2097b77e6509bf931c8bff5d96bc0c356e403164f"
+    },
+    {
+      "path": "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/OfflineStageData.java",
+      "change": "M",
+      "bytes": 11080,
+      "sha256": "7d872e190b71e39700a92b505ad930589f786c0ae9ddf9f4da94dbde2c579892"
+    },
+    {
+      "path": "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/QuenchAccess.java",
+      "change": "M",
+      "bytes": 4920,
+      "sha256": "dd4d62506bac3019cb22287a1f9b657a7f14149ac46177f7ff28339a51d2dcf1"
+    },
+    {
+      "path": "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/WorkshopMenuAccess.java",
+      "change": "A",
+      "bytes": 5728,
+      "sha256": "d324e4e10dfabbc3db93242bfafa0470c326ef54e8c22e14448f51cd197eb118"
+    },
+    {
+      "path": "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/WorkshopProductionAccess.java",
+      "change": "A",
+      "bytes": 4954,
+      "sha256": "b2f28f1050cb60d4d267606a5d2c730fa76954b44ede06b58b06c4a65aabe15d"
+    },
+    {
+      "path": "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/IronSpellAccessMixin.java",
+      "change": "A",
+      "bytes": 2343,
+      "sha256": "8f1ba680dd412256661b4681525b1a2cfdb1fa86a3a1b70cc980a1a6807f7236"
+    },
+    {
+      "path": "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/MekaSuitBossMixin.java",
+      "change": "M",
+      "bytes": 1469,
+      "sha256": "24a20aa66660d0fc72454c67b8896ed3c1dc5a9c4b37183a68039b7d491f9df0"
+    },
+    {
+      "path": "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/WorkshopMenuMixin.java",
+      "change": "A",
+      "bytes": 3717,
+      "sha256": "48c38550cd9175b7e2ac55d530136d949c1963089d24dd36d33a11fd03ba9636"
+    },
+    {
+      "path": "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/WorkshopProductionMixin.java",
+      "change": "A",
+      "bytes": 2391,
+      "sha256": "2132def060898d8ef8096d558c337e6e071209cf74929e29920408b0f447563d"
+    },
+    {
+      "path": "pack/compat/xinhuo-region/src/main/resources/xinhuo_region.mixins.json",
+      "change": "M",
+      "bytes": 1699,
+      "sha256": "165f96b32c02d6134fb46c11ca53fcfadc6973b4b0050fd061856c506dbdf511"
+    },
+    {
+      "path": "pack/config/xinhuo_region.json",
+      "change": "M",
+      "bytes": 1021,
+      "sha256": "943416f2cb9a87261e9ac5dbe7fa5dc978fb749a80930ddb5b32c0f1360d4811"
+    },
+    {
+      "path": "pack/index.toml",
+      "change": "M",
+      "bytes": 141714,
+      "sha256": "8865a21ad6da9ee0af8fb4d5dd91438e607e0f19fa15e0f6fde1e4836dd597b7"
+    },
+    {
+      "path": "pack/kubejs/assets/liandong/lang/zh_cn.json",
+      "change": "M",
+      "bytes": 24521,
+      "sha256": "1fb57334ee8d46546e8a5cb369b8cd5611d966a2118af4b53e93ba7ca13f5b1f"
+    },
+    {
+      "path": "pack/kubejs/config/liandong_combat_rules.json",
+      "change": "M",
+      "bytes": 13000,
+      "sha256": "f6f8d5e31c1956b623721f284c483639a7b549ca2b040459b0bf3dfd9312e610"
+    },
+    {
+      "path": "pack/kubejs/config/liandong_cooperative_plans.json",
+      "change": "A",
+      "bytes": 4322,
+      "sha256": "c01f2348d030aabb0c72d9f9ed7b89003484770b4b7866c58b6c833012976d28"
+    },
+    {
+      "path": "pack/kubejs/config/liandong_cooperative_project.json",
+      "change": "A",
+      "bytes": 1799,
+      "sha256": "a17530524f563e0861d79fea4cc34db17abba07bfa853ebae056a4eed1051a25"
+    },
+    {
+      "path": "pack/kubejs/config/liandong_craft_discovery.json",
+      "change": "M",
+      "bytes": 5081,
+      "sha256": "5957ca81e8961b36161e0af2fb1db9786a75aa0961edc52ef29b8d78d67b377d"
+    },
+    {
+      "path": "pack/kubejs/config/liandong_economy.json",
+      "change": "M",
+      "bytes": 38276,
+      "sha256": "a4e9c723f44ed02025a7c19dba8b3491127645604f40618b8a2acee526ed2f55"
+    },
+    {
+      "path": "pack/kubejs/config/liandong_handbook.json",
+      "change": "M",
+      "bytes": 119930,
+      "sha256": "c9dd15df2dd72d81ac04d92d6262f5857d1a5cd6a5a611c164d760e8aa088f98"
+    },
+    {
+      "path": "pack/kubejs/config/liandong_hunting.json",
+      "change": "M",
+      "bytes": 2394,
+      "sha256": "9ddab6593475cfd2a1564fd9c56ee070cb4514769243c1b0b002a34b8bd16711"
+    },
+    {
+      "path": "pack/kubejs/config/liandong_level.json",
+      "change": "M",
+      "bytes": 88047,
+      "sha256": "ab107cb058b69332beb64a2f3edafb413c625d05aac43b1fd9ab0ae0e05046da"
+    },
+    {
+      "path": "pack/kubejs/config/liandong_menu.json",
+      "change": "M",
+      "bytes": 22008,
+      "sha256": "a0d7e7f385b8a3979066721949adbc4744ad4b9feede65caafbf09a373a62a17"
+    },
+    {
+      "path": "pack/kubejs/config/liandong_recipes.json",
+      "change": "M",
+      "bytes": 41010,
+      "sha256": "77f053eb21d962af3ef828145431f78d424ef3113ec24fb346df8a1209fa8def"
+    },
+    {
+      "path": "pack/kubejs/config/liandong_services.json",
+      "change": "M",
+      "bytes": 1872,
+      "sha256": "2adb13149606319f123f3ee248323c2dfd8b7c94626a13902dcc04dfc9607b30"
+    },
+    {
+      "path": "pack/kubejs/config/liandong_skills.json",
+      "change": "M",
+      "bytes": 17293,
+      "sha256": "a9cd7b2f1501b2e519b29b8854ceca730311ef7bb351e96f11084b9da6d78a1d"
+    },
+    {
+      "path": "pack/kubejs/data/liandong/gateways/expedition_advanced_labyrinth.json",
+      "change": "A",
+      "bytes": 1609,
+      "sha256": "dafc7f8b1bc9d5f414ce827c016a79fa1b21df1cfef722cb78cbea0cb8985114"
+    },
+    {
+      "path": "pack/kubejs/data/liandong/gateways/expedition_high_pressure.json",
+      "change": "A",
+      "bytes": 2741,
+      "sha256": "4f96ff1ee17b1ff48e9dcbf75dbc2dff2b4da8aa225a5bb6eea810bc3be82c35"
+    },
+    {
+      "path": "pack/kubejs/data/liandong/loot_table/hunting/supply_5.json",
+      "change": "A",
+      "bytes": 2017,
+      "sha256": "97b1ed4984040b2f8a9b3e7f565f4992cbc05ca36a37266e40d62c49f84fd697"
+    },
+    {
+      "path": "pack/kubejs/data/liandong/loot_table/hunting/supply_6.json",
+      "change": "A",
+      "bytes": 1996,
+      "sha256": "e3167a8376ee0b921538eb57a6de8a80e6afd933dfb9388ada100fd43d786a01"
+    },
+    {
+      "path": "pack/kubejs/data/liandong/puffish_skills/categories/crafting/category.json",
+      "change": "M",
+      "bytes": 478,
+      "sha256": "739a40ef4bc5051e343690ea4ddd427b9f4651a382bf7b3ed4cf4358805e7ccd"
+    },
+    {
+      "path": "pack/kubejs/data/liandong/recipe/gateways/expedition_advanced_labyrinth.json",
+      "change": "A",
+      "bytes": 662,
+      "sha256": "61d88e12b4eabd01ad1a9e04466092014f7af35a8d42bf3bb99aafd6ffc24a81"
+    },
+    {
+      "path": "pack/kubejs/data/liandong/recipe/gateways/expedition_high_pressure.json",
+      "change": "A",
+      "bytes": 978,
+      "sha256": "a488ec9edb1168a7e8824b6e2f12f4fbe6bfd8b54af4363923db45c8d5a99530"
+    },
+    {
+      "path": "pack/kubejs/data/liandong/recipe/stage9/enchanter_bow_raw.json",
+      "change": "A",
+      "bytes": 491,
+      "sha256": "fc761026b7a12903ae926221600e9f194513a5eb659eb9d5eee3135578cc8e96"
+    },
+    {
+      "path": "pack/kubejs/server_scripts/20_economy.js",
+      "change": "M",
+      "bytes": 32740,
+      "sha256": "998f1e0026c9fcd23c86d84a67ef39bda6571c96e5af204bff0a6e6bf82fc9af"
+    },
+    {
+      "path": "pack/kubejs/server_scripts/22_guild_ui.js",
+      "change": "M",
+      "bytes": 233354,
+      "sha256": "0f6898a65633ebeb5d0952f4e2e3c1557c0787399d20a3a352f31056fad2773d"
+    },
+    {
+      "path": "pack/kubejs/server_scripts/24_skills.js",
+      "change": "M",
+      "bytes": 20762,
+      "sha256": "a4620dc9f52992d7c64ca463c4bf74d2a805b34ddd63af962630955cf67eaefe"
+    },
+    {
+      "path": "pack/kubejs/server_scripts/25_skill_feedback.js",
+      "change": "M",
+      "bytes": 4744,
+      "sha256": "2307e53f6a666f10fbe383f2e8bc6f1f7cfc3b216262741bc8ccde758910cb7a"
+    },
+    {
+      "path": "pack/kubejs/server_scripts/26_collections.js",
+      "change": "M",
+      "bytes": 20315,
+      "sha256": "47a64609bdcaa4129c2d1dd8f8249e228cd9b50517bcb25a9187978b16d162fa"
+    },
+    {
+      "path": "pack/kubejs/server_scripts/27_level.js",
+      "change": "M",
+      "bytes": 30489,
+      "sha256": "f350f5104be3d458d1938807c1b0f7567bf74a213b4de787e4e0ded9030a2a9f"
+    },
+    {
+      "path": "pack/kubejs/server_scripts/29_craft_discovery.js",
+      "change": "M",
+      "bytes": 4260,
+      "sha256": "927c2ee0a404143315fd61c39bda2409f4a9043f27e21114bdbb682fbd71a0b1"
+    },
+    {
+      "path": "pack/kubejs/server_scripts/xh_combat_rules.js",
+      "change": "M",
+      "bytes": 16510,
+      "sha256": "d3292d304e6d0f302667260b8f0f75bbed006075eafedd18149892c7e853662b"
+    },
+    {
+      "path": "pack/kubejs/server_scripts/xh_cooperative_plans.js",
+      "change": "A",
+      "bytes": 12496,
+      "sha256": "03600252a9e4c3f6e49f5752ae605388dfac1932a6bba5c1a688bfcd0f0eb7f9"
+    },
+    {
+      "path": "pack/kubejs/server_scripts/xh_cooperative_project.js",
+      "change": "A",
+      "bytes": 17716,
+      "sha256": "f225da8ba6507f9c2c58d6aeb3dd84a8eda6ef6efbf4249d8e0e1490ac320e23"
+    },
+    {
+      "path": "pack/kubejs/server_scripts/xh_expedition_preparation.js",
+      "change": "A",
+      "bytes": 12403,
+      "sha256": "16a8619073f1dbd2f05f49475f7d666aef87f47990b93284c08c2fc391772e7b"
+    },
+    {
+      "path": "pack/kubejs/server_scripts/xh_hunting.js",
+      "change": "M",
+      "bytes": 10742,
+      "sha256": "334d5cc077183b22ecfb7264dbee2ce3554ff9e9a9f69069a2d48d71aa19ddfe"
+    },
+    {
+      "path": "pack/kubejs/server_scripts/xh_research.js",
+      "change": "M",
+      "bytes": 26942,
+      "sha256": "c0d7d2770846d97da3d2b54b96a9b8f38e74034e70a9ced9ccd5c0dd9b27a3a5"
+    },
+    {
+      "path": "pack/kubejs/server_scripts/xh_services.js",
+      "change": "M",
+      "bytes": 13130,
+      "sha256": "f56e75724ce360f9811ac2831d4813594e2506fa3ae977cc53d57a89b0f794d9"
+    },
+    {
+      "path": "pack/kubejs/server_scripts/xh_workshop.js",
+      "change": "M",
+      "bytes": 22114,
+      "sha256": "aeee704bd35c20bedfeba353e65f7c43de8d8242b38a2a1320711d65a560f450"
+    },
+    {
+      "path": "pack/mods/xinhuo-region-0.1.0.jar",
+      "change": "M",
+      "bytes": 155741,
+      "sha256": "d18fca6a7cf2b66493c3ad89143233e7a88c4c5f5cf03e86da23bc1d361d13c9"
+    },
+    {
+      "path": "pack/pack.toml",
+      "change": "M",
+      "bytes": 262,
+      "sha256": "b9ef26f8958fee3b157bbcbe8bd603a0d3b7b66e8a80d59873f40d495c46c812"
+    },
+    {
+      "path": "tools/reports/advanced-expedition-loop/整包交接.md",
+      "change": "A",
+      "bytes": 3921,
+      "sha256": "58b067cd155111d935e0323b83414ac178f14661ce7f77815e3bec764bdf7592"
+    },
+    {
+      "path": "tools/reports/advanced-magic-growth/完整交接.json",
+      "change": "A",
+      "bytes": 3911,
+      "sha256": "3eb284f7040f5e022dd839fb966d1fd1ac2ddf25e64676f1b7312057f3711dff"
+    },
+    {
+      "path": "tools/reports/advanced-magic-growth/必要轻检.json",
+      "change": "A",
+      "bytes": 3169,
+      "sha256": "a2a17c2bcc19ddbab3a6dcdc5db7615a57c06c7a7c4289c2212954afa5cb6ea3"
+    },
+    {
+      "path": "tools/reports/advanced-magic-growth/整包交接.md",
+      "change": "A",
+      "bytes": 5347,
+      "sha256": "228dcb41a082044ceb90647b9711a7e3b8569ea9f451133ea2e6b5282401aafc"
+    },
+    {
+      "path": "tools/reports/advanced-magic-growth/旧资格与资产影响.json",
+      "change": "A",
+      "bytes": 2846,
+      "sha256": "75fb47b2f4dc777056f6dd58340c5b4af3f145f8f82be5b28be09505787b4580"
+    },
+    {
+      "path": "tools/reports/advanced-magic-growth/最终哈希.json",
+      "change": "A",
+      "bytes": 3444,
+      "sha256": "231210953dec85d9da60d0a271c615702261f687fa9ec00d6b1fd01a44016883"
+    },
+    {
+      "path": "tools/reports/advisor-integration/交接.json",
+      "change": "A",
+      "bytes": 5021,
+      "sha256": "21ffcdeb824e4a9ad373d38ce2abe108ec24fd8e25115fe1927118f5f8d38166"
+    },
+    {
+      "path": "tools/reports/advisor-integration/必要检查.json",
+      "change": "A",
+      "bytes": 3672,
+      "sha256": "5b9ea7e06c4bcbe60c95436658e626c486bf2ad9b69b45cb33330d8f458b34f6"
+    },
+    {
+      "path": "tools/reports/advisor-integration/最终哈希.json",
+      "change": "A",
+      "bytes": 1681,
+      "sha256": "5fa60fe096b62985a16fc6e5ea95a00a34b9a2eba17dd2a9e0528cbc67d36255"
+    },
+    {
+      "path": "tools/reports/automation-identity-integration/完整交接.json",
+      "change": "A",
+      "bytes": 7120,
+      "sha256": "7aa35ca731ef4d6e23e71960cedfe777733a83def52e13cfbbd74f9fa8bb46e3"
+    },
+    {
+      "path": "tools/reports/automation-identity-integration/旧资格与资产影响.json",
+      "change": "A",
+      "bytes": 1931,
+      "sha256": "4817be1a8e426a9fc1f971f9440eff8a6ff01ae0c10819d7a0805c69ab3ff9c9"
+    },
+    {
+      "path": "tools/reports/automation-identity-integration/最终哈希.json",
+      "change": "A",
+      "bytes": 1230,
+      "sha256": "a7a4b4ce5e4a2d041e3c1218955801802ba1dfb2728bcf33e61b0e5df692fb0a"
+    },
+    {
+      "path": "tools/reports/automation-identity-integration/独立复核/风险审.md",
+      "change": "A",
+      "bytes": 2961,
+      "sha256": "75426ac45aecc9aa5422c93932d5abd2a6c74ad32ce23f6050bff55a6609b5a5"
+    },
+    {
+      "path": "tools/reports/bee-production-loop/必要轻检.json",
+      "change": "A",
+      "bytes": 13156,
+      "sha256": "c297ed00f526461fdb9832866a415721566310412baa31634bbc538fae0d8f34"
+    },
+    {
+      "path": "tools/reports/bee-production-loop/整包交接.md",
+      "change": "A",
+      "bytes": 4795,
+      "sha256": "ff77a316aa0520af5c6e80799debea6f02fc347d6197acbd1e9108b7a6e6b351"
+    },
+    {
+      "path": "tools/reports/bee-production-loop/最终哈希.json",
+      "change": "A",
+      "bytes": 3732,
+      "sha256": "79de0dbf2bb6f7bbd3f7a80f95492b47a136edbe3019f9b709ece96e697eca58"
+    },
+    {
+      "path": "tools/reports/build-contribution-compare/完整交接.json",
+      "change": "A",
+      "bytes": 3362,
+      "sha256": "d6d06813200795cb30a6269d277e1967619be3b1406d92929bd606bd5c504c3a"
+    },
+    {
+      "path": "tools/reports/build-contribution-compare/必要静检.json",
+      "change": "A",
+      "bytes": 1425,
+      "sha256": "186611788b2f499b2c29ff32aede7639b875690283c6637d70ac9fbcc85fa648"
+    },
+    {
+      "path": "tools/reports/build-contribution-compare/最终哈希.json",
+      "change": "A",
+      "bytes": 709,
+      "sha256": "af4b09a9488943ec08ccd2296bffe53d9a59d29af477dde2a7464276aeac8892"
+    },
+    {
+      "path": "tools/reports/collection-allocation/完整交接.json",
+      "change": "A",
+      "bytes": 5504,
+      "sha256": "c0f1021ac4c473fa9083aab392ebe3adc880210e4197e0a0fb0e203ae60420b7"
+    },
+    {
+      "path": "tools/reports/collection-allocation/最终哈希.json",
+      "change": "A",
+      "bytes": 756,
+      "sha256": "abdf9b276feea57de1143eace2b8183bce016001c0da1f5429daa951e342a1d7"
+    },
+    {
+      "path": "tools/reports/continuous-capabilities-review/复核结论.md",
+      "change": "A",
+      "bytes": 4815,
+      "sha256": "de959cd78e27cfd2eaf85d54ed3ac00feac33836968567bc301814093f06dc98"
+    },
+    {
+      "path": "tools/reports/continuous-capabilities/完整交接.json",
+      "change": "A",
+      "bytes": 5774,
+      "sha256": "de2575f7fe007147d55f7206c881e76b0692c16cb989ef119cc1b8e5d77cd8ca"
+    },
+    {
+      "path": "tools/reports/continuous-capabilities/必要检查.json",
+      "change": "A",
+      "bytes": 5829,
+      "sha256": "b302e10e10145a5928b2e0044f5a96f029c8b68a14af5d6e8bd00cd4248eef54"
+    },
+    {
+      "path": "tools/reports/continuous-capabilities/最终哈希.json",
+      "change": "A",
+      "bytes": 4918,
+      "sha256": "92e0efa73131da2d4ded9c93e7089a366edee0113c1edbd0eb000b2b472ffbc1"
+    },
+    {
+      "path": "tools/reports/cooperative-planning-board/完整交接.json",
+      "change": "A",
+      "bytes": 6351,
+      "sha256": "a6b8b8371f574213f963d73dd55b7f92a358b07928a6a947b019be1e7ad7c906"
+    },
+    {
+      "path": "tools/reports/cooperative-planning-board/最终哈希.json",
+      "change": "A",
+      "bytes": 1721,
+      "sha256": "6f4d45d6bac3b559ccd5dc1304bd13fd74ac3c40a928954b437ed17ce00445ab"
+    },
+    {
+      "path": "tools/reports/cooperative-planning-board/独立权限与隔离静审.md",
+      "change": "A",
+      "bytes": 7348,
+      "sha256": "df44d3d525e8c57cadb34c1e83c202068f8f27c5b98b63d11f9765d753ad6e07"
+    },
+    {
+      "path": "tools/reports/cooperative-project-availability/完整交接.json",
+      "change": "A",
+      "bytes": 5012,
+      "sha256": "5d01e59b50fa287ceb197f24dd2b3b456783bb75a90ef3455a6d63ee9c06f51f"
+    },
+    {
+      "path": "tools/reports/cooperative-project-availability/最终哈希.json",
+      "change": "A",
+      "bytes": 1147,
+      "sha256": "ced626e3cdf49a720d421e12f4b1d59538a1711529e460da459118ba78f71424"
+    },
+    {
+      "path": "tools/reports/cooperative-project-loop/完整交接.json",
+      "change": "A",
+      "bytes": 3909,
+      "sha256": "70c3fe7bc2d4c0b0d9fedc2ee31b0940d40937cb2320d91ff2546c8c63d7d8e1"
+    },
+    {
+      "path": "tools/reports/cooperative-project-loop/最终哈希.json",
+      "change": "A",
+      "bytes": 1296,
+      "sha256": "59424bcc89160784fdf099fa3f2c36d7dbecc08413ad1558d4ccd3acc6ea6b71"
+    },
+    {
+      "path": "tools/reports/cooperative-project-recovery/完整交接.json",
+      "change": "A",
+      "bytes": 3453,
+      "sha256": "e03998502cd013baae9355f053ac542a201c6ff59d4cf9cbcc4fc97ce084667f"
+    },
+    {
+      "path": "tools/reports/cooperative-project-recovery/最终哈希.json",
+      "change": "A",
+      "bytes": 661,
+      "sha256": "3051a13576182a1e91fdddc83539a296c9f99ffe4c728891df503d134c70f331"
+    },
+    {
+      "path": "tools/reports/craft-recovery-review/复核结论.md",
+      "change": "A",
+      "bytes": 4172,
+      "sha256": "6eb9090fb58d496ced1c6640189a4de0482405a29ed597386429179105a48bd9"
+    },
+    {
+      "path": "tools/reports/craft-recovery/交接.json",
+      "change": "A",
+      "bytes": 4740,
+      "sha256": "95cc7cd86b274812b549a661aa82c53884f119c5c429c5504b21f5219282684e"
+    },
+    {
+      "path": "tools/reports/craft-recovery/最终哈希.json",
+      "change": "A",
+      "bytes": 2070,
+      "sha256": "ddbaf8f3b1b3efc829a1922ca4c838f70810349aadf6770805173e8149193654"
+    },
+    {
+      "path": "tools/reports/crafting-growth-loop/完整交接.json",
+      "change": "A",
+      "bytes": 5001,
+      "sha256": "de0ebef426877ea4805c1d05513c98b7f51867ac6a470a4730c2a30415bc7191"
+    },
+    {
+      "path": "tools/reports/crafting-growth-loop/最小检查.json",
+      "change": "A",
+      "bytes": 25286,
+      "sha256": "e4560a9da6f00e3dd560826af9a48b886ab0f1d4729f2b6184c55059bfb988d9"
+    },
+    {
+      "path": "tools/reports/crafting-growth-loop/最终哈希.json",
+      "change": "A",
+      "bytes": 20780,
+      "sha256": "e4b28a14aa67cc54acf4b145b2968835c7a8acffa08724e050390c4eedeb5dbc"
+    },
+    {
+      "path": "tools/reports/cuisine-growth-loop/完整交接.json",
+      "change": "A",
+      "bytes": 8258,
+      "sha256": "730926c26d81bbb1ab09045525535f97d00b74de3876da0d8499bfe015dc1c73"
+    },
+    {
+      "path": "tools/reports/cuisine-growth-loop/最终哈希.json",
+      "change": "A",
+      "bytes": 2107,
+      "sha256": "4095a1a43388e6429eb7ef3dfb5f0a70cd11e225e71d3d1d72a7bb73917cc5a7"
+    },
+    {
+      "path": "tools/reports/cuisine-growth-loop/独立风险复核.md",
+      "change": "A",
+      "bytes": 3562,
+      "sha256": "c3469ce07a34ef34934f15875ba3b3ca7486ca9b80d65c0e55f723269f57b01c"
+    },
+    {
+      "path": "tools/reports/current-fusion-resume/家族覆盖.tsv",
+      "change": "A",
+      "bytes": 25513,
+      "sha256": "3f4915a95a07f79f0f19131c41e4a5a2218ef06f9151f53fe5e7ab58ef1d292b"
+    },
+    {
+      "path": "tools/reports/current-fusion-resume/战斗成长.md",
+      "change": "A",
+      "bytes": 16415,
+      "sha256": "bfd4587ecab5bc00f46a3f22229aaee1b21a2b39795126d0a30fada0e0652fdc"
+    },
+    {
+      "path": "tools/reports/current-fusion-resume/探索经济.md",
+      "change": "A",
+      "bytes": 12528,
+      "sha256": "97f082e8859a7e5407e46080894a3ab7e16f5f2a8c1547f725417a0727d7ae82"
+    },
+    {
+      "path": "tools/reports/current-fusion-resume/整体接续.md",
+      "change": "A",
+      "bytes": 16944,
+      "sha256": "ba657bc9e8b2aaff12a48da7d775ba92ca2a995e96f9f737c7b9da11f5d17ed9"
+    },
+    {
+      "path": "tools/reports/current-fusion-resume/最终哈希.json",
+      "change": "A",
+      "bytes": 1958,
+      "sha256": "6611983863cebc08b2213af57d4f84f8c414caab55ca2e3a594524a7230b80dc"
+    },
+    {
+      "path": "tools/reports/current-fusion-resume/生产生活.md",
+      "change": "A",
+      "bytes": 10256,
+      "sha256": "cf0eae5e2a3b0eab85d8628d535e4c24dce55e0c88d4820869964b7b6ab0ff62"
+    },
+    {
+      "path": "tools/reports/equipment-loadout-loop/阶段交接.md",
+      "change": "A",
+      "bytes": 2283,
+      "sha256": "f2ee1df0c82a14b337a42e6e711613cafb30ab9b534f9f36d3cc86e4eadfaaf4"
+    },
+    {
+      "path": "tools/reports/expedition-consumable-loop/完整交接.json",
+      "change": "A",
+      "bytes": 7562,
+      "sha256": "b0cf11a4fd8c7e76875148b08645341708864ceccfe08c186dcc458afe8b05f0"
+    },
+    {
+      "path": "tools/reports/expedition-consumable-loop/必要轻检.json",
+      "change": "A",
+      "bytes": 2016,
+      "sha256": "5d13c72aff2e78e06fcd6393ce68ff44e6d6fd774e4507471dedee3c8abf552e"
+    },
+    {
+      "path": "tools/reports/expedition-consumable-loop/最终哈希.json",
+      "change": "A",
+      "bytes": 524,
+      "sha256": "4ea2e1c1a0b9c890aa800bf1194a66fad7eb08ee444d48ab9044b9fa9149ed39"
+    },
+    {
+      "path": "tools/reports/expedition-consumable-loop/生产成本与边界.json",
+      "change": "A",
+      "bytes": 8224,
+      "sha256": "00db2fca28c6e82bae5bb7f128ec533bc4c935edc72ed42aa88e72e8a1c41915"
+    },
+    {
+      "path": "tools/reports/expedition-material-use/冻结风险核查.md",
+      "change": "A",
+      "bytes": 6840,
+      "sha256": "02a1849fbc6f2526a6767a0ea3a92622d583e6b6748cb8eed5f0d048b674f81a"
+    },
+    {
+      "path": "tools/reports/expedition-material-use/完整交接.json",
+      "change": "A",
+      "bytes": 3249,
+      "sha256": "fb5c2e09c953987edb6d96076f1257ae361d4e35da8ec19bcea1aed1776f9999"
+    },
+    {
+      "path": "tools/reports/expedition-material-use/必要静检.json",
+      "change": "A",
+      "bytes": 6470,
+      "sha256": "77dcd3704718e51c446091c6d5735fc11fa95a46221519f521a70584d4167142"
+    },
+    {
+      "path": "tools/reports/expedition-material-use/整包交接.md",
+      "change": "A",
+      "bytes": 4765,
+      "sha256": "082b5e4f07b3f4f4541cfb25830467382fbb381df4be41ac1efb3311e86a077e"
+    },
+    {
+      "path": "tools/reports/expedition-material-use/最终哈希.json",
+      "change": "A",
+      "bytes": 2546,
+      "sha256": "1473bdb7a57e90eda552ac5b081e97cbf5cee26a126b86e751a9fa4b37132f5e"
+    },
+    {
+      "path": "tools/reports/expedition-preparation-loop/完整交接.json",
+      "change": "A",
+      "bytes": 6905,
+      "sha256": "f261f8e089c20468e804fad74f09aaebf57e8d670795a5c96df68b56415414e9"
+    },
+    {
+      "path": "tools/reports/expedition-preparation-loop/必要轻检.json",
+      "change": "A",
+      "bytes": 2366,
+      "sha256": "9d1efdc5c71fe91e8cda46588d570e5c17d2468494cc7983dc6fd1029742f2a5"
+    },
+    {
+      "path": "tools/reports/expedition-preparation-loop/最终哈希.json",
+      "change": "A",
+      "bytes": 539,
+      "sha256": "5aa14d25a3dfc0bd39c1f72506d024122b1cba1b955792e2bb49d0a08fc093ca"
+    },
+    {
+      "path": "tools/reports/expedition-reprocessing-loop/完整交接.json",
+      "change": "A",
+      "bytes": 14396,
+      "sha256": "5b726f672ddbc258e92263355fb753545b68baf8de2f89e486de4523132ca4ef"
+    },
+    {
+      "path": "tools/reports/expedition-reprocessing-loop/最终哈希.json",
+      "change": "A",
+      "bytes": 825,
+      "sha256": "ad2bf4cd6b16cc724a1d6f3575a675063b18651bafcfe1ff549a7a54d3ee342f"
+    },
+    {
+      "path": "tools/reports/high-armor-integration/完整交接.json",
+      "change": "A",
+      "bytes": 5751,
+      "sha256": "c620e778ca3869507b459a4dee883cd61800b14b1df5afdf32b6ba263072e23c"
+    },
+    {
+      "path": "tools/reports/high-armor-integration/最终哈希.json",
+      "change": "A",
+      "bytes": 2699,
+      "sha256": "d71416a72eecf3a9b32a5a8154d00242d3b4eac907b2796144b81f85d247b7e2"
+    },
+    {
+      "path": "tools/reports/high-armor-integration/独立技术静审.md",
+      "change": "A",
+      "bytes": 2681,
+      "sha256": "ed22189e7cced7642ac11cdd68bb6e55776e3750b0c128b667ed917cc972dc09"
+    },
+    {
+      "path": "tools/reports/high-armor-integration/规则接口与玩家影响.md",
+      "change": "A",
+      "bytes": 4719,
+      "sha256": "58069359b285f8cfc3577a62b093b1313df1e769895c7fc825b553b457cda1b0"
+    },
+    {
+      "path": "tools/reports/high-armor-integration/阶段交接.md",
+      "change": "A",
+      "bytes": 3548,
+      "sha256": "2bbede5ac860d32911cdf910b362e76447f10ca8b4eabfca386fac192cb2598b"
+    },
+    {
+      "path": "tools/reports/high-stage-challenge-loop/完整交接.json",
+      "change": "A",
+      "bytes": 6336,
+      "sha256": "3fd99c637c7891a5d896554fed9a7702d4da27e0476e82ab1dc5543c3ed96ad4"
+    },
+    {
+      "path": "tools/reports/high-stage-challenge-loop/必要静检.json",
+      "change": "A",
+      "bytes": 3804,
+      "sha256": "1ce3bc23171768860fe6feaf0ce5f81a3f89cbee455149068114ce782d752caf"
+    },
+    {
+      "path": "tools/reports/high-stage-challenge-loop/最终哈希.json",
+      "change": "A",
+      "bytes": 2609,
+      "sha256": "7de2acf3aed2ab6ddfc0c2299860f57cbda13402506b4db54174b242f79d0802"
+    },
+    {
+      "path": "tools/reports/high-stage-challenge-loop/玩法与材料账.md",
+      "change": "A",
+      "bytes": 7617,
+      "sha256": "fac5f280a4f2d2d1a511e2d2ba63a7e6e296dedbd53065265fe9818c21d78f36"
+    },
+    {
+      "path": "tools/reports/hunting-exploration-loop/必要轻检.json",
+      "change": "A",
+      "bytes": 4250,
+      "sha256": "a32771f828190f64ed09c3c3aef2c339914b715cac1f1a1a6e4bda07252fe379"
+    },
+    {
+      "path": "tools/reports/hunting-exploration-loop/整包交接.md",
+      "change": "A",
+      "bytes": 3784,
+      "sha256": "fe07c51b8db918415c2c4930e796560a511f21ce6df7f6c8334995c4098ed495"
+    },
+    {
+      "path": "tools/reports/hunting-exploration-loop/最终哈希.json",
+      "change": "A",
+      "bytes": 1464,
+      "sha256": "f5e6962d770a73d3d67b256199f9b74ca768733d044cc1eefd65e114f227dabd"
+    },
+    {
+      "path": "tools/reports/hunting-exploration-loop/用途与边界账.md",
+      "change": "A",
+      "bytes": 4158,
+      "sha256": "dd184b41273f603e346f0362c5f76919674b1574f39449d44e6178449e0c17d7"
+    },
+    {
+      "path": "tools/reports/legacy-project-loop/修复1/修复交接.json",
+      "change": "A",
+      "bytes": 2474,
+      "sha256": "05ceb96fb34549081ec56911686a52ff3eb105ae5aa73c34eb6181448c3f1edb"
+    },
+    {
+      "path": "tools/reports/legacy-project-loop/修复1/最小检查.json",
+      "change": "A",
+      "bytes": 1893,
+      "sha256": "58a11dcd3782b96ea84750738ad0e9d21bce9b1c67fd672be43dee0605fbc5b1"
+    },
+    {
+      "path": "tools/reports/legacy-project-loop/修复1/最终哈希.json",
+      "change": "A",
+      "bytes": 4084,
+      "sha256": "95225e5e688650c3c4af3b76b9d49e7ba4b26a6278f97c79aabaafa8f2cf15f6"
+    },
+    {
+      "path": "tools/reports/legacy-project-loop/完整交接.json",
+      "change": "A",
+      "bytes": 4361,
+      "sha256": "648fa92718f6caea1096be8140054df84bd2c9228ac9c703e54db0f3b3d82720"
+    },
+    {
+      "path": "tools/reports/legacy-project-loop/最小检查.json",
+      "change": "A",
+      "bytes": 3488,
+      "sha256": "27901f6a9dbcb71912f2d40583390077b42a5b7f0855444c6b44c189ba6ab0a8"
+    },
+    {
+      "path": "tools/reports/legacy-project-loop/最终哈希.json",
+      "change": "A",
+      "bytes": 2893,
+      "sha256": "da03d1faffa63eb8320c2a5df951d848764612ebe16ed9e2387dbf92f6dd80a8"
+    },
+    {
+      "path": "tools/reports/magic-promotion-choice/事件与离线证影响.json",
+      "change": "A",
+      "bytes": 2939,
+      "sha256": "75f783ec803f06939ae18ad1da23d6466bb644bd61751e716578caa4a9e953f3"
+    },
+    {
+      "path": "tools/reports/magic-promotion-choice/必要静检.json",
+      "change": "A",
+      "bytes": 1833,
+      "sha256": "023e748ccedffc76a21f33577556e0c5b121ec53b619f42e26bd9566514fb6de"
+    },
+    {
+      "path": "tools/reports/magic-promotion-choice/整包交接.md",
+      "change": "A",
+      "bytes": 5373,
+      "sha256": "abb0d06756ed7600bb3f2e325e58ece80fdb62260a34f7394e9e4e3505a6a2b0"
+    },
+    {
+      "path": "tools/reports/magic-promotion-choice/最终哈希.json",
+      "change": "A",
+      "bytes": 3314,
+      "sha256": "04ca90ef0c7d05097fbe3ab8674079c2363cd32da5ba8ad600799f5e01fb0c8b"
+    },
+    {
+      "path": "tools/reports/magic-stage-paths/冻结接口.md",
+      "change": "A",
+      "bytes": 2448,
+      "sha256": "904c9d6a47ff6bf08c8cbabfe468af5748fd12b693981e3ea9c17358eb3ff967"
+    },
+    {
+      "path": "tools/reports/manufacturing-reachability/最终哈希.json",
+      "change": "A",
+      "bytes": 1600,
+      "sha256": "8fad64565aa332481eb96387c98070bdd5be6f501e74d8688a195f99c578bcae"
+    },
+    {
+      "path": "tools/reports/manufacturing-reachability/阶段交接.md",
+      "change": "A",
+      "bytes": 3230,
+      "sha256": "30c7eddb1f088bad3a67e7a3a6f476e37262ccc82a5aed7b2b4ae74d133068bf"
+    },
+    {
+      "path": "tools/reports/ritual-production-loop/原生接口与交接.md",
+      "change": "A",
+      "bytes": 5397,
+      "sha256": "3005a29882ec0e8d8f8d42c20c502655194e0abbbe54bcaaf288a4c7d51dab39"
+    },
+    {
+      "path": "tools/reports/stage-eight-magic-growth/完整交接.json",
+      "change": "A",
+      "bytes": 6481,
+      "sha256": "a2613d6d337883d0930d3ad0ec09bbe53e109ee8852c53e6130039bb6b5dae2d"
+    },
+    {
+      "path": "tools/reports/stage-eight-magic-growth/必要轻检.json",
+      "change": "A",
+      "bytes": 3461,
+      "sha256": "ad4f289c06c6ff1f06c03e47e8f786e7137778639dfd02f21ac5643ef8c5cdf2"
+    },
+    {
+      "path": "tools/reports/stage-eight-magic-growth/旧资格与资产影响.json",
+      "change": "A",
+      "bytes": 2828,
+      "sha256": "9485e62a4e4e46b2bab323bed9ffb45e89b28f23a7a712a48f4c6ba73e7460b8"
+    },
+    {
+      "path": "tools/reports/stage-eight-magic-growth/最终哈希.json",
+      "change": "A",
+      "bytes": 3174,
+      "sha256": "4a2a1349f149502770693b5f5b3da57f1a3a3630edc76a97da5312d464c4360d"
+    },
+    {
+      "path": "tools/reports/stage-nine-magic-growth/完整交接.json",
+      "change": "A",
+      "bytes": 7291,
+      "sha256": "0e59f279798a60457b27384dbf1196e3b9734bb45ecaf3072a6f894b2ac2e68a"
+    },
+    {
+      "path": "tools/reports/stage-nine-magic-growth/必要轻检.json",
+      "change": "A",
+      "bytes": 3599,
+      "sha256": "eaa80e3c9dc475f9073366adfe3964607dbbdc6cf7c5f13103ebf5fb8d87748f"
+    },
+    {
+      "path": "tools/reports/stage-nine-magic-growth/旧资格与资产影响.json",
+      "change": "A",
+      "bytes": 3097,
+      "sha256": "7bfbb768063a75a87bb0706ce26b93ced709ca9c79d0b61a0bf7aaf4668fbdb5"
+    },
+    {
+      "path": "tools/reports/stage-nine-magic-growth/最终哈希.json",
+      "change": "A",
+      "bytes": 885,
+      "sha256": "ffd28f6661a858d98385083ac568720f4badf95b7fb2f5098a4f95a9529580c2"
+    },
+    {
+      "path": "tools/reports/stage4-combat-review/复核结论.md",
+      "change": "A",
+      "bytes": 6684,
+      "sha256": "2b35df5c989c19216f290b009bd9a56a1625d966205d1d093c401c34db38a91f"
+    },
+    {
+      "path": "tools/reports/workshop-live-access/修复1/修复交接.json",
+      "change": "A",
+      "bytes": 3405,
+      "sha256": "d00cfe709118b6ab6dd270b5813c586d843996ed7825452cce7ee8b019ced0a5"
+    },
+    {
+      "path": "tools/reports/workshop-live-access/修复2/修复交接.json",
+      "change": "A",
+      "bytes": 3439,
+      "sha256": "935018a7430f0dec0e97771bba823454cff1544a826e5d6e2e3ac256e7126c3f"
+    },
+    {
+      "path": "tools/reports/workshop-live-access/完整交接.json",
+      "change": "A",
+      "bytes": 4672,
+      "sha256": "31c202ed22195c150cdf8b9d028f90ef9ce2402ca0c52ff070ff23b23bcc9d47"
+    },
+    {
+      "path": "tools/reports/workshop-live-access/必要检查.json",
+      "change": "A",
+      "bytes": 1141,
+      "sha256": "25884bfcc65f53ba8439c3e74f8e84765d93742fe26a14d3e7471df072220359"
+    },
+    {
+      "path": "tools/reports/workshop-live-access/最终哈希.json",
+      "change": "A",
+      "bytes": 5858,
+      "sha256": "3434809b4b25977432656aced2d1511303116dcbe1cbb832d670e6c672f7f078"
+    },
+    {
+      "path": "tools/reports/workshop-management/WP2整合交接.md",
+      "change": "A",
+      "bytes": 2363,
+      "sha256": "78f325231a6b4601f7c303b373b79c0891e1ec49ba0ee104150c84b19b4c290b"
+    },
+    {
+      "path": "tools/reports/workshop-management/整合交接.md",
+      "change": "A",
+      "bytes": 3068,
+      "sha256": "20114b89c65f2cfde5c1befe2e8749fa293c87610672d9bc713f4e7efaa49320"
+    },
+    {
+      "path": "tools/reports/workshop-management/阶段交接.md",
+      "change": "A",
+      "bytes": 2437,
+      "sha256": "e9971a4769ddee6d84f9427f12a915c75caee7fa452b5811bf131e318bbc1201"
+    },
+    {
+      "path": "tools/reports/workshop-production/最终哈希.json",
+      "change": "A",
+      "bytes": 11857,
+      "sha256": "f871be05eaee07efe52ed1968b73a7d9e90943b1a98c211450af22078c76bccd"
+    },
+    {
+      "path": "tools/reports/workshop-production/独立静审/复核结论.md",
+      "change": "A",
+      "bytes": 2728,
+      "sha256": "670576fb70f3775464e51a8c874c610298ba6eb634c029da844bc282ab8efcad"
+    },
+    {
+      "path": "tools/reports/workshop-production/阶段交接.md",
+      "change": "A",
+      "bytes": 3887,
+      "sha256": "98b231a37ee23376eda9588cf8e204feb4487a0f98a4fa645e0018855bf883c2"
+    },
+    {
+      "path": "tools/reports/workshop-proof-workload/最终哈希.json",
+      "change": "A",
+      "bytes": 11864,
+      "sha256": "5360ec3d54f0196b98f6c4c702d9ee55456daa5d3431e808cc05ff971b7eb87b"
+    },
+    {
+      "path": "tools/reports/workshop-proof-workload/独立静审/复核结论.md",
+      "change": "A",
+      "bytes": 2556,
+      "sha256": "1ac77199558d408e887cbbd3dc5d4e8d7134e72ef23da98c514243bfb62fffc1"
+    },
+    {
+      "path": "tools/reports/workshop-proof-workload/阶段交接.md",
+      "change": "A",
+      "bytes": 3055,
+      "sha256": "778b2e52f8c8cd022e580a82053beec1b401815a87bbf0e4e6af363fdb8f642f"
+    },
+    {
+      "path": "tools/scripts/datacheck.py",
+      "change": "M",
+      "bytes": 116717,
+      "sha256": "9be01fc61f7059358866c50541269a79edc01cf2da829dd78850f4e1de289690"
+    }
+  ],
+  "自引用规则": "本文件在精确allowlist中，但不列自身SHA；内容由最终Git提交固定。",
+  "推送规则": "仅origin/main仍为原HEAD时普通推送一次；远端变化停止，不force不rebase；完成后ls-remote读回与本地HEAD一致才称已推。",
+  "阶段报告索引": [
+    {
+      "path": "tools/reports/advisor-integration/必要检查.json",
+      "sha256": "5b9ea7e06c4bcbe60c95436658e626c486bf2ad9b69b45cb33330d8f458b34f6"
+    },
+    {
+      "path": "tools/reports/advisor-integration/最终哈希.json",
+      "sha256": "5fa60fe096b62985a16fc6e5ea95a00a34b9a2eba17dd2a9e0528cbc67d36255"
+    },
+    {
+      "path": "tools/reports/advisor-integration/交接.json",
+      "sha256": "21ffcdeb824e4a9ad373d38ce2abe108ec24fd8e25115fe1927118f5f8d38166"
+    },
+    {
+      "path": "tools/reports/craft-recovery/最终哈希.json",
+      "sha256": "ddbaf8f3b1b3efc829a1922ca4c838f70810349aadf6770805173e8149193654"
+    },
+    {
+      "path": "tools/reports/craft-recovery/交接.json",
+      "sha256": "95cc7cd86b274812b549a661aa82c53884f119c5c429c5504b21f5219282684e"
+    },
+    {
+      "path": "tools/reports/craft-recovery-review/复核结论.md",
+      "sha256": "6eb9090fb58d496ced1c6640189a4de0482405a29ed597386429179105a48bd9"
+    },
+    {
+      "path": "tools/reports/stage4-combat-review/复核结论.md",
+      "sha256": "2b35df5c989c19216f290b009bd9a56a1625d966205d1d093c401c34db38a91f"
+    },
+    {
+      "path": "tools/reports/continuous-capabilities/必要检查.json",
+      "sha256": "b302e10e10145a5928b2e0044f5a96f029c8b68a14af5d6e8bd00cd4248eef54"
+    },
+    {
+      "path": "tools/reports/continuous-capabilities/完整交接.json",
+      "sha256": "de2575f7fe007147d55f7206c881e76b0692c16cb989ef119cc1b8e5d77cd8ca"
+    },
+    {
+      "path": "tools/reports/continuous-capabilities/最终哈希.json",
+      "sha256": "92e0efa73131da2d4ded9c93e7089a366edee0113c1edbd0eb000b2b472ffbc1"
+    },
+    {
+      "path": "tools/reports/continuous-capabilities-review/复核结论.md",
+      "sha256": "de959cd78e27cfd2eaf85d54ed3ac00feac33836968567bc301814093f06dc98"
+    },
+    {
+      "path": "tools/reports/high-armor-integration/规则接口与玩家影响.md",
+      "sha256": "58069359b285f8cfc3577a62b093b1313df1e769895c7fc825b553b457cda1b0"
+    },
+    {
+      "path": "tools/reports/high-armor-integration/独立技术静审.md",
+      "sha256": "ed22189e7cced7642ac11cdd68bb6e55776e3750b0c128b667ed917cc972dc09"
+    },
+    {
+      "path": "tools/reports/high-armor-integration/完整交接.json",
+      "sha256": "c620e778ca3869507b459a4dee883cd61800b14b1df5afdf32b6ba263072e23c"
+    },
+    {
+      "path": "tools/reports/high-armor-integration/阶段交接.md",
+      "sha256": "2bbede5ac860d32911cdf910b362e76447f10ca8b4eabfca386fac192cb2598b"
+    },
+    {
+      "path": "tools/reports/high-armor-integration/最终哈希.json",
+      "sha256": "d71416a72eecf3a9b32a5a8154d00242d3b4eac907b2796144b81f85d247b7e2"
+    },
+    {
+      "path": "tools/reports/magic-stage-paths/冻结接口.md",
+      "sha256": "904c9d6a47ff6bf08c8cbabfe468af5748fd12b693981e3ea9c17358eb3ff967"
+    },
+    {
+      "path": "tools/reports/crafting-growth-loop/完整交接.json",
+      "sha256": "de0ebef426877ea4805c1d05513c98b7f51867ac6a470a4730c2a30415bc7191"
+    },
+    {
+      "path": "tools/reports/crafting-growth-loop/最终哈希.json",
+      "sha256": "e4b28a14aa67cc54acf4b145b2968835c7a8acffa08724e050390c4eedeb5dbc"
+    },
+    {
+      "path": "tools/reports/crafting-growth-loop/最小检查.json",
+      "sha256": "e4560a9da6f00e3dd560826af9a48b886ab0f1d4729f2b6184c55059bfb988d9"
+    },
+    {
+      "path": "tools/reports/legacy-project-loop/完整交接.json",
+      "sha256": "648fa92718f6caea1096be8140054df84bd2c9228ac9c703e54db0f3b3d82720"
+    },
+    {
+      "path": "tools/reports/legacy-project-loop/最终哈希.json",
+      "sha256": "da03d1faffa63eb8320c2a5df951d848764612ebe16ed9e2387dbf92f6dd80a8"
+    },
+    {
+      "path": "tools/reports/legacy-project-loop/最小检查.json",
+      "sha256": "27901f6a9dbcb71912f2d40583390077b42a5b7f0855444c6b44c189ba6ab0a8"
+    },
+    {
+      "path": "tools/reports/legacy-project-loop/修复1/修复交接.json",
+      "sha256": "05ceb96fb34549081ec56911686a52ff3eb105ae5aa73c34eb6181448c3f1edb"
+    },
+    {
+      "path": "tools/reports/legacy-project-loop/修复1/最终哈希.json",
+      "sha256": "95225e5e688650c3c4af3b76b9d49e7ba4b26a6278f97c79aabaafa8f2cf15f6"
+    },
+    {
+      "path": "tools/reports/legacy-project-loop/修复1/最小检查.json",
+      "sha256": "58a11dcd3782b96ea84750738ad0e9d21bce9b1c67fd672be43dee0605fbc5b1"
+    },
+    {
+      "path": "tools/reports/advanced-expedition-loop/整包交接.md",
+      "sha256": "58b067cd155111d935e0323b83414ac178f14661ce7f77815e3bec764bdf7592"
+    },
+    {
+      "path": "tools/reports/collection-allocation/完整交接.json",
+      "sha256": "c0f1021ac4c473fa9083aab392ebe3adc880210e4197e0a0fb0e203ae60420b7"
+    },
+    {
+      "path": "tools/reports/collection-allocation/最终哈希.json",
+      "sha256": "abdf9b276feea57de1143eace2b8183bce016001c0da1f5429daa951e342a1d7"
+    },
+    {
+      "path": "tools/reports/workshop-live-access/必要检查.json",
+      "sha256": "25884bfcc65f53ba8439c3e74f8e84765d93742fe26a14d3e7471df072220359"
+    },
+    {
+      "path": "tools/reports/workshop-live-access/完整交接.json",
+      "sha256": "31c202ed22195c150cdf8b9d028f90ef9ce2402ca0c52ff070ff23b23bcc9d47"
+    },
+    {
+      "path": "tools/reports/workshop-live-access/最终哈希.json",
+      "sha256": "3434809b4b25977432656aced2d1511303116dcbe1cbb832d670e6c672f7f078"
+    },
+    {
+      "path": "tools/reports/workshop-live-access/修复1/修复交接.json",
+      "sha256": "d00cfe709118b6ab6dd270b5813c586d843996ed7825452cce7ee8b019ced0a5"
+    },
+    {
+      "path": "tools/reports/workshop-live-access/修复2/修复交接.json",
+      "sha256": "935018a7430f0dec0e97771bba823454cff1544a826e5d6e2e3ac256e7126c3f"
+    },
+    {
+      "path": "tools/reports/workshop-production/阶段交接.md",
+      "sha256": "98b231a37ee23376eda9588cf8e204feb4487a0f98a4fa645e0018855bf883c2"
+    },
+    {
+      "path": "tools/reports/workshop-production/最终哈希.json",
+      "sha256": "f871be05eaee07efe52ed1968b73a7d9e90943b1a98c211450af22078c76bccd"
+    },
+    {
+      "path": "tools/reports/workshop-production/独立静审/复核结论.md",
+      "sha256": "670576fb70f3775464e51a8c874c610298ba6eb634c029da844bc282ab8efcad"
+    },
+    {
+      "path": "tools/reports/workshop-proof-workload/阶段交接.md",
+      "sha256": "778b2e52f8c8cd022e580a82053beec1b401815a87bbf0e4e6af363fdb8f642f"
+    },
+    {
+      "path": "tools/reports/workshop-proof-workload/最终哈希.json",
+      "sha256": "5360ec3d54f0196b98f6c4c702d9ee55456daa5d3431e808cc05ff971b7eb87b"
+    },
+    {
+      "path": "tools/reports/workshop-proof-workload/独立静审/复核结论.md",
+      "sha256": "1ac77199558d408e887cbbd3dc5d4e8d7134e72ef23da98c514243bfb62fffc1"
+    },
+    {
+      "path": "tools/reports/workshop-management/WP2整合交接.md",
+      "sha256": "78f325231a6b4601f7c303b373b79c0891e1ec49ba0ee104150c84b19b4c290b"
+    },
+    {
+      "path": "tools/reports/workshop-management/整合交接.md",
+      "sha256": "20114b89c65f2cfde5c1befe2e8749fa293c87610672d9bc713f4e7efaa49320"
+    },
+    {
+      "path": "tools/reports/workshop-management/阶段交接.md",
+      "sha256": "e9971a4769ddee6d84f9427f12a915c75caee7fa452b5811bf131e318bbc1201"
+    },
+    {
+      "path": "tools/reports/manufacturing-reachability/阶段交接.md",
+      "sha256": "30c7eddb1f088bad3a67e7a3a6f476e37262ccc82a5aed7b2b4ae74d133068bf"
+    },
+    {
+      "path": "tools/reports/manufacturing-reachability/最终哈希.json",
+      "sha256": "8fad64565aa332481eb96387c98070bdd5be6f501e74d8688a195f99c578bcae"
+    },
+    {
+      "path": "tools/reports/bee-production-loop/整包交接.md",
+      "sha256": "ff77a316aa0520af5c6e80799debea6f02fc347d6197acbd1e9108b7a6e6b351"
+    },
+    {
+      "path": "tools/reports/bee-production-loop/必要轻检.json",
+      "sha256": "c297ed00f526461fdb9832866a415721566310412baa31634bbc538fae0d8f34"
+    },
+    {
+      "path": "tools/reports/bee-production-loop/最终哈希.json",
+      "sha256": "79de0dbf2bb6f7bbd3f7a80f95492b47a136edbe3019f9b709ece96e697eca58"
+    },
+    {
+      "path": "tools/reports/hunting-exploration-loop/整包交接.md",
+      "sha256": "fe07c51b8db918415c2c4930e796560a511f21ce6df7f6c8334995c4098ed495"
+    },
+    {
+      "path": "tools/reports/hunting-exploration-loop/必要轻检.json",
+      "sha256": "a32771f828190f64ed09c3c3aef2c339914b715cac1f1a1a6e4bda07252fe379"
+    },
+    {
+      "path": "tools/reports/hunting-exploration-loop/用途与边界账.md",
+      "sha256": "dd184b41273f603e346f0362c5f76919674b1574f39449d44e6178449e0c17d7"
+    },
+    {
+      "path": "tools/reports/hunting-exploration-loop/最终哈希.json",
+      "sha256": "f5e6962d770a73d3d67b256199f9b74ca768733d044cc1eefd65e114f227dabd"
+    },
+    {
+      "path": "tools/reports/ritual-production-loop/原生接口与交接.md",
+      "sha256": "3005a29882ec0e8d8f8d42c20c502655194e0abbbe54bcaaf288a4c7d51dab39"
+    },
+    {
+      "path": "tools/reports/current-fusion-resume/战斗成长.md",
+      "sha256": "bfd4587ecab5bc00f46a3f22229aaee1b21a2b39795126d0a30fada0e0652fdc"
+    },
+    {
+      "path": "tools/reports/current-fusion-resume/家族覆盖.tsv",
+      "sha256": "3f4915a95a07f79f0f19131c41e4a5a2218ef06f9151f53fe5e7ab58ef1d292b"
+    },
+    {
+      "path": "tools/reports/current-fusion-resume/最终哈希.json",
+      "sha256": "6611983863cebc08b2213af57d4f84f8c414caab55ca2e3a594524a7230b80dc"
+    },
+    {
+      "path": "tools/reports/current-fusion-resume/探索经济.md",
+      "sha256": "97f082e8859a7e5407e46080894a3ab7e16f5f2a8c1547f725417a0727d7ae82"
+    },
+    {
+      "path": "tools/reports/current-fusion-resume/整体接续.md",
+      "sha256": "ba657bc9e8b2aaff12a48da7d775ba92ca2a995e96f9f737c7b9da11f5d17ed9"
+    },
+    {
+      "path": "tools/reports/current-fusion-resume/生产生活.md",
+      "sha256": "cf0eae5e2a3b0eab85d8628d535e4c24dce55e0c88d4820869964b7b6ab0ff62"
+    },
+    {
+      "path": "tools/reports/magic-promotion-choice/整包交接.md",
+      "sha256": "abb0d06756ed7600bb3f2e325e58ece80fdb62260a34f7394e9e4e3505a6a2b0"
+    },
+    {
+      "path": "tools/reports/magic-promotion-choice/最终哈希.json",
+      "sha256": "04ca90ef0c7d05097fbe3ab8674079c2363cd32da5ba8ad600799f5e01fb0c8b"
+    },
+    {
+      "path": "tools/reports/magic-promotion-choice/事件与离线证影响.json",
+      "sha256": "75f783ec803f06939ae18ad1da23d6466bb644bd61751e716578caa4a9e953f3"
+    },
+    {
+      "path": "tools/reports/magic-promotion-choice/必要静检.json",
+      "sha256": "023e748ccedffc76a21f33577556e0c5b121ec53b619f42e26bd9566514fb6de"
+    },
+    {
+      "path": "tools/reports/advanced-magic-growth/整包交接.md",
+      "sha256": "228dcb41a082044ceb90647b9711a7e3b8569ea9f451133ea2e6b5282401aafc"
+    },
+    {
+      "path": "tools/reports/advanced-magic-growth/完整交接.json",
+      "sha256": "3eb284f7040f5e022dd839fb966d1fd1ac2ddf25e64676f1b7312057f3711dff"
+    },
+    {
+      "path": "tools/reports/advanced-magic-growth/旧资格与资产影响.json",
+      "sha256": "75fb47b2f4dc777056f6dd58340c5b4af3f145f8f82be5b28be09505787b4580"
+    },
+    {
+      "path": "tools/reports/advanced-magic-growth/必要轻检.json",
+      "sha256": "a2a17c2bcc19ddbab3a6dcdc5db7615a57c06c7a7c4289c2212954afa5cb6ea3"
+    },
+    {
+      "path": "tools/reports/advanced-magic-growth/最终哈希.json",
+      "sha256": "231210953dec85d9da60d0a271c615702261f687fa9ec00d6b1fd01a44016883"
+    },
+    {
+      "path": "tools/reports/stage-eight-magic-growth/完整交接.json",
+      "sha256": "a2613d6d337883d0930d3ad0ec09bbe53e109ee8852c53e6130039bb6b5dae2d"
+    },
+    {
+      "path": "tools/reports/stage-eight-magic-growth/旧资格与资产影响.json",
+      "sha256": "9485e62a4e4e46b2bab323bed9ffb45e89b28f23a7a712a48f4c6ba73e7460b8"
+    },
+    {
+      "path": "tools/reports/stage-eight-magic-growth/必要轻检.json",
+      "sha256": "ad4f289c06c6ff1f06c03e47e8f786e7137778639dfd02f21ac5643ef8c5cdf2"
+    },
+    {
+      "path": "tools/reports/stage-eight-magic-growth/最终哈希.json",
+      "sha256": "4a2a1349f149502770693b5f5b3da57f1a3a3630edc76a97da5312d464c4360d"
+    },
+    {
+      "path": "tools/reports/stage-nine-magic-growth/完整交接.json",
+      "sha256": "0e59f279798a60457b27384dbf1196e3b9734bb45ecaf3072a6f894b2ac2e68a"
+    },
+    {
+      "path": "tools/reports/stage-nine-magic-growth/旧资格与资产影响.json",
+      "sha256": "7bfbb768063a75a87bb0706ce26b93ced709ca9c79d0b61a0bf7aaf4668fbdb5"
+    },
+    {
+      "path": "tools/reports/stage-nine-magic-growth/必要轻检.json",
+      "sha256": "eaa80e3c9dc475f9073366adfe3964607dbbdc6cf7c5f13103ebf5fb8d87748f"
+    },
+    {
+      "path": "tools/reports/stage-nine-magic-growth/最终哈希.json",
+      "sha256": "ffd28f6661a858d98385083ac568720f4badf95b7fb2f5098a4f95a9529580c2"
+    },
+    {
+      "path": "tools/reports/cooperative-project-loop/完整交接.json",
+      "sha256": "70c3fe7bc2d4c0b0d9fedc2ee31b0940d40937cb2320d91ff2546c8c63d7d8e1"
+    },
+    {
+      "path": "tools/reports/cooperative-project-loop/最终哈希.json",
+      "sha256": "59424bcc89160784fdf099fa3f2c36d7dbecc08413ad1558d4ccd3acc6ea6b71"
+    },
+    {
+      "path": "tools/reports/cooperative-project-recovery/完整交接.json",
+      "sha256": "e03998502cd013baae9355f053ac542a201c6ff59d4cf9cbcc4fc97ce084667f"
+    },
+    {
+      "path": "tools/reports/cooperative-project-recovery/最终哈希.json",
+      "sha256": "3051a13576182a1e91fdddc83539a296c9f99ffe4c728891df503d134c70f331"
+    },
+    {
+      "path": "tools/reports/cooperative-project-availability/完整交接.json",
+      "sha256": "5d01e59b50fa287ceb197f24dd2b3b456783bb75a90ef3455a6d63ee9c06f51f"
+    },
+    {
+      "path": "tools/reports/cooperative-project-availability/最终哈希.json",
+      "sha256": "ced626e3cdf49a720d421e12f4b1d59538a1711529e460da459118ba78f71424"
+    },
+    {
+      "path": "tools/reports/cooperative-planning-board/独立权限与隔离静审.md",
+      "sha256": "df44d3d525e8c57cadb34c1e83c202068f8f27c5b98b63d11f9765d753ad6e07"
+    },
+    {
+      "path": "tools/reports/cooperative-planning-board/完整交接.json",
+      "sha256": "a6b8b8371f574213f963d73dd55b7f92a358b07928a6a947b019be1e7ad7c906"
+    },
+    {
+      "path": "tools/reports/cooperative-planning-board/最终哈希.json",
+      "sha256": "6f4d45d6bac3b559ccd5dc1304bd13fd74ac3c40a928954b437ed17ce00445ab"
+    },
+    {
+      "path": "tools/reports/cuisine-growth-loop/完整交接.json",
+      "sha256": "730926c26d81bbb1ab09045525535f97d00b74de3876da0d8499bfe015dc1c73"
+    },
+    {
+      "path": "tools/reports/cuisine-growth-loop/最终哈希.json",
+      "sha256": "4095a1a43388e6429eb7ef3dfb5f0a70cd11e225e71d3d1d72a7bb73917cc5a7"
+    },
+    {
+      "path": "tools/reports/cuisine-growth-loop/独立风险复核.md",
+      "sha256": "c3469ce07a34ef34934f15875ba3b3ca7486ca9b80d65c0e55f723269f57b01c"
+    },
+    {
+      "path": "tools/reports/high-stage-challenge-loop/玩法与材料账.md",
+      "sha256": "fac5f280a4f2d2d1a511e2d2ba63a7e6e296dedbd53065265fe9818c21d78f36"
+    },
+    {
+      "path": "tools/reports/high-stage-challenge-loop/完整交接.json",
+      "sha256": "3fd99c637c7891a5d896554fed9a7702d4da27e0476e82ab1dc5543c3ed96ad4"
+    },
+    {
+      "path": "tools/reports/high-stage-challenge-loop/最终哈希.json",
+      "sha256": "7de2acf3aed2ab6ddfc0c2299860f57cbda13402506b4db54174b242f79d0802"
+    },
+    {
+      "path": "tools/reports/high-stage-challenge-loop/必要静检.json",
+      "sha256": "1ce3bc23171768860fe6feaf0ce5f81a3f89cbee455149068114ce782d752caf"
+    },
+    {
+      "path": "tools/reports/expedition-material-use/整包交接.md",
+      "sha256": "082b5e4f07b3f4f4541cfb25830467382fbb381df4be41ac1efb3311e86a077e"
+    },
+    {
+      "path": "tools/reports/expedition-material-use/冻结风险核查.md",
+      "sha256": "02a1849fbc6f2526a6767a0ea3a92622d583e6b6748cb8eed5f0d048b674f81a"
+    },
+    {
+      "path": "tools/reports/expedition-material-use/完整交接.json",
+      "sha256": "fb5c2e09c953987edb6d96076f1257ae361d4e35da8ec19bcea1aed1776f9999"
+    },
+    {
+      "path": "tools/reports/expedition-material-use/最终哈希.json",
+      "sha256": "1473bdb7a57e90eda552ac5b081e97cbf5cee26a126b86e751a9fa4b37132f5e"
+    },
+    {
+      "path": "tools/reports/expedition-material-use/必要静检.json",
+      "sha256": "77dcd3704718e51c446091c6d5735fc11fa95a46221519f521a70584d4167142"
+    },
+    {
+      "path": "tools/reports/build-contribution-compare/完整交接.json",
+      "sha256": "d6d06813200795cb30a6269d277e1967619be3b1406d92929bd606bd5c504c3a"
+    },
+    {
+      "path": "tools/reports/build-contribution-compare/最终哈希.json",
+      "sha256": "af4b09a9488943ec08ccd2296bffe53d9a59d29af477dde2a7464276aeac8892"
+    },
+    {
+      "path": "tools/reports/build-contribution-compare/必要静检.json",
+      "sha256": "186611788b2f499b2c29ff32aede7639b875690283c6637d70ac9fbcc85fa648"
+    },
+    {
+      "path": "tools/reports/automation-identity-integration/完整交接.json",
+      "sha256": "7aa35ca731ef4d6e23e71960cedfe777733a83def52e13cfbbd74f9fa8bb46e3"
+    },
+    {
+      "path": "tools/reports/automation-identity-integration/旧资格与资产影响.json",
+      "sha256": "4817be1a8e426a9fc1f971f9440eff8a6ff01ae0c10819d7a0805c69ab3ff9c9"
+    },
+    {
+      "path": "tools/reports/automation-identity-integration/最终哈希.json",
+      "sha256": "a7a4b4ce5e4a2d041e3c1218955801802ba1dfb2728bcf33e61b0e5df692fb0a"
+    },
+    {
+      "path": "tools/reports/automation-identity-integration/独立复核/风险审.md",
+      "sha256": "75426ac45aecc9aa5422c93932d5abd2a6c74ad32ce23f6050bff55a6609b5a5"
+    },
+    {
+      "path": "tools/reports/expedition-preparation-loop/完整交接.json",
+      "sha256": "f261f8e089c20468e804fad74f09aaebf57e8d670795a5c96df68b56415414e9"
+    },
+    {
+      "path": "tools/reports/expedition-preparation-loop/必要轻检.json",
+      "sha256": "9d1efdc5c71fe91e8cda46588d570e5c17d2468494cc7983dc6fd1029742f2a5"
+    },
+    {
+      "path": "tools/reports/expedition-preparation-loop/最终哈希.json",
+      "sha256": "5aa14d25a3dfc0bd39c1f72506d024122b1cba1b955792e2bb49d0a08fc093ca"
+    },
+    {
+      "path": "tools/reports/expedition-consumable-loop/生产成本与边界.json",
+      "sha256": "00db2fca28c6e82bae5bb7f128ec533bc4c935edc72ed42aa88e72e8a1c41915"
+    },
+    {
+      "path": "tools/reports/expedition-consumable-loop/完整交接.json",
+      "sha256": "b0cf11a4fd8c7e76875148b08645341708864ceccfe08c186dcc458afe8b05f0"
+    },
+    {
+      "path": "tools/reports/expedition-consumable-loop/必要轻检.json",
+      "sha256": "5d13c72aff2e78e06fcd6393ce68ff44e6d6fd774e4507471dedee3c8abf552e"
+    },
+    {
+      "path": "tools/reports/expedition-consumable-loop/最终哈希.json",
+      "sha256": "4ea2e1c1a0b9c890aa800bf1194a66fad7eb08ee444d48ab9044b9fa9149ed39"
+    },
+    {
+      "path": "tools/reports/expedition-reprocessing-loop/完整交接.json",
+      "sha256": "5b726f672ddbc258e92263355fb753545b68baf8de2f89e486de4523132ca4ef"
+    },
+    {
+      "path": "tools/reports/expedition-reprocessing-loop/最终哈希.json",
+      "sha256": "ad2bf4cd6b16cc724a1d6f3575a675063b18651bafcfe1ff549a7a54d3ee342f"
+    },
+    {
+      "path": "tools/reports/equipment-loadout-loop/阶段交接.md",
+      "sha256": "f2ee1df0c82a14b337a42e6e711613cafb30ab9b534f9f36d3cc86e4eadfaaf4"
+    }
+  ]
+}

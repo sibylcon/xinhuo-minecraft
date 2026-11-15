@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "xp_each": 120,
   "targets": [
     {
@@ -103,6 +103,58 @@
       "name": "橡木椅",
       "suggested_stage": 0,
       "hint": "橡木板、台阶与木棍；家具（一次产两张）"
+    }
+  ],
+  "specializations": [
+    {
+      "id": "stored_power",
+      "name": "储能接线",
+      "icon": "mekanism:basic_energy_cube",
+      "suggested_stage": 4,
+      "page": "handbook_tech",
+      "steps": [
+        "五阶可用冶金灌注机：铁加碳灌注两次、熔炼成钢；铜加红石灌注成合金",
+        "钢4、玻璃4、锇1合钢机壳；金3、红石4、灌注合金2合能量板1",
+        "钢2与红石1手合8根基础通用线缆；钢机壳1、能量板2、铁2、红石4手合基础能量立方体1",
+        "线缆连接已有FE电源、立方体与富集室；立方体缓冲电力，富集产物留给工坊或装备"
+      ],
+      "targets": [
+        {
+          "id": "mekanism:basic_universal_cable",
+          "name": "基础通用线缆",
+          "hint": "钢2＋红石1 → 8根；连接FE电源与工坊"
+        },
+        {
+          "id": "mekanism:basic_energy_cube",
+          "name": "基础能量立方体",
+          "hint": "钢机壳1＋能量板2＋铁2＋红石4；存储FE"
+        }
+      ]
+    },
+    {
+      "id": "steel_arcana",
+      "name": "钢与奥术",
+      "icon": "irons_spellbooks:mana_ring",
+      "suggested_stage": 4,
+      "page": "handbook_equipment",
+      "steps": [
+        "沿灌注与熔炼取得钢；奥术精华可沿三阶搅拌：骨粉2＋紫水晶1＋魔源宝石1 → 精华1",
+        "亲手合成：钢1＋奥术精华8 → 奥术锭1，本包保留此跨模组配方",
+        "奥术锭4＋钻石1 → 法力戒指1；做好后装备，沿原生规则补充法力容量",
+        "精华也可留作墨水与法袍；钢留作设备。首作后按实际需要生产，额外制作不再领本项经验"
+      ],
+      "targets": [
+        {
+          "id": "irons_spellbooks:arcane_ingot",
+          "name": "奥术锭",
+          "hint": "钢1＋奥术精华8；可用于法力戒指或既有订单"
+        },
+        {
+          "id": "irons_spellbooks:mana_ring",
+          "name": "法力戒指",
+          "hint": "奥术锭4＋钻石1；消耗锭制作可装备的戒指"
+        }
+      ]
     }
   ]
 }

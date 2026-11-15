@@ -1,0 +1,17 @@
+{
+  "pack/kubejs/server_scripts/xh_cooperative_plans.js": "03600252a9e4c3f6e49f5752ae605388dfac1932a6bba5c1a688bfcd0f0eb7f9",
+  "pack/kubejs/config/liandong_cooperative_plans.json": "c01f2348d030aabb0c72d9f9ed7b89003484770b4b7866c58b6c833012976d28",
+  "pack/kubejs/server_scripts/xh_cooperative_project.js": "f225da8ba6507f9c2c58d6aeb3dd84a8eda6ef6efbf4249d8e0e1490ac320e23",
+  "pack/kubejs/server_scripts/22_guild_ui.js": "4850517febe7b6bded54bca39e6c4029c7be5a5c9e03316dde57324478839370",
+  "pack/kubejs/config/liandong_handbook.json": "4305a94637d43b47ff2611b6668538787cd349c4f0004927fedbddb4594e09a7",
+  "pack/index.toml": "21d8ffe063719a5d1ac8c1d3765b1a27f59b33d83f049abe2111065636ed91ec",
+  "pack/pack.toml": "975805bd97ae38e85dbd0a2e9c92eca1958000679674932b5c7e5ecf99266ab6",
+  "STATUS.md": "0989c6f52189c59eec187e42151496c64de8c33e93a6a799a04097e5c41146b0",
+  "docs/任务/CP4-自愿共同筹备清单.md": "bd4445b5c9782522e8682ff7ad6dada0687c7c524d4548576b8d954c2b6a6e2c",
+  "pack/kubejs/server_scripts/20_economy.js": "998f1e0026c9fcd23c86d84a67ef39bda6571c96e5af204bff0a6e6bf82fc9af",
+  "pack/kubejs/server_scripts/24_skills.js": "a4620dc9f52992d7c64ca463c4bf74d2a805b34ddd63af962630955cf67eaefe",
+  "pack/kubejs/server_scripts/25_skill_feedback.js": "2307e53f6a666f10fbe383f2e8bc6f1f7cfc3b216262741bc8ccde758910cb7a",
+  "pack/kubejs/server_scripts/27_level.js": "6e1f89811047b2be448cfa8570ef1f9a9b6a7de721952416ad9f94a8ee55422a",
+  "tools/reports/cooperative-planning-board/独立权限与隔离静审.md": "df44d3d525e8c57cadb34c1e83c202068f8f27c5b98b63d11f9765d753ad6e07",
+  "tools/reports/cooperative-planning-board/完整交接.json": "a6b8b8371f574213f963d73dd55b7f92a358b07928a6a947b019be1e7ad7c906"
+}

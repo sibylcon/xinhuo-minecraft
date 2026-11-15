@@ -26,6 +26,7 @@ public final class QuenchAccess {
 
     public static AttributeModifier armorModifier(ServerPlayer player, ItemStack stack, EquipmentSlot slot,
                                                    Holder<Attribute> attribute, AttributeModifier original) {
+        if (!EquipmentAbilityAccess.realPlayer(player)) return original;
         if (!original.id().getNamespace().equals("liandong") || !original.id().getPath().startsWith("enchantment.quench_armor/")) return original;
         var holder = player.registryAccess().registryOrThrow(Registries.ENCHANTMENT)
             .getHolderOrThrow(ResourceKey.create(Registries.ENCHANTMENT, ARMOR));
@@ -43,6 +44,7 @@ public final class QuenchAccess {
 
     /** Stage changes while wearing the same stack do not trigger vanilla equipment changes. */
     public static void reconcileArmor(ServerPlayer player) {
+        if (!EquipmentAbilityAccess.realPlayer(player)) return;
         var holder = player.registryAccess().registryOrThrow(Registries.ENCHANTMENT)
             .getHolderOrThrow(ResourceKey.create(Registries.ENCHANTMENT, ARMOR));
         for (EquipmentSlot slot : new EquipmentSlot[] {EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
@@ -67,6 +69,7 @@ public final class QuenchAccess {
     public static void damage(Enchantment enchantment, ServerLevel level, int strength, ItemStack stack,
                               Entity target, DamageSource source, MutableFloat damage) {
         if (source.getEntity() instanceof ServerPlayer player
+            && EquipmentAbilityAccess.realPlayer(player)
             && WEAPON.equals(level.registryAccess().registryOrThrow(Registries.ENCHANTMENT).getKey(enchantment))) {
             strength = Math.min(strength, CombatRules.quenchLimit(player));
         }

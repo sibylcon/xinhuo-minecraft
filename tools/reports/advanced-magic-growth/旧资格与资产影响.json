@@ -1,0 +1,31 @@
+{
+  "等级": "静",
+  "方法": "Node对源码与普通JSON标量按Java ruleFingerprint算法计算；未调任何真实玩家/磁盘存档接口，不读写真档/账/证书。Rhino实际字符串与加载/恢复未验。",
+  "算法": "UTF8 SHA256(整份27_level.js + 换行 + JSON.stringify已载入LDLevel.cfg + 换行 + 整份xh_machine_access.js)",
+  "认领指纹": "1f1ddeadab5c7c62a3b89bcd12c59519285a262bf24bff3df688d853564641f8",
+  "当前指纹": "c2928309ccc2e79ee79be1975a6d1cdb1ba5584e38ff1fa45a5734318eae52c9",
+  "全局变化": true,
+  "影响": [
+    "部署并重新加载本批后，全体使用旧指纹的机器离线资格证及旧签发意图均失配；不局限六阶/七阶，也不局限走魔法路线的玩家。",
+    "可影响个人/共享机械压机，以及已可信登记冶金灌注机/富集室通过stageFor读取的离线资格、GUI持续交互和原生持续生产核权；具体取决于当前有无其它合格在线/当前证书成员。",
+    "原五升六工业及六升七AE晋升已支付完整证据按精确兼容保留；设备/材料/XP/账本不被本批迁移或重置。已持有炮塔不追认新研究；不想再造可继续用原AE研究。",
+    "旧target6报价signature因规则改变而拒绝，需重新查看确认；其它晋升规则和MR1不改。"
+  ],
+  "恢复": "本人真实合格角色上线核定后正常下线，走现有有界IO/重试链重签；不静默重签、不忽略旧证。当前合格在线成员或持当前指纹离线证的合法共有人可按原政策维持机器；全部失权继续拒绝。无归属旧机不自动认领。",
+  "未知": "真实持有人/数量/运行中设备与恢复耗时未知，未读取真实档、证书或游戏状态。",
+  "限制": "没有扩大机器归属覆盖。新魔法炮塔/源网仍按原生归属与原先显式门，不把原生UUID当可信本人持续生产证明。没有改Java/JAR/工坊/签证逻辑或绕过资格。",
+  "源SHA256": {
+    "pack/kubejs/server_scripts/27_level.js": "f4eb4d51eadf273aac7b935502187c37d8018d1c76fcb4e1ac4a2c3a1fe19a82",
+    "pack/kubejs/config/liandong_level.json": "1057021af70446ac574fefe9430aedd92c64380f7134a8729e058f81bcfb3950",
+    "pack/kubejs/server_scripts/xh_machine_access.js": "8e65f680a578a717beef90347bd3fc6ed0e98e09c336b74de6f01cbbb61d3426",
+    "pack/kubejs/server_scripts/xh_workshop.js": "aeee704bd35c20bedfeba353e65f7c43de8d8242b38a2a1320711d65a560f450",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/OfflineStageData.java": "7d872e190b71e39700a92b505ad930589f786c0ae9ddf9f4da94dbde2c579892"
+  },
+  "未验": [
+    "实际部署加载/Rhino指纹",
+    "本人重登/正常下线重签",
+    "持续生产/GUI失权/合法共有人维持",
+    "旧证实际影响及恢复",
+    "本轮禁止的真实档/玩家/证书操作"
+  ]
+}

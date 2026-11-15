@@ -1,0 +1,19 @@
+{
+  "UTC": "2026-11-15T04:34:12.636443+00:00",
+  "SHA256": {
+    "pack/kubejs/config/liandong_recipes.json": "bb9af8ebd02961206a2817f3f946432ce6b80cf69c42d9bf82eccb02f9b9925a",
+    "pack/kubejs/server_scripts/10_recipes.js": "7d06f793ca9b333a32fab4395572cd885487ef10ce8f5a7832f10ac0ad220c09",
+    "pack/kubejs/server_scripts/21_economy_recipes.js": "aa5a2b727e60c64964f2c79543a825ed34d61d9528566df74929ed7f7ee146fb",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "77f1d2fb433f561e2633fa4dbca059e555ca622975acc80e4435c7ff47aaca23",
+    "pack/kubejs/config/liandong_handbook.json": "16d31d6a7511b00988152a328bfc0f763a12f0b390b4ec5b1dcbc9d04f71dcf3",
+    "pack/kubejs/config/liandong_menu.json": "7d23c0818873bdb428d2f9256c52019ac6650050a6f75d3594078bd84c0ea401",
+    "pack/kubejs/assets/liandong/lang/zh_cn.json": "1fb57334ee8d46546e8a5cb369b8cd5611d966a2118af4b53e93ba7ca13f5b1f",
+    "STATUS.md": "4e91be30f8a3bff858ff83da5b831a2f1abe766b2411b8821c9bfeecdf17dbd0",
+    "docs/任务/README.md": "4921951060a52c9fae27b8783c64f4826b15efda6bd8ae7a95599d19dafbb86e",
+    "pack/index.toml": "ad5aabf6b27b2d89d81b876cdedffcd4df0e87a7f013f2b69cffc4989dc309a5",
+    "pack/pack.toml": "28b0eae977c506f0c388e74bc03b0dedc50300d5282acf26788a903b7a7747e0",
+    "docs/任务/MC1-关键制造链可达性.md": "035db2c028204c21ae07a5aa1ac907e4e7bfec6febbad210651d2ef4a90d3cf3",
+    "pack/mods/xinhuo-region-0.1.0.jar": "ea3cb80102ac87355b6ee386098b16f20fbef55ec79d121348d2000da59029eb",
+    "pack/kubejs/config/liandong_combat_rules.json": "f6f8d5e31c1956b623721f284c483639a7b549ca2b040459b0bf3dfd9312e610"
+  }
+}

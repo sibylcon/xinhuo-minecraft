@@ -196,7 +196,7 @@
     },
     "cuisine": {
       "name": "烹饪",
-      "how": "亲手合成鸡肉三明治或鳕鱼卷；锅取出与买入不计",
+      "how": "本人手合农园、渔获、牧场料理首作；原两道口粮仍可练习",
       "per_level": [],
       "per_five": [],
       "max_level": 50,
@@ -204,7 +204,7 @@
     },
     "crafting": {
       "name": "制作",
-      "how": "亲手首次制作工艺发现目标；每项一次",
+      "how": "本人首作：17项探索与两条实用专修；按目录完成毕业，重复不计",
       "per_level": [],
       "per_five": [],
       "max_level": 50,
@@ -551,6 +551,108 @@
       {
         "attr": "ars_nouveau:ars_nouveau.perk.spell_damage",
         "id": "liandong:skill_arcane_f0"
+      }
+    ]
+  },
+  "cuisine_growth": {
+    "version": 1,
+    "xp_each": 120,
+    "routes": [
+      {
+        "id": "garden",
+        "name": "农园鲜食",
+        "icon": "farmersdelight:mixed_salad",
+        "how": "叶菜、根菜和水果；进阶种玉米、豆荚与牛油果",
+        "targets": [
+          {
+            "id": "farmersdelight:mixed_salad",
+            "name": "混合沙拉",
+            "lines": [
+              "工作台：叶菜、番茄、甜菜、碗各1 → 1份",
+              "农田配菜直接食用；每份恢复6点饥饿"
+            ]
+          },
+          {
+            "id": "farmersdelight:fruit_salad",
+            "name": "水果沙拉",
+            "lines": [
+              "工作台：苹果1、瓜片2、浆果2、南瓜片1、碗1 → 1份",
+              "多种果蔬留作自用；每份恢复6点饥饿"
+            ]
+          },
+          {
+            "id": "culturaldelights:hearty_salad",
+            "name": "丰盛色拉",
+            "lines": [
+              "工作台：番茄、牛油果、玉米、豆荚、碗各1 → 1份",
+              "拓展农园作物；每份恢复7点饥饿"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fish",
+        "name": "渔获便当",
+        "icon": "farmersdelight:salmon_roll",
+        "how": "鳕鱼或鲑鱼切片配米饭；熟鱼配玉米饼可换口味",
+        "targets": [
+          {
+            "id": "farmersdelight:cod_roll",
+            "name": "鳕鱼卷",
+            "lines": [
+              "工作台：鳕鱼片2＋熟米饭1 → 2卷",
+              "1条鳕鱼刀切2片；每卷恢复7点饥饿"
+            ]
+          },
+          {
+            "id": "farmersdelight:salmon_roll",
+            "name": "鲑鱼寿司",
+            "lines": [
+              "工作台：鲑鱼片2＋熟米饭1 → 2卷",
+              "1条鲑鱼刀切2片；每卷恢复7点饥饿"
+            ]
+          },
+          {
+            "id": "culturaldelights:fish_taco",
+            "name": "熟鱼玉米卷",
+            "lines": [
+              "工作台：玉米饼、熟鱼、番茄、叶菜各1 → 1份",
+              "玉米面团烧成饼，鱼需先烹熟；每份恢复10点饥饿"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pasture",
+        "name": "牧场行粮",
+        "icon": "farmersdelight:bacon_and_eggs",
+        "how": "熟鸡肉、培根与鸡蛋；面包、蔬菜或碗搭配",
+        "targets": [
+          {
+            "id": "farmersdelight:chicken_sandwich",
+            "name": "鸡肉三明治",
+            "lines": [
+              "工作台：面包、熟鸡肉、叶菜、胡萝卜各1 → 1份",
+              "养鸡与种粮配菜；每份恢复10点饥饿"
+            ]
+          },
+          {
+            "id": "farmersdelight:bacon_sandwich",
+            "name": "培根三明治",
+            "lines": [
+              "工作台：面包、熟培根、叶菜、番茄各1 → 1份",
+              "猪肉刀切成培根再烹熟；每份恢复10点饥饿"
+            ]
+          },
+          {
+            "id": "farmersdelight:bacon_and_eggs",
+            "name": "培根蛋",
+            "lines": [
+              "工作台：熟培根2、煎蛋2、碗1 → 1份",
+              "猪肉与鸡蛋备成早餐；每份恢复10点饥饿"
+            ]
+          }
+        ]
       }
     ]
   }

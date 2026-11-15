@@ -49,24 +49,13 @@ public final class ApothicCombatAccess {
     public static void forget(ServerPlayer player) { STATES.remove(player); }
 
     /** Same operation order as native calculateValue, retaining ALL non-target and negative modifiers. */
-    private static double calculate(AttributeInstance instance, boolean withoutPositiveSources) {
-        double added = instance.getBaseValue();
-        Set<AttributeModifier> modifiers = instance.getModifiers();
-        for (var m : modifiers) {
-            if (m.operation() == AttributeModifier.Operation.ADD_VALUE
-                && !(withoutPositiveSources && positiveSource(instance.getAttribute(), m))) added += m.amount();
-        }
-        double total = added;
-        for (var m : modifiers) {
-            if (m.operation() == AttributeModifier.Operation.ADD_MULTIPLIED_BASE
-                && !(withoutPositiveSources && positiveSource(instance.getAttribute(), m))) total += added * m.amount();
-        }
-        for (var m : modifiers) {
-            if (m.operation() == AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
-                && !(withoutPositiveSources && positiveSource(instance.getAttribute(), m))) total *= 1 + m.amount();
-        }
-        return instance.getAttribute().value().sanitizeValue(total);
+    private static double calculate(ServerPlayer player, AttributeInstance instance, boolean withoutPositiveSources) {
+        var excluded = new HashSet<>(EquipmentAbilityAccess.blocked(player, instance));
+        if (withoutPositiveSources) for (var m : instance.getModifiers())
+            if (positiveSource(instance.getAttribute(), m)) excluded.add(m);
+        return EquipmentAbilityAccess.calculate(instance, excluded);
     }
+
 
     /** Only invalidated by actual attribute changes, newly identified sources, or stage changes. */
     public static Map<ResourceLocation, View> views(ServerPlayer player) {
@@ -83,7 +72,7 @@ public final class ApothicCombatAccess {
             if (holder.isEmpty()) throw new IllegalStateException("[薪火] 未注册战力属性：" + entry.getKey());
             AttributeInstance instance = player.getAttribute(holder.get());
             if (instance == null) continue; // Attribute not present on this entity: no contribution to consume.
-            double nativeValue = calculate(instance, false), baseline = calculate(instance, true);
+            double nativeValue = calculate(player, instance, false), baseline = calculate(player, instance, true);
             double gain = Math.max(0, nativeValue - baseline);
             var rule = entry.getValue();
             double cap = rule.cap(stage) * (rule.unit().equals("relative") ? Math.max(0, baseline) : 1);
@@ -116,6 +105,10 @@ public final class ApothicCombatAccess {
     }
 
     public static double effective(ServerPlayer player, AttributeInstance instance, double nativeValue) {
+        // Keep constructor-time ownership binding; qualify the current session at consumption.
+        if (!EquipmentAbilityAccess.realPlayer(player)) return nativeValue;
+        // Qualify base equipment first, then budget affix/gem gain against that eligible baseline.
+        nativeValue = EquipmentAbilityAccess.effective(player, instance, nativeValue);
         ResourceLocation id = BuiltInRegistries.ATTRIBUTE.getKey(instance.getAttribute().value());
         if (!CombatRules.APOTHIC_ATTRIBUTES.containsKey(id)) return nativeValue;
         View v = views(player).get(id);

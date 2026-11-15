@@ -1,0 +1,37 @@
+{
+  "冻结时间": "2026-11-15T08:06:30.077631+00:00",
+  "基线": "314b922affe64f52d08ca322c35fd5d9fd4f8f1e",
+  "状态": "实现及一次整包独立静审完成，仅静，冻结释放；未提交/推送/部署，完整M1及十阶未完成",
+  "游戏七文件与独审一致": true,
+  "文件SHA256": {
+    "pack/kubejs/config/liandong_level.json": "1057021af70446ac574fefe9430aedd92c64380f7134a8729e058f81bcfb3950",
+    "pack/kubejs/server_scripts/xh_research.js": "4afa0f39e5688895eb81a4cca1f82ceee80e9027df8929cf6d9a3e8069736a8b",
+    "pack/kubejs/server_scripts/27_level.js": "f4eb4d51eadf273aac7b935502187c37d8018d1c76fcb4e1ac4a2c3a1fe19a82",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "57c315311722b967a6e1ce9f002f6ef2627fbd8d4748150a51354e6e8bd4ec51",
+    "pack/kubejs/config/liandong_handbook.json": "b50a727bc39753e6c89420f820a14330854969bb23f7b7cab4d9d3c98bae7458",
+    "pack/index.toml": "1532eec34ab36254576c0b690729c45a11a2356724b0eec6ae8202467c1a41ff",
+    "pack/pack.toml": "13302211f63fca8d6ed48416671d14859a1f55844980338e4e715cd962ca11c9",
+    "docs/任务/MG1-中高阶魔法生产成长.md": "5e7e9398a57b0d2d6ae901a32f0f0bf5ac5cc69417ef2fac7a3c84fa6939ed23",
+    "STATUS.md": "d802124c66c235ec3fe0e34c5eb5f4a2c40d0b5d00acf53c20b4e6ee8fc0b92c",
+    "tools/reports/advanced-magic-growth/整包交接.md": "228dcb41a082044ceb90647b9711a7e3b8569ea9f451133ea2e6b5282401aafc",
+    "tools/reports/advanced-magic-growth/定点反例.json": "a7a95aac1073b31852a053d120e9012cd29911d2bdc178a4c39b3187cd48ac61",
+    "tools/reports/advanced-magic-growth/完整交接.json": "3eb284f7040f5e022dd839fb966d1fd1ac2ddf25e64676f1b7312057f3711dff",
+    "tools/reports/advanced-magic-growth/旧资格与资产影响.json": "75fb47b2f4dc777056f6dd58340c5b4af3f145f8f82be5b28be09505787b4580",
+    "tools/reports/advanced-magic-growth/共享文件保留核对.json": "a74533b0feb1bae192d2430c8bcc4175dcd741bb7ac1e195e96814eb4910915a",
+    "tools/reports/advanced-magic-growth/认领基准.json": "f3bb40bb4e4d274463f14f2f204903fff8e6149278083e9502cc91f22d5b9082",
+    "tools/reports/advanced-magic-growth/流程与可达性.md": "06754493d801118094e32eebf0ef4e3ec970977760cd057227359444475de640",
+    "tools/reports/advanced-magic-growth/必要轻检.json": "a2a17c2bcc19ddbab3a6dcdc5db7615a57c06c7a7c4289c2212954afa5cb6ea3",
+    "tools/reports/advanced-magic-growth/待复核冻结SHA.json": "935dcafa853b137c270281a673a145eddcd77ea28d858d9209c025f011b30558",
+    "tools/reports/advanced-magic-growth/索引与保护核对.json": "a9bd05fb3065f8281597cfba2b1e5999389d644a5f5b12b035eed41a2f9ba251",
+    "tools/reports/advanced-magic-growth/原生接口与成本.json": "4b9ad727cb65370235a07a2856b0d75e54c53d3c1f5e1badda2805d75d7f4ab5",
+    "tools/reports/advanced-magic-growth/独立复核/独立反例.json": "98d1464517b0ce583194ab56e5291717cd0cc64cee3cc992d39852e308f4a28c",
+    "tools/reports/advanced-magic-growth/独立复核/整包静审.json": "67b31e632179fe4b34e64a84afcdaf461a1381fd89d585fded6b1a1aff3de00d"
+  },
+  "模型/档位/费用": "不可核",
+  "未验": [
+    "Rhino/原生事件与真实本人工作台/shift制造、存读与晋升钱料事务",
+    "自然材料取得/学习、供源/施法/作物掉落回种及收集、原生升级",
+    "全局旧离线机器证实际影响、正常重签、共享共有人维持/全体失权",
+    "客户端/多人/自然耗时/长期平衡和正式异模型条件"
+  ]
+}

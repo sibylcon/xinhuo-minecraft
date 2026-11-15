@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "templates": {
+    "steel_corner": {
+      "revision": 1,
+      "name": "基础炼钢角 · 试做四锭钢",
+      "icon": "mekanism:metallurgic_infuser",
+      "purpose": "自行搭一个小炼钢角；不代表已供电或产出钢",
+      "prerequisites": [
+        "另备可接的FE电源及接线、熔炉燃料、地点与机器使用资格",
+        "灌注机自身制造材料另备；清单的熔炉是另备炉",
+        "煤8仅提供80碳，不含炉燃料；木炭等原生替代可用",
+        "原生操作：铁→富铁→钢粉，再入炉；换料前留意机器内容"
+      ],
+      "tasks": [
+        {
+          "id": "infuser",
+          "name": "准备灌注机",
+          "items": [
+            {
+              "id": "mekanism:metallurgic_infuser",
+              "count": 1
+            }
+          ],
+          "note": "一台做两次灌注；电源接线另备，不声称自动线"
+        },
+        {
+          "id": "furnace",
+          "name": "另备熔炉与炉燃料",
+          "items": [
+            {
+              "id": "minecraft:furnace",
+              "count": 1
+            }
+          ],
+          "note": "已有炉可复用；不把机器配方消耗的两台炉算在这里"
+        },
+        {
+          "id": "iron",
+          "name": "准备试做铁料",
+          "items": [
+            {
+              "id": "minecraft:iron_ingot",
+              "count": 4
+            }
+          ],
+          "note": "只计试做四锭，不含设备制造耗材"
+        },
+        {
+          "id": "carbon",
+          "name": "准备灌注碳料",
+          "items": [
+            {
+              "id": "minecraft:coal",
+              "count": 8
+            }
+          ],
+          "note": "建议80碳；不是唯一合法方案，不含熔炉燃料"
+        }
+      ],
+      "milestones": [
+        {
+          "name": "成员确认设备备妥",
+          "tasks": [
+            "infuser",
+            "furnace"
+          ]
+        },
+        {
+          "name": "成员确认试做材料备妥",
+          "tasks": [
+            "iron",
+            "carbon"
+          ]
+        }
+      ]
+    },
+    "source_garden": {
+      "revision": 1,
+      "name": "魔源园 · 自然生长供源",
+      "icon": "ars_nouveau:agronomic_sourcelink",
+      "purpose": "自行布置自然生长农田与储源；不检测产源或承诺速度",
+      "prerequisites": [
+        "另备可耕土地、锄具、适合生长的环境及自然生长时间",
+        "自然作物生长在通道15格内，接收罐在通道5格内",
+        "骨粉催生不产源；种子8和水桶1是可替代布置建议",
+        "已有农田/水源可复用；通道及空罐按原生配方另行制作"
+      ],
+      "tasks": [
+        {
+          "id": "link",
+          "name": "准备农艺魔源通道",
+          "items": [
+            {
+              "id": "ars_nouveau:agronomic_sourcelink",
+              "count": 1
+            }
+          ],
+          "note": "自然生长供源入口，不代表仪式设施齐备"
+        },
+        {
+          "id": "jar",
+          "name": "准备空魔源罐",
+          "items": [
+            {
+              "id": "ars_nouveau:source_jar",
+              "count": 1
+            }
+          ],
+          "note": "空罐不产源；通道到罐5格内"
+        },
+        {
+          "id": "crop",
+          "name": "准备可自然生长的小农田",
+          "items": [
+            {
+              "id": "minecraft:wheat_seeds",
+              "count": 8
+            }
+          ],
+          "note": "建议种8株，可用已有农田或其它适合作物；土地锄具另备"
+        },
+        {
+          "id": "water",
+          "name": "准备供水条件",
+          "items": [
+            {
+              "id": "minecraft:water_bucket",
+              "count": 1
+            }
+          ],
+          "note": "可用已有水源替代；水桶不交给系统消耗"
+        }
+      ],
+      "milestones": [
+        {
+          "name": "成员确认供源设备备妥",
+          "tasks": [
+            "link",
+            "jar"
+          ]
+        },
+        {
+          "name": "成员确认种植条件备妥",
+          "tasks": [
+            "crop",
+            "water"
+          ]
+        }
+      ]
+    }
+  }
+}

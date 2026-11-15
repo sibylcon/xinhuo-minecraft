@@ -1,0 +1,54 @@
+{
+  "时间UTC": "2026-11-15T09:05:11.570093+00:00",
+  "HEAD": "314b922affe64f52d08ca322c35fd5d9fd4f8f1e",
+  "状态": "BI1实现完成并冻结释放，未提交；仅静，真实运行未验；按本包结束",
+  "型号与档位": "当前入口及一次独立风险会话均不可核，未冒认Sol/Terra或正式异模型验收；token/费用未知",
+  "授权来源": "Dot本轮完整BI1有界实施派工；设计主报告SHA 256e3e0511191cb943eb1c2b0c691b87835a861d4f242cf63125c01f6c9217cb",
+  "写集": [
+    "pack/kubejs/server_scripts/xh_combat_rules.js",
+    "pack/kubejs/server_scripts/22_guild_ui.js",
+    "pack/index.toml",
+    "pack/pack.toml",
+    "docs/任务/BI1-配装有效贡献对照.md",
+    "STATUS.md",
+    "docs/任务/README.md"
+  ],
+  "完整功能与边界": "操作与边界.md",
+  "验证": [
+    "必要静检.json：10组语法/纯函数/回调结构通过",
+    "独立风险静审.json：一次整包只读审；集中修正旧接口后实施者核最终差异",
+    "索引核查.json：927项索引结构，两目标与上层hash一致",
+    "保护核查.json：原有无关成果保留；外部项目管理两页变化未触碰"
+  ],
+  "最终SHA256": {
+    "pack/kubejs/server_scripts/xh_combat_rules.js": "d3292d304e6d0f302667260b8f0f75bbed006075eafedd18149892c7e853662b",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "86449625c6d85c898f24e2cb4e707d490c61ca0e2c482bacb92484544f26d567",
+    "pack/index.toml": "52340792c36a1bfe614e4916368ef6fde5397343d3830d88aefa6356ea642b6d",
+    "pack/pack.toml": "9f52980fed6561a651addea45e4a9da85ce4a19f995d90a37be78c26b1dcbc91",
+    "docs/任务/BI1-配装有效贡献对照.md": "7c865ce4591ac0c9436dedea79a622f4e828fbc982dcbb5ce5323902ed96f6fa",
+    "STATUS.md": "9e4ff31badfb807bc8cde5c3c0108821f4cb46d69b01ac9ce6d9bee617142176",
+    "docs/任务/README.md": "17bee15ff51b0edede1f6cfea95213562bf4ba9b96a5160e80799c3f74d3c612"
+  },
+  "已知失败与处理": [
+    "静审发现旧版hasCustomHoverName在1.21.1不存在，已改CUSTOM_NAME getter；未原生运行",
+    "一次Node夹具Java Map.put别名遗漏，补别名后10组通过",
+    "系统python无tomllib，索引已写后改标准库re按固定结构独立核全条目计数/无重复及两项目标；已通过"
+  ],
+  "未验": [
+    "真实A记录/正常换B/重开比较",
+    "Rhino接口、原生tick最新性及菜单背包真实交互",
+    "多人/平衡/可理解性/长期体验",
+    "正式异模型验收条件及完整M1"
+  ],
+  "旧用户影响": "只读面板与临时对照新增，资产、装备组件、经验/战力/资格/配方/经济不变；原预算旧装影响如实展示",
+  "不变边界": [
+    "不改Java/JAR/玩法配置/CR1/权限",
+    "不读写真实玩家存档/账证/采掘断点，不重复采掘两次失败",
+    "不启客户端/服务端/反应堆/自动玩家，不猜机器所有权或能量",
+    "Goal仍paused，F47/dispatch停用；无提交推送部署或外发顾问",
+    "EM1金属木料回收与间接经济未知保留，不称全经济无套利",
+    "保留全部原有未提交与apothic_invaders未跟踪内容，不修改项目管理两页"
+  ],
+  "阻塞": "无剩余可证实现阻塞；运行未验是真实缺口，不冒称玩法验收通过",
+  "下一步": "由协调安排后续有意义阶段；本包不自行扩大或续下一任务"
+}

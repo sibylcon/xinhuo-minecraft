@@ -960,91 +960,479 @@
   "legacy_projects": {
     "workshop": {
       "version": 1,
-      "revision": 2,
-      "name": "薪传工坊筹备",
-      "icon": "create:iron_sheet",
-      "description": "用工坊板材和魔源换一整套建材或远行用品。",
+      "revision": 3,
+      "name": "物流工坊专精",
+      "icon": "create:brass_funnel",
+      "description": "按扩建需要选过滤分流或传送带，不赠动力设备。",
       "phases": [
         {
-          "name": "压制板材",
+          "name": "黄铜加工",
           "items": [
             {
-              "id": "create:iron_sheet",
-              "count": 4
+              "id": "create:brass_ingot",
+              "count": 6
             },
             {
-              "id": "create:copper_sheet",
+              "id": "create:electron_tube",
               "count": 4
             }
           ]
         },
         {
-          "name": "魔源与采光",
+          "name": "柔性接口",
           "items": [
+            {
+              "id": "minecraft:dried_kelp",
+              "count": 6
+            },
             {
               "id": "ars_nouveau:source_gem",
-              "count": 4
-            },
-            {
-              "id": "minecraft:glass",
-              "count": 16
+              "count": 2
             }
           ]
         },
         {
-          "name": "木料与照明",
+          "name": "异地筹备补给",
           "items": [
             {
-              "id": "minecraft:oak_log",
-              "count": 16
+              "id": "minecraft:end_stone",
+              "count": 8
             },
             {
-              "id": "minecraft:lantern",
-              "count": 4
+              "id": "farmersdelight:chicken_sandwich",
+              "count": 1
             }
           ]
         }
       ],
       "rewards": [
         {
-          "name": "工坊建材包",
+          "name": "过滤分流组",
+          "use": "黄铜漏斗设过滤、隧道沿传送带分流；仍需原生传送带与动力。",
           "items": [
             {
-              "id": "minecraft:stone_bricks",
-              "count": 64
+              "id": "create:brass_funnel",
+              "count": 4
             },
             {
-              "id": "minecraft:glass",
-              "count": 64
+              "id": "create:brass_tunnel",
+              "count": 4
+            }
+          ],
+          "phases": [
+            {
+              "name": "黄铜加工",
+              "items": [
+                {
+                  "id": "create:brass_ingot",
+                  "count": 6
+                },
+                {
+                  "id": "create:electron_tube",
+                  "count": 4
+                }
+              ]
             },
             {
-              "id": "minecraft:oak_log",
-              "count": 16
+              "name": "柔性接口",
+              "items": [
+                {
+                  "id": "minecraft:dried_kelp",
+                  "count": 6
+                },
+                {
+                  "id": "ars_nouveau:source_gem",
+                  "count": 2
+                }
+              ]
             },
             {
-              "id": "minecraft:torch",
-              "count": 32
+              "name": "异地筹备补给",
+              "items": [
+                {
+                  "id": "minecraft:end_stone",
+                  "count": 8
+                },
+                {
+                  "id": "farmersdelight:chicken_sandwich",
+                  "count": 1
+                }
+              ]
             }
           ]
         },
         {
-          "name": "远行工具包",
+          "name": "传送带延伸组",
+          "use": "四件传送带连接器与八个溜槽；仍需轴、动力和自行放置。",
           "items": [
             {
-              "id": "waystones:return_scroll",
+              "id": "create:belt_connector",
+              "count": 4
+            },
+            {
+              "id": "create:chute",
+              "count": 8
+            }
+          ],
+          "phases": [
+            {
+              "name": "铁件加工",
+              "items": [
+                {
+                  "id": "create:iron_sheet",
+                  "count": 4
+                },
+                {
+                  "id": "minecraft:iron_ingot",
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "name": "皮带与魔源",
+              "items": [
+                {
+                  "id": "minecraft:dried_kelp",
+                  "count": 24
+                },
+                {
+                  "id": "ars_nouveau:source_gem",
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "name": "异地筹备补给",
+              "items": [
+                {
+                  "id": "minecraft:end_stone",
+                  "count": 8
+                },
+                {
+                  "id": "farmersdelight:chicken_sandwich",
+                  "count": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "arcane": {
+      "version": 1,
+      "revision": 3,
+      "name": "魔源设施专精",
+      "icon": "ars_nouveau:source_jar",
+      "description": "选本地储备或多点分配；容器空载，不提供魔源。",
+      "phases": [
+        {
+          "name": "罐体材料",
+          "items": [
+            {
+              "id": "ars_nouveau:archwood_slab",
+              "count": 24
+            },
+            {
+              "id": "minecraft:glass",
+              "count": 8
+            }
+          ]
+        },
+        {
+          "name": "链接核心",
+          "items": [
+            {
+              "id": "ars_nouveau:source_gem",
+              "count": 4
+            },
+            {
+              "id": "minecraft:gold_ingot",
+              "count": 6
+            }
+          ]
+        },
+        {
+          "name": "异地筹备补给",
+          "items": [
+            {
+              "id": "minecraft:end_stone",
+              "count": 8
+            },
+            {
+              "id": "farmersdelight:chicken_sandwich",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "name": "魔源储备组",
+          "use": "四个空魔源罐与一个魔源链接器；自行产源并用法杖连接。",
+          "items": [
+            {
+              "id": "ars_nouveau:source_jar",
+              "count": 4
+            },
+            {
+              "id": "ars_nouveau:relay",
+              "count": 1
+            }
+          ],
+          "phases": [
+            {
+              "name": "罐体材料",
+              "items": [
+                {
+                  "id": "ars_nouveau:archwood_slab",
+                  "count": 24
+                },
+                {
+                  "id": "minecraft:glass",
+                  "count": 8
+                }
+              ]
+            },
+            {
+              "name": "链接核心",
+              "items": [
+                {
+                  "id": "ars_nouveau:source_gem",
+                  "count": 4
+                },
+                {
+                  "id": "minecraft:gold_ingot",
+                  "count": 6
+                }
+              ]
+            },
+            {
+              "name": "异地筹备补给",
+              "items": [
+                {
+                  "id": "minecraft:end_stone",
+                  "count": 8
+                },
+                {
+                  "id": "farmersdelight:chicken_sandwich",
+                  "count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "魔源分配组",
+          "use": "两个空魔源罐与一个分流链接器；自行设置多个目标。",
+          "items": [
+            {
+              "id": "ars_nouveau:source_jar",
+              "count": 2
+            },
+            {
+              "id": "ars_nouveau:relay_splitter",
+              "count": 1
+            }
+          ],
+          "phases": [
+            {
+              "name": "罐体材料",
+              "items": [
+                {
+                  "id": "ars_nouveau:archwood_slab",
+                  "count": 12
+                },
+                {
+                  "id": "minecraft:glass",
+                  "count": 4
+                }
+              ]
+            },
+            {
+              "name": "链接核心",
+              "items": [
+                {
+                  "id": "ars_nouveau:source_gem",
+                  "count": 4
+                },
+                {
+                  "id": "minecraft:gold_ingot",
+                  "count": 6
+                }
+              ]
+            },
+            {
+              "name": "分流材料",
+              "items": [
+                {
+                  "id": "minecraft:quartz",
+                  "count": 4
+                },
+                {
+                  "id": "minecraft:lapis_lazuli",
+                  "count": 4
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "husbandry": {
+      "version": 1,
+      "revision": 3,
+      "name": "农牧厨房专精",
+      "icon": "farmersdelight:cooking_pot",
+      "description": "选增设厨房或堆肥育土；沿用原生热源、菜谱与堆肥条件。",
+      "phases": [
+        {
+          "name": "灶锅加工",
+          "items": [
+            {
+              "id": "minecraft:iron_ingot",
+              "count": 8
+            },
+            {
+              "id": "minecraft:brick",
+              "count": 18
+            }
+          ]
+        },
+        {
+          "name": "木作与燃料",
+          "items": [
+            {
+              "id": "minecraft:oak_log",
+              "count": 7
+            },
+            {
+              "id": "minecraft:coal",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "name": "开灶补给",
+          "items": [
+            {
+              "id": "ars_nouveau:source_gem",
+              "count": 2
+            },
+            {
+              "id": "farmersdelight:beef_stew",
+              "count": 1
+            }
+          ]
+        }
+      ],
+      "rewards": [
+        {
+          "name": "增设厨房组",
+          "use": "一套炉灶、烹饪锅与砧板；自备水桶作原生中间工具，不消耗水桶。",
+          "items": [
+            {
+              "id": "farmersdelight:stove",
               "count": 1
             },
             {
-              "id": "minecraft:arrow",
-              "count": 32
-            },
-            {
-              "id": "minecraft:map",
+              "id": "farmersdelight:cooking_pot",
               "count": 1
             },
             {
-              "id": "cold_sweat:filled_waterskin",
+              "id": "farmersdelight:cutting_board",
               "count": 1
+            }
+          ],
+          "phases": [
+            {
+              "name": "灶锅加工",
+              "items": [
+                {
+                  "id": "minecraft:iron_ingot",
+                  "count": 8
+                },
+                {
+                  "id": "minecraft:brick",
+                  "count": 18
+                }
+              ]
+            },
+            {
+              "name": "木作与燃料",
+              "items": [
+                {
+                  "id": "minecraft:oak_log",
+                  "count": 7
+                },
+                {
+                  "id": "minecraft:coal",
+                  "count": 1
+                }
+              ]
+            },
+            {
+              "name": "开灶补给",
+              "items": [
+                {
+                  "id": "ars_nouveau:source_gem",
+                  "count": 2
+                },
+                {
+                  "id": "farmersdelight:beef_stew",
+                  "count": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "堆肥育土组",
+          "use": "八块有机肥料需放置并按原生环境转化肥沃土，不直接送产量。",
+          "items": [
+            {
+              "id": "farmersdelight:organic_compost",
+              "count": 8
+            }
+          ],
+          "phases": [
+            {
+              "name": "土地与有机料",
+              "items": [
+                {
+                  "id": "minecraft:dirt",
+                  "count": 8
+                },
+                {
+                  "id": "minecraft:rotten_flesh",
+                  "count": 16
+                }
+              ]
+            },
+            {
+              "name": "农牧副产物",
+              "items": [
+                {
+                  "id": "farmersdelight:straw",
+                  "count": 16
+                },
+                {
+                  "id": "minecraft:bone_meal",
+                  "count": 32
+                }
+              ]
+            },
+            {
+              "name": "育土补给",
+              "items": [
+                {
+                  "id": "ars_nouveau:source_gem",
+                  "count": 2
+                },
+                {
+                  "id": "farmersdelight:cod_roll",
+                  "count": 2
+                }
+              ]
             }
           ]
         }
@@ -1052,46 +1440,46 @@
     },
     "expedition": {
       "version": 1,
-      "revision": 2,
-      "name": "远征补给筹备",
-      "icon": "minecraft:ender_pearl",
-      "description": "用末地、魔艺和料理材料换成套远征消耗品。",
+      "revision": 3,
+      "name": "远征营地专精",
+      "icon": "minecraft:lantern",
+      "description": "选已激活路点行囊或就地测绘营地；不代开路点、不检测营地建成。",
       "phases": [
         {
-          "name": "末地与工坊",
+          "name": "卷轴底材",
           "items": [
             {
-              "id": "minecraft:end_stone",
-              "count": 16
+              "id": "minecraft:paper",
+              "count": 12
             },
             {
-              "id": "create:iron_sheet",
+              "id": "minecraft:ink_sac",
               "count": 4
             }
           ]
         },
         {
-          "name": "魔艺补给",
+          "name": "路点媒介",
           "items": [
             {
-              "id": "ars_nouveau:source_gem",
-              "count": 4
-            },
-            {
-              "id": "irons_spellbooks:arcane_essence",
-              "count": 8
-            }
-          ]
-        },
-        {
-          "name": "食物与返程",
-          "items": [
-            {
-              "id": "farmersdelight:beef_stew",
-              "count": 4
+              "id": "minecraft:gold_nugget",
+              "count": 12
             },
             {
               "id": "minecraft:ender_pearl",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "name": "末地与口粮",
+          "items": [
+            {
+              "id": "minecraft:chorus_fruit",
+              "count": 8
+            },
+            {
+              "id": "farmersdelight:chicken_sandwich",
               "count": 2
             }
           ]
@@ -1099,32 +1487,116 @@
       ],
       "rewards": [
         {
-          "name": "返程与箭矢",
+          "name": "路点行囊组",
+          "use": "六张传送卷轴与六张回城卷轴；目的地、使用条件和消耗沿原生。",
           "items": [
             {
+              "id": "waystones:warp_scroll",
+              "count": 6
+            },
+            {
               "id": "waystones:return_scroll",
-              "count": 1
+              "count": 6
+            }
+          ],
+          "phases": [
+            {
+              "name": "卷轴底材",
+              "items": [
+                {
+                  "id": "minecraft:paper",
+                  "count": 12
+                },
+                {
+                  "id": "minecraft:ink_sac",
+                  "count": 4
+                }
+              ]
             },
             {
-              "id": "minecraft:arrow",
-              "count": 32
+              "name": "路点媒介",
+              "items": [
+                {
+                  "id": "minecraft:gold_nugget",
+                  "count": 12
+                },
+                {
+                  "id": "minecraft:ender_pearl",
+                  "count": 2
+                }
+              ]
             },
             {
-              "id": "minecraft:map",
-              "count": 1
+              "name": "末地与口粮",
+              "items": [
+                {
+                  "id": "minecraft:chorus_fruit",
+                  "count": 8
+                },
+                {
+                  "id": "farmersdelight:chicken_sandwich",
+                  "count": 2
+                }
+              ]
             }
           ]
         },
         {
-          "name": "饮水与口粮",
+          "name": "测绘营地组",
+          "use": "测绘台配地图材料、八盏灯笼与三十二根绳；自带地图，在原生环境搭建。",
           "items": [
             {
-              "id": "cold_sweat:filled_waterskin",
-              "count": 2
+              "id": "minecraft:cartography_table",
+              "count": 1
             },
             {
-              "id": "minecraft:bread",
-              "count": 16
+              "id": "minecraft:lantern",
+              "count": 8
+            },
+            {
+              "id": "farmersdelight:rope",
+              "count": 32
+            }
+          ],
+          "phases": [
+            {
+              "name": "照明加工",
+              "items": [
+                {
+                  "id": "minecraft:iron_nugget",
+                  "count": 64
+                },
+                {
+                  "id": "minecraft:torch",
+                  "count": 8
+                }
+              ]
+            },
+            {
+              "name": "测绘木作",
+              "items": [
+                {
+                  "id": "minecraft:paper",
+                  "count": 2
+                },
+                {
+                  "id": "minecraft:oak_log",
+                  "count": 2
+                }
+              ]
+            },
+            {
+              "name": "攀索与末地",
+              "items": [
+                {
+                  "id": "farmersdelight:straw",
+                  "count": 16
+                },
+                {
+                  "id": "minecraft:chorus_fruit",
+                  "count": 8
+                }
+              ]
             }
           ]
         }

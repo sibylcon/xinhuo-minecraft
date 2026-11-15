@@ -1,0 +1,18 @@
+{
+  "时间UTC": "2026-11-15T10:31:57.902635+00:00",
+  "HEAD": "314b922affe64f52d08ca322c35fd5d9fd4f8f1e",
+  "分支": "main",
+  "游戏写集SHA256": {
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/IronCombatAccess.java": "6c592cf9d43b8c989c3a950360f968c9bebd354f300a2c81fc8b939db59ac593",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/ApothicCombatAccess.java": "e6c898f6a1853f1b7fd3f41b8060daa9b360924795a2208ce1a7af55cdb6591d",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/QuenchAccess.java": "dd4d62506bac3019cb22287a1f9b657a7f14149ac46177f7ff28339a51d2dcf1",
+    "pack/mods/xinhuo-region-0.1.0.jar": "d18fca6a7cf2b66493c3ad89143233e7a88c4c5f5cf03e86da23bc1d361d13c9",
+    "pack/index.toml": "1f492dc4fd5b686f66edb14b733d3daab5cdfa6588fbf549be3fc828e078efe6",
+    "pack/pack.toml": "9e4d9e94abf8433fc92a32624ffdd5b0e84b454559ab9dfd13eb56eb97f0b7c3"
+  },
+  "构建脚本SHA256": "c097b2ea1b330f3047be2fd1f2a0fe937bb3ac5cf019675ab8f9e4e34c51b336",
+  "全兼容源码资源清单": "冻结源码与JAR哈希.json",
+  "独审报告SHA256": "75426ac45aecc9aa5422c93932d5abd2a6c74ad32ce23f6050bff55a6609b5a5",
+  "证据等级": "仅静",
+  "冻结后游戏源是否变化": false
+}

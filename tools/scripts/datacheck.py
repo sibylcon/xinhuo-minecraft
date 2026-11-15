@@ -35,6 +35,58 @@ def read(path):
     return json.loads(path.read_text())
 
 
+def promotion_issues(cfg):
+    """现行十阶的九段晋升结构；注册表引用仍由Check.ref逐物品校验。"""
+    positive = lambda n: type(n) is int and n > 0
+    stages = cfg.get('stages', [])
+    if not isinstance(stages, list):
+        stages = []
+    promotions = cfg.get('civilization', {}).get('promotions', {})
+    if not isinstance(promotions, dict):
+        return ['晋升配置须为对象']
+    issues, ids = [], set()
+    if set(promotions) != {str(n) for n in range(1, 10)}:
+        issues.append('现行十阶须完整配置1至9九段晋升，不得缺段或多段')
+    for n in range(1, 10):
+        target, rule = str(n), promotions.get(str(n), {})
+        if not isinstance(rule, dict):
+            issues.append('晋升' + target + '须为对象')
+            continue
+        ident = rule.get('id')
+        if not isinstance(ident, str) or not ID.fullmatch(ident) or ident in ids:
+            issues.append('晋升' + target + '规则ID缺失、非法或重复')
+        else:
+            ids.add(ident)
+        research = rule.get('research_any', [])
+        if (rule.get('enabled') is not True or not isinstance(research, list) or
+                len(research) < (2 if n == 1 else 1) or
+                any(not isinstance(r, str) or not ID.fullmatch(r) for r in research) or
+                len(set(r for r in research if isinstance(r, str))) != len(research) or
+                not isinstance(rule.get('trial'), str) or not ID.fullmatch(rule['trial']) or
+                not positive(rule.get('coins'))):
+            issues.append('晋升' + target + '启用、研究、试炼或金币条件不完整')
+        if (type(rule.get('stage')) is not int or rule['stage'] != n or len(stages) <= n or
+                not positive(rule.get('level')) or rule['level'] != stages[n]):
+            issues.append('晋升' + target + '目标阶位或等级门槛与文明表不一致')
+        materials = rule.get('items', [])
+        if not isinstance(materials, list) or not materials:
+            issues.append('晋升' + target + '材料缺失')
+            continue
+        item_ids = set()
+        for row in materials:
+            if not isinstance(row, dict):
+                issues.append('晋升' + target + '材料项须为对象')
+                continue
+            item = row.get('id')
+            if not isinstance(item, str) or not ID.fullmatch(item) or item in item_ids:
+                issues.append('晋升' + target + '材料ID非法或重复')
+            else:
+                item_ids.add(item)
+            if not positive(row.get('count')):
+                issues.append('晋升' + target + '材料数量须为正整数')
+    return issues
+
+
 def strings(obj):
     if isinstance(obj, str):
         yield obj
@@ -669,23 +721,17 @@ class Check:
         if len(details) != 10 or any(not all(r.get(k) for k in ('technology', 'magic', 'adventure', 'learn', 'growth', 'content', 'loop')) for r in details):
             self.fail(path, '十阶能力与机制验收标准缺项')
         promotions = civilization.get('promotions', {})
-        if set(promotions) != {'1', '2'}:
-            self.fail(path, 'XH14仅开放一至三阶两段晋升，四阶以上条件不属于本阶段')
-        for target in ('1', '2'):
-            promotion = promotions.get(target, {})
-            if (not promotion.get('enabled') or not promotion.get('id') or
-                    len(promotion.get('research_any', [])) < (2 if target == '1' else 1) or
-                    not promotion.get('trial') or not positive(promotion.get('coins'))):
-                self.fail(path, '晋升' + target + '研究、试炼或金币条件不完整')
-            if promotion.get('stage') != int(target) or promotion.get('level') != cfg['stages'][int(target)]:
-                self.fail(path, '晋升' + target + '目标阶位或等级门槛与文明表不一致')
-            materials = promotion.get('items', [])
-            if not materials or len({r.get('id') for r in materials}) != len(materials):
-                self.fail(path, '晋升' + target + '材料缺失或重复')
-            for row in materials:
-                self.ref('items', row.get('id'), path)
-                if not positive(row.get('count')):
-                    self.fail(path, '晋升' + target + '材料数量须为正整数')
+        for issue in promotion_issues(cfg):
+            self.fail(path, issue)
+        if not isinstance(promotions, dict):
+            promotions = {}
+        if isinstance(promotions, dict):
+            for promotion in promotions.values():
+                if not isinstance(promotion, dict) or not isinstance(promotion.get('items'), list):
+                    continue
+                for row in promotion['items']:
+                    if isinstance(row, dict):
+                        self.ref('items', row.get('id'), path)
         # 首次研究经验仍只对应旧两条首晋路线，不把新增研究变成经验补级。
         rule = promotions.get('1', {})
         skills = read(self.pack / 'kubejs/config/liandong_skills.json')['cats']

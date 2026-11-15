@@ -126,7 +126,7 @@ hash = "e9de47e98f56978c515967855b938158c163b65c731bc38dcdf77b95dc8b76be"
 
 [[files]]
 file = "config/xinhuo_region.json"
-hash = "0db2025381d755ba89c82b7ad92e8de2dbccff1add3fc15931d268fdde482618"
+hash = "943416f2cb9a87261e9ac5dbe7fa5dc978fb749a80930ddb5b32c0f1360d4811"
 
 [[files]]
 file = "defaultconfigs/productivebeesgenesis-gameplay-server.toml"
@@ -442,7 +442,7 @@ hash = "e6defef6f964ea78e431837d83b7f8a994995c0c94b43e5cfcf12c8ff4931b08"
 
 [[files]]
 file = "kubejs/assets/liandong/lang/zh_cn.json"
-hash = "370e60d198be77d3527480f42ba4f6915a71285f1fe551ecfdab641d88732dcb"
+hash = "1fb57334ee8d46546e8a5cb369b8cd5611d966a2118af4b53e93ba7ca13f5b1f"
 
 [[files]]
 file = "kubejs/assets/liandong/lang_override/zh_cn.json"
@@ -646,7 +646,7 @@ hash = "8b0a393d2fbde0be76a745724bbee811638d0ffd12495c7b95bc6543309cb418"
 
 [[files]]
 file = "kubejs/config/liandong_economy.json"
-hash = "3722cd8c48e0f4044b5e707230a1b89ec7f82f79b2cf36b287a625d6055a3bb2"
+hash = "a4e9c723f44ed02025a7c19dba8b3491127645604f40618b8a2acee526ed2f55"
 
 [[files]]
 file = "kubejs/config/liandong_epoch.json"
@@ -654,7 +654,7 @@ hash = "bea7a0e89ad6069d69443110f16797e746fb9e759a90b0960d1830d0b8c56479"
 
 [[files]]
 file = "kubejs/config/liandong_handbook.json"
-hash = "cc248ec3143c0cab46ce688d18dc711b8bdd512c5ebf65ad516126182ddcd7b5"
+hash = "c9dd15df2dd72d81ac04d92d6262f5857d1a5cd6a5a611c164d760e8aa088f98"
 
 [[files]]
 file = "kubejs/config/liandong_hearth.json"
@@ -682,7 +682,7 @@ hash = "278d4da58fa6c41fbe2523c126a0db73aff836b6ec1b28d8050c8ed0bacd3fc3"
 
 [[files]]
 file = "kubejs/config/liandong_hunting.json"
-hash = "1ba1aa282e5093821016f66f8b1d61d94394c44634dc1c3322ac69ed59df1538"
+hash = "9ddab6593475cfd2a1564fd9c56ee070cb4514769243c1b0b002a34b8bd16711"
 
 [[files]]
 file = "kubejs/config/liandong_journey.json"
@@ -690,7 +690,7 @@ hash = "d1eda06ffd91ba526929c81a7c5e4c0ae3e3446e39ee2909fc94bec729eb71a4"
 
 [[files]]
 file = "kubejs/config/liandong_level.json"
-hash = "b0d40a68a4746839622b7cc42e9de4ae507a9d774c19d4f445e606003fe7e8e0"
+hash = "ab107cb058b69332beb64a2f3edafb413c625d05aac43b1fd9ab0ae0e05046da"
 
 [[files]]
 file = "kubejs/config/liandong_level_migration.json"
@@ -702,7 +702,7 @@ hash = "8e22508ad5f57b4ccf3b550724ba9c3a0b27a5b21228d69214d060ece7c1097f"
 
 [[files]]
 file = "kubejs/config/liandong_menu.json"
-hash = "6a4c262a5ecae26817435db4a66bb59380f4e39c8237744c44a86c073973a7cb"
+hash = "a0d7e7f385b8a3979066721949adbc4744ad4b9feede65caafbf09a373a62a17"
 
 [[files]]
 file = "kubejs/config/liandong_museum.json"
@@ -722,7 +722,7 @@ hash = "16a1ff77a56602cc4d69cbb0e54a724f3eb337dd7e766221d39208e5be9bee7e"
 
 [[files]]
 file = "kubejs/config/liandong_recipes.json"
-hash = "61b3ff42f95bd1d2390eab96571ea902ddc7ebab172b523bfa69867a2a8ef601"
+hash = "77f053eb21d962af3ef828145431f78d424ef3113ec24fb346df8a1209fa8def"
 
 [[files]]
 file = "kubejs/config/liandong_seasons.json"
@@ -730,11 +730,11 @@ hash = "7891ce6fa960896cb6250122cb60ae36abab7be1eb87dcd6c5fe3bc90720fca7"
 
 [[files]]
 file = "kubejs/config/liandong_services.json"
-hash = "90ee0024fc1a321f56b2db8e2607b7b864bfa1097474ad22fc835b88cbab3d26"
+hash = "2adb13149606319f123f3ee248323c2dfd8b7c94626a13902dcc04dfc9607b30"
 
 [[files]]
 file = "kubejs/config/liandong_skills.json"
-hash = "8ccf60b83982dc04e1c7e541900a356507411546704bbad3ad56d4561a733f82"
+hash = "a9cd7b2f1501b2e519b29b8854ceca730311ef7bb351e96f11084b9da6d78a1d"
 
 [[files]]
 file = "kubejs/config/liandong_spawn_safety.json"
@@ -2561,6 +2561,10 @@ file = "kubejs/data/liandong/recipe/hearth.json"
 hash = "c067073022a69204db284888bf79f0480da06e40c9f9daffcc397f08bc905e76"
 
 [[files]]
+file = "kubejs/data/liandong/recipe/stage9/enchanter_bow_raw.json"
+hash = "fc761026b7a12903ae926221600e9f194513a5eb659eb9d5eee3135578cc8e96"
+
+[[files]]
 file = "kubejs/data/liandong/recipe/tinder/imbue_diamond.json"
 hash = "57e97877c64cc5c3756743a98e0acdf9e3e2c039e361cbadb779eaa1c6866c85"
 
@@ -2842,7 +2846,7 @@ hash = "7d06f793ca9b333a32fab4395572cd885487ef10ce8f5a7832f10ac0ad220c09"
 
 [[files]]
 file = "kubejs/server_scripts/20_economy.js"
-hash = "49b425cf0750e9e270241378bc208e1145918bea3c82d8a0e403b1e523a1ea00"
+hash = "998f1e0026c9fcd23c86d84a67ef39bda6571c96e5af204bff0a6e6bf82fc9af"
 
 [[files]]
 file = "kubejs/server_scripts/21_economy_recipes.js"
@@ -2850,23 +2854,23 @@ hash = "aa5a2b727e60c64964f2c79543a825ed34d61d9528566df74929ed7f7ee146fb"
 
 [[files]]
 file = "kubejs/server_scripts/22_guild_ui.js"
-hash = "bf8cb3996316fd03f654ea54de898bef735aea0c9b1e0074718cc00378e743a1"
+hash = "0f6898a65633ebeb5d0952f4e2e3c1557c0787399d20a3a352f31056fad2773d"
 
 [[files]]
 file = "kubejs/server_scripts/24_skills.js"
-hash = "9423cde0323970acfd298078711ddad887bc1d6373549e2fbd62fd0ccb4327c5"
+hash = "a4620dc9f52992d7c64ca463c4bf74d2a805b34ddd63af962630955cf67eaefe"
 
 [[files]]
 file = "kubejs/server_scripts/25_skill_feedback.js"
-hash = "651a8dae0828dbc23b16c2a14543dcfaf7d1d1d440a54fa6ea085f2a891ee87a"
+hash = "2307e53f6a666f10fbe383f2e8bc6f1f7cfc3b216262741bc8ccde758910cb7a"
 
 [[files]]
 file = "kubejs/server_scripts/26_collections.js"
-hash = "d988a44e7fbaf40c12887dc9630dc71deef73095af36b21fcc182af6b01c5da6"
+hash = "47a64609bdcaa4129c2d1dd8f8249e228cd9b50517bcb25a9187978b16d162fa"
 
 [[files]]
 file = "kubejs/server_scripts/27_level.js"
-hash = "d1582ddcd75ba4c012e609867dbe825661c01a8e88617efa5ac63b3ab6904d55"
+hash = "f350f5104be3d458d1938807c1b0f7567bf74a213b4de787e4e0ded9030a2a9f"
 
 [[files]]
 file = "kubejs/server_scripts/28_arcane.js"
@@ -2957,8 +2961,12 @@ file = "kubejs/server_scripts/xh_equipment.js"
 hash = "73b9b456cfbe874e4bb6ee81b5008f9ae353eb9a8d180ce8c479d6210e4259d6"
 
 [[files]]
+file = "kubejs/server_scripts/xh_expedition_preparation.js"
+hash = "16a8619073f1dbd2f05f49475f7d666aef87f47990b93284c08c2fc391772e7b"
+
+[[files]]
 file = "kubejs/server_scripts/xh_hunting.js"
-hash = "657a814f12fee1a159653b6805bf8716bcd9ee8a605ddec098a9e3aa8019a784"
+hash = "334d5cc077183b22ecfb7264dbee2ce3554ff9e9a9f69069a2d48d71aa19ddfe"
 
 [[files]]
 file = "kubejs/server_scripts/xh_machine_access.js"
@@ -2970,11 +2978,11 @@ hash = "93aa98bcf6cbecfdddf392c9aacbe20319f67af9a499fd237c7726b222ba88a4"
 
 [[files]]
 file = "kubejs/server_scripts/xh_research.js"
-hash = "87c6ee789cb67c171bc7c1a3941e0b12fb7680aada55a46927ebcdfe38cdd4fa"
+hash = "c0d7d2770846d97da3d2b54b96a9b8f38e74034e70a9ced9ccd5c0dd9b27a3a5"
 
 [[files]]
 file = "kubejs/server_scripts/xh_services.js"
-hash = "b348b9626ec9edb6334032e2605498c0c3df44c8fa82c72e7bcbd236f994f993"
+hash = "f56e75724ce360f9811ac2831d4813594e2506fa3ae977cc53d57a89b0f794d9"
 
 [[files]]
 file = "kubejs/server_scripts/xh_trial.js"
@@ -3694,7 +3702,7 @@ metafile = true
 
 [[files]]
 file = "mods/xinhuo-region-0.1.0.jar"
-hash = "e14c552a86f4cede4d88358906ce0519680b7f9d7d40e0f079025824955dab1d"
+hash = "d18fca6a7cf2b66493c3ad89143233e7a88c4c5f5cf03e86da23bc1d361d13c9"
 
 [[files]]
 file = "mods/yungs-api.pw.toml"
@@ -3758,19 +3766,19 @@ metafile = true
 
 [[files]]
 file = "kubejs/server_scripts/xh_workshop.js"
-hash = "2ed6aacd8b1abe088e00fc269e367136f88e28d05b27bc128df5a07ff7e226fa"
+hash = "aeee704bd35c20bedfeba353e65f7c43de8d8242b38a2a1320711d65a560f450"
 
 [[files]]
 file = "kubejs/config/liandong_craft_discovery.json"
-hash = "8dca630b1dd8cd38040ba9e5e35391fc6b180dcc722ce0f6bedd8167599e48b6"
+hash = "5957ca81e8961b36161e0af2fb1db9786a75aa0961edc52ef29b8d78d67b377d"
 
 [[files]]
 file = "kubejs/server_scripts/29_craft_discovery.js"
-hash = "f84202199713bbb997963083e495ec594987b1afeda761d33e3ec9352eeda0e6"
+hash = "927c2ee0a404143315fd61c39bda2409f4a9043f27e21114bdbb682fbd71a0b1"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/crafting/category.json"
-hash = "0582c88c721af30b7ae7ff15a87bd835501d49ab924b2a3908fb42245d9c327b"
+hash = "739a40ef4bc5051e343690ea4ddd427b9f4651a382bf7b3ed4cf4358805e7ccd"
 
 [[files]]
 file = "kubejs/data/liandong/puffish_skills/categories/crafting/connections.json"
@@ -3794,7 +3802,7 @@ hash = "55d6d9a4e5a003171c43d054ad6699e4a5217da62d2afcef51e47a0af25b9fb1"
 
 [[files]]
 file = "kubejs/config/liandong_combat_rules.json"
-hash = "40cd7a3a30bb508fae21373fd91d8efbc46c677090fa21c1abb9bc9a3f486cae"
+hash = "f6f8d5e31c1956b623721f284c483639a7b549ca2b040459b0bf3dfd9312e610"
 
 [[files]]
 file = "kubejs/data/liandong/gateways/field_alchemy.json"
@@ -3822,8 +3830,48 @@ hash = "6c3ed5be4c39c5ddbf113df8ee18a2b40f38d661845b5875e2dea914a0e49ae2"
 
 [[files]]
 file = "kubejs/server_scripts/xh_combat_rules.js"
-hash = "295dcc272f1efa762178210164459b93dee1e942975f500e3a0871fa3e8a7d92"
+hash = "d3292d304e6d0f302667260b8f0f75bbed006075eafedd18149892c7e853662b"
 
 [[files]]
 file = "kubejs/server_scripts/xh_machine_help.js"
 hash = "ab4165dc4d4814f28c84bfe9dac4de29a0aaa6e6541de55a75ec51d0e4cd5ee4"
+
+[[files]]
+file = "kubejs/data/liandong/gateways/expedition_advanced_labyrinth.json"
+hash = "dafc7f8b1bc9d5f414ce827c016a79fa1b21df1cfef722cb78cbea0cb8985114"
+
+[[files]]
+file = "kubejs/data/liandong/recipe/gateways/expedition_advanced_labyrinth.json"
+hash = "61d88e12b4eabd01ad1a9e04466092014f7af35a8d42bf3bb99aafd6ffc24a81"
+
+[[files]]
+file = "kubejs/data/liandong/loot_table/hunting/supply_5.json"
+hash = "97b1ed4984040b2f8a9b3e7f565f4992cbc05ca36a37266e40d62c49f84fd697"
+
+[[files]]
+file = "kubejs/data/liandong/loot_table/hunting/supply_6.json"
+hash = "e3167a8376ee0b921538eb57a6de8a80e6afd933dfb9388ada100fd43d786a01"
+
+[[files]]
+file = "kubejs/config/liandong_cooperative_project.json"
+hash = "a17530524f563e0861d79fea4cc34db17abba07bfa853ebae056a4eed1051a25"
+
+[[files]]
+file = "kubejs/server_scripts/xh_cooperative_project.js"
+hash = "f225da8ba6507f9c2c58d6aeb3dd84a8eda6ef6efbf4249d8e0e1490ac320e23"
+
+[[files]]
+file = "kubejs/server_scripts/xh_cooperative_plans.js"
+hash = "03600252a9e4c3f6e49f5752ae605388dfac1932a6bba5c1a688bfcd0f0eb7f9"
+
+[[files]]
+file = "kubejs/config/liandong_cooperative_plans.json"
+hash = "c01f2348d030aabb0c72d9f9ed7b89003484770b4b7866c58b6c833012976d28"
+
+[[files]]
+file = "kubejs/data/liandong/gateways/expedition_high_pressure.json"
+hash = "4f96ff1ee17b1ff48e9dcbf75dbc2dff2b4da8aa225a5bb6eea810bc3be82c35"
+
+[[files]]
+file = "kubejs/data/liandong/recipe/gateways/expedition_high_pressure.json"
+hash = "a488ec9edb1168a7e8824b6e2f12f4fbe6bfd8b54af4363923db45c8d5a99530"

@@ -1,0 +1,75 @@
+{
+  "时间UTC": "2026-11-15T09:44:28.032290+00:00",
+  "HEAD": "314b922affe64f52d08ca322c35fd5d9fd4f8f1e",
+  "状态": "AC1一项高阶可重复挑战实现完成并冻结释放；仅静级，未提交；本包到此结束",
+  "实际模型与档位": "主入口及一次风险静审入口均不可核，未冒认Sol/Terra或正式异模型验收；用量/费用未知",
+  "授权": "本轮Dot有界完整实施包；历史暂停不视本轮禁令，原生Goal仍paused、F47/dispatch未启",
+  "玩法": "书页与重枪：建议七至九阶、可独行、无新增硬阶位。四波4上层骑士/6死亡书，原生重枪前摇/背后破甲与书弹减速；不额外加血或伤害倍率，真实强度和普通准备通关未验。",
+  "实际输入": {
+    "mekanism:alloy_reinforced": 2,
+    "mekanism:dust_refined_obsidian": 4,
+    "minecraft:shulker_shell": 1,
+    "ars_nouveau:source_gem": 1,
+    "lightmanscurrency:coin_iron": 1
+  },
+  "整场一次固定输出": {
+    "mekanism:alloy_atomic": 1,
+    "mekanism:ingot_refined_obsidian": 1
+  },
+  "具体用途": "另备灌注合金4、能量平板1，原生工作台制作原子拆解器1，充电和资格沿既有规则。原生批量生产保留，不授晋升/龙证/研究/本人制造。",
+  "退路": "超时/共享3命用尽/怪物越界失败，原生清剩余活门怪、不退珠且无整场材料；保底撤安全处等本波120秒超时。原生附近探测1024格，不把离开32格当即时关门。自然掉落不追回。",
+  "来源与安全边界": [
+    "已吸收独立候选；具体选怪/AI/投射物/单体行动及门字段经安装版静核，无主动破块/爆炸/点火或额外怪物召唤。finalize_spawn:false保留原生AI；上层背甲true且无盾。",
+    "本门二级原生命令同步清64格雷电，使距离0主失败真雷不进入首tick；同范围其他雷也清。不改旧门/全局gamerule/Java。普通投射物方块回调、重枪装饰实体、极端外力/门户/事件注入与保护未覆盖，不能承诺任意建筑旁绝对安全。",
+    "原生纸/受伤纸/普通及附魔书/地图核心/护甲碎片另账。强化锭可粉碎回粉1；34项输入引用未找到返壳/强化合金的明确静态逆向配方，泛型回收/间接经济未穷举。",
+    "800铜/2壳仅旧配置无消费者，已移除购买承诺；购买入口和市场价未知。EM1金属木料回收风险保留，不称全经济无套利。",
+    "原生开门addFreshEntity未判成功即扣珠，事件取消生成等扣料边界未验；没有新自写扣款/资产重放或补偿框架。"
+  ],
+  "完整功能与材料账": "玩法与材料账.md",
+  "交付文件": [
+    "pack/kubejs/data/liandong/gateways/expedition_high_pressure.json",
+    "pack/kubejs/data/liandong/recipe/gateways/expedition_high_pressure.json",
+    "pack/kubejs/config/liandong_menu.json",
+    "pack/kubejs/config/liandong_handbook.json",
+    "pack/kubejs/server_scripts/22_guild_ui.js",
+    "pack/index.toml",
+    "pack/pack.toml",
+    "docs/任务/AC1-高阶围猎制造循环.md",
+    "STATUS.md",
+    "docs/任务/README.md"
+  ],
+  "验证证据": {
+    "必要静检": "21组；1926活跃整九格及镜像候选无冲突，34项奖励/工具输入引用，必要静检.json及材料与回收定点证据.json",
+    "既有检查器": "现有检查器.json：datacheck gateways/menu 170引用通过。main会越范围写报告及读历史玩家档，未运行全体检，不冒称全包通过。",
+    "原生机制": "原生机制安全核实.json：本地JDK21 javap/CFR只读，无Minecraft环境启动。",
+    "包内审": "一次独立会话风险静审后集中修正商店说明/第五导航截断及掉落/退出边界；审后集中修正核查.json。非正式异模型验收。",
+    "索引": "索引核查.json：929项全负载SHA256及pack.toml父hash一致，新增2，非发布验收。",
+    "保护": "保护核查.json：1037个原有pack文件，写集外0变化；管理页、apothic_invaders和BI1算法原SHA保留。",
+    "其他": "Node --check、cardcheck及目标git diff --check通过。"
+  },
+  "最终SHA256": {
+    "pack/kubejs/data/liandong/gateways/expedition_high_pressure.json": "4f96ff1ee17b1ff48e9dcbf75dbc2dff2b4da8aa225a5bb6eea810bc3be82c35",
+    "pack/kubejs/data/liandong/recipe/gateways/expedition_high_pressure.json": "a488ec9edb1168a7e8824b6e2f12f4fbe6bfd8b54af4363923db45c8d5a99530",
+    "pack/kubejs/config/liandong_menu.json": "a0d7e7f385b8a3979066721949adbc4744ad4b9feede65caafbf09a373a62a17",
+    "pack/kubejs/config/liandong_handbook.json": "0e19554836ce1d8229b7aa10f96bd037d43f73cb954c6f2a6295c31848b6a405",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "5fc33c0a8bfcc9729a1f967440763137f13288f8df768b81e0be5655e9d77cd4",
+    "pack/index.toml": "6b57654a4ddd9df97f88003b6348b08f3867c45637bf63f9ed04ae0c17f867e9",
+    "pack/pack.toml": "58db2479efe688ed4b1720a2b2372df0b38528b54c804ce6418997a5c52c5e71",
+    "docs/任务/AC1-高阶围猎制造循环.md": "d6515f7bd25d1e7520e66167e6929cdf2679917d993f01514bf7360e35d45cf0",
+    "STATUS.md": "a9579b7bb5991838fc9850a3ef7ec5fa5a7a3e1f42fb919d563be3ec489b3508",
+    "docs/任务/README.md": "d430a318b87d5f4c6611ef5e088c34f0743463815986b759e69ad7712cee0b9a"
+  },
+  "索引SHA256": "6b57654a4ddd9df97f88003b6348b08f3867c45637bf63f9ed04ae0c17f867e9",
+  "未验": [
+    "原生数据/命令/Rhino/中文事件实际加载",
+    "真实制作/扣珠/清雷/清场/掉落/保护",
+    "原生制造/充电与具体装备使用",
+    "七至九阶普通准备的战斗/平衡、多人共享命数/协作",
+    "回收/市场/全经济与长期体验",
+    "正式异模型验收、完整M1与十阶全模组融合"
+  ],
+  "已知失败": "离线辅助检查资源ID排除和多形item输入已修；两次长收口stdin编码失败均未执行，改UTF8临时脚本。无采掘/玩家/客户端夹具重试。",
+  "保留边界": "全部原有未提交；不读写真实档/世界/账证/采掘断点；不启客户端/服务器/反应堆/自动玩家，不提交推送部署/外发，不恢复Goal/F47/dispatch，只释放本卡锁。",
+  "剩余阻塞": "无继续本包实现的已证严重阻塞；运行/保护/经济/体验证据缺口保持未验。",
+  "下一步": "完成本包冻结，由协调安排后续；本会话不接下一包。"
+}

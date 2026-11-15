@@ -1,0 +1,15 @@
+{
+  "pack/config/xinhuo_region.json": "943416f2cb9a87261e9ac5dbe7fa5dc978fb749a80930ddb5b32c0f1360d4811",
+  "pack/kubejs/config/liandong_hunting.json": "9ddab6593475cfd2a1564fd9c56ee070cb4514769243c1b0b002a34b8bd16711",
+  "pack/kubejs/config/liandong_services.json": "2adb13149606319f123f3ee248323c2dfd8b7c94626a13902dcc04dfc9607b30",
+  "pack/kubejs/server_scripts/xh_hunting.js": "334d5cc077183b22ecfb7264dbee2ce3554ff9e9a9f69069a2d48d71aa19ddfe",
+  "pack/kubejs/server_scripts/xh_services.js": "f56e75724ce360f9811ac2831d4813594e2506fa3ae977cc53d57a89b0f794d9",
+  "pack/kubejs/server_scripts/22_guild_ui.js": "be98fb67c16cd2f726eb789ce6aeb09250613991125c50e9273c7df945d87e7f",
+  "pack/kubejs/config/liandong_handbook.json": "708eeb9246ff336583dd3b88e99d5aaa0d61eee50b6ef802503ff8ce9e50cb51",
+  "pack/kubejs/config/liandong_menu.json": "7d23c0818873bdb428d2f9256c52019ac6650050a6f75d3594078bd84c0ea401",
+  "pack/kubejs/assets/liandong/lang/zh_cn.json": "1fb57334ee8d46546e8a5cb369b8cd5611d966a2118af4b53e93ba7ca13f5b1f",
+  "pack/kubejs/data/liandong/loot_table/hunting/supply_5.json": "97b1ed4984040b2f8a9b3e7f565f4992cbc05ca36a37266e40d62c49f84fd697",
+  "pack/kubejs/data/liandong/loot_table/hunting/supply_6.json": "e3167a8376ee0b921538eb57a6de8a80e6afd933dfb9388ada100fd43d786a01",
+  "pack/index.toml": "efaf3ad9e3aa8f6937d08282e65a4d3d607d1de0c4667a0d6a109ad5e6500000",
+  "pack/pack.toml": "0e69e9f158662b338f9cc40380e2b03f35a378a58a0a1dbfc8752945648b82a5"
+}

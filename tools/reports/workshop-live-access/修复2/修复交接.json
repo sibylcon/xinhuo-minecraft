@@ -1,0 +1,36 @@
+{
+  "状态": "修复2最小修桥完成冻结，静级自检完成，待原独立窗口最终差异复核；未自填整体P1通过",
+  "UTC": "2026-11-15T02:33:41.670559+00:00",
+  "基线": "main 314b922affe64f52d08ca322c35fd5d9fd4f8f1e +全部既有未提交",
+  "实际模型与档位": "入口未明确提供，不可核；费用/用量未知",
+  "原阻塞": "修复1用!managed提前放行，登记A替换未登记B时旧坐标包绕过菜单引用比较。原复核及修复1证据保留。",
+  "最小修改": "两类型GUI上下文先核当前菜单同一实体及原生stillValid，不再用!managed提前放行；未登记正确菜单沿原生合法，登记机额外复查当前薪火资格。非ServerPlayer/非主线程直接拒绝，不用未登记allowed回退。其它类型/空目标及客户端保留原生。",
+  "旧机兼容": "不认领、不补登记/归属，不永久封旧机；未登记设备当前正确有效菜单合法，既有放置/右键规则保持。",
+  "非菜单边界": "已核相同安装版GUI调用清单，配置器/配置卡useOn不经这些GUI入口，未加菜单前提。见菜单消费边界.json。",
+  "资产与递归": "桥以外Mixin未改；上下文拒绝无close/carried/槽位写。stillValid注入只allowed(false)无递归，失权原生tick关闭归还路径保留。",
+  "证据等级": "仅静：必要Java21首次编译通过、实际jar守卫顺序与11定点反例路径、919索引/保护SHA/diff-check。未构造玩家/菜单或执行包。",
+  "已知命令失败": "一次长中文Python heredoc编码失败，整个脚本未执行；改以UTF-8本地临时脚本执行。无业务编译失败或不确定写入。",
+  "保留限制": [
+    "同实体关闭重开，或替换后当前又打开新B有效菜单时，旧坐标包无会话/原实体id仍无法区分；不改协议、不造tombstone/会话系统。",
+    "Mixin/Rhino/真实网络包顺序/归还满包/多人性能未验",
+    "持续生产/缓存/自动物流/旧归属和未知第三方未扩展"
+  ],
+  "报告": [
+    "字节码反例.json",
+    "菜单消费边界.json",
+    "最小差异.json",
+    "索引与保护.json",
+    "认领哈希.json"
+  ],
+  "旧证据": "原workshop-live-access-review两复核报告、修复1全目录及修复2/修复1最终哈希.json保留只读",
+  "源码与产物SHA256": {
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/WorkshopMenuAccess.java": "d3ca1ccb6a202b5eabaa2c623b933c44351c23d7900ec0bddddc0eabe3f792e6",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/WorkshopMenuMixin.java": "48c38550cd9175b7e2ac55d530136d949c1963089d24dd36d33a11fd03ba9636",
+    "pack/mods/xinhuo-region-0.1.0.jar": "6dbd2ac6bb155e79ca6e9e9e040a12031135914b4b9fd866b5f4a7e2cf890a58",
+    "pack/index.toml": "8835f8cab442a2d2f61754dd48a3919be35c0adf7fcbaaa90df1ef9decdfb3ca",
+    "pack/pack.toml": "72afad826ff89a9962f820906c2854ec0089f001f792b8bbd8cfddec0669158b"
+  },
+  "最终SHA": "上层最终哈希.json为当前全包；本目录修复1最终哈希.json为旧包快照",
+  "下一步": "原独立窗口核当前桥/jar/diff与未登记正常菜单放行/无菜单拒绝/替换引用拒绝/其它类型不变；本轮冻结释放锁，不自填独立通过",
+  "边界": "未起游戏/客户端/反应堆/模拟玩家，未改真实档/账本/历史断点，不commit/push/deploy，不恢复Goal/F47，无新增费用或审批阻塞"
+}

@@ -1,0 +1,80 @@
+{
+  "状态": "HA1本地候选实现、自检与本次整包独立技术静审完成，最终游戏文件冻结释放；最高静级，非正式异模型或玩法验收",
+  "基线": "314b922affe64f52d08ca322c35fd5d9fd4f8f1e",
+  "实际型号/推理档/费用": "不可核，不估算；子会话独立静审不冒称正式异模型条件已达",
+  "本批游戏文件": {
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/CombatRules.java": "f5a9b2d11d5331d354e2d95e7e5298a606534f3d11758736bc19cc541e28029e",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/MekaSuitBossMixin.java": "24a20aa66660d0fc72454c67b8896ed3c1dc5a9c4b37183a68039b7d491f9df0",
+    "pack/mods/xinhuo-region-0.1.0.jar": "6f496802699967b3fb69d3ae61f239a187408a4b5a9ac1b31c38cbe257755e9d",
+    "pack/kubejs/config/liandong_combat_rules.json": "f6f8d5e31c1956b623721f284c483639a7b549ca2b040459b0bf3dfd9312e610",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/MekaDefenseAccess.java": "f8b7bc9746b0520b05d8d0c2097b77e6509bf931c8bff5d96bc0c356e403164f"
+  },
+  "实现范围": [
+    "当前在线同UUID同对象且非FakePlayer受击者的Meka模块与普通吸收共用0.60，先限额度再原生按本件能源计算与扣除",
+    "单位成本max(原生成本,运行时原生普通伤害成本)，更低native比例/更高native成本/缺能和类型支持保持",
+    "不猜攻击者、首领字符串、投射物owner或能源网络所有人；旧明确龙来源受控路径及其它Java/资源保持",
+    "根v9和原CC1参数逐字节不变，新增独立meka_defense v1；view只含limited()/absorptionMax()/ordinaryEnergyCostFloor()，成本单位每吸收1点伤害所需J下界"
+  ],
+  "关键修正": "首次额外Meka U耦合被本次独审反例否决并删除；原候选SHA/反例保留。原生Meka不可保护/淬炼，新制能源九套按0重算；不是最终总减伤。",
+  "旧配装实质影响": "已有Meka吸收下降；本机净化1000至至少100000J/吸收点，单位100倍，旧非龙20点全吸20kJ到新最多吸12点候选1.2mJ（60倍单次）。不改任何原物品/NBT/投资。",
+  "验证": {
+    "自检": "最终Java21编译成功，最终JAR纯allowance13项、16项必要静检通过；原16项U候选不冒用",
+    "独审": "55源临时重编95class与最终JAR逐字节一致，11项低电/混装/更严成本反例及九套27条独立重算通过",
+    "等级": "仅静，独立会话技术静审有证，正式异模型身份未证",
+    "未运行": "游戏/服务器/反应堆/模拟玩家、Mixin/Rhino、换装战斗与实际扣能/龙凭证、自然材料能源、多人与端人久"
+  },
+  "已知失败": [
+    "两次报告生成stdin UTF-8解析失败，未写游戏源，改临时文件生成完成",
+    "原Meka生存U耦合正护甲升级反更脆，已否决/删除，原SHA与反例留证",
+    "原九套Meka同保护/淬炼假设不代表自然新制，已按remove标签与工作台证据改0并重算"
+  ],
+  "独立未覆盖": [
+    "飞行/补能持续性、早期跌落、潜水取消、激光/辐射与其它无敌/旧未知附魔；保护抗性仍可很强，未造最低伤害",
+    "其它监听取消原生已扣能伤害不退款",
+    "九套取得、自然生产、经济/首领平衡、完整M1与全模组玩法"
+  ],
+  "主窗口下一步": [
+    "按规则接口与玩家影响.md接EL1玩家说明/现本人record；不得按旧U草稿接UI，不得写最终减伤60%",
+    "严格配对最终JAR与新增meka_defense配置后串行接相关索引及上层hash；本窗口未写索引、脚本、UI/手册、STATUS或任务板",
+    "重大整体防护/飞行选择继续据实际证据，由主整合窗口在既有授权内协调，未验如实保留，不因局部静核声称完整M1"
+  ],
+  "外部保护文件核对": {
+    "STATUS.md": {
+      "认领": "271a1ad8068ce2e88b40a2e9e97e4b8fce7bb94b5380186a4a6d4f1c43fb206a",
+      "当前": "bffe71fd63b9995628fd451bc67cfa85c78607f8b4643c3b0f51abb97f126868",
+      "同SHA": false,
+      "处理": "只读保留；外部窗口变化不覆盖"
+    },
+    "docs/任务/README.md": {
+      "认领": "dd58a04d597ce69fdeef1e065a1abac290c0e60bb9737a75e9f1e49a8058a2d6",
+      "当前": "99ec30ab08133534cf86cbc81b36650817636d864f1e468c745d8c1eeca89ab8",
+      "同SHA": false,
+      "处理": "只读保留；外部窗口变化不覆盖"
+    },
+    "docs/项目管理/index.html": {
+      "认领": "b13915351f4387de527b615ba41e7dca23bf6b6981c8a34134cdd67b61b84b12",
+      "当前": "8a83960a50eb709cc4b8b9aa497b7b7d966f583afeefcb4c73fdf06d707e8630",
+      "同SHA": false,
+      "处理": "只读保留；外部窗口变化不覆盖"
+    },
+    "docs/项目管理/data.json": {
+      "认领": "2f69913e998ad99708c0c7fcc9528f22319692c420d46d802e7595a3760038db",
+      "当前": "f069d08043d7c97874f73740e6758e44e9071ff99609f2888d1c2325455c284b",
+      "同SHA": false,
+      "处理": "只读保留；外部窗口变化不覆盖"
+    },
+    "pack/index.toml": {
+      "认领": "1c5426a9fa780ee6e03c31f26b46d567dfaf5ccb8fb52224ea2f8eda6e9e3b0e",
+      "当前": "1c5426a9fa780ee6e03c31f26b46d567dfaf5ccb8fb52224ea2f8eda6e9e3b0e",
+      "同SHA": true,
+      "处理": "只读保留；外部窗口变化不覆盖"
+    },
+    "pack/pack.toml": {
+      "认领": "dfc3d75b2764f6eb133fc38ad5cbc7868b5a10488f330fbbf602b0412e8ca283",
+      "当前": "dfc3d75b2764f6eb133fc38ad5cbc7868b5a10488f330fbbf602b0412e8ca283",
+      "同SHA": true,
+      "处理": "只读保留；外部窗口变化不覆盖"
+    }
+  },
+  "边界": "未启动游戏服/客户端/反应堆/模拟玩家，未改真实玩家/旧断点，未commit/push/deploy，Goal/F47/dispatch未恢复，网页与apothic_invaders不覆盖"
+}

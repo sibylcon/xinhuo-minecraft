@@ -182,9 +182,24 @@ var LDLevel = (() => {
     if (!rule || !rule.enabled) return false;
     var proof = pile(p, 'ld_civilization_evidence').getCompound(String(target));
     var payment = proof.getCompound('payment'), items = payment.getCompound('items');
+    // MR1/MG1/MG2/MG3只扩对应研究选择：旧v1已支付的原工业/AE证据仍按下方全部原条件核验。
+    // 不接受新魔法研究冒用旧ID，不跨晋升兼容，不据此重新签发或补发奖励。
+    var compatibleRule = String(proof.getString('rule')) === rule.id ||
+      (target === 5 && rule.id === 'xh_stage6:promotion_v2_magic_choice' &&
+       String(proof.getString('rule')) === 'xh_stage6:promotion_v1' &&
+       String(proof.getString('research')) === 'xh_stage6:research_industry') ||
+      (target === 6 && rule.id === 'xh_stage7:promotion_v2_magic_choice' &&
+       String(proof.getString('rule')) === 'xh_stage7:promotion_v1' &&
+       String(proof.getString('research')) === 'xh_stage7:research_storage') ||
+      (target === 7 && rule.id === 'xh_stage8:promotion_v2_magic_choice' &&
+       String(proof.getString('rule')) === 'xh_stage8:promotion_v1' &&
+       String(proof.getString('research')) === 'xh_stage8:research_synthesis') ||
+      (target === 8 && rule.id === 'xh_stage9:promotion_v2_magic_choice' &&
+       String(proof.getString('rule')) === 'xh_stage9:promotion_v1' &&
+       String(proof.getString('research')) === 'xh_stage9:research_chemical_equipment');
     return proof.getInt('version') === cfg.civilization.version &&
       String(proof.getString('player')) === String(p.uuid) &&
-      String(proof.getString('rule')) === rule.id &&
+      compatibleRule &&
       Number(proof.getInt('level')) >= cfg.stages[target] && level(p) >= cfg.stages[target] &&
       rule.research_any.indexOf(String(proof.getString('research'))) >= 0 &&
       String(proof.getString('trial')) === rule.trial &&
@@ -252,7 +267,7 @@ var LDLevel = (() => {
   }
   function attributeLevel(p) {
     var lv = level(p), current = stage(p);
-    return CombatRules.GROWTH_STAGE_BAND && CombatRules.isLimitedStage(current)
+    return CombatRules.GROWTH_STAGE_BAND && CombatRules.isLimitedStage(current) && current < cfg.stages.length - 1
       ? Math.min(lv, Number(cfg.stages[current + 1]) - 1) : lv;
   }
   function apply(p) {

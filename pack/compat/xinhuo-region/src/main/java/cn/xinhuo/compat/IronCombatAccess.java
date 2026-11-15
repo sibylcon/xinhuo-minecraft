@@ -28,6 +28,10 @@ public final class IronCombatAccess {
         double power = player.getAttributeValue(AttributeRegistry.SPELL_POWER) * spell.getSchoolType().getPowerFor(player);
         double factor = 2 - Utils.softCapFormula(player.getAttributeValue(AttributeRegistry.COOLDOWN_REDUCTION));
         var r = CombatRules.limits(player);
+        return budget(power, factor, r);
+    }
+    /** Pure consumer math, also usable for deterministic loadout comparisons. */
+    public static Budget budget(double power, double factor, CombatRules.Stage r) {
         if (r == null) return new Budget(power, power, factor);
         if (!Double.isFinite(power) || !Double.isFinite(factor)) return new Budget(power, 1, 1);
         double p = Math.min(Math.max(0, power - 1), r.powerMax() - 1);
@@ -40,6 +44,7 @@ public final class IronCombatAccess {
 
     public static boolean protection(AbstractSpell spell) { return spell.getSpellId().equals(CombatRules.PROTECTION.spell()); }
     public static boolean mayCast(ServerPlayer player, String spellId) {
+        if (!mayUseAuditedSpell(player, spellId)) return false;
         if (!spellId.equals(CombatRules.PROTECTION.spell()) || CombatRules.limits(player) == null) return true;
         if (!ProtectionReservations.real(player)) return true;
         if (!ProtectionReservations.mayGrant(player, ProtectionReservations.Source.IRON_SHROUD)) return false;
@@ -50,15 +55,32 @@ public final class IronCombatAccess {
         }
         return true;
     }
+    public static boolean mayUseAuditedSpell(LivingEntity caster, String spellId) {
+        if (!(caster instanceof ServerPlayer player) || !EquipmentAbilityAccess.realPlayer(player)) return true;
+        if (CombatRules.spellLevelCap(spellId, CombatRules.stage(player)) != 0) return true;
+        player.displayClientMessage(Component.literal("火球需文明第四阶启灵；卷轴和书内法术保留，可先准备墨水与法袍。"), true);
+        return false;
+    }
     public static double powerScale(ServerPlayer player, AbstractSpell spell) {
+        // The existing protection spell keeps its independent limits and native call flow.
+        if (!EquipmentAbilityAccess.realPlayer(player) && !protection(spell)) return 1;
         if (CombatRules.limits(player) == null) return 1;
         Budget b = budget(player, spell);
         if (!Double.isFinite(b.rawPower())) return 0;
         return b.rawPower() > 0 ? b.power() / b.rawPower() : 1;
     }
     public static float spellPower(ServerPlayer player, AbstractSpell spell, int level, int base, int perLevel, float nativeValue) {
+        if (!EquipmentAbilityAccess.realPlayer(player) && !protection(spell)) return nativeValue;
         if (CombatRules.limits(player) == null) return nativeValue;
+        if (nativeValue < 0) return nativeValue;
         double value = nativeValue * powerScale(player, spell);
+        // Actual Fireball damage AND explosion radius consume this value. Rank bonuses/events
+        // cannot escape the cap; original item level, mana, cooldown and scroll cost are untouched.
+        if (EquipmentAbilityAccess.realPlayer(player)) {
+            int cap = CombatRules.spellLevelCap(spell.getSpellId(), CombatRules.stage(player));
+            if (cap == 0) return 0;
+            if (cap > 0) value *= levelScale(level, cap, base, perLevel);
+        }
         if (protection(spell)) {
             var p = CombatRules.PROTECTION;
             if (CombatRules.stage(player) < p.requiredStage()) return 0;
@@ -68,6 +90,13 @@ public final class IronCombatAccess {
             value = Math.min(value, p.secondsMax());
         }
         return Double.isFinite(value) ? (float) value : 0;
+    }
+    /** Audited positive level-base formula only; no storage or resource changes. */
+    public static double levelScale(int level, int cap, int base, int perLevel) {
+        if (level < 1 || cap < 1) return 0;
+        double raw = base + (double) perLevel * (level - 1);
+        double effective = base + (double) perLevel * (Math.min(level, cap) - 1);
+        return raw > 0 ? Math.max(0, Math.min(1, effective / raw)) : 0;
     }
     public static boolean controlledCooldown(Player player, CastSource source) {
         return player instanceof ServerPlayer p && CombatRules.limits(p) != null && source != CastSource.SCROLL;

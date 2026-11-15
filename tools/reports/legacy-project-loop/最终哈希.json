@@ -1,0 +1,35 @@
+{
+  "时间": "2026-11-15T03:10:22.658077+00:00",
+  "基线": "314b922affe64f52d08ca322c35fd5d9fd4f8f1e",
+  "写入文件": {
+    "pack/kubejs/config/liandong_economy.json": "a4e9c723f44ed02025a7c19dba8b3491127645604f40618b8a2acee526ed2f55",
+    "pack/kubejs/server_scripts/20_economy.js": "2841a0ee49eb16ec64bd9d97c0ff3fce5f674178f8f7abdb5532dc2d669e055e",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "458841eeac9497e94746ab5e21d4ac4366ce3f48cc8e946b00177fb3d0e613a1",
+    "pack/kubejs/config/liandong_handbook.json": "20d50c16df6f48c35ee420981e7d79218ef710256b7917face0e1eddbd0e22f3",
+    "pack/index.toml": "529b801e56cf5999b7bd33669b0ea81513bd68f13203366a3cc2e1979d3c8b02",
+    "pack/pack.toml": "04369ff8212c27cb23a040fae959bb85e87815e8d588a2296e189b9e109fb4ec",
+    "docs/任务/LP1-薪传专精项目.md": "2edd9e90f6f21ae454a73df939e25735cd2006a5ffa38ee17ec8ebb3db619a4b",
+    "docs/任务/README.md": "dff51e943d4c09065bfb8e883b68fb2ecaab58f841180699571019432d7c685c",
+    "STATUS.md": "dde470f2a43c19c329ed9f3a8ba0ea112e046392f52b748afdc21136d65b3220"
+  },
+  "只读保护当前SHA": {
+    "pack/kubejs/server_scripts/24_skills.js": "78ca22988be6422eaca675bdff01cac11c02eef8bc48ae2785189a49b861d24e",
+    "pack/kubejs/server_scripts/25_skill_feedback.js": "2307e53f6a666f10fbe383f2e8bc6f1f7cfc3b216262741bc8ccde758910cb7a",
+    "pack/kubejs/server_scripts/29_craft_discovery.js": "927c2ee0a404143315fd61c39bda2409f4a9043f27e21114bdbb682fbd71a0b1",
+    "pack/kubejs/server_scripts/xh_workshop.js": "97491d2916c9927d1118597d3c11a05bba2a9b33c624ae5251507a80bd4906e8",
+    "pack/mods/xinhuo-region-0.1.0.jar": "6dbd2ac6bb155e79ca6e9e9e040a12031135914b4b9fd866b5f4a7e2cf890a58",
+    "docs/项目管理/data.json": "70d4e1966d2d64d36abfb33e66ce0d8db82e2c43d138ee3ad5563ad67b557536",
+    "docs/项目管理/index.html": "dc79195b9c6b7b85b9851ea347cb38adef477d032ce18b5728320af20ea04e6a"
+  },
+  "释放": true,
+  "验收": "仅静；待独立复核",
+  "结论报告SHA": {
+    "tools/reports/legacy-project-loop/认领哈希.json": "e8cb3f603fb4a03adda0fc35c9dd58cd54d84ed09251e33008b3682d40db7fa5",
+    "tools/reports/legacy-project-loop/完整交接.json": "648fa92718f6caea1096be8140054df84bd2c9228ac9c703e54db0f3b3d82720",
+    "tools/reports/legacy-project-loop/本批差异.json": "f8bc9283efd2a79d32a9f29d119d0553cee8f95df835a55569ce15a3557ee20e",
+    "tools/reports/legacy-project-loop/纯逻辑反例.json": "6f3dbcd8271e01bb6d9d8e8efb8bf3c3fee389d9768e16fc40c3f40bb86de8a6",
+    "tools/reports/legacy-project-loop/原生用途证据.json": "5e8bee2f812e1240362a304dff423c18f2fc05e77129fdd27716a647c8869b16",
+    "tools/reports/legacy-project-loop/最小检查.json": "27901f6a9dbcb71912f2d40583390077b42a5b7f0855444c6b44c189ba6ab0a8",
+    "tools/reports/legacy-project-loop/原生配方与收支.json": "21d470777ffae8e255c33700713b805b1b6508f33e300e22b0291665284e3e04"
+  }
+}

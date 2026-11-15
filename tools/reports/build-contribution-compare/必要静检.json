@@ -1,0 +1,49 @@
+{
+  "等级": "静；Node纯函数/结构反例，非游戏/真实玩家/Rhino证明",
+  "检查": [
+    {
+      "name": "两脚本Node语法",
+      "result": "通过"
+    },
+    {
+      "name": "两满额各1份不压缩",
+      "result": "通过"
+    },
+    {
+      "name": "三满额压缩至各2/3份",
+      "result": "通过"
+    },
+    {
+      "name": "继续堆满额不加份额且保留负值/零cap/缺失未知",
+      "result": "通过"
+    },
+    {
+      "name": "未知不同于0，无变化及负差保留",
+      "result": "通过"
+    },
+    {
+      "name": "普通数据副本隔离；NaN/undefined拒绝",
+      "result": "通过"
+    },
+    {
+      "name": "A短期/跨阶/版本/反向时钟拒绝，先验证后替换",
+      "result": "通过"
+    },
+    {
+      "name": "离线/换对象/换页/旧token/不同菜单/规则替换拒绝",
+      "result": "通过"
+    },
+    {
+      "name": "延后采样过期回调不读不存，异常不覆盖A，最后请求成功",
+      "result": "通过"
+    },
+    {
+      "name": "无新属性写/选择初始化/玩家存档写；全属性与分页接线",
+      "result": "通过"
+    }
+  ],
+  "sourceSha256": {
+    "pack/kubejs/server_scripts/xh_combat_rules.js": "d3292d304e6d0f302667260b8f0f75bbed006075eafedd18149892c7e853662b",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "86449625c6d85c898f24e2cb4e707d490c61ca0e2c482bacb92484544f26d567"
+  }
+}

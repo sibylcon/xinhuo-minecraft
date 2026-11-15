@@ -46,6 +46,13 @@ var LDSkills = (() => {
     return n;
   }
   function nextText(cat, lv, p) {
+    // 制作是有限首作目录；底层等级上限只保留旧存档容量，不宣传为本批可达目标。
+    if (cat === 'crafting') {
+      if (!p) return '有限首作目标，查看探索与实用专修';
+      var craft = LDCraftDiscovery.progress(p);
+      return craft.complete ? '本批工艺目标已毕业；已得经验和奖励保留' :
+        '首作还差 ' + (craft.total - craft.completed) + ' 项；剩余可得 ' + craft.remainingXp + ' 经验';
+    }
     if (lv >= cfg.cats[cat].max_level) return '已满级';
     if (lv >= (p ? rewardLimit(p) : cfg.reward_level_caps[cfg.reward_level_caps.length - 1]))
       return '经验继续累计；后续收益随文明阶位与对应内容开放';
@@ -83,6 +90,7 @@ var LDSkills = (() => {
   }
   // 背包满时记住待发铜币，整理后由现有反馈扫描重试，避免升级回调中断。
   function payPending(p) {
+    if (LDShop.hasPending(p)) return false;
     var n = Number(p.persistentData.getLong('liandong_skill_copper'));
     if (n <= 0) return true;
     var a = LDShop.snapshot(p);
@@ -97,6 +105,7 @@ var LDSkills = (() => {
     return true;
   }
   function onLevel(p, cat, oldLv, newLv) {
+    if (LDShop.hasPending(p)) return '奖励待恢复，经验继续保存';
     apply(p);
     if (typeof LDLevel !== 'undefined') LDLevel.refresh(p);
     var paid = p.persistentData.getCompound('liandong_skill_reward_levels');
@@ -109,6 +118,7 @@ var LDSkills = (() => {
     return rewards(cat, oldLv, newLv).concat(['+' + n + ' 铜' + (delivered ? '' : '（整理背包后发放）')]).join(' · ');
   }
   function migrate(p) {
+    if (LDShop.hasPending(p)) return;
     var version = p.persistentData.getInt('liandong_skill_version');
     if (version > cfg.arcane_migration.version) throw Error('未知新版技能存档，禁止覆盖');
     if (version === cfg.arcane_migration.version) return;
@@ -158,11 +168,14 @@ var LDSkills = (() => {
     return value(split.getInt('old_level')) + value(split.getInt('sorcery_before_level')) +
       value(split.getInt('spellcraft_before_level')) - value(split.getInt('sorcery_after_level')) - value(split.getInt('spellcraft_after_level'));
   }
-  function orderXp(p, cat) {
+  function orderXpAmount(p, cat) {
     var xp = experience(cat), lv = xp.getLevel(p);
     if (lv >= cfg.cats[cat].max_level) return 0;
-    var n = Math.max(cfg.order_xp_min, Math.floor(xp.getRequired(p, lv) * cfg.order_xp_ratio));
-    xp.addTotal(p, n);
+    return Math.max(cfg.order_xp_min, Math.floor(xp.getRequired(p, lv) * cfg.order_xp_ratio));
+  }
+  function orderXp(p, cat) {
+    var n = orderXpAmount(p, cat);
+    if (n) experience(cat).addTotal(p, n);
     return n;
   }
   // 放置账本持久化且有总上限；挖走即清理，超限淘汰最旧记录，无 tick 扫描。
@@ -257,14 +270,84 @@ var LDSkills = (() => {
   }
   return {cfg: cfg, CATS: CATS, experience: experience, level: level, info: info, bonus: bonus, fmt: fmt, nextText: nextText,
     apply: apply, onLevel: onLevel, migrate: migrate, splitCredit: splitCredit, effectiveLevel: effectiveLevel,
-    rewardLimit: rewardLimit, orderXp: orderXp, harvest: harvest, payPending: payPending, markPlaced: markPlaced, wasPlaced: wasPlaced, forgetPlaced: forgetPlaced, breakXp: breakXp};
+    rewardLimit: rewardLimit, orderXp: orderXp, orderXpAmount: orderXpAmount, harvest: harvest, payPending: payPending, markPlaced: markPlaced, wasPlaced: wasPlaced, forgetPlaced: forgetPlaced, breakXp: breakXp};
 })();
 PlayerEvents.loggedIn(e => { LDSkills.migrate(e.player); LDSkills.apply(e.player); });
 PlayerEvents.respawned(e => LDSkills.apply(e.player));
 BlockEvents.placed(e => LDSkills.markPlaced(e));
 BlockEvents.broken(e => { LDSkills.breakXp(e); LDSkills.harvest(e); });
 
-// 玩家手工制作两种完整口粮；按事件而非产物堆叠数量计，假玩家和同 tick 重复回调不计。
+// 料理多样首作只复用现有烹饪经验与CR1收据；锅/机器取出不推断制作归属。
+var LDCuisine = (() => {
+  var cfg = LDSkills.cfg.cuisine_growth;
+  var Fake = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayer');
+  var Objects = Java.loadClass('java.util.Objects');
+  var byId = {}, queued = {}, all = [];
+  cfg.routes.forEach(route => route.targets.forEach(row => {
+    if (byId[row.id]) throw Error('重复料理首作：' + row.id);
+    byId[row.id] = row; all.push(row);
+  }));
+  function eligible(p) { return p && p.isPlayer() && !(p instanceof Fake) && !p.isCreative() && !p.isSpectator(); }
+  function done(p, id) { return p.persistentData.getCompound('ld_cuisine_discoveries_v1').getBoolean(id); }
+  function routeCount(p, route) { return route.targets.filter(row => done(p, row.id)).length; }
+  function progress(p) {
+    var completed = all.filter(row => done(p, row.id)).length;
+    return {completed:completed, total:all.length, remainingXp:(all.length - completed) * cfg.xp_each,
+      complete:completed === all.length};
+  }
+  function commit(p, ids) {
+    var ledger = LDShop.getLedger();
+    if (!ledger) { LDShop.load(p.server); ledger = LDShop.getLedger(); }
+    var uuid = String(p.uuid);
+    if (ledger.pending[uuid]) throw Error('已有待恢复事务，请重新连接');
+    ids = ids.filter(id => byId[id] && !done(p, id));
+    if (!ids.length) return;
+    var before = JSON.parse(JSON.stringify(ledger.players[uuid] || {day:'',earned:0,orders:0,used:{},trained:{}}));
+    var tx = String(Java.loadClass('java.util.UUID').randomUUID());
+    ledger.pending[uuid] = {version:2, tx:tx, before:before, kind:'cuisine_discovery', key:ids.join(','),
+      skillReward:LDShop.skillReward(p, 'cuisine', cfg.xp_each * ids.length)};
+    LDShop.persist();
+    var records = p.persistentData.getCompound('ld_cuisine_discoveries_v1');
+    ids.forEach(id => records.putBoolean(id, true));
+    p.persistentData.put('ld_cuisine_discoveries_v1', records);
+    p.persistentData.putString('liandong_shop_tx', tx);
+    // 同既有工艺首作：取物后保存玩家提交标记，再由技能同存收据前向发一次。
+    LDShop.savePlayer(p.server, p);
+    LDShop.completeReward(p, ledger.pending[uuid]);
+    LDSkillFeedback.later(p);
+    p.tell('§a料理首作：' + ids.map(id => byId[id].name).join('、') + ' · 烹饪经验 +' + (cfg.xp_each * ids.length));
+    if (progress(p).complete) p.tell('§6三条料理首作路线已完成！料理继续食用，原有两道口粮练习保留。');
+  }
+  function crafted(e) {
+    var p = e.player, id = String(e.item.id);
+    if (!eligible(p) || !byId[id] || done(p, id) || LDShop.hasPending(p)) return;
+    var key = String(p.uuid), job = queued[key];
+    if (job && Objects.equals(job.player, p)) { job.ids[id] = true; return; }
+    job = {player:p, ids:{}}; job.ids[id] = true; queued[key] = job;
+    // 同tick不同菜都保留；同菜批量/重复只取一个首作，不乘成品数量。
+    p.server.scheduleInTicks(1, () => {
+      if (queued[key] !== job) return;
+      delete queued[key];
+      var current = p.server.getPlayerList().getPlayer(p.getGameProfile().getId());
+      if (!current || !Objects.equals(current, p) || !eligible(current)) return;
+      if (LDShop.hasPending(current)) {
+        current.tell('§e奖励待恢复；本次料理首作未记录，重连恢复后可再做一份。');
+        return;
+      }
+      try { commit(current, Object.keys(job.ids)); }
+      catch (err) { console.error('[料理首作] 事务待恢复 ' + key + ': ' + err); current.tell('§c料理记录暂未确认，请重新连接以恢复事务。'); }
+    });
+  }
+  function forget(p) {
+    var key = String(p.uuid);
+    if (queued[key] && Objects.equals(queued[key].player, p)) delete queued[key];
+  }
+  return {cfg:cfg, done:done, routeCount:routeCount, progress:progress, crafted:crafted, forget:forget};
+})();
+ItemEvents.crafted(e => LDCuisine.crafted(e));
+PlayerEvents.loggedOut(e => LDCuisine.forget(e.player));
+
+// 原两道口粮练习保留：按事件而非产物堆叠数量计，同tick最多一次。
 var LDCuisineTicks = {};
 ItemEvents.crafted(e => {
   var p = e.player, id = String(e.item.id);

@@ -1,0 +1,10 @@
+{
+  "pack/kubejs/config/liandong_level.json": "ab107cb058b69332beb64a2f3edafb413c625d05aac43b1fd9ab0ae0e05046da",
+  "pack/kubejs/server_scripts/xh_research.js": "c0d7d2770846d97da3d2b54b96a9b8f38e74034e70a9ced9ccd5c0dd9b27a3a5",
+  "pack/kubejs/server_scripts/27_level.js": "f350f5104be3d458d1938807c1b0f7567bf74a213b4de787e4e0ded9030a2a9f",
+  "pack/kubejs/config/liandong_handbook.json": "834ab868d02af3cb7c72e6e9dd08b662b18704ebd45dbaee029f965dd2e4ed71",
+  "pack/kubejs/server_scripts/22_guild_ui.js": "efa748fbba3936227a3be6831b88576d0e45fcde027c2283cf2247ad0a716e93",
+  "pack/kubejs/data/liandong/recipe/stage9/enchanter_bow_raw.json": "fc761026b7a12903ae926221600e9f194513a5eb659eb9d5eee3135578cc8e96",
+  "pack/index.toml": "2b36a24efd55ef06b4c0d754acbe85e28d67de45bd8b98eec8f01cd4c9d1731f",
+  "pack/pack.toml": "d95c7c5e192f7b541a786480370b19fd2573c5c7022179d1889e2f7f88d2a7a4"
+}

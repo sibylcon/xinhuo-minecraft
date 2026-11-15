@@ -1,0 +1,30 @@
+{
+  "时间UTC": "2026-11-15T09:44:28.032290+00:00",
+  "HEAD": "314b922affe64f52d08ca322c35fd5d9fd4f8f1e",
+  "分支": "main",
+  "状态": "AC1源码/记录冻结，全部成果未提交，本卡认领已释放",
+  "最终SHA256": {
+    "pack/kubejs/data/liandong/gateways/expedition_high_pressure.json": "4f96ff1ee17b1ff48e9dcbf75dbc2dff2b4da8aa225a5bb6eea810bc3be82c35",
+    "pack/kubejs/data/liandong/recipe/gateways/expedition_high_pressure.json": "a488ec9edb1168a7e8824b6e2f12f4fbe6bfd8b54af4363923db45c8d5a99530",
+    "pack/kubejs/config/liandong_menu.json": "a0d7e7f385b8a3979066721949adbc4744ad4b9feede65caafbf09a373a62a17",
+    "pack/kubejs/config/liandong_handbook.json": "0e19554836ce1d8229b7aa10f96bd037d43f73cb954c6f2a6295c31848b6a405",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "5fc33c0a8bfcc9729a1f967440763137f13288f8df768b81e0be5655e9d77cd4",
+    "pack/index.toml": "6b57654a4ddd9df97f88003b6348b08f3867c45637bf63f9ed04ae0c17f867e9",
+    "pack/pack.toml": "58db2479efe688ed4b1720a2b2372df0b38528b54c804ce6418997a5c52c5e71",
+    "docs/任务/AC1-高阶围猎制造循环.md": "d6515f7bd25d1e7520e66167e6929cdf2679917d993f01514bf7360e35d45cf0",
+    "STATUS.md": "a9579b7bb5991838fc9850a3ef7ec5fa5a7a3e1f42fb919d563be3ec489b3508",
+    "docs/任务/README.md": "d430a318b87d5f4c6611ef5e088c34f0743463815986b759e69ad7712cee0b9a"
+  },
+  "本包游戏文件数": 7,
+  "独立报告": "tools/reports/high-stage-challenge-options/AC1整包风险静审.json",
+  "报告SHA256": {
+    "tools/reports/high-stage-challenge-loop/索引核查.json": "486c06f95de532ea6916b3f0e60a23d4cba68f03d6bb9f2e03752dd4ada1abf9",
+    "tools/reports/high-stage-challenge-loop/玩法与材料账.md": "fac5f280a4f2d2d1a511e2d2ba63a7e6e296dedbd53065265fe9818c21d78f36",
+    "tools/reports/high-stage-challenge-loop/现有检查器.json": "c27614b73d41dc1f49ce1aa64c7f556bb78e4a89124767a4bde7aea729e19032",
+    "tools/reports/high-stage-challenge-loop/材料与回收定点证据.json": "7a3e026411017a8daba911ffe6e57c7d24622151b98b7204b09fd0f780ae07e0",
+    "tools/reports/high-stage-challenge-loop/保护核查.json": "b581e030e75cd59dba966c0e4668482a8f880f690d3b499e5f398ace375721c8",
+    "tools/reports/high-stage-challenge-loop/原生机制安全核实.json": "ad7a03827218746175ee0be33b5777ccdfba7a46b8e3252c76411df498e81e1f",
+    "tools/reports/high-stage-challenge-loop/必要静检.json": "1ce3bc23171768860fe6feaf0ce5f81a3f89cbee455149068114ce782d752caf",
+    "tools/reports/high-stage-challenge-loop/审后集中修正核查.json": "a7bfabb3a926a9b635a09f6cd199861279b21692f540cbf19538ec640a2ed4e7"
+  }
+}

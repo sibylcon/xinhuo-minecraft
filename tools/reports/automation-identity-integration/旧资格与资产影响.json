@@ -1,0 +1,18 @@
+{
+  "时间UTC": "2026-11-15T10:30:43.176827+00:00",
+  "当前证书规则": "OfflineStageData.ruleFingerprint读取整27_level.js、调用方JSON.stringify(LDLevel.cfg)、xh_machine_access.js；xh_machine_access.js:15为固定调用。该方法与三个输入逐字保持。",
+  "本包影响": "仅重建JAR与同步索引，不额外修改规则指纹输入；未读取或写入任何真证/签发意向。",
+  "既有MG2/MG3影响": "此前27及cfg变更造成所有旧指纹离线机器证/意向失配的既有事实保持；合格本人正常上线/下线重签、合法共有人/缺证政策不改，不假称已重签。",
+  "保护SHA256": {
+    "pack/kubejs/server_scripts/27_level.js": "f350f5104be3d458d1938807c1b0f7567bf74a213b4de787e4e0ded9030a2a9f",
+    "pack/kubejs/server_scripts/xh_machine_access.js": "8e65f680a578a717beef90347bd3fc6ed0e98e09c336b74de6f01cbbb61d3426",
+    "pack/kubejs/config/liandong_level.json": "ab107cb058b69332beb64a2f3edafb413c625d05aac43b1fd9ab0ae0e05046da",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/OfflineStageData.java": "7d872e190b71e39700a92b505ad930589f786c0ae9ddf9f4da94dbde2c579892"
+  },
+  "原生身份样本": {
+    "Create": "安装6.0.10 DeployerFakePlayer extends FakePlayer，getUUID可返回owner；PUNCH调用attack。只证明已装类型/静态调用可能触达通用属性和附魔伤害，不证明本项目Mixin实际注入或机器携特定淬炼/神化来源。",
+    "NeoForge": "21.1.264 FakePlayer extends ServerPlayer，使用仓库JDK21 javap亲核；同UUID不等于本人。",
+    "Iron": "3.16.3 Fireball getDamage/getRadius调用getSpellPower；只证明法术原生功率调用，不证明某具体机器可施此法。"
+  },
+  "未知": "反射/恶意模组以当前在线真人对象直接发起的行为不能靠身份谓词证明人工按键。额外来源、独立减伤、冷却/取消/升级仍不可宣全路径原生。"
+}

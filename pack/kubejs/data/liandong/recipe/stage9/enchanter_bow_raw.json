@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "BST",
+    "SGT",
+    "MST"
+  ],
+  "key": {
+    "B": {
+      "item": "ars_nouveau:source_gem_block"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "T": {
+      "item": "minecraft:string"
+    },
+    "G": {
+      "item": "minecraft:gold_block"
+    },
+    "M": {
+      "item": "ars_nouveau:manipulation_essence"
+    }
+  },
+  "result": {
+    "id": "ars_nouveau:spell_bow",
+    "count": 1
+  }
+}

@@ -1670,6 +1670,136 @@
           "count": 2
         }
       ]
+    },
+    "liandong:expedition/shell_stack_upgrade": {
+      "neoforge:conditions": [
+        {
+          "type": "sophisticatedcore:item_enabled",
+          "itemRegistryName": "sophisticatedbackpacks:stack_upgrade_tier_1"
+        }
+      ],
+      "type": "create:compacting",
+      "ingredients": [
+        {
+          "item": "sophisticatedbackpacks:upgrade_base"
+        },
+        {
+          "item": "minecraft:shulker_shell"
+        },
+        {
+          "item": "minecraft:shulker_shell"
+        },
+        {
+          "item": "mekanism:ingot_steel"
+        },
+        {
+          "item": "mekanism:ingot_steel"
+        },
+        {
+          "item": "mekanism:ingot_steel"
+        },
+        {
+          "item": "mekanism:ingot_steel"
+        },
+        {
+          "item": "ars_nouveau:magebloom_fiber"
+        },
+        {
+          "item": "ars_nouveau:magebloom_fiber"
+        }
+      ],
+      "results": [
+        {
+          "id": "sophisticatedbackpacks:stack_upgrade_tier_1",
+          "count": 1
+        }
+      ],
+      "heat_requirement": "heated"
+    },
+    "liandong:source_pressed_parchment": {
+      "type": "ars_nouveau:enchanting_apparatus",
+      "keepNbtOfReagent": false,
+      "pedestalItems": [
+        {
+          "item": "minecraft:paper"
+        },
+        {
+          "item": "minecraft:paper"
+        },
+        {
+          "item": "minecraft:paper"
+        },
+        {
+          "item": "minecraft:paper"
+        },
+        {
+          "item": "ars_nouveau:magebloom_fiber"
+        },
+        {
+          "item": "ars_nouveau:magebloom_fiber"
+        },
+        {
+          "item": "minecraft:chorus_fruit"
+        },
+        {
+          "item": "minecraft:chorus_fruit"
+        }
+      ],
+      "reagent": {
+        "item": "mekanism:ingot_steel"
+      },
+      "result": {
+        "count": 4,
+        "id": "ars_nouveau:blank_parchment"
+      },
+      "sourceCost": 4000
+    },
+    "liandong:expedition/fire_ale": {
+      "type": "culturaldelights:aging",
+      "cooktime": 2400,
+      "ingredients": [
+        {
+          "type": "neoforge:components",
+          "items": "brewinandchewin:beer",
+          "components": {},
+          "strict": true
+        },
+        {
+          "type": "neoforge:components",
+          "items": "irons_spellbooks:cinder_essence",
+          "components": {},
+          "strict": true
+        },
+        {
+          "type": "neoforge:components",
+          "items": "minecraft:pumpkin",
+          "components": {},
+          "strict": true
+        },
+        {
+          "type": "neoforge:components",
+          "items": "minecraft:honeycomb",
+          "components": {},
+          "strict": true
+        },
+        {
+          "type": "neoforge:components",
+          "items": "minecraft:fermented_spider_eye",
+          "components": {},
+          "strict": true
+        }
+      ],
+      "temperature": "hot",
+      "container": {
+        "type": "neoforge:components",
+        "items": "minecraft:glass_bottle",
+        "components": {},
+        "strict": true
+      },
+      "result": {
+        "id": "irons_spellbooks:fire_ale",
+        "count": 1
+      }
     }
   },
   "removed": [

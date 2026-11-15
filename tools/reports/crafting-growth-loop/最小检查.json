@@ -1,0 +1,790 @@
+{
+  "status": "静态自检通过",
+  "checks": [
+    {
+      "检查": "17项旧发现定义与xp_each完整保留",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "21个唯一成品，两专修各两件，无重复收益入口",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "批量128/64按两个唯一成品计240XP",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "重复/拆回重制同ID不得重复经验",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "原17全完成玩家仅余4项/480XP",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "买入/拾取/无人机器无新增监听",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "24仅修改成长提示，所有奖励及存量逻辑保留",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "29首作提交主体CR1逐字保留",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "29原事件合批、资格与延迟提交保持",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "旧记录键与按输出ID已完成过滤保留",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "技能配置仅改制作说明，无曲线/奖励变化",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "制作原生曲线/存储上限/死亡设置保持",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "原17到8级240/690，全21到9级30/860；无法达到10级",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "奖励115铜有限；旧paid高水位不倒退",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "实际纯奖励函数5个反例通过，不运行玩家/事务",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "当前目录本人手合配方存在：create:cogwheel",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "当前目录本人手合配方存在：create:turntable",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "当前目录本人手合配方存在：create:portable_storage_interface",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "当前目录本人手合配方存在：mekanism:metallurgic_infuser",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "当前目录本人手合配方存在：mekanism:energy_tablet",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "当前目录本人手合配方存在：mekanism:enrichment_chamber",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "当前目录本人手合配方存在：ae2:charger",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "当前目录本人手合配方存在：ae2:drive",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "当前目录本人手合配方存在：ae2:crafting_unit",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "当前目录本人手合配方存在：ars_nouveau:source_jar",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "当前目录本人手合配方存在：ars_nouveau:agronomic_sourcelink",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "当前目录本人手合配方存在：ars_nouveau:arcane_pedestal",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "当前目录本人手合配方存在：irons_spellbooks:copper_spell_book",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "当前目录本人手合配方存在：irons_spellbooks:alchemist_cauldron",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "当前目录本人手合配方存在：irons_spellbooks:arcane_anvil",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "当前目录本人手合配方存在：farmersdelight:cooking_pot",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "当前目录本人手合配方存在：handcrafted:oak_chair",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "当前目录本人手合配方存在：mekanism:basic_universal_cable",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "当前目录本人手合配方存在：mekanism:basic_energy_cube",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "当前目录本人手合配方存在：irons_spellbooks:arcane_ingot",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "当前目录本人手合配方存在：irons_spellbooks:mana_ring",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "钢奥术配方覆盖生效，原铁/铜/金锭配方已移除",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "现有原生工程/魔法制作经验未重叠新增四成品",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "经济订单无crafting技能来源",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "新增菜单标题在声明内且处理器已接入",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "两专修14槽位不重叠且不遮标题/返回/关闭",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "制作菜单分支先独立返回，不展示50级目标",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/kubejs/server_scripts/20_economy.js",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/kubejs/server_scripts/25_skill_feedback.js",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：tools/scripts/datacheck.py",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/kubejs/data/liandong/puffish_skills/categories/crafting/experience.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/README.md",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/build.sh",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/p15d-test-config.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/loot-test/pack.mcmeta",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/loot-test/data/apotheosis/purity_weights/weights.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/loot-test/data/apotheosis/loot_modifiers/gem_entity_drops_from_real_players.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/loot-test/data/apotheosis/loot_modifiers/gem_entity_drops.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/p15d_boss_probe.js",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/README.md",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/pack.mcmeta",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/p15d/gear_sets/high.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/p15d/gear_sets/low.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/p15d/apothic_invaders/replacement.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/p15d/apothic_elites/delay.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/apotheosis/data_maps/dimension_type/invader_spawn_rules.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/apotheosis/apothic_invaders/overworld/husk_in_dry.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/apotheosis/apothic_invaders/overworld/vindicator.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/apotheosis/apothic_invaders/overworld/wolf.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/apotheosis/apothic_invaders/overworld/stray_in_cold.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/apotheosis/apothic_invaders/overworld/breeze.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/apotheosis/apothic_invaders/overworld/husk.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/apotheosis/apothic_invaders/overworld/enderman.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/apotheosis/apothic_invaders/overworld/bogged.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/apotheosis/apothic_invaders/overworld/stray.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/apotheosis/apothic_invaders/overworld/skeleton.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/apotheosis/apothic_invaders/overworld/bogged_in_wet.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/apotheosis/apothic_invaders/overworld/zombie.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/apotheosis/apothic_invaders/the_nether/wither_skeleton.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/apotheosis/apothic_invaders/the_nether/piglin_brute.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/apotheosis/apothic_invaders/the_nether/zombified_piglin.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/apotheosis/apothic_invaders/the_nether/blaze.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/apotheosis/apothic_invaders/the_nether/zoglin.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/apotheosis/apothic_invaders/the_nether/piglin.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/apotheosis/apothic_invaders/the_end/shulker.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/apotheosis/apothic_invaders/the_end/evoker.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/apotheosis/apothic_invaders/the_end/enderman.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/apotheosis/apothic_invaders/the_end/endermite.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/apotheosis/apothic_invaders/the_end/phantom.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/apotheosis/apothic_invaders/twilight/skeleton_druid.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/apotheosis/apothic_invaders/twilight/kobold.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/apotheosis/apothic_invaders/twilight/redcap.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/apotheosis/apothic_invaders/twilight/goblin_knight.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/apotheosis/apothic_invaders/twilight/skeleton.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/apotheosis/apothic_invaders/twilight/redcap_sapper.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/apotheosis/apothic_invaders/twilight/carminite_golem.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/fixtures/boss-test/data/apotheosis/apothic_invaders/twilight/helmet_crab.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/resources/xinhuo_region.mixins.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/resources/META-INF/neoforge.mods.toml",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/RelicsLocketAccess.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/DragonArrowAccess.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/PressAccess.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/QuenchAccess.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/CombatRules.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/DragonArsAccess.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/WorkshopMenuAccess.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/ApothicReductionAccess.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/IronCombatAccess.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/ServerMenus.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/ApothicCombatAccess.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/EquipmentAbilityAccess.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/ArsCombatAccess.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/PressCycleAccess.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/ProtectionReservations.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/OfflineStageData.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/RelicsRageAccess.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/EquipmentAccess.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/DragonTrialAccess.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/RegionMod.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/RegionRules.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/WorkshopMenuMixin.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/DragonArrowOwnerMixin.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/DragonArsResolverMixin.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/PressGateMixin.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/GemCuttingStageMixin.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/QuenchDamageMixin.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/IronPowerMixin.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/ApothicSourceMixin.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/LootMixin.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/IronSpellAccessMixin.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/IronProtectionMixin.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/DragonTrialMixin.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/HolyLocketMixin.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/DragonArsDamageMixin.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/CombatAttributeMixin.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/DragonArrowWeaponMixin.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/PressBeltGateMixin.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/DragonArsHarmMixin.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/DragonArsProjectileMethodMixin.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/QuenchArmorMixin.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/ApothicReductionMixin.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/DragonArsPacketMixin.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/ArmorSlotAccessMixin.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/MekaSuitBossMixin.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/RageGloveMixin.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/ArsHealMixin.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/DragonArsProjectileMixin.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/ArcaneUpgradeMixin.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/DragonFightOriginMixin.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/MobEventsMixin.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/IronCooldownMixin.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/DragonArrowPacketMixin.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/ArsDamageMixin.java",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/mods/xinhuo-region-0.1.0.jar",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/kubejs/config/liandong_combat_rules.json",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/kubejs/server_scripts/xh_workshop.js",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/kubejs/server_scripts/27_level.js",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "保护SHA：pack/kubejs/server_scripts/xh_combat_rules.js",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "外部管理两页保持只读；外部更新独立观测留证",
+      "通过": true,
+      "说明": null
+    },
+    {
+      "检查": "三份JS语法及写集JSON解析",
+      "通过": true,
+      "说明": null
+    }
+  ],
+  "checks_count": 155,
+  "未验": [
+    "原生事件及KubeJS/Rhino加载",
+    "自然材料获取及完整运行",
+    "GUI与实际成品使用",
+    "CR1存盘/重启/恢复与反馈经济",
+    "独立异模型复核",
+    "完整M1/全模组/平衡及体验"
+  ],
+  "不执行": "不模拟玩家、不启游戏、不扩测试系统；完整datacheck未运行，本次仅按委派限定必要检查"
+}

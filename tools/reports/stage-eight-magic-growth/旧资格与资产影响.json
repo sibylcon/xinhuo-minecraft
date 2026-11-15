@@ -1,0 +1,31 @@
+{
+  "等级": "静",
+  "方法": "仅读源码/JSON标量，按Java ruleFingerprint算法计算；未触碰真实世界、玩家、账本、证书和意向。实际Rhino配置字符串及重签未验。",
+  "算法": "UTF8 SHA256(整27 + 换行 + JSON.stringify已加载cfg + 换行 + 整xh_machine_access)",
+  "认领指纹": "c2928309ccc2e79ee79be1975a6d1cdb1ba5584e38ff1fa45a5734318eae52c9",
+  "当前指纹": "1fec41decf2ef146e3e5f430eea755174e3f862c08c1d84cd00a077d05f5454e",
+  "全局变化": true,
+  "旧用户影响": [
+    "精确target7/旧promotion_v1/旧research_synthesis已支付完整收据仍有效，所有原版本/UUID/等级/试炼/钱料核验保持；现行工业与魔法均可办新晋升；MR1/MG1不变。",
+    "旧target7报价因完整rule签名变化拒绝，须重新打开晋升页，不回放旧报价。",
+    "不追认旧坩埚/卷轴台/库存/交易成品/机器或队友产出；七阶后本人原料新造可记两动作，不愿重造可用原工业研究。",
+    "全体使用旧指纹的机器离线资格证及旧签发意向失配，不限七八阶、也不限魔法路线；可影响个人/共享压机和已可信登记灌注机/富集室离线stageFor及GUI持续消费/原生生产核权。",
+    "设备/材料/XP/现有合法研究和已付晋升账证不迁移不删除；新研究不自动奖XP/钱料。本包未改20/CR1/Java/JAR/工坊或机器归属。"
+  ],
+  "正常恢复": "本人当前合格真实角色上线，后正常下线，沿现有有界IO/重试链重签；不自动修改真实证书/意向、不忽略旧指纹。其它当前合格在线成员或当前指纹离线证合法共有人按原政策可维持；全部失权仍拒绝，无归属旧机不认领。",
+  "未知": "真实持有人、数量、在运行设备与恢复耗时未知；未读取任何真实存档/证书。新魔法设备没有新增可信归属/共享运行核权，原生设备UUID不用于本人生产证明。",
+  "源SHA256": {
+    "pack/kubejs/server_scripts/27_level.js": "ff0f8c285b2700c0c80098d83fd367334eaea3ac8eff0df1e1715b625de3d630",
+    "pack/kubejs/config/liandong_level.json": "5e24c8303df453974d1e9e9db3290c72ee0eed594d4e7d6f4cf6bd0f4a4541da",
+    "pack/kubejs/server_scripts/xh_machine_access.js": "8e65f680a578a717beef90347bd3fc6ed0e98e09c336b74de6f01cbbb61d3426",
+    "pack/kubejs/server_scripts/xh_workshop.js": "aeee704bd35c20bedfeba353e65f7c43de8d8242b38a2a1320711d65a560f450",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/OfflineStageData.java": "7d872e190b71e39700a92b505ad930589f786c0ae9ddf9f4da94dbde2c579892"
+  },
+  "未验": [
+    "实际加载/Rhino指纹",
+    "正常本人上线下线重签",
+    "旧资格恢复/持久化/多人共享及合法共有人维持",
+    "原生机器运行/GUI消费与失权",
+    "经济/体验"
+  ]
+}

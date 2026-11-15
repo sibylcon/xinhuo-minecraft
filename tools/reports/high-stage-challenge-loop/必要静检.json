@@ -1,0 +1,141 @@
+{
+  "时间UTC": "2026-11-15T09:39:16.061449+00:00",
+  "检查数": 21,
+  "通过": true,
+  "项目": [
+    {
+      "检查": "本包JSON可解析",
+      "通过": true,
+      "依据": null
+    },
+    {
+      "检查": "珠指向唯一门且数量1",
+      "通过": true,
+      "依据": null
+    },
+    {
+      "检查": "九格输入含真实中间料及单壳",
+      "通过": true,
+      "依据": {
+        "mekanism:dust_refined_obsidian": 4,
+        "mekanism:alloy_reinforced": 2,
+        "minecraft:shulker_shell": 1,
+        "ars_nouveau:source_gem": 1,
+        "lightmanscurrency:coin_iron": 1
+      }
+    },
+    {
+      "检查": "材料/奖励/实体注册引用",
+      "通过": true,
+      "依据": null
+    },
+    {
+      "检查": "门入口唯一及本阶导航定义",
+      "通过": true,
+      "依据": null
+    },
+    {
+      "检查": "实际7阶挑战可见且旧路线不截断",
+      "通过": true,
+      "依据": {
+        "实际显示阶键": 6,
+        "路线数": 3,
+        "槽数": 3
+      }
+    },
+    {
+      "检查": "实际8阶挑战可见且旧路线不截断",
+      "通过": true,
+      "依据": {
+        "实际显示阶键": 7,
+        "路线数": 5,
+        "槽数": 5
+      }
+    },
+    {
+      "检查": "实际9阶挑战可见且旧路线不截断",
+      "通过": true,
+      "依据": {
+        "实际显示阶键": 7,
+        "路线数": 5,
+        "槽数": 5
+      }
+    },
+    {
+      "检查": "珠实际中文名及打开后中文名",
+      "通过": true,
+      "依据": null
+    },
+    {
+      "检查": "四波有分开引入和混合变化",
+      "通过": true,
+      "依据": null
+    },
+    {
+      "检查": "可有限失败、清除怪物及无额外惩罚/召唤",
+      "通过": true,
+      "依据": null
+    },
+    {
+      "检查": "顶层整场一次材料，无每波/经验/货币/战力奖励",
+      "通过": true,
+      "依据": null
+    },
+    {
+      "检查": "没有给怪物新增属性/血量/精英/乘客",
+      "通过": true,
+      "依据": null
+    },
+    {
+      "检查": "上层单体正常背甲明确/无虚假盾",
+      "通过": true,
+      "依据": null
+    },
+    {
+      "检查": "书怪非讲台休眠状态",
+      "通过": true,
+      "依据": null
+    },
+    {
+      "检查": "时间和边界为原生有限范围",
+      "通过": true,
+      "依据": null
+    },
+    {
+      "检查": "旧倍率门未新开放",
+      "通过": true,
+      "依据": null
+    },
+    {
+      "检查": "原生工具配方仍有效未移除",
+      "通过": true,
+      "依据": null
+    },
+    {
+      "检查": "当前原子合金走包覆盖而非已移除原灌注",
+      "通过": true,
+      "依据": null
+    },
+    {
+      "检查": "固定奖励不能原样补出下一门珠",
+      "通过": true,
+      "依据": null
+    },
+    {
+      "检查": "活跃原生/覆盖配方整九格及镜像无冲突",
+      "通过": true,
+      "依据": {
+        "匹配候选": 1926,
+        "冲突": []
+      }
+    }
+  ],
+  "源SHA256": {
+    "pack/kubejs/data/liandong/gateways/expedition_high_pressure.json": "4f96ff1ee17b1ff48e9dcbf75dbc2dff2b4da8aa225a5bb6eea810bc3be82c35",
+    "pack/kubejs/data/liandong/recipe/gateways/expedition_high_pressure.json": "a488ec9edb1168a7e8824b6e2f12f4fbe6bfd8b54af4363923db45c8d5a99530",
+    "pack/kubejs/config/liandong_menu.json": "a0d7e7f385b8a3979066721949adbc4744ad4b9feede65caafbf09a373a62a17",
+    "pack/kubejs/config/liandong_handbook.json": "0e19554836ce1d8229b7aa10f96bd037d43f73cb954c6f2a6295c31848b6a405",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "5fc33c0a8bfcc9729a1f967440763137f13288f8df768b81e0be5655e9d77cd4"
+  },
+  "边界": "静态结构/引用/配方匹配；非原生codec/命令执行/扣料/战斗证明"
+}

@@ -8,7 +8,7 @@
     },
     {
       "name": "科技制作", "ids": ["andesite_alloy"],
-      "actions": {"andesite_alloy": "先做水车、石磨；合金留够造机器，多余再交收藏"},
+      "actions": {"andesite_alloy": "先做水车、石磨；收藏选交付量，把机器用料留在背包"},
       "fallback_page": "skills", "fallback_icon": "create:andesite_alloy", "fallback_action": "查看工程技能，继续搭产线"
     },
     {
@@ -95,7 +95,8 @@
     "undergarden:forgotten_guardian", "irons_spellbooks:dead_king", "irons_spellbooks:fire_boss"
   ],
   "gates": [
-    "liandong:forge_raid", "liandong:field_crossfire", "liandong:field_alchemy","liandong:rot_1", "liandong:rot_2", "liandong:bone_1", "liandong:bone_2", "liandong:void_1", "liandong:void_2", "liandong:deep", "liandong:boss_ignis", "liandong:boss_monstrosity", "liandong:boss_harbinger", "liandong:boss_maledictus", "liandong:boss_remnant", "liandong:boss_frostmaw"],
+    "liandong:expedition_high_pressure",
+    "liandong:expedition_advanced_labyrinth",     "liandong:forge_raid", "liandong:field_crossfire", "liandong:field_alchemy","liandong:rot_1", "liandong:rot_2", "liandong:bone_1", "liandong:bone_2", "liandong:void_1", "liandong:void_2", "liandong:deep", "liandong:boss_ignis", "liandong:boss_monstrosity", "liandong:boss_harbinger", "liandong:boss_maledictus", "liandong:boss_remnant", "liandong:boss_frostmaw"],
   "books": [
     {"name": "神化编年史", "icon": "minecraft:enchanted_book", "patchouli": "apotheosis:apoth_chronicle"},
     {"name": "铁魔法指南", "icon": "minecraft:amethyst_shard", "patchouli": "irons_spellbooks:iss_guide_book"},
@@ -171,7 +172,7 @@
       "shop_sell": ["点开是「去卖」页", "左键卖一份，卖多会降价"],
       "orders": ["点开是今日委托", "点未交的格子交货换铜"],
       "shop": ["点开是系统商店", "左键买一份，Shift+左键买四份"],
-      "collections": ["点开是各系收藏进度", "背包有货就点「上交」格"],
+      "collections": ["点开是各系收藏进度", "选择物料和本次数量，确认后才消耗"],
       "hearth": ["点开是心火分支等级", "点金名分支投一级火种"],
       "gates": ["点开每扇门写清钥匙料", "拿门珍珠右键空地上的方块"],
       "bosses": ["点开是首领录", "每格写打没打过和建议等级"],

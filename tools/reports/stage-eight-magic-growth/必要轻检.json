@@ -1,0 +1,80 @@
+{
+  "等级": "静",
+  "必要检查": [
+    {
+      "命令": "node --check pack/kubejs/server_scripts/xh_research.js",
+      "退出码": 0,
+      "输出": ""
+    },
+    {
+      "命令": "node --check pack/kubejs/server_scripts/27_level.js",
+      "退出码": 0,
+      "输出": ""
+    },
+    {
+      "命令": "node --check pack/kubejs/server_scripts/22_guild_ui.js",
+      "退出码": 0,
+      "输出": ""
+    },
+    {
+      "命令": "JSON解析 pack/kubejs/config/liandong_level.json",
+      "退出码": 0
+    },
+    {
+      "命令": "JSON解析 pack/kubejs/config/liandong_handbook.json",
+      "退出码": 0
+    },
+    {
+      "命令": "datacheck.promotion_issues(当前配置)，仅读源码与标量配置",
+      "问题": []
+    },
+    {
+      "命令": "cardcheck MG2",
+      "退出码": 0,
+      "输出": "✓ MG2-七阶魔法能力成长.md\n"
+    },
+    {
+      "命令": "目标git diff --check",
+      "退出码": 0,
+      "输出": ""
+    },
+    {
+      "命令": "仅原配置显式设备门",
+      "卷轴台": 2,
+      "坩埚": "未单列",
+      "当前七阶": 6,
+      "说明": "满足显式门，未证所有隐藏条件/自然耗时；不改权限"
+    },
+    {
+      "命令": "确证JAR与测试环境安装负载SHA只读对照",
+      "SHA256": {
+        "tools/verify-data/jars/irons-spells-n-spellbooks/irons_spellbooks-1.21.1-3.16.3.jar": "55a290db9b966e0c5d2f5c051d50775f3db6375cdb52730c4da528bcf5d5daa0",
+        "test-server/mods/irons_spellbooks-1.21.1-3.16.3.jar": "55a290db9b966e0c5d2f5c051d50775f3db6375cdb52730c4da528bcf5d5daa0"
+      },
+      "同SHA": true
+    },
+    {
+      "命令": "冻结SHA/929索引/父hash及写集外pack保护",
+      "结果": "见索引与保护核查.json；管理两页外部更新已保留，未写回基准"
+    }
+  ],
+  "源码标量反例": "必要反例.json，62项通过；无玩家/菜单/容器/Java模拟",
+  "完整datacheck": "未运行main：本轮轻检范围与真实档禁止边界，main会扩大报告写集及历史玩家档扫描；只调用既有无IO的promotion_issues，不冒称全包通过。",
+  "已知过程失败": "临时确证脚本初次未加显式UTF8编码头失败，补头后执行成功；首次保护核查发现两项目管理页外部更新，停止收口后如实单列保留，未覆盖。shell bash入口不支持及原类未生成的早期查询已纠正，未启动游戏。",
+  "冻结SHA256": {
+    "pack/kubejs/config/liandong_level.json": "5e24c8303df453974d1e9e9db3290c72ee0eed594d4e7d6f4cf6bd0f4a4541da",
+    "pack/kubejs/server_scripts/xh_research.js": "5056d51e031c114cea837bb644e8a746264fb4c9c9e232d975d115bbc46f206f",
+    "pack/kubejs/server_scripts/27_level.js": "ff0f8c285b2700c0c80098d83fd367334eaea3ac8eff0df1e1715b625de3d630",
+    "pack/kubejs/config/liandong_handbook.json": "ccc6394075695f50e4ae3110955c334b4b532f524b304034dc0ac0ee7c6e8f64",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "62c81a608af93f30fd284124817701d267606086be4bc6c588e17b7f420f28c9",
+    "pack/index.toml": "c47ce27d38d63b16dd9d843ab61a565b2d3a4ac903b042f4efdf8e536d37809b",
+    "pack/pack.toml": "77d54de4ed8f0c7c776dd961cf02090ac127728612f7b8bc6df7abf7500ef0d4"
+  },
+  "未验": [
+    "真实事件/Rhino/加载/shift手作",
+    "炼墨/墨瓶交互/撰写/铭刻及真实法术效果",
+    "真实晋升/恢复/旧资格",
+    "离线证重签/共享/失权",
+    "客户端/多人/全经济/长期体验/正式异模型"
+  ]
+}

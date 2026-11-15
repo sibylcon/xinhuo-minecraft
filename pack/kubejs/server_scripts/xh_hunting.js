@@ -9,6 +9,7 @@ var XHHunting = (() => {
   var ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation');
   var ResourceKey = Java.loadClass('net.minecraft.resources.ResourceKey');
   var Registries = Java.loadClass('net.minecraft.core.registries.Registries');
+  var SpawnerData = Java.loadClass('net.minecraft.world.level.biome.MobSpawnSettings$SpawnerData');
   var LootrBlock = Java.loadClass('noobanidus.mods.lootr.common.api.data.blockentity.ILootrBlockEntity');
   var TriState = Java.loadClass('net.neoforged.neoforge.common.util.TriState');
   var mark = 'xh6_hunting_drop_v1';
@@ -20,6 +21,30 @@ var XHHunting = (() => {
     return rule ? {id:id, tier:String(v.getString('tier')), rule:rule} : null;
   }
   function position(entity) { return entity ? area(entity.level, entity.blockPosition()) : null; }
+  function sector(region, pos) {
+    if (!region || !region.rule.sectors) return null;
+    return region.rule.sectors.filter(row => Number(pos.z) >= row.min_z && Number(pos.z) <= row.max_z)[0] || null;
+  }
+  // 仅双线遗迹替换自然候选；沿原生暗度/落脚/数量上限，不主动召怪或逐tick补怪。
+  var spawnRows = {};
+  function potentialSpawns(e) {
+    var level = e.getLevel().getLevel();
+    if (!inDimension(level) || String(e.getMobCategory()) !== 'MONSTER') return;
+    var region = area(level,e.getPos());
+    if (!region || !region.rule.sectors) return;
+    var route = sector(region,e.getPos());
+    if (!route || safe(level,e.getPos(),region)) { e.setCanceled(true); return; }
+    var key = region.id + '/' + route.id;
+    if (!spawnRows[key]) spawnRows[key] = route.spawns.map(row => {
+      var type = ResourceLocation.parse(row.type);
+      if (!EntityTypes.containsKey(type)) throw Error('猎场路线实体未注册: ' + row.type);
+      return new SpawnerData(EntityTypes.get(type),Number(row.weight),Number(row.min),Number(row.max));
+    });
+    // API返回只读视图，先复制；只通过原生增删方法改候选。
+    var previous = []; e.getSpawnerDataList().forEach(row => previous.push(row));
+    previous.forEach(row => e.removeSpawnerData(row));
+    spawnRows[key].forEach(row => e.addSpawnerData(row));
+  }
   function origin(entity) {
     var tag = entity ? Regions.source(entity) : null;
     if (!tag || String(tag.getString('dimension')) !== cfg.dimension || tag.getInt('version') <= 0) return null;
@@ -53,6 +78,10 @@ var XHHunting = (() => {
     if (category !== 'MONSTER') return;
     var region = area(level,mob.blockPosition());
     if (!region || safe(level,mob.blockPosition(),region) || region.rule.monsters.indexOf(String(mob.type)) < 0) e.setSpawnCancelled(true);
+    else if (region.rule.sectors) {
+      var route = sector(region,mob.blockPosition());
+      if (!route || !route.spawns.some(row => row.type === String(mob.type))) e.setSpawnCancelled(true);
+    }
   }
   function damage(e) {
     var target = e.getEntity(), attacker = e.getSource().actual;
@@ -94,13 +123,14 @@ var XHHunting = (() => {
     if (!(be instanceof LootrBlock)) return;
     var previous = be.getInfoLootTable();
     if (!previous || String(previous.location()) !== 'minecraft:chests/ruined_portal') return;
-    if (be.hasBeenOpened() || !target.rule.loot_table) {
+    var route = sector(target,e.getPos()), table = route ? route.loot_table : target.rule.loot_table;
+    if (be.hasBeenOpened() || !table) {
       e.setCanceled(true);
       console.error('[猎场] 旧结构容器已使用或缺少区域战利品表，拒绝开启：' + e.getPos());
       return;
     }
     try {
-      var wanted = String(target.rule.loot_table);
+      var wanted = String(table);
       var key = ResourceKey.create(Registries.LOOT_TABLE,ResourceLocation.parse(wanted));
       be.setLootTableInternal(key,0); be.setChanged();
       var written = be.getInfoLootTable();
@@ -116,17 +146,23 @@ var XHHunting = (() => {
     if (Number(p.server.tickCount) % Number(cfg.sample_ticks) !== 0) return;
     var region = position(p);
     if (region && !allowed(p,region)) {
-      var point = landing('hunting_1'); if (!point) return;
-      p['teleportTo(net.minecraft.server.level.ServerLevel,double,double,double,float,float)'](p.serverLevel(),Number(point.x)+0.5,Number(point.y),Number(point.z)+0.5,0,0);
+      var point;
+      try { point = LDServices.checkedDestination(p,'hunting_1'); }
+      catch (err) {
+        if (Number(p.server.tickCount) % 40 === 0) p.displayClientMessage(Text.of('猎场回退落点不可用，请用传送页免费回主城。').red(),true);
+        return;
+      }
+      p['teleportTo(net.minecraft.server.level.ServerLevel,double,double,double,float,float)'](p.serverLevel(),point.x,point.y,point.z,0,0);
       p.displayClientMessage(Text.of('文明阶位不足，已返回猎场 I 安全落点。').red(),true);
       return;
     }
     if (typeof XHTrial !== 'undefined') XHTrial.observeMovement(p,region);
   }
-  return {cfg:cfg, area:area, position:position, origin:origin, allowed:allowed, landing:landing, safe:safe,
-    spawn:spawn, damage:damage, drops:drops, pickup:pickup, interact:interact, tick:tick};
+  return {cfg:cfg, area:area, position:position, origin:origin, allowed:allowed, landing:landing, safe:safe, sector:sector,
+    potentialSpawns:potentialSpawns, spawn:spawn, damage:damage, drops:drops, pickup:pickup, interact:interact, tick:tick};
 })();
 var XHHuntingPriority = Java.loadClass('net.neoforged.bus.api.EventPriority');
+NativeEvents.onEvent(XHHuntingPriority.LOWEST,Java.loadClass('net.neoforged.neoforge.event.level.LevelEvent$PotentialSpawns'),e => XHHunting.potentialSpawns(e));
 NativeEvents.onEvent(XHHuntingPriority.HIGHEST,Java.loadClass('net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent'),e => XHHunting.spawn(e));
 NativeEvents.onEvent(XHHuntingPriority.HIGHEST,Java.loadClass('net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent'),e => XHHunting.damage(e));
 NativeEvents.onEvent(XHHuntingPriority.LOWEST,Java.loadClass('net.neoforged.neoforge.event.entity.living.LivingDropsEvent'),e => XHHunting.drops(e));

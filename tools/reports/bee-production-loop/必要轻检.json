@@ -1,0 +1,383 @@
+{
+  "时间": "2026-11-15T05:49:12.770146+00:00",
+  "等级": "仅静",
+  "通过": true,
+  "项目数": 33,
+  "检查": [
+    {
+      "检查": "变动JSON无重复键",
+      "通过": true,
+      "证据": "handbook；menu/lang只读不变"
+    },
+    {
+      "检查": "22 JS语法",
+      "通过": true,
+      "证据": "node --check rc=0"
+    },
+    {
+      "检查": "BP1卡片边界",
+      "通过": true,
+      "证据": "✓ BP1-蜂场生活生产.md"
+    },
+    {
+      "检查": "保护文件未变 pack/kubejs/server_scripts/20_economy.js",
+      "通过": true,
+      "证据": "ef8d99eec6c8c42aaff5a1a97d10c9a8ed4c5686be2bf0341aad0f2db602e36b"
+    },
+    {
+      "检查": "保护文件未变 pack/kubejs/server_scripts/24_skills.js",
+      "通过": true,
+      "证据": "78ca22988be6422eaca675bdff01cac11c02eef8bc48ae2785189a49b861d24e"
+    },
+    {
+      "检查": "保护文件未变 pack/kubejs/server_scripts/29_craft_discovery.js",
+      "通过": true,
+      "证据": "927c2ee0a404143315fd61c39bda2409f4a9043f27e21114bdbb682fbd71a0b1"
+    },
+    {
+      "检查": "保护文件未变 pack/kubejs/server_scripts/27_level.js",
+      "通过": true,
+      "证据": "111b02de947d9022c2b4c5ba5d3bf3870c33429e3635fc0d96a07ca1933c7063"
+    },
+    {
+      "检查": "保护文件未变 pack/kubejs/server_scripts/26_collections.js",
+      "通过": true,
+      "证据": "47a64609bdcaa4129c2d1dd8f8249e228cd9b50517bcb25a9187978b16d162fa"
+    },
+    {
+      "检查": "保护文件未变 pack/kubejs/config/liandong_recipes.json",
+      "通过": true,
+      "证据": "bb9af8ebd02961206a2817f3f946432ce6b80cf69c42d9bf82eccb02f9b9925a"
+    },
+    {
+      "检查": "保护文件未变 pack/defaultconfigs/productivebeesgenesis-gameplay-server.toml",
+      "通过": true,
+      "证据": "6852e6b1f4a4ddd379c1ab8cc79f225f18306356b8a7f7db0ee9c33100d82a3a"
+    },
+    {
+      "检查": "认领但无需更改 pack/kubejs/config/liandong_menu.json",
+      "通过": true,
+      "证据": "7d23c0818873bdb428d2f9256c52019ac6650050a6f75d3594078bd84c0ea401"
+    },
+    {
+      "检查": "认领但无需更改 pack/kubejs/assets/liandong/lang/zh_cn.json",
+      "通过": true,
+      "证据": "1fb57334ee8d46546e8a5cb369b8cd5611d966a2118af4b53e93ba7ca13f5b1f"
+    },
+    {
+      "检查": "既有未提交22/handbook成果保持",
+      "通过": true,
+      "证据": {
+        "pack/kubejs/config/liandong_handbook.json": {
+          "reconstructed_sha": "708eeb9246ff336583dd3b88e99d5aaa0d61eee50b6ef802503ff8ce9e50cb51",
+          "claim_sha": "708eeb9246ff336583dd3b88e99d5aaa0d61eee50b6ef802503ff8ce9e50cb51",
+          "preserved": true
+        },
+        "pack/kubejs/server_scripts/22_guild_ui.js": {
+          "reconstructed_sha": "be98fb67c16cd2f726eb789ce6aeb09250613991125c50e9273c7df945d87e7f",
+          "claim_sha": "be98fb67c16cd2f726eb789ce6aeb09250613991125c50e9273c7df945d87e7f",
+          "preserved": true
+        }
+      }
+    },
+    {
+      "检查": "原生摘录逐条同安装JAR",
+      "通过": true,
+      "证据": {
+        "条数": 33,
+        "jar_sha": {
+          "productivebees-1.21.1-13.14.0.jar": "2a7ecbcebb8bb91eca141261addfcdbc112f0be160b618ed47960c3b20ff0bf4",
+          "productivebeesgenesis-1.0.10.jar": "30008348322b3bfb63be8cbb8da2d289711309e97bc414ab1d2ce3998ec9dd9a"
+        }
+      }
+    },
+    {
+      "检查": "配种 productivebees:silky",
+      "通过": true,
+      "证据": {
+        "type": "productivebees:bee_breeding",
+        "parent1": "productivebees:reed_bee",
+        "parent2": "productivebees:resin_bee",
+        "offspring": "productivebees:silky",
+        "neoforge:conditions": [
+          {
+            "type": "productivebees:bee_exists",
+            "bee": "productivebees:silky"
+          }
+        ]
+      }
+    },
+    {
+      "检查": "配种 productivebees:iron",
+      "通过": true,
+      "证据": {
+        "type": "productivebees:bee_breeding",
+        "parent1": "productivebees:crystalline",
+        "parent2": "productivebees:ashy_mining_bee",
+        "offspring": "productivebees:iron",
+        "neoforge:conditions": [
+          {
+            "type": "productivebees:bee_exists",
+            "bee": "productivebees:crystalline"
+          },
+          {
+            "type": "productivebees:bee_exists",
+            "bee": "productivebees:iron"
+          }
+        ]
+      }
+    },
+    {
+      "检查": "概率非保底 minecraft:string",
+      "通过": true,
+      "证据": {
+        "type": "productivebees:centrifuge",
+        "ingredient": {
+          "type": "productivebees:component",
+          "components": {
+            "productivebees:bee_type": "productivebees:silky"
+          },
+          "items": "productivebees:configurable_honeycomb"
+        },
+        "outputs": [
+          {
+            "item": {
+              "item": "minecraft:string"
+            },
+            "chance": 0.5
+          },
+          {
+            "item": {
+              "item": "productivebees:wax"
+            }
+          }
+        ],
+        "neoforge:conditions": [
+          {
+            "type": "productivebees:bee_exists",
+            "bee": "productivebees:silky"
+          }
+        ]
+      }
+    },
+    {
+      "检查": "概率非保底 minecraft:raw_iron",
+      "通过": true,
+      "证据": {
+        "type": "productivebees:centrifuge",
+        "ingredient": {
+          "type": "productivebees:component",
+          "components": {
+            "productivebees:bee_type": "productivebees:iron"
+          },
+          "items": "productivebees:configurable_honeycomb"
+        },
+        "outputs": [
+          {
+            "item": {
+              "item": "minecraft:raw_iron"
+            },
+            "chance": 0.4
+          },
+          {
+            "item": {
+              "item": "productivebees:wax"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "检查": "Genesis三配方电路计数",
+      "通过": true,
+      "证据": {
+        "apiary": {
+          "c:dusts/redstone": 4,
+          "c:circuits/basic": 2,
+          "c:ingots/steel": 2,
+          "productivebees:advanced_beehives": 1
+        },
+        "centrifuge": {
+          "c:dusts/redstone": 4,
+          "c:circuits/basic": 2,
+          "c:ingots/steel": 2,
+          "productivebees:powered_centrifuge": 1
+        },
+        "powered": {
+          "c:dusts/redstone": 4,
+          "mekanism:basic_control_circuit": 2,
+          "c:ingots/iron": 2,
+          "productivebees:centrifuge": 1
+        },
+        "合计": "高级蜂箱1、普通离心机1、钢4、电路6、铁2、红石12；线缆供电另计"
+      }
+    },
+    {
+      "检查": "既有蜡两步成本",
+      "通过": true,
+      "证据": "每布精华1+蜡2+腐肉4+水250mB；先做革再做布，动力/燃料另计"
+    },
+    {
+      "检查": "未增造配方/资产按钮",
+      "通过": true,
+      "证据": "配方文件与目录本批均未写；新页面只put/nav/go"
+    },
+    {
+      "检查": "新页面无交易/资格/存档动作",
+      "通过": true,
+      "证据": "只导航st.beeRoute与六格说明，未调用资产或资格事务"
+    },
+    {
+      "检查": "两蜂种/自动化/SR1四组各六格",
+      "通过": true,
+      "证据": [
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    {
+      "检查": "六格布局无重叠且保留导航行",
+      "通过": true,
+      "证据": {
+        "内容格": [
+          [
+            1,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            7,
+            3
+          ]
+        ],
+        "导航格": [
+          [
+            1,
+            4
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            7,
+            4
+          ]
+        ],
+        "返回/关闭": "公共第5行"
+      }
+    },
+    {
+      "检查": "新页面注册与返回路径齐备",
+      "通过": true,
+      "证据": "生活页→两条路线→自动化/装备；强化页→保留/拆解→强化/蜂场"
+    },
+    {
+      "检查": "新说明非原版图标已装ID依据",
+      "通过": true,
+      "证据": {
+        "apotheosis:gem_dust": "Apotheosis-1.21.1-8.9.0.jar!assets/apotheosis/models/item/gem_dust.json",
+        "apotheosis:mysterious_scrap_metal": "Apotheosis-1.21.1-8.9.0.jar!assets/apotheosis/models/item/mysterious_scrap_metal.json",
+        "apotheosis:timeworn_fabric": "Apotheosis-1.21.1-8.9.0.jar!assets/apotheosis/models/item/timeworn_fabric.json",
+        "irons_spellbooks:magic_cloth": "irons_spellbooks-1.21.1-3.16.3.jar!assets/irons_spellbooks/models/item/magic_cloth.json",
+        "mekanism:ingot_steel": "Mekanism-1.21.1-10.7.19.85.jar!assets/mekanism/models/item/ingot_steel.json",
+        "productivebees:advanced_oak_beehive": "productivebees-1.21.1-13.14.0.jar!assets/productivebees/models/item/advanced_oak_beehive.json",
+        "productivebees:bee_cage": "productivebees-1.21.1-13.14.0.jar!assets/productivebees/models/item/bee_cage.json",
+        "productivebees:centrifuge": "productivebees-1.21.1-13.14.0.jar!assets/productivebees/models/item/centrifuge.json",
+        "productivebees:coarse_dirt_nest": "productivebees-1.21.1-13.14.0.jar!assets/productivebees/models/item/coarse_dirt_nest.json",
+        "productivebees:feeder": "productivebees-1.21.1-13.14.0.jar!assets/productivebees/models/item/feeder.json",
+        "productivebees:nether_quartz_nest": "productivebees-1.21.1-13.14.0.jar!assets/productivebees/models/item/nether_quartz_nest.json",
+        "productivebees:sugar_cane_nest": "productivebees-1.21.1-13.14.0.jar!assets/productivebees/models/item/sugar_cane_nest.json",
+        "productivebeesgenesis:mek_apiary": "productivebeesgenesis-1.0.10.jar!assets/productivebeesgenesis/models/item/mek_apiary.json",
+        "productivebeesgenesis:mek_centrifuge": "productivebeesgenesis-1.0.10.jar!assets/productivebeesgenesis/models/item/mek_centrifuge.json"
+      }
+    },
+    {
+      "检查": "SR1冻结源精确接入",
+      "通过": true,
+      "证据": {
+        "sources": {
+          "test-server/mods/Apotheosis-1.21.1-8.9.0.jar": "23a8b4a21d0d8744f097c77c8a96fcba14c4b95f3b1bb542412f40dab272872e",
+          "pack/kubejs/data/apotheosis/recipe/salvaging/affix_item/mythic.json": "804c8b8ceaca0125f3dabdf5a8c5c73ef71b60313399f2efed0ad991fdec047f",
+          "pack/kubejs/config/liandong_economy.json": "a4e9c723f44ed02025a7c19dba8b3491127645604f40618b8a2acee526ed2f55",
+          "pack/kubejs/config/liandong_recipes.json": "bb9af8ebd02961206a2817f3f946432ce6b80cf69c42d9bf82eccb02f9b9925a",
+          "pack/kubejs/config/liandong_quench.json": "16a1ff77a56602cc4d69cbb0e54a724f3eb337dd7e766221d39208e5be9bee7e",
+          "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/GemCuttingStageMixin.java": "4f0ba33717b5ea4e83a005e96e0808fa78f2ec36cf3ac875c0590776012f2e68"
+        },
+        "report_sha": "f70f10d70d251b5c2b7acbd66c33f71b465cc1dfca19c0754a68d5dd53d174dc",
+        "边界": "没有新增一键回收；组件不承诺保留；未套用神话原生1–4覆盖"
+      }
+    },
+    {
+      "检查": "网页外部状态保留 docs/项目管理/data.json",
+      "通过": true,
+      "证据": {
+        "认领": "460d37790dafea832544974bafdd25bd963b9c7d0c23311c61626bfa9c56311f",
+        "当前": "f0995ec53abfb0f5c8c141b444cdad9ea15bd80549a52baacd6a05a8bb767ab4",
+        "本批写入": false
+      }
+    },
+    {
+      "检查": "网页外部状态保留 docs/项目管理/index.html",
+      "通过": true,
+      "证据": {
+        "认领": "3de4de3b07220f3dc508379f124093b858b241b56cf050456ea97ef0d2769565",
+        "当前": "e0932e02c0fe53e47caf8599b43f5feda260219bccd009366e8dea6d7be5cbbc",
+        "本批写入": false
+      }
+    },
+    {
+      "检查": "923索引和父hash一次串行同步",
+      "通过": true,
+      "证据": {
+        "数目": 923,
+        "只变两项": [
+          "kubejs/config/liandong_handbook.json",
+          "kubejs/server_scripts/22_guild_ui.js"
+        ],
+        "index_sha": "12259def48c88196bdf5c0ea5bd2ef7c21806ae6f294421eeec5dc3792d3a8e4",
+        "pack_sha": "3de5e899efa4a6429831ffe08911d14b325ff3bb68bd8ab96fddc36c21d082d2",
+        "未收录": "apothic_invaders；SR1无新增数据"
+      }
+    },
+    {
+      "检查": "本批增量 pack/kubejs/config/liandong_handbook.json",
+      "通过": true,
+      "证据": {
+        "增加行": 252,
+        "删除行": 2
+      }
+    },
+    {
+      "检查": "本批增量 pack/kubejs/server_scripts/22_guild_ui.js",
+      "通过": true,
+      "证据": {
+        "增加行": 50,
+        "删除行": 4
+      }
+    },
+    {
+      "检查": "范围空白检查",
+      "通过": true,
+      "证据": "git diff --check rc=0"
+    }
+  ],
+  "未运行": "游戏/Java/服务器/反应堆/模拟玩家/完整datacheck/真实育蜂/加工/资产事务/网络/多人/体验均未验；datacheck会写共享多域报告，按本轮必要轻核未跑"
+}

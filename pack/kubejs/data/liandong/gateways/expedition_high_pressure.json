@@ -1,0 +1,121 @@
+{
+  "type": "gateways:normal",
+  "size": "small",
+  "color": "#4C8C9A",
+  "waves": [
+    {
+      "max_wave_time": 2400,
+      "setup_time": 160,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "twilightforest:upper_goblin_knight",
+          "count": 1,
+          "finalize_spawn": false,
+          "nbt": {
+            "hasArmor": true,
+            "hasShield": false
+          }
+        }
+      ]
+    },
+    {
+      "max_wave_time": 2400,
+      "setup_time": 160,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "twilightforest:death_tome",
+          "count": 2,
+          "finalize_spawn": false,
+          "nbt": {
+            "on_lectern": false
+          }
+        }
+      ]
+    },
+    {
+      "max_wave_time": 2400,
+      "setup_time": 160,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "twilightforest:upper_goblin_knight",
+          "count": 1,
+          "finalize_spawn": false,
+          "nbt": {
+            "hasArmor": true,
+            "hasShield": false
+          }
+        },
+        {
+          "type": "gateways:standard",
+          "entity": "twilightforest:death_tome",
+          "count": 2,
+          "finalize_spawn": false,
+          "nbt": {
+            "on_lectern": false
+          }
+        }
+      ]
+    },
+    {
+      "max_wave_time": 2400,
+      "setup_time": 160,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "twilightforest:upper_goblin_knight",
+          "count": 2,
+          "finalize_spawn": false,
+          "nbt": {
+            "hasArmor": true,
+            "hasShield": false
+          }
+        },
+        {
+          "type": "gateways:standard",
+          "entity": "twilightforest:death_tome",
+          "count": 2,
+          "finalize_spawn": false,
+          "nbt": {
+            "on_lectern": false
+          }
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "mekanism:ingot_refined_obsidian",
+        "count": 1
+      }
+    },
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "mekanism:alloy_atomic",
+        "count": 1
+      }
+    }
+  ],
+  "rules": {
+    "lives": 3,
+    "requires_nearby_player": true,
+    "spawn_range": 8.0,
+    "leash_range": 32.0,
+    "remove_mobs_on_failure": true,
+    "fail_on_out_of_bounds": true,
+    "allow_dim_change": false,
+    "spacing": 48.0
+  },
+  "failures": [
+    {
+      "type": "gateways:command",
+      "command": "kill @e[type=minecraft:lightning_bolt,distance=..64]",
+      "desc": "失败即时清除门周64格雷电，阻止失败落雷点火；该范围内的其他雷电也会消失"
+    }
+  ]
+}

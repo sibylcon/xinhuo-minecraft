@@ -1,0 +1,90 @@
+{
+  "enabled": true,
+  "revision": 1,
+  "project": {
+    "version": 1,
+    "name": "远征补给点 · 共同筹备",
+    "tasks": [
+      {
+        "name": "工业 · 物流",
+        "icon": "create:chute",
+        "units": 1,
+        "inputs": [
+          {
+            "id": "create:iron_sheet",
+            "count": 2
+          },
+          {
+            "id": "minecraft:iron_ingot",
+            "count": 1
+          }
+        ],
+        "outputs": [
+          {
+            "id": "create:chute",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "name": "魔法 · 空罐",
+        "icon": "ars_nouveau:source_jar",
+        "units": 4,
+        "inputs": [
+          {
+            "id": "ars_nouveau:archwood_slab",
+            "count": 6
+          },
+          {
+            "id": "minecraft:glass",
+            "count": 2
+          }
+        ],
+        "outputs": [
+          {
+            "id": "ars_nouveau:source_jar",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "name": "农牧 · 通路",
+        "icon": "farmersdelight:rope",
+        "units": 4,
+        "inputs": [
+          {
+            "id": "farmersdelight:straw",
+            "count": 2
+          }
+        ],
+        "outputs": [
+          {
+            "id": "farmersdelight:rope",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "name": "远征 · 照明",
+        "icon": "minecraft:lantern",
+        "units": 4,
+        "inputs": [
+          {
+            "id": "minecraft:iron_nugget",
+            "count": 8
+          },
+          {
+            "id": "minecraft:torch",
+            "count": 1
+          }
+        ],
+        "outputs": [
+          {
+            "id": "minecraft:lantern",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  }
+}

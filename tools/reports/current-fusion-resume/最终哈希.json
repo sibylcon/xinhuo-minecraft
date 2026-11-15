@@ -1,0 +1,20 @@
+{
+  "utc": "2026-11-15T06:05:37.923362+00:00",
+  "note": "只含UC1最终交付；管理网页外部SHA见必要核对.json；游戏源保持见认领基准。最终哈希文件不自哈希。",
+  "sha256": {
+    "tools/reports/current-fusion-resume/旧图历史标记.json": "46642e77577113ad280ae997716284f680565195948b4d5c8be0443951678f0f",
+    "tools/reports/current-fusion-resume/战斗成长.md": "bfd4587ecab5bc00f46a3f22229aaee1b21a2b39795126d0a30fada0e0652fdc",
+    "tools/reports/current-fusion-resume/清单与阶段.json": "98e25f62e8a8d36f2e083b2b8bd8d3ff43165f0c7fa4fa9d427e340709c8b179",
+    "tools/reports/current-fusion-resume/认领基准.json": "5d86e93468740cf34212f1be5cba51b16daefd01a7db6b2838c98671f8a7bf92",
+    "tools/reports/current-fusion-resume/收口前外部变化.json": "03c0aaadbbad22101c0a27a5889d4b3885316048562c9db546308e70565946a7",
+    "tools/reports/current-fusion-resume/家族覆盖.tsv": "3f4915a95a07f79f0f19131c41e4a5a2218ef06f9151f53fe5e7ab58ef1d292b",
+    "tools/reports/current-fusion-resume/必要核对.json": "bd1e15a96e1f06fe4937567c406f815ab4a8d3e3d8cf64f7b0622ebc187a445d",
+    "tools/reports/current-fusion-resume/探索经济.md": "97f082e8859a7e5407e46080894a3ab7e16f5f2a8c1547f725417a0727d7ae82",
+    "tools/reports/current-fusion-resume/整体接续.md": "ba657bc9e8b2aaff12a48da7d775ba92ca2a995e96f9f737c7b9da11f5d17ed9",
+    "tools/reports/current-fusion-resume/生产生活.md": "cf0eae5e2a3b0eab85d8628d535e4c24dce55e0c88d4820869964b7b6ab0ff62",
+    "docs/任务/UC1-当前全包融合接续.md": "d7a022edbafa1e0a939b16463e0ae6f2edf79a7c1be25c53f5f6029f6c769ebb",
+    "STATUS.md": "872d1e5c1d2422ea56a7a3f4f1e9f1865f2bc926bd379c64893330f87762507d",
+    "docs/任务/README.md": "83fe1425f2269e51053fe12e44f9d8e314730b839330072af609a582e32b61c7",
+    "tools/reports/whole-pack-map/十阶成长与跨模组用途总图.md": "6d44befec4868a4d7ce148b3098d65e16b52225ded54bd6f71e2d02ad7e907e1"
+  }
+}

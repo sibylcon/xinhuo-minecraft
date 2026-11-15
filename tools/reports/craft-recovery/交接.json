@@ -1,0 +1,59 @@
+{
+  "卡号": "CR1",
+  "状态": "源码写入结束并冻结；自检仅静级，待Dot安排异模型独立复核",
+  "基线": "314b922affe64f52d08ca322c35fd5d9fd4f8f1e",
+  "分支": "main",
+  "实际模型": "本入口未暴露具体子型号；当前CODEX_THREAD_ID元数据未落盘，不冒认Sol/Terra",
+  "实际推理档": "不可核",
+  "费用与用量": "未知，未估算",
+  "本批写入范围": [
+    "pack/kubejs/server_scripts/20_economy.js",
+    "pack/kubejs/server_scripts/24_skills.js",
+    "pack/kubejs/server_scripts/25_skill_feedback.js",
+    "pack/kubejs/server_scripts/29_craft_discovery.js",
+    "tools/scripts/datacheck.py",
+    "pack/index.toml",
+    "pack/pack.toml",
+    "STATUS.md",
+    "docs/任务/README.md",
+    "docs/任务/CR1-奖励恢复资产一致性.md",
+    "tools/reports/craft-recovery/"
+  ],
+  "范围说明": "未新增必要配置，直接复用LDSkills.CATS；索引仅更新本卡四脚本，未触及并行战力源码/jar/配置或UI。",
+  "关键决策": [
+    "工艺和公会日志升级为version=2，不再保存整份beforeSkills。玩家侧发现/库存/事务标记先提交，随后才结算事务经验。",
+    "XP使用原生addTotal；紧接着在刚导出的当前技能态中合并每人唯一锁定无经验/点数/节点的未注册category收据，并通过原生import同步替换。其与XP同一个SavedData写盘，重复恢复见相同tx收据则不加XP。",
+    "收据previousReceipt串联，遇不连续、未知版本或技能收据与玩家标记不一致则保留日志拒绝猜测。不恢复任何pending内的历史技能快照；仅本同步award调用抛错时导入其刚导出的当前态。",
+    "pending期间采集、烹饪及原生各技能经验继续增长；技能反馈、迁移、高水位和待发铜币支付暂缓。日志恢复后原高水位与待发机制继续幂等发放。",
+    "旧日志已提交则保留当前技能清理日志；未提交且含旧技能快照则保留pending及原始beforeSkills，记录currentSkills/currentData证据，不覆盖合法后续进度、不猜测补发、不扣回市场。",
+    "datacheck按现行九段晋升逐段核启用、规则ID/唯一、研究/试炼、目标/等级、正整数钱料及材料去重，并继续逐物品self.ref；没有修改任何晋升数值。"
+  ],
+  "验证证据": {
+    "事务": "定点反例.json：22/22生产JS隔离内存适配器反例；不含Java实体或服务器",
+    "晋升": "晋升定点校验.json：18/18，实际生产函数正反例和九段36个材料引用按现存快照核验",
+    "格式与已知失败": "过程与格式核查.json；早轮缺工艺白名单与适配器问题已修，失败摘要保留",
+    "索引": "索引定点检查.json：仅四脚本及上层索引SHA256",
+    "语法": "四份node --check、datacheck.py AST、限定git diff --check均退出0"
+  },
+  "复核脚本": {
+    "事务": "node /tmp/craft-recovery-check.cjs",
+    "晋升": "python3 /tmp/craft-promotion-check.py",
+    "说明": "仅本机/tmp有临时纯逻辑适配器；未新增常驻测试系统。脚本SHA256在各结论JSON。"
+  },
+  "已知限制与待复核": [
+    "未注册锁定category作为收据依赖当前Pufferfish0.19.2的PlayerData/CategoryData原生格式；安装jar字节码静核支持，尚未在Rhino、客户端同步、原生保存和跨Java重启验证。需重点复核importPlayerData重置/重建奖励副作用与主线程/异步IO时序。",
+    "旧未提交beforeSkills没有事务同存收据，无法自动无损区分事务奖励与后来合法经验；有意保留该玩家pending，公会交易和技能铜币待核；经验玩法保持。此批未访问或修改任何真实玩家存档/账本。",
+    "完整datacheck与整包注册表/发布检查未运行；遵循轻量定点边界，也避免并行战力jar变化触发卡外报告重扫。",
+    "整体索引暂不包含并行战力变化，须待该窗口冻结后串行集成；不能用当前整体哈希暂不一致判本事务修复失败。",
+    "原生事件、真实扣款/发币、跨存档保存、性能、端/人/久和完整M1均未验。"
+  ],
+  "保留成果": [
+    "docs/项目管理/data.json",
+    "docs/项目管理/index.html",
+    "未跟踪pack/kubejs/data/liandong/apothic_invaders/",
+    "并行战力窗口所有改动"
+  ],
+  "边界": "未启动客户端/服务器/反应堆/模拟玩家，未恢复Goal/F47/dispatch，未改真实断点/玩家/账本，未commit/push/deploy；没有审批拒绝或待审批操作。",
+  "下一步": "Dot依据最终哈希安排异模型独立静态复核CR1并串行合并索引；本窗口停止源码写入。",
+  "冻结时间UTC": "2026-11-15T01:11:08.870134+00:00"
+}

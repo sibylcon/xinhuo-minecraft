@@ -1,0 +1,238 @@
+{
+  "时间UTC": "2026-11-15T11:22:12.263102+00:00",
+  "HEAD": "314b922affe64f52d08ca322c35fd5d9fd4f8f1e",
+  "分支": "main",
+  "状态": "按用户最新指示在选线与源码写入前收口冻结；唯一只读子会话已结束，所有本包写入结束，无在途源码写者；不自动续包。",
+  "实际模型档位费用": "接手体检未发现当前会话落盘元数据，入口型号/推理档/用量费用不可核，不冒认Sol/Terra或正式异模型。",
+  "实际新增": {
+    "配方": 0,
+    "脚本": 0,
+    "掉落挑战": 0,
+    "菜单手册": 0,
+    "物品设备资产事务": 0,
+    "说明": "仅记录与报告；本阶段没有实现半成品，不把原生复用或调研计作新增玩法。"
+  },
+  "实际写集": [
+    "docs/任务/ER1-远征战利品再加工循环.md",
+    "STATUS.md仅ER1摘要",
+    "docs/任务/README.md仅ER1摘要",
+    "tools/reports/expedition-reprocessing-loop/（冻结基准.json、来源逆循环独查.json、最终哈希.json、完整交接.json）"
+  ],
+  "已完成": [
+    "只读体检、相关规划/卡片/报告定点读取；.agents/skills不存在，无相关仓库技能。",
+    "唯一来源逆循环子会话直接静读两张源表、复述四份旧报告后停止；未完成JAR和回收核查。",
+    "EC1五源与既有最终SHA全部一致；931索引逐条/父hash一致，apothic_invaders未入索引。",
+    "全部pack文件自本包冻结基准至收口同SHA；协调文件只追加本卡段落，外部管理两页实时更新保留。"
+  ],
+  "原生复用与既有实现（引用既有报告，不冒认本阶段重验）": [
+    {
+      "对象": "HX1",
+      "已有": "V南北双线材料分流，精华/纤维→奥术锭或布/戒指；赛特斯→处理器/线缆。源表直接静读，制造用途未重验JAR。",
+      "证据": "tools/reports/hunting-exploration-loop/用途与边界账.md"
+    },
+    {
+      "对象": "AC1",
+      "已有": "既有新挑战一珠四波，固定强化黑曜石锭1/原子合金1及自然纸书碎片；接原生拆解器制造，保留生产路线。",
+      "证据": "tools/reports/high-stage-challenge-loop/玩法与材料账.md"
+    },
+    {
+      "对象": "EM1",
+      "已有": "旧批壳材压合模块一配方；原生铁块法/潜影盒/仓储转换与暮色拆解出口保留。",
+      "证据": "tools/reports/expedition-material-use/路线与成本.md"
+    },
+    {
+      "对象": "EC1",
+      "已有": "旧批热缸炽焰啤酒一配方；原生坩埚恢复复用。2400配置实际2401有效tick，45秒抗火I/急迫III含攻速。",
+      "证据": "tools/reports/expedition-consumable-loop/完整交接.json"
+    },
+    {
+      "对象": "MC1/BP1/RP1/LP1",
+      "已有": "MC1已核关键链无确证配方阻断；BP1/RP1生产主要复用原生；LP1四路线八成果已有实际项目交付。说明整合不作本阶段新功能。",
+      "证据": "对应既有卡及tools/reports/current-fusion-resume/生产生活.md"
+    }
+  ],
+  "未实现": [
+    "两条成本/设备/副产物取舍不同并能回到既有玩家目标的再加工路线未定案。",
+    "未选产物ID或配方数字，没有新增接口、玩家选择和净资源账；原目标未完成，待协调方统一汇总与顾问协商。",
+    "候选JAR配方/消费者/掉落、组件/容器/取消/堵产/批产、拆解/交易逆循环与设备资格未完成核实；未启动冻源后整包风险独审，因为无实现包。"
+  ],
+  "既有材料成本与风险": [
+    "AC1珠消耗强化合金2、强化黑曜石粉4、壳1、魔源1及铁币1（10铜），成功一套固定合金1/强化锭1；锭可粉碎返粉1，门随机纸书与附魔等收益不能漏算，全经济闭包未证。此为既有报告账，本阶段未重验。",
+    "EM1模块经原生转换/暮色拆解可回收铁铜木；旧project_shop两壳800铜没有已证购买消费者，不能用作实际成本下界。",
+    "EC1持续生产可能扩大抗火与攻速覆盖，不称零战力影响或全受普通词缀额度压住；长期产率/战力经济未验。",
+    "不吞旧装备/附魔/宝石/药水组件是后续选线要求，本阶段无消费入口；任何新路线资产安全与取消回收尚未证明。"
+  ],
+  "可运行边界": {
+    "本阶段": "没有新游戏运行入口；仅文件/哈希/索引静核，不启动运行或扩大测试。",
+    "既有成果": "保持原冻结源和原未验状态；静态来源/配方存在不等于自然走通、本人资格或平衡体验已通过。",
+    "未验": [
+      "原生加载/菜单",
+      "真实掉落/制造/扣料/取消/堵产/容器/组件/拆解",
+      "共享/恢复/多人",
+      "经济战力及端人久/完整M1与全十阶自然旅程"
+    ],
+    "全包datacheck": "本包未改游戏数据，未跑会写范围外产物的全包检查。"
+  },
+  "保护核对": {
+    "pack文件数": 1041,
+    "pack变化": [],
+    "EC1五源匹配": {
+      "pack/kubejs/config/liandong_recipes.json": true,
+      "pack/kubejs/config/liandong_handbook.json": true,
+      "pack/kubejs/server_scripts/22_guild_ui.js": true,
+      "pack/index.toml": true,
+      "pack/pack.toml": true
+    },
+    "索引": {
+      "条目数": 931,
+      "不一致": [],
+      "父hash一致": true,
+      "apothic_invaders已入索引": false
+    },
+    "协调文件": {
+      "STATUS.md": {
+        "仅本卡摘要追加": true
+      },
+      "docs/任务/README.md": {
+        "仅本卡摘要追加": true
+      }
+    },
+    "项目管理外部修改": {
+      "docs/项目管理/data.json": {
+        "接手SHA": "b94266a21691f172040b4da0065f672f3c7dbdd137d5312af97bf9feb3e7ec98",
+        "当前SHA": "a67e692b9f9dd799084aea4a30212d7f5b7843efd0d19ec2391753d54c599729",
+        "变化性质": "本入口从未写入；外部更新保留，不回滚"
+      },
+      "docs/项目管理/index.html": {
+        "接手SHA": "a6b73bd711630ce76cccc5b38f146886c7e624b7722505864fa23687e79d5675",
+        "当前SHA": "9d44bd44c5b3d75c665614be488ce86c80a7c856e14808ac9dd4b76d1cbd27db",
+        "变化性质": "本入口从未写入；外部更新保留，不回滚"
+      }
+    },
+    "保护范围": "全部pack同SHA涵盖Java/JAR战力、27晋升/研究与CR1、经济、共享工坊、CP4/BI1/EP1及未跟踪apothic_invaders；任何旧未提交未清理。"
+  },
+  "最后关键SHA256": {
+    "docs/任务/ER1-远征战利品再加工循环.md": "15968f5706e6ba1735f9777ab086263397f99d9e8d49b525ffeecd98ba288b06",
+    "STATUS.md": "38610688957265f522605380fcc495b0be42918c72ada30f4b9e5ff505ba472f",
+    "docs/任务/README.md": "8d810214e64e36b87f795caf1798543259a70c339709b4dbd850ac7a4fc5c034",
+    "pack/kubejs/config/liandong_recipes.json": "77f053eb21d962af3ef828145431f78d424ef3113ec24fb346df8a1209fa8def",
+    "pack/kubejs/config/liandong_handbook.json": "c9dd15df2dd72d81ac04d92d6262f5857d1a5cd6a5a611c164d760e8aa088f98",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "0f6898a65633ebeb5d0952f4e2e3c1557c0787399d20a3a352f31056fad2773d",
+    "pack/index.toml": "8865a21ad6da9ee0af8fb4d5dd91438e607e0f19fa15e0f6fde1e4836dd597b7",
+    "pack/pack.toml": "b9ef26f8958fee3b157bbcbe8bd603a0d3b7b66e8a80d59873f40d495c46c812"
+  },
+  "当前全部未提交清单（非本包写集）": [
+    " M STATUS.md",
+    " M docs/任务/README.md",
+    " M docs/项目管理/data.json",
+    " M docs/项目管理/index.html",
+    " M pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/ApothicCombatAccess.java",
+    " M pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/ArsCombatAccess.java",
+    " M pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/CombatRules.java",
+    " M pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/IronCombatAccess.java",
+    " M pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/OfflineStageData.java",
+    " M pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/QuenchAccess.java",
+    " M pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/MekaSuitBossMixin.java",
+    " M pack/compat/xinhuo-region/src/main/resources/xinhuo_region.mixins.json",
+    " M pack/config/xinhuo_region.json",
+    " M pack/index.toml",
+    " M pack/kubejs/assets/liandong/lang/zh_cn.json",
+    " M pack/kubejs/config/liandong_combat_rules.json",
+    " M pack/kubejs/config/liandong_craft_discovery.json",
+    " M pack/kubejs/config/liandong_economy.json",
+    " M pack/kubejs/config/liandong_handbook.json",
+    " M pack/kubejs/config/liandong_hunting.json",
+    " M pack/kubejs/config/liandong_level.json",
+    " M pack/kubejs/config/liandong_menu.json",
+    " M pack/kubejs/config/liandong_recipes.json",
+    " M pack/kubejs/config/liandong_services.json",
+    " M pack/kubejs/config/liandong_skills.json",
+    " M pack/kubejs/data/liandong/puffish_skills/categories/crafting/category.json",
+    " M pack/kubejs/server_scripts/20_economy.js",
+    " M pack/kubejs/server_scripts/22_guild_ui.js",
+    " M pack/kubejs/server_scripts/24_skills.js",
+    " M pack/kubejs/server_scripts/25_skill_feedback.js",
+    " M pack/kubejs/server_scripts/26_collections.js",
+    " M pack/kubejs/server_scripts/27_level.js",
+    " M pack/kubejs/server_scripts/29_craft_discovery.js",
+    " M pack/kubejs/server_scripts/xh_combat_rules.js",
+    " M pack/kubejs/server_scripts/xh_hunting.js",
+    " M pack/kubejs/server_scripts/xh_research.js",
+    " M pack/kubejs/server_scripts/xh_services.js",
+    " M pack/kubejs/server_scripts/xh_workshop.js",
+    " M pack/mods/xinhuo-region-0.1.0.jar",
+    " M pack/pack.toml",
+    " M tools/scripts/datacheck.py",
+    "?? docs/任务/AC1-高阶围猎制造循环.md",
+    "?? docs/任务/AE1-暮境迷阵.md",
+    "?? docs/任务/AI1-跨模组本人身份一致性.md",
+    "?? docs/任务/BI1-配装有效贡献对照.md",
+    "?? docs/任务/BP1-蜂场生活生产.md",
+    "?? docs/任务/CB4-启灵能力衔接.md",
+    "?? docs/任务/CC1-中高阶连续能力.md",
+    "?? docs/任务/CD1-收藏材料分配.md",
+    "?? docs/任务/CG1-工艺成长有限闭环.md",
+    "?? docs/任务/CP1-协作补给点筹备.md",
+    "?? docs/任务/CP2-协作恢复可用性.md",
+    "?? docs/任务/CP3-协作未决依赖隔离.md",
+    "?? docs/任务/CP4-自愿共同筹备清单.md",
+    "?? docs/任务/CR1-奖励恢复资产一致性.md",
+    "?? docs/任务/CU1-料理多路线成长.md",
+    "?? docs/任务/EC1-远征消耗品生产循环.md",
+    "?? docs/任务/EL1-中高阶配装循环.md",
+    "?? docs/任务/EM1-远征壳材装载选择.md",
+    "?? docs/任务/EP1-远征目标与本人整备.md",
+    "?? docs/任务/ER1-远征战利品再加工循环.md",
+    "?? docs/任务/FP1-生活生产.md",
+    "?? docs/任务/HA1-高阶整套防护.md",
+    "?? docs/任务/HX1-中高阶猎场探索.md",
+    "?? docs/任务/LP1-薪传专精项目.md",
+    "?? docs/任务/MC1-关键制造链可达性.md",
+    "?? docs/任务/MG1-中高阶魔法生产成长.md",
+    "?? docs/任务/MG2-七阶魔法能力成长.md",
+    "?? docs/任务/MG3-八阶魔法装备成长.md",
+    "?? docs/任务/MP1-仪式魔源远征生产.md",
+    "?? docs/任务/MR1-中期魔法研究替代.md",
+    "?? docs/任务/MS1-魔法本人消费路径.md",
+    "?? docs/任务/RP1-仪式生产补给.md",
+    "?? docs/任务/UC1-当前全包融合接续.md",
+    "?? docs/任务/WLA1-共享工坊持续交互.md",
+    "?? docs/任务/WM1-共享工坊操作闭环.md",
+    "?? docs/任务/WP1-可信共享工坊生产.md",
+    "?? docs/任务/WP2-离线资格核验工作量.md",
+    "?? logs/",
+    "?? pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/EquipmentAbilityAccess.java",
+    "?? pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/ExactProofCache.java",
+    "?? pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/MekaDefenseAccess.java",
+    "?? pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/WorkshopMenuAccess.java",
+    "?? pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/WorkshopProductionAccess.java",
+    "?? pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/IronSpellAccessMixin.java",
+    "?? pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/WorkshopMenuMixin.java",
+    "?? pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/WorkshopProductionMixin.java",
+    "?? pack/kubejs/config/liandong_cooperative_plans.json",
+    "?? pack/kubejs/config/liandong_cooperative_project.json",
+    "?? pack/kubejs/data/liandong/apothic_invaders/",
+    "?? pack/kubejs/data/liandong/gateways/expedition_advanced_labyrinth.json",
+    "?? pack/kubejs/data/liandong/gateways/expedition_high_pressure.json",
+    "?? pack/kubejs/data/liandong/loot_table/hunting/supply_5.json",
+    "?? pack/kubejs/data/liandong/loot_table/hunting/supply_6.json",
+    "?? pack/kubejs/data/liandong/recipe/gateways/expedition_advanced_labyrinth.json",
+    "?? pack/kubejs/data/liandong/recipe/gateways/expedition_high_pressure.json",
+    "?? pack/kubejs/data/liandong/recipe/stage9/",
+    "?? pack/kubejs/server_scripts/xh_cooperative_plans.js",
+    "?? pack/kubejs/server_scripts/xh_cooperative_project.js",
+    "?? pack/kubejs/server_scripts/xh_expedition_preparation.js"
+  ],
+  "交接与剩余阻碍": "原开发目标尚未完成，最新用户要求先汇总交既有顾问，故冻结等待协调；不是已证技术不可行。未commit/push/部署，用户授权的统一提交推送由协调方另行完成，无并发仓库写者。",
+  "报告跟踪提示": "本结论目录命中git忽略，协调方如需交顾问须选择纳入本目录，不要整批加入其他报告/真档/敏感文件。",
+  "边界": [
+    "未启动客户端/服务器/反应堆/模拟玩家，未读写真世界存档账证采掘断点。",
+    "未提交推送部署/切分支，未恢复Goal/F47/dispatch，未增加费用/端口。",
+    "本包无源码锁；只读子会话已结束，冻结释放，不自行新开实现。"
+  ],
+  "证据SHA256": {
+    "tools/reports/expedition-reprocessing-loop/冻结基准.json": "673e5d8c6fbd2e273075ef6a5495106f4fbe7d6c4c44fe5bc644cbc993d96e64",
+    "tools/reports/expedition-reprocessing-loop/最终哈希.json": "ad2bf4cd6b16cc724a1d6f3575a675063b18651bafcfe1ff549a7a54d3ee342f",
+    "tools/reports/expedition-reprocessing-loop/来源逆循环独查.json": "3e2e011b981dfe23a3345cddcb96e0f7a8059e336672a7d8792f5f9f671e67ed"
+  }
+}

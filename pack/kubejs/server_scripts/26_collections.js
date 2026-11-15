@@ -1,6 +1,6 @@
-// T11 收藏：41 种东西各一根 Ⅰ–Ⅴ 进度条，奖励与里程碑都在 kubejs/config/liandong_collections.json。
+// T11 收藏：配置中的每种东西各一根 Ⅰ–Ⅴ 进度条，奖励与里程碑都在 kubejs/config/liandong_collections.json。
 // 挖/砍/杀读原版统计（开服以来的进度登录即补），作物只数长熟的，鱼与繁殖每 200 tick 兜底，
-// 机器产物在菜单「收藏 → 上交」整组交进来。触发后一律下一 tick 再查：统计在事件之后才加 1。
+// 机器产物在菜单「收藏 → 上交」选择物料与数量后确认交进来。触发后一律下一 tick 再查：统计在事件之后才加 1。
 var LDCollections = (() => {
   var cfg = JSON.parse(String(JsonIO.readString('kubejs/config/liandong_collections.json')));
   var Reg = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries');
@@ -164,70 +164,143 @@ var LDCollections = (() => {
     if (rule && rule.enabled) rule.items.forEach(row => { out[String(row.id)] = Number(row.count); });
     return out;
   }
-  function depositPlan(p) {
-    if (isFake(p)) return {rows: [], slots: [], kept: {}, special: {}, overflow: {}};
-    var reserve = reservation(p), capacity = {}, rows = {}, slots = [], keptItems = {}, special = {}, overflow = {};
-    var Stack = Java.loadClass('net.minecraft.world.item.ItemStack');
+  // 纯数量分配：所有选择均为本次交付量，不保存第二套库存。
+  function allocation(materials, selected) {
+    var byItem = {}, totals = {}, rows = {}, options = [], total = 0;
+    materials.forEach(function (m) { byItem[m.id] = m; });
+    Object.keys(selected).forEach(function (id) {
+      var n = selected[id], m = byItem[id];
+      if (!m || typeof n !== 'number' || !isFinite(n) || Math.floor(n) !== n || n < 0)
+        throw Error('上交数量必须是本次清单中的非负整数');
+      if (n > Math.max(0, m.normal - m.reserved)) throw Error('上交数量超过可用量，晋升留料不可交');
+      totals[m.collection] = (totals[m.collection] || 0) + n;
+    });
+    materials.forEach(function (m) {
+      var n = selected[m.id] || 0, groupTotal = totals[m.collection] || 0;
+      if (groupTotal > m.capacity) throw Error('同类材料合计超过收藏剩余容量');
+      var max = Math.min(Math.max(0, m.normal - m.reserved), Math.max(0, m.capacity - groupTotal + n));
+      var next = null;
+      m.tiers.forEach(function (t) { if (next === null && Number(t) > m.progress) next = Number(t); });
+      options.push({id: m.id, collection: m.collection, name: m.name, skill: m.skill,
+        normal: m.normal, special: m.special, reserved: m.reserved, reserve: m.reserve,
+        selected: n, kept: m.normal + m.special - n, max: max,
+        nextAmount: next === null ? 0 : Math.min(max, Math.max(0, next - m.progress - groupTotal + n)),
+        progress: m.progress, after: m.progress + groupTotal, next: next});
+      if (!n) return;
+      if (!rows[m.collection]) rows[m.collection] = {id: m.collection, name: m.name, skill: m.skill,
+        count: 0, items: {}, before: m.progress, after: m.progress, fromTier: tier(m, m.progress),
+        toTier: tier(m, m.progress + groupTotal), claimed: m.claimed};
+      rows[m.collection].count += n; rows[m.collection].after += n;
+      rows[m.collection].items[m.id] = n; total += n;
+    });
+    return {options: options, rows: Object.keys(rows).sort().map(function (id) { return rows[id]; }), total: total};
+  }
+  function depositMaterials(p) {
+    var reserve = reservation(p), items = {}, Stack = Java.loadClass('net.minecraft.world.item.ItemStack');
     for (var i = 0; i < 36; i++) {
       var stack = p.getInventory().getItem(i), id = String(stack.id), c = depositByItem[id];
       if (stack.isEmpty() || !c) continue;
-      if (!Stack.isSameItemSameComponents(stack, Item.of(id))) {
-        special[id] = (special[id] || 0) + Number(stack.getCount());
-        continue;
-      }
-      if (capacity[c.id] === undefined) capacity[c.id] = Math.max(0, Number(c.tiers[c.tiers.length - 1]) - count(p, c));
-      var available = Number(stack.getCount()), kept = Math.min(available, reserve[id] || 0);
-      reserve[id] = Math.max(0, (reserve[id] || 0) - kept);
-      if (kept) keptItems[id] = (keptItems[id] || 0) + kept;
-      var n = Math.min(available - kept, capacity[c.id]);
-      if (available - kept - n > 0) overflow[id] = (overflow[id] || 0) + available - kept - n;
-      if (n <= 0) continue;
-      capacity[c.id] -= n;
-      if (!rows[c.id]) rows[c.id] = {id: c.id, name: c.name, count: 0, items: {}};
-      rows[c.id].count += n;
-      rows[c.id].items[id] = (rows[c.id].items[id] || 0) + n;
-      slots.push({slot: i, count: n, collection: c.id});
+      if (!items[id]) items[id] = {id: id, collection: c.id, name: c.name, skill: c.skill,
+        normal: 0, special: 0, reserve: reserve[id] || 0, reserved: 0,
+        capacity: Math.max(0, Number(c.tiers[c.tiers.length - 1]) - count(p, c)),
+        progress: count(p, c), claimed: claimed(p, c.id), tiers: c.tiers};
+      if (Stack.isSameItemSameComponents(stack, Item.of(id))) items[id].normal += Number(stack.getCount());
+      else items[id].special += Number(stack.getCount());
     }
-    return {rows: Object.keys(rows).sort().map(function (id) { return rows[id]; }), slots: slots,
-      kept: keptItems, special: special, overflow: overflow};
+    return Object.keys(items).sort().map(function (id) {
+      var m = items[id]; m.reserved = Math.min(m.normal, m.reserve); return m;
+    });
   }
-  function preview(p) { return depositPlan(p).rows; }
+  function depositPlan(p, selected) {
+    var plan = allocation(depositMaterials(p), selected), remaining = {}, slots = [];
+    plan.options.forEach(function (m) { remaining[m.id] = m.selected; });
+    var Stack = Java.loadClass('net.minecraft.world.item.ItemStack');
+    for (var i = 0; i < 36; i++) {
+      var stack = p.getInventory().getItem(i), id = String(stack.id), n = Math.min(Number(stack.getCount()), remaining[id] || 0);
+      if (!n || !Stack.isSameItemSameComponents(stack, Item.of(id))) continue;
+      slots.push({slot: i, count: n, collection: depositByItem[id].id}); remaining[id] -= n;
+    }
+    plan.slots = slots;
+    return plan;
+  }
+  function preview(p) { return isFake(p) ? [] : allocation(depositMaterials(p), {}).options; }
   // 预览只存于本次菜单内；复制36格组件，任何背包变化都需重新核对。
   function depositState(p) {
     return JSON.stringify({stage: LDLevel.stage(p), reserve: reservation(p),
       progress: cfg.collections.map(c => [c.id, count(p, c), claimed(p, c.id)]),
       points: points(p), milestones: Number(p.persistentData.getInt('liandong_col_points_claimed'))});
   }
+  function allocationRewards(rows) {
+    var result = {coins: 0, xp: {}, items: {}, points: 0};
+    rows.forEach(function (row) {
+      for (var t = row.fromTier + 1; t <= row.toTier; t++) {
+        var r = cfg.tier_rewards[t - 1];
+        result.points++;
+        result.coins += Number(r.coins || 0);
+        result.xp[row.skill] = (result.xp[row.skill] || 0) + Number(r.xp || 0);
+        (r.items || []).forEach(function (it) { result.items[it.id] = (result.items[it.id] || 0) + Number(it.count); });
+      }
+    });
+    return result;
+  }
   function quote(p) {
     if (isFake(p)) throw Error('只有玩家本人可以预览收藏上交');
-    var owner = p, plan = depositPlan(p), state = depositState(p), signature = JSON.stringify(plan);
+    var owner = p, state = depositState(p), selected = {}, version = 0;
+    var materialSignature = JSON.stringify(depositMaterials(p)), expires = Number(p.server.tickCount) + 6000;
     var menus = Java.loadClass('cn.xinhuo.compat.ServerMenus'), menuId = menus.containerId(p);
     var inventory = [], used = false, Stack = Java.loadClass('net.minecraft.world.item.ItemStack');
     for (var i = 0; i < 36; i++) inventory.push(p.getInventory().getItem(i).copy());
-    return {rows: plan.rows, kept: plan.kept, special: plan.special, overflow: plan.overflow,
-      reserve: reservation(p), stage: LDLevel.stage(p),
-      cancel: function () { used = true; },
-      consume: function (current) {
-        if (used) throw Error('本次预览已结束，请重新预览收藏上交');
-        used = true; // 校验失败也失效；重复请求不可消费同一预览。
-        if (!samePlayer(owner, current) || menus.containerId(current) !== menuId)
-          throw Error('本次菜单已关闭，请重新预览收藏上交');
-        if (state !== depositState(current))
-          throw Error('阶位或收藏进度已变化，本次未上交，请重新预览');
-        for (var j = 0; j < 36; j++) {
-          var stack = current.getInventory().getItem(j), before = inventory[j];
-          if (Number(stack.getCount()) !== Number(before.getCount()) || !Stack.isSameItemSameComponents(stack, before))
-            throw Error('背包已变化，本次未上交，请重新预览');
+    function validate(current) {
+      if (used) throw Error('本次预览已结束，请重新选择收藏材料');
+      if (Number(current.server.tickCount) >= expires) { used = true; throw Error('本次选择已过期，本次未上交，请重新选择'); }
+      if (!samePlayer(owner, current) || menus.containerId(current) !== menuId) {
+        used = true; throw Error('本次菜单已关闭，请重新选择收藏材料');
+      }
+      if (state !== depositState(current) || materialSignature !== JSON.stringify(depositMaterials(current))) {
+        used = true; throw Error('阶位或收藏进度已变化，本次未上交，请重新选择');
+      }
+      for (var j = 0; j < 36; j++) {
+        var stack = current.getInventory().getItem(j), before = inventory[j];
+        if (Number(stack.getCount()) !== Number(before.getCount()) || !Stack.isSameItemSameComponents(stack, before)) {
+          used = true; throw Error('背包已变化，本次未上交，请重新选择');
         }
-        var currentPlan = depositPlan(current);
-        if (signature !== JSON.stringify(currentPlan)) throw Error('上交清单已变化，本次未上交，请重新预览');
-        return currentPlan;
+      }
+    }
+    function view(current) {
+      validate(current);
+      var plan = depositPlan(current, selected), reward = allocationRewards(plan.rows);
+      plan.reward = reward; plan.version = version; plan.stage = LDLevel.stage(current);
+      plan.pointsBefore = points(current); plan.pointsAfter = plan.pointsBefore + reward.points;
+      plan.milestones = cfg.milestones.filter(function (m, i) {
+        return i >= Number(current.persistentData.getInt('liandong_col_points_claimed')) &&
+          plan.pointsBefore < Number(m.points) && plan.pointsAfter >= Number(m.points);
+      });
+      return plan;
+    }
+    return {cancel: function () { used = true; }, view: view,
+      set: function (current, id, amount, expectedVersion) {
+        validate(current);
+        if (expectedVersion !== version) throw Error('材料选择已更新，请按当前页面操作');
+        var next = {};
+        Object.keys(selected).forEach(function (key) { next[key] = selected[key]; });
+        next[id] = amount; depositPlan(current, next); selected = next; version++;
+      },
+      clear: function (current, expectedVersion) {
+        validate(current);
+        if (expectedVersion !== version) throw Error('材料选择已更新，请按当前页面操作');
+        selected = {}; version++;
+      },
+      consume: function (current, expectedVersion) {
+        validate(current);
+        used = true; // 校验失败也失效；重复请求不可消费同一预览。
+        if (expectedVersion !== version) throw Error('清单已修改，本次未上交，请重新确认');
+        return depositPlan(current, selected);
       }};
   }
-  function deposit(p, request) {
+  function deposit(p, request, expectedVersion) {
     if (isFake(p)) return null;
     if (!request || typeof request.consume !== 'function') throw Error('请先预览并确认收藏上交');
-    var plan = request.consume(p);
+    var plan = request.consume(p, expectedVersion);
     if (!plan.rows.length) {
       var empty = '没有可上交的富余材料；晋升留料、特殊物品和满档收藏已保留';
       p.tell(Text.gray(empty));
@@ -238,7 +311,7 @@ var LDCollections = (() => {
     p.getInventory().setChanged();
     plan.rows.forEach(row => { tag.putInt(row.id, tag.getInt(row.id) + row.count); });
     p.persistentData.put('liandong_col_deposit', tag);
-    var msg = '上交：' + plan.rows.map(row => row.name + '×' + row.count).join('、') + '；已保留晋升用料';
+    var msg = '上交：' + plan.rows.map(row => row.name + '×' + row.count).join('、') + '；其余物品与晋升用料保留';
     p.tell(Text.green(msg));
     check(p);
     return msg;
@@ -253,12 +326,12 @@ var LDCollections = (() => {
   }
   function guidance(row, p) {
     if (!row.first_segment) return [];
-    var hint = row.first_segment, lines = [hint.source, hint.use, row.kind === 'deposit' ? '收藏自动预留当前晋升料；设备和研究用料另留' : hint.reserve];
+    var hint = row.first_segment, lines = [hint.source, hint.use, row.kind === 'deposit' ? '按物料选择收藏交付数量，其余留给设备和研究' : hint.reserve];
     if (row.kind === 'deposit') {
       var promotion = LDLevel.cfg.civilization.promotions[String(p ? LDLevel.stage(p) + 1 : 1)];
       var reserve = promotion ? promotion.items.filter(it => it.id === row.icon)[0] : null;
       if (reserve) lines.push('收藏上交自动预留下次晋升所需 ' + row.name + '×' + reserve.count);
-      lines.push('只收未满档收藏的普通成品富余量，机器和法术书用料请自行另留');
+      lines.push('只收所选普通成品数量；晋升料自动保护，机器和法术书用料可原地保留');
       lines.push('上交累计与本人研究分别记录');
     }
     return lines;

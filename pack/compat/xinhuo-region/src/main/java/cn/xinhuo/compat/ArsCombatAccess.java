@@ -6,6 +6,8 @@ import com.hollingsworth.arsnouveau.api.spell.wrapped_caster.PlayerCaster;
 import com.hollingsworth.arsnouveau.api.spell.wrapped_caster.TileCaster;
 import com.hollingsworth.arsnouveau.common.spell.effect.EffectHarm;
 import com.hollingsworth.arsnouveau.common.spell.effect.EffectHeal;
+import com.hollingsworth.arsnouveau.common.spell.effect.EffectColdSnap;
+import com.hollingsworth.arsnouveau.common.spell.effect.EffectFlare;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
@@ -49,6 +51,8 @@ public final class ArsCombatAccess {
         // Exact singletons exclude other damage glyphs and unknown subclasses.
         if (effect == EffectHarm.INSTANCE) base = EffectHarm.INSTANCE.DAMAGE.get();
         else if (effect == EffectHeal.INSTANCE) base = EffectHeal.INSTANCE.GENERIC_DOUBLE.get();
+        else if (effect == EffectColdSnap.INSTANCE) base = EffectColdSnap.INSTANCE.DAMAGE.get();
+        else if (effect == EffectFlare.INSTANCE) base = EffectFlare.INSTANCE.DAMAGE.get();
         else return proposed;
         if (!attribution(level, shooter, context).equals("player")) return proposed;
         // input is the native float passed to attemptDamage, including Amplify/Dampen.

@@ -1,0 +1,243 @@
+{
+  "UTC": "2026-11-15T01:50:55.951711+00:00",
+  "证据等级": "仅静，非游戏运行/发布验收",
+  "检查": [
+    {
+      "项目": "前三阶既有预算逐项不变",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "十阶字段与顺序完整",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "普通属性前三阶及十阶长度",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "apothic_damage_reduction前三阶及十阶长度",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "relics_rage_glove前三阶及十阶长度",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "ars_player_effects前三阶及十阶长度",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "原保护规则保持",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "八件真实注册/模型/配方与法袍资格",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "irons_spellbooks:pyromancer_helmet精确ID",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "irons_spellbooks:pyromancer_chestplate精确ID",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "irons_spellbooks:pyromancer_leggings精确ID",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "irons_spellbooks:pyromancer_boots精确ID",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "irons_spellbooks:netherite_mage_helmet精确ID",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "irons_spellbooks:netherite_mage_chestplate精确ID",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "irons_spellbooks:netherite_mage_leggings精确ID",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "irons_spellbooks:netherite_mage_boots精确ID",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "魔法手册第4阶有实际入口",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "irons_spellbooks:pyromancer_chestplate图标",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "魔法手册第5阶有实际入口",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "irons_spellbooks:scroll_forge图标",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "魔法手册第6阶有实际入口",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "魔法手册第7阶有实际入口",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "irons_spellbooks:netherite_mage_chestplate图标",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "魔法手册第8阶有实际入口",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "irons_spellbooks:fire_rune图标",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "魔法手册第9阶有实际入口",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "irons_spellbooks:legendary_ink图标",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "魔法手册第10阶有实际入口",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "魔法路由可达十阶",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "摘要与配置同版本并公开资格",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "27_level.js语法",
+      "通过": true,
+      "证据": ""
+    },
+    {
+      "项目": "22_guild_ui.js语法",
+      "通过": true,
+      "证据": ""
+    },
+    {
+      "项目": "xh_combat_rules.js语法",
+      "通过": true,
+      "证据": ""
+    },
+    {
+      "项目": "实际成长表达式十阶越界反例修复",
+      "通过": true,
+      "证据": "{\"stage10\":300,\"stage9\":234,\"stage4\":69}\n"
+    },
+    {
+      "项目": "全部Mixin类与必要桥接类入jar",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "两个明确新Mixin已登记",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "原生最终伤害与范围写点",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "实际Java预算/资格算例",
+      "通过": true,
+      "证据": "WARN StatusConsoleListener Advanced terminal features are not available in this environment\n{\"checks\":299,\"result\":\"passed\",\"playersCreated\":0,\"serversStarted\":0}\n"
+    },
+    {
+      "项目": "只读保护 pack/kubejs/server_scripts/20_economy.js",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "只读保护 pack/kubejs/server_scripts/24_skills.js",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "只读保护 pack/kubejs/server_scripts/25_skill_feedback.js",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "只读保护 pack/kubejs/server_scripts/29_craft_discovery.js",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "只读保护 tools/scripts/datacheck.py",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "全部919既有索引一致",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "上层索引hash一致",
+      "通过": true,
+      "证据": null
+    },
+    {
+      "项目": "diff空白",
+      "通过": true,
+      "证据": ""
+    }
+  ],
+  "未验": [
+    "Mixin实际应用与Rhino加载",
+    "真实玩家施法/装备/升降阶/重登",
+    "原生属性对象未启动Bootstrap、单列失败留证",
+    "自然生产/掉落/多人/保护及经济平衡",
+    "全量datacheck和全量测试按派工未运行"
+  ]
+}

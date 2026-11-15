@@ -1,0 +1,81 @@
+{
+  "时间UTC": "2026-11-15T10:20:42.591955+00:00",
+  "HEAD": "314b922affe64f52d08ca322c35fd5d9fd4f8f1e",
+  "分支": "main",
+  "状态": "MG3完整本地实现+一次独立只读整审+集中修正完成；仅静，冻结释放，全部未提交保留；本包结束不自开下一包",
+  "实际模型与档位": "主入口元数据不可核/不可设置。候选及独审调用指定gpt-6.1-terra/high，独审运行元数据不可核；不冒认正式异模型验收。token/费用未知，不估算。",
+  "本卡写集": [
+    "pack/kubejs/config/liandong_level.json",
+    "pack/kubejs/server_scripts/xh_research.js",
+    "pack/kubejs/server_scripts/27_level.js",
+    "pack/kubejs/config/liandong_handbook.json",
+    "pack/kubejs/server_scripts/22_guild_ui.js",
+    "pack/kubejs/data/liandong/recipe/stage9/enchanter_bow_raw.json",
+    "pack/index.toml",
+    "pack/pack.toml",
+    "docs/任务/MG3-八阶魔法装备成长.md",
+    "STATUS.md本卡行",
+    "docs/任务/README.md本卡摘要",
+    "tools/reports/stage-nine-magic-growth/"
+  ],
+  "真实新增": [
+    "八阶后本人原料工作台新制Ars施法弓研究research_enchanter_bow，可替代原化工研究",
+    "唯一新配方liandong:stage9/enchanter_bow_raw：魔源块1+金块1+操纵精华1+木棍3+线3→原生默认新施法弓1，含水平镜像，不吃旧装备",
+    "本人进度、晋升/研究/本阶魔法入口与六格精华供源/铭刻/弹药法力/可选跳跃/合法龙战备战",
+    "精确target8旧v1+chemical已支付完整收据兼容；旧quote须重开",
+    "集中修正八阶试炼提示误显示旧七阶末地步行一字段；实际试炼不动"
+  ],
+  "原生复用": [
+    "施法弓与默认组件、抄写/法术箭/法力弹药",
+    "原装置升级旧弓并继承组件，原配方保留",
+    "操纵/空气精华浸魔与可复用基座催化物",
+    "跳跃戒指及现有护甲料理返程准备，不加第二研究门槛"
+  ],
+  "路线选择": "已吸收两份只读候选，比较原生钻石法术书与原料施法弓后，选远射载体及安全九格原料事件；不复刻低阶设备/法力戒指，不拿纯导航或昂贵交货冒充能力，详见流程与材料用途.md。",
+  "能力与真实代价": "新弓复用原生远射效果载体。新手合免附魔装置/核心/基座搭建，原装置该配方源耗0、已核普通匹配无另一个人阶/研究/法力门；材料展开等量不代表制作机制等价。源块4宝石，操纵精华每次中央宝石1+2000源；按钮/红石/时钟可复用。已有弓不追认，取研究须重造；新配方不迁移旧弓铭刻/附魔。无新增战力/奖励/学习豁免。",
+  "本人归属": "在线同UUID同一ServerPlayer、非FakePlayer/创造/旁观、八阶以上、有效原版CraftingMenu、事件原料与菜单格同引用、精确九格原料含镜像。持有/拾取/交易成品/队友机器/染色旧物升级不计；原料可交易。沿原eligible，不新增研究仅SURVIVAL限制；晋升及龙试炼仍原本人生存条件。",
+  "龙战衔接": "施法弓模组法术箭不承诺计龙证。仍以原本人近战/原版弓弩普通光灵箭/本人Ars书对空投射Harm两符文窄路；限定战斗新龙、至少最大生命20%有效净伤及正常战斗死亡不改。其他法术/召唤/炮台不虚称通用。",
+  "原规则兼容": "MR1/MG1/MG2及target9/其它晋升不变；target8 Lv200/龙证/2000铜/强化合金8+精英电路4+末地石32+魔源宝石8原样。精确旧工业完整已付收据可用，version/player/level/research/trial/committed/receipt/coins/items原校验尾逐字保留。旧报价签完整rule，变化后重开。",
+  "全局证书影响": "整27+加载cfg参与全局ruleFingerprint；所有旧指纹机器离线证及签发意向失配，不限八阶或魔法用户。合格本人正常上线/下线按原有有界重试链重签；合格当前在线/当前指纹合法共有人依原政策维持，缺证仍拒；不静默碰真证。",
+  "保护": "原pack写集外变更/删除0，唯一新增pack文件为本配方。Java/JAR/战力/20与CR1/经济/工坊权限/BI1算法只读；项目管理两文件及apothic_invaders保留。AC1无消费者旧壳800铜不计实际成本，EM1间接经济仍未知。",
+  "验证": {
+    "主轻检": "58项当前源表达式/旧配置标量反例；三JS/三JSON、原promotion_issues无IO定点/卡片/目标diff",
+    "独审": "一次独立只读子会话整审，亲跑匹配器13项/旧规则8项及930索引；发现1个提示错位，已集中修一字段并同步两索引，不再扩全面审",
+    "索引": "930条全负载哈希与pack.toml父hash最终一致；更新既有5项+新增配方1项，非完整发布包验收",
+    "等级": "仅静；无玩家/菜单/物品/Java/NBT模拟。正式异模型身份条件未证。完整datacheck主程序未跑，不冒称全包验收"
+  },
+  "未验": [
+    "真实配方加载/默认组件/事件时序/shift扣料/Rhino桥接",
+    "自然供源/原生铭刻/弹药法力/机动和当前预算实机联动",
+    "本人龙证/晋升事务与持久性/旧资产恢复",
+    "机器证重签/共享恢复/持续生产",
+    "多人/客户端/完整经济/长期体验",
+    "完整M1/十阶融合/完整发布包"
+  ],
+  "证据": [
+    "流程与材料用途.md",
+    "原生能力与配方确证.json",
+    "必要反例.json",
+    "必要轻检.json",
+    "独立复核/整包静审.md",
+    "集中修正核查.json",
+    "旧资格与资产影响.json",
+    "索引与保护核查.json",
+    "最终哈希.json"
+  ],
+  "最终SHA256": {
+    "pack/kubejs/config/liandong_level.json": "ab107cb058b69332beb64a2f3edafb413c625d05aac43b1fd9ab0ae0e05046da",
+    "pack/kubejs/server_scripts/xh_research.js": "c0d7d2770846d97da3d2b54b96a9b8f38e74034e70a9ced9ccd5c0dd9b27a3a5",
+    "pack/kubejs/server_scripts/27_level.js": "f350f5104be3d458d1938807c1b0f7567bf74a213b4de787e4e0ded9030a2a9f",
+    "pack/kubejs/config/liandong_handbook.json": "834ab868d02af3cb7c72e6e9dd08b662b18704ebd45dbaee029f965dd2e4ed71",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "efa748fbba3936227a3be6831b88576d0e45fcde027c2283cf2247ad0a716e93",
+    "pack/kubejs/data/liandong/recipe/stage9/enchanter_bow_raw.json": "fc761026b7a12903ae926221600e9f194513a5eb659eb9d5eee3135578cc8e96",
+    "pack/index.toml": "2b36a24efd55ef06b4c0d754acbe85e28d67de45bd8b98eec8f01cd4c9d1731f",
+    "pack/pack.toml": "d95c7c5e192f7b541a786480370b19fd2573c5c7022179d1889e2f7f88d2a7a4"
+  },
+  "索引SHA256": "2b36a24efd55ef06b4c0d754acbe85e28d67de45bd8b98eec8f01cd4c9d1731f",
+  "过程失败": "独审系统Python无tomllib，改按当前索引格式标准库核查；收口内联脚本首次缺UTF8头未执行，补头后完成，未改游戏源。独审发现的试炼提示错位已修；无游戏尝试被写成通过。",
+  "剩余阻塞": "本包静态实现无未修确定阻塞；正式异模型/真实运行/玩法证据不足，不标完整玩法验收。",
+  "授权边界": "未启客户端/服务器/反应堆/自动玩家，未读写真玩家/世界/账证/采掘断点；未提交推送部署/外发顾问，不恢复Goal/F47/dispatch。",
+  "下一步": "本包成果已冻结落盘释放，由Dot据交接协调；当前入口不自行开下一包。"
+}

@@ -1,0 +1,33 @@
+{
+  "时间UTC": "2026-11-15T06:21:46.640361+00:00",
+  "提交SHA": "314b922affe64f52d08ca322c35fd5d9fd4f8f1e",
+  "分支": "main",
+  "状态": "保留所有既有未提交成果；本卡最终修后源码与索引冻结，认领已释放。未提交推送部署。",
+  "实际模型与推理档": "主/子入口具体型号档位不可核，正式异模型条件未证；用量费用未知。",
+  "最终文件SHA256": {
+    "pack/kubejs/config/liandong_level.json": "42eed681bb4809ae96b771c3310d93b6015ce40ea8e2fdf7dbdeb4f8d8f8e58e",
+    "pack/kubejs/server_scripts/xh_research.js": "7c5339cb979715b59929aa7ff8785779406fb957b6213e37fb4bbe3091a4e78f",
+    "pack/kubejs/server_scripts/27_level.js": "6e1f89811047b2be448cfa8570ef1f9a9b6a7de721952416ad9f94a8ee55422a",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "a45863db356cd03f2f48310fe6da2604fb434966417be6195c5c2ef31e63593e",
+    "pack/kubejs/config/liandong_handbook.json": "fad30d03c4451b327c03008d9f5d08ded5e2b97bb2c63a8e976e230404bc0e0e",
+    "pack/index.toml": "895c1f52d275fa61250ee13d2f9671180f5e732861e048742be16950ec9bc48e",
+    "pack/pack.toml": "b92b0424d7eaf72b09c1b0786c9c674c6f47fdd36538a63c188900168d70cdbc",
+    "docs/任务/MR1-中期魔法研究替代.md": "bbf1c8f89211aba75a7145d51f19ff4f73f8856d9e76767f69876afd1da6c1b6",
+    "STATUS.md": "7ea82ca0b4c4c3f68fc5b4426f1d1e71a227cdcec9b1c4d400fd0fd7f902ed63",
+    "docs/任务/README.md": "0e8017d9f1ba26030f80f63b6e9f8f793a73a5b1f46e5c75a350d4fa9539063b",
+    "tools/reports/magic-promotion-choice/整包交接.md": "abb0d06756ed7600bb3f2e325e58ece80fdb62260a34f7394e9e4e3505a6a2b0",
+    "tools/reports/magic-promotion-choice/认领基准.json": "892380e77377351e85bdf699fe368e5022c8725074faba6f7872a4b215fea554",
+    "tools/reports/magic-promotion-choice/待复核冻结SHA.json": "48c53b2dbf5fe7cc973acd47e64160b8cb6c144a6d39c62b69d3c187dcac5e39",
+    "tools/reports/magic-promotion-choice/事件与离线证影响.json": "75f783ec803f06939ae18ad1da23d6466bb644bd61751e716578caa4a9e953f3",
+    "tools/reports/magic-promotion-choice/纯状态反例.json": "25b280f47bf24770ae36ed6a294fd141706c54b31cc19c6d2c972250f4f72a5f",
+    "tools/reports/magic-promotion-choice/必要静检.json": "023e748ccedffc76a21f33577556e0c5b121ec53b619f42e26bd9566514fb6de",
+    "tools/reports/magic-promotion-choice/索引与保护核对.json": "5ec0e2e35cedcf3c3bfcedea7e4b2745271d2fa9c4d05f407ce2954c066fc77d",
+    "tools/reports/magic-promotion-choice/配方核查/结论.json": "edd23462629f455e7149de02277be2e8e8385a1ad873fd84801cf53dccb42869",
+    "tools/reports/magic-promotion-choice/独立复核/独立反例.json": "d6a292a7e5b2cb5bce41dcb8f86b8748ef9f7328d5d3b2a193a30363fc5f3c3c",
+    "tools/reports/magic-promotion-choice/独立复核/整包静审.json": "28032b3a0334c5d66f9e719d2ac1382213c1609710c0bf576c7f202e459b08d2"
+  },
+  "复核差异": "独立整包所审初冻xh_research后有一次已授权引用身份窄修，最终以上述修后SHA为准；另外四源仍为所审版本。",
+  "证据等级": "仅静",
+  "剩余": "真实制造、原生运行、两路晋升/钱料/重登/重放、离线重签共享、多人/经济与体验未验；本轮禁起游戏，未执行。",
+  "下一步": "交协调安排有界真实运行证据，不扩其余八晋升，不恢复Goal/F47。"
+}

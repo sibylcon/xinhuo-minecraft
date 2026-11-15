@@ -1,0 +1,74 @@
+{
+  "等级": "静",
+  "必要轻检": [
+    {
+      "命令": "node --check pack/kubejs/server_scripts/xh_research.js",
+      "返回码": 0,
+      "输出": ""
+    },
+    {
+      "命令": "node --check pack/kubejs/server_scripts/27_level.js",
+      "返回码": 0,
+      "输出": ""
+    },
+    {
+      "命令": "node --check pack/kubejs/server_scripts/22_guild_ui.js",
+      "返回码": 0,
+      "输出": ""
+    },
+    {
+      "命令": "python3 tools/scripts/cardcheck.py docs/任务/MG1-中高阶魔法生产成长.md",
+      "返回码": 0,
+      "输出": "✓ MG1-中高阶魔法生产成长.md\n"
+    },
+    {
+      "命令": "JSON解析 pack/kubejs/config/liandong_level.json",
+      "返回码": 0
+    },
+    {
+      "命令": "JSON解析 pack/kubejs/config/liandong_handbook.json",
+      "返回码": 0
+    },
+    {
+      "命令": "当前七文件SHA对冻结清单",
+      "返回码": 0,
+      "文件数": 7
+    },
+    {
+      "命令": "Node现源布尔式/标量反例",
+      "返回码": 0,
+      "检查数": 79,
+      "证据": "定点反例.json",
+      "限制": "不构造或模拟玩家，不加载游戏"
+    },
+    {
+      "命令": "本批8物品及收获魔符显式使用门",
+      "返回码": 0,
+      "列明门": {
+        "ars_nouveau:basic_spell_turret": "未列单独门",
+        "ars_nouveau:agronomic_sourcelink": "未列单独门",
+        "ars_nouveau:source_jar": "未列单独门",
+        "ars_nouveau:relay": "未列单独门",
+        "ars_nouveau:dominion_wand": "未列单独门",
+        "ars_nouveau:scribes_table": "未列单独门",
+        "ars_nouveau:spell_turret": "未列单独门",
+        "ars_nouveau:timer_spell_turret": "未列单独门"
+      },
+      "收获魔符": {
+        "required_stage": 1,
+        "依据": "XH14开拓生产辅助：土之精华与铁锄学习，配合新手书触碰收获；不替代本人研究"
+      },
+      "说明": "六阶零基5满足显式门，不代表全部隐藏条件或自然取得实测"
+    }
+  ],
+  "通过": true,
+  "未跑": "按Dot本轮轻检与不扩测授权，未跑会扩大扫描及写其它报告的全量datacheck；既有检查框架未改。无配方/标签/JAR/模组清单改动。没有游戏/客户端/服务器/反应堆/模拟玩家或真档读写。",
+  "安装桥接SHA复核": {
+    "test-server/mods/kubejs-neoforge-2101.7.2-build.377.jar": "df9a8458b1f83fed06ba54684977911795a5153a462b81a610895f5b1f2f0cbf",
+    "test-server/libraries/net/neoforged/neoforge/21.1.264/neoforge-21.1.264-server.jar": "0268b2905672e236bf53a60e2560c6621f4b1ff80fc0512ba8e47dcce25e57fe",
+    "test-server/mods/ars_nouveau-1.21.1-5.13.3.jar": "45c1b6022d8e63464177c1f822bda22c3d6fb66970857fd7677e4e3ccffd259f"
+  },
+  "过程检查修正": "初次包装轻检把cardcheck成功输出误要求为空，正确输出是✓；没有功能失败，修正包装断言后复查成功。",
+  "JS格式与JSON不能证明": "原生事件、Rhino字段/类适配、shift制造/晋升、真实源耗/收获/升级、共享/持久化/重签/端人久均未验",
+  "模型及档位费用": "不可核，不根据Codex品牌推测型号，不估算token或费用"
+}

@@ -194,6 +194,7 @@ var LDServices = (() => {
     return message;
   }
   return {cfg: cfg, cost: cost, preview: preview, quote: quote, validate: validate, receipt: receipt,
+    checkedDestination: (p, key) => destination(p, row(p, key)),
     paid: paid, refundable: refundable, refunded: refunded, confirm: confirm, refund: refund,
     maintain: maintain,
     forget: p => { delete quotes[String(p.uuid)]; }};

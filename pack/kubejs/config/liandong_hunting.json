@@ -46,6 +46,59 @@
         "minecraft:witch",
         "minecraft:enderman"
       ]
+    },
+    "hunting_5": {
+      "stage": 4,
+      "monsters": [
+        "minecraft:stray",
+        "minecraft:spider",
+        "minecraft:bogged",
+        "minecraft:cave_spider"
+      ],
+      "sectors": [
+        {
+          "id": "frost",
+          "name": "北线 · 霜弩遗迹",
+          "min_z": -1024,
+          "max_z": -1,
+          "loot_table": "liandong:hunting/supply_6",
+          "spawns": [
+            {
+              "type": "minecraft:stray",
+              "weight": 80,
+              "min": 1,
+              "max": 2
+            },
+            {
+              "type": "minecraft:spider",
+              "weight": 40,
+              "min": 1,
+              "max": 2
+            }
+          ]
+        },
+        {
+          "id": "venom",
+          "name": "南线 · 瘴箭遗迹",
+          "min_z": 0,
+          "max_z": 1024,
+          "loot_table": "liandong:hunting/supply_5",
+          "spawns": [
+            {
+              "type": "minecraft:bogged",
+              "weight": 80,
+              "min": 1,
+              "max": 2
+            },
+            {
+              "type": "minecraft:cave_spider",
+              "weight": 40,
+              "min": 1,
+              "max": 2
+            }
+          ]
+        }
+      ]
     }
   }
 }

@@ -38,7 +38,58 @@ var LDShop = (() => {
     return x && x.version===1 && x.active && x.active.definition && x.active.definition.version===1 &&
       x.active.definition.phases && x.active.definition.phases.length===3 && x.active.done && x.active.done.length===3 &&
       x.active.done.every(r=>r && r.length===2) && x.active.definition.phases.every(r=>r.items && r.items.length===2) &&
-      x.active.definition.rewards && x.active.definition.rewards.length===2;
+      x.active.definition.rewards && x.active.definition.rewards.length===2 &&
+      ((Number(x.active.definition.revision||1)<3 && x.active.rewardIndex===undefined) || (Number.isInteger(x.active.rewardIndex) && x.active.rewardIndex>=0 && x.active.rewardIndex<2));
+  }
+  // 只计算项目状态及物料清单；库存预演、提交和恢复沿用 transact。
+  function projectChange(previous, kind, key, today, newToken) {
+    var project=copy(previous || {version:1, active:null, completed:{}, lastStartWeek:null}), removed=[], added=[];
+    if (project.version !== 1 || !project.completed) throw Error('项目存档版本不兼容，请联系管理员');
+    if (kind==='project_start') {
+      var startParts=String(key).split('|'), projectId=startParts[0], startDay=today, definition=projectCfg[projectId];
+      if (project.active) throw Error('请先完成当前项目再选择');
+      if (project.lastStartDay && String(project.lastStartDay)>=startDay) throw Error('今天已开始过项目，明天可再次选择');
+      if (!definition || definition.version!==1) throw Error('项目不可用');
+      // 新项目先选成果，再快照对应的三段账单；旧快照不读当前配置。
+      var chosen=null, frozen=copy(definition);
+      if (Number(definition.revision||0)>=3) {
+        chosen=startParts.length===2 && (startParts[1]==='0' || startParts[1]==='1') ? Number(startParts[1]) : null;
+        if (chosen===null || !frozen.rewards[chosen] || !frozen.rewards[chosen].phases) throw Error('请先选择本次筹备成果');
+        frozen.phases=copy(frozen.rewards[chosen].phases);
+      } else if (startParts.length!==1) throw Error('项目已变化，请重新打开');
+      project.active={id:projectId,token:newToken,definition:frozen,done:[[false,false],[false,false],[false,false]]};
+      if (chosen!==null) project.active.rewardIndex=chosen;
+      if (!projectValid(project)) throw Error('项目定义不兼容');
+      project.lastStartDay=startDay;
+    } else {
+      if (!projectValid(project)) throw Error('项目记录不可用，请联系管理员');
+      var parts=String(key).split('|'), active=project.active;
+      if (parts.length!==3 || parts[0]!==active.token) throw Error('项目已变化，请重新打开');
+      // 旧入口 Number('')/Number(' ') 会当作0；先仅接受单字符0或1，再转数值。
+      if (parts[2]!=='0' && parts[2]!=='1') throw Error('项目选项无效');
+      var index=Number(parts[2]), phase=projectPhase(active);
+      if (!Number.isInteger(index) || index<0 || index>1) throw Error('项目选项无效');
+      if (kind==='project_deliver') {
+        if (parts[1] !== String(phase)) throw Error('项目阶段已变化，请重新打开');
+        if (phase>=3 || active.done[phase][index]) throw Error('该项已交付或项目已完成');
+        var material=active.definition.phases[phase].items[index];
+        removed.push(copy(material));
+        active.done[phase][index]=true;
+      } else {
+        if (phase!==3 || parts[1]!=='claim') throw Error('请先完成全部阶段');
+        // revision 1/2 没有 rewardIndex，继续保留原来的结算时二选一。
+        if (active.rewardIndex!==undefined && index!==active.rewardIndex) throw Error('请领取开始时选择的成果');
+        var result=active.definition.rewards[index];
+        added=copy(result.items);
+        project.rewardCounts=project.rewardCounts||{};
+        var resultKey=active.id+'|'+Number(active.definition.revision||1)+'|'+index;
+        project.rewardCounts[resultKey]=Number(project.rewardCounts[resultKey]||0)+1;
+        project.lastCompletion={id:active.id,name:active.definition.name,revision:Number(active.definition.revision||1),reward:result.name,index:index,day:today};
+        project.completed[active.id]=Number(project.completed[active.id]||0)+1;
+        project.active=null;
+      }
+    }
+    return {project:project,removed:removed,added:added};
   }
   function quota(p) {
     var q={daily_orders:cfg.daily_orders,daily_copper:cfg.daily_copper}, lv=LDLevel.level(p);
@@ -181,21 +232,100 @@ var LDShop = (() => {
     var saved=NbtIo.readCompressed(String(server.getWorldPath(LevelResource.ROOT))+'/data/puffish_skills.dat',NbtSize.unlimitedHeap());
     if(!saved.getCompound('data').getCompound('players').getCompound(String(p.uuid)).equals(expected))throw Error('技能存档写入核验失败，交易锁定等待恢复');
   }
+  function hasPending(p) { return !!(ledger && ledger.pending[String(p.uuid)]); }
+  // 独立的锁定收据槽；未注册为技能类别，无经验/点数/节点，不出现在技能页。
+  // 0.19.2 PlayerData读写保留未配置的category；每人只保留一个，随XP同文件落盘。
+  var receiptPrefix = 'liandong:reward_receipt_v1_';
+  function rewardReceipt(tag) {
+    var categories = tag.getCompound('categories'), found = '';
+    categories.getAllKeys().forEach(k => {
+      k = String(k);
+      if (k.indexOf(receiptPrefix) !== 0) return;
+      var data = categories.getCompound(k);
+      if (found || data.getBoolean('unlocked') || data.getInt('experience') !== 0 || data.getInt('level') !== 0 ||
+          !data.getCompound('points').isEmpty() || !data.getList('unlocked_skills', 8).isEmpty())
+        throw Error('技能奖励收据异常，保留数据待核');
+      found = k.slice(receiptPrefix.length);
+      if (!/^[a-f0-9-]{36}$/.test(found)) throw Error('技能奖励收据无效');
+    });
+    return found;
+  }
+  function skillReward(p, cat, amount) {
+    if (!amount) return null;
+    if (LDSkills.CATS.indexOf(cat) < 0 || !Number.isInteger(amount) || amount < 0) throw Error('技能奖励定义无效');
+    var current = new Compound(); Skills.exportPlayerData(p, current);
+    return {cat:cat, amount:amount, previousReceipt:rewardReceipt(current)};
+  }
+  function awardSkillReward(p, pending) {
+    var r = pending.skillReward;
+    if (!r) return;
+    if (LDSkills.CATS.indexOf(r.cat) < 0 || !Number.isInteger(r.amount) || r.amount <= 0 ||
+        typeof r.previousReceipt !== 'string' || !/^[a-f0-9-]{36}$/.test(pending.tx)) throw Error('技能奖励日志无效');
+    var current = new Compound(); Skills.exportPlayerData(p, current);
+    var receipt = rewardReceipt(current);
+    if (receipt === pending.tx) return;
+    if (receipt !== r.previousReceipt) throw Error('技能奖励收据不连续，保留数据待核');
+    // 同一同步调用中写XP与收据；无落盘/延迟回调间隙。恢复只前向追加一次。
+    try {
+      LDSkills.experience(r.cat).addTotal(p, r.amount);
+      var marked = new Compound(); Skills.exportPlayerData(p, marked);
+      var categories = marked.getCompound('categories');
+      if (receipt) categories.remove(receiptPrefix + receipt);
+      categories.put(receiptPrefix + pending.tx, new Compound());
+      marked.put('categories', categories);
+      Skills.importPlayerData(p, marked);
+      var check = new Compound(); Skills.exportPlayerData(p, check);
+      if (rewardReceipt(check) !== pending.tx) throw Error('技能奖励收据未确认');
+    } catch (err) {
+      // 仅回滚本同步调用；current是刚导出的当前态，绝不使用pending历史快照。
+      Skills.importPlayerData(p, current);
+      throw err;
+    }
+  }
+  function clearPending(id) {
+    var pending = ledger.pending[id]; delete ledger.pending[id];
+    try { persist(); } catch (err) { ledger.pending[id] = pending; throw err; }
+  }
+  function completeReward(p, pending) {
+    awardSkillReward(p, pending);
+    flushSkills(p.server, p);
+    clearPending(String(p.uuid));
+  }
   function recover(p) {
     if(!ledger)load(p.server);
     var id=String(p.uuid),pending=ledger.pending[id];if(!pending)return;
-    var hadMarket=!!ledger.market, marketBefore=copy(ledger.market||{day:'',s:{}}), playerBefore=ledger.players[id];
-    try {
-      if(String(p.getPersistentData().getString('liandong_shop_tx'))!==pending.tx){
-        // 技能写盘先完成；它失败时不能提前扣卖量，否则重试会重复扣除。
-        if(pending.beforeSkills){Skills.importPlayerData(p,Java.loadClass('net.minecraft.nbt.TagParser').parseTag(pending.beforeSkills));flushSkills(p.server,p);}
-        ledger.players[id]=pending.before;undoMarket(pending);
+    var committed=String(p.getPersistentData().getString('liandong_shop_tx'))===pending.tx;
+    if (pending.version !== 2 && !committed && pending.beforeSkills) {
+      // 旧日志没有技能同存收据：无法区分奖励与后来合法经验，禁止覆盖或猜测补发。
+      if (!pending.review) {
+        var current = new Compound(); Skills.exportPlayerData(p, current);
+        pending.review = {reason:'legacy_skill_snapshot_ambiguous', currentSkills:String(current),
+          currentData:String(p.getPersistentData()), observedTx:String(p.getPersistentData().getString('liandong_shop_tx'))};
+        try { persist(); } catch (err) { delete pending.review; throw err; }
       }
-      delete ledger.pending[id];persist();
-    }catch(err){
-      ledger.players[id]=playerBefore;ledger.pending[id]=pending;
-      if(hadMarket)ledger.market=marketBefore;else delete ledger.market;
-      throw err;
+      console.error('[公会] 旧奖励事务需核对，已保留原日志及当前证据 '+pending.tx);
+      p.tell('§e历史奖励记录待核对；当前经验保留，升级铜币暂缓结算。');
+      return;
+    }
+    // 未知新版不可按旧协议清理。
+    if (pending.version && pending.version !== 2) throw Error('未知奖励事务版本，保留日志待核');
+    if (committed) {
+      completeReward(p, pending);
+    } else {
+      if (pending.version === 2 && pending.skillReward) {
+        var current = new Compound(); Skills.exportPlayerData(p, current);
+        if (rewardReceipt(current) === pending.tx) throw Error('技能奖励已存在但玩家提交标记缺失，保留日志待核');
+      }
+      var hadMarket=!!ledger.market, marketBefore=copy(ledger.market||{day:'',s:{}}), playerBefore=ledger.players[id];
+      try {
+        // v2在玩家提交前绝不发事务XP，恢复不导入历史技能数据。
+        ledger.players[id]=pending.before;undoMarket(pending);
+        clearPending(id);
+      } catch(err) {
+        ledger.players[id]=playerBefore;ledger.pending[id]=pending;
+        if(hadMarket)ledger.market=marketBefore;else delete ledger.market;
+        throw err;
+      }
     }
     console.info('[公会] 恢复事务 '+pending.tx);
   }
@@ -246,37 +376,17 @@ var LDShop = (() => {
       money(a,-g.cost);add(a,g.item,g.count);
     } else if(kind==='project_start' || kind==='project_deliver' || kind==='project_claim') {
       if (!(p instanceof ServerPlayer) || p instanceof FakePlayer || p.isCreative() || p.isSpectator()) throw Error('请用本人生存角色办理薪传项目');
-      var project = next.legacy_project || {version:1, active:null, completed:{}, lastStartWeek:null};
-      if (project.version !== 1 || !project.completed) throw Error('项目存档版本不兼容，请联系管理员');
-      if (kind==='project_start') {
-        var startDay=day(), definition=projectCfg[String(key)];
-        if (LDLevel.stage(p)<9) throw Error('达到薪传阶后可以开始项目');
-        if (project.active) throw Error('请先完成当前项目再选择');
-        if (project.lastStartDay && String(project.lastStartDay)>=startDay) throw Error('今天已开始过项目，明天可再次选择');
-        if (!definition || definition.version!==1) throw Error('项目不可用');
-        project.active={id:String(key),token:String(Java.loadClass('java.util.UUID').randomUUID()),definition:copy(definition),done:[[false,false],[false,false],[false,false]]};
-        if (!projectValid(project)) throw Error('项目定义不兼容');
-        project.lastStartDay=startDay;
-      } else {
-        if (!projectValid(project)) throw Error('项目记录不可用，请联系管理员');
-        var parts=String(key).split('|'), active=project.active;
-        if (parts.length!==3 || parts[0]!==active.token) throw Error('项目已变化，请重新打开');
-        var index=Number(parts[2]), phase=projectPhase(active);
-        if (!Number.isInteger(index) || index<0 || index>1) throw Error('项目选项无效');
-        if (kind==='project_deliver') {
-          if (parts[1] !== String(phase)) throw Error('项目阶段已变化，请重新打开');
-          if (phase>=3 || active.done[phase][index]) throw Error('该项已交付或项目已完成');
-          var material=active.definition.phases[phase].items[index];
-          remove(a,material.id,Number(material.count));
-          active.done[phase][index]=true;
-        } else {
-          if (phase!==3 || parts[1]!=='claim') throw Error('请先完成全部阶段');
-          active.definition.rewards[index].items.forEach(row=>add(a,row.id,Number(row.count)));
-          project.completed[active.id]=Number(project.completed[active.id]||0)+1;
-          project.active=null;
-        }
-      }
-      next.legacy_project=project;
+      if (kind==='project_start' && LDLevel.stage(p)<9) throw Error('达到薪传阶后可以开始项目');
+      var change=projectChange(next.legacy_project,kind,key,day(),kind==='project_start' ? String(Java.loadClass('java.util.UUID').randomUUID()) : null);
+      change.removed.forEach(row=>remove(a,row.id,Number(row.count)));
+      change.added.forEach(row=>add(a,row.id,Number(row.count)));
+      next.legacy_project=change.project;
+    } else if(['coop_start','coop_join','coop_deliver','coop_leave','coop_claim'].indexOf(kind)>=0) {
+      if (!(p instanceof ServerPlayer) || p instanceof FakePlayer || p.isCreative() || p.isSpectator()) throw Error('请用本人生存角色办理协作工程');
+      var cooperative=XHCooperative.change(ledger,XHCooperative.actor(p),kind,key,String(Java.loadClass('java.util.UUID').randomUUID()));
+      cooperative.removed.forEach(row=>remove(a,row.id,row.count));
+      cooperative.added.forEach(row=>add(a,row.id,row.count));
+      next.cooperative_project=cooperative.state;
     } else if(kind==='promotion') {
       promotion=XHPromotion.validate(p,key);
       promotion.items.forEach(row=>remove(a,row.id,row.count));
@@ -293,19 +403,19 @@ var LDShop = (() => {
       if(got<1)throw Error('最近收得太多了，过两天价钱会回来。');
       remove(a,o.item,o.count);money(a,got);
     } else throw Error('未知交易');
-    var oldSkills=new Compound();Skills.exportPlayerData(p,oldSkills);
     var oldData=p.getPersistentData().copy();
     var tx=String(Java.loadClass('java.util.UUID').randomUUID());
-    var gained=0, applied=false;
+    var gained=reward==='practice'?LDSkills.orderXpAmount(p,o.skill):0, applied=false;
+    var xpReward=skillReward(p, o && o.skill, gained);
     try {
-      ledger.players[id]=next;ledger.pending[id]={tx:tx,before:before,beforeSkills:String(oldSkills),kind:kind,key:key};
+      ledger.players[id]=next;ledger.pending[id]={version:2,tx:tx,before:before,skillReward:xpReward,kind:kind,key:key};
+      if(cooperative) {ledger.pending[id].cooperativeRun=cooperative.run;ledger.pending[id].cooperativeEvidence=cooperative.evidence;}
       if(kind==='syssell') {
         var m=market(today);m.s[key]=(m.s[key]||0)+1;
         ledger.pending[id].marketSale={key:key,day:m.day};
       }
       persist();
       applied=true;apply(p,a);
-      if(reward==='practice')gained=LDSkills.orderXp(p,o.skill);
       if(kind==='sell')LDLevel.award(p,commissionId(o),today+key);
       if(kind==='promotion')XHPromotion.paid(p,promotion,tx);
       if(kind==='service')LDServices.paid(p, service);
@@ -313,7 +423,7 @@ var LDShop = (() => {
       p.getPersistentData().putString('liandong_shop_tx',tx);
     } catch(e) {
       if(applied){
-        apply(p,original);Skills.importPlayerData(p,oldSkills);
+        apply(p,original);
         var data=p.getPersistentData(), keys=[];data.getAllKeys().forEach(k=>keys.push(String(k)));
         keys.forEach(k=>data.remove(k));data.merge(oldData);
       }
@@ -326,20 +436,21 @@ var LDShop = (() => {
     }
     // 技能与玩家库存分别落盘后才清理日志。崩溃时登录恢复识别是否已提交。
     // Skills保存在独立SavedData；先落盘，再保存库存提交标记。
-    // 若库存未提交，重连以日志中的beforeSkills恢复，避免订单经验与技能存档脱节。
+    // 先确认库存提交，再用技能同存收据结算经验；pending期间不结算技能铜币。
     flushSkills(server,p);
     savePlayer(server, p, saveAdapter);
-    delete ledger.pending[id];persist();
+    completeReward(p, ledger.pending[id]);
     var delta = promotion ? -promotion.coins : service ? (kind === 'service' ? -service.cost : service.cost) :
-      kind === 'syssell' ? got : kind === 'sell' ? o.pay : kind === 'bounty' || kind.indexOf('project_') === 0 ? 0 : -g.cost;
+      kind === 'syssell' ? got : kind === 'sell' ? o.pay : kind === 'bounty' || kind.indexOf('project_') === 0 || kind.indexOf('coop_') === 0 ? 0 : -g.cost;
     console.info('[ldtel] trade '+String(p.getGameProfile().getName())+' '+kind+' '+key+' '+delta);
     if(kind==='promotion')return '已晋升文明'+levelCfg.stage_names[promotion.target]+'，可使用本阶设备和装备。';
     if(kind==='service')return '行程已付款：'+service.name+'，'+service.cost+' 铜。';
     if(kind==='service_refund')return '行程已退款，返还 '+service.cost+' 铜。';
     if(kind==='bounty')return '本周悬赏奖励已领取：骸骨印记 ×'+g.count+'。';
-    if(kind==='project_start')return '项目已开始；按阶段交付材料。';
+    if(kind.indexOf('coop_')===0)return '协作记录已提交；共享进度与本人材料权益已更新。';
+    if(kind==='project_start')return '项目已开始；按所选成果的三阶段清单交付。';
     if(kind==='project_deliver')return '材料已交付，项目进度已记录。';
-    if(kind==='project_claim')return '项目完成，所选补给已领取。';
+    if(kind==='project_claim')return '项目完成，所选成果已领取并记入个人记录。';
     if(kind==='syssell')return '成交，得 '+got+' 铜。现价 '+price(key,today)+' 铜。';
     if(kind==='sysbuy'||kind==='islebuy')return '购买成功。';
     return '成交'+(gained>0?'，'+cfg.skill_names[o.skill]+'经验 +'+gained:'')+'。今天 '+next.orders+'/'+quota(p).daily_orders+' 单，收入 '+next.earned+'/'+quota(p).daily_copper+' 铜。';
@@ -356,7 +467,7 @@ var LDShop = (() => {
     } catch (err) { console.error('[公会] 图形菜单打开失败，回退聊天菜单：'+err); }
     textMenu(p);
   }
-  return {quota:quota,bountyWeek:bountyWeek,bounties:bounties,bountyState:bountyState,bountyLocation:bountyLocation,load:load,recover:recover,transact:transact,projectView:projectView,projectDefinitions:projectDefinitions,projectPhase:projectPhase,projectValid:projectValid,menu:menu,textMenu:textMenu,today:day,todayOrders:todayOrders,category:category,cfg:cfg,cats:cats,snapshot:snapshot,apply:apply,savePlayer:savePlayer,balance:balance,money:money,price:price,featured:featured,getLedger:()=>ledger,persist:persist};
+  return {hasPending:hasPending,skillReward:skillReward,completeReward:completeReward,quota:quota,bountyWeek:bountyWeek,bounties:bounties,bountyState:bountyState,bountyLocation:bountyLocation,load:load,recover:recover,transact:transact,projectView:projectView,projectDefinitions:projectDefinitions,projectPhase:projectPhase,projectValid:projectValid,menu:menu,textMenu:textMenu,today:day,todayOrders:todayOrders,category:category,cfg:cfg,cats:cats,snapshot:snapshot,apply:apply,savePlayer:savePlayer,balance:balance,money:money,price:price,featured:featured,getLedger:()=>ledger,persist:persist};
 })();
 ServerEvents.loaded(e=>{LDShop.load(e.server);console.info('[公会] 账本已加载；订单与六系技能接口就绪');});
 PlayerEvents.loggedIn(e=>{LDShop.recover(e.player);});

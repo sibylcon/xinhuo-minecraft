@@ -2857,13 +2857,13 @@
         "name": "御能",
         "level": 100,
         "technology": "基础工厂升级、能源缓冲与 AE2 基础存储",
-        "magic": "高级仪式/法术强化",
+        "magic": "基础法术炮塔定点收获、自然供源与可选传源；原仪式/护甲/远征耗材继续可用",
         "adventure": "地下花园探索、猎场 IV（V/VI 尚未配置）",
         "learn": "富集工厂与储能，探索 AE2 基础存储及其供电",
         "growth": "本阶等级资格、个人研究与收益可见，后续等级不自动授阶",
         "content": "Mekanism 富集工厂与能源缓冲；AE2 基础存储；地下花园原生装备与猎场 IV",
         "loop": "采集或探索取得投入，生产与实战消耗，产物用于研究、订单或下一阶准备",
-        "research_direction": "六阶后续研究尚未配置",
+        "research_direction": "六升七研究任选：本人制造ME驱动器与终端，或按原料配方制造基础法术炮塔；不证明运行",
         "trial_direction": "猎场 IV 本人再次步行并有效参与自然骷髅；不要求六阶设备或新世界",
         "status": "五阶本人制造、猎场 IV 本人试炼与交付达成后可晋升；设备运行与实际体验未验"
       },
@@ -2872,13 +2872,13 @@
         "name": "破界",
         "level": 130,
         "technology": "高级矿物处理、AE2 自动合成",
-        "magic": "元素与维度材料",
+        "magic": "炼金坩埚与卷轴锻造台：分级制墨、触媒选卷轴、探索与法术书准备；原魔源与配装路线保留",
         "adventure": "末地、暮色后段、猎场 VII",
-        "learn": "自动合成请求或维度材料加工，理解配方依赖",
+        "learn": "按需选择高级矿物/自动合成，或分级墨水与卷轴工坊；理解输入、消耗和实际用途",
         "growth": "本阶等级资格、个人研究与收益可见，后续等级不自动授阶",
         "content": "高级矿物处理、AE2 自动合成；元素与维度材料；末地、暮色后段、猎场 VII",
         "loop": "采集或探索取得投入，生产与实战消耗，产物用于研究、订单或下一阶准备",
-        "research_direction": "高级矿物与AE2自动合成、维度元素材料方向",
+        "research_direction": "七升八研究任选：本人制造净化室+AE2合成单元，或原料工作台制造炼金坩埚+卷轴锻造台；仅证明制造",
         "trial_direction": "六阶本人暮色步行探索；猎场VI/VII尚未配置",
         "status": "六升七配置与七阶部分用途已落盘；运行与完整内容待验证"
       },
@@ -2887,15 +2887,15 @@
         "name": "化境",
         "level": 165,
         "technology": "高级电网/裂变、通量网络",
-        "magic": "复合仪式",
+        "magic": "原料新制施法弓研究可替代化工；原生铭刻远射与可选跳跃戒指备战，原预算不变",
         "adventure": "高阶首领、猎场 VIII",
         "learn": "电网隔离与裂变安全或复合仪式，理解风险控制",
         "growth": "本阶等级资格、个人研究与收益可见，后续等级不自动授阶",
         "content": "高级电网/裂变、通量网络；复合仪式；高阶首领、猎场 VIII",
         "loop": "采集或探索取得投入，生产与实战消耗，产物用于研究、订单或下一阶准备",
-        "research_direction": "裂变与电网、复合仪式及高阶供应方向",
-        "trial_direction": "七阶本人末地步行探索；猎场VIII尚未配置",
-        "status": "七升八和通量用途已配置；真实运行、共享及完整八阶未验"
+        "research_direction": "化工两设备或本人原料新制施法弓任选；龙战、等级与钱料另须满足",
+        "trial_direction": "八阶本人生存参与限定来源末地龙，以已支持手段累计至少该龙最大生命20%有效净伤，并完成该龙正常战斗死亡",
+        "status": "八升九魔法/工业研究选择已配置，仅静；真实施法、机动、龙战及完整八阶未验"
       },
       {
         "stage": 8,
@@ -3116,11 +3116,12 @@
       },
       "5": {
         "stage": 5,
-        "id": "xh_stage6:promotion_v1",
+        "id": "xh_stage6:promotion_v2_magic_choice",
         "enabled": true,
         "level": 100,
         "research_any": [
-          "xh_stage6:research_industry"
+          "xh_stage6:research_industry",
+          "xh_stage6:research_magic_equipment"
         ],
         "trial": "xh_stage6:trial_hunting_4_skeleton",
         "coins": 650,
@@ -3143,7 +3144,8 @@
           }
         ],
         "research_details": {
-          "xh_stage6:research_industry": "五阶本人亲手合成冶金灌注机和富集室；仅证明制造，不证明供电或运行。"
+          "xh_stage6:research_industry": "五阶本人亲手合成冶金灌注机和富集室；仅证明制造，不证明供电或运行。",
+          "xh_stage6:research_magic_equipment": "五阶本人在工作台亲手合成附魔装置和仪式火盆；购买、代制和委托装配不计，仅证明制造，不证明运行。"
         },
         "trial_details": "五阶本人从猎场IV安全落点再次步行探索，并有效参与击败自然骷髅。",
         "trial_criteria": {
@@ -3161,11 +3163,12 @@
       },
       "6": {
         "stage": 6,
-        "id": "xh_stage7:promotion_v1",
+        "id": "xh_stage7:promotion_v2_magic_choice",
         "enabled": true,
         "level": 130,
         "research_any": [
-          "xh_stage7:research_storage"
+          "xh_stage7:research_storage",
+          "xh_stage7:research_spell_turret"
         ],
         "trial": "xh_stage7:trial_twilight_walk",
         "coins": 900,
@@ -3188,7 +3191,8 @@
           }
         ],
         "research_details": {
-          "xh_stage7:research_storage": "六阶本人亲手合成 ME 驱动器和终端；仅证明制造，不证明供电、联网或运行。"
+          "xh_stage7:research_storage": "六阶本人亲手合成 ME 驱动器和终端；仅证明制造，不证明供电、联网或运行。",
+          "xh_stage7:research_spell_turret": "六阶后本人在有效工作台以魔源宝石4、金锭4、红石块1按原配方制造基础法术炮塔；旋转炮塔还原、购买、代制不计。仅证明制造，不证明施法、供源或自动收获。"
         },
         "trial_details": "六阶本人在暮色森林步行探索，累计至少24米并离起点至少20米。",
         "trial_criteria": {
@@ -3199,11 +3203,12 @@
       },
       "7": {
         "stage": 7,
-        "id": "xh_stage8:promotion_v1",
+        "id": "xh_stage8:promotion_v2_magic_choice",
         "enabled": true,
         "level": 165,
         "research_any": [
-          "xh_stage8:research_synthesis"
+          "xh_stage8:research_synthesis",
+          "xh_stage8:research_ink_workshop"
         ],
         "trial": "xh_stage8:trial_end_walk",
         "coins": 1500,
@@ -3226,7 +3231,8 @@
           }
         ],
         "research_details": {
-          "xh_stage8:research_synthesis": "七阶本人合成净化室和AE2合成单元；只证明制造，不证明供电或运行。"
+          "xh_stage8:research_synthesis": "七阶本人合成净化室和AE2合成单元；只证明制造，不证明供电或运行。",
+          "xh_stage8:research_ink_workshop": "七阶后本人在有效工作台按原生九格原料配方制造炼金坩埚与卷轴锻造台；买入、旧物、代制和机器产出不计。仅证明制造，不证明炼墨、撰写、施法或持续生产。"
         },
         "trial_details": "七阶本人在末地生存步行64米且离起点48米，传送或跨维重新起步。",
         "trial_criteria": {
@@ -3237,11 +3243,12 @@
       },
       "8": {
         "stage": 8,
-        "id": "xh_stage9:promotion_v1",
+        "id": "xh_stage9:promotion_v2_magic_choice",
         "enabled": true,
         "level": 200,
         "research_any": [
-          "xh_stage9:research_chemical_equipment"
+          "xh_stage9:research_chemical_equipment",
+          "xh_stage9:research_enchanter_bow"
         ],
         "trial": "xh_stage9:trial_dragon_melee_v1",
         "coins": 2000,
@@ -3264,7 +3271,8 @@
           }
         ],
         "research_details": {
-          "xh_stage9:research_chemical_equipment": "八阶本人亲手制造加压反应室与太阳能中子活化器；仅证明制造，不证明运行。"
+          "xh_stage9:research_chemical_equipment": "八阶本人亲手制造加压反应室与太阳能中子活化器；仅证明制造，不证明运行。",
+          "xh_stage9:research_enchanter_bow": "八阶后本人在有效原版工作台按原料配方新制魔艺施法弓；原料为魔源块1、金块1、操纵精华1、木棍3、线3。购买、代制、装置升级旧弓与染色不计；仅证明制造，不证明铭刻或龙战。"
         },
         "trial_details": "八阶生存玩家本人近战、原版弓弩射箭或法术书投射物＋伤害，对末地战斗新龙造成累计至少该龙最大生命20%的有效净伤害，并完成该龙的正常战斗死亡。",
         "trial_criteria": {

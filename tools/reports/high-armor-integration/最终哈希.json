@@ -1,0 +1,26 @@
+{
+  "UTC": "2026-11-15T04:16:33Z",
+  "游戏文件SHA256": {
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/CombatRules.java": "f5a9b2d11d5331d354e2d95e7e5298a606534f3d11758736bc19cc541e28029e",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/region/mixin/MekaSuitBossMixin.java": "24a20aa66660d0fc72454c67b8896ed3c1dc5a9c4b37183a68039b7d491f9df0",
+    "pack/mods/xinhuo-region-0.1.0.jar": "6f496802699967b3fb69d3ae61f239a187408a4b5a9ac1b31c38cbe257755e9d",
+    "pack/kubejs/config/liandong_combat_rules.json": "f6f8d5e31c1956b623721f284c483639a7b549ca2b040459b0bf3dfd9312e610",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/MekaDefenseAccess.java": "f8b7bc9746b0520b05d8d0c2097b77e6509bf931c8bff5d96bc0c356e403164f"
+  },
+  "本卡与结论文件SHA256": {
+    "docs/任务/HA1-高阶整套防护.md": "6d88fcb5aee9302888626dfcd1a4a971138eace04a4c6a7a0ca1e815dce39ec4",
+    "tools/reports/high-armor-integration/Java纯公式验证.json": "34afb6830c46af2920df50fb95539dc4fc545fa2885e99aa7e29cb845d1ef1ce",
+    "tools/reports/high-armor-integration/九套配装与能源比较.json": "6e3273a54a8f702439b15b018444a57d7cd3318eba0d9c1b5934f249c90ca53d",
+    "tools/reports/high-armor-integration/候选耦合否决与修正.json": "a7ed4aefb152b32e6f665b5b28de514e57c4fedf4d0a9c97519c9ca2ea736ed1",
+    "tools/reports/high-armor-integration/冻结源码与JAR哈希.json": "4c9d1842f29496f0a38aba93fd91aa3660274dc2be1fd78d608add29c7c2b7c8",
+    "tools/reports/high-armor-integration/完整交接.json": "c620e778ca3869507b459a4dee883cd61800b14b1df5afdf32b6ba263072e23c",
+    "tools/reports/high-armor-integration/必要检查与差异.json": "8c76cd7e234f95fb8f681ed9e48751576ad9a224899a1ea414ed6f1f0faed205",
+    "tools/reports/high-armor-integration/独立技术静审.json": "cf22fa9969cb23b83f61e00e98137b22b1ba2784ee5c4e82777352a2136d6e61",
+    "tools/reports/high-armor-integration/独立技术静审.md": "ed22189e7cced7642ac11cdd68bb6e55776e3750b0c128b667ed917cc972dc09",
+    "tools/reports/high-armor-integration/规则接口与玩家影响.md": "58069359b285f8cfc3577a62b093b1313df1e769895c7fc825b553b457cda1b0",
+    "tools/reports/high-armor-integration/认领哈希.json": "2690617d94e825d0714eb6cca334e0ab26c7376d1a08164c44ca7c0cd81d7daa",
+    "tools/reports/high-armor-integration/调用顺序与来源.json": "ba024f94381983481d7a2f4a298f6ada40c50f4c6175ddb77d1d9150347de03e",
+    "tools/reports/high-armor-integration/阶段交接.md": "2bbede5ac860d32911cdf910b362e76447f10ca8b4eabfca386fac192cb2598b"
+  },
+  "说明": "冻结游戏文件与独审对象一致；仅本卡及报告收口，STATUS/任务板/索引由主整合窗口串行更新"
+}

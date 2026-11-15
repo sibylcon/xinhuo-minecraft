@@ -1,0 +1,23 @@
+{
+  "基线": "314b922affe64f52d08ca322c35fd5d9fd4f8f1e",
+  "生成时间UTC": "2026-11-15T01:11:08.870705+00:00",
+  "说明": "本批冻结范围及证据的SHA256；并行战力内容和共享文件后续集成变化须单独记录。",
+  "文件": {
+    "STATUS.md": "bc91bc6fc43e25a8b572b36e9eb7bb16698cbc4f1825d39aa7470ccd90846593",
+    "docs/任务/CR1-奖励恢复资产一致性.md": "33953466a42e013813b5865349f569efdbffd85f98f9e25f8ea13f1bd88ae9a1",
+    "docs/任务/README.md": "3ab343726c7a7514592b03ed8df9ee9f02b846cee0ff2e146873c84862bb4aa6",
+    "pack/index.toml": "11c715bf610f65a99420e0b28256ac7c73df7b1550be1c7ad1b7d1b13235c76c",
+    "pack/kubejs/server_scripts/20_economy.js": "744abc28f43a8bf2581117e1b5246d8e4c4631bde38f428abaa8a2da0e002ab9",
+    "pack/kubejs/server_scripts/24_skills.js": "f76e54a9f5b508bf4ea4022aecd59f09c6852858ea474e823df35673e19814bc",
+    "pack/kubejs/server_scripts/25_skill_feedback.js": "2307e53f6a666f10fbe383f2e8bc6f1f7cfc3b216262741bc8ccde758910cb7a",
+    "pack/kubejs/server_scripts/29_craft_discovery.js": "8df50bce5e24b60f2f18062e91c763269154ac48b1dd3edaa258eaf827e2ff28",
+    "pack/pack.toml": "dced2781bdaeab50133d4359a1a72a75353788f117ba168ed4a24ff39c3b2bad",
+    "tools/reports/craft-recovery/交接.json": "95cc7cd86b274812b549a661aa82c53884f119c5c429c5504b21f5219282684e",
+    "tools/reports/craft-recovery/定点反例.json": "3e1cc15d67d64a7a33b7f5916bcc2b76ff3b72e9c09bf20d8fa5f5efa71036bc",
+    "tools/reports/craft-recovery/晋升定点校验.json": "06848ad2d749109ae232283bd6ff7fd907ce1e48ee6832bb9bfc577781e9e041",
+    "tools/reports/craft-recovery/索引定点检查.json": "1afe6242d65b58650adb136183a23b307052a66a5c75fcece57f65c8ea8c6073",
+    "tools/reports/craft-recovery/认领哈希.json": "ce658f249480f92d8324788f7f58c1b247a2a99738cfcf4dfdb7539a2ef7d784",
+    "tools/reports/craft-recovery/过程与格式核查.json": "d8782e09cbad5c48a3724eb129583cdc1bef28a452c268bcdc64621f6f415e2c",
+    "tools/scripts/datacheck.py": "9be01fc61f7059358866c50541269a79edc01cf2da829dd78850f4e1de289690"
+  }
+}

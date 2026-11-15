@@ -1,0 +1,92 @@
+{
+  "时间UTC": "2026-11-15T10:32:57.957590+00:00",
+  "HEAD": "314b922affe64f52d08ca322c35fd5d9fd4f8f1e",
+  "分支": "main",
+  "状态": "AI1有界本地包实现、必要构建与一次独立只读风险审完成；仅静，冻结释放，全部未提交保留；本包结束不自开下一阶段",
+  "实际模型与档位": "主入口元数据不可核/不可设置，不冒认Sol；事实与独审调用指定gpt-6.1-terra/high，独审实际运行元数据不可核，正式异模型条件未证。token/费用未知，不估算。",
+  "精确游戏写集": [
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/IronCombatAccess.java",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/ApothicCombatAccess.java",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/QuenchAccess.java",
+    "pack/mods/xinhuo-region-0.1.0.jar",
+    "pack/index.toml",
+    "pack/pack.toml"
+  ],
+  "配套写集": [
+    "docs/任务/AI1-跨模组本人身份一致性.md",
+    "STATUS.md本卡行",
+    "docs/任务/README.md本卡摘要",
+    "tools/reports/automation-identity-integration/"
+  ],
+  "已完成": [
+    "复用既有EquipmentAbilityAccess.realPlayer：先非Fake，再核当前playerList按UUID所得对象==输入；不以UUID推断机器主人，不解析并借用另一个真人对象",
+    "Iron普通功率两处守卫：非本人且非旧保护法术时powerScale=1/spellPower=传入nativeValue；真人原预算和负项不变",
+    "ApothicCombatAccess.effective仅消费读时守卫；非本人回上游nativeValue，构造属性归属绑定与dirty/弱引用保留",
+    "Quench护甲modifier回原值、非本人reconcile不自定义改写、武器仅本人strength裁剪；原modifyDamage始终恰好一次",
+    "现完整兼容源Java21重构最终JAR；两索引仅更新该JAR及父hash",
+    "先冻结后独审，独立/tmp重编103class与2资源逐项同冻结JAR；未发现有界静态阻断，无审后源码修改"
+  ],
+  "明确保留与残余": [
+    "旧Iron保护法术全部旧功率预算、最低阶/等级/秒数、准入/共享预留继续原路径，未由本次提前返回跳过",
+    "Iron冷却/取消/升级及独立准入、Dragon来源/证据保持；非真人在这些旧入口仍可能读取零阶/离线阶段并改变取消处理，未宣全部Iron自动化原生",
+    "直接Apothic.views及独立减伤桥未改，不能据属性effective修正称神化所有能力原生",
+    "全局stagePolicy/CombatRules保持，异常或无策略仍回零阶；普通非本人不因本包取得本人阶段",
+    "身份谓词不证明人工按键，不声称防御恶意模组借当前真人对象发起的所有行为"
+  ],
+  "原生调用证据": [
+    "NeoForge21.1.264 FakePlayer extends ServerPlayer，仓库JDK21 javap亲核",
+    "已装Create6.0.10 DeployerFakePlayer可返回owner UUID且PUNCH调用attack；证明静态类型与调用样本，不证明机械手已携目标淬炼/神化装备或本Mixin运行",
+    "已装Iron3.16.3火球damage/radius调用getSpellPower；未证明具体机器能施法"
+  ],
+  "验证": {
+    "等级": "仅静",
+    "主方": "Java21 build.sh退出0；2个既有Ars removal警告；7身份布尔/4普通功率守卫组合；移除新增行逐字恢复三源原逻辑；卡片及精确差异",
+    "独审": "一次独立只读子会话风险审，亲跑全源/tmp javac、103class+2资源同JAR、逆patch恢复源SHA、1040pack保护及索引",
+    "索引": "930全负载SHA及pack父hash一致；仅更新JAR项，非完整发布验收",
+    "源码来源": "60源码/资源SHA及构建脚本/JAR内容SHA清单见冻结源码与JAR哈希.json",
+    "正式异模型": "实际模型/档位不可核，不能冒认正式异模型验收",
+    "未执行": "完整datacheck、原生加载/游戏场景、客户端/服务器/机器/模拟玩家均未运行"
+  },
+  "保护": {
+    "pack原文件": 1040,
+    "游戏写集外变化": 0,
+    "pack新增": 0,
+    "pack删除": 0,
+    "既有成果": "20/CR1/27/晋升/研究/经济/设备归属权限/配方/龙证/无关Mixin/战力配置及apothic_invaders同开工SHA",
+    "项目管理两文件": "本窗口未写；收口观察两文件外部更新，原样保留，实际SHA见索引与保护核查.json",
+    "AC1与EM1": "无消费者旧壳800铜不当实际成本；EM1间接经济未知保持"
+  },
+  "旧资格与资产影响": "本包未改规则指纹函数/27/当前cfg/machine脚本，不额外引入指纹规则变化。MG2/MG3全体旧离线机器证及签发意向失配与合格本人正常重签的既有影响保持，未读写真证或真实资产。",
+  "未验": [
+    "Mixin注入/加载及Rhino/原生tick",
+    "机械手/炮台及任何自然自动化实际装备与精确桥运行",
+    "实际真人战斗/换装/负面/原生附魔及旧保护联动",
+    "离线、重连旧对象与多人真实时序",
+    "正式异模型身份条件、完整M1、十阶自然旅程和长期体验"
+  ],
+  "证据": [
+    "身份边界与原生样本.md",
+    "本包源码差异.patch",
+    "认领与保护SHA.json",
+    "必要静核.json",
+    "冻结源码与JAR哈希.json",
+    "独立复核/风险审.md",
+    "旧资格与资产影响.json",
+    "索引与保护核查.json",
+    "最终哈希.json",
+    "../automation-identity-options/身份入口与原生调用.md",
+    "../automation-identity-options/定点事实.md"
+  ],
+  "最终游戏SHA256": {
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/IronCombatAccess.java": "6c592cf9d43b8c989c3a950360f968c9bebd354f300a2c81fc8b939db59ac593",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/ApothicCombatAccess.java": "e6c898f6a1853f1b7fd3f41b8060daa9b360924795a2208ce1a7af55cdb6591d",
+    "pack/compat/xinhuo-region/src/main/java/cn/xinhuo/compat/QuenchAccess.java": "dd4d62506bac3019cb22287a1f9b657a7f14149ac46177f7ff28339a51d2dcf1",
+    "pack/mods/xinhuo-region-0.1.0.jar": "d18fca6a7cf2b66493c3ad89143233e7a88c4c5f5cf03e86da23bc1d361d13c9",
+    "pack/index.toml": "1f492dc4fd5b686f66edb14b733d3daab5cdfa6588fbf549be3fc828e078efe6",
+    "pack/pack.toml": "9e4d9e94abf8433fc92a32624ffdd5b0e84b454559ab9dfd13eb56eb97f0b7c3"
+  },
+  "过程情况": "首轮设计构建前据原生调用报告收窄保护/冷却范围，未捕获中间JAR。cardcheck首次误传短ID未执行校验，完整路径随后通过；独审系统Python缺tomllib，改用定点哈希/文本解析完成。收口保护断言发现外部项目管理变化，已据实记录并保留，无游戏源回退或覆盖。",
+  "剩余阻塞": "本包范围内无未修确定静态阻塞；旧保护/冷却/直接减伤等明确未扩范围，原生与正式异模型/多人证据缺口保留，不标全自动化或玩法验收。",
+  "授权边界": "未启动客户端/服务器/反应堆/自动玩家或模拟玩家，未读写真玩家/世界/账证/采掘断点，未恢复Goal/F47/dispatch，未提交推送部署/开端口/外发顾问；不自开下一阶段。",
+  "下一步": "本包冻结释放，由Dot据明确范围与未验协调；当前入口完成即止。"
+}

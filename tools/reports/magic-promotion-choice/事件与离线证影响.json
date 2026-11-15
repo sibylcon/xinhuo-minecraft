@@ -1,0 +1,30 @@
+{
+  "等级": "静",
+  "方法": "只读安装JAR javap字节码及实际源码，未加载游戏、未造玩家/菜单或签证",
+  "事件链": [
+    "安装NeoForge patched ResultSlot.checkTakeAchievements在removeCount>0时将该ResultSlot的player、成品和craftSlots传给EventHooks.firePlayerCraftingEvent",
+    "KubeJSItemEventHandler.crafted直接取ItemCraftedEvent.getEntity/getCrafting/getInventory构造ItemCraftedKubeEvent；getEntity/getItem/getInventory返回保留的原值",
+    "当前CraftingMenu构造将craftSlots同时传给结果槽，且输入slot1.container即craftSlots；Slot.container是public final",
+    "MR1新分支另核当前在线同对象、当前CraftingMenu、原生stillValid和slot1.container与事件inventory同对象；不依赖玩家名或UUID单独判断，不以拾取/右键/持有补录"
+  ],
+  "安装源SHA256": {
+    "test-server/mods/kubejs-neoforge-2101.7.2-build.377.jar": "df9a8458b1f83fed06ba54684977911795a5153a462b81a610895f5b1f2f0cbf",
+    "test-server/libraries/net/neoforged/neoforge/21.1.264/neoforge-21.1.264-server.jar": "0268b2905672e236bf53a60e2560c6621f4b1ff80fc0512ba8e47dcce25e57fe",
+    "test-server/libraries/net/minecraft/server/1.21.1-20240808.144430/server-1.21.1-20240808.144430-srg.jar": "26ca9c40d7e1681190b428583c38816852218e78df3f8bdb60a59a78503aec71"
+  },
+  "离线证书": {
+    "算法": "OfflineStageData.ruleFingerprint：整份27_level.js + 换行 + JSON.stringify已载入LDLevel.cfg + 换行 + 整份xh_machine_access.js，UTF8 SHA256",
+    "认领标量计算": "2359f50c5a31f0aaba1ab8deb69fe3270373fa7144c01cef0e3167161b19bb3d",
+    "当前标量计算": "1f1ddeadab5c7c62a3b89bcd12c59519285a262bf24bff3df688d853564641f8",
+    "影响": "应用并加载本批后，使用旧指纹的既有合法离线证和旧签发意图均不匹配；不仅六阶，机械压机及可信登记灌注机/富集室借用的离线stageFor资格也受影响。未知实际持有人/数量，未读真实档。",
+    "恢复": "本人以当前合格真实角色上线核定，再正常下线由既有有界落盘/重试链重签；当前在线合格成员或已取得当前指纹证书的合法共享成员仍可维持对应已登记设备。无合格成员保持拒绝，无归属旧机不自动认领。",
+    "限制": "未改Java/JAR、机器政策/缓存、真实证书或存档；未绕过指纹、未复制旧签证；Node标量按同算法推算，Rhino加载及实际恢复未运行。"
+  },
+  "未验": [
+    "Rhino字段适配与事件分发实际加载",
+    "本人真实工作台取出含shift批量",
+    "实际晋升/重登、设备运行与离线机器重签"
+  ],
+  "引用身份修正": "独立静审发现Objects.equals对Entity不是严格引用；最终新增identical以IdentityHashMap核在线本人和合成容器，未改旧same用途。",
+  "修正后研究源SHA256": "7c5339cb979715b59929aa7ff8785779406fb957b6213e37fb4bbe3091a4e78f"
+}

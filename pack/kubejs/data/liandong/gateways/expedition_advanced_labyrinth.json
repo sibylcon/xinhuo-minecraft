@@ -1,0 +1,80 @@
+{
+  "type": "gateways:normal",
+  "size": "small",
+  "color": "#8F4E7A",
+  "waves": [
+    {
+      "max_wave_time": 2400,
+      "setup_time": 100,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "twilightforest:hedge_spider",
+          "count": 3
+        },
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:stray",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "max_wave_time": 2400,
+      "setup_time": 100,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "twilightforest:mist_wolf",
+          "count": 2
+        },
+        {
+          "type": "gateways:standard",
+          "entity": "twilightforest:hedge_spider",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "max_wave_time": 2400,
+      "setup_time": 100,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "twilightforest:mist_wolf",
+          "count": 2
+        },
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:stray",
+          "count": 2
+        },
+        {
+          "type": "gateways:standard",
+          "entity": "twilightforest:hedge_spider",
+          "count": 2
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "ae2:fluix_crystal",
+        "count": 4
+      }
+    },
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "twilightforest:carminite",
+        "count": 2
+      }
+    }
+  ],
+  "rules": {
+    "lives": 3,
+    "requires_nearby_player": true
+  }
+}

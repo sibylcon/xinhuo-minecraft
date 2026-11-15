@@ -1,0 +1,117 @@
+{
+  "证据等级": "静",
+  "方法": "本批前后快照定点对比、Node语法、JSON与现有索引哈希；纯状态反例和收支另见同目录报告",
+  "检查": [
+    {
+      "检查": "20经济非项目部分逐字保持，包括pending前向结算/技能同存收据/旧日志安全和库存预演提交",
+      "结果": "通过",
+      "依据": "2841a0ee49eb16ec64bd9d97c0ff3fce5f674178f8f7abdb5532dc2d669e055e"
+    },
+    {
+      "检查": "经济配置仅改legacy_projects，商店/委托/货币/每日额度不变",
+      "结果": "通过",
+      "依据": null
+    },
+    {
+      "检查": "22菜单只改项目进度/路线选择/交付和完成记录及一条入口说明",
+      "结果": "通过",
+      "依据": null
+    },
+    {
+      "检查": "CG1技能/发现、工坊权限及自有jar保持认领SHA",
+      "结果": "通过",
+      "依据": null
+    },
+    {
+      "检查": "四路线八方案均三阶段两项正整数物料/非货币原生奖励，既有状态格式v1",
+      "结果": "通过",
+      "依据": null
+    },
+    {
+      "检查": "pack/kubejs/server_scripts/20_economy.js语法",
+      "结果": "通过",
+      "依据": "node --check"
+    },
+    {
+      "检查": "pack/kubejs/server_scripts/22_guild_ui.js语法",
+      "结果": "通过",
+      "依据": "node --check"
+    },
+    {
+      "检查": "pack/kubejs/config/liandong_economy.json JSON",
+      "结果": "通过",
+      "依据": null
+    },
+    {
+      "检查": "pack/kubejs/config/liandong_handbook.json JSON",
+      "结果": "通过",
+      "依据": null
+    },
+    {
+      "检查": "索引更新前未被外部改动",
+      "结果": "通过",
+      "依据": null
+    },
+    {
+      "检查": "定点索引 kubejs/config/liandong_economy.json",
+      "结果": "通过",
+      "依据": null
+    },
+    {
+      "检查": "定点索引 kubejs/config/liandong_handbook.json",
+      "结果": "通过",
+      "依据": null
+    },
+    {
+      "检查": "定点索引 kubejs/server_scripts/20_economy.js",
+      "结果": "通过",
+      "依据": null
+    },
+    {
+      "检查": "定点索引 kubejs/server_scripts/22_guild_ui.js",
+      "结果": "通过",
+      "依据": null
+    },
+    {
+      "检查": "上层pack.toml更新前未被外部改动",
+      "结果": "通过",
+      "依据": null
+    },
+    {
+      "检查": "上层索引hash",
+      "结果": "通过",
+      "依据": null
+    },
+    {
+      "检查": "现有全部索引哈希一致",
+      "结果": "通过",
+      "依据": 919
+    },
+    {
+      "检查": "不收录apothic_invaders",
+      "结果": "通过",
+      "依据": null
+    }
+  ],
+  "外部管理两页": {
+    "docs/项目管理/data.json": {
+      "认领": "01643d1f7f728f76bfea07d333ad04b7082253293bf83f8d85f4a82b52bdc079",
+      "当前": "ce463e38d5df0bddee9306e7e4f7e4abb94986dbc525cb5a61c39dd93af0bb50",
+      "同SHA": false
+    },
+    "docs/项目管理/index.html": {
+      "认领": "ddf42ae16676fc7b769f2e8a98aa8b431ebdec4c6e84cd62e4c2ea8de10e31cc",
+      "当前": "be38ec831dc9dafcd0190802afe1193e6b86d771b018e0b8ec3e93706f3ad9e3",
+      "同SHA": false
+    }
+  },
+  "未验": [
+    "游戏加载/Rhino菜单",
+    "真实交付/背包不足",
+    "存盘/重启/崩溃恢复",
+    "间接回收/玩家市场",
+    "自然生产与长期体验",
+    "独立异模型复核"
+  ],
+  "全量datacheck": "本轮授权限定定点离线检查，未跑全量datacheck/场景，也未扩测试系统。"
+}

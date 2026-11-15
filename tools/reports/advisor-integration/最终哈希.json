@@ -1,0 +1,19 @@
+{
+  "当前提交": "314b922affe64f52d08ca322c35fd5d9fd4f8f1e",
+  "说明": "本轮八个写入文件与整合报告SHA256；原CR1/CB4冻结实现保持，原证据报告不覆盖。",
+  "文件": {
+    "STATUS.md": "0cf5630ea2a60edb64fa2be7017c9ef0919408c7f73bdd92c014c1b579ed992f",
+    "docs/任务/CB4-启灵能力衔接.md": "aa4d23814d994fe5138b66059fef74bb18ed241edb32236d819c4c421238fdee",
+    "docs/任务/CR1-奖励恢复资产一致性.md": "42c6a2ea2f5f3eec27fa2fca50bc263869dffeb1920356446752d94bde61a98c",
+    "docs/任务/README.md": "29f82b2be88dec601a61bef84fe097c0bced3c7e0d30c163aa18935c113978c6",
+    "pack/index.toml": "08f9d0a67340768bcc0701ebdfa91c00722c4de92ed7364c92f4606748be78b6",
+    "pack/kubejs/config/liandong_handbook.json": "2c335d84fd9ccd9db1bd3d0a4f1c54bbd2f22b24d58e9bf99b88f9d3447e44d1",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "e7151cb48508c1db10adc0bc714a5eea5040487bf05f4d0bb03e248da73e332b",
+    "pack/pack.toml": "1917905691ff14a78ccab19be7e40e66902e904425ccfab754e5c691e88ae986",
+    "tools/reports/advisor-integration/交接.json": "21ffcdeb824e4a9ad373d38ce2abe108ec24fd8e25115fe1927118f5f8d38166",
+    "tools/reports/advisor-integration/保护文件变化.json": "8f1d6e3d4cc616cef8156bb8cdf3e991dd0bf929247bf2b01f94522567cb8e88",
+    "tools/reports/advisor-integration/必要检查.json": "5b9ea7e06c4bcbe60c95436658e626c486bf2ad9b69b45cb33330d8f458b34f6",
+    "tools/reports/advisor-integration/索引核对.json": "e17a2df5614584282be7d20a4d60040cae04af76239d19a81127262b76cec9c2",
+    "tools/reports/advisor-integration/认领与开始核对.json": "a1bfd994b1bda2b06d18eb355374b8c2601e65ff00ba4bdc02029c71460d9ab9"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "等级": "静",
+  "检查": {
+    "pack/kubejs/config/liandong_level.json": "JSON解析通过",
+    "pack/kubejs/server_scripts/xh_research.js": "node --check通过",
+    "pack/kubejs/server_scripts/27_level.js": "node --check通过",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "node --check通过",
+    "pack/kubejs/config/liandong_handbook.json": "JSON解析通过",
+    "现有datacheck.promotion_issues": "九段晋升结构检查通过；仅读函数，不跑全包层、不写既有报告",
+    "MR1卡片": "cardcheck通过"
+  },
+  "源SHA256": {
+    "pack/kubejs/config/liandong_level.json": "42eed681bb4809ae96b771c3310d93b6015ce40ea8e2fdf7dbdeb4f8d8f8e58e",
+    "pack/kubejs/server_scripts/xh_research.js": "7c5339cb979715b59929aa7ff8785779406fb957b6213e37fb4bbe3091a4e78f",
+    "pack/kubejs/server_scripts/27_level.js": "6e1f89811047b2be448cfa8570ef1f9a9b6a7de721952416ad9f94a8ee55422a",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "a45863db356cd03f2f48310fe6da2604fb434966417be6195c5c2ef31e63593e",
+    "pack/kubejs/config/liandong_handbook.json": "fad30d03c4451b327c03008d9f5d08ded5e2b97bb2c63a8e976e230404bc0e0e"
+  },
+  "未验": [
+    "Rhino实际加载",
+    "真实工作台/自然晋升与设备运行",
+    "正式异模型及体验"
+  ],
+  "独立整包发现与窄修": "Objects.equals对Entity按id比较；新增入口两处改IdentityHashMap引用身份，旧same及旧路径未改。修后新守卫定点反例和JS语法通过，不冒称修后另有异模型重审。",
+  "已纠正检查问题": [
+    "临时一次性状态脚本新增断言的引号语法误，按报错修正后57项通过；游戏源码语法未失败。",
+    "系统python3无tomllib，首次索引脚本在import阶段退出且未写文件；改用仓库已采用的pip._vendor.tomli后完成索引核对。"
+  ]
+}

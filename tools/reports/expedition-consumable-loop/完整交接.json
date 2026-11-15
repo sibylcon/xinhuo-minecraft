@@ -1,0 +1,74 @@
+{
+  "时间UTC": "2026-11-15T11:16:24.985413+00:00",
+  "HEAD": "314b922affe64f52d08ca322c35fd5d9fd4f8f1e",
+  "分支": "main",
+  "状态": "EC1完整本地生产包实现、必要轻检、唯一包内独立风险静审及说明集中窄修完成；仅静，冻结释放，无在途源写者。本包结束不自开下一实现。",
+  "实际模型档位": "主入口及两个只读子会话元数据未暴露，不冒认Sol/Terra/正式异模型或指定档。建议high，实际不可核。token/费用未知不估算。",
+  "实际游戏写集及最终SHA256": {
+    "pack/kubejs/config/liandong_recipes.json": "77f053eb21d962af3ef828145431f78d424ef3113ec24fb346df8a1209fa8def",
+    "pack/kubejs/config/liandong_handbook.json": "c9dd15df2dd72d81ac04d92d6262f5857d1a5cd6a5a611c164d760e8aa088f98",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "0f6898a65633ebeb5d0952f4e2e3c1557c0787399d20a3a352f31056fad2773d",
+    "pack/index.toml": "8865a21ad6da9ee0af8fb4d5dd91438e607e0f19fa15e0f6fde1e4836dd597b7",
+    "pack/pack.toml": "b9ef26f8958fee3b157bbcbe8bd603a0d3b7b66e8a80d59873f40d495c46c812"
+  },
+  "配套写集SHA256": {
+    "docs/任务/EC1-远征消耗品生产循环.md": "338ed3e40a4718035d84f7e3ceca0dbff10407e2724c1e1e09dded1737396c4c",
+    "STATUS.md": "c450f1b46180fc830805dd31b5b61e889730c400d35b4e7367c74bc82795ca3e",
+    "docs/任务/README.md": "f75fd7a448053cd51793546502b0e3dbeb98d11c2f945307e0b06689232bdbf4"
+  },
+  "本包增量": {
+    "新增配方": "liandong:expedition/fire_ale；原配方76→77，旧76与removed完整保留",
+    "真实生产": "Cultural发酵缸hot2400，五原料beer/cinder/pumpkin/honeycomb/fermented_spider_eye各1＋玻璃瓶1→原生Fire Ale1；全部六类投入严格完整默认组件，不吞改组件/命名物。原生完成扣料、失败取消/堵产重置、连续逐批与返杯复用。",
+    "玩家接入": "生活与猎场V两入口、新整包六卡：来源/留料/基酒/热缸生产/饮用与恢复/挑战局限；UI不生产、不扣料、不发奖。EP1目录/计数不改，新两补给另备。",
+    "新增算法物品": "生产脚本/事务/物品/设备/药效新增0。"
+  },
+  "复用非新增": [
+    "现有发酵缸/热源/啤酒两原路线、农蜂/怪物/源质来源与原高塔Fire Ale掉落",
+    "原生FireAle饮用32tick与反胃IV5秒、抗火I/急迫III45秒；未新造伤害/免伤/冷却值",
+    "原生坩埚四瓶普通治疗II精确1000mB＋紫晶碎片1→高等治疗药液250mB、空瓶取1；原Create填充倒出保留，恢复新增配方0",
+    "CU1料理/MG2墨水卷轴/MG3施法弓/RP1烧瓶仪式/EM1壳材和EP1本人整备不重复"
+  ],
+  "真实成本与局限": [
+    "一源质一瓶为消耗，原源质还竞争坩埚/升级球/抗火戒/地图，不按普通奥术精华或旧壳800铜估成本；原生设备、热源、农业和容器另计。完整展开见生产成本与边界.json。",
+    "原生返输入酒杯1，需拾取；成品最后一份原生返瓶，满包余堆时原生返瓶可能丢失；不承诺容器绝不损失。",
+    "高等治疗为原生III普通基础16生命，四瓶II总32换单瓶III16，换便携/单次恢复而非增殖；普通水、治疗I、喷溅或额外药效不混算，仍需原生组件精确药液。",
+    "麦酒不清毒/减速、不防普通箭近战、不免冷汗高温；急迫III含原生攻速，重复供给扩大抗火/攻速覆盖，不保证受现词缀额度压住。源质稀有性与长期覆盖/战力经济平衡未实测。",
+    "当前经济配置38订单/30系统收购/22系统购买/0goods未引用这四目标，没新NPC买入消费者，不猜自由市场价格。未见直接配方返源质/基酒的逆循环，EM1拆解铁铜木及全经济间接路径未知保留。",
+    "原生材料可达不等于已走通自然旅程；不加新文明硬门，不送设备或绕过源/法力/既有资格。"
+  ],
+  "验证": {
+    "等级": "仅静",
+    "主方": "12组必要轻检：新增配方/严格组件/现datacheck单条引用/手册旧数据/UI反向逐字保护/语法/槽/索引/包保护；无构造玩家或模拟玩家。",
+    "独审": "唯一独立只读子会话六组亲核安装codec/原生设备扣料取消返杯批产/成本与恢复/菜单算法/冻结和索引；无严重可证静态阻断，发现急迫攻速/重复抗火覆盖说明缺口。",
+    "集中修正": "仅手册新增两句风险与长期未验，逆去两句SHA等于冻结手册；配方/UI仍同独审冻结SHA，索引与父hash重算。无第二轮全审。",
+    "最终核对": "931引用与父hash一致，写集外1036包文件保持；未跟踪apothic_invaders不入索引。外部项目管理两页变化原样保留。",
+    "全包datacheck": "未跑会写保护范围外语言/经济/数值报告的入口，按本次必要轻检范围复用Check.validate_recipe/ref新配方；不冒称全包数据/发布验收。"
+  },
+  "未验": [
+    "原生codec实际注册/JEI、Rhino菜单加载",
+    "真实设备生产/取消恢复/连续批产、区块重载/自动化/容器收集",
+    "本人真实饮用/返瓶、药效与既有事件叠加和资格",
+    "自然源质产率、长期抗火攻速覆盖/战斗与全经济/多人体验",
+    "正式异模型身份与★真实对象重跑、端人久/完整M1与全十阶自然旅程"
+  ],
+  "保留边界": [
+    "全部314b922后本地未提交保留，不提交/推送/部署，不切分支或清理无关改动",
+    "Java/JAR战力、经济价格回收、27/研究晋升旧收据/CR1、工坊/CP4/BI1/EP1算法同领卡SHA",
+    "未启动客户端/服务器/反应堆/模拟玩家；未读写真世界存档账证采掘断点",
+    "Goal未恢复，F47/dispatch继续停用，未新增模组/费用/端口"
+  ],
+  "证据文件SHA256": {
+    "tools/reports/expedition-consumable-loop/冻结源码SHA.json": "845c6b22a13c17443656701dde9e5895428a299554e169e325e7da6a164bdfd9",
+    "tools/reports/expedition-consumable-loop/原生候选核查.json": "a117abf8d8f002838f72f3293f9655f8bd84b65c1ebb86e103b7aad424f02c23",
+    "tools/reports/expedition-consumable-loop/外部变化.json": "fed9cd44e76de8610265e564bb5ddc48eeeb75ee45ccf688014f60d76750ae72",
+    "tools/reports/expedition-consumable-loop/必要轻检.json": "5d13c72aff2e78e06fcd6393ce68ff44e6d6fd774e4507471dedee3c8abf552e",
+    "tools/reports/expedition-consumable-loop/最终哈希.json": "4ea2e1c1a0b9c890aa800bf1194a66fad7eb08ee444d48ab9044b9fa9149ed39",
+    "tools/reports/expedition-consumable-loop/本包差异.json": "f955a1c9865ccfc5e42a74c622f7dd3bb8e3d2cd998c38f8597e7a4d4d23bf80",
+    "tools/reports/expedition-consumable-loop/独审窄修.json": "8dc47b7ef57cecbee1ba7f731c042cdb816bfd292e49a0f8607ff42df85172ce",
+    "tools/reports/expedition-consumable-loop/独立风险静审.json": "da21ce9bc41bb0e9e9b96a06184262ed7895affb520c4cec2d7af4744922219d",
+    "tools/reports/expedition-consumable-loop/生产成本与边界.json": "00db2fca28c6e82bae5bb7f128ec533bc4c935edc72ed42aa88e72e8a1c41915",
+    "tools/reports/expedition-consumable-loop/认领基准.json": "2e3dddceeea774cbd83efb656f82d7d514feb609503764f693a94ea032c9078b"
+  },
+  "交接入口": "先读本文件、最终哈希.json、生产成本与边界.json、独立风险静审.json及独审窄修.json。五源已冻结无写者，禁止自动开下一实现；由Dot接续下一有意义阶段。",
+  "剩余阻碍": "没有新增可证静态实施阻断；真实运行与长期平衡未在本轮授权范围，保持未验，不能判实际玩法体验已通过。"
+}

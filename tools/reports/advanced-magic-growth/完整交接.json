@@ -1,0 +1,63 @@
+{
+  "冻结时间": "2026-11-15T08:06:30.077631+00:00",
+  "当前提交": "314b922affe64f52d08ca322c35fd5d9fd4f8f1e",
+  "分支": "main",
+  "状态": "实现及一次整包独立静审完成，仅静，冻结释放；未提交/推送/部署，完整M1及十阶未完成",
+  "未提交范围": [
+    "pack/kubejs/config/liandong_level.json",
+    "pack/kubejs/server_scripts/xh_research.js",
+    "pack/kubejs/server_scripts/27_level.js",
+    "pack/kubejs/server_scripts/22_guild_ui.js",
+    "pack/kubejs/config/liandong_handbook.json",
+    "pack/index.toml",
+    "pack/pack.toml",
+    "docs/任务/MG1-中高阶魔法生产成长.md",
+    "STATUS.md",
+    "tools/reports/advanced-magic-growth/"
+  ],
+  "已完成": [
+    "六升七本人原料新造基础炮塔研究选择，保留AE",
+    "研究/晋升实时进度及六格原生生产完整流程",
+    "精确旧AE已付完整收据兼容，MR1及旧条件保持",
+    "79定点/独立57反例、一次整包静审、927索引与保护核对"
+  ],
+  "关键决策": [
+    "单工具制造，不凑两设备或等价成本",
+    "只证明制造，不冒认运行/本人产源",
+    "原生供源/施法/升级实际用途整合，新增配方0",
+    "炮塔已有旋转还原须排除，未来标签替代不自动追认",
+    "火山环境风险/探查偏探索/炼金消费药水不作为默认"
+  ],
+  "验证证据": [
+    "定点反例.json",
+    "独立复核/整包静审.json",
+    "独立复核/独立反例.json",
+    "必要轻检.json",
+    "原生接口与成本.json",
+    "索引与保护核对.json",
+    "共享文件保留核对.json"
+  ],
+  "已知检查过程失败": "类名/类路径/glob/cardcheck包装与最终长内联编码已纠正；详见整包交接.md，无游戏失败冒记通过",
+  "阻塞": [],
+  "未验": [
+    "Rhino/原生事件与真实本人工作台/shift制造、存读与晋升钱料事务",
+    "自然材料取得/学习、供源/施法/作物掉落回种及收集、原生升级",
+    "全局旧离线机器证实际影响、正常重签、共享共有人维持/全体失权",
+    "客户端/多人/自然耗时/长期平衡和正式异模型条件"
+  ],
+  "资产影响": "全体旧指纹机器离线证与旧意图失配；需本人合格上线/正常下线按原链重签，不仅本阶。未读写真实档/账/证/采掘断点，未静默重签。",
+  "资产影响证据": "旧资格与资产影响.json",
+  "最终源SHA256": {
+    "pack/kubejs/config/liandong_level.json": "1057021af70446ac574fefe9430aedd92c64380f7134a8729e058f81bcfb3950",
+    "pack/kubejs/server_scripts/xh_research.js": "4afa0f39e5688895eb81a4cca1f82ceee80e9027df8929cf6d9a3e8069736a8b",
+    "pack/kubejs/server_scripts/27_level.js": "f4eb4d51eadf273aac7b935502187c37d8018d1c76fcb4e1ac4a2c3a1fe19a82",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "57c315311722b967a6e1ce9f002f6ef2627fbd8d4748150a51354e6e8bd4ec51",
+    "pack/kubejs/config/liandong_handbook.json": "b50a727bc39753e6c89420f820a14330854969bb23f7b7cab4d9d3c98bae7458",
+    "pack/index.toml": "1532eec34ab36254576c0b690729c45a11a2356724b0eec6ae8202467c1a41ff",
+    "pack/pack.toml": "13302211f63fca8d6ed48416671d14859a1f55844980338e4e715cd962ca11c9"
+  },
+  "保护": "写集外pack无差异，原CP4/CU1/工坊UI体及旧手册结构保持；外部两页和apothic_invaders保留，后者未入索引；共享22/手册/索引整SHA已更新，旧报告保留历史",
+  "实际模型/档位/用量费用": "入口未暴露不可核；已做独立会话但异模型条件不可核；不估算token/账单",
+  "下一步": "Dot按冻结交接协调原生真实制造/施法收获/晋升和离线恢复验收；本入口不自派下一阶段或启动环境",
+  "授权边界": "未起客户端/服务器/反应堆，未模拟玩家或读写真档，未改Java/JAR/20/24/25/工坊、未恢复Goal/F47、未提交推送部署外发；任务板不在本批写集未改"
+}

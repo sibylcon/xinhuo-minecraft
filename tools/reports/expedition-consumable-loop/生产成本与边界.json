@@ -1,0 +1,66 @@
+{
+  "等级": "仅静；新增制造配方1，真实解码/制造/饮用/多人经济体验未验",
+  "为何新增": "fire_ale现有烈焰术士塔三Loot来源，无配方或直接生产代码证据。新增可重复制备，不是修复不可得。Iron精酿、Herbal通用混合、CU1/MG2/MG3/RP1/EM1均不重做。",
+  "本批配方": {
+    "ID": "liandong:expedition/fire_ale",
+    "原生设备": "culturaldelights:vat / aging；hot；cooktime2400",
+    "每批投入各1": [
+      "brewinandchewin:beer",
+      "irons_spellbooks:cinder_essence",
+      "minecraft:pumpkin",
+      "minecraft:honeycomb",
+      "minecraft:fermented_spider_eye"
+    ],
+    "容器与输出": "另放玻璃瓶1，只产irons_spellbooks:fire_ale1；原料第六槽留空，五料各一槽，瓶在容器槽",
+    "组件": "六种投入均neoforge:components/确切items/components={}/strict=true；只接受完整默认组件。命名/额外药效/附魔/自定义数据等非等价，原物保留；不剥组件、不洗白或移动资产。NeoForge DataComponentIngredient.test strict分支用isSameItemSameComponents；样本以默认ItemStack+空组件patch构造。",
+    "温度时间": "原生热源标签最终接farmersdelight:heat_sources，检查lit；例如点燃营火。2400配置，tick判断progress>maxProgress，实际需2401个满足tick，20TPS约120.05秒，不保证现实耗时。",
+    "余留": "Brewin啤酒注册craftRemainder(TANKARD)；VatBlockEntity.craftItem逐槽抛出craftingRemainingItem、再各extractItem1，因此返原输入酒杯1，须收集。玻璃瓶成为麦酒容器，不额外再返一空瓶。"
+  },
+  "农业展开": {
+    "采用已有发酵缸基酒的总料": "每瓶麦酒合计水桶1、小麦2、糖2、棕色蘑菇2、蛛眼1、南瓜1、蜜脾1、灰烬源质1、玻璃瓶1；基酒需酒杯1并在后一步原生返杯，水桶原生返桶另收集。",
+    "依据": "现culturaldelights:aging/fermenting/beer：水桶1、小麦2、糖1、棕色蘑菇1、酒杯1→啤酒1，默认normal、200tick；发酵蛛眼另用蛛眼/糖/棕色蘑菇各1。Brewin酒桶原生产基酒也保留，其材料另计。",
+    "来源": "种植小麦/甘蔗/南瓜、采集或种蘑菇；蜜脾从蜂巢剪取，蜂群风险原样；蛛眼沿蜘蛛掉落。不把植物有限采集或源质当免费无限料。"
+  },
+  "设备与阶段": {
+    "设备配方": "发酵缸原生铁锭5、木板2、木台阶1、蜜脾1；常温基酒与热缸麦酒需分步或分缸，不送设备或热源。",
+    "定位": "中期已有下界/Iron探索后的重复远征备货；非新增五至八阶硬门。liandong_access当前未列vat/keg/alchemist_cauldron/brewing_stand/fire_ale/greater_healing；既有其他使用资格不变。",
+    "源质": "不是arcane_essence或烈焰粉。Iron citadel_keeper玩家击杀掉1、citadel/spawner_reward1、battleground/burial_loot0–1、fire_boss8–16另有原条件；结构和敌怪有探索/战斗风险，不保证每箱有或随时可刷。精确数据见原生候选核查.json。",
+    "机会成本": "每瓶消耗cinder_essence1，不返催化剂；同料原生炼金坩埚用1、升级球用4、抗火戒用4，还用于堡垒地图等。先留设备/成长材料。单次45秒短效是否值得，玩家自行按原料分配，无新增任务奖励。"
+  },
+  "取消与批产": "VatRecipe.matches检查原料0–5的非空槽数恰为配方数、RecipeMatcher.findMatches；容器在6、产出在7，异种或满产出拒绝。温度变化或hasRecipe失败调用resetProgress，progress=0/maxProgress=72/currentRecipe=null，不扣未完成料；成功craftItem各取1、产1再复位。可连续批产但每瓶仍消费源质/全部料。原生保存库存与progress、破坏掉落库存；无自制扣料发奖事务或失败罚料。重载/区块/自动化/掉落收集未实机验证。",
+  "原生恢复复用": {
+    "精确材料": "四瓶普通治疗II，每瓶250mB，共Iron potion1000mB，必须potion_contents=strong_healing与potion_bottle_type=regular；紫晶碎片1→greater_healing_elixir250mB，用玻璃瓶1取greater_healing_potion1。原坩埚与Create填充/倒出均已有，新增恢复配方0。",
+    "组件判定": "PotionFluid.from复制完整POTION_CONTENTS并分REGULAR/SPLASH/LINGERING；BrewAlchemistCauldronRecipe.matches调用FluidStack.isSameFluidSameComponents。治疗I/水瓶/喷溅/附加药效不等价；不按任意potion同ID算目标。",
+    "酿造展开": "最低2组三瓶原版酿造，地狱疣2、闪烁西瓜片2（西瓜片2+金粒16）、萤石粉2；瓶/水/酿造台/烈焰燃料另计，可能余两瓶原生自留。来源可用原生其他路径，不直接供料。",
+    "恢复取舍": "原生SimpleElixir为HEAL duration1/amplifier2：普通非亡灵基础16生命（8心），实际受现生命上限/本包事件影响。四瓶II原总32生命换一瓶III16生命，换便携/单次恢复，不是增殖。32tick饮用，生存减1，原生返瓶，无本类额外副作用；满包返瓶限制见候选报告。"
+  },
+  "用途局限": {
+    "麦酒": "原生FireAleItem：32tick饮用，5秒反胃IV、45秒抗火I/急迫III；不新增药效或伤害/免伤/冷却数值。成品不继承基酒Brewin醉酒，按自身原生效果。急迫含原生采掘及攻击速度收益，可重复供给会提高药效覆盖，不能当纯装饰或零战斗影响；原有属性预算不改，整体战力与供给节奏未实测。抗火非全伤害免疫，不免冷汗高温；不解毒/迟缓、不挡普通箭与近战。 独审亲核现ApothicCombatAccess只识别已登记词缀/宝石positiveSource，保留非目标修饰，不能拿attack_speed caps保证药水被压住。已集中补两条玩家说明，未扩改保护战力算法。",
+    "挑战": "猎场V仍需盾/退路/口粮/牛奶，治疗不等于清毒；两既有门无火时麦酒无需强带，门珠/法力/魔源/资格和原挑战算法保持。牛奶会清有益效果，先安全饮用，重复覆盖逐瓶消费；不保证通关。",
+    "EP1": "原八项及本人计数算法不动，新增消耗品自行额外备；页面仅接真实生产的必要说明，不假称已统计新物或验证制造/能力。"
+  },
+  "经济和逆循环": "现LDShop订单/system.sell/system.buy等通过配置key和明确item消费成交；Fire Ale、greater_healing、cinder、基酒没有本包新增NPC商品/回收。未见配方直接逆向由Fire Ale返源质/基酒/农料；原生喝酒只返瓶，发酵只返原输入酒杯，无容器复制。未用无购买消费者的旧project_shop壳800铜作价格或下界。EM1拆解仍可转铁铜木，全经济/间接自动化/所有跨模组逆循环未穷举，不能宣称全经济安全。",
+  "核证方法": "本地JDK21 javap/CFR只读安装VatRecipe/Serializer/VatBlockEntity/DataComponentIngredient；不加载MC、不改Java/JAR。Iron/Brewin/原版类、数据与jar SHA见原生候选核查.json。源码已冻结；一次包内独立风险静审及仅说明集中窄修已完成，真实异模型身份/运行验收未证。",
+  "实际NPC消费核对": {
+    "配置": "pack/kubejs/config/liandong_economy.json",
+    "配置SHA256": "a4e9c723f44ed02025a7c19dba8b3491127645604f40618b8a2acee526ed2f55",
+    "现数量": {
+      "orders": 38,
+      "system.sell": 30,
+      "system.buy": 22,
+      "goods": 0
+    },
+    "目标引用": {
+      "irons_spellbooks:fire_ale": [],
+      "irons_spellbooks:greater_healing_potion": [],
+      "irons_spellbooks:cinder_essence": [],
+      "brewinandchewin:beer": []
+    },
+    "实际消费者代码": "20_economy.js sell按orders[key]且todayOrders配额，sysbuy/syssell按system.buy/sell[key]；未改变价格或算法，不猜玩家自由市场价格。",
+    "限制": "不把无配置目标消费者当真实售价；其他泛用原生交易/全经济间接路径未知。"
+  },
+  "设备来源SHA256": {
+    "test-server/mods/culturaldelights-1.21.1-0.19.5.jar": "3f039005295fcd683cc757f338650f12e48d0c047d9ac7a7594e718f36490a03",
+    "test-server/libraries/net/neoforged/neoforge/21.1.264/neoforge-21.1.264-universal.jar": "dd8680641ad05f3d796a77829c682ee999e3907e3dae77074c39ee804dc33411"
+  }
+}

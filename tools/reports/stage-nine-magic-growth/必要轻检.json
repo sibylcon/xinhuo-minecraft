@@ -1,0 +1,89 @@
+{
+  "等级": "静",
+  "检查": [
+    {
+      "命令": "JSON解析 pack/kubejs/config/liandong_level.json",
+      "退出码": 0
+    },
+    {
+      "命令": "node --check pack/kubejs/server_scripts/xh_research.js",
+      "退出码": 0,
+      "输出": ""
+    },
+    {
+      "命令": "node --check pack/kubejs/server_scripts/27_level.js",
+      "退出码": 0,
+      "输出": ""
+    },
+    {
+      "命令": "JSON解析 pack/kubejs/config/liandong_handbook.json",
+      "退出码": 0
+    },
+    {
+      "命令": "node --check pack/kubejs/server_scripts/22_guild_ui.js",
+      "退出码": 0,
+      "输出": ""
+    },
+    {
+      "命令": "JSON解析 pack/kubejs/data/liandong/recipe/stage9/enchanter_bow_raw.json",
+      "退出码": 0
+    },
+    {
+      "命令": "datacheck.promotion_issues(当前配置)，无IO定点标量",
+      "问题": []
+    },
+    {
+      "命令": [
+        "python3",
+        "tools/scripts/cardcheck.py",
+        "docs/任务/MG3-八阶魔法装备成长.md"
+      ],
+      "退出码": 0,
+      "输出": "! MG3-八阶魔法装备成长.md\n    ! 交付/验收有「全部/每个」类说法但没写停止线（做到哪就算完）\n"
+    },
+    {
+      "命令": [
+        "git",
+        "diff",
+        "--check",
+        "--",
+        "pack/kubejs/config/liandong_level.json",
+        "pack/kubejs/server_scripts/xh_research.js",
+        "pack/kubejs/server_scripts/27_level.js",
+        "pack/kubejs/config/liandong_handbook.json",
+        "pack/kubejs/server_scripts/22_guild_ui.js",
+        "pack/kubejs/data/liandong/recipe/stage9/enchanter_bow_raw.json",
+        "pack/index.toml",
+        "pack/pack.toml",
+        "docs/任务/MG3-八阶魔法装备成长.md"
+      ],
+      "退出码": 0,
+      "输出": "error: fsmonitor_ipc__send_query: unspecified error on '.git/fsmonitor--daemon.ipc'\n"
+    },
+    {
+      "命令": "node /tmp/mg3_check.js",
+      "结果": "58项源码标量与旧规则反例通过，见必要反例.json；不模拟玩家"
+    }
+  ],
+  "完整datacheck": "未跑main；按当前功能优先轻检/不扫描实际档边界，只调用无IO promotion_issues，不冒称完整包验收",
+  "未验": [
+    "Rhino桥接/事件时序/shift手合与真实扣料",
+    "数据包加载/原生默认弓组件与实际配方冲突",
+    "自然源与精华/弓铭刻/弹药与法力结算",
+    "当前预算与特殊效果实机联动",
+    "真实龙证/晋升资产持久性",
+    "离线机器证重签/共享恢复",
+    "多人/客户端/经济与长期体验"
+  ],
+  "最终SHA256": {
+    "pack/kubejs/config/liandong_level.json": "ab107cb058b69332beb64a2f3edafb413c625d05aac43b1fd9ab0ae0e05046da",
+    "pack/kubejs/server_scripts/xh_research.js": "c0d7d2770846d97da3d2b54b96a9b8f38e74034e70a9ced9ccd5c0dd9b27a3a5",
+    "pack/kubejs/server_scripts/27_level.js": "f350f5104be3d458d1938807c1b0f7567bf74a213b4de787e4e0ded9030a2a9f",
+    "pack/kubejs/config/liandong_handbook.json": "834ab868d02af3cb7c72e6e9dd08b662b18704ebd45dbaee029f965dd2e4ed71",
+    "pack/kubejs/server_scripts/22_guild_ui.js": "efa748fbba3936227a3be6831b88576d0e45fcde027c2283cf2247ad0a716e93",
+    "pack/kubejs/data/liandong/recipe/stage9/enchanter_bow_raw.json": "fc761026b7a12903ae926221600e9f194513a5eb659eb9d5eee3135578cc8e96",
+    "pack/index.toml": "2b36a24efd55ef06b4c0d754acbe85e28d67de45bd8b98eec8f01cd4c9d1731f",
+    "pack/pack.toml": "d95c7c5e192f7b541a786480370b19fd2573c5c7022179d1889e2f7f88d2a7a4"
+  },
+  "独审后集中修正": "八阶trial_direction文本一字段及两索引；其余冻结源不动，见集中修正核查.json"
+}

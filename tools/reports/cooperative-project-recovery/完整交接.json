@@ -1,0 +1,55 @@
+{
+  "状态": "CP2只读设计收口，未实施恢复或解锁",
+  "当前提交": "314b922affe64f52d08ca322c35fd5d9fd4f8f1e",
+  "已完成": [
+    "核双槽/玩家/技能次序及29单槽收据共用",
+    "八个持久性/可用性具体反例",
+    "推荐保留日志并隔离本人/工程/同队锁的完整契约",
+    "玩家明确状态与正常重连路径、最小必要数据和精确后续写集",
+    "一次独立只读持久证据核对"
+  ],
+  "推荐": "优先实现只读待决候选及其它无pending成员的独立退料/领取出口；只有所有可能分支都允许且本人资产delta一致才开放。保持原本人pending guard与CR1恢复主体，不在此包加入离线资产结案。",
+  "可直接从现证据确认": [
+    "协作pending的本人/工程ref/冻结邀请队伍可界定影响",
+    "current等于before、单个claimed标记、双槽代际均不能单独确认库存提交",
+    "同一账本准备态允许玩家保存前/后两种结果",
+    "29也使用同一玩家单槽提交标记，具备本人pending guard"
+  ],
+  "仍需本人或后续专项": [
+    "最后一包使完工状态模糊时，队友退款/领奖皆不能保证合法",
+    "没有可信after/收据连续性/保存世代绑定与实际原生存储验证，普遍离线结案未成立",
+    "未知格式或无法归属的坏行不能吞错当无贡献，可能仍需更广保护",
+    "原成员长期不回且关键pending未解时工程可以一直待核，不许诺自动退款"
+  ],
+  "后续精确写集": [
+    "pack/kubejs/server_scripts/xh_cooperative_project.js：目标局部核验/待决候选/独立出口/创建锁",
+    "pack/kubejs/server_scripts/20_economy.js：仅coop日志局部before/after与资产delta接缝；不改恢复主体",
+    "pack/kubejs/server_scripts/22_guild_ui.js：具体待核状态与本人可退可领",
+    "pack/index.toml、pack/pack.toml：后续完成源码后串行索引",
+    "CP2卡、STATUS、任务板及本报告目录：仅后续实施授权中更新"
+  ],
+  "本轮实际写集": [
+    "docs/任务/CP2-协作恢复可用性.md",
+    "tools/reports/cooperative-project-recovery/"
+  ],
+  "验证": {
+    "等级": "只读静态设计；非恢复/库存/IO验证",
+    "只读基准项目数": 9,
+    "逐项保持": {
+      "pack/kubejs/server_scripts/20_economy.js": true,
+      "pack/kubejs/server_scripts/xh_cooperative_project.js": true,
+      "pack/kubejs/server_scripts/22_guild_ui.js": true,
+      "pack/kubejs/server_scripts/29_craft_discovery.js": true,
+      "pack/kubejs/config/liandong_cooperative_project.json": true,
+      "pack/index.toml": true,
+      "pack/pack.toml": true,
+      "STATUS.md": true,
+      "docs/任务/CP1-协作补给点筹备.md": true
+    },
+    "CP1最终清单仍一致": 12,
+    "未重跑": "CP1的28项/游戏故障测试"
+  },
+  "保护": "源/索引/STATUS及CP1卡未改；真档、现pending、证书、采掘断点未读写。未启动游戏/服务器/客户端/模拟玩家，未提交推送部署或恢复Goal/F47。",
+  "独立与费用": "独立分支按Terra/high请求，本实现及分支实际型号/档不可核，正式异模型条件未证；用量费用未知。",
+  "下一步": "Dot对恢复可用性契约整体决策并按需转顾问；本设计未批准离线改档或普遍自动结案。若落实出口，须整包独立资产审及真实持久故障/多人验证，不把方案当玩家可用保证。"
+}

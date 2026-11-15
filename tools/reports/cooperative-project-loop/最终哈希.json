@@ -1,0 +1,14 @@
+{
+  "pack/kubejs/server_scripts/20_economy.js": "63a823a766866ca688071b61eeefdabf5375e0f0f7d03b86c6ba0e177a60114f",
+  "pack/kubejs/server_scripts/22_guild_ui.js": "c3cb79bbb9f7fd0d56bcd7bed43efe754a29c3fa88aa2ee8187e1b009c9152d8",
+  "pack/kubejs/config/liandong_menu.json": "7d23c0818873bdb428d2f9256c52019ac6650050a6f75d3594078bd84c0ea401",
+  "pack/kubejs/config/liandong_handbook.json": "fad30d03c4451b327c03008d9f5d08ded5e2b97bb2c63a8e976e230404bc0e0e",
+  "pack/kubejs/assets/liandong/lang/zh_cn.json": "1fb57334ee8d46546e8a5cb369b8cd5611d966a2118af4b53e93ba7ca13f5b1f",
+  "pack/index.toml": "4e09881326c924efe5a6094305a4d74f2813eb10613b89bd6869f41862018891",
+  "pack/pack.toml": "8879c99187f21b22d4aabd94f6952564e1cbe36561b70467a2509f103ca89b33",
+  "STATUS.md": "1f8acdd0db6f7d70292ee6cee17445ba139128b6e627a27b170b819e5a38e46e",
+  "docs/任务/README.md": "3fecf5b6dd14ddebce96e93fa32096d642ddccf779379cc4f870ca46f5a1a749",
+  "pack/kubejs/server_scripts/xh_cooperative_project.js": "c94d75c4d19d6fb1dd1b962a48f633f3632d9497d706eeaf8fef08a2af8854e2",
+  "pack/kubejs/config/liandong_cooperative_project.json": "a17530524f563e0861d79fea4cc34db17abba07bfa853ebae056a4eed1051a25",
+  "docs/任务/CP1-协作补给点筹备.md": "fc37f48811582536d0a06347e4236920d947ec1b222ec644c0487ca979aa4054"
+}

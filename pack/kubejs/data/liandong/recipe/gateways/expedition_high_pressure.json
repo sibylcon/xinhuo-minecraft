@@ -1,0 +1,52 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "gateways"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "twilightforest"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "mekanism"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "liandong",
+  "pattern": [
+    "DAD",
+    "SGC",
+    "DAD"
+  ],
+  "key": {
+    "D": {
+      "item": "mekanism:dust_refined_obsidian"
+    },
+    "A": {
+      "item": "mekanism:alloy_reinforced"
+    },
+    "S": {
+      "item": "minecraft:shulker_shell"
+    },
+    "G": {
+      "item": "ars_nouveau:source_gem"
+    },
+    "C": {
+      "item": "lightmanscurrency:coin_iron"
+    }
+  },
+  "result": {
+    "id": "gateways:gate_pearl",
+    "count": 1,
+    "components": {
+      "gateways:gateway": "liandong:expedition_high_pressure",
+      "minecraft:custom_name": {
+        "text": "书页与重枪",
+        "italic": false
+      }
+    }
+  }
+}
