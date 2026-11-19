@@ -12,6 +12,12 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.neoforged.bus.api.EventPriority;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import org.slf4j.Logger;
 
 /** Server-side bridge: LDAccess supplies the only stage policy. */
@@ -23,8 +29,25 @@ public final class EquipmentAccess {
         EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET
     };
     private static volatile BiPredicate<ServerPlayer, ItemStack> policy;
+    private static boolean registered;
 
     private EquipmentAccess() {}
+
+    public static void register() {
+        if (registered) return;
+        registered = true;
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, (PlayerTickEvent.Pre e) -> {
+            if (e.getEntity() instanceof ServerPlayer p && !(p instanceof FakePlayer)) reconcile(p);
+        });
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, (LivingIncomingDamageEvent e) -> {
+            if (e.getEntity() instanceof ServerPlayer p && !(p instanceof FakePlayer)) reconcile(p);
+        });
+        NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, (PlayerEvent.Clone e) -> {
+            if (e.getOriginal() instanceof ServerPlayer oldP && e.getEntity() instanceof ServerPlayer newP) {
+                copyOnClone(oldP, newP);
+            }
+        });
+    }
 
     public static void install(BiPredicate<ServerPlayer, ItemStack> checker) {
         policy = checker;
@@ -118,6 +141,13 @@ public final class EquipmentAccess {
             return "unsupported_storage";
         }
         ListTag original = saved.getList("items", Tag.TAG_COMPOUND);
+        if (original.isEmpty()) {
+            boolean hasRestricted = false;
+            for (EquipmentSlot slot : ARMOR) {
+                if (restricted(player.getItemBySlot(slot))) { hasRestricted = true; break; }
+            }
+            if (!hasRestricted) return "ok";
+        }
         // Validate and recover a detached copy: a later bad record must never
         // commit changes already made to earlier records.
         ListTag records = original.copy();

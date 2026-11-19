@@ -124,10 +124,11 @@ var XHHunting = (() => {
     if (attacker instanceof Player) {
       if (targetSource && (!inDimension(target.level) || !allowed(attacker,targetSource) || !targetArea || !attackerArea || targetArea.id !== targetSource.id || attackerArea.id !== targetSource.id)) { e.setCanceled(true); return; }
       if (inDimension(target.level) && (!allowed(attacker,targetArea) || !attackerArea || attackerArea.id !== targetArea.id)) { e.setCanceled(true); return; }
-      if (inDimension(target.level) && target instanceof Mob && !targetSource) e.setCanceled(true);
+      if (inDimension(target.level) && target instanceof Mob && !targetSource) { e.setCanceled(true); return; }
+      if (inDimension(target.level) && target instanceof Mob && safe(attacker.level,attacker.blockPosition(),attackerArea)) { e.setCanceled(true); return; }
     } else if (target instanceof Player && attacker instanceof Mob) {
       if (attackerSource && (!inDimension(target.level) || !allowed(target,attackerSource) || !targetArea || !attackerArea || targetArea.id !== attackerSource.id || attackerArea.id !== attackerSource.id)) { e.setCanceled(true); return; }
-      if (inDimension(target.level) && (!attackerSource || !targetArea || !allowed(target,targetArea))) e.setCanceled(true);
+      if (inDimension(target.level) && (!attackerSource || !targetArea || !allowed(target,targetArea) || safe(target.level,target.blockPosition(),targetArea))) { e.setCanceled(true); return; }
     }
   }
   function drops(e) {
@@ -187,14 +188,49 @@ var XHHunting = (() => {
       p.displayClientMessage(Text.of('文明阶位不足，已返回猎场 I 安全落点。').red(),true);
       return;
     }
+    if (region && safe(p.level,p.blockPosition(),region)) {
+      var home = landing(region.id), pid = String(p.uuid);
+      p.level.getEntitiesOfClass(Mob,p.getBoundingBox().inflate(12)).forEach(m => {
+        if (!m || !m.isAlive() || m.isRemoved() || String(m.getEntityType().getCategory()) !== 'MONSTER') return;
+        var tgt = m.getTarget();
+        if (tgt && String(tgt.uuid) === pid) {
+          m.setTarget(null);
+          if (m.getNavigation()) m.getNavigation().stop();
+        }
+        if (home && safe(p.level,m.blockPosition(),region)) {
+          var dx = Number(m.getX()) - (Number(home.x) + 0.5), dz = Number(m.getZ()) - (Number(home.z) + 0.5);
+          var len = Math.hypot(dx,dz);
+          var ux = len > 0.05 ? dx / len : 1, uz = len > 0.05 ? dz / len : 0;
+          m.setDeltaMovement(ux * 0.35, 0.08, uz * 0.35);
+          m.hurtMarked = true;
+        }
+      });
+    }
     if (typeof XHTrial !== 'undefined') XHTrial.observeMovement(p,region);
   }
   return {cfg:cfg, area:area, position:position, origin:origin, allowed:allowed, landing:landing, safe:safe, sector:sector,
+    placementRules:placementRules,
     potentialSpawns:potentialSpawns, placement:placement, spawn:spawn, damage:damage, drops:drops, pickup:pickup, interact:interact, tick:tick};
 })();
 var XHHuntingPriority = Java.loadClass('net.neoforged.bus.api.EventPriority');
-NativeEvents.onEvent(XHHuntingPriority.LOWEST,Java.loadClass('net.neoforged.neoforge.event.level.LevelEvent$PotentialSpawns'),e => XHHunting.potentialSpawns(e));
-NativeEvents.onEvent(XHHuntingPriority.LOWEST,Java.loadClass('net.neoforged.neoforge.event.entity.living.MobSpawnEvent$SpawnPlacementCheck'),e => XHHunting.placement(e));
+(function () {
+  var Bridge = Java.loadClass('cn.xinhuo.compat.HuntingSpawnBridge');
+  var Consumer = Java.loadClass('java.util.function.Consumer');
+  var ArrayList = Java.loadClass('java.util.ArrayList');
+  var sectorIds = new ArrayList();
+  Object.keys(XHHunting.cfg.regions || {}).forEach(id => {
+    if (XHHunting.cfg.regions[id] && XHHunting.cfg.regions[id].sectors) sectorIds.add(id);
+  });
+  var placementIds = new ArrayList();
+  Object.keys(XHHunting.placementRules || {}).forEach(id => placementIds.add(id));
+  Bridge.install(
+    String(XHHunting.cfg.dimension),
+    sectorIds,
+    placementIds,
+    new Consumer({accept: function (e) { XHHunting.potentialSpawns(e); }}),
+    new Consumer({accept: function (e) { XHHunting.placement(e); }})
+  );
+})();
 NativeEvents.onEvent(XHHuntingPriority.HIGHEST,Java.loadClass('net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent'),e => XHHunting.spawn(e));
 NativeEvents.onEvent(XHHuntingPriority.HIGHEST,Java.loadClass('net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent'),e => XHHunting.damage(e));
 NativeEvents.onEvent(XHHuntingPriority.LOWEST,Java.loadClass('net.neoforged.neoforge.event.entity.living.LivingDropsEvent'),e => XHHunting.drops(e));

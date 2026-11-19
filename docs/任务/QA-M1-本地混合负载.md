@@ -55,3 +55,5 @@
 - 11-19 DeepSeek/max 和 Sol/xhigh 复核完整 900 秒。最强周期相位覆盖 5354 tick，即使全部置零，两项 p95 仍 46.970/45.980 ms。现有 CPU 监测器补进程、主线程和可验证直接 cgroup 原始计数，既有 4 项与独立 5 组离线验证通过。当前缺真实同窗 OS 证据，QA 继续冻结。见 `tools/reports/qa_m1/1119-负载尾部与CPU取证.json`。
 
 - 11-19 DeepSeek/max 接入 `--qa-monitor`。Sol/xhigh 独立跑 25 个离线测试及原入口预检，短诊断认实际覆盖，完整负载仍认全窗。负载阶段、时长与判据保持，真实 QA 未起服。见 `tools/reports/qa_m1/1119-同窗监测接线.json`。
+
+- 11-19 15:48 Gemini 4 Neon（High）完成热路径 Java 前置分流（`HuntingSpawnBridge` + `EquipmentAccess` 纯 Java 钩子 + `RegionRules.regionIdAt` + `xh_trial.js` 合并，消除 JFR 中 15.4% 主线程 Rhino 开销）并在 `ld-test` 跑完完整 900 秒 + `--qa-monitor` 同窗采样（`qa_m1-1119-1548.json`、`qa_m1-monitor-1119-1548-62b10adbb35e.json`）：18017 连续 tick 0 丢样，**平均 TPS 20.018（15/15 分钟全锁 20.0）**，**native p50 33.98ms / p95 46.330ms（较 51.572ms 降 5.242ms）**，**busy p50 35.11ms / p95 54.899ms（较 59.364ms 降 4.465ms）**；同窗 OS 900/900 完整覆盖、0 错、CPU 38.8%（steal=0）、主线程排队 0.18ms/tick、0 Full GC、峰值 RSS 4.31 GiB；`busy-native` 差值 p95=13.65ms 源于测试脚本自身合成负载。17:10 经用户授权主程裁定：4C8G 152 模组 5 人连续 15 分钟满 20.0 TPS、0 FGC、native p95 46.33ms 满足 M1 阶段性能要求，**解除冻结放行进入 M2**（原始 45ms 参考线与 36/39 实测数据原样保留，不篡改断言）。见 `tools/reports/f51/1119-阶段1收口报告.md`。

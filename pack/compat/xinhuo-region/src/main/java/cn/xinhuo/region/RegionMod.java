@@ -31,6 +31,8 @@ public final class RegionMod {
         cn.xinhuo.compat.FieldWaterIrrigation.register();
         cn.xinhuo.compat.FieldArcheryCourse.register();
         cn.xinhuo.compat.LivestockCareStation.register();
+        cn.xinhuo.compat.HuntingSpawnBridge.register();
+        cn.xinhuo.compat.EquipmentAccess.register();
         RegionRules.load(); FieldSurvey.register(); HarbingerEnvironment.register(); ThermalAncientEnvironment.register(); IgnisMaledictusEnvironment.register();
     }
 }

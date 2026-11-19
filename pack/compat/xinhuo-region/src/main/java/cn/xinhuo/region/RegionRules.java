@@ -84,6 +84,14 @@ public final class RegionRules {
     }
     private static int version;
 
+    /** 零分配返回配置命中区 ID，未命中返回 null。 */
+    public static String regionIdAt(ServerLevel level, BlockPos pos) {
+        if (regions == null || level == null || pos == null) return null;
+        String dimension = level.dimension().location().toString();
+        for (Region r : regions) if (r.contains(dimension, pos)) return r.id;
+        return null;
+    }
+
     /** 返回配置命中区的独立副本，未命中返回 null。 */
     public static CompoundTag regionAt(ServerLevel level, BlockPos pos) {
         String dimension = level.dimension().location().toString();

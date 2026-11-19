@@ -195,7 +195,15 @@ var XHTrial = (() => {
     var server = mob.server;
     server.scheduleInTicks(1, () => award(mob, server));
   }
-  return {progress: progress, completed: completed, observeMovement: observeMovement, forgetMovement: forgetMovement, netherTick: netherTick, twilightTick: twilightTick, endTick: endTick, pre: pre, post: post, death: death};
+  function dimTick(e) {
+    var p = e.getEntity();
+    if (!p || !p.server || Number(p.server.tickCount) % 10 !== 0) return;
+    var dim = String(p.level.dimension);
+    if (dim === 'minecraft:the_nether') netherTick(e);
+    else if (dim === 'twilightforest:twilight_forest') twilightTick(e);
+    else if (dim === 'minecraft:the_end') endTick(e);
+  }
+  return {progress: progress, completed: completed, observeMovement: observeMovement, forgetMovement: forgetMovement, dimTick: dimTick, netherTick: netherTick, twilightTick: twilightTick, endTick: endTick, pre: pre, post: post, death: death};
 })();
 var XHTrialPriority = Java.loadClass('net.neoforged.bus.api.EventPriority');
 NativeEvents.onEvent(XHTrialPriority.LOWEST, Java.loadClass('net.neoforged.neoforge.event.entity.living.LivingDamageEvent$Pre'), e => XHTrial.pre(e));
@@ -205,8 +213,4 @@ NativeEvents.onEvent(XHTrialPriority.LOWEST, Java.loadClass('net.neoforged.neofo
 PlayerEvents.loggedOut(e => XHTrial.forgetMovement(e.player));
 NativeEvents.onEvent(XHTrialPriority.LOWEST, Java.loadClass('net.neoforged.neoforge.event.entity.player.PlayerEvent$PlayerChangedDimensionEvent'), e => XHTrial.forgetMovement(e.getEntity()));
 
-NativeEvents.onEvent(XHTrialPriority.LOWEST, Java.loadClass('net.neoforged.neoforge.event.tick.PlayerTickEvent$Post'), e => XHTrial.netherTick(e));
-
-NativeEvents.onEvent(XHTrialPriority.LOWEST, Java.loadClass('net.neoforged.neoforge.event.tick.PlayerTickEvent$Post'), e => XHTrial.twilightTick(e));
-
-NativeEvents.onEvent(XHTrialPriority.LOWEST, Java.loadClass('net.neoforged.neoforge.event.tick.PlayerTickEvent$Post'), e => XHTrial.endTick(e));
+NativeEvents.onEvent(XHTrialPriority.LOWEST, Java.loadClass('net.neoforged.neoforge.event.tick.PlayerTickEvent$Post'), e => XHTrial.dimTick(e));

@@ -46956,6 +46956,17 @@
       "审查组": "1.0.23审计/误报",
       "理由": "Gem子类只wrap DamageReductionBonus.onHurt并consume减伤，未调用setCount/setDamageValue；扫描命中来自GemInstance类型常量，非耐久通道。",
       "负责卡": "1.0.23候选包发布复核"
+    },
+    {
+      "模组": "xinhuo_region",
+      "通道": "改伤害",
+      "来源": "test-server/mods/xinhuo-region-0.1.0.jar!/cn/xinhuo/compat/EquipmentAccess.class",
+      "指纹": "4663f22e8a53b2218051f4901cc66f5286ac03ed4b042007865278c2ef65e647",
+      "侧": "玩家",
+      "结论": "存量待核",
+      "审查组": "F51-阶段1B-11-19",
+      "负责卡": "F51候选包证据校正与关键交互收口",
+      "理由": "从xh_equipment.js迁移LivingIncomingDamageEvent至纯Java EquipmentAccess.register()以消除每tick跨Rhino热路径开销；监听仅对非Fake在线ServerPlayer调用reconcile()先退越阶钻石甲，不修改伤害数值或取消事件；待阶段1异模型独立R2复核。"
     }
   ]
 }

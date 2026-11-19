@@ -3530,7 +3530,7 @@ hash = "93a3063afaef2448a88679369ea6604dba38b3926050606d76e0c6569afc7f3f"
 
 [[files]]
 file = "kubejs/server_scripts/xh_equipment.js"
-hash = "73b9b456cfbe874e4bb6ee81b5008f9ae353eb9a8d180ce8c479d6210e4259d6"
+hash = "44e7cc8a6677f2f398967ecafd36361ac07c9db1187ef07528f1fb10b95ffce1"
 
 [[files]]
 file = "kubejs/server_scripts/xh_expedition_preparation.js"
@@ -3554,7 +3554,7 @@ hash = "54cc38e46be3cc20c098004388218fc316684fee314dd37b861d1399281d64d7"
 
 [[files]]
 file = "kubejs/server_scripts/xh_hunting.js"
-hash = "85c5592bebe86157ad20b4601f2683c10e56a585f0f9d7b7cf72a45664a80835"
+hash = "fd17136016d19a53a006b58e92c4b424d604aeeb44948a335130877c2e6cd72e"
 
 [[files]]
 file = "kubejs/server_scripts/xh_hunting_study.js"
@@ -3590,7 +3590,7 @@ hash = "08ac5eb1c5b9004c89b7e0ba7ce25d321532eed769bc483bee0e412c3d17bc20"
 
 [[files]]
 file = "kubejs/server_scripts/xh_trial.js"
-hash = "b4abef196911f82503607c313f29cb3d324db32a43b4ab3664f9760a88956234"
+hash = "61dffda8d6a5349cd0410a1c1c317d17892511b4ae35f16c2d51d3df43b1f1c4"
 
 [[files]]
 file = "kubejs/server_scripts/xh_trial_dungeon.js"
@@ -4322,7 +4322,7 @@ metafile = true
 
 [[files]]
 file = "mods/xinhuo-region-0.1.0.jar"
-hash = "e2fb692bd2bfd3e824137c600404871c8179ff91a1c547e6fa92da3035f8c5de"
+hash = "ba1c7e3bb4f571fab850c92540bb5f51a8295be735657e063e6838d629165cbe"
 
 [[files]]
 file = "mods/yungs-api.pw.toml"
