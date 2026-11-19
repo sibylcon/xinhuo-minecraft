@@ -95,6 +95,7 @@
     "undergarden:forgotten_guardian", "irons_spellbooks:dead_king", "irons_spellbooks:fire_boss"
   ],
   "gates": [
+    "liandong:expedition_extract_second",
     "liandong:expedition_high_pressure",
     "liandong:expedition_advanced_labyrinth",     "liandong:forge_raid", "liandong:field_crossfire", "liandong:field_alchemy","liandong:rot_1", "liandong:rot_2", "liandong:bone_1", "liandong:bone_2", "liandong:void_1", "liandong:void_2", "liandong:deep", "liandong:boss_ignis", "liandong:boss_monstrosity", "liandong:boss_harbinger", "liandong:boss_maledictus", "liandong:boss_remnant", "liandong:boss_frostmaw"],
   "books": [
@@ -108,6 +109,7 @@
     {"name": "女仆手册", "icon": "minecraft:cake", "patchouli": "touhou_little_maid:memorizable_gensokyo"}
   ],
   "changelog": [
+    {"version": "1.0.23", "date": "11-17", "title": "成长、工坊与冒险内容更新", "lines": ["加入新版成长与晋升条件：等级、研究、个人试炼、材料与金币；菜单可查看当前缺项", "加入共享工坊、生活生产、委托周补回及后续远征内容，按个人阶位开放", "修复交易报错、伐木工具识别、击杀记录与能源甲受击兼容问题", "补充主城与猎场入口提示；旧物品与经验保留，旧阶不直接换取新版晋升", "本版已做局部交互验证；完整自然首晋、共享生产恢复和长期负载仍在复核", "菜单「下一步」继续显示当前目标和所缺条件"]},
     {"version": "1.0.22", "date": "11-12", "title": "高阶委托和每周悬赏", "lines": ["Lv40 以后委托会出要阶 3–4 产物的大单，做饭、养殖、法术、打怪也有", "每周一换三只悬赏首领，首领录写着在哪、打了能领一次奖", "遗迹箱越远越险出的越好；湖边河边能割到野稻", "主城擂台岛有训练假人，打一下看真实伤害", "死后回去取东西一路有保护；新机器、新首领的下一步写清去哪看", "附魔、神化掉落、淬炼、药水护符收紧到正常强度"]},
     {"version": "1.0.21", "date": "11-09", "title": "点之前看得清", "lines": ["首领门里的远古遗骸、先驱者醒着了，进门直接打", "收藏上交前，格子上先列出会交走哪些东西", "淬炼第一次蹲右键先报手续费、材料、成功率和失败代价", "商店 Shift 买写四份总价，钱不够会说买到几份", "主城里拆不动、掉下去、没床回城，都会说一句为什么", "菜单每一格写清点了能干什么", "「下一步」提示改准，不再指错页"]},
     {"version": "1.0.20", "date": "11-09", "title": "修注魔器崩服", "lines": ["注魔器用着用着让服务器崩掉的问题修好了", "附魔工业升到新版，多了一台烈焰调和器"]},

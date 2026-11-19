@@ -1009,7 +1009,8 @@ def modeled_sources(wanted):
                 配方=r['id'], 类型=r['ty'], 输入索引=r['i'], 未验证='未把所有机器一律套200T；需各类型代码或数据时长')
             machines = {'mekanism:enriching': 'TileEntityEnrichmentChamber',
                         'mekanism:crushing': 'TileEntityCrusher',
-                        'mekanism:metallurgic_infusing': 'TileEntityMetallurgicInfuser'}
+                        'mekanism:metallurgic_infusing': 'TileEntityMetallurgicInfuser',
+                        'mekanism:nucleosynthesizing': 'TileEntityNucleosynthesizer'}
             if r['ty'] == 'minecraft:smelting':
                 machines[r['ty']] = 'TileEntityEnergizedSmelter'
             if r['ty'] in machines:
@@ -1034,7 +1035,7 @@ def modeled_sources(wanted):
                     前提='单个原版高炉；忽略燃料与烹饪时间的乐观上界；输入可续另核；不是Mek电炉速率',
                     代码出处='Minecraft 1.21.1 AbstractFurnaceBlockEntity.serverTick：cookingProgress达到cookingTotalTime后调用burn一次并清零')
                 row.pop('未验证')
-            if r['ty'] in ('create:milling', 'create:mixing', 'create:crushing', 'create:compacting', 'create:filling', 'create:deploying', 'create:sequenced_assembly'):
+            if r['ty'] in ('create:milling', 'create:mixing', 'create:crushing', 'create:compacting', 'create:filling', 'create:deploying', 'create:sequenced_assembly', 'create:pressing', 'create:splashing'):
                 raw, recipe_path = recipe_data.get(r['id'], ({}, None))
                 if not raw and r['id'].startswith('sliceanddice:cooking/'):
                     raw = {'results': [{'id': r['o'], 'count': r.get('n', 1)}]}
@@ -1064,7 +1065,9 @@ def modeled_sources(wanted):
                     'create:compacting': 'PressingBehaviour.tick/applyOnBasin → MechanicalPressBlockEntity.tryProcessInBasin → applyBasinRecipe：每tick至多一次BasinRecipe.apply',
                     'create:milling': 'MillstoneBlockEntity.tick/process：每tick至多process一次，消耗1输入',
                     'create:mixing': 'MechanicalMixerBlockEntity.tick：runningTicks==20分支至多applyBasinRecipe一次',
-                    'create:crushing': 'CrushingWheelControllerBlockEntity.tick/applyRecipe：每tick至多applyRecipe一次，按输入栈count逐个rollResults'}[r['ty']]
+                    'create:crushing': 'CrushingWheelControllerBlockEntity.tick/applyRecipe：每tick至多applyRecipe一次，按输入栈count逐个rollResults',
+                    'create:pressing': 'MechanicalPressBlockEntity.tick → PressingBehaviour.tryProcess：每tick至多apply一次，宽上界忽略加工时间与传送间隔',
+                    'create:splashing': 'EncasedFanBlockEntity.tick → BeltProcessingBehaviour/FanProcessingType：每tick至多处理一次清洗配方，宽上界忽略加工时间与传送间隔'}[r['ty']]
                 row.update(每小时上界=HOUR * input_max * count,
                     推导=f'单机每tick至多处理一次×每次最多{input_max}批×每批最大产出{count}×72000',
                     前提='推算宽上界，忽略加工时间与概率，供料供能输出空间充足；非可再生供给；不含外部改写堆叠组件',
@@ -1306,13 +1309,29 @@ def main():
     keys = {k['键'] for k in known}
     signatures = {k['键']: k.get('判定基准指纹') for k in known}
     cash_budget = sum(e.get('空库存至拒收的铜币宽上界', 0) for d in demand for e in d['无上限出口'])
+    global_gap = cash_budget >= rounds['淬炼']['铜币']
+    global_sig = hashlib.sha256(json.dumps(
+        {'包络': cash_budget, '阈值': rounds['淬炼']['铜币'],
+         '出口': sorted(e.get('键') for d in demand for e in d['无上限出口'] if e.get('键'))},
+        ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+    if global_gap:
+        issues.append({'键': '全局回收预算',
+            '性质': '全部有限回收出口同时空仓取最高价的铜币包络超过整套淬炼期望手续费；全服共享销量、逐批降价和跨日减半使该包络不能同时持续，但设计预算阈值已被突破',
+            '判定基准指纹': global_sig, '包络': cash_budget,
+            '阈值': rounds['淬炼']['铜币'], '缺口': cash_budget - rounds['淬炼']['铜币'],
+            '出处': ['tools/reports/numbers/output.json:回收预算核对/完整进度轮',
+                     'pack/kubejs/config/liandong_economy.json:system.sell',
+                     'pack/kubejs/server_scripts/20_economy.js:price/syssell']})
+    global_recorded = signatures.get('全局回收预算') == global_sig
     def recorded(issue):
         if issue['键'] not in keys:
             return False
+        if issue['键'] == '全局回收预算':
+            return global_recorded
         if '出口' in issue:
             return (signatures[issue['键']] == issue['出口'].get('判定基准指纹')
                 and issue['出口']['空库存至拒收的铜币宽上界'] < rounds['淬炼']['全成功最低铜币']
-                and cash_budget < rounds['淬炼']['铜币'])
+                and (not global_gap or global_recorded))
         return True
     # 缺数也是问题，不能以无源/正常静默漏掉。
     for kind in sorted({s['源'] for s in sources}):

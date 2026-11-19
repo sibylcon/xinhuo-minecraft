@@ -18,14 +18,46 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.CustomData;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 
 /** No item/attribute writes: an effective view at Iron's actual power/cooldown consumers. */
 public final class IronCombatAccess {
     public record Budget(double rawPower, double power, double cooldownFactor) {}
     private IronCombatAccess() {}
 
+    private static double nativePower(ServerPlayer player, AbstractSpell spell) {
+        return player.getAttributeValue(AttributeRegistry.SPELL_POWER) * spell.getSchoolType().getPowerFor(player);
+    }
+    public static int enhancementVersion() { return 1; }
+    /** One main-hand specialization, no permanent attribute write, no Ars claim. */
+    public static double enhancementBonus(ServerPlayer player) {
+        if (!EquipmentAbilityAccess.realPlayer(player)) return 0;
+        ItemStack stack = player.getMainHandItem();
+        if (stack.isEmpty() || stack.getCount() != 1
+            || !stack.is(TagKey.create(Registries.ITEM, ResourceLocation.parse("minecraft:enchantable/weapon")))) return 0;
+        CustomData data = stack.get(DataComponents.CUSTOM_DATA);
+        if (data == null) return 0;
+        var tag = data.copyTag();
+        String branchKey = "liandong:enhancement_branch_v1", levelKey = "liandong:enhancement_level_v1";
+        if (!tag.contains(branchKey, 8) || !tag.getString(branchKey).equals("magic") || !tag.contains(levelKey, 3)) return 0;
+        int stored = tag.getInt(levelKey);
+        if (stored < 1 || stored > 10) return 0;
+        // A later anvil merge must never let physical and magic quench effects stack.
+        var registry = player.registryAccess().registryOrThrow(Registries.ENCHANTMENT);
+        for (String id : new String[]{"liandong:quench_weapon", "liandong:quench_armor"}) {
+            var holder = registry.getHolder(ResourceKey.create(Registries.ENCHANTMENT, ResourceLocation.parse(id)));
+            if (holder.isEmpty() || stack.getEnchantments().getLevel(holder.get()) > 0) return 0;
+        }
+        return 0.03 * Math.min(stored, CombatRules.quenchLimit(player));
+    }
     public static Budget budget(ServerPlayer player, AbstractSpell spell) {
-        double power = player.getAttributeValue(AttributeRegistry.SPELL_POWER) * spell.getSchoolType().getPowerFor(player);
+        double power = (player.getAttributeValue(AttributeRegistry.SPELL_POWER) + enhancementBonus(player))
+            * spell.getSchoolType().getPowerFor(player);
         double factor = 2 - Utils.softCapFormula(player.getAttributeValue(AttributeRegistry.COOLDOWN_REDUCTION));
         var r = CombatRules.limits(player);
         return budget(power, factor, r);
@@ -38,7 +70,9 @@ public final class IronCombatAccess {
         double c = Math.min(Math.max(0, 1 - factor), r.cooldownMax());
         double used = p / (r.powerMax() - 1) + c / r.cooldownMax();
         double share = Math.max(1, used);
-        // Negative/debuffed values stay debuffed; this never raises a lawful native value.
+        // Preserve negative terms in the supplied input; this clamp never raises that input.
+        // The caller includes the new lawful additive specialization before this budget;
+        // it may offset part of a debuff, just like an additive spell-power equipment source.
         return new Budget(power, power < 1 ? power : 1 + p / share, factor > 1 ? factor : 1 - c / share);
     }
 
@@ -66,8 +100,11 @@ public final class IronCombatAccess {
         if (!EquipmentAbilityAccess.realPlayer(player) && !protection(spell)) return 1;
         if (CombatRules.limits(player) == null) return 1;
         Budget b = budget(player, spell);
-        if (!Double.isFinite(b.rawPower())) return 0;
-        return b.rawPower() > 0 ? b.power() / b.rawPower() : 1;
+        double original = nativePower(player, spell);
+        if (!Double.isFinite(b.rawPower()) || !Double.isFinite(original)) return 0;
+        // The native spell result was computed without our source; divide by that input,
+        // not the enhanced rawPower, or the new specialization would never raise output.
+        return original > 0 ? b.power() / original : 1;
     }
     public static float spellPower(ServerPlayer player, AbstractSpell spell, int level, int base, int perLevel, float nativeValue) {
         if (!EquipmentAbilityAccess.realPlayer(player) && !protection(spell)) return nativeValue;

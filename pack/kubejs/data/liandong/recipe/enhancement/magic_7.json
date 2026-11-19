@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABC",
+    "D  "
+  ],
+  "key": {
+    "A": {
+      "item": "apotheosis:luminous_crystal_shard"
+    },
+    "B": {
+      "item": "minecraft:ender_pearl"
+    },
+    "C": {
+      "item": "kubejs:resonant_mechanism"
+    },
+    "D": {
+      "item": "minecraft:amethyst_shard"
+    }
+  },
+  "result": {
+    "id": "kubejs:enhancement_magic_7",
+    "count": 1
+  }
+}

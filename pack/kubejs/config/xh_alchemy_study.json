@@ -1,0 +1,25 @@
+{
+  "xp": 120,
+  "families": {
+    "swiftness": {
+      "name": "迅捷",
+      "ingredient": "minecraft:sugar",
+      "output": "swiftness"
+    },
+    "healing": {
+      "name": "治疗",
+      "ingredient": "minecraft:glistering_melon_slice",
+      "output": "healing"
+    },
+    "fire_resistance": {
+      "name": "抗火",
+      "ingredient": "minecraft:magma_cream",
+      "output": "fire_resistance"
+    },
+    "night_vision": {
+      "name": "夜视",
+      "ingredient": "minecraft:golden_carrot",
+      "output": "night_vision"
+    }
+  }
+}

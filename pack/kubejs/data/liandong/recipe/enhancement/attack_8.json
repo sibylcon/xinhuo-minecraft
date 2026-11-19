@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABC",
+    "D  "
+  ],
+  "key": {
+    "A": {
+      "item": "apotheosis:luminous_crystal_shard"
+    },
+    "B": {
+      "item": "mekanism:alloy_atomic"
+    },
+    "C": {
+      "item": "kubejs:resonant_mechanism"
+    },
+    "D": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "kubejs:enhancement_attack_8",
+    "count": 1
+  }
+}

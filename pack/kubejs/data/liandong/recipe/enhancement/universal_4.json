@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABC",
+    "DEF"
+  ],
+  "key": {
+    "A": {
+      "item": "apotheosis:timeworn_fabric"
+    },
+    "B": {
+      "item": "minecraft:quartz"
+    },
+    "C": {
+      "item": "minecraft:redstone"
+    },
+    "D": {
+      "item": "minecraft:iron_ingot"
+    },
+    "E": {
+      "item": "minecraft:leather"
+    },
+    "F": {
+      "item": "minecraft:amethyst_shard"
+    }
+  },
+  "result": {
+    "id": "kubejs:enhancement_universal_4",
+    "count": 1
+  }
+}

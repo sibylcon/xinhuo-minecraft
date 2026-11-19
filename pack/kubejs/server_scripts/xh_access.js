@@ -14,7 +14,17 @@ var LDAccess = (() => {
     return stack && !stack.isEmpty() ? requiredByItem[String(stack.id)] || 0 : 0;
   }
   function allowed(p, required) {
-    return required === 0 || (p instanceof ServerPlayer && !(p instanceof FakePlayer) && LDLevel.stage(p) >= required);
+    if (required === 0) return true;
+    if (!(p instanceof ServerPlayer) || p instanceof FakePlayer) return false;
+    var base = LDLevel.stage(p);
+    // 维护固定关闭；接口异常或返回不等于原阶位均沿用原资格。
+    try {
+      if (typeof XHMaintenance !== 'undefined') {
+        var result = XHMaintenance.resolve({enabled:false, baseStage:base});
+        if (result && result.status === 'DISABLED' && result.stage === base) return result.stage >= required;
+      }
+    } catch (err) { /* 保留原规则 */ }
+    return base >= required;
   }
   function reject(e, required, player) {
     var p = player || e.getEntity();

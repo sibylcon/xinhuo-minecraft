@@ -1,0 +1,20 @@
+{
+  "type": "createdieselgenerators:bulk_fermenting",
+  "ingredients": [
+    {"type":"neoforge:components","items":"farmersdelight:straw","components":{},"strict":true},
+    {"type":"neoforge:components","items":"farmersdelight:straw","components":{},"strict":true},
+    {"type":"neoforge:components","items":"farmersdelight:straw","components":{},"strict":true},
+    {"type":"neoforge:components","items":"minecraft:rotten_flesh","components":{},"strict":true},
+    {"type":"neoforge:components","items":"minecraft:bone_meal","components":{},"strict":true},
+    {"type":"neoforge:components","items":"minecraft:bone_meal","components":{},"strict":true},
+    {"type":"neoforge:components","items":"minecraft:bone_meal","components":{},"strict":true},
+    {"type":"neoforge:components","items":"minecraft:bone_meal","components":{},"strict":true},
+    {"type":"neoforge:components","items":"minecraft:dirt","components":{},"strict":true},
+    {"type":"fluid_stack","fluid":"minecraft:water","amount":250}
+  ],
+  "processing_time": 600,
+  "results": [
+    {"id":"farmersdelight:organic_compost","count":1},
+    {"id":"createdieselgenerators:ethanol","amount":100}
+  ]
+}

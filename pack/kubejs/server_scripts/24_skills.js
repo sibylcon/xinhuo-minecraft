@@ -7,6 +7,7 @@ var LDSkills = (() => {
   var Op = Java.loadClass('net.minecraft.world.entity.ai.attributes.AttributeModifier$Operation');
   var Collections = Java.loadClass('java.util.Collections');
   var FakePlayer = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayer');
+  var ForestryBridge = Java.loadClass('cn.xinhuo.compat.ForestryBridge');
   var cfg = JSON.parse(String(JsonIO.readString('kubejs/config/liandong_skills.json')));
   var CATS = Object.keys(cfg.cats);
   function category(cat) { return API.getCategory(RL.parse('liandong:' + cat)).get(); }
@@ -25,6 +26,7 @@ var LDSkills = (() => {
   function bonus(cat, lv, p) {
     lv = Math.min(lv, p ? rewardLimit(p) : cfg.reward_level_caps[cfg.reward_level_caps.length - 1]);
     var c = cfg.cats[cat], out = [];
+    if (cat === 'foraging') out.push({label: '额外原木概率', value: cfg.forestry.extra_chance_per_level * lv, pct: true});
     c.per_level.forEach(b => out.push({label: b.label, value: b.amount * lv, pct: !!b.pct}));
     c.per_five.forEach(b => out.push({label: b.label, value: b.amount * Math.floor(lv / 5), pct: !!b.pct}));
     if (c.bounty) out.push({label: '丰收（矿石与成熟作物）', value: c.bounty.chance * lv, pct: true});
@@ -103,6 +105,25 @@ var LDSkills = (() => {
     console.info('[ldtel] trade ' + String(p.getGameProfile().getName()) + ' skillpay skill_level ' + n);
     p.persistentData.putLong('liandong_skill_copper', 0);
     return true;
+  }
+  // 调用方仅在本人真实消耗已确认后，于同一账本事务中写入额度与技能奖励。
+  function masteryPractice(row, cat, actions, level) {
+    var c = cfg.mastery_practice, today = LDShop.today();
+    if (!c || c.version !== 1 || c.categories.indexOf(cat) < 0 || c.xp_per_action !== 120 || c.xp_after_20 !== 600 || c.daily_per_skill !== 10 ||
+        !Number.isInteger(level) || level < 0 ||
+        !Number.isInteger(actions) || actions < 0 || actions > 100 || !/^\d{4}-\d{2}-\d{2}$/.test(today)) throw Error('技能实践预算异常');
+    var root = row.xh_skill_practice_v1;
+    if (root === undefined) root = {};
+    if (!root || typeof root !== 'object' || Array.isArray(root) || Object.keys(root).some(k => c.categories.indexOf(k) < 0)) throw Error('技能实践记录异常');
+    var v = root[cat];
+    if (v === undefined) v = {version:1, day:today, count:0};
+    if (!v || typeof v !== 'object' || Array.isArray(v) || Object.keys(v).sort().join(',') !== 'count,day,version' || v.version !== 1 ||
+        typeof v.day !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v.day) || !Number.isInteger(v.count) || v.count < 0 || v.count > c.daily_per_skill) throw Error('技能实践记录异常');
+    if (today < v.day) return 0; // 时钟倒退时不重置额度。
+    if (today > v.day) v = {version:1, day:today, count:0};
+    var credited = Math.min(actions, c.daily_per_skill - v.count);
+    v.count += credited; root[cat] = v; row.xh_skill_practice_v1 = root;
+    return credited * (level >= 20 ? c.xp_after_20 : c.xp_per_action);
   }
   function onLevel(p, cat, oldLv, newLv) {
     if (LDShop.hasPending(p)) return '奖励待恢复，经验继续保存';
@@ -228,6 +249,7 @@ var LDSkills = (() => {
     var p = e.player;
     if (!p || p.isCreative() || p instanceof FakePlayer || wasPlaced(e)) return;
     Object.keys(cfg.break_sources).forEach(cat => {
+      if (cat === 'engineering' && ForestryBridge.active() && ForestryBridge.supported(e.block.blockState)) return;
       var amount = 0;
       cfg.break_sources[cat].forEach(src => {
         var vars = {};
@@ -269,7 +291,7 @@ var LDSkills = (() => {
     console.info('[技能] 丰收 ' + cat);
   }
   return {cfg: cfg, CATS: CATS, experience: experience, level: level, info: info, bonus: bonus, fmt: fmt, nextText: nextText,
-    apply: apply, onLevel: onLevel, migrate: migrate, splitCredit: splitCredit, effectiveLevel: effectiveLevel,
+    apply: apply, onLevel: onLevel, masteryPractice: masteryPractice, migrate: migrate, splitCredit: splitCredit, effectiveLevel: effectiveLevel,
     rewardLimit: rewardLimit, orderXp: orderXp, orderXpAmount: orderXpAmount, harvest: harvest, payPending: payPending, markPlaced: markPlaced, wasPlaced: wasPlaced, forgetPlaced: forgetPlaced, breakXp: breakXp};
 })();
 PlayerEvents.loggedIn(e => { LDSkills.migrate(e.player); LDSkills.apply(e.player); });
@@ -295,7 +317,7 @@ var LDCuisine = (() => {
     return {completed:completed, total:all.length, remainingXp:(all.length - completed) * cfg.xp_each,
       complete:completed === all.length};
   }
-  function commit(p, ids) {
+  function commit(p, ids, weeklyDate) {
     var ledger = LDShop.getLedger();
     if (!ledger) { LDShop.load(p.server); ledger = LDShop.getLedger(); }
     var uuid = String(p.uuid);
@@ -303,9 +325,17 @@ var LDCuisine = (() => {
     ids = ids.filter(id => byId[id] && !done(p, id));
     if (!ids.length) return;
     var before = JSON.parse(JSON.stringify(ledger.players[uuid] || {day:'',earned:0,orders:0,used:{},trained:{}}));
+    var next = JSON.parse(JSON.stringify(before));
+    try { LDShop.trackWeekly(before, next, p, 'cuisine_discovery', weeklyDate); }
+    catch (err) {
+      if (!Object.prototype.hasOwnProperty.call(next,'xh_weekly_catchup_hold_v1')) next.xh_weekly_catchup_hold_v1={version:1};
+      console.error('[周任务] 首作记录待核，原首作继续：'+String(err));
+    }
     var tx = String(Java.loadClass('java.util.UUID').randomUUID());
-    ledger.pending[uuid] = {version:2, tx:tx, before:before, kind:'cuisine_discovery', key:ids.join(','),
-      skillReward:LDShop.skillReward(p, 'cuisine', cfg.xp_each * ids.length)};
+    var reward = LDShop.skillReward(p, 'cuisine', cfg.xp_each * ids.length);
+    var pending = {version:2, tx:tx, before:before, kind:'cuisine_discovery', key:ids.join(','), skillReward:reward};
+    ledger.players[uuid] = next;
+    ledger.pending[uuid] = pending;
     LDShop.persist();
     var records = p.persistentData.getCompound('ld_cuisine_discoveries_v1');
     ids.forEach(id => records.putBoolean(id, true));
@@ -321,9 +351,12 @@ var LDCuisine = (() => {
   function crafted(e) {
     var p = e.player, id = String(e.item.id);
     if (!eligible(p) || !byId[id] || done(p, id) || LDShop.hasPending(p)) return;
-    var key = String(p.uuid), job = queued[key];
-    if (job && Objects.equals(job.player, p)) { job.ids[id] = true; return; }
-    job = {player:p, ids:{}}; job.ids[id] = true; queued[key] = job;
+    var key = String(p.uuid), job = queued[key], weeklyDate;
+    try { weeklyDate = LDShop.weeklyStamp(p); } catch (err) { weeklyDate = 'invalid'; }
+    if (job && Objects.equals(job.player, p)) {
+      job.ids[id] = true; if(job.weeklyDate!==weeklyDate)job.weeklyDate='invalid'; return;
+    }
+    job = {player:p, ids:{}, weeklyDate:weeklyDate}; job.ids[id] = true; queued[key] = job;
     // 同tick不同菜都保留；同菜批量/重复只取一个首作，不乘成品数量。
     p.server.scheduleInTicks(1, () => {
       if (queued[key] !== job) return;
@@ -334,7 +367,7 @@ var LDCuisine = (() => {
         current.tell('§e奖励待恢复；本次料理首作未记录，重连恢复后可再做一份。');
         return;
       }
-      try { commit(current, Object.keys(job.ids)); }
+      try { commit(current, Object.keys(job.ids), job.weeklyDate); }
       catch (err) { console.error('[料理首作] 事务待恢复 ' + key + ': ' + err); current.tell('§c料理记录暂未确认，请重新连接以恢复事务。'); }
     });
   }

@@ -19,8 +19,8 @@
     {
       "type": "gateways:stack",
       "stack": {
-        "id": "apotheosis:gem_dust",
-        "count": 8
+        "id": "mekanism:hdpe_sheet",
+        "count": 3
       }
     },
     {

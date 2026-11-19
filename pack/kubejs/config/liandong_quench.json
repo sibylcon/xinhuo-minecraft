@@ -1,5 +1,5 @@
 {
-  "_说明": "T6 淬炼。只被 server_scripts/45_quench.js 与 tools/scripts/datacheck.py 读。改数字不用改脚本。fee 是每冲一次先交的铜币（T9）。",
+  "_说明": "强化石攻/防/魔/通用 I–X；通用只替代本级专精石，不增加第四层收益。攻防沿原附魔，魔仅主手武器 Iron 法强且与攻互斥。已有旧专精保留；逐次确认、失败只耗钱料。steps.material保留为生产原料基准，不再直接用于强化。",
   "enchant": {
     "weapon": "liandong:quench_weapon",
     "armor": "liandong:quench_armor"
@@ -12,59 +12,62 @@
     {
       "material": "apotheosis:mysterious_scrap_metal",
       "chance": 1.0,
-      "fee": 2
+      "fee": 2,
+      "guarantee_attempts": 1
     },
     {
       "material": "apotheosis:mysterious_scrap_metal",
       "chance": 1.0,
-      "fee": 3
+      "fee": 3,
+      "guarantee_attempts": 1
     },
     {
       "material": "apotheosis:mysterious_scrap_metal",
       "chance": 1.0,
-      "fee": 5
+      "fee": 5,
+      "guarantee_attempts": 1
     },
     {
       "material": "apotheosis:timeworn_fabric",
       "chance": 0.8,
-      "fee": 8
+      "fee": 8,
+      "guarantee_attempts": 5
     },
     {
       "material": "apotheosis:timeworn_fabric",
       "chance": 0.7,
-      "fee": 12
+      "fee": 12,
+      "guarantee_attempts": 6
     },
     {
       "material": "apotheosis:timeworn_fabric",
       "chance": 0.6,
-      "fail_drop": 1,
-      "fee": 18
+      "fee": 18,
+      "guarantee_attempts": 7
     },
     {
       "material": "apotheosis:luminous_crystal_shard",
       "chance": 0.5,
-      "fail_drop": 1,
-      "fee": 25
+      "fee": 25,
+      "guarantee_attempts": 8
     },
     {
       "material": "apotheosis:luminous_crystal_shard",
       "chance": 0.4,
-      "fail_drop": 1,
-      "fee": 35
+      "fee": 35,
+      "guarantee_attempts": 9
     },
     {
       "material": "apotheosis:luminous_crystal_shard",
       "chance": 0.35,
-      "fail_drop": 1,
-      "fail_wear": 0.25,
-      "fee": 50
+      "fee": 50,
+      "guarantee_attempts": 10
     },
     {
       "material": "apotheosis:arcane_sands",
       "chance": 0.3,
-      "fail_drop": 1,
-      "fail_wear": 0.5,
-      "fee": 70
+      "fee": 70,
+      "guarantee_attempts": 10
     }
   ]
 }

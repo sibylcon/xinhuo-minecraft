@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {"type":"neoforge:components","items":"twilightforest:fiery_tears","components":{},"strict":true},
+    {"type":"neoforge:components","items":"minecraft:lantern","components":{},"strict":true},
+    {"type":"neoforge:components","items":"ars_nouveau:source_gem","components":{},"strict":true},
+    {"type":"neoforge:components","items":"create:brass_ingot","components":{},"strict":true}
+  ],
+  "result": {"id":"kubejs:tower_echo_lantern","count":1}
+}

@@ -1,0 +1,43 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "items": "productivebees:configurable_honeycomb",
+      "components": {
+        "productivebees:bee_type": "productivebees:arcane_essence"
+      },
+      "strict": true
+    },
+    {
+      "type": "neoforge:components",
+      "items": "productivebees:configurable_honeycomb",
+      "components": {
+        "productivebees:bee_type": "productivebees:arcane_essence"
+      },
+      "strict": true
+    },
+    {
+      "type": "neoforge:components",
+      "items": "productivebees:configurable_honeycomb",
+      "components": {
+        "productivebees:bee_type": "productivebees:arcane_essence"
+      },
+      "strict": true
+    },
+    {
+      "type": "neoforge:components",
+      "items": "productivebees:configurable_honeycomb",
+      "components": {
+        "productivebees:bee_type": "productivebees:arcane_essence"
+      },
+      "strict": true
+    }
+  ],
+  "results": [
+    {
+      "id": "irons_spellbooks:arcane_essence",
+      "count": 2
+    }
+  ]
+}

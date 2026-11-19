@@ -1,0 +1,10 @@
+{
+  "title": "地牢探索",
+  "description": "本人实地探索暮色遗迹，或参与指定讨伐门；探索登记不等于清场。",
+  "icon": {"type": "item", "data": {"item": "minecraft:compass"}},
+  "background": "minecraft:textures/block/stone.png",
+  "unlocked_by_default": true,
+  "starting_points": 0,
+  "spent_points_limit": 0,
+  "exclusive_root": false
+}

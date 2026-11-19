@@ -1,0 +1,15 @@
+{
+  "title": "伐木",
+  "description": "亲手用斧采收附近有自然叶的基础树木；额外收益按本阶有效等级生效。",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:oak_log"
+    }
+  },
+  "background": "minecraft:textures/block/oak_planks.png",
+  "unlocked_by_default": true,
+  "starting_points": 0,
+  "spent_points_limit": 0,
+  "exclusive_root": false
+}

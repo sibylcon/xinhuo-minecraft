@@ -16,6 +16,8 @@
     "liandong:discover_ore",
     "liandong:discover_log",
     "liandong:discover_crop",
-    "liandong:discover_mob"
+    "liandong:discover_mob",
+    "liandong:ruin_labyrinth_industry",
+    "liandong:ruin_lich_magic"
   ]
 }

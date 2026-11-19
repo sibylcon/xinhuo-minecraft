@@ -21,7 +21,9 @@ import nbtlib
 from hub_city import read_nbt, value
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE = ROOT / 'tools/scenarios/xh12_growth.js'
+# Bind P20 receipts to the scenario version that supplied their historical protocol.
+P20_SOURCE_SHA256 = 'eae59407f03151550fc075cb7e17188eb118dda675dc7f0eaee4d973af273ccd'
+CONTRACT = ROOT / 'tools/scripts/xh12_mining_contract.cjs'
 PROFILE_VERSION = 1
 UUID = '57f26225-4ce0-4331-9dfa-1208fc496ad3'
 CONFIG = ROOT / 'pack/kubejs/config/liandong_level.json'
@@ -205,7 +207,7 @@ def audit(bundle, world, runner_path):
         need(receipt['version'] == 1 and receipt['run_id'] == request['runId'] and receipt['source_sha256'] == request['sourceSha256'], 'exit_binding')
         need(receipt['stopped'] is True and type(receipt['returncode']) is int and receipt['returncode'] == 0, 'process_not_cleanly_stopped')
         need(pid_absent(receipt['pid']), 'process_still_alive')
-        need(sha(SOURCE) == request['sourceSha256'], 'source_changed')
+        need(P20_SOURCE_SHA256 == request['sourceSha256'], 'source_changed')
         need(set(bundle['dependencies']) == set(DEPENDENCIES) and all(sha(ROOT / name) == checksum for name, checksum in bundle['dependencies'].items()), 'dependency_changed')
         world = Path(world).resolve()
         need(isinstance(runner.get('kept_world'), str) and Path(runner['kept_world']).resolve() == world, 'kept_world_path_mismatch')
@@ -227,10 +229,10 @@ def audit(bundle, world, runner_path):
             need(world_files(world) == files, 'world_changed_during_audit')
             need(pid_absent(receipt['pid']), 'process_reappeared')
             persistence = {'runId': request['runId'], 'nativeSaveComplete': True, 'processStopped': True,
-                           'sourceSha256': sha(SOURCE), 'worldBeforeSha256': request['worldSha256'],
+                           'sourceSha256': P20_SOURCE_SHA256, 'worldBeforeSha256': request['worldSha256'],
                            'worldAfterSha256': tree_hash(files), 'playerFileSha256': sha(player),
                            'ledgerFileSha256': sha(ledger_path), 'readback': readback}
-            bridge = subprocess.run(['node', '-e', BRIDGE, str(SOURCE)], input=json.dumps({'state': state, 'preflight': bundle['preflight'], 'persistence': persistence}),
+            bridge = subprocess.run(['node', '-e', BRIDGE, str(CONTRACT)], input=json.dumps({'state': state, 'preflight': bundle['preflight'], 'persistence': persistence}),
                                     text=True, capture_output=True, timeout=15, check=True)
             final = json.loads(bridge.stdout)
             need(final['status'] == 'local_complete' and final['firstCause'] is None and final['successCheckpoint'], 'local_contract_rejected')
@@ -276,7 +278,7 @@ def finalize_pending(pending, runner_path):
              metadata['id'] == runner['run_id'] == request['runId'] and
              metadata['worldName'] == runner['world'] and
              metadata['worldBeforeSha256'] == runner['world_before_sha256'] == request['worldSha256'] and
-             metadata['sourceSha256'] == request['sourceSha256'] == sha(SOURCE), 'pending_metadata_binding')
+             metadata['sourceSha256'] == request['sourceSha256'] == P20_SOURCE_SHA256, 'pending_metadata_binding')
         need(set(metadata['dependencies']) == set(DEPENDENCIES) and all(
              sha(ROOT / name) == checksum for name, checksum in metadata['dependencies'].items()), 'dependency_changed')
         terminal = runner['terminal_status']

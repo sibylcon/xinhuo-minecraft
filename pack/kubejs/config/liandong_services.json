@@ -85,6 +85,20 @@
         "y": 64,
         "z": 0
       }
+    },
+    "hunting_6": {
+      "name": "猎场 VI · 重甲荒原",
+      "icon": "minecraft:iron_axe",
+      "base": 175,
+      "stage": 5,
+      "enabled": true,
+      "destination": {
+        "type": "fixed",
+        "dim": "liandong:hunting",
+        "x": -2176,
+        "y": 64,
+        "z": 0
+      }
     }
   }
 }

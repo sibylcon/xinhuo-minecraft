@@ -1,0 +1,15 @@
+{
+  "title": "炼药",
+  "description": "本人在场研究四类原生药剂，首次完成记录经验。",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:brewing_stand"
+    }
+  },
+  "background": "minecraft:textures/block/stone.png",
+  "unlocked_by_default": true,
+  "starting_points": 0,
+  "spent_points_limit": 0,
+  "exclusive_root": false
+}

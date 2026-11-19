@@ -1,0 +1,1 @@
+{"parent":"minecraft:block/cube","textures":{"down":"minecraft:block/oak_planks","up":"minecraft:block/crafting_table_top","north":"minecraft:block/red_wool","east":"minecraft:block/blue_wool","south":"minecraft:block/green_wool","west":"minecraft:block/yellow_wool","particle":"minecraft:block/oak_planks"}}

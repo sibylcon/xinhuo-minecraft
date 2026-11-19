@@ -133,6 +133,8 @@ var XHCombat = (() => {
       if (!spell || String(spell.getSpellId()) !== String(spellId)) { out.error = 'unknownSpell'; return out; }
       var b = Iron.budget(p, spell);
       out.iron = {spell: String(spell.getSpellId()), rawPower: Number(b.rawPower()), effectivePower: Number(b.power()), cooldownFactor: Number(b.cooldownFactor())};
+      out.iron.enhancementBonus = typeof Iron.enhancementVersion === 'function' && Number(Iron.enhancementVersion()) === 1
+        ? Number(Iron.enhancementBonus(p)) : null; // 已计入 rawPower 与共享预算，不是额外乘区。
       // 与 budget(player, spell) 的纯表达式一致；不读施法选择、不触发增级事件。
       out.iron.rawCooldownFactor = 2 - Number(IronUtils.softCapFormula(p.getAttributeValue(IronAttributes.COOLDOWN_REDUCTION)));
       out.iron.bookCooldownFloorSeconds = Math.ceil(Number(spell.getSpellCooldown()) * out.iron.cooldownFactor) / 20;
@@ -168,10 +170,13 @@ var XHCombat = (() => {
     s.equipment = [];
     [['MAINHAND','主手'],['OFFHAND','副手'],['HEAD','头盔'],['CHEST','胸甲'],['LEGS','护腿'],['FEET','靴子']].forEach(function(row) {
       var stack = p.getItemBySlot(ES[row[0]]), n = Number(LDQuench.level(p.server, stack)), id = String(stack.id);
+      var kind = n < 0 ? null : LDQuench.branch(p.server, stack, null);
+      var activeSlot = kind === 'defense' ? ['HEAD','CHEST','LEGS','FEET'].indexOf(row[0]) >= 0 : (kind === 'attack' || kind === 'magic') && row[0] === 'MAINHAND';
       var custom = stack.get(Components.CUSTOM_NAME);
       s.equipment.push({slot: row[0], label: row[1], id: id, description: String(stack.getDescriptionId()),
         customName: custom === null ? '' : String(custom.getString()).substring(0, 80),
-        quenchStored: n < 0 ? null : finite(n), quenchEffective: n < 0 ? null : Math.min(finite(n), s.quenchLimit),
+        quenchStored: n < 0 ? null : finite(n), quenchEffective: n < 0 ? null : (activeSlot ? Math.min(finite(n), s.quenchLimit) : 0),
+        quenchBranch: kind, quenchActiveSlot: activeSlot,
         meka: ['mekanism:mekasuit_helmet','mekanism:mekasuit_bodyarmor','mekanism:mekasuit_pants','mekanism:mekasuit_boots'].indexOf(id) >= 0});
     });
     s.skills = LDSkills.CATS.map(function(key) {

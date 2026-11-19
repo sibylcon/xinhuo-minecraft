@@ -1,3 +1,3 @@
 @AGENTS.md
 
-上一行会把 AGENTS.md 自动载入（若未载入，先读它）。Claude 与 DeepSeek（经 Claude Code）共用本文件，Codex 直接读 AGENTS.md；所有模型共用同一套 STATUS 和任务卡，不另建 Claude 专属进度或计划。
+共用规则仅导入上面的短入口；若入口未自动载入，先读 AGENTS.md。然后只读 STATUS.md 与当前完整任务卡，其余按 docs/索引.md 查找。不要导入历史、整个 docs 或完整任务底账；所有模型共用一份进度与规则。

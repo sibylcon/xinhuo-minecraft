@@ -1,9 +1,6 @@
-// T6 淬炼：主手武器或盔甲、副手淬炼料，蹲下右键锻造台。只在这里掷骰；数字在 kubejs/config/liandong_quench.json。
-// 不逐 tick。失败只掉级、扣耐久，不会碎（耐久最多扣到剩 1）。
-// T9：每冲一次先交手续费（steps[].fee）。钱不够就整个放弃：不扣料、不动装备、不改等级。
+// 四类石/三项互斥专精：攻防沿原附魔，魔只接 Iron 法强共享预算；通用石仅作替代。
+// 连续写槽不是断电原子事务；本文件不保存玩家档案。魔法效果需配套 Java 更新。
 var LDQuench = (() => {
-  var words14 = JsonIO.read('kubejs/config/liandong_y14_text.json');
-  var seen = {};
   var cfg = JsonIO.read('kubejs/config/liandong_quench.json');
   var CombatRules = Java.loadClass('cn.xinhuo.compat.CombatRules');
   var Registries = Java.loadClass('net.minecraft.core.registries.Registries');
@@ -11,8 +8,19 @@ var LDQuench = (() => {
   var RL = Java.loadClass('net.minecraft.resources.ResourceLocation');
   var EH = Java.loadClass('net.minecraft.world.item.enchantment.EnchantmentHelper');
   var Mutable = Java.loadClass('net.minecraft.world.item.enchantment.ItemEnchantments$Mutable');
+  var Stack = Java.loadClass('net.minecraft.world.item.ItemStack');
+  var Ticker = Java.loadClass('com.google.common.base.Ticker').systemTicker();
+  var FakePlayer = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayer');
+  var ServerMenus = Java.loadClass('cn.xinhuo.compat.ServerMenus');
   var weapons = Ingredient.of(cfg.weapon_tag), armors = Ingredient.of(cfg.armor_tag);
-
+  var quotes = Object.create(null), faults = Object.create(null);
+  var PEAK_KEY = 'liandong' + ':quench_peak';
+  var TARGET_KEY = 'liandong' + ':quench_pity_target_v1';
+  var FAIL_KEY = 'liandong' + ':quench_pity_failures_v1';
+  var BRANCH_KEY = 'liandong' + ':enhancement_branch_v1';
+  var MAGIC_KEY = 'liandong' + ':enhancement_level_v1';
+  var TTL_NS = 30000000000;
+  function integer(n, min, max) { return typeof n === 'number' && isFinite(n) && Math.floor(n) === n && n >= min && n <= max; }
   function holder(server, id) {
     return server.registryAccess().registryOrThrow(Registries.ENCHANTMENT)
       .getHolderOrThrow(ResourceKey.create(Registries.ENCHANTMENT, RL.parse(id)));
@@ -22,166 +30,221 @@ var LDQuench = (() => {
     if (armors.test(stack)) return cfg.enchant.armor;
     return null;
   }
-  function level(server, stack) {
+  function nativeLevel(server, stack) {
     var id = enchantOf(stack);
-    return id ? stack.getEnchantments().getLevel(holder(server, id)) : -1;
+    return id ? Number(stack.getEnchantments().getLevel(holder(server, id))) : -1;
   }
+  function branch(server,stack,wanted) {
+    var id=enchantOf(stack);if(!id) return null;
+    var tag=stack.getCustomData(), own=null;
+    if(tag.contains(BRANCH_KEY)) {
+      if(!tag.contains(BRANCH_KEY,8)) throw Error('强化专精格式未知，未改装备');
+      own=String(tag.getString(BRANCH_KEY));
+      if(['attack','defense','magic'].indexOf(own)<0) throw Error('强化专精未知，未改装备');
+    }
+    var natural=id===cfg.enchant.weapon?'attack':'defense';
+    if(own==='magic') {
+      if(natural!=='attack'||!tag.contains(MAGIC_KEY,3)||!integer(Number(tag.getInt(MAGIC_KEY)),0,10))
+        throw Error('魔法专精状态无效，未改装备');
+      if(stack.getEnchantments().getLevel(holder(server,cfg.enchant.weapon))>0||stack.getEnchantments().getLevel(holder(server,cfg.enchant.armor))>0)
+        throw Error('魔法专精与旧攻防效果冲突，原样保留，不叠加');
+    } else if(tag.contains(MAGIC_KEY)) throw Error('装备含未识别魔法等级，原样保留');
+    if(own && own!=='magic' && own!==natural) throw Error('专精与装备类型不符');
+    // 已有旧等级自动识别原专精，不把投资转换为另一条收益通道。
+    if(!own && nativeLevel(server,stack)>0) own=natural;
+    if(own && wanted && wanted!=='universal' && wanted!==own) throw Error('本物品已有专精，不能换类洗保底；通用石可替代');
+    var result=own||(wanted==='magic'?'magic':natural);
+    if(wanted && wanted!=='universal' && wanted!==result) throw Error('强化石类型不适用于本装备');
+    if(result==='magic' && natural!=='attack') throw Error('魔法专精仅支持主手武器，与攻击专精互斥');
+    if(result==='magic' && (stack.getEnchantments().getLevel(holder(server,cfg.enchant.weapon))>0 || stack.getEnchantments().getLevel(holder(server,cfg.enchant.armor))>0))
+      throw Error('旧攻防淬炼投资保留，不能覆盖为魔法专精');
+    return result;
+  }
+  function level(server, stack) {
+    var kind=branch(server,stack,null);if(!kind)return -1;
+    return kind==='magic'?Number(stack.getCustomData().getInt(MAGIC_KEY)):nativeLevel(server,stack);
+  }
+  function materialKind(mat) {
+    var id=String(mat.id), m=/^kubejs:enhancement_(attack|defense|magic|universal)_(10|[1-9])$/.exec(id);
+    return m?m[1]:null;
+  }
+  function materialId(kind,target) { return 'kubejs:enhancement_'+kind+'_'+target; }
   function setLevel(server, stack, lv) {
     var m = new Mutable(stack.getEnchantments());
     m.set(holder(server, enchantOf(stack)), lv);
     EH.setEnchantments(stack, m.toImmutable());
   }
-  // F36：这件装备到过的最高级记在装备自己的 custom_data 上，跟着物品交易/转手走，不按玩家记。
-  // 老装备没有记录时把当前等级当作已到过，所以只有冲上更高一级才值得全服播一次。
-  // 键拼开写：datacheck 会把连写的 namespace:id 当注册表 ID 查，这里只是 custom_data 键。
-  var PEAK_KEY = 'liandong' + ':quench_peak';
   function peakOf(stack) {
     var tag = stack.getCustomData();
-    return tag.contains(PEAK_KEY) ? tag.getInt(PEAK_KEY) : -1;
+    if (!tag.contains(PEAK_KEY)) return -1;
+    if (!tag.contains(PEAK_KEY, 3)) throw Error('旧淬炼峰值格式未知，保留装备并拒绝改写');
+    var n = Number(tag.getInt(PEAK_KEY));
+    if (!integer(n,0,10)) throw Error('旧淬炼峰值越界，保留装备并拒绝改写');
+    return n;
   }
-  // 已知到过的最高级：记录和当前等级取大（老装备没有记录时就是当前等级）。
-  function reached(server, stack) {
-    var peak = peakOf(stack), lv = level(server, stack);
-    return peak > lv ? peak : lv;
-  }
-  function isNewPeak(server, stack, target) {
-    return target > reached(server, stack);
-  }
-  function shouldBroadcast(server, stack, target) {
-    return target >= cfg.broadcast_from && isNewPeak(server, stack, target);
-  }
+  function isNewPeak(server, stack, target) { return target > Math.max(peakOf(stack), level(server,stack)); }
+  function shouldBroadcast(server, stack, target) { return target >= cfg.broadcast_from && isNewPeak(server,stack,target); }
   function recordPeak(stack, target) {
-    if (peakOf(stack) >= target) return;
     var tag = stack.getCustomData();
-    tag.putInt(PEAK_KEY, target);
+    tag.putInt(PEAK_KEY, Math.max(peakOf(stack), target));
     stack.setCustomData(tag);
   }
+  function pity(stack, lv) {
+    var tag = stack.getCustomData(), a = tag.contains(TARGET_KEY), b = tag.contains(FAIL_KEY);
+    if (!a && !b) return 0; // 旧装仅在一次主动确认后写入保底；不批量迁移。
+    if (!a || !b || !tag.contains(TARGET_KEY,3) || !tag.contains(FAIL_KEY,3)) throw Error('保底组件格式未知，未改装备');
+    var target = Number(tag.getInt(TARGET_KEY)), failures = Number(tag.getInt(FAIL_KEY));
+    if (!integer(target,1,11) || !integer(failures,0,9)) throw Error('保底组件越界，未清除旧数据');
+    var oldCap = target === 11 ? 1 : Number(cfg.steps[target-1].guarantee_attempts);
+    if (!integer(oldCap,1,10) || failures >= oldCap) throw Error('旧目标保底记录无效，未清除旧数据');
+    // 铁砧/磨除若保留 custom_data 却改变附魔等级，旧目标失败不折算到新目标。
+    // 不在读取时改数据；预览披露，只有本人确认的强化才写当前目标，旧峰值保留。
+    return target === lv + 1 ? failures : 0;
+  }
+  function state(server, gear, wanted) {
+    var kind=branch(server,gear,wanted), lv = level(server,gear);
+    if(kind==='magic') {
+      var consumer=Java.loadClass('cn.xinhuo.compat.IronCombatAccess');
+      if(typeof consumer.enhancementVersion!=='function' || Number(consumer.enhancementVersion())!==1)
+        throw Error('魔法专精消费者尚未安装，未扣钱料；请等待成套更新');
+    }
+    if (lv < 0) return null;
+    if (gear.getCount() !== 1 || !integer(lv,0,10)) throw Error('请只持一件等级有效的装备');
+    if (gear.getEnchantments().getLevel(holder(server,cfg.enchant.weapon)) > 0 &&
+        gear.getEnchantments().getLevel(holder(server,cfg.enchant.armor)) > 0)
+      throw Error('装备含两类旧淬炼，原样保留，不能自动转换');
+    peakOf(gear);
+    if (lv === 10) return {level:lv,kind:kind};
+    var step=cfg.steps[lv], cap=Number(step.guarantee_attempts), fails=pity(gear,lv);
+    if (cfg.max_level !== 10 || !integer(cap,1,10) || fails >= cap ||
+        typeof step.chance !== 'number' || !isFinite(step.chance) || step.chance <= 0 || step.chance > 1 ||
+        !integer(step.fee,0,1000000000) || typeof step.material !== 'string') throw Error('强化规则或保底无效');
+    return {level:lv, kind:kind, failures:fails, cap:cap, step:step, guaranteed:fails+1>=cap};
+  }
   function preview(p) {
-    var gear = p.getMainHandItem(), lv = level(p.server, gear);
-    if (lv < 0 || lv >= cfg.max_level) return null;
-    if (lv >= Number(CombatRules.quenchLimit(p))) return null;
-    var step = cfg.steps[lv];
-    var parts = String(words14.quench_preview_component).replace('{level}', lv + 1)
-      .replace('{fee}', step.fee).replace('{chance}', Math.round(step.chance * 100)).split('{material}');
-    var text = Text.gold(parts[0]).append(Item.of(step.material).getHoverName()).append(Text.gold(parts[1]));
-    if (step.chance < 1) text.append(Text.gold(String(words14.quench_risk)
-      .replace('{drop}', step.fail_drop || 0).replace('{wear}', Math.round((step.fail_wear || 0) * 100))));
-    return {key: String(gear.id) + ':' + lv, text: text};
+    var s=state(p.server,p.getMainHandItem(),materialKind(p.getOffHandItem()));
+    if (!s || s.level >= cfg.max_level) return null;
+    var limit=Number(CombatRules.quenchLimit(p));
+    if (!integer(limit,0,10) || s.level>=limit) return null;
+    var chance=s.guaranteed?1:s.step.chance;
+    var labels={attack:'攻击',defense:'防御',magic:'魔法（仅铁魔法主手法强）'};
+    var material=materialId(materialKind(p.getOffHandItem())==='universal'?'universal':s.kind,s.level+1);
+    var text=Text.gold(labels[s.kind]+'专精，本次冲 +'+(s.level+1)+'：').append(Item.of(material).getHoverName())
+      .append(Text.gold(' ×1、手续费 '+s.step.fee+' 铜；成功率 '+Math.round(chance*100)+'%；已失败 '+s.failures+
+      ' 次，最迟再 '+(s.cap-s.failures)+' 次必成。失败只耗本次钱料，不降级、不损耐久。'));
+    var tag=p.getMainHandItem().getCustomData();
+    if(tag.contains(TARGET_KEY,3) && Number(tag.getInt(TARGET_KEY))!==s.level+1)
+      text.append(Text.gold(' 旧保底属于 +'+Number(tag.getInt(TARGET_KEY))+'，不转计本级；确认后记录本级保底，历史峰值保留。'));
+    return {text:text, state:s, limit:limit, material:material};
   }
   function announce(p, first) {
-    var v = preview(p);
-    if (!v) return false;
-    var parts = String(words14.quench_next).split('{preview}');
-    p.tell(first ? v.text : Text.gold(parts[0]).append(v.text).append(Text.gold(parts[1])));
-    if (first) p.tell(Text.gray(words14.quench_first));
-    seen[String(p.uuid)] = v.key;
+    var v=preview(p); if (!v) return false;
+    p.tell(v.text);
+    p.tell(Text.gray('每次均须重新预览：保持背包与双手不变，30 秒内再次蹲右键确认。尚未扣钱料。'));
     return true;
   }
-
-  function ready(p) {
-    var v = preview(p);
-    if (!v || seen[String(p.uuid)] === v.key) return true;
-    announce(p, true);
-    return false;
+  function requireReady(p) {
+    var id=String(p.uuid), server=p.getServer();
+    if (!server || !server.isSameThread() || !p.isAlive() || p instanceof FakePlayer ||
+        p.isCreative() || p.isSpectator()) throw Error('仅在线生存玩家可强化');
+    var pUuid = typeof p.getUUID === 'function' ? p.getUUID() : p.uuid;
+    var online=server.getPlayerList().getPlayer(pUuid);
+    if (!online || !online.equals(p)) throw Error('玩家连接已变化，请重新预览');
+    if (!ServerMenus.isInventoryMenuIdle(p))
+      throw Error('请关闭容器并放下鼠标物品');
+    if (faults[id]) throw Error('本次会话曾发生库存写入异常，请维护核验后再试');
+    if (LDShop.hasPending(p)) throw Error('尚有公会交易待核，未进行强化');
+    if(typeof LDGui==='undefined' || typeof LDGui.inventoryReady!=='function' || !LDGui.inventoryReady(p))
+      throw Error('菜单库存恢复状态未确认，未进行强化');
+    // 只检查恢复表，不读取、挪动或删除其中的物品。
+    var keys=p.server.restoreInventories().keySet().toArray();
+    for (var i=0;i<keys.length;i++) if (String(keys[i])===id) throw Error('菜单库存尚待恢复，未进行强化');
   }
-  PlayerEvents.loggedOut(function (e) { delete seen[String(e.player.uuid)]; });
-  // roll 只给场景用来固定结果；平时不传。返回 {result, level, need}
-  function attempt(server, gear, mat, roll) {
-    if (!enchantOf(gear)) return {result: 'skip'};
-    var lv = level(server, gear);
-    if (lv >= cfg.max_level) return {result: 'max', level: lv};
-    var step = cfg.steps[lv];
-    if (mat.isEmpty() || String(mat.id) !== step.material) return {result: 'wrong', level: lv, need: step.material};
+  function snapshot(p) {
+    var a=[];for(var i=0;i<36;i++) a.push(p.getInventory().getItem(i).copy());
+    a.push(p.getOffHandItem().copy());return a;
+  }
+  function copies(a) { return a.map(s=>s.copy()); }
+  function same(p,q) {
+    if (!q.player.equals(p) || Number(p.getInventory().selected)!==q.selected || Number(CombatRules.quenchLimit(p))!==q.limit ||
+        q.config!==JSON.stringify(cfg) || q.money!==LDShop.money) return false;
+    var now=Number(Ticker.read()); if(now-q.created<0 || now-q.created>TTL_NS) return false;
+    var a=snapshot(p); for(var i=0;i<37;i++) if(!Stack.matches(a[i],q.before[i])) return false;
+    return true;
+  }
+  function materialOK(mat,id) { return !mat.isEmpty() && Stack.isSameItemSameComponents(mat,Item.of(id)); }
+  // 只修改调用方持有的副本。不调用 LDShop.apply、保存、发物或账本提交。
+  function prepare(p,q,s,roll) {
+    var a=copies(q.before), gear=a[q.selected], mat=a[36];
+    var material=materialId(materialKind(mat)==='universal'?'universal':s.kind,s.level+1);
+    if(!materialOK(mat,material)) throw Error('副手需要未改名、无额外组件的本级淬炼料');
+    var main=a.slice(0,36); LDShop.money(main,-s.step.fee); // 任意找零失败，丢弃整个副本。
+    for(var i=0;i<36;i++) a[i]=main[i];
+    if(!Stack.matches(a[q.selected],gear)) throw Error('找零触及装备槽，未进行强化');
+    if(typeof roll!=='number'||!isFinite(roll)||roll<0||roll>=1) throw Error('随机结果无效');
+    var up=s.guaranteed||roll<s.step.chance, next=s.level+(up?1:0);
+    var fresh=up&&shouldBroadcast(p.server,gear,next);
     mat.shrink(1);
-    var r = (roll === undefined || roll === null) ? Math.random() : roll;
-    if (r < step.chance) {
-      var next = lv + 1, fresh = shouldBroadcast(server, gear, next);
-      setLevel(server, gear, next);
-      recordPeak(gear, next);
-      return {result: 'up', level: next, fresh: fresh};
-    }
-    var next = lv - (step.fail_drop || 0), result = next < lv ? 'down' : 'keep';
-    if (step.fail_wear && gear.isDamageableItem()) {
-      var max = gear.getMaxDamage();
-      gear.setDamageValue(Math.min(max - 1, gear.getDamageValue() + Math.floor(max * step.fail_wear)));
-      result = 'crack';
-    }
-    if (next !== lv) setLevel(server, gear, next);
-    return {result: result, level: next};
+    if(up && s.kind!=='magic') setLevel(p.server,gear,next);
+    recordPeak(gear,Math.max(s.level,next));
+    var tag=gear.getCustomData();tag.putString(BRANCH_KEY,s.kind);
+    if(s.kind==='magic') tag.putInt(MAGIC_KEY,next);
+    tag.putInt(TARGET_KEY,next+1);tag.putInt(FAIL_KEY,up?0:s.failures+1);gear.setCustomData(tag);
+    a[q.selected]=gear;a[36]=mat;
+    return {after:a,result:up?'up':'keep',level:next,fresh:fresh,fee:s.step.fee};
   }
-  // T9：先扣手续费。返回 {fee, failed, msg}；材料不对或已满级不收钱，交回 attempt 自己报。
-  // 钱不够时 msg 是给玩家看的原话；调用方负责 tell 红字并放弃这次淬炼。
-  function charge(p) {
-    var lv = level(p.server, p.getMainHandItem());
-    if (lv < 0 || lv >= cfg.max_level) return {fee: 0};
-    if (lv >= Number(CombatRules.quenchLimit(p)))
-      return {fee: 0, failed: true, msg: '本阶淬炼上限 +' + Number(CombatRules.quenchLimit(p)) + '；已有等级保留，晋升后恢复生效。'};
-    var step = cfg.steps[lv], mat = p.getOffHandItem();
-    if (mat.isEmpty() || String(mat.id) !== step.material) return {fee: 0};
-    var a = LDShop.snapshot(p);
+  function commit(p,q,after) {
+    requireReady(p);
+    if(!same(p,q)) throw Error('预览已失效；本次未扣钱料，请重新预览');
+    var before=copies(q.before), proposed=copies(after), inv=p.getInventory();
+    // 所用槽操作与既有提交桥相同；没有依赖尚未装入 JAR 的新类。
+    // 仅是主线程连续写；Error/进程中断、回滚再次失败均不保证恢复。
     try {
-      LDShop.money(a, -step.fee);
-      LDShop.apply(p, a);
-      console.info('[ldtel] trade ' + String(p.getGameProfile().getName()) + ' quenchfee quench ' + (-step.fee));
-    } catch (err) {
-      return {fee: 0, failed: true, msg: '淬炼 +' + (lv + 1) + ' 要 ' + step.fee + ' 铜：' + String(err && err.message ? err.message : err)};
+      for(var i=0;i<37;i++) inv.setItem(i===36?40:i,proposed[i]);
+      inv.setChanged();
+    } catch(err) {
+      faults[String(p.uuid)]=true;
+      try {
+        for(var j=0;j<37;j++) inv.setItem(j===36?40:j,before[j]);
+        inv.setChanged();
+      } catch(restore) { throw Error('强化写入及恢复均异常，请保留现场联系维护；不自动重试：'+String(restore)); }
+      throw Error('强化写入异常，已尝试恢复前态；本会话停用重试，请维护核验：'+String(err));
     }
-    return {fee: step.fee};
   }
-  var words = {
-    up: n => '火星溅开，这一下吃住了。淬炼 +' + n,
-    keep: n => '铁没吃住火，料白费了。还是 +' + n,
-    down: n => '淬过了头，退回 +' + n,
-    crack: n => '崩了个口子，退回 +' + n + '。得修了',
-    max: n => '已经淬到头了'
-  };
-  // 返回提示原文（含手续费尾注），场景用它核文字是否说清。
-  function tellResult(p, gear, out, fee) {
-    var name = String(p.getGameProfile().getName());
-    var tail = fee ? '（手续费 ' + fee + ' 铜）' : '';
-    if (out.result === 'wrong') {
-      var message = Text.red(words14.quench_wrong).append(Item.of(out.need).getHoverName());
-      p.setStatusMessage(message);
-      return message;
+  function interact(p) {
+    var id=String(p.uuid), q=quotes[id]; delete quotes[id]; // 确认机会先失效，失败不得重用。
+    requireReady(p);
+    var v=preview(p);
+    if(!v) { p.tell(Text.gray('主手不是可继续淬炼的装备，或已达到本阶上限；旧等级保留。'));return; }
+    if(!materialOK(p.getOffHandItem(),v.material)) throw Error('副手材料不匹配；未扣钱料');
+    if(!q || !same(p,q)) {
+      q={player:p,selected:Number(p.getInventory().selected),before:snapshot(p),limit:v.limit,
+         config:JSON.stringify(cfg),money:LDShop.money,created:Number(Ticker.read())};
+      if(!integer(q.selected,0,8)) throw Error('选中槽无效');
+      // 即便首次预览也验证可找零；随机结果只在确认时产生。
+      var rehearsal=copies(q.before).slice(0,36);LDShop.money(rehearsal,-v.state.step.fee);
+      announce(p,true);quotes[id]=q;return;
     }
-    p.setStatusMessage((out.result === 'up' ? Text.gold(words.up(out.level)) : Text.gray(words[out.result](out.level)))
-      .append(Text.darkGray(tail)));
-    var sound = {up: 'minecraft:block.smithing_table.use', keep: 'minecraft:block.anvil.land', down: 'minecraft:block.anvil.land', crack: 'minecraft:entity.item.break', max: 'minecraft:block.anvil.land'}[out.result];
-    p.server.runCommandSilent('playsound ' + sound + ' block ' + name);
-    if (out.result === 'up' && out.fresh === true && out.level >= cfg.broadcast_from) {
-      p.server.tell(Text.gold(name + ' 把 ').append(gear.getHoverName()).append(Text.gold(' 淬到了 +' + out.level)));
-    }
-    return words[out.result](out.level) + tail;
+    var out=prepare(p,q,v.state,Math.random());
+    commit(p,q,out.after);
+    // 反馈不属于提交。发送失败不能宣称未扣款，更不能自动退钱/重试。
+    try {
+      p.tell((out.result==='up'?Text.gold('强化成功 +'+out.level):Text.gray('本次未成功，等级及耐久不变，保底已累计'))
+        .append(Text.darkGray('；消耗材料 1 与 '+out.fee+' 铜。下次需重新预览。')));
+      if(out.fresh) p.server.tell(Text.gold(String(p.getGameProfile().getName())+' 把 ').append(p.getMainHandItem().getHoverName())
+        .append(Text.gold(' 淬到了 +'+out.level)));
+    } catch(feedback) {console.error('[淬炼] 库存已提交，仅反馈失败：'+feedback);}
   }
-  return {preview: preview, ready: ready, announce: announce, attempt: attempt, level: level, charge: charge, tellResult: tellResult,
-    peak: peakOf, isNewPeak: isNewPeak, shouldBroadcast: shouldBroadcast};
+  PlayerEvents.loggedOut(function(e){delete quotes[String(e.player.uuid)];});
+  return {preview:preview,announce:announce,level:level,peak:peakOf,isNewPeak:isNewPeak,
+    shouldBroadcast:shouldBroadcast,pity:pity,branch:branch,materialId:materialId,interact:interact};
 })();
 
 BlockEvents.rightClicked('minecraft:smithing_table', e => {
-  if (String(e.hand) !== 'MAIN_HAND' || !e.player.isShiftKeyDown()) return;
-  var p = e.player;
-  try {
-    if (!LDQuench.ready(p)) {
-      // 首次只预告；取消事件仍在 try 外。
-    } else {
-      var pay = LDQuench.charge(p);
-      if (pay.failed) {
-        p.tell(Text.red(pay.msg));
-      } else {
-        // 收费重排过主背包，主手和副手都重新取，避免拿着过期物品栈掷骰。
-        var gear = p.getMainHandItem(), mat = p.getOffHandItem();
-        var out = LDQuench.attempt(p.server, gear, mat);
-        if (out.result === 'skip') return;
-        LDQuench.tellResult(p, gear, out, pay.fee);
-        LDQuench.announce(p, false);
-      }
-    }
-  } catch (err) {
-    console.error('[淬炼] ' + err);
-    return;
-  }
-  // cancel靠抛EventExit退出，必须在try/catch外，手续费不足也走到这里。
-  e.cancel();
+  if(String(e.hand)!=='MAIN_HAND'||!e.player.isShiftKeyDown()) return;
+  try { LDQuench.interact(e.player); }
+  catch(err) {console.error('[淬炼] '+err); e.player.tell(Text.red(String(err && err.message?err.message:err)));}
+  e.cancel(); // EventExit 必须在 try/catch 外。
 });
 
 // F29：数据附魔没有“同级不合升”的开关。仅在两个淬炼等级相等时，

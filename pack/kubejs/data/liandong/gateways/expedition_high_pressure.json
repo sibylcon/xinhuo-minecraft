@@ -14,7 +14,7 @@
           "finalize_spawn": false,
           "nbt": {
             "hasArmor": true,
-            "hasShield": false
+            "hasShield": true
           }
         }
       ]
@@ -26,7 +26,7 @@
         {
           "type": "gateways:standard",
           "entity": "twilightforest:death_tome",
-          "count": 2,
+          "count": 3,
           "finalize_spawn": false,
           "nbt": {
             "on_lectern": false
@@ -45,13 +45,13 @@
           "finalize_spawn": false,
           "nbt": {
             "hasArmor": true,
-            "hasShield": false
+            "hasShield": true
           }
         },
         {
           "type": "gateways:standard",
           "entity": "twilightforest:death_tome",
-          "count": 2,
+          "count": 1,
           "finalize_spawn": false,
           "nbt": {
             "on_lectern": false
@@ -66,7 +66,17 @@
         {
           "type": "gateways:standard",
           "entity": "twilightforest:upper_goblin_knight",
-          "count": 2,
+          "count": 1,
+          "finalize_spawn": false,
+          "nbt": {
+            "hasArmor": true,
+            "hasShield": true
+          }
+        },
+        {
+          "type": "gateways:standard",
+          "entity": "twilightforest:upper_goblin_knight",
+          "count": 1,
           "finalize_spawn": false,
           "nbt": {
             "hasArmor": true,
@@ -110,12 +120,5 @@
     "fail_on_out_of_bounds": true,
     "allow_dim_change": false,
     "spacing": 48.0
-  },
-  "failures": [
-    {
-      "type": "gateways:command",
-      "command": "kill @e[type=minecraft:lightning_bolt,distance=..64]",
-      "desc": "失败即时清除门周64格雷电，阻止失败落雷点火；该范围内的其他雷电也会消失"
-    }
-  ]
+  }
 }

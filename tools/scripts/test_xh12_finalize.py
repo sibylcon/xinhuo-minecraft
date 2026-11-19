@@ -53,7 +53,7 @@ def fixture(base, pid):
       'researchWater':True,'researchMagic':False,'inventory':expected_items,'ledger':{}}
     baseline=copy.deepcopy(end);baseline['position']=[0.5,83,0.5];baseline['inventory'][0]['damage']=49;baseline['inventory'].pop(5)
     request={'version':1,'scope':'local_one_step','failureCount':2,'runId':'synthetic-offline-finalize','decisionId':'synthetic-not-authority',
-      'uuid':F.UUID,'sourceSha256':F.sha(F.SOURCE),'worldSha256':'d'*64,'from':[0,83,0],'target':[0,82,-1],'targets':[[0,84,-1]]}
+      'uuid':F.UUID,'sourceSha256':F.P20_SOURCE_SHA256,'worldSha256':'d'*64,'from':[0,83,0],'target':[0,82,-1],'targets':[[0,84,-1]]}
     action={'runId':request['runId'],'steps':1,'blocks':[{'position':[0,84,-1],'id':'minecraft:stone','tool':'minecraft:stone_pickaxe','nativeBreak':True,'startTick':1,'endTick':41}],
       'end':end,'window':{'done':True,'stopped':None,'start':100,'last':140,'stable':40,'signature':'synthetic-world'},'survival':True,'safe':True}
     exit={'runId':request['runId'],'cleanupErrors':[],'playerRemoved':True,'connectionRemoved':True,'heartbeatStopped':True,'end':end}
@@ -182,7 +182,7 @@ def real_read_only():
     return {'xp':115,'position':[-878.5,83,190.5],'ledgerGeneration':gen,'audit':out,'worldFilesUnchanged':len(before)}
 record('现有失败档只读反证','角色/两槽账本独立已知答案，保持原失败首因',real_read_only)
 report={'性质':'纯离线文件审计反证；合成正例不是实际授权、自然动作或Minecraft物理验证','passed':len(TESTS),'tests':TESTS,
- 'source_sha256':{name:F.sha(F.ROOT/name) for name in ['tools/scripts/scenario.py','tools/scripts/xh12_finalize.py','tools/scripts/test_xh12_finalize.py','tools/scenarios/xh12_growth.js']},
+ 'source_sha256':{name:F.sha(F.ROOT/name) for name in ['tools/scripts/scenario.py','tools/scripts/xh12_finalize.py','tools/scripts/test_xh12_finalize.py','tools/scripts/xh12_mining_contract.cjs']},
  '真实入口':'未运行Minecraft/runner，准入未安装，真实失败累计2，输出仅候选报告'}
 if '--json' in sys.argv:print(json.dumps(report,ensure_ascii=False,indent=2))
 else:print(json.dumps({'passed':len(TESTS),'tests':[t['name'] for t in TESTS]},ensure_ascii=False,indent=2))

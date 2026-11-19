@@ -12,9 +12,20 @@ var LDLevel = (() => {
   var Essentials = Java.loadClass('dev.ftb.mods.ftbessentials.config.FTBEConfig');
   var FakePlayer = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayer');
   var CombatRules = Java.loadClass('cn.xinhuo.compat.CombatRules');
+  // 旧综合成长和迁移只使用原十类；新增贡献单独版本化。
+  var LEGACY_SKILLS = ['combat','mining','farming','fishing','husbandry','engineering','sorcery','spellcraft','cuisine','crafting'];
   var skillCaps = {};
   LDSkills.CATS.forEach(cat => {
     skillCaps[cat] = integer(JSON.parse(String(JsonIO.readString('kubejs/data/liandong/puffish_skills/categories/' + cat + '/experience.json'))).level_limit);
+  });
+  // 未知或损坏的预算在任何玩家迁移前拒绝载入。
+  var masteryConfig = cfg.sources.skills.mastery;
+  if (!masteryConfig || masteryConfig.version !== 1 || !masteryConfig.new_categories ||
+      !Number.isInteger(masteryConfig.new_early_xp_per_level) || masteryConfig.new_early_xp_per_level < 0 ||
+      !Number.isInteger(masteryConfig.late_xp_per_level) || masteryConfig.late_xp_per_level < 0) throw Error('未知或无效技能成长预算');
+  Object.keys(masteryConfig.new_categories).forEach(cat => {
+    if (!skillCaps[cat] || LEGACY_SKILLS.indexOf(cat) >= 0 || !Object.prototype.hasOwnProperty.call(cfg.directions, masteryConfig.new_categories[cat]))
+      throw Error('技能成长分类或方向无效：' + cat);
   });
   var HOME_PERMISSION = 'ftbessentials.home.max';
   var homeRanksReady = false;
@@ -39,7 +50,7 @@ var LDLevel = (() => {
     var out = {}; Object.keys(cfg.directions).forEach(k => { out[k] = 0; }); return out;
   }
   function week(now) { return Math.floor((Number(now) + 3 * 86400000) / 604800000); }
-  function earnedParts(p, previous) {
+  function earnedParts(p, previous, baseOnly) {
     var old = cfg.growth.previous_pricing;
     var rows = {}, dirs = emptyDirections();
     Object.keys(cfg.sources).forEach(k => { rows[k] = {name: cfg.sources[k].name, got: 0, max: 0, how: cfg.sources[k].how}; });
@@ -47,7 +58,7 @@ var LDLevel = (() => {
       rows[source].got += got; rows[source].max += max; dirs[dir] += got;
     }
     var magic = 0;
-    LDSkills.CATS.forEach(cat => {
+    LEGACY_SKILLS.forEach(cat => {
       if (previous && (cat === 'sorcery' || cat === 'spellcraft')) return;
       var cap = previous ? Math.min(20, skillCaps[cat]) : Math.min(cfg.sources.skills.implemented_level_limit, skillCaps[cat]);
       var prices = cfg.sources.skills.levels.slice(0, cap).map(price => previous ? old.skill_per : price);
@@ -62,6 +73,22 @@ var LDLevel = (() => {
     } else {
       var adjustment = Math.max(-magic, LDSkills.splitCredit(p, cfg.sources.skills.levels));
       add('skills', 'magic', adjustment, Math.max(0, adjustment));
+    }
+    // 新技能及后段只加入当前定价；旧迁移、旧改价补额计算永远不读它。
+    if (!previous && !baseOnly) {
+      var mastery = cfg.sources.skills.mastery;
+      if (!mastery || mastery.version !== 1) throw Error('未知技能成长预算版本');
+      LEGACY_SKILLS.forEach(cat => {
+        var cap = skillCaps[cat], n = Math.min(cap, integer(LDSkills.level(p, cat)));
+        add('skills', cfg.skill_directions[cat], Math.max(0, n - 20) * mastery.late_xp_per_level,
+          Math.max(0, cap - 20) * mastery.late_xp_per_level);
+      });
+      Object.keys(mastery.new_categories).forEach(cat => {
+        var cap = skillCaps[cat], n = Math.min(cap, integer(LDSkills.level(p, cat)));
+        if (!cap || !Object.prototype.hasOwnProperty.call(dirs, mastery.new_categories[cat])) throw Error('技能成长分类或方向无效：' + cat);
+        function value(lv) { return Math.min(20, lv) * mastery.new_early_xp_per_level + Math.max(0, lv - 20) * mastery.late_xp_per_level; }
+        add('skills', mastery.new_categories[cat], value(n), value(cap));
+      });
     }
     var claimed = pile(p, 'liandong_col_claimed');
     LDCollections.cfg.collections.forEach(c => {
@@ -105,8 +132,8 @@ var LDLevel = (() => {
     return n * cfg.xp_curve.first + cfg.xp_curve.step * n * (n - 1) / 2;
   }
   function maxXp() { return requiredXp(cfg.max_level); }
-  function creditedXp(p) {
-    var rows = earnedParts(p).rows;
+  function creditedXp(p, baseOnly) {
+    var rows = earnedParts(p, false, baseOnly).rows;
     var repeated = rows.commissions.got + rows.activity.got;
     var milestone = Object.keys(rows).reduce((total, key) => total + (key === 'commissions' || key === 'activity' ? 0 : rows[key].got), 0);
     return Math.min(maxXp(), Math.min(cfg.growth.milestone_cap, milestone) +
@@ -152,11 +179,20 @@ var LDLevel = (() => {
     // 原始G4/XH1审计保持原样，本次改价独立记账，补额只算一次。
     if (!p.persistentData.contains('ld_growth_migration')) p.persistentData.put('ld_growth_migration', audit);
     p.persistentData.put('ld_growth_balance_migration', audit);
-    var topUp = Math.max(0, retained - creditedXp(p));
+    var topUp = Math.max(0, retained - creditedXp(p, true));
     p.persistentData.putLong('ld_growth_retained_xp', integer(p.persistentData.getLong('ld_growth_retained_xp')) + topUp);
     p.persistentData.putLong('ld_growth_xp', Math.max(retained, creditedXp(p)));
     p.persistentData.putInt('ld_growth_version', cfg.growth.version);
     return true;
+  }
+  function skillGrowthHint(cat, lv, finished) {
+    var m = cfg.sources.skills.mastery, cap = skillCaps[cat];
+    if (!m || m.version !== 1 || !cap) return '技能成长暂不可用';
+    if (lv >= cap) return '技能成长已到上限';
+    if (finished) return '本批已完成，已有技能成长保留';
+    var added = Object.prototype.hasOwnProperty.call(m.new_categories, cat);
+    var price = added && lv < 20 ? m.new_early_xp_per_level : lv >= 20 ? m.late_xp_per_level : cfg.sources.skills.levels[lv];
+    return '下级方向与里程碑各 +' + price + '；综合受池上限与保留影响';
   }
   function directions(p) {
     var dirs = earnedParts(p).directions, floors = pile(p, 'ld_dir_floor'), out = {};
@@ -166,12 +202,23 @@ var LDLevel = (() => {
   }
   function stage(p) {
     var record = pile(p, 'ld_civilization');
-    if (record.getInt('version') !== cfg.civilization.version) return 0;
-    return Math.min(integer(record.getInt('stage')), verifiedStage(p));
+    // 安身无需重算全部成长来源；护甲等属性每个 tick 会多次读取有效阶。
+    // 已存阶为零时，min(0, verifiedStage) 恒为零，直接保留同一资格结果。
+    var storedStage = integer(record.getInt('stage'));
+    var base = record.getInt('version') !== cfg.civilization.version || storedStage === 0
+      ? 0 : Math.min(storedStage, verifiedStage(p));
+    // 固定关闭：共同决策不改变已证基阶；缺失或异常时保留原规则。
+    try {
+      if (typeof XHMaintenance !== 'undefined') {
+        var decision = XHMaintenance.resolve({enabled:false, baseStage:base});
+        if (decision && decision.status === 'DISABLED' && decision.stage === base) return decision.stage;
+      }
+    } catch (err) { /* 原有资格规则 */ }
+    return base;
   }
   function verifiedStage(p) {
     var record = pile(p, 'ld_civilization');
-    if (record.getInt('version') !== cfg.civilization.version) return 0;
+    if (record.getInt('version') !== cfg.civilization.version || integer(record.getInt('verified_max')) === 0) return 0;
     var eligible = 0, currentLevel = level(p);
     cfg.stages.forEach((threshold, index) => { if (currentLevel >= threshold) eligible = index; });
     return Math.min(eligible, integer(record.getInt('verified_max')));
@@ -233,7 +280,7 @@ var LDLevel = (() => {
   }
   function legacyLevel(p) {
     var c = cfg.migration.legacy, n = 0;
-    LDSkills.CATS.forEach(cat => { if (cat !== 'sorcery' && cat !== 'spellcraft') n += Math.min(20, integer(LDSkills.level(p, cat))) * c.skill_per; });
+    LEGACY_SKILLS.forEach(cat => { if (cat !== 'sorcery' && cat !== 'spellcraft') n += Math.min(20, integer(LDSkills.level(p, cat))) * c.skill_per; });
     n += LDCollections.points(p) * c.collection_per;
     c.bosses.forEach(id => { if (killed(p, id)) n += c.boss_per; });
     c.gates.forEach(id => { if (done(p, id)) n += c.gate_per; });
@@ -241,9 +288,9 @@ var LDLevel = (() => {
   }
   function migrate(p) {
     if (isFake(p)) return false;
-    LDSkills.migrate(p);
     if (integer(p.persistentData.getInt('ld_growth_version')) > cfg.growth.version) throw Error('未知新版经验存档，禁止覆盖');
     if (pile(p, 'ld_civilization').getInt('version') > cfg.civilization.version) throw Error('未知新版阶位存档，禁止覆盖');
+    LDSkills.migrate(p);
     var id = String(p.uuid), row = snapshot.players[id];
     // G2/G5的锁表定稿后可刷新快照：只抬高floor，不重算补偿、不重发奖励。
     if (row && !snapshot.ready) throw Error('迁移只读快照未核完整，禁止写玩家进度');
@@ -472,15 +519,32 @@ var LDLevel = (() => {
     var token = String(block.level.dimension) + '/' + block.x + '/' + block.y + '/' + block.z + '/' + block.level.gameTime;
     repeatXp(p, amount, direction, token, 'activity');
   }
+  // 成功鱼获分支的受限入口。每位玩家最多每60秒一次；与采矿和委托共用既有周预算。
+  function fishingActivity(event) {
+    var p = event.getPlayer(), hook = event.getHook();
+    if (isFake(p) || p.isCreative() || p.isSpectator() || !hook || !p.server) return 0;
+    var identity = new (Java.loadClass('java.util.IdentityHashMap'))(); identity.put(p, true);
+    var pUuid = typeof p.getUUID === 'function' ? p.getUUID() : p.uuid;
+    var hookUuid = typeof hook.getUUID === 'function' ? hook.getUUID() : hook.uuid;
+    if (!identity.containsKey(p.server.getPlayerList().getPlayer(pUuid)) || !identity.containsKey(hook.getOwner())) return 0;
+    var stamp = Number(p.persistentData.getLong('xh_fishing_activity_time')), now = Date.now();
+    if (stamp > now || (stamp > 0 && now - stamp < 60000)) return 0;
+    var token = 'fish/' + String(hookUuid);
+    if (String(p.persistentData.getString('xh_fishing_activity_hook')) === token) return 0;
+    // 先记录，意外中断最多少给一次，不重放发奖。
+    p.persistentData.putString('xh_fishing_activity_hook', token);
+    p.persistentData.putLong('xh_fishing_activity_time', now);
+    return repeatXp(p, 1, 'agriculture', token, 'activity');
+  }
   function onAdvancement(e) {
     var id = String(e.advancement.holder().id());
     if (gateIds[id] || journeyIds[id]) refresh(e.player);
   }
-  return {requiredXp: requiredXp, maxXp: maxXp, cfg: cfg, journey: journey, snapshot: snapshot, parts: parts, xp: xp, level: level, toNext: toNext, directions: directions, stage: stage,
+  return {requiredXp: requiredXp, maxXp: maxXp, cfg: cfg, journey: journey, snapshot: snapshot, parts: parts, xp: xp, level: level, toNext: toNext, directions: directions, skillGrowthHint: skillGrowthHint, stage: stage,
     stored: stored, refresh: refresh, setup: setup, migrate: migrate, legacyLevel: legacyLevel, apply: apply, attributeLevel: attributeLevel, award: award, week: week,
     verifiedStage: verifiedStage, validStageEvidence: validStageEvidence,
     conveniences: conveniences, nextConvenience: nextConvenience, homeLimit: homeLimit, refreshConveniences: refreshConveniences, isFake: isFake,
-    research: research, onBreak: onBreak, creditedXp: creditedXp, onAdvancement: onAdvancement, isBoss: entity => !!bossIds[String(entity.type)]};
+    research: research, onBreak: onBreak, fishingActivity: fishingActivity, creditedXp: creditedXp, onAdvancement: onAdvancement, isBoss: entity => !!bossIds[String(entity.type)]};
 })();
 ServerEvents.loaded(e => LDLevel.setup(e.server));
 PlayerEvents.loggedIn(e => LDLevel.refresh(e.player));

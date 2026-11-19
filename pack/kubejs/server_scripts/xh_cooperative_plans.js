@@ -113,8 +113,10 @@ var XHPlanning = (() => {
       a.rosters[id]=members.sort();});return a;
   }
   function readSlot(n) {
-    try {var raw=JsonIO.readString(file+'.'+n+'.json');if(raw===null || raw===undefined)return null;
-      var v=JSON.parse(String(raw));if(!integer(v.generation) || v.generation<1 || typeof v.payload!=='string' || v.checksum!==digest(v.payload))return null;
+    try {
+      var raw=JsonIO.readString(file+'.'+n+'.json');if(!raw)return null;
+      var v=JSON.parse(String(raw));
+      if(!integer(v.generation) || v.generation<1 || typeof v.payload!=='string' || v.checksum!==digest(v.payload))return null;
       var saved=JSON.parse(v.payload);storeValid(saved);return {generation:v.generation,data:saved};
     }catch(err){return null;}
   }
@@ -128,7 +130,8 @@ var XHPlanning = (() => {
   function load(server) {
     healthy=false;data=null;generation=0;session=String(UUID.randomUUID());
     var root=server.getWorldPath(Root.ROOT);file=String(root)+'/data/xh_cooperative_plans';
-    var present=[0,1].map(n=>root.resolve('data/xh_cooperative_plans.'+n+'.json').toFile().exists());
+    var worldFileExists=rel=>Boolean(root['resolve(java.lang.String)'](rel).toFile().exists());
+    var present=[0,1].map(n=>worldFileExists('data/xh_cooperative_plans.'+n+'.json'));
     var a=readSlot(0),b=readSlot(1);
     if(present[0]!==!!a || present[1]!==!!b)throw Error('有清单文件未能确认，保留全部原记录待核；不会回退覆盖声明');
     if(a && b && a.generation===b.generation && JSON.stringify(a.data)!==JSON.stringify(b.data))throw Error('清单记录冲突，保留文件待核');
@@ -136,7 +139,7 @@ var XHPlanning = (() => {
     var best=!a?b:!b?a:a.generation>b.generation?a:b;
     if(best) {data=best.data;generation=best.generation;}
     else {
-      var exists=['.0.json','.1.json','.initialized.json'].some(suffix=>root.resolve('data/xh_cooperative_plans'+suffix).toFile().exists());
+      var exists=['.0.json','.1.json','.initialized.json'].some(suffix=>worldFileExists('data/xh_cooperative_plans'+suffix));
       if(exists)throw Error('清单记录不可读，保留文件待核');
       save({version:1,revision:0,boards:{}});
       save({version:1,revision:0,boards:{}});

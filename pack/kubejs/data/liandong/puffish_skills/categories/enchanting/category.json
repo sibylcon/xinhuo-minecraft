@@ -1,0 +1,15 @@
+{
+  "title": "附魔",
+  "description": "本人成功使用附魔台获得练习经验，每日最多10次；目录首证额外一次。",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:enchanting_table"
+    }
+  },
+  "background": "minecraft:textures/block/stone.png",
+  "unlocked_by_default": true,
+  "starting_points": 0,
+  "spent_points_limit": 0,
+  "exclusive_root": false
+}

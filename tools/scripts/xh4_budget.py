@@ -80,6 +80,8 @@ for key, award in c['awards'].items():
                     stage = max(museum['min_stage'], item_stage)
     elif award['source'] == 'research':
         stage, owner, evidence = 0, 'XH7', '经验接口已实现；真实研究待XH7'
+    elif key.startswith('liandong:stage0_'):
+        stage, owner, evidence = 0, 'XH12/XH7', '首段真实进度一次性经验补给'
     add('award/' + key, award['source'], award['xp'], stage, owner, 'ld_level_awards/' + key, evidence)
 
 assert len({row['来源键'] for row in rows}) == len(rows)

@@ -110,15 +110,23 @@ case "$cmd" in
   attach) pick_running; follow ;;
   scenario)
     [ $# -ge 1 ] || { echo '用法：remote.sh scenario <卡> [参数]'; exit 2; }
+    case "$HOST" in
+      ''|ld-test|ld-win) ;;
+      *) echo '场景只允许 ld-test 或 ld-win' >&2; exit 2 ;;
+    esac
     args=() keep_world='' keep_dim='' extra=()
+    preflight_only=false
     while [ $# -gt 0 ]; do
       case "$1" in
         --dim|--datapack) p=$(relpath "$2"); extra+=("$p"); args+=("$1" "$p"); shift 2 ;;
         --keep-dim) keep_dim=$(relpath "$2"); args+=("$1" "$keep_dim"); shift 2 ;;
         --keep-world) keep_world=$2; args+=("$1" "$2"); shift 2 ;;
+        --preflight) preflight_only=true; shift ;;
         *) args+=("$1"); shift ;;
       esac
     done
+    python3 tools/scripts/scenario.py "${args[@]}" --preflight
+    if "$preflight_only"; then exit 0; fi
     pick_idle
     lock_or_die
     trap unlock EXIT
@@ -127,11 +135,13 @@ case "$cmd" in
       ssh_ "mkdir -p $RDIR/$(dirname "$p")"
       "${RS[@]}" --delete "$p/" "$HOST:$RDIR/$p/"
     done
+    # 参数在远端用位置参数传给内层 bash，避免把中英文判据重复插进单引号脚本。
     q=$(printf ' %q' "${args[@]}")
     ssh_ "cd $RDIR && printf '%s' $(printf %q "$keep_world") > .remote/keep_world && printf '%s' $(printf %q "$keep_dim") > .remote/keep_dim
-      echo 'scenario.py$q' > .remote/run.cmd; rm -f .remote/run.rc .remote/run.pid
+      { printf '%s ' scenario.py$q; printf '\n'; } > .remote/run.cmd
+      rm -f .remote/run.rc .remote/run.pid
       setsid nohup bash -c 'echo \$\$ > .remote/lock/pid; echo \$\$ > .remote/run.pid
-        python3 -u tools/scripts/scenario.py$q; echo \$? > .remote/run.rc; rm -rf .remote/lock' \
+        python3 -u tools/scripts/scenario.py \"\$@\"; echo \$? > .remote/run.rc; rm -rf .remote/lock' scenario$q \
         > .remote/run.out 2>&1 < /dev/null &
       for i in 1 2 3 4 5 6 7 8 9 10; do [ -s .remote/run.pid ] && [ -f .remote/lock/pid ] && break; sleep 0.3; done"
     trap - EXIT   # 锁归远端进程，结束时它自己删

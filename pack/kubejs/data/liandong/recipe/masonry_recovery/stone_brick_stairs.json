@@ -1,0 +1,16 @@
+{
+  "type": "twilightforest:uncrafting",
+  "cost": 1,
+  "input": {
+    "item": "minecraft:stone_brick_stairs"
+  },
+  "input_count": 1,
+  "key": {
+    "B": {
+      "item": "minecraft:stone_bricks"
+    }
+  },
+  "pattern": [
+    "B"
+  ]
+}

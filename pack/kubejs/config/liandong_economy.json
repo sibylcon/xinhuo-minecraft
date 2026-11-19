@@ -358,7 +358,15 @@
     "husbandry": "畜牧",
     "engineering": "工程",
     "sorcery": "魔艺",
-    "spellcraft": "法术"
+    "spellcraft": "法术",
+    "cuisine": "烹饪",
+    "crafting": "制作",
+    "enchanting": "附魔",
+    "alchemy": "炼药",
+    "hunting": "狩猎",
+    "runecrafting": "符文",
+    "dungeoneering": "地牢探索",
+    "foraging": "伐木"
   },
   "system": {
     "buy": {

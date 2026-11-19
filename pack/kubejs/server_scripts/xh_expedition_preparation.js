@@ -174,4 +174,8 @@ PlayerEvents.loggedIn(function(e) { XHExpeditionPreparation.clear(e.player); });
 PlayerEvents.loggedOut(function(e) { XHExpeditionPreparation.clear(e.player); });
 PlayerEvents.respawned(function(e) { XHExpeditionPreparation.clear(e.player); });
 // 每秒仅检查一个本人的内存期限，无库存扫描/自动请求/自动补给。
-PlayerEvents.tick(function(e) { if (e.player.age % 20 === 0) XHExpeditionPreparation.expire(e.player); });
+ServerEvents.tick(function(e) {
+  if (Number(e.server.tickCount) % 20 === 0) {
+    e.server.getPlayerList().getPlayers().forEach(function(p) { XHExpeditionPreparation.expire(p); });
+  }
+});

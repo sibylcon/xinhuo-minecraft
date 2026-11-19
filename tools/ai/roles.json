@@ -1,43 +1,160 @@
 {
-  "_说明": "角色固定，不做自动判难度。chain 从左到右试，额度耗尽换下一个；失败升到 next。格式 工具:模型:强度。Plus 模型按需分配，gpt-6-astra 消耗太大不用，主程解决不了交 Claude 攻坚；不用 DeepSeek Harness；GOAT 只用 prices 里的两个 Flash，别的 cmd 模型调度器直接拒绝。Claude Pro 与总监窗口共用额度，不进调度。",
-  "roles": {
-    "文书": {
-      "用途": "资料整理、汉化、文档同步、日志归类、只读巡查",
-      "chain": ["cmd:deepseek/deepseek-v4.1-flash:high", "cmd:z-ai/glm-5.3-flash:high", "codex:gpt-6-luna:medium"],
-      "next": "数据"
+  "_说明": "current_policy为唯一现行入口；legacy_history只保留历史，不得被新工具消费。能力可用性以输入的已核入口为准，名单不等于已验证。",
+  "current_policy": {
+    "version": 1,
+    "description": "仅决策与校验；不委派、不执行、不授权。只消费本区，历史配置禁止消费。",
+    "models": {
+      "gpt-6.2-sol": {
+        "tier": "strong",
+        "min_effort": "high"
+      },
+      "gpt-6.1-sol": {
+        "tier": "strong",
+        "min_effort": "high"
+      },
+      "gpt-6.1-terra": {
+        "tier": "strong",
+        "min_effort": "high"
+      },
+      "gpt-6-luna": {
+        "tier": "cheap",
+        "min_effort": "medium"
+      },
+      "commandcode-plan/deepseek/deepseek-v4.1-flash": {
+        "tier": "cheap",
+        "min_effort": "high"
+      },
+      "deepseek/deepseek-v4.1-flash": {
+        "tier": "cheap",
+        "min_effort": "high"
+      }
     },
-    "数据": {
-      "用途": "配方、战利品、进度、标签、配置等纯数据卡",
-      "chain": ["codex:gpt-6.1-terra:medium"],
-      "next": "主程"
+    "risk": {
+      "readonly": 0,
+      "deterministic": 1,
+      "local_logic": 2,
+      "cross_system": 3,
+      "runtime": 3,
+      "persistence": 3,
+      "asset_transaction": 3,
+      "permissions": 3,
+      "policy_guard": 3,
+      "production": 4,
+      "irreversible": 4,
+      "data_loss": 4,
+      "unknown_cause": 3
     },
-    "主程": {
-      "用途": "脚本逻辑、场景测试、疑难修复",
-      "chain": ["codex:gpt-6.1-sol:high", "codex:gpt-6.1-terra:high"],
-      "next": null
+    "cheap_max_risk": 1,
+    "repair_limits": {
+      "cheap": 1,
+      "strong": 2
+    },
+    "continuation_limit": 3,
+    "reviews": {
+      "L0": "R0",
+      "L1": "R0",
+      "L2": "R1",
+      "L3": "R2",
+      "L4": "R2"
+    },
+    "failure_classes": [
+      "business",
+      "fixture",
+      "environment",
+      "capability",
+      "unknown",
+      "authorization",
+      "data_risk",
+      "external_change"
+    ],
+    "evidence_grades": [
+      "静",
+      "对",
+      "机",
+      "端",
+      "人",
+      "久"
+    ]
+  },
+  "legacy_history": {
+    "_状态": "历史停用：旧首发链、价格、复核链与调度参数；不构成授权，也不是当前价格。",
+    "configuration": {
+      "_说明": "角色固定，不做自动判难度。chain 从左到右试，额度耗尽换下一个；失败升到 next。格式 工具:模型:强度。Plus 模型按需分配，gpt-6-astra 消耗太大不用，主程解决不了交 Claude 攻坚；不用 DeepSeek Harness；GOAT 只用 prices 里的两个 Flash，别的 cmd 模型调度器直接拒绝。Claude Pro 与总监窗口共用额度，不进调度。",
+      "roles": {
+        "文书": {
+          "用途": "资料整理、汉化、文档同步、日志归类、只读巡查",
+          "chain": [
+            "cmd:deepseek/deepseek-v4.1-flash:high",
+            "cmd:z-ai/glm-5.3-flash:high",
+            "codex:gpt-6-luna:medium"
+          ],
+          "next": "数据"
+        },
+        "数据": {
+          "用途": "配方、战利品、进度、标签、配置等纯数据卡",
+          "chain": [
+            "codex:gpt-6.1-terra:medium"
+          ],
+          "next": "主程"
+        },
+        "主程": {
+          "用途": "脚本逻辑、场景测试、疑难修复",
+          "chain": [
+            "codex:gpt-6.1-sol:high",
+            "codex:gpt-6.1-terra:high"
+          ],
+          "next": null
+        }
+      },
+      "first": {
+        "文书": [
+          "cmd:z-ai/glm-5.3-flash:high",
+          "cmd:deepseek/deepseek-v4.1-flash:high",
+          "codex:gpt-6-luna:medium"
+        ],
+        "数据": [
+          "cmd:z-ai/glm-5.3-flash:high",
+          "cmd:deepseek/deepseek-v4.1-flash:high",
+          "codex:gpt-6-luna:medium"
+        ]
+      },
+      "cheap_skip_after": 3,
+      "probe_every": 5,
+      "judge": "codex:gpt-6.1-terra:medium",
+      "fix_rounds": 2,
+      "review": {
+        "codex": [
+          "cmd:deepseek/deepseek-v4.1-flash:high",
+          "cmd:z-ai/glm-5.3-flash:high",
+          "codex:gpt-6-luna:medium"
+        ],
+        "cmd": [
+          "codex:gpt-6.1-terra:medium",
+          "codex:gpt-6.1-sol:high",
+          "codex:gpt-6-luna:medium"
+        ]
+      },
+      "goat": {
+        "_来源": "commandcode.ai 官方价格页与 GOAT 页，11-02 查；官方称额度可能调整。prices 为 [输入, 输出, 缓存读取, 月额度]，美元，DeepSeek 按错峰价",
+        "week": 50,
+        "month": 100,
+        "prices": {
+          "deepseek/deepseek-v4.1-flash": [
+            0.15,
+            0.6,
+            0.003,
+            100
+          ],
+          "z-ai/glm-5.3-flash": [
+            0.15,
+            0.5,
+            0.03,
+            100
+          ]
+        }
+      },
+      "cooldown_minutes": 60,
+      "timeout_minutes": 30
     }
-  },
-  "first": {
-    "文书": ["cmd:z-ai/glm-5.3-flash:high", "cmd:deepseek/deepseek-v4.1-flash:high", "codex:gpt-6-luna:medium"],
-    "数据": ["cmd:z-ai/glm-5.3-flash:high", "cmd:deepseek/deepseek-v4.1-flash:high", "codex:gpt-6-luna:medium"]
-  },
-  "cheap_skip_after": 3,
-  "probe_every": 5,
-  "judge": "codex:gpt-6.1-terra:medium",
-  "fix_rounds": 2,
-  "review": {
-    "codex": ["cmd:deepseek/deepseek-v4.1-flash:high", "cmd:z-ai/glm-5.3-flash:high", "codex:gpt-6-luna:medium"],
-    "cmd": ["codex:gpt-6.1-terra:medium", "codex:gpt-6.1-sol:high", "codex:gpt-6-luna:medium"]
-  },
-  "goat": {
-    "_来源": "commandcode.ai 官方价格页与 GOAT 页，11-02 查；官方称额度可能调整。prices 为 [输入, 输出, 缓存读取, 月额度]，美元，DeepSeek 按错峰价",
-    "week": 50,
-    "month": 100,
-    "prices": {
-      "deepseek/deepseek-v4.1-flash": [0.15, 0.6, 0.003, 100],
-      "z-ai/glm-5.3-flash": [0.15, 0.5, 0.03, 100]
-    }
-  },
-  "cooldown_minutes": 60,
-  "timeout_minutes": 30
+  }
 }

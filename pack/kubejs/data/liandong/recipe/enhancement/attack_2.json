@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABC",
+    "D  "
+  ],
+  "key": {
+    "A": {
+      "item": "apotheosis:mysterious_scrap_metal"
+    },
+    "B": {
+      "item": "apotheosis:mysterious_scrap_metal"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "D": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "kubejs:enhancement_attack_2",
+    "count": 1
+  }
+}

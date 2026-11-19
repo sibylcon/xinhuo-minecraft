@@ -35,16 +35,27 @@ var XHWorkshop = (() => {
     });
   }
   function state(entity) { return entity.getPersistentData().getCompound(KEY); }
+  // 原资格接口仍逐次核在线身份、离线证和文件；关闭态决策不能改变原结果。
+  function maintenanceStageFor(server, member) {
+    var evidence = XHMachineAccess.stageFor(server, member);
+    try {
+      if (typeof XHMaintenance !== 'undefined') {
+        var result = XHMaintenance.resolve({enabled:false, baseStage:evidence.stage});
+        if (result && result.status === 'DISABLED' && result.stage === evidence.stage) return evidence;
+      }
+    } catch (err) { /* 保留原规则 */ }
+    return evidence;
+  }
   function eligibleOwner(entity, b) {
     var required = LDAccess.itemStage(Item.of(String(entity.getLevel().getBlock(entity.getBlockPos()).id)));
     var server = entity.getLevel().getServer();
-    if (XHMachineAccess.stageFor(server, String(b.getUUID('manager'))).stage >= required) return true;
+    if (maintenanceStageFor(server, String(b.getUUID('manager'))).stage >= required) return true;
     if (!b.hasUUID('team')) return false;
     var found = Teams.api().getManager().getTeamByID(b.getUUID('team'));
     if (!found.isPresent() || !found.get().isValid() || !found.get().isPartyTeam() || !found.get().getMembers().contains(b.getUUID('manager'))) return false;
     var permitted = false;
     found.get().getMembers().forEach(member => {
-      if (!permitted && XHMachineAccess.stageFor(server, String(member)).stage >= required) permitted = true;
+      if (!permitted && maintenanceStageFor(server, String(member)).stage >= required) permitted = true;
     });
     return permitted;
   }
@@ -106,7 +117,7 @@ var XHWorkshop = (() => {
     for (var i = 0; i < members.length; i++) {
       var id = members[i];
       if (server.getPlayerList().getPlayer(uuids.fromString(id))) {
-        var current = XHMachineAccess.stageFor(server, id);
+        var current = maintenanceStageFor(server, id);
         if (current.stage >= required) return ready(id, current);
       } else offline.push(id);
     }
@@ -116,7 +127,7 @@ var XHWorkshop = (() => {
     var checked = {}, reads = 0, inspected = 0;
     function check(id) {
       checked[id] = true; reads++;
-      var current = XHMachineAccess.stageFor(server, id);
+      var current = maintenanceStageFor(server, id);
       return current.stage >= required ? ready(id, current) : null;
     }
     // hint只减少查找量；成员/管理者绑定已现核，文件每次实读，不是上一tick许可。

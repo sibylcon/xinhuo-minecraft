@@ -95,6 +95,43 @@ var LDShop = (() => {
     var q={daily_orders:cfg.daily_orders,daily_copper:cfg.daily_copper}, lv=LDLevel.level(p);
     (cfg.quota_tiers||[]).forEach(t=>{if(lv>=t.min_level)q=t;});return q;
   }
+  // 周补回记录本人有效委托、首作和原悬赏领奖，不改变旧日限与轮换。
+  var WEEKLY_HOLD='xh_weekly_catchup_hold_v1';
+  function weeklyHuman(server,p,allowDead) {
+    if (!(p instanceof ServerPlayer) || p instanceof FakePlayer || p.isCreative() || p.isSpectator() || (!allowDead && !p.isAlive()) ||
+        !server || !server.isSameThread()) return false;
+    var ids=new (Java.loadClass('java.util.IdentityHashMap'))();ids.put(p,true);
+    var pUuid = typeof p.getUUID === 'function' ? p.getUUID() : p.uuid;
+    return ids.containsKey(server.getPlayerList().getPlayer(pUuid));
+  }
+  // 首作取物瞬间捕获日期与在线本人资格；失败仅让周记录待核，不影响原首作。
+  function weeklyStamp(p) {
+    try { return weeklyHuman(p.server,p,false) ? day() : 'invalid'; }
+    catch(err) { return 'invalid'; }
+  }
+  // 仅供已核实的旧事务在其 next 副本中记录；失败只冻结周补回，不阻断原行为。
+  function trackWeekly(before,next,p,action,actualDate) {
+    if(!(p instanceof ServerPlayer) || p instanceof FakePlayer || Object.prototype.hasOwnProperty.call(before,WEEKLY_HOLD))return;
+    try {
+      var delayed=(action==='craft_discovery' || action==='cuisine_discovery') && actualDate!==undefined;
+      if(!weeklyHuman(p.server,p,delayed))throw Error('本人行动资格不可核');
+      if(typeof XHWeeklyCatchup==='undefined')throw Error('周补回规则不可用');
+      next[XHWeeklyCatchup.field]=XHWeeklyCatchup.record(before,actualDate===undefined?day():actualDate,action);
+    } catch(err) {
+      next[WEEKLY_HOLD]={version:1};
+      console.error('[公会] 周补回记录待核，原行为继续：'+String(err));
+    }
+  }
+  function weeklyView(p) {
+    if(!ledger || !ledger.players || !ledger.pending)throw Error('公会账本暂不可用');
+    var id=String(p.uuid),row=ledger.players[id];
+    if(row===undefined)row={};
+    else if(!row || typeof row!=='object' || Array.isArray(row))throw Error('公会记录异常，保留原数据');
+    if(Object.prototype.hasOwnProperty.call(row,WEEKLY_HOLD))throw Error('周补回记录待核；原日委托仍可使用');
+    if(typeof XHWeeklyCatchup==='undefined')throw Error('周补回规则暂不可用');
+    var view=XHWeeklyCatchup.view(row,day());
+    view.pending=!!ledger.pending[id];return view;
+  }
   function bountyWeek(date) { return Math.floor((Number(LocalDate.parse(String(date||day())).toEpochDay())+3)/7); }
   function bounties(date) {
     var w=bountyWeek(date), all=levelCfg.bosses.slice(), low=all.filter(b=>b.stage<=1);
@@ -291,9 +328,92 @@ var LDShop = (() => {
     flushSkills(p.server, p);
     clearPending(String(p.uuid));
   }
+  function reservedMaintenanceKind(kind) {
+    return kind === 'xh_civilization_maintenance_v1' || kind === 'xh_civilization_recovery_v1';
+  }
+  // 仅辨认预留包的严格字段，不据此清理 pending 或判定提交。
+  function maintenancePendingShape(pending, playerId) {
+    try {
+      if (!pending || typeof pending !== 'object' || Array.isArray(pending) ||
+          Object.keys(pending).sort().join(',') !== 'kind,player,snapshot,tx,version' || pending.version !== 1 ||
+          !reservedMaintenanceKind(pending.kind) || pending.player !== playerId ||
+          typeof pending.tx !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(pending.tx) ||
+          typeof pending.snapshot !== 'string' || pending.snapshot.length > 4096 ||
+          typeof XHCivilizationMaintenanceRules === 'undefined') return false;
+      var v = JSON.parse(pending.snapshot);
+      return !!v && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).sort().join(',') === 'player,record,tx,version' &&
+        v.version === 1 && v.player === playerId && v.tx === pending.tx &&
+        XHCivilizationMaintenanceRules.validRecord(v.record);
+    } catch (err) { return false; }
+  }
+  // 只读、仅36格：用原生 ItemStack 编码得到实际物品/组件证据；绝不应用预演副本。
+  function maintenanceInventoryTag(server, stacks) {
+    if (!stacks || stacks.length !== 36) throw Error('维护库存范围不可核');
+    var List = Java.loadClass('net.minecraft.nbt.ListTag'), items = new List(), root = new Compound();
+    stacks.forEach((stack, slot) => {
+      if (!stack.isEmpty()) {
+        var tag = stack.save(server.registryAccess());
+        if (!(tag instanceof Compound)) throw Error('维护物品组件不可编码');
+        tag.putByte('Slot', slot); items.add(tag);
+      }
+    });
+    root.put('Inventory', items);
+    return String(Java.loadClass('cn.xinhuo.compat.OfflineStageData').maintenanceMainInventoryFingerprint(root));
+  }
+  function maintenancePreview(p, invoice) {
+    if (!(p instanceof ServerPlayer) || p instanceof FakePlayer || p.isCreative() || p.isSpectator()) throw Error('维护身份不可核');
+    var original = snapshot(p), trial = original.map(stack => stack.copy());
+    invoice.items.forEach(row => remove(trial,row.id,row.count));
+    money(trial,-invoice.coins); // 任一错误只丢弃试算副本。
+    return {fresh:true,slots:trial,inventory:{before:maintenanceInventoryTag(p.server,original),after:maintenanceInventoryTag(p.server,trial)}};
+  }
+  // 只读落盘证据；无法匹配即 false，调用方始终保留 pending。
+  function maintenanceSavedEvidence(p, pending) {
+    try {
+      var server=p.server, id=String(p.uuid), identity=new (Java.loadClass('java.util.IdentityHashMap'))();
+      identity.put(p,true);
+      if (id !== pending.actor || !identity.containsKey(server.getPlayerList().getPlayer(p.getGameProfile().getId()))) return false;
+      var saved=NbtIo.readCompressed(String(server.getWorldPath(LevelResource.PLAYER_DATA_DIR)) + '/' + id + '.dat', NbtSize.create(67108864));
+      if (!saved.hasUUID('UUID') || String(saved.getUUID('UUID')) !== id || !saved.contains('KubeJSPersistentData',10)) return false;
+      var data=saved.getCompound('KubeJSPersistentData');
+      if (String(data.getString('liandong_shop_tx')) !== pending.tx || !data.contains('xh_civilization_maintenance_v1',8) || !data.contains('ld_civilization',10)) return false;
+      var raw=String(data.getString('xh_civilization_maintenance_v1')); if (raw.length > 4096) return false;
+      var value=JSON.parse(raw), civ=data.getCompound('ld_civilization');
+      if (!value || Object.keys(value).sort().join(',') !== 'player,record,tx,version' || value.version !== 1 ||
+          value.player !== id || value.tx !== pending.tx || !XHCivilizationMaintenanceRules.sameRecord(value.record,pending.after.record) ||
+          !civ.contains('stage',3) || !civ.contains('verified_max',3) ||
+          Number(civ.getInt('stage')) !== pending.after.stage || Number(civ.getInt('verified_max')) !== pending.after.historical) return false;
+      if (String(Java.loadClass('cn.xinhuo.compat.OfflineStageData').maintenanceMainInventoryFingerprint(saved)) !== pending.inventory.after) return false;
+      return identity.containsKey(server.getPlayerList().getPlayer(p.getGameProfile().getId())) &&
+        !!ledger && JSON.stringify(ledger.pending[id]) === JSON.stringify(pending);
+    } catch (err) { return false; }
+  }
+  function knownV2Kind(kind) {
+    return typeof kind === 'string' && ['sell','bounty','weekly_claim','buy','sysbuy','islebuy','project_start','project_deliver','project_claim',
+      'coop_start','coop_join','coop_deliver','coop_leave','coop_claim','promotion','service','service_refund','syssell',
+      'craft_discovery','cuisine_discovery','enchant_study','alchemy_study','hunting_study','runecrafting_study','dungeon_study'].indexOf(kind) >= 0;
+  }
+  function validV2Minimum(pending) {
+    return !!pending.before && typeof pending.before === 'object' && !Array.isArray(pending.before) &&
+      typeof pending.tx === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(pending.tx);
+  }
   function recover(p) {
     if(!ledger)load(p.server);
     var id=String(p.uuid),pending=ledger.pending[id];if(!pending)return;
+    // 预留维护日志尚无恢复协议：保留原记录和玩家资产，禁止按旧奖励事务清理。
+    if (reservedMaintenanceKind(pending.kind)) {
+      if (pending.protocol === 'xh_civilization_transaction_v1' && typeof XHMaintenanceTransaction !== 'undefined') {
+        var review = XHMaintenanceTransaction.productionRecovery(pending,id,row => maintenanceSavedEvidence(p,row));
+        throw Error(review === 'HOLD_MATCHED' ? '维护存盘证据相符，但恢复未开放；保留原日志待核' : '维护存盘证据未能确认；保留原日志待核');
+      }
+      var shape = maintenancePendingShape(pending, id);
+      throw Error(shape ? '文明维护事务字段符合预留格式但仍待核，保留原日志' : '文明维护事务字段不明，保留原日志待核');
+    }
+    // 只处理明确已核的 v2 类型；其他记录保留，不猜其提交或回退语义。
+    if (pending.version === 2 && !knownV2Kind(pending.kind))
+      throw Error('未知v2事务类型，保留原日志待核');
+    if (pending.version === 2 && !validV2Minimum(pending))
+      throw Error('v2事务基础字段异常，保留原日志待核');
     var committed=String(p.getPersistentData().getString('liandong_shop_tx'))===pending.tx;
     if (pending.version !== 2 && !committed && pending.beforeSkills) {
       // 旧日志没有技能同存收据：无法区分奖励与后来合法经验，禁止覆盖或猜测补发。
@@ -329,7 +449,21 @@ var LDShop = (() => {
     }
     console.info('[公会] 恢复事务 '+pending.tx);
   }
-  function savePlayer(server, p, saveAdapter) {
+  // 仅供未来维护事务显式调用；实际交易尚未开放，旧调用不触碰此字段。
+  function maintenanceSnapshot(text, p) {
+    if (typeof text !== 'string' || text.length > 4096 || typeof XHCivilizationMaintenanceRules === 'undefined') throw Error('维护快照不可核');
+    var v; try { v = JSON.parse(text); } catch (err) { throw Error('维护快照格式无效'); }
+    if (!v || typeof v !== 'object' || Array.isArray(v) || Object.keys(v).sort().join(',') !== 'player,record,tx,version' ||
+        v.version !== 1 || typeof v.player !== 'string' || v.player !== String(p.uuid) ||
+        !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(v.player) ||
+        typeof v.tx !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(v.tx) ||
+        v.tx !== String(p.getPersistentData().getString('liandong_shop_tx')) ||
+        !XHCivilizationMaintenanceRules.validRecord(v.record)) throw Error('维护快照结构或身份不可核');
+    if (String(p.getPersistentData().getString('xh_civilization_maintenance_v1')) !== text) throw Error('维护内存快照不一致');
+    return text;
+  }
+  function savePlayer(server, p, saveAdapter, expectedMaintenance) {
+    var maintenance = expectedMaintenance === undefined ? null : maintenanceSnapshot(expectedMaintenance, p);
     if (saveAdapter) saveAdapter(p); else server.getPlayerList().saveAll();
     Java.loadClass('net.neoforged.neoforge.common.IOUtilities').waitUntilIOWorkerComplete();
     var saved = NbtIo.readCompressed(String(server.getWorldPath(LevelResource.PLAYER_DATA_DIR)) + '/' + p.uuid + '.dat', NbtSize.unlimitedHeap());
@@ -339,25 +473,47 @@ var LDShop = (() => {
     if (!tx || String(data.getString('liandong_shop_tx')) !== tx ||
         String(data.getString('liandong_service_receipt')) !== String(p.getPersistentData().getString('liandong_service_receipt')))
       throw Error('玩家存档未确认；已锁定交易，请重连恢复');
+    if (maintenance !== null) {
+      if (String(data.getString('xh_civilization_maintenance_v1')) !== maintenance)
+        throw Error('维护字段存档未确认；保留原事务待核');
+      maintenanceSnapshot(maintenance, p); // 保存回调后重新核内存、身份和事务标记。
+    }
     return saved;
   }
   function transact(server,p,kind,key,date,saveAdapter) {
+    // 收费与恢复均未开放；拒绝预留类型，不创建账本、库存或玩家记录。
+    if (reservedMaintenanceKind(kind)) {
+      // 生产适配器只返回不可用；不取玩家、库存或测试策略。
+      if (typeof XHMaintenanceTransaction !== 'undefined') return XHMaintenanceTransaction.production();
+      throw Error('文明维护及恢复交易尚未开放');
+    }
     if(!ledger)load(server);
     var id=String(p.uuid);if(ledger.pending[id])throw Error('有待恢复事务，请重新连接后再交易');
+    if(kind==='weekly_claim' && Object.prototype.hasOwnProperty.call(ledger.players,id) &&
+       (!ledger.players[id] || typeof ledger.players[id]!=='object' || Array.isArray(ledger.players[id])))throw Error('公会记录异常，保留原数据');
     var before=copy(ledger.players[id]||{day:'',earned:0,orders:0,used:{},trained:{}});
     var hadMarket=!!ledger.market, marketBefore=copy(ledger.market||{day:'',s:{}});
-    var next=copy(before), today=date||day();
+    var next=copy(before), actualToday=day(), today=kind==='weekly_claim'?actualToday:(date||actualToday);
     // 时钟回拨不重复刷新；时间仅允许单调前进，睡觉/游戏时间不能刷新。
     if(today>next.day){next.day=today;next.earned=0;next.orders=0;next.used={};next.trained={};}
-    var a=snapshot(p), original=snapshot(p);var cat=null, reward=null, o=null, g=null, got=0, service=null, promotion=null;
+    var a=snapshot(p), original=snapshot(p);var cat=null, reward=null, o=null, g=null, got=0, service=null, promotion=null, cooperative=null, weeklyCredit=0;
     if(kind==='sell') {
       o=cfg.orders[key];if(!o)throw Error('未知订单');
       if(todayOrders(p,today).indexOf(key)<0)throw Error('这单今天没有');
       if(next.orders>=quota(p).daily_orders||next.earned+o.pay>quota(p).daily_copper||(next.used[key]||0)>=1)throw Error('今日委托额度已用完，明日可再来，也可自由发展其他玩法');
       remove(a,o.item,o.count);money(a,o.pay);
       next.orders++;next.earned+=o.pay;next.used[key]=(next.used[key]||0)+1;
+      trackWeekly(before,next,p,o.skill,today===actualToday?actualToday:'invalid');
       cat=category(o.skill);
       if(!next.trained[o.skill]){reward='practice';next.trained[o.skill]=true;}
+    } else if(kind==='weekly_claim') {
+      if(key!=='catchup' || !weeklyHuman(server,p))throw Error('请由本人领取周补回');
+      if(date && String(date)!==actualToday)throw Error('周补回日期不可指定');
+      if(Object.prototype.hasOwnProperty.call(before,WEEKLY_HOLD))throw Error('周补回记录待核；原日委托仍可使用');
+      if(typeof XHWeeklyCatchup==='undefined')throw Error('周补回规则暂不可用');
+      var weekly=XHWeeklyCatchup.claim(before,actualToday);
+      if(!weekly || !Number.isInteger(weekly.coins) || [30,60,90].indexOf(weekly.coins)<0)throw Error('周补回金额不可核');
+      weeklyCredit=weekly.coins;money(a,weeklyCredit);next[XHWeeklyCatchup.field]=weekly.state;
     } else if(kind==='bounty') {
       var w=bountyWeek(today);
       if(!bounties(today).some(b=>b.id===key)||bountyState(p,key,today)!=='可领取')throw Error('本周悬赏尚未完成或已领取');
@@ -365,6 +521,7 @@ var LDShop = (() => {
       if(!next.bounty||next.bounty.week!==w)next.bounty={week:w,used:{}};
       next.bounty.used[key]=true;
       g=levelCfg.bounty.reward;add(a,g.item,g.count);
+      trackWeekly(before,next,p,'bounty',today===actualToday?actualToday:'invalid');
     } else if(kind==='buy') {
       g=cfg.goods[key];if(!g)throw Error('未知商品');money(a,-g.cost);add(a,g.item,g.count);
     } else if(kind==='sysbuy') {
@@ -383,7 +540,7 @@ var LDShop = (() => {
       next.legacy_project=change.project;
     } else if(['coop_start','coop_join','coop_deliver','coop_leave','coop_claim'].indexOf(kind)>=0) {
       if (!(p instanceof ServerPlayer) || p instanceof FakePlayer || p.isCreative() || p.isSpectator()) throw Error('请用本人生存角色办理协作工程');
-      var cooperative=XHCooperative.change(ledger,XHCooperative.actor(p),kind,key,String(Java.loadClass('java.util.UUID').randomUUID()));
+      cooperative=XHCooperative.change(ledger,XHCooperative.actor(p),kind,key,String(Java.loadClass('java.util.UUID').randomUUID()));
       cooperative.removed.forEach(row=>remove(a,row.id,row.count));
       cooperative.added.forEach(row=>add(a,row.id,row.count));
       next.cooperative_project=cooperative.state;
@@ -441,12 +598,13 @@ var LDShop = (() => {
     savePlayer(server, p, saveAdapter);
     completeReward(p, ledger.pending[id]);
     var delta = promotion ? -promotion.coins : service ? (kind === 'service' ? -service.cost : service.cost) :
-      kind === 'syssell' ? got : kind === 'sell' ? o.pay : kind === 'bounty' || kind.indexOf('project_') === 0 || kind.indexOf('coop_') === 0 ? 0 : -g.cost;
+      kind === 'syssell' ? got : kind === 'weekly_claim' ? weeklyCredit : kind === 'sell' ? o.pay : kind === 'bounty' || kind.indexOf('project_') === 0 || kind.indexOf('coop_') === 0 ? 0 : -g.cost;
     console.info('[ldtel] trade '+String(p.getGameProfile().getName())+' '+kind+' '+key+' '+delta);
     if(kind==='promotion')return '已晋升文明'+levelCfg.stage_names[promotion.target]+'，可使用本阶设备和装备。';
     if(kind==='service')return '行程已付款：'+service.name+'，'+service.cost+' 铜。';
     if(kind==='service_refund')return '行程已退款，返还 '+service.cost+' 铜。';
     if(kind==='bounty')return '本周悬赏奖励已领取：骸骨印记 ×'+g.count+'。';
+    if(kind==='weekly_claim')return '周补回已领取：'+weeklyCredit+' 铜；不占今日委托额度。';
     if(kind.indexOf('coop_')===0)return '协作记录已提交；共享进度与本人材料权益已更新。';
     if(kind==='project_start')return '项目已开始；按所选成果的三阶段清单交付。';
     if(kind==='project_deliver')return '材料已交付，项目进度已记录。';
@@ -458,6 +616,7 @@ var LDShop = (() => {
   function textMenu(p) {
     p.tell('§6【账房】§r 账房只认主背包里的钱和货。10 铜 = 1 铁币，10 铁 = 1 金币；北京时间零点换新，每天 '+quota(p).daily_orders+' 张委托、最多 '+quota(p).daily_copper+' 铜，每张限交一次。');
     todayOrders(p).forEach(k=>{var o=cfg.orders[k];p.tell(Text.of('§a[交货] '+o.name+'：'+o.count+' × '+o.item_name+' → '+o.pay+'铜').clickRunCommand('/guild sell '+k));});
+    p.tell(Text.of('§b[周补回] 查看资格或领取').clickRunCommand('/guild weekly'));
     p.tell(Text.of('§b[我的档案]').clickRunCommand('/guild'));
     p.tell('领地扩容走莱特曼原生命令 /lcclaims buy claim：每区块 2 金币，最多 64 块；/lcclaims info 查询。强加载买不到。/lcterminal 开交易终端，能建店、拍卖。');
   }
@@ -467,7 +626,7 @@ var LDShop = (() => {
     } catch (err) { console.error('[公会] 图形菜单打开失败，回退聊天菜单：'+err); }
     textMenu(p);
   }
-  return {hasPending:hasPending,skillReward:skillReward,completeReward:completeReward,quota:quota,bountyWeek:bountyWeek,bounties:bounties,bountyState:bountyState,bountyLocation:bountyLocation,load:load,recover:recover,transact:transact,projectView:projectView,projectDefinitions:projectDefinitions,projectPhase:projectPhase,projectValid:projectValid,menu:menu,textMenu:textMenu,today:day,todayOrders:todayOrders,category:category,cfg:cfg,cats:cats,snapshot:snapshot,apply:apply,savePlayer:savePlayer,balance:balance,money:money,price:price,featured:featured,getLedger:()=>ledger,persist:persist};
+  return {weeklyStamp:weeklyStamp,trackWeekly:trackWeekly,weeklyView:weeklyView,hasPending:hasPending,skillReward:skillReward,completeReward:completeReward,quota:quota,bountyWeek:bountyWeek,bounties:bounties,bountyState:bountyState,bountyLocation:bountyLocation,load:load,recover:recover,transact:transact,projectView:projectView,projectDefinitions:projectDefinitions,projectPhase:projectPhase,projectValid:projectValid,menu:menu,textMenu:textMenu,today:day,todayOrders:todayOrders,category:category,cfg:cfg,cats:cats,snapshot:snapshot,apply:apply,maintenancePreview:maintenancePreview,savePlayer:savePlayer,balance:balance,money:money,price:price,featured:featured,getLedger:()=>ledger,persist:persist};
 })();
 ServerEvents.loaded(e=>{LDShop.load(e.server);console.info('[公会] 账本已加载；订单与六系技能接口就绪');});
 PlayerEvents.loggedIn(e=>{LDShop.recover(e.player);});
@@ -481,6 +640,8 @@ ServerEvents.commandRegistry(e=>{
      try{p.tell(LDShop.transact(c.source.server,p,kind,key));return 1;}catch(err){p.tell('§c'+String(err.message||err));return 0;}
    })));root.then(branch);
  });
+ root.then(C.literal('weekly').executes(c=>{var p=c.source.getPlayerOrException();try{var v=LDShop.weeklyView(p);p.tell('§e周补回：本周行动 '+v.weekActions+' 项；上周有效行动 '+v.previousActiveDays+' 天；'+(v.claimed?'本周已领取':v.available?'可领取 '+v.coins+' 铜':'当前不可领取')+'。');p.tell('§7有效行动：日常委托、料理/工艺首作、领取首领悬赏；同次批量首作只计1项。');p.tell('§7上周须有有效行动，本周完成2项后补上周未行动日，每日30铜最多90铜；首个记录周不补；记录跨过完整自然周后次周可领，只补紧接上周。');if(v.available&&!v.pending)p.tell(Text.of('§a[领取周补回]').clickRunCommand('/guild weekly_claim'));return 1;}catch(err){p.tell('§c'+String(err.message||err));return 0;}}));
+ root.then(C.literal('weekly_claim').executes(c=>{var p=c.source.getPlayerOrException();try{p.tell(LDShop.transact(c.source.server,p,'weekly_claim','catchup'));return 1;}catch(err){p.tell('§c'+String(err.message||err));return 0;}}));
  root.then(C.literal('skills').executes(c=>{LDGui.open(c.source.getPlayerOrException(),'profile');return 1;}));
  e.register(root);
  e.register(C.literal('menu').executes(c=>{LDShop.menu(c.source.getPlayerOrException());return 1;}));

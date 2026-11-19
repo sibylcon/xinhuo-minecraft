@@ -43,10 +43,7 @@
     "count": 1,
     "components": {
       "gateways:gateway": "liandong:expedition_high_pressure",
-      "minecraft:custom_name": {
-        "text": "书页与重枪",
-        "italic": false
-      }
+      "minecraft:custom_name": "{\"text\":\"书页与重枪\",\"italic\":false}"
     }
   }
 }

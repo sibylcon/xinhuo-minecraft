@@ -21,7 +21,7 @@ var LDCraftDiscovery = (() => {
   }
   function eligible(p) { return p && p.isPlayer() && !(p instanceof Fake) && !p.isCreative() && !p.isSpectator(); }
   // 玩家发现记录先提交，再凭技能同存收据前向发奖；不恢复整份旧技能快照。
-  function commit(p, ids) {
+  function commit(p, ids, weeklyDate) {
     var server = p.server, ledger = LDShop.getLedger();
     if (!ledger) { LDShop.load(server); ledger = LDShop.getLedger(); }
     var uuid = String(p.uuid);
@@ -29,9 +29,17 @@ var LDCraftDiscovery = (() => {
     ids = ids.filter(id => byId[id] && !done(p, id));
     if (!ids.length) return;
     var before = JSON.parse(JSON.stringify(ledger.players[uuid] || {day:'',earned:0,orders:0,used:{},trained:{}}));
+    var next = JSON.parse(JSON.stringify(before));
+    try { LDShop.trackWeekly(before, next, p, 'craft_discovery', weeklyDate); }
+    catch (err) {
+      if (!Object.prototype.hasOwnProperty.call(next,'xh_weekly_catchup_hold_v1')) next.xh_weekly_catchup_hold_v1={version:1};
+      console.error('[周任务] 首作记录待核，原首作继续：'+String(err));
+    }
     var tx = String(Java.loadClass('java.util.UUID').randomUUID());
-    ledger.pending[uuid] = {version:2, tx:tx, before:before, kind:'craft_discovery', key:ids.join(','),
-      skillReward:LDShop.skillReward(p, 'crafting', cfg.xp_each * ids.length)};
+    var reward = LDShop.skillReward(p, 'crafting', cfg.xp_each * ids.length);
+    var pending = {version:2, tx:tx, before:before, kind:'craft_discovery', key:ids.join(','), skillReward:reward};
+    ledger.players[uuid] = next;
+    ledger.pending[uuid] = pending;
     // 写入结果不确定时保留内存锁；后续由真实玩家存档提交标记决定。
     LDShop.persist();
     var records = p.persistentData.getCompound('ld_craft_discoveries_v1');
@@ -48,16 +56,19 @@ var LDCraftDiscovery = (() => {
   function crafted(e) {
     var p = e.player, id = String(e.item.id);
     if (!eligible(p) || !byId[id] || done(p, id)) return;
-    var key = String(p.uuid), job = queued[key];
-    if (job && Objects.equals(job.player, p)) { job.ids[id] = true; return; }
-    job = {player:p, ids:{}}; job.ids[id] = true; queued[key] = job;
+    var key = String(p.uuid), job = queued[key], weeklyDate;
+    try { weeklyDate = LDShop.weeklyStamp(p); } catch (err) { weeklyDate = 'invalid'; }
+    if (job && Objects.equals(job.player, p)) {
+      job.ids[id] = true; if(job.weeklyDate!==weeklyDate)job.weeklyDate='invalid'; return;
+    }
+    job = {player:p, ids:{}, weeklyDate:weeklyDate}; job.ids[id] = true; queued[key] = job;
     // 等合成取物结束，避免在工作台中途保存玩家物品。
     p.server.scheduleInTicks(1, () => {
       if (queued[key] !== job) return;
       delete queued[key];
       var current = p.server.getPlayerList().getPlayer(p.getGameProfile().getId());
       if (!current || !Objects.equals(current, p) || !eligible(current)) return;
-      try { commit(current, Object.keys(job.ids)); }
+      try { commit(current, Object.keys(job.ids), job.weeklyDate); }
       catch (err) { console.error('[工艺发现] 事务待恢复 ' + key + ': ' + err); current.tell('§c工艺记录暂未确认，请重新连接以恢复事务。'); }
     });
   }

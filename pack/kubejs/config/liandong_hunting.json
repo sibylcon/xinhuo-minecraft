@@ -53,9 +53,41 @@
         "minecraft:stray",
         "minecraft:spider",
         "minecraft:bogged",
-        "minecraft:cave_spider"
+        "minecraft:cave_spider",
+        "twilightforest:slime_beetle",
+        "twilightforest:helmet_crab",
+        "twilightforest:kobold"
       ],
       "sectors": [
+        {
+          "id": "foraging",
+          "name": "采集带 · 退射与扑跳",
+          "min_x": 3168,
+          "max_x": 3631,
+          "min_z": -32,
+          "max_z": 431,
+          "loot_table": "liandong:hunting/foraging",
+          "spawns": [
+            {
+              "type": "twilightforest:slime_beetle",
+              "weight": 50,
+              "min": 1,
+              "max": 1
+            },
+            {
+              "type": "twilightforest:helmet_crab",
+              "weight": 40,
+              "min": 1,
+              "max": 2
+            },
+            {
+              "type": "twilightforest:kobold",
+              "weight": 30,
+              "min": 1,
+              "max": 2
+            }
+          ]
+        },
         {
           "id": "frost",
           "name": "北线 · 霜弩遗迹",
@@ -95,6 +127,43 @@
               "weight": 40,
               "min": 1,
               "max": 2
+            }
+          ]
+        }
+      ]
+    },
+    "hunting_6": {
+      "stage": 5,
+      "monsters": [
+        "born_in_chaos_v1:door_knight",
+        "born_in_chaos_v1:skeleton_thrasher",
+        "born_in_chaos_v1:zombie_bruiser"
+      ],
+      "sectors": [
+        {
+          "id": "stronghold",
+          "name": "重甲荒原",
+          "min_z": -1024,
+          "max_z": 1024,
+          "loot_table": "liandong:hunting/stronghold_6",
+          "spawns": [
+            {
+              "type": "born_in_chaos_v1:door_knight",
+              "weight": 45,
+              "min": 1,
+              "max": 1
+            },
+            {
+              "type": "born_in_chaos_v1:skeleton_thrasher",
+              "weight": 35,
+              "min": 1,
+              "max": 1
+            },
+            {
+              "type": "born_in_chaos_v1:zombie_bruiser",
+              "weight": 40,
+              "min": 1,
+              "max": 1
             }
           ]
         }

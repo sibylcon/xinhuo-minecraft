@@ -48,6 +48,15 @@
       "min_z": -1024,
       "max_z": 1024,
       "tier": "FRONTIER"
+    },
+    {
+      "dimension": "liandong:hunting",
+      "id": "hunting_6",
+      "min_x": -4096,
+      "max_x": -2112,
+      "min_z": -1024,
+      "max_z": 1024,
+      "tier": "FRONTIER"
     }
   ]
 }

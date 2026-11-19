@@ -1,8 +1,17 @@
 #!/bin/bash
 # 接手体检（只读）：换模型后第一条命令，输出控制在约 40 行。
-# 用法：bash tools/scripts/handoff_check.sh [--remote]   # --remote 额外只读查看线上
+# 用法：bash tools/scripts/handoff_check.sh [--test-hosts] [--remote]
+# 默认仅本地；准备跑场景才加 --test-hosts；--remote 须在本轮线上查询授权内。
 cd "$(dirname "$0")/../.." || exit 1
-REMOTE=0; [ "${1:-}" = "--remote" ] && REMOTE=1
+REMOTE=0
+REMOTE_TEST=0
+for option in "$@"; do
+  case "$option" in
+    --test-hosts) REMOTE_TEST=1 ;;
+    --remote) REMOTE=1 ;;
+    *) echo "用法：handoff_check.sh [--test-hosts] [--remote]" >&2; exit 2 ;;
+  esac
+done
 # 只查询当前会话的模型字段，供无旧聊天的新会话识别职责。
 python3 -I -c '
 import os, sqlite3
@@ -27,28 +36,17 @@ else:
 PAT='(^|[ /])(java|rsync) |packwiz|(^|[ /])ssh .*mc-node|deploy\.sh|build_release|verify_release|prepare_client_test'
 
 echo "== 接手体检 $(date '+%m-%d %H:%M')（STATUS 修改于 $(stat -f '%Sm' -t '%m-%d %H:%M' STATUS.md 2>/dev/null)）"
-grep -E '^- (更新|执行者|断点|待验收|下一步)：' STATUS.md | cut -c1-200
+grep -E '^(- )?(更新|执行者|断点|待验收|下一步)：' STATUS.md | cut -c1-240
+
+if [ -f tools/scripts/docs_index.py ]; then
+  if ! python3 -I tools/scripts/docs_index.py check --brief; then
+    echo "[文档] 按提示维护原归属与索引；体检只读，未自动改写"
+  fi
+fi
 
 if [ -f docs/任务/README.md ]; then
   busy=$(grep -E '^\| *\[?[A-Z][A-Za-z0-9]*\]?(\([^)]*\))? *\|.*(🔄|🔍|❌)' docs/任务/README.md | awk -F'|' '{gsub(/ /,"",$2); sub(/\].*/,"",$2); sub(/^\[/,"",$2); printf "%s ", $2}')
   echo "[任务板] 进行中/待验收/退回：${busy:-无}"
-  # 写卡规范（docs/设计标准.md 第 4 节）：待办卡不写「步骤」、正文（到「断点核实」为止）硬上限 8KB（目标 4KB 不报，11-10 免得为几百字节返工）
-  old=$(python3 -I - <<'PY'
-import re, pathlib
-d = pathlib.Path('docs/任务'); out = []
-for line in (d / 'README.md').read_text().split('\n## 等发布卡复核')[0].splitlines():
-    m = re.match(r'\| *\[([^\]]+)\]\(([^)]+\.md)\).*⬜', line)
-    if not m or not (d / m[2]).exists(): continue
-    t = (d / m[2]).read_text(); body = t.split('\n## 断点核实')[0]
-    rec = re.search(r'^## 执行记录\n(.*?)(?=^## |\Z)', t, re.M | re.S)
-    if rec and rec[1].strip(): continue  # 已开工的卡不中途改写，免丢接续线索
-    why = (['有步骤段'] if re.search(r'^## 步骤', t, re.M) else []) + \
-          ([f'正文{len(body.encode())//1024}KB'] if len(body.encode()) > 8192 else [])
-    if why: out.append(f"{m[1]}({'、'.join(why)})")
-print(' '.join(out))
-PY
-)
-  [ -n "$old" ] && echo "[写卡规范] 待办卡仍是旧格式，Claude 窗口先按模板重写：$old"
 fi
 
 PS_OK=1
@@ -73,7 +71,7 @@ elif [ -n "$pid" ] && ps -p "$pid" -o command= 2>/dev/null | grep -q java; then
 else
   echo "[测试服] 未运行"
 fi
-if [ "${HANDOFF_SKIP_REMOTE_TEST:-0}" != 1 ]; then
+if [ "$REMOTE_TEST" = 1 ] && [ "${HANDOFF_SKIP_REMOTE_TEST:-0}" != 1 ]; then
   for host in ld-test ld-win; do
     # Host 行可列多个别名，只查询已明确配置的测试机。
     if ! awk -v host="$host" '
@@ -99,6 +97,8 @@ if [ "${HANDOFF_SKIP_REMOTE_TEST:-0}" != 1 ]; then
       echo "[家里测试机 $host] 连不上或远端探测失败，运行与占用状态未知；用 tools/scripts/remote.sh"
     fi
   done
+else
+  echo "[远端测试机] 本次未查询，占用未知；准备跑场景时加 --test-hosts"
 fi
 props=$(grep -E '^(online-mode|server-ip)=' test-server/server.properties 2>/dev/null | tr '\n' ' ')
 extra=$(ls test-server/kubejs/server_scripts 2>/dev/null | grep -vxF -f <(ls pack/kubejs/server_scripts 2>/dev/null))

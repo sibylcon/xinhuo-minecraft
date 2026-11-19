@@ -1,0 +1,13 @@
+{
+  "type": "ars_nouveau:enchanting_apparatus",
+  "keepNbtOfReagent": false,
+  "reagent": {"item": "undergarden:froststeel_ingot"},
+  "result": {"id": "apotheosis:sigil_of_socketing", "count": 1},
+  "pedestalItems": [
+    {"item": "apotheosis:gem_dust"},
+    {"item": "apotheosis:gem_dust"},
+    {"item": "ars_nouveau:source_gem"},
+    {"item": "minecraft:amethyst_shard"}
+  ],
+  "sourceCost": 2000
+}

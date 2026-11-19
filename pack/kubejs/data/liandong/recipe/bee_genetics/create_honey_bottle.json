@@ -1,0 +1,20 @@
+{
+  "type": "productivebees:bottler",
+  "fluid": {
+    "type": "neoforge:components",
+    "fluids": "create:honey",
+    "amount": 250,
+    "components": {},
+    "strict": true
+  },
+  "ingredient": {
+    "type": "neoforge:components",
+    "items": "minecraft:glass_bottle",
+    "components": {},
+    "strict": true
+  },
+  "result": {
+    "id": "minecraft:honey_bottle",
+    "count": 1
+  }
+}

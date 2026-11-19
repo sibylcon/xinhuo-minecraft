@@ -5,7 +5,7 @@
   "waves": [
     {
       "max_wave_time": 2400,
-      "setup_time": 100,
+      "setup_time": 120,
       "entities": [
         {
           "type": "gateways:standard",
@@ -15,29 +15,37 @@
         {
           "type": "gateways:standard",
           "entity": "minecraft:zombie",
-          "count": 3
+          "count": 2,
+          "finalize_spawn": false
         }
       ]
     },
     {
       "max_wave_time": 2400,
-      "setup_time": 100,
+      "setup_time": 140,
       "entities": [
         {
           "type": "gateways:standard",
-          "entity": "minecraft:skeleton",
-          "count": 3
+          "entity": "minecraft:bogged",
+          "count": 1
         },
         {
           "type": "gateways:standard",
-          "entity": "minecraft:creeper",
-          "count": 2
+          "entity": "minecraft:zombie",
+          "count": 2,
+          "finalize_spawn": false
+        },
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:spider",
+          "count": 1,
+          "finalize_spawn": false
         }
       ]
     },
     {
       "max_wave_time": 2400,
-      "setup_time": 100,
+      "setup_time": 160,
       "entities": [
         {
           "type": "gateways:standard",
@@ -46,13 +54,20 @@
         },
         {
           "type": "gateways:standard",
-          "entity": "minecraft:skeleton",
-          "count": 2
+          "entity": "minecraft:bogged",
+          "count": 1
         },
         {
           "type": "gateways:standard",
           "entity": "minecraft:spider",
-          "count": 3
+          "count": 1,
+          "finalize_spawn": false
+        },
+        {
+          "type": "gateways:standard",
+          "entity": "minecraft:zombie",
+          "count": 1,
+          "finalize_spawn": false
         }
       ]
     }

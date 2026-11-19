@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["AIA", "RCR", "AIL"],
+  "key": {
+    "A": {"item": "minecraft:polished_andesite"},
+    "I": {"item": "create:iron_sheet"},
+    "R": {"item": "minecraft:redstone"},
+    "C": {"item": "minecraft:chest"},
+    "L": {"item": "minecraft:lever"}
+  },
+  "result": {"id": "xinhuo_region:expedition_supply", "count": 1}
+}

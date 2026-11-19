@@ -1,43 +1,18 @@
 # 薪火 · 项目入口
 
-MC 1.21.1 / NeoForge 21.1.264，为 2～5 人长期游玩自制的联动整合包：科技、冒险、生活、魔法、建筑通过配方、经济、技能、等级和世界里的地点事件串起来。最终标准是好玩；稳定、互不冲突、可回退是底线。线上服务器已开服，世界和玩家数据一直保留。
+MC 1.21.1 / NeoForge / Java 21，为2～5人长期游玩的联动整合包；科技、冒险、生活、魔法、建筑由配方、经济、技能、等级与世界事件串联。
 
-Sol 统筹规划与派工，Terra、Luna、DeepSeek 按卡执行或复核，ChatGPT 独立复审规划与关键卡。具体职责与口令以 AGENTS.md 为准；F47 与旧 dispatch 持续停用，不从旧报告恢复自动研发。
+新会话只需 [共用规则](AGENTS.md) → [当前状态](STATUS.md) → 当前任务卡；已经载入的文件不重复读。需要找任务时看 [当前任务板](docs/任务/README.md)，需要查资料时看 [按需索引](docs/索引.md)。
 
-## 现在只看这四处
-
-不必通读整个 docs。接手时先读规则、当前状态，再按任务板定位自己的完整任务卡；设计细节从规划索引按需进入。
-
-| 看什么 | 文件 |
+| 路径 | 唯一用途 |
 |---|---|
-| 所有模型的共用规则 | [AGENTS.md](AGENTS.md) |
-| 现在在做什么、下一步 | [STATUS.md](STATUS.md) |
-| 任务板 | [docs/任务/README.md](docs/任务/README.md) |
-| 玩法方向 | [docs/改造/README.md](docs/改造/README.md) |
+| `pack/` | 游戏源（packwiz、KubeJS、Java兼容模块、数据、配置） |
+| `ops/` | 运维源，不入库 |
+| `tools/scripts/`、`tools/scenarios/` | 静检、构建、真实交互场景 |
+| `tools/reports/` | 验证结论，按当前卡定位，不全量读取 |
+| `docs/` | 现行设计、规则、玩家说明、任务卡及按需底账 |
+| `test-server/`、`dist/` | 测试环境、发布产物，不能倒灌覆盖源 |
 
-## 需要时再查
+查文件：`python3 tools/scripts/docs_index.py find 关键词`。按节读：`python3 tools/scripts/docs_index.py read docs/运维手册.md --section '21'`。维护索引：`python3 tools/scripts/docs_index.py build` 后 `check`。
 
-| 看什么 | 文件 |
-|---|---|
-| 怎么定玩法、怎么写卡 | [docs/设计标准.md](docs/设计标准.md) |
-| 你说过的话、各功能验证到哪 | [docs/验收矩阵.md](docs/验收矩阵.md) |
-| 玩家安装与开服指南 | [docs/玩家安装说明.md](docs/玩家安装说明.md)、[docs/玩家开服指南.md](docs/玩家开服指南.md) |
-
-## 历史与派生视图
-
-- [历史任务板](docs/任务/历史任务板.md)和 [历史资料](docs/历史/)仅供追溯，不代表当前排期或授权。旧任务卡暂留原路径，避免破坏链接和工具。G1–G5、T1 存在历史同号卡，引用时写完整文件名，不只写卡号。
-- [项目管理网页](docs/项目管理/index.html)是派生快照，不是第二份手工任务板；先核生成时间及源文件是否变化。实际接续仍看 STATUS 和任务卡。
-- [首轮项目全貌报告](docs/项目管理/项目全貌报告.md)、[PM1 设计核对](docs/复核/PM1-设计权威与变更.md)保留历史证据，其中自动研发恢复等旧结论已被现行规则替代。
-- 当前状态只在 STATUS 和对应任务卡维护；设计裁定走规划索引及 22b，不把同一段状态复制到多个报告。
-
-## 目录
-| 路径 | 用途 |
-|---|---|
-| `pack/` | 唯一游戏源：packwiz、KubeJS、自制数据和配置 |
-| `ops/` | 唯一运维源：服务器配置、部署与管理脚本（不入库） |
-| `test-server/` | 本地测试服 |
-| `dist/` | 发布产物（只留最近两版） |
-| `tools/scripts/` | 体检、构建、场景测试脚本；`tools/reports/` 只留结论 |
-| `docs/` | 规划、设计、运维、玩家说明；旧资料在 `docs/历史/` |
-
-常用：`bash tools/scripts/handoff_check.sh`（接手体检）、`python3 tools/scripts/datacheck.py`（数据全量体检）。构建发布见 `docs/更新与分发流程.md`，服务器见 `docs/运维手册.md`。
+[项目管理网页](docs/项目管理/index.html)是派生快照，使用前核来源新鲜度；[历史](docs/历史/)和旧任务板只作追溯。F47与旧dispatch持续停用；具体派工与授权以当前规则和STATUS为准。

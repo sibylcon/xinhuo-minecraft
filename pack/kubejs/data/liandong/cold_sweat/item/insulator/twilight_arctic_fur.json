@@ -1,0 +1,6 @@
+{
+  "type": "item",
+  "item": {"items": ["twilightforest:arctic_fur"]},
+  "insulation": {"cold": 2, "heat": 0},
+  "fill_slots": false
+}

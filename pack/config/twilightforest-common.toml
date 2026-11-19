@@ -1,0 +1,4 @@
+# 精确限制已确认的逆向配方；正向配方不受影响。
+["Uncrafting Table"]
+disableUncraftingRecipes = ["twilightforest:giant_log_to_oak_planks", "irons_spellbooks:magic_cloth", "sophisticatedbackpacks:stack_upgrade_tier_1", "sophisticatedbackpacks:stack_upgrade_tier_1_from_starter", "sophisticatedstorage:backpack_stack_upgrade_tier_1_from_storage_stack_upgrade_tier_2", "sophisticatedstorage:stack_upgrade_tier_2", "sophisticatedstorage:stack_upgrade_tier_2_from_tier_1_plus", "apotheosis:gateways/tiered/summit", "apotheosis:gateways/tiered/ascent", "liandong:gateways/expedition_advanced_labyrinth", "liandong:gateways/rot_2", "liandong:gateways/bone_2", "liandong:gateways/void_2", "liandong:gateways/deep", "liandong:gateways/epoch_1", "liandong:gateways/expedition_extract_second", "minecraft:stone_brick_stairs", "minecraft:deepslate_brick_stairs"]
+flipRecipeList = false

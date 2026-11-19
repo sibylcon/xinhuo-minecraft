@@ -128,7 +128,20 @@
         null,
         null
       ],
-      "implemented_level_limit": 20
+      "implemented_level_limit": 20,
+      "mastery": {
+        "version": 1,
+        "new_categories": {
+          "foraging": "agriculture",
+          "enchanting": "magic",
+          "alchemy": "magic",
+          "hunting": "combat",
+          "runecrafting": "magic",
+          "dungeoneering": "exploration"
+        },
+        "new_early_xp_per_level": 5,
+        "late_xp_per_level": 10
+      }
     },
     "collections": {
       "name": "收藏",
@@ -2537,7 +2550,49 @@
     "liandong:research_first": {
       "source": "research",
       "direction": "engineering",
-      "xp": 15,
+      "xp": 400,
+      "period": "once"
+    },
+    "liandong:stage0_second_research": {
+      "source": "milestones",
+      "direction": "magic",
+      "xp": 120,
+      "period": "once"
+    },
+    "liandong:stage0_stone_furnace": {
+      "source": "milestones",
+      "direction": "engineering",
+      "xp": 140,
+      "period": "once"
+    },
+    "liandong:stage0_metallurgy": {
+      "source": "milestones",
+      "direction": "engineering",
+      "xp": 200,
+      "period": "once"
+    },
+    "liandong:stage0_workshop_craft": {
+      "source": "milestones",
+      "direction": "engineering",
+      "xp": 200,
+      "period": "once"
+    },
+    "liandong:stage0_first_coin": {
+      "source": "milestones",
+      "direction": "agriculture",
+      "xp": 150,
+      "period": "once"
+    },
+    "liandong:stage0_hunting_explore": {
+      "source": "exploration",
+      "direction": "exploration",
+      "xp": 200,
+      "period": "once"
+    },
+    "liandong:stage0_hunting_trial": {
+      "source": "milestones",
+      "direction": "combat",
+      "xp": 350,
       "period": "once"
     }
   },
@@ -3331,16 +3386,23 @@
     "soft_rate_denominator": 5,
     "mining_xp": 1,
     "harvest_xp": 1,
-    "research_xp": 15,
+    "research_xp": 400,
     "research_award": "liandong:research_first",
     "evidence_kind": "xh4:research-complete-v1",
     "research_directions": {
       "xh1:research_water_wheel": "engineering",
       "xh1:research_source_gem": "magic",
+      "xh14:research_workshop": "engineering",
       "xh_stage4:research_processing": "engineering",
       "xh_stage5:research_source_workshop": "magic",
+      "xh_stage6:research_industry": "engineering",
+      "xh_stage6:research_magic_equipment": "magic",
+      "xh_stage7:research_storage": "engineering",
+      "xh_stage7:research_spell_turret": "magic",
       "xh_stage8:research_synthesis": "engineering",
+      "xh_stage8:research_ink_workshop": "magic",
       "xh_stage9:research_chemical_equipment": "engineering",
+      "xh_stage9:research_enchanter_bow": "magic",
       "xh_stage10:research_legacy_workshop": "engineering"
     },
     "previous_pricing": {

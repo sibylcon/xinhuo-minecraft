@@ -1,0 +1,10 @@
+{
+  "type": "create:mixing",
+  "heat_requirement": "heated",
+  "ingredients": [
+    {"item": "undergarden:raw_froststeel"},
+    {"item": "minecraft:charcoal"},
+    {"type": "neoforge:single", "amount": 250, "fluid": "minecraft:water"}
+  ],
+  "results": [{"id": "undergarden:froststeel_ingot", "count": 2}]
+}

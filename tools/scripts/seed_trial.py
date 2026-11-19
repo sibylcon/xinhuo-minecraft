@@ -89,6 +89,10 @@ class Console:
         with self.lock:
             return self.text[start:]
 
+    def position(self):
+        with self.lock:
+            return len(self.text)
+
     def _pump(self):
         while True:
             chunk = self.proc.stdout.readline()
@@ -96,8 +100,9 @@ class Console:
                 break
             self._append(chunk.decode(errors='replace'))
 
-    def until(self, pattern, timeout=600, progress_callback=None):
-        start = len(self.text)
+    def until(self, pattern, timeout=600, progress_callback=None, start=None):
+        if start is None:
+            start = len(self.text)
         deadline = time.monotonic() + timeout
         while time.monotonic() < deadline:
             if progress_callback is not None:
@@ -126,26 +131,25 @@ class Console:
                 raise RuntimeError(f'Server exited {self.proc.returncode}')
         raise TimeoutError(pattern)
 
-    def command(self, cmd, timeout=600, progress_callback=None):
-        marker = 'O2_DONE_' + secrets.token_hex(6)
-        data = (cmd + '\nsay ' + marker + '\n').encode()
+    def send(self, data):
         if self.pty:
             os.write(self.master, data)
         else:
             self.proc.stdin.write(data)
             self.proc.stdin.flush()
+
+    def command(self, cmd, timeout=600, progress_callback=None):
+        marker = 'O2_DONE_' + secrets.token_hex(6)
+        start = self.position()
+        self.send((cmd + '\nsay ' + marker + '\n').encode())
         # Match server output only: PTY also echoes command input.
-        return self.until(r'\[Server\] ' + marker, timeout, progress_callback=progress_callback)
+        return self.until(r'\[Server\] ' + marker, timeout, progress_callback=progress_callback,
+                          start=start)
 
     def stop(self):
         if self.proc.poll() is None:
             try:
-                data = b'stop\n'
-                if self.pty:
-                    os.write(self.master, data)
-                else:
-                    self.proc.stdin.write(data)
-                    self.proc.stdin.flush()
+                self.send(b'stop\n')
             except OSError:
                 pass
             deadline = time.monotonic() + 180

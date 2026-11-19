@@ -1,1 +1,4 @@
 # 项目级配置层；结束检查定义在同目录 hooks.json。
+
+[agents]
+max_concurrent_threads_per_session = 2

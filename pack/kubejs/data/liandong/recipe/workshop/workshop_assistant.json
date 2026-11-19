@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["III", "IBI", "III"],
+  "key": {"I": {"item": "minecraft:iron_ingot"}, "B": {"item": "minecraft:barrel"}},
+  "result": {"id": "xinhuo_region:workshop_assistant", "count": 1}
+}

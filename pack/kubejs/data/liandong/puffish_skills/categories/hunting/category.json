@@ -1,0 +1,15 @@
+{
+  "title": "狩猎",
+  "description": "本人终结目录内特殊敌人的有限图鉴。",
+  "icon": {
+    "type": "item",
+    "data": {
+      "item": "minecraft:bow"
+    }
+  },
+  "background": "minecraft:textures/block/stone.png",
+  "unlocked_by_default": true,
+  "starting_points": 0,
+  "spent_points_limit": 0,
+  "exclusive_root": false
+}

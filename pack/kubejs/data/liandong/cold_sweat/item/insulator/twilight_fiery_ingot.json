@@ -1,0 +1,6 @@
+{
+  "type": "item",
+  "item": {"items": ["twilightforest:fiery_ingot"]},
+  "insulation": {"cold": 0, "heat": 2},
+  "fill_slots": false
+}

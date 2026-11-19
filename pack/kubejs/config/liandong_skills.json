@@ -128,7 +128,7 @@
     },
     "engineering": {
       "name": "工程",
-      "how": "砍树、造机械动力零件和飞行器",
+      "how": "造机械动力零件和飞行器；未纳入林业的原木仍沿旧规则",
       "per_level": [
         {
           "attr": "minecraft:player.block_interaction_range",
@@ -208,6 +208,54 @@
       "per_level": [],
       "per_five": [],
       "max_level": 50,
+      "curve": "50 + 10 * level ^ 2"
+    },
+    "enchanting": {
+      "name": "附魔",
+      "how": "亲自使用附魔台完成不同附魔首证；只计目录内类型",
+      "per_level": [],
+      "per_five": [],
+      "max_level": 60,
+      "curve": "50 + 10 * level ^ 2"
+    },
+    "alchemy": {
+      "name": "炼药",
+      "how": "面向酿造台输入 /alchemy_study，再打开该台研究不同药剂",
+      "per_level": [],
+      "per_five": [],
+      "max_level": 50,
+      "curve": "50 + 10 * level ^ 2"
+    },
+    "hunting": {
+      "name": "狩猎",
+      "how": "本人终结目录内特殊敌人，查看 /hunting_atlas",
+      "per_level": [],
+      "per_five": [],
+      "max_level": 50,
+      "curve": "50 + 10 * level ^ 2"
+    },
+    "runecrafting": {
+      "name": "符文",
+      "how": "本人铭刻火矢或治疗后关台，输入 /rune_confirm",
+      "per_level": [],
+      "per_five": [],
+      "max_level": 25,
+      "curve": "50 + 10 * level ^ 2"
+    },
+    "dungeoneering": {
+      "name": "地牢探索",
+      "how": "本人实地探索暮色遗迹，或在指定讨伐门亲自作战并完成挑战",
+      "per_level": [],
+      "per_five": [],
+      "max_level": 50,
+      "curve": "50 + 10 * level ^ 2"
+    },
+    "foraging": {
+      "name": "伐木",
+      "how": "亲手用斧采收附近有自然叶的基础树木",
+      "per_level": [],
+      "per_five": [],
+      "max_level": 60,
       "curve": "50 + 10 * level ^ 2"
     }
   },
@@ -655,5 +703,24 @@
         ]
       }
     ]
+  },
+  "forestry": {
+    "xp_per_log": 8,
+    "daily_harvests": 256,
+    "daily_extra_logs": 32,
+    "cooldown_ms": 150,
+    "extra_chance_per_level": 0.01,
+    "region_limit": 4096,
+    "placed_per_region": 512
+  },
+  "mastery_practice": {
+    "version": 1,
+    "xp_per_action": 120,
+    "daily_per_skill": 10,
+    "categories": [
+      "enchanting",
+      "runecrafting"
+    ],
+    "xp_after_20": 600
   }
 }

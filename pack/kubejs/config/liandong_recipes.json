@@ -1,5 +1,112 @@
 {
   "recipes": {
+    "liandong:fishing/fish_slice_bait": {
+      "type": "minecraft:crafting_shapeless",
+      "category": "misc",
+      "ingredients": [
+        {"type": "neoforge:components", "items": "tide:fish_slice", "components": {}, "strict": true},
+        {"item": "minecraft:dried_kelp"},
+        {"item": "minecraft:wheat_seeds"}
+      ],
+      "result": {"id": "tide:bait", "count": 4}
+    },
+    "liandong:agriculture/pressed_expedition_rolls": {
+    "type": "create:compacting",
+    "ingredients": [
+      {
+        "type": "neoforge:components",
+        "items": "farmersdelight:cooked_rice",
+        "components": {},
+        "strict": true
+      },
+      {
+        "type": "neoforge:components",
+        "items": "farmersdelight:cooked_rice",
+        "components": {},
+        "strict": true
+      },
+      {
+        "type": "neoforge:components",
+        "items": "minecraft:dried_kelp",
+        "components": {},
+        "strict": true
+      },
+      {
+        "type": "neoforge:components",
+        "items": "minecraft:dried_kelp",
+        "components": {},
+        "strict": true
+      },
+      {
+        "type": "neoforge:components",
+        "items": "minecraft:dried_kelp",
+        "components": {},
+        "strict": true
+      },
+      {
+        "type": "neoforge:components",
+        "items": "minecraft:carrot",
+        "components": {},
+        "strict": true
+      },
+      {
+        "type": "neoforge:components",
+        "items": "minecraft:honeycomb",
+        "components": {},
+        "strict": true
+      }
+    ],
+    "results": [
+      {
+        "id": "farmersdelight:kelp_roll_slice",
+        "count": 4
+      }
+    ]
+  },
+    "liandong:expedition_extendo_grip": {
+      "type": "create:compacting",
+      "ingredients": [
+        {
+          "item": "create:brass_hand"
+        },
+        {
+          "item": "create:precision_mechanism"
+        },
+        {
+          "item": "create:brass_ingot"
+        },
+        {
+          "item": "minecraft:stick"
+        },
+        {
+          "item": "minecraft:stick"
+        },
+        {
+          "item": "minecraft:stick"
+        },
+        {
+          "item": "minecraft:stick"
+        },
+        {
+          "item": "minecraft:stick"
+        },
+        {
+          "item": "minecraft:stick"
+        },
+        {
+          "item": "minecraft:slime_ball"
+        },
+        {
+          "item": "minecraft:slime_ball"
+        }
+      ],
+      "results": [
+        {
+          "id": "create:extendo_grip",
+          "count": 1
+        }
+      ]
+    },
     "liandong:corn_oil": {
       "type": "create:compacting",
       "ingredients": [
@@ -1715,6 +1822,37 @@
         }
       ],
       "heat_requirement": "heated"
+    },
+    "liandong:expedition/source_quenching_sand": {
+      "type": "ars_nouveau:enchanting_apparatus",
+      "keepNbtOfReagent": false,
+      "pedestalItems": [
+        { "item": "irons_spellbooks:arcane_essence" },
+        { "item": "irons_spellbooks:arcane_essence" },
+        { "item": "irons_spellbooks:arcane_essence" },
+        { "item": "apotheosis:luminous_crystal_shard" },
+        { "item": "minecraft:ender_pearl" },
+        { "item": "minecraft:ender_pearl" },
+        { "item": "minecraft:amethyst_shard" },
+        { "item": "minecraft:amethyst_shard" }
+      ],
+      "reagent": { "item": "irons_spellbooks:arcane_essence" },
+      "result": { "count": 1, "id": "apotheosis:arcane_sands" },
+      "sourceCost": 8000
+    },
+    "liandong:agriculture/source_compost": {
+      "type": "ars_nouveau:enchanting_apparatus",
+      "keepNbtOfReagent": false,
+      "pedestalItems": [
+        { "item": "farmersdelight:straw" },
+        { "item": "farmersdelight:straw" },
+        { "item": "minecraft:rotten_flesh" },
+        { "item": "minecraft:rotten_flesh" },
+        { "item": "ars_nouveau:magebloom" }
+      ],
+      "reagent": { "item": "minecraft:dirt" },
+      "result": { "count": 1, "id": "farmersdelight:organic_compost" },
+      "sourceCost": 1000
     },
     "liandong:source_pressed_parchment": {
       "type": "ars_nouveau:enchanting_apparatus",

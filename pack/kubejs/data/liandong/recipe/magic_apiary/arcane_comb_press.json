@@ -1,0 +1,27 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "items": "productivebees:configurable_honeycomb",
+      "components": {
+        "productivebees:bee_type": "productivebees:arcane"
+      },
+      "strict": true
+    },
+    {
+      "type": "neoforge:components",
+      "items": "productivebees:configurable_honeycomb",
+      "components": {
+        "productivebees:bee_type": "productivebees:arcane"
+      },
+      "strict": true
+    }
+  ],
+  "results": [
+    {
+      "id": "ars_nouveau:source_gem",
+      "count": 1
+    }
+  ]
+}

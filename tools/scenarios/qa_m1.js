@@ -122,7 +122,7 @@ ServerEvents.commandRegistry(e => e.register(
       startEpochMs:started?s.startEpoch:null,
       endEpochMs:started?s.startEpoch+(end-s.startNs)/1000000:null,
       durationSeconds:started?(end-s.startNs)/1000000000:null,
-      requestedSeconds:900, completed:!!s.completed,
+      requestedSeconds:s.diagnosticSegments ? LDScenarioRun.measurement_wait_seconds : 900, completed:!!s.completed,
       startTick:started?s.startTick:null,
       lastCompleteTick:started&&s.samples&&s.samples.length?s.lastTick:null,
       pendingPreTick:s.preTick===undefined?null:s.preTick
@@ -168,7 +168,9 @@ ServerEvents.commandRegistry(e => e.register(
       furnaces:s.furnaces.map(f=>({total:f.total,refilled:f.refilled})),
       sampleColumns:['tick','preNs','tailNs','nativeNs'],rawTickSamples:s.samples||[],
       pendingPreTick:window.pendingPreTick,cleanup:{attempted:false,errors:[]},writeErrors:[],
-      uncovered:'未完成的900秒及未采集时段不计通过；末尾未配对Pre不计完整tick。'};
+      uncovered:s.diagnosticSegments ? '短诊断不作候选判定；末尾未配对Pre不计完整tick。' :
+        '未完成的900秒及未采集时段不计通过；末尾未配对Pre不计完整tick。'};
+    if (s.diagnosticSegments) s.failureEvidence.diagnosticTiming=diagnosticTiming();
     writeFailure();
     cause.evidenceWriteErrors=s.failureEvidence.writeErrors.slice();
     try { status('failed',cause); } catch (writeErr) {
@@ -189,8 +191,12 @@ ServerEvents.commandRegistry(e => e.register(
     if (!s.active || !Objects.equals(event.getServer(),server)) return;
     try {
       var tick=Number(server.getTickCount()), now=nanos();
+      var heartbeatStart;
+      if (s.diagnosticSegments) s.diagnosticHeartbeatNs=0;
       if (!s.lastHeartbeatNs || now-s.lastHeartbeatNs>=1000000000) {
+        if (s.diagnosticSegments) heartbeatStart=nanos();
         status('running',null);
+        if (s.diagnosticSegments) s.diagnosticHeartbeatNs=nanos()-heartbeatStart;
         s.lastHeartbeatNs=now;
       }
       if (s.armed) {
@@ -210,7 +216,14 @@ ServerEvents.commandRegistry(e => e.register(
       fail('onPre',err);
     }
   }
-  function captureTail(tick) {
+  function diagnosticTiming() {
+    return {
+      segmentColumns:['tick','scenarioTailStartNs','preHeartbeatNs','drainNs','gatherNs','huntNs','furnaceNs','snapshotNs'],
+      rawSegmentSamples:s.diagnosticSegments,
+      uncovered:'busy = tailNs − preNs；本场景可见尾段 = tailNs − scenarioTailStartNs。分段含探针时钟成本，心跳与原生环重叠，动作段已计入 busy。原生环结束到场景尾段开始之间缺独立边界，不单列为生产 KJS。Pre 前、此采样点后、回调之间未单计的工作与 tick 外主线程任务未独立归因。'
+    };
+  }
+  function captureTail(tick,timing) {
     if (!s.measuring) return;
     if (s.preTick!==tick || tick!==s.lastTick+1) {
       throw Error('Pre 与尾回调的 tick 不匹配: '+s.preTick+' / '+tick+' / '+s.lastTick);
@@ -220,6 +233,8 @@ ServerEvents.commandRegistry(e => e.register(
     if (nativeNs<=0 || endNs<s.preNs) throw Error('tick 时间样本无效: '+tick);
     // 顺序：同一 tick 的 Pre、生产回调及本场景负载、此处；原生环已在 Post 前写入。
     s.samples.push([tick,s.preNs,endNs,nativeNs]);
+    if (timing) s.diagnosticSegments.push([tick,timing.tailStart,s.diagnosticHeartbeatNs,
+      timing.drain,timing.gather,timing.hunt,timing.furnace,timing.snapshot]);
     s.lastTick=tick;
     s.preTick=null;
     if (endNs-s.startNs>=900000000000) {
@@ -364,15 +379,29 @@ ServerEvents.commandRegistry(e => e.register(
     if (!s.active)return;
     try{
       var tick=Number(server.getTickCount());
+      var timing=s.diagnosticSegments && s.measuring ?
+        {tailStart:nanos(),drain:0,gather:0,hunt:0,furnace:0,snapshot:0} : null;
       s.actors.forEach(a=>{
+        var started;
+        if (timing) started=nanos();
         drain(a);
+        if (timing) timing.drain+=nanos()-started;
         if (!a.conn.isConnected()||!a.p.isAlive()||!server.getPlayerList().getPlayers().contains(a.p))throw Error(a.name+'掉线或死亡');
         if (tick>=a.readyTick) {
+          if (timing) started=nanos();
           if (a.role==='gather')gather(a,tick);
           else hunt(a,tick);
+          if (timing) {
+            if (a.role==='gather') timing.gather+=nanos()-started;
+            else timing.hunt+=nanos()-started;
+          }
         }
       });
-      if (tick%20===0)produce();
+      if (tick%20===0) {
+        var furnaceStart=timing?nanos():null;
+        produce();
+        if (timing) timing.furnace=nanos()-furnaceStart;
+      }
       if (s.measuring) {
         var index=bin(),
           b=s.bins[index];
@@ -380,6 +409,7 @@ ServerEvents.commandRegistry(e => e.register(
           b[a.name].onlineTicks++;
         });
         if (index!==s.lastBin) {
+          var snapshotStart=timing?nanos():null;
           s.minuteSnapshots.push({
             bin:index,
             ns:nanos(),
@@ -390,10 +420,11 @@ ServerEvents.commandRegistry(e => e.register(
             })),
             worlds:chunks()
           });
+          if (timing) timing.snapshot=nanos()-snapshotStart;
           s.lastBin=index;
         }
       }
-      captureTail(tick);
+      captureTail(tick,timing);
     } catch (err) {
       fail('pulse',err);
       return;
@@ -483,8 +514,13 @@ ServerEvents.commandRegistry(e => e.register(
         }
         p['teleportTo(net.minecraft.server.level.ServerLevel,double,double,double,float,float)'](level,x+0.5,y,z+0.5,0,0);
         if (role==='hunt') {
+          var Slot=Java.loadClass('net.minecraft.world.entity.EquipmentSlot');
           inv.setItem(toolSlot,Item.of('minecraft:iron_sword'));
           inv.selected=toolSlot;
+          p.setItemSlot(Slot.HEAD,Item.of('cold_sweat:goat_fur_helmet'));
+          p.setItemSlot(Slot.CHEST,Item.of('cold_sweat:goat_fur_chestplate'));
+          p.setItemSlot(Slot.LEGS,Item.of('cold_sweat:goat_fur_leggings'));
+          p.setItemSlot(Slot.FEET,Item.of('cold_sweat:goat_fur_boots'));
         }
         s.actors.push({
           p:p,
@@ -527,6 +563,13 @@ ServerEvents.commandRegistry(e => e.register(
         var v=Region.regionAt(a.p.serverLevel(),a.p.blockPosition());
         return !!v&&String(v.getString('region'))==='hunting_1'&&XHHunting.allowed(a.p,XHHunting.position(a.p));
       });
+      var EqSlot=Java.loadClass('net.minecraft.world.entity.EquipmentSlot');
+      s.checks['两名猎场角色防寒装备已穿戴']=s.actors.filter(a=>a.role==='hunt').every(a=>
+        String(a.p.getItemBySlot(EqSlot.HEAD).id)==='cold_sweat:goat_fur_helmet' &&
+        String(a.p.getItemBySlot(EqSlot.CHEST).id)==='cold_sweat:goat_fur_chestplate' &&
+        String(a.p.getItemBySlot(EqSlot.LEGS).id)==='cold_sweat:goat_fur_leggings' &&
+        String(a.p.getItemBySlot(EqSlot.FEET).id)==='cold_sweat:goat_fur_boots'
+      );
       var fp=new Pos(baseX+2,140,baseZ);
       overworld.getBlock(fp.x,fp.y,fp.z).set('minecraft:furnace');
       var be=overworld.getBlockEntity(fp);
@@ -551,6 +594,7 @@ ServerEvents.commandRegistry(e => e.register(
       s.completed=false;
       s.preTick=null;
       s.samples=[];
+      if (LDScenarioRun.kind==='qa_m1_diagnostic') s.diagnosticSegments=[];
       s.minuteSnapshots=[];
       s.lastBin=-1;
       s.bins=[];
@@ -600,6 +644,27 @@ ServerEvents.commandRegistry(e => e.register(
           !s.checks['探针五人在线生存'] || !s.checks['探针五人已开始活动']) {
         throw Error('5 秒探针未通过');
       }
+    } else if (phase==='diagnostic_end') {
+      if (LDScenarioRun.kind !== 'qa_m1_diagnostic') throw Error('短诊断只允许从单独的执行器入口调用');
+      s.measuring=false;
+      var lastSample=s.samples[s.samples.length-1];
+      s.checks['诊断窗口连续采样']=!!lastSample && s.samples.length===lastSample[0]-s.startTick+1;
+      s.checks['诊断分段与原始逐tick样本对齐']=!!s.diagnosticSegments && s.diagnosticSegments.length===s.samples.length &&
+        s.diagnosticSegments.every((row,i)=>row[0]===s.samples[i][0] && row[1]>=s.samples[i][1] &&
+          row[1]<=s.samples[i][2] && row.slice(2).every(value=>Number.isFinite(value) && value>=0));
+      s.checks['诊断末五人在线生存']=s.actors.every(a=>basic(a).online&&basic(a).ordinary&&a.conn.isConnected());
+      var activity=s.actors.map(a=>{
+        var first=s.bins[0][a.name];
+        return {name:a.name,role:a.role,actions:first,
+          demonstrated:a.role==='gather' ? first.mine>0 && first.harvest>0 : first.move>0 && first.hits>0};
+      });
+      s.notes['短窗口']={sampleColumns:['tick','preNs','tailNs','nativeNs'],rawTickSamples:s.samples,
+        startEpoch:s.startEpoch,startNs:s.startNs,endNs:lastSample?lastSample[2]:null,
+        plannedWaitSeconds:LDScenarioRun.measurement_wait_seconds,activity:activity,diagnosticTiming:diagnosticTiming()};
+      cleanup();
+      s.checks['诊断清理无异常']=s.errors.length===0 && s.cleaned;
+      if (Object.keys(s.checks).some(k=>s.checks[k]!==true)) throw Error('短诊断存在缺失或清理错误');
+      status('completed',null);
     } else if (phase==='measure_end') {
       if (!s.completed) throw Error('完整 900 秒采样尚未完成: '+JSON.stringify(s.errors));
       var endNs=s.endNs,

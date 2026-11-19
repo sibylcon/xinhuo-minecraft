@@ -13,6 +13,7 @@ import uuid
 from types import SimpleNamespace
 
 import nbtlib as n
+import scenario
 import xh12_finalize as F
 
 H = 'a' * 64
@@ -28,7 +29,7 @@ def extract(path, names, namespace):
 BASE = extract(F.ROOT / 'tools/scripts/test_xh12_finalize.py', {'fixture'},
                {'n': n, 'uuid': uuid, 'copy': copy, 'json': json, 'F': F, 'H': H})
 RUNNER = extract(F.ROOT / 'tools/scripts/scenario.py',
-                 {'ScenarioStatus', 'protocol_terminal_ready', 'require_real_entry_closed', 'finalize_xh12_report'},
+                 {'ScenarioStatus', 'protocol_terminal_ready', 'finalize_xh12_report'},
                  {'Path': Path, 'json': json, 'time': time, 'STATUS_RESULT': Path('/nonexistent-offline-status')})
 child = subprocess.Popen([sys.executable, '-c', 'pass']); child.wait(); EXITED_PID = child.pid
 
@@ -40,7 +41,7 @@ catch(e){process.stdout.write(JSON.stringify({ok:false,error:String(e)}));}
 
 def node_export(state, preflight, metadata, capture):
     inp = {'state': state, 'preflight': preflight, 'metadata': metadata, 'capture': capture}
-    out = subprocess.run(['node', '-e', EXPORT, str(F.SOURCE)], input=json.dumps(inp),
+    out = subprocess.run(['node', '-e', EXPORT, str(F.CONTRACT)], input=json.dumps(inp),
                          text=True, capture_output=True, check=True, timeout=15)
     return json.loads(out.stdout)
 
@@ -56,7 +57,7 @@ def fixture(base):
     capture = {k: bundle[k] for k in ['expectedPlayerSnbt', 'expectedWorldIdentitySnbt']}
     capture['nativeStacks'] = stacks
     metadata = {'version': 1, 'id': runner['run_id'], 'scenario': 'xh12_growth', 'worldName': runner['world'],
-                'sourceSha256': F.sha(F.SOURCE), 'worldBeforeSha256': runner['world_before_sha256'], 'dependencies': bundle['dependencies']}
+                'sourceSha256': F.P20_SOURCE_SHA256, 'worldBeforeSha256': runner['world_before_sha256'], 'dependencies': bundle['dependencies']}
     export = node_export(bundle['state'], bundle['preflight'], metadata, capture)
     assert export['ok'], export
     pending = export['value']
@@ -173,10 +174,10 @@ def status_protocol():
         put('running',2); assert local.read()['state']=='failed'
         put('completed',3);old=S(r['run_id'],path,allow_pending=True);old.read()
         assert not RUNNER['protocol_terminal_ready'](old,r['phases'])
-        try:RUNNER['require_real_entry_closed']('xh12_growth')
-        except RuntimeError as error:assert '两轮' in str(error)
+        try:scenario.require_real_entry_closed('xh12_growth')
+        except ValueError as error:assert '归档' in str(error)
         else:raise AssertionError('真实入口未拒绝')
-        RUNNER['require_real_entry_closed']('other')
+        scenario.require_real_entry_closed('other')
         TESTS.append({'name':'pending仅P20接受/需导出/终态回退拒绝/completed不能绕外审/真实入口拒绝','output':'通过'})
 status_protocol()
 
@@ -194,7 +195,7 @@ output_world_boundary()
 
 # 只提取未执行分支中的原生capture适配，JS mock确认显式签名/字段传递；不是Rhino实测。
 MOCK_CAPTURE = r'''
-const fs=require('fs'),source=fs.readFileSync(process.argv[1],'utf8');
+const fs=require('fs'),source=fs.readFileSync(0,'utf8');
 const block=source.slice(source.indexOf('      function capturePending(p){'),source.indexOf('      function snapshot(p)'));
 function Tag(name){this.name=name;this.values={};}
 Tag.prototype.toString=function(){return this.name||'native-world-identity';};
@@ -211,7 +212,10 @@ if(out.expectedPlayerSnbt!=='complete-native-player'||out.expectedWorldIdentityS
 identity.contains=k=>k!=='SpawnY';let rejected=false;try{capture(player);}catch(e){rejected=String(e).includes('pending_world_identity_unknown');}if(!rejected)throw Error('unknown-identity-accepted');
 process.stdout.write(JSON.stringify({nativeCallsMockOnly:true,fullPlayerAndStackPreserved:true,unknownIdentityRejected:true}));
 '''
-mock=subprocess.run(['node','-e',MOCK_CAPTURE,str(F.SOURCE)],text=True,capture_output=True,timeout=15,check=True)
+# Only the old native adapter is checked against the immutable archived source.
+source = subprocess.check_output(['git', 'show', 'b211ae0:tools/scenarios/xh12_growth.js'], cwd=F.ROOT, text=True)
+assert F.hashlib.sha256(source.encode()).hexdigest() == F.P20_SOURCE_SHA256
+mock=subprocess.run(['node','-e',MOCK_CAPTURE],input=source,text=True,capture_output=True,timeout=15,check=True)
 TESTS.append({'name':'原生导出适配JS mock：完整NBT/组件原样传递、未知世界字段拒绝（非Rhino）','output':json.loads(mock.stdout)})
 
 # AST核硬拒绝先于占用/同步/Java；finish不再调用同JVM读回provider。
@@ -219,12 +223,12 @@ tree=ast.parse((F.ROOT/'tools/scripts/scenario.py').read_text())
 main=next(node for node in tree.body if isinstance(node,ast.FunctionDef) and node.name=='main')
 lines={node.func.id:node.lineno for node in ast.walk(main) if isinstance(node,ast.Call) and isinstance(node.func,ast.Name) and node.func.id in {'require_real_entry_closed','busy','sync_pack'}}
 assert lines['require_real_entry_closed']<lines['busy']<lines['sync_pack']
-source=F.SOURCE.read_text(); finish=source[source.index("} else if(phase==='finish')"):]
+finish=source[source.index("} else if(phase==='finish')"):]
 assert 'XH12LocalReadbackProvider(' not in finish and "signal('completed')" not in finish
 assert "throw Error('P20两轮真实失败止线" in source and 'XH12LocalAdmission=null' in source and 'XH12LocalReadbackProvider=null' in source
 TESTS.append({'name':'静态拒绝顺序及原生finish只导出pending','output':'通过'})
 
 report={'性质':'最终接线纯离线/合成输入；原生Rhino/保存/组件默认值仍未验，无真实授权或M1通过',
         'passed':len(TESTS),'tests':TESTS,'source_sha256':{name:F.sha(F.ROOT/name) for name in
-        ['tools/scripts/scenario.py','tools/scripts/xh12_finalize.py','tools/scenarios/xh12_growth.js','tools/scripts/test_xh12_pipeline.py']}}
+        ['tools/scripts/scenario.py','tools/scripts/xh12_finalize.py','tools/scripts/xh12_mining_contract.cjs','tools/scripts/test_xh12_pipeline.py']}}
 print(json.dumps(report if '--json' in sys.argv else {'passed':len(TESTS),'tests':[t['name'] for t in TESTS]},ensure_ascii=False,indent=2))

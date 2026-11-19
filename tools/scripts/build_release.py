@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """构建完整玩家包与服务端更新包；每个 jar 必须匹配 packwiz 哈希。"""
-import hashlib, json, os, pathlib, tarfile, zipfile
+import argparse, hashlib, json, os, pathlib, tarfile, zipfile
+parser = argparse.ArgumentParser(description='构建完整玩家包与服务端更新包；不接收命令行参数。')
+parser.parse_args()
+from verify_release import verify_source
 try:
     import tomllib
 except ImportError:
@@ -10,7 +13,10 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 PACK = pathlib.Path(os.environ.get('LIANDONG_PACK') or ROOT/'pack')
 def read(p):
     return tomllib.loads(p.read_text())
-pack = read(PACK/'pack.toml'); version = pack['version']
+version, _, source_errors = verify_source(PACK)
+if source_errors:
+    raise SystemExit('\n'.join(source_errors))
+pack = read(PACK/'pack.toml')
 out = pathlib.Path(os.environ.get('LIANDONG_OUT') or ROOT/'dist'); out.mkdir(parents=True,exist_ok=True)
 mods = []
 jar_paths = list((ROOT/'tools/verify-data/jars').rglob('*.jar')) + list((ROOT/'test-server/mods').glob('*.jar'))
@@ -21,10 +27,16 @@ for p in sorted((PACK/'mods').glob('*.pw.toml')):
     if jar is None:
         raise SystemExit('找不到校验通过的文件: '+fn)
     mods.append((m,jar))
+# 本地最小兼容模组没有 .pw.toml，但 pack/ 同步与 pw modrinth export 都会带上；
+# 这里把 pack/mods 下未登记的 jar 同时放进客户端完整包与服务端包，避免服务端漏模组。
+listed = {m['filename'] for m, _ in mods}
+for jar in sorted((PACK/'mods').glob('*.jar')):
+    if jar.name not in listed:
+        mods.append(({'filename': jar.name, 'side': 'both'}, jar))
 client = [(m,j) for m,j in mods if m['side'] != 'server']
 server = [(m,j) for m,j in mods if m['side'] != 'client']
-# F19：F18基础上新增仓储与两项魔法附属；Core升级不增计数，待1.0.9发布卡复核。
-assert len(client)==130 and len(server)==144, (len(client), len(server))
+# 152 个 packwiz 模组 + 1 个本地兼容模组（xinhuo-region）；增减须同步发布核对。
+assert len(client)==131 and len(server)==145, (len(client), len(server))
 installer = {n: ROOT/'tools/packwiz-installer'/n for n in ('packwiz-installer-bootstrap.jar','packwiz-installer.jar')}
 content = {}
 for folder in ('config','defaultconfigs','kubejs','patchouli_books'):

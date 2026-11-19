@@ -1,0 +1,65 @@
+{
+  "type": "gateways:normal",
+  "size": "small",
+  "color": "#57A5A2",
+  "waves": [
+    {
+      "max_wave_time": 2400,
+      "setup_time": 160,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "twilightforest:helmet_crab",
+          "count": 2
+        },
+        {
+          "type": "gateways:standard",
+          "entity": "twilightforest:slime_beetle",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "max_wave_time": 2400,
+      "setup_time": 160,
+      "entities": [
+        {
+          "type": "gateways:standard",
+          "entity": "twilightforest:helmet_crab",
+          "count": 1
+        },
+        {
+          "type": "gateways:standard",
+          "entity": "twilightforest:slime_beetle",
+          "count": 3
+        }
+      ]
+    }
+  ],
+  "rewards": [
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "ae2:fluix_crystal",
+        "count": 4
+      }
+    },
+    {
+      "type": "gateways:stack",
+      "stack": {
+        "id": "minecraft:slime_ball",
+        "count": 4
+      }
+    }
+  ],
+  "rules": {
+    "lives": 3,
+    "requires_nearby_player": true,
+    "spawn_range": 8.0,
+    "leash_range": 32.0,
+    "remove_mobs_on_failure": true,
+    "fail_on_out_of_bounds": true,
+    "allow_dim_change": false,
+    "spacing": 48.0
+  }
+}

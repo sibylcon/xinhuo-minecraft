@@ -2,8 +2,10 @@
 'use strict';
 // 新增契约的纯JS反证，不启动Java/网络或调用scenario runner；旧地形/控制测试不在此重跑。
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),crypto=require('node:crypto');
-const root=path.resolve(__dirname,'../..'),sourcePath='tools/scenarios/xh12_growth.js';
-const source=fs.readFileSync(path.join(root,sourcePath),'utf8'),S=require(path.join(root,sourcePath));
+const {execFileSync}=require('node:child_process');
+const root=path.resolve(__dirname,'../..'),sourcePath='tools/scripts/xh12_mining_contract.cjs';
+const S=require(path.join(root,sourcePath));
+const source=execFileSync('git',['show','b211ae0:tools/scenarios/xh12_growth.js'],{cwd:root,encoding:'utf8'});
 const clone=x=>JSON.parse(JSON.stringify(x)),tests=[],H='a'.repeat(64),W='b'.repeat(64),AFTER='c'.repeat(64);
 const request={version:1,scope:'local_one_step',failureCount:2,runId:'offline-local-1',decisionId:'synthetic-offline-decision',
  uuid:'57f26225-4ce0-4331-9dfa-1208fc496ad3',sourceSha256:H,worldSha256:W,from:[0,83,0],target:[0,82,-1],targets:[[0,84,-1]]};
@@ -103,7 +105,7 @@ test('阶段重放和跳步/换run失败锁存，不能再start重置动作预�
  const changed={};S.localPhase(changed,'setup',request.runId);const changedRun=S.localPhase(changed,'client','other');assert.equal(changedRun.ok,false);
  return {repeat,bypass,skip,changedRun};
 });
-test('真实硬拒绝保持；模拟仅删除第一道throw仍被准入拒绝', {},()=>{
+test('P20归档的硬拒绝与准入缺失反证', {},()=>{
  const hard=lockedVM(source,/P20两轮真实失败止线/);
  const unlocked=source.replace("throw Error('P20两轮真实失败止线：本版本仅静态及离线，禁止原生运行');",'/* 仅离线内存反证：模拟删除第一道throw */');
  const second=lockedVM(unlocked,/局部准入拒绝 local_prerequisites_missing/);
@@ -113,7 +115,7 @@ test('真实硬拒绝保持；模拟仅删除第一道throw仍被准入拒绝', 
 });
 const sha=p=>crypto.createHash('sha256').update(fs.readFileSync(path.join(root,p))).digest('hex');
 const report={性质:'新增局部契约的纯脚本反证；合成批准/存档证明仅作为输入，不是实际授权或真实保存证据',时间:new Date().toISOString(),
- passed:tests.length,tests,真实失败累计:2,真实入口:'硬拒绝保持；缺省准入及持久化适配均未安装',
+ passed:tests.length,tests,真实失败累计:2,归档原生适配:'保留 P20 三层拒绝反证，现行入口由场景预检验证',
  priorSafetySuite:'旧10组结论及原报告保留；本轮仅跑变更相关契约，不为模型名义重复全部测试',
  source_sha256:Object.fromEntries([sourcePath,'tools/scripts/test_xh12_local_contract.js'].map(p=>[p,sha(p)]))};
 if(process.argv.includes('--json'))process.stdout.write(JSON.stringify(report,null,2)+'\n');else console.log(JSON.stringify({passed:tests.length,tests:tests.map(t=>t.name)},null,2));

@@ -337,6 +337,10 @@
       [
         "^apotheosis:tiered/pinnacle$",
         8
+      ],
+      [
+        "^liandong:expedition_high_pressure$",
+        6
       ]
     ]
   },

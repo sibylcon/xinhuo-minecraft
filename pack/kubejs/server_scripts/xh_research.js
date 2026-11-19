@@ -6,7 +6,8 @@ var XHResearch = (() => {
   var workshop = 'xh14:research_workshop', processing = 'xh_stage4:research_processing', sourceWorkshop = 'xh_stage5:research_source_workshop', industry = 'xh_stage6:research_industry', storage = 'xh_stage7:research_storage', synthesis = 'xh_stage8:research_synthesis', nuclear = 'xh_stage9:research_chemical_equipment';
   var legacy = 'xh_stage10:research_legacy_workshop', enchanterBow = 'xh_stage9:research_enchanter_bow';
   var magicManufacture = 'xh_stage6:research_magic_equipment', spellTurret = 'xh_stage7:research_spell_turret', inkWorkshop = 'xh_stage8:research_ink_workshop';
-  var CraftingMenu = Java.loadClass('net.minecraft.world.inventory.CraftingMenu');
+  var ServerMenus = Java.loadClass('cn.xinhuo.compat.ServerMenus');
+  var RL = Java.loadClass('net.minecraft.resources.ResourceLocation');
   var Identity = Java.loadClass('java.util.IdentityHashMap');
   var wheel = 'create:water_wheel', chamber = 'ars_nouveau:imbuement_chamber';
   var waterReceipts = 'xh7_verified_water_v1';
@@ -28,6 +29,33 @@ var XHResearch = (() => {
     var root = server.persistentData.getCompound(waterReceipts), receipt = root.getCompound(uuid);
     receipt.putInt('version', version); receipt.putString('kind', kind); receipt.putBoolean('power', true);
     root.put(uuid, receipt); server.persistentData.put(waterReceipts, root);
+  }
+  function advDone(p, id) {
+    var adv = p.server.getAdvancements().get(RL.parse(id));
+    return !!adv && p.getAdvancements().getOrStartProgress(adv).isDone();
+  }
+  function syncStage0Awards(p) {
+    if (!eligible(p)) return;
+    var d = data(p);
+    var tryGrant = suffix => {
+      var id = 'liandong:stage0_' + suffix;
+      if (!p.persistentData.getCompound('ld_level_awards').getBoolean(id)) LDLevel.award(p, id);
+    };
+    if (advDone(p, 'minecraft:story/upgrade_tools') && advDone(p, 'liandong:journey/furnace'))
+      tryGrant('stone_furnace');
+    if (advDone(p, 'minecraft:story/smelt_iron') && advDone(p, 'create:copper') && advDone(p, 'minecraft:story/iron_tools'))
+      tryGrant('metallurgy');
+    if ((d.getBoolean('alloy') && d.getBoolean('shaft')) || d.getBoolean('infusion') || completed(p, water) || completed(p, magic))
+      tryGrant('workshop_craft');
+    if (advDone(p, 'lightmanscurrency:currency/myfirstpenny') || !p.persistentData.getCompound('ld_level_weekly_totals').isEmpty())
+      tryGrant('first_coin');
+    if (completed(p, water) && completed(p, magic))
+      tryGrant('second_research');
+    if (typeof XHTrial !== 'undefined') {
+      var t1 = XHTrial.progress(p, 1);
+      if (t1 && t1.exploration) tryGrant('hunting_explore');
+      if (t1 && t1.completed) tryGrant('hunting_trial');
+    }
   }
   function recover(p) {
     if (!eligible(p)) return;
@@ -53,6 +81,7 @@ var XHResearch = (() => {
         console.warn('[XH7] 本人研究经验待重试 玩家=' + uuid + ' 原因=' + err);
       }
     });
+    try { syncStage0Awards(p); } catch (err) { console.warn('[XH7] 首段里程碑经验同步待重试 玩家=' + uuid + ' 原因=' + err); }
   }
   function issue(p, id) {
     if (!eligible(p)) return;
@@ -134,36 +163,29 @@ var XHResearch = (() => {
     var p = e.player; if (!eligible(p)) return;
     var id = String(e.item.id);
     if (id === 'ars_nouveau:spell_bow') {
-      var bowMenu = p.containerMenu;
       if (LDLevel.stage(p) < 7 || !identical(p.server.getPlayerList().getPlayer(p.getGameProfile().getId()), p) ||
-          !(bowMenu instanceof CraftingMenu) || !bowMenu.stillValid(p) ||
-          !identical(bowMenu.getSlot(1).container, e.inventory) || !enchanterBowInputs(e.inventory)) return;
+          !ServerMenus.isValidCraftingSlotContainer(p, e.inventory) || !enchanterBowInputs(e.inventory)) return;
       mark(p, 'magic_bow_raw'); issue(p, enchanterBow);
       return;
     }
     if (id === 'irons_spellbooks:alchemist_cauldron' || id === 'irons_spellbooks:scroll_forge') {
-      var inkMenu = p.containerMenu;
       if (LDLevel.stage(p) < 6 || !identical(p.server.getPlayerList().getPlayer(p.getGameProfile().getId()), p) ||
-          !(inkMenu instanceof CraftingMenu) || !inkMenu.stillValid(p) ||
-          !identical(inkMenu.getSlot(1).container, e.inventory) || !inkWorkshopInputs(e.inventory, id)) return;
+          !ServerMenus.isValidCraftingSlotContainer(p, e.inventory) || !inkWorkshopInputs(e.inventory, id)) return;
       mark(p, id === 'irons_spellbooks:alchemist_cauldron' ? 'ink_cauldron' : 'ink_forge');
       var inkActions = data(p);
       if (inkActions.getBoolean('ink_cauldron') && inkActions.getBoolean('ink_forge')) issue(p, inkWorkshop);
       return;
     }
     if (id === 'ars_nouveau:basic_spell_turret') {
-      var turretMenu = p.containerMenu;
       if (LDLevel.stage(p) < 5 || !identical(p.server.getPlayerList().getPlayer(p.getGameProfile().getId()), p) ||
-          !(turretMenu instanceof CraftingMenu) || !turretMenu.stillValid(p) ||
-          !identical(turretMenu.getSlot(1).container, e.inventory) || !baseTurretInputs(e.inventory)) return;
+          !ServerMenus.isValidCraftingSlotContainer(p, e.inventory) || !baseTurretInputs(e.inventory)) return;
       mark(p, 'magic_turret_base'); issue(p, spellTurret);
       return;
     }
     if (id === 'ars_nouveau:enchanting_apparatus' || id === 'ars_nouveau:ritual_brazier') {
       // MR1：只认当前在线本人在有效工作台菜单内取出合成结果，事件容器须为该菜单的合成格。
-      var menu = p.containerMenu;
       if (LDLevel.stage(p) < 4 || !identical(p.server.getPlayerList().getPlayer(p.getGameProfile().getId()), p) ||
-          !(menu instanceof CraftingMenu) || !menu.stillValid(p) || !identical(menu.getSlot(1).container, e.inventory)) return;
+          !ServerMenus.isValidCraftingSlotContainer(p, e.inventory)) return;
       mark(p, id === 'ars_nouveau:enchanting_apparatus' ? 'magic_apparatus' : 'magic_brazier');
       var magicActions = data(p);
       if (magicActions.getBoolean('magic_apparatus') && magicActions.getBoolean('magic_brazier')) issue(p, magicManufacture);
@@ -349,3 +371,11 @@ ItemEvents.crafted(e => XHResearch.crafted(e));
 BlockEvents.rightClicked(e => XHResearch.clicked(e));
 PlayerEvents.loggedOut(e => XHResearch.logout(e.player));
 PlayerEvents.loggedIn(e => XHResearch.recover(e.player));
+PlayerEvents.advancement(e => {
+  var id = String(e.advancement.holder().id());
+  if (id === 'minecraft:story/upgrade_tools' || id === 'liandong:journey/furnace' ||
+      id === 'minecraft:story/smelt_iron' || id === 'create:copper' ||
+      id === 'minecraft:story/iron_tools' || id === 'lightmanscurrency:currency/myfirstpenny') {
+    XHResearch.recover(e.player);
+  }
+});

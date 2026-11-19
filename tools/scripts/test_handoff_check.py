@@ -48,7 +48,7 @@ class HandoffTest(unittest.TestCase):
         )
         ssh.chmod(0o755)
 
-    def run_check(self, states, skip=False, execute_remote=False):
+    def run_check(self, states, skip=False, execute_remote=False, probe_hosts=True):
         self.states.write_text(json.dumps(states))
         environment = os.environ.copy()
         environment.update({
@@ -58,8 +58,9 @@ class HandoffTest(unittest.TestCase):
             'HANDOFF_SKIP_REMOTE_TEST': '1' if skip else '0',
             'F46_EXEC_REMOTE': '1' if execute_remote else '0',
         })
+        command = ['bash', str(self.script)] + (['--test-hosts'] if probe_hosts else [])
         result = subprocess.run(
-            ['bash', str(self.script)], cwd=self.root, env=environment,
+            command, cwd=self.root, env=environment,
             text=True, capture_output=True, timeout=15,
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
@@ -102,6 +103,10 @@ class HandoffTest(unittest.TestCase):
 
     def test_skip_remote_preserves_existing_switch(self):
         self.assertEqual(self.run_check({}, skip=True), [])
+        self.assertFalse(self.calls.exists())
+
+    def test_default_is_local_only(self):
+        self.assertEqual(self.run_check({}, probe_hosts=False), [])
         self.assertFalse(self.calls.exists())
 
     def run_remote_probe(self, code):

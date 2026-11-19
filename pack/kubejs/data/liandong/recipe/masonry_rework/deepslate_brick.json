@@ -1,0 +1,39 @@
+{
+  "type": "create:compacting",
+  "ingredients": [
+    [
+      {
+        "type": "neoforge:components",
+        "items": "minecraft:deepslate_brick_slab",
+        "components": {},
+        "strict": true
+      },
+      {
+        "type": "neoforge:components",
+        "items": "minecraft:deepslate_brick_stairs",
+        "components": {},
+        "strict": true
+      }
+    ],
+    [
+      {
+        "type": "neoforge:components",
+        "items": "minecraft:deepslate_brick_slab",
+        "components": {},
+        "strict": true
+      },
+      {
+        "type": "neoforge:components",
+        "items": "minecraft:deepslate_brick_stairs",
+        "components": {},
+        "strict": true
+      }
+    ]
+  ],
+  "results": [
+    {
+      "id": "minecraft:deepslate_bricks",
+      "count": 1
+    }
+  ]
+}

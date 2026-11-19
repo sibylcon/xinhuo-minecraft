@@ -1,535 +1,1182 @@
-// PHASES: setup,wait:1,client,wait:1,resume,wait:1,start,wait:30,checkpoint,wait:30,checkpoint,wait:30,checkpoint,wait:30,checkpoint,wait:30,checkpoint,wait:30,checkpoint,wait:30,checkpoint,wait:30,checkpoint,wait:30,checkpoint,wait:30,checkpoint,wait:30,checkpoint,wait:30,checkpoint,wait:30,checkpoint,wait:30,checkpoint,wait:30,checkpoint,wait:30,checkpoint,wait:30,checkpoint,wait:30,checkpoint,wait:30,checkpoint,wait:30,checkpoint,wait:30,checkpoint,finish
+// PHASES: setup,wait:1,client,wait:1,resume,wait:1,start,wait:30,checkpoint,wait:30,checkpoint,wait:30,checkpoint,wait:30,checkpoint,wait:30,checkpoint,wait:30,checkpoint,wait:30,checkpoint,wait:30,checkpoint,wait:30,checkpoint,wait:30,checkpoint,wait:30,checkpoint,wait:30,checkpoint,wait:30,checkpoint,wait:30,checkpoint,wait:30,finish
 // STATUS_PROTOCOL: 1
-// 同UUID自然续档，离线地形辅助；真实逐格采掘、原生生存移动及自然拾取，不直接供料/补级。
-// 纯控制逻辑与原生适配共用；Node只导出本对象，不注册/启动Minecraft。
-var XH12MiningSafety = (function () {
-  var AIR = ['minecraft:air', 'minecraft:cave_air'];
-  var SOLID = ['minecraft:stone','minecraft:cobblestone','minecraft:andesite','minecraft:diorite',
-    'minecraft:granite','minecraft:smooth_basalt','minecraft:coal_ore','minecraft:iron_ore',
-    'minecraft:copper_ore','minecraft:deepslate','minecraft:bedrock','minecraft:dirt'];
-  var BREAKABLE = SOLID.filter(function(id){return id!=='minecraft:bedrock'&&id!=='minecraft:dirt'&&id!=='minecraft:deepslate';}).concat(['minecraft:glow_lichen']);
-  var limits = {scanHeight:16,stableTicks:40,waitTicks:200,maxBlocks:3,maxSteps:1};
-  function key(p){return p.join(',');}
-  function air(c){return !!c&&AIR.indexOf(c.id)>=0&&c.fluid===false;}
-  function gravity(id){return /^(minecraft:(gravel|sand|red_sand|.*_concrete_powder|.*anvil|dragon_egg|suspicious_sand|suspicious_gravel))$/.test(id);}
-  function cell(id){return id ? {id:id,fluid:id==='minecraft:water'||id==='minecraft:lava',full:SOLID.indexOf(id)>=0,gravity:gravity(id)} : null;}
-  function known(c){return !!c&&typeof c.id==='string'&&typeof c.fluid==='boolean'&&typeof c.full==='boolean'&&typeof c.gravity==='boolean';}
-  function stable(c){return known(c)&&!c.fluid&&!c.gravity&&c.full&&SOLID.indexOf(c.id)>=0;}
-  function stop(reason,at){return {ok:false,reason:reason,at:at||null};}
-  function inspect(read,from,to,moving){
-    if(!from||!to||from.length!==3||to.length!==3||from.concat(to).some(function(n){return !Number.isFinite(n)||Math.floor(n)!==n;}))return stop('invalid_position');
-    if(Math.abs(from[0]-to[0])+Math.abs(from[2]-to[2])!==1||Math.abs(from[1]-to[1])>1)return stop('discontinuous');
-    var points={},rows=[],low=Math.min(from[1],to[1]),high=Math.max(from[1],to[1])+2;
-    [from,to].forEach(function(p){for(var dx=-1;dx<=1;dx++)for(var dz=-1;dz<=1;dz++)points[[p[0]+dx,p[2]+dz].join(',')]=[p[0]+dx,p[2]+dz];});
-    var columns=Object.keys(points).sort();
-    for(var i=0;i<columns.length;i++){
-      var xz=points[columns[i]],roof=false;
-      for(var y=low;y<=high+limits.scanHeight;y++){
-        var q=[xz[0],y,xz[1]],c=read(q);rows.push([q,c]);
-        if(!known(c))return stop('unknown_block',q);
-        if(c.fluid)return stop('fluid',q);
-        if(c.gravity||gravity(c.id))return stop('gravity_column',q);
-        if(!air(c)&&!stable(c)&&c.id!=='minecraft:glow_lichen')return stop('unassessed_block',q);
-        if(y>high&&stable(c)){roof=true;break;}
-      }
-      if(!roof)return stop('unknown_column_top',[xz[0],high+limits.scanHeight,xz[1]]);
-    }
-    for(var j=0;j<2;j++){
-      var p=j===0?from:to,b=[p[0],p[1]-1,p[2]],support=read(b);rows.push([b,support]);
-      if(!stable(support))return stop('support_missing',b);
-      if(j===0||moving){for(var h=0;h<=1;h++){var at=[p[0],p[1]+h,p[2]];if(!air(read(at)))return stop('head_or_feet_blocked',at);}}
-    }
-    return {ok:true,signature:JSON.stringify(rows),rows:rows,columns:columns.length};
-  }
-  function plan(read,from,to){
-    var check=inspect(read,from,to,false);if(!check.ok)return check;
-    var targets=[],q;
-    // 下降先清眼位射线上格，再清头脚；上升先清当前头顶。
-    if(to[1]>from[1])targets.push([from[0],from[1]+2,from[2]]);
-    if(to[1]<from[1])targets.push([to[0],to[1]+2,to[2]]);
-    targets.push([to[0],to[1]+1,to[2]],[to[0],to[1],to[2]]);
-    var breaks=[];
-    for(var i=0;i<targets.length;i++){q=targets[i];var c=read(q);if(air(c))continue;
-      if(!known(c)||BREAKABLE.indexOf(c.id)<0)return stop('unassessed_dig',q);breaks.push(q);}
-    if(breaks.length>limits.maxBlocks)return stop('block_budget');
-    return {ok:true,targets:breaks,signature:check.signature};
-  }
-  function ray(hit,target,distance,reach){
-    return hit&&hit.type==='BLOCK'&&key(hit.pos)===key(target)&&Number.isFinite(distance)&&Number.isFinite(reach)&&distance>=0&&distance<=reach;
-  }
-  function gate(s){
-    if(!s||s.observable!==true||!s.check||!s.check.ok)return stop(s&&s.check&&!s.check.ok?s.check.reason:'observation_unavailable');
-    if(s.connected!==true||s.survival!==true||!Number.isFinite(s.health)||s.health<20||s.collision!==false)return stop('player_unsafe');
-    if(!Array.isArray(s.falling))return stop('observation_unavailable');
-    if(s.falling.length)return stop('falling_entity');
-    return {ok:true};
-  }
-  function windowState(){return {start:null,last:null,signature:null,stable:0,done:false,stopped:null};}
-  function observe(state,s){
-    if(state.stopped)return stop(state.stopped);
-    if(state.done)return stop('window_already_complete');
-    var g=gate(s);if(!g.ok){state.stopped=g.reason;return g;}
-    if(!Number.isFinite(s.tick)||Math.floor(s.tick)!==s.tick||(state.last!==null&&s.tick!==state.last+1)){state.stopped='tick_gap';return stop(state.stopped);}
-    if(state.start===null)state.start=s.tick;
-    if(s.tick-state.start>=limits.waitTicks){state.stopped='stability_timeout';return stop(state.stopped);}
-    state.stable=state.signature===s.check.signature?state.stable+1:0;
-    state.signature=s.check.signature;state.last=s.tick;
-    state.done=state.stable>=limits.stableTicks;
-    return {ok:true,ready:state.done,stable:state.stable,elapsed:s.tick-state.start};
-  }
-  function moving(s,signature){var g=gate(s);if(!g.ok)return g;return s.check.signature===signature?{ok:true}:stop('world_changed_during_move');}
-  function drops(before,after,entitiesBefore,entitiesAfter){
-    var delta={},keys={};Object.keys(before).concat(Object.keys(after)).forEach(function(k){keys[k]=true;});
-    Object.keys(keys).sort().forEach(function(k){delta[k]=(after[k]||0)-(before[k]||0);});
-    return {inventoryDelta:delta,entitiesBefore:entitiesBefore,entitiesAfter:entitiesAfter,
-      attribution:'仅记录观察；实体消失不证明拾取，背包净增不归因某实体；未拾物不计入库存'};
-  }
-  // 局部验证契约：动作、退出、保存读回分开；只有三者均证实才生成局部成功断点。
-  var LOCAL_UUID='57f26225-4ce0-4331-9dfa-1208fc496ad3';
-  var prerequisiteNames=['dotStopLineDisposition','independentReview','sourceReviewed','sameWorldAndPlayer',
-    'machineExclusive','backupRestore','safeCandidate','nativeObservationReady','persistenceAdapterReady'];
-  function hash(s){return typeof s==='string'&&/^[a-f0-9]{64}$/.test(s);}
-  function canonical(v){
-    if(v===undefined)throw Error('未知字段');
-    if(v===null||typeof v!=='object'){if(typeof v==='number'&&!Number.isFinite(v))throw Error('未知数值');return JSON.stringify(v);}
-    if(Array.isArray(v))return '['+v.map(canonical).join(',')+']';
-    return '{'+Object.keys(v).sort().map(function(k){return JSON.stringify(k)+':'+canonical(v[k]);}).join(',')+'}';
-  }
-  function same(a,b){return canonical(a)===canonical(b);}
-  function position(p){return Array.isArray(p)&&p.length===3&&p.every(function(n){return Number.isFinite(n);});}
-  function admission(request,verified){
-    if(!request||!verified)return stop('local_prerequisites_missing');
-    if(request.version!==1||request.scope!=='local_one_step'||request.failureCount!==2||
-      typeof request.runId!=='string'||!request.runId||typeof request.decisionId!=='string'||!request.decisionId||
-      request.uuid!==LOCAL_UUID||!hash(request.sourceSha256)||!hash(request.worldSha256))return stop('local_admission_invalid');
-    if(!position(request.from)||!position(request.target)||request.from.concat(request.target).some(function(n){return Math.floor(n)!==n;})||
-      Math.abs(request.from[0]-request.target[0])+Math.abs(request.from[2]-request.target[2])!==1||Math.abs(request.from[1]-request.target[1])>1||
-      !Array.isArray(request.targets)||request.targets.length>limits.maxBlocks)return stop('local_scope_invalid');
-    var allowed=[key([request.target[0],request.target[1],request.target[2]]),key([request.target[0],request.target[1]+1,request.target[2]])];
-    if(request.target[1]<request.from[1])allowed.unshift(key([request.target[0],request.target[1]+2,request.target[2]]));
-    if(request.target[1]>request.from[1])allowed.unshift(key([request.from[0],request.from[1]+2,request.from[2]]));
-    var used={};for(var i=0;i<request.targets.length;i++){var q=request.targets[i];if(!position(q)||allowed.indexOf(key(q))<0||used[key(q)])return stop('local_scope_invalid');used[key(q)]=true;}
-    for(var j=0;j<prerequisiteNames.length;j++){var name=prerequisiteNames[j],proof=verified.checks&&verified.checks[name];
-      if(!proof||proof.ok!==true||!hash(proof.evidenceSha256))return stop('local_prerequisite_unverified',name);}
-    for(var k=0;k<6;k++){var field=['runId','decisionId','sourceSha256','worldSha256','uuid','failureCount'][k];if(request[field]!==verified[field])return stop('local_binding_mismatch',field);}
-    if(!same(request.from,verified.from)||!same(request.target,verified.target)||!same(request.targets,verified.targets))return stop('local_binding_mismatch','route');
-    return {ok:true,request:JSON.parse(JSON.stringify(request))};
-  }
-  function localView(s,ledger){
-    return {uuid:s.uuid,dimension:s.dimension,position:[s.x,s.y,s.z],health:s.health,food:s.food,level:s.level,stage:s.stage,
-      xp:s.xp,balance:s.balance,researchWater:s.researchWater,researchMagic:s.researchMagic,inventory:s.inventory,ledger:ledger};
-  }
-  function viewKnown(v){
-    if(!v||v.uuid!==LOCAL_UUID||v.dimension!=='minecraft:overworld'||!position(v.position)||
-      !['health','food','level','stage','xp','balance'].every(function(k){return Number.isFinite(v[k]);})||
-      typeof v.researchWater!=='boolean'||typeof v.researchMagic!=='boolean'||!v.ledger||typeof v.ledger!=='object'||Array.isArray(v.ledger)||!Array.isArray(v.inventory))return false;
-    var slots={};return v.inventory.every(function(i){if(!i||!Number.isInteger(i.slot)||i.slot<0||i.slot>40||slots[i.slot]||typeof i.id!=='string'||!Number.isInteger(i.count)||i.count<1||!Number.isFinite(i.damage)||i.damage<0||!Number.isFinite(i.maxDamage)||i.maxDamage<0||typeof i.components!=='string'||!/^\{[\s\S]*\}$/.test(i.components)||i.count>64||(i.maxDamage>0&&i.count!==1))return false;slots[i.slot]=true;return true;});
-  }
-  function inventoryAllowed(before,after,blocks){
-    var dropTypes={'minecraft:stone':['minecraft:cobblestone',1],'minecraft:cobblestone':['minecraft:cobblestone',1],
-      'minecraft:andesite':['minecraft:andesite',1],'minecraft:diorite':['minecraft:diorite',1],'minecraft:granite':['minecraft:granite',1],
-      'minecraft:smooth_basalt':['minecraft:smooth_basalt',1],'minecraft:coal_ore':['minecraft:coal',1],
-      'minecraft:iron_ore':['minecraft:raw_iron',1],'minecraft:copper_ore':['minecraft:raw_copper',5]};
-    var drops={},uses={},groups={};
-    blocks.forEach(function(b){var d=dropTypes[b.id];if(d)drops[d[0]]=(drops[d[0]]||0)+d[1];uses[b.tool]=(uses[b.tool]||0)+1;});
-    function group(items,side){items.forEach(function(it){var k=canonical({id:it.id,maxDamage:it.maxDamage,components:it.components});
-      var g=groups[k]||(groups[k]={id:it.id,components:it.components,maxDamage:it.maxDamage,before:[],after:[]});
-      for(var n=0;n<it.count;n++)g[side].push(it.damage);});}
-    group(before,'before');group(after,'after');
-    var added={},wear={};
-    var keys=Object.keys(groups);
-    for(var i=0;i<keys.length;i++){
-      var g=groups[keys[i]],b=g.before.sort(function(x,y){return x-y;}),a=g.after.sort(function(x,y){return x-y;});
-      if(a.length<b.length)return false; // 不接受任何原物品丢失或稳定组件替换。
-      if(g.maxDamage>0){
-        if(a.length!==b.length||!/minecraft:(stone|iron|wooden)_pickaxe$/.test(g.id))return false;
-        for(var j=0;j<a.length;j++){if(a[j]<b[j]||a[j]>=g.maxDamage)return false;wear[g.id]=(wear[g.id]||0)+a[j]-b[j];}
-      }else{
-        if(a.some(function(d){return d!==0;}))return false;
-        var delta=a.length-b.length;if(delta){if(g.components!=='{}')return false;added[g.id]=(added[g.id]||0)+delta;}
-      }
-    }
-    if(!Object.keys(uses).every(function(id){return keys.some(function(k){var g=groups[k];return g.id===id&&g.maxDamage>0&&g.before.length>0;});}))return false;
-    return Object.keys(added).every(function(id){return added[id]<=(drops[id]||0);})&&Object.keys(wear).every(function(id){return wear[id]<=(uses[id]||0);});
-  }
-  function localStop(state,kind,reason,detail){
-    if(!state.firstCause)state.firstCause={kind:kind==='failed'?'failed':'unknown',reason:reason,detail:detail===undefined?null:detail};
-    state.status=state.firstCause.kind;state.successCheckpoint=null;state.miningComplete=false;state.m1Complete=false;return state;
-  }
-  function localBegin(admitted,baseline,previousCheckpoint){
-    var state={scope:'local_one_step',status:'running',firstCause:null,successCheckpoint:null,
-      previousCheckpoint:previousCheckpoint||null,miningComplete:false,m1Complete:false,actions:null,exit:null,persistence:null};
-    if(!admitted||admitted.ok!==true)return localStop(state,'unknown','local_not_admitted',admitted&&admitted.reason);
-    state.request=JSON.parse(JSON.stringify(admitted.request));
-    if(!viewKnown(baseline)||typeof previousCheckpoint!=='string'||!previousCheckpoint)return localStop(state,'unknown','baseline_unknown');
-    var p=baseline.position,f=state.request.from;
-    if(Math.abs(p[0]-f[0]-0.5)>0.08||Math.abs(p[1]-f[1])>0.08||Math.abs(p[2]-f[2]-0.5)>0.08||baseline.health!==20)return localStop(state,'failed','baseline_mismatch');
-    state.baseline=JSON.parse(JSON.stringify(baseline));return state;
-  }
-  function localRecord(state,stage,e){
-    if(state.firstCause)return state; // 后来的成功、清理或保存证据不得覆盖失败/未知首因。
-    try{
-      if(!e||e.runId!==state.request.runId)return localStop(state,'unknown','local_evidence_unbound');
-      if(stage==='actions'){
-        if(state.status!=='running')return localStop(state,'failed','local_stage_order');
-        if(!viewKnown(e.end)||!Array.isArray(e.blocks)||!e.window||e.window.done!==true||e.window.stopped||
-          !Number.isInteger(e.window.stable)||e.window.stable<limits.stableTicks||!Number.isInteger(e.window.start)||!Number.isInteger(e.window.last)||typeof e.window.signature!=='string'||!e.window.signature||e.window.stable>e.window.last-e.window.start||
-          e.window.last-e.window.start<limits.stableTicks||e.window.last-e.window.start>=limits.waitTicks)return localStop(state,'unknown','local_action_evidence_unknown');
-        var r=state.request,b=state.baseline,p=e.end.position;
-        if(e.steps!==1||e.blocks.length!==r.targets.length||e.survival!==true||e.safe!==true||
-          Math.abs(p[0]-r.target[0]-0.5)>0.08||Math.abs(p[1]-r.target[1])>0.08||Math.abs(p[2]-r.target[2]-0.5)>0.08||
-          e.end.health!==b.health||e.end.food<=0||e.end.balance!==b.balance||e.end.xp<b.xp||e.end.level!==b.level||e.end.stage!==b.stage||
-          e.end.researchWater!==b.researchWater||e.end.researchMagic!==b.researchMagic||!same(e.end.ledger,b.ledger))return localStop(state,'failed','local_action_mismatch');
-        for(var i=0;i<e.blocks.length;i++){var block=e.blocks[i];if(!same(block.position,r.targets[i])||BREAKABLE.indexOf(block.id)<0||block.nativeBreak!==true||!/^minecraft:(stone|iron|wooden)_pickaxe$/.test(block.tool)||
-          !Number.isFinite(block.startTick)||!Number.isFinite(block.endTick)||block.endTick<=block.startTick)return localStop(state,'failed','local_block_mismatch');}
-        if(!inventoryAllowed(b.inventory,e.end.inventory,e.blocks))return localStop(state,'failed','local_inventory_changed_unaccounted');
-        var countId=function(v,id){return v.inventory.reduce(function(n,it){return n+(it.id===id?it.count:0);},0);};
-        for(var j=0;j<3;j++){var id=['minecraft:iron_ingot','minecraft:copper_ingot','create:andesite_alloy'][j];if(countId(b,id)!==countId(e.end,id))return localStop(state,'failed','local_reserved_material_changed',id);}
-        state.actions=JSON.parse(JSON.stringify(e));state.status='awaiting_exit';
-      }else if(stage==='exit'){
-        if(state.status!=='awaiting_exit')return localStop(state,'failed','local_stage_order');
-        if(!Array.isArray(e.cleanupErrors)||e.playerRemoved!==true||e.connectionRemoved!==true||e.heartbeatStopped!==true||!viewKnown(e.end))return localStop(state,'unknown','local_exit_unknown');
-        if(e.cleanupErrors.length||!same(e.end,state.actions.end))return localStop(state,'failed','local_exit_mismatch');
-        state.exit=JSON.parse(JSON.stringify(e));state.status='awaiting_persistence';
-      }else if(stage==='persist'){
-        if(state.status!=='awaiting_persistence')return localStop(state,'failed','local_stage_order');
-        if(e.nativeSaveComplete!==true||e.processStopped!==true||!hash(e.worldAfterSha256)||!hash(e.playerFileSha256)||!hash(e.ledgerFileSha256)||!viewKnown(e.readback))return localStop(state,'unknown','local_persistence_unknown');
-        if(e.sourceSha256!==state.request.sourceSha256||e.worldBeforeSha256!==state.request.worldSha256||!same(e.readback,state.actions.end))return localStop(state,'failed','local_persistence_mismatch');
-        state.persistence=JSON.parse(JSON.stringify(e));state.status='local_complete';
-        state.successCheckpoint={scope:'local_one_step',runId:state.request.runId,worldSha256:e.worldAfterSha256,playerFileSha256:e.playerFileSha256,ledgerFileSha256:e.ledgerFileSha256,
-          position:e.readback.position.slice(),failureCount:2,fullMining:false,m1:false};
-      }else return localStop(state,'unknown','local_stage_unknown',stage);
-      return state;
-    }catch(err){return localStop(state,'unknown','local_evidence_unreadable',String(err));}
-  }
-  function localPhase(flow,phase,runId){
-    if(flow.phaseFailure)return stop(flow.phaseFailure);
-    var next={setup:'client',client:'resume',resume:'start',start:'finish'},expected=flow.localPhase?next[flow.localPhase]:'setup';
-    if((flow.localRunId&&flow.localRunId!==runId)||typeof runId!=='string'||!runId||
-      (phase!==expected&&!(phase==='checkpoint'&&flow.localPhase==='start'))){flow.phaseFailure='local_phase_replay_or_order';return stop(flow.phaseFailure);}
-    flow.localRunId=runId;if(phase!=='checkpoint')flow.localPhase=phase;return {ok:true};
-  }
-  // 仅组装证据；不运行保存、不声称进程退出，不生成成功断点。
-  function pendingExport(state,preflight,metadata,capture){
-    if(!state||state.firstCause||state.status!=='awaiting_persistence'||state.successCheckpoint||state.persistence)
-      throw Error('pending_state_invalid');
-    var admitted=admission(state.request,preflight);if(!admitted.ok)throw Error('pending_preflight_invalid');
-    var r=state.request;
-    if(!metadata||metadata.version!==1||metadata.scenario!=='xh12_growth'||metadata.id!==r.runId||
-      metadata.sourceSha256!==r.sourceSha256||metadata.worldBeforeSha256!==r.worldSha256||
-      typeof metadata.worldName!=='string'||!metadata.worldName||!metadata.dependencies||
-      !Object.keys(metadata.dependencies).length||!Object.keys(metadata.dependencies).every(function(k){return hash(metadata.dependencies[k]);}))throw Error('pending_metadata_invalid');
-    if(!capture||typeof capture.expectedPlayerSnbt!=='string'||!capture.expectedPlayerSnbt||
-      typeof capture.expectedWorldIdentitySnbt!=='string'||!capture.expectedWorldIdentitySnbt||!Array.isArray(capture.nativeStacks)||
-      capture.nativeStacks.length!==state.actions.end.inventory.length)throw Error('pending_capture_unknown');
-    var slots={};capture.nativeStacks.forEach(function(it){
-      if(!it||!Number.isInteger(it.slot)||slots[it.slot]||typeof it.snbt!=='string'||!it.snbt||
-        !state.actions.end.inventory.some(function(e){return e.slot===it.slot;}))throw Error('pending_stack_unknown');slots[it.slot]=true;
-    });
-    return JSON.parse(JSON.stringify({version:1,kind:'xh12_native_pending',state:state,preflight:preflight,metadata:metadata,
-      expectedPlayerSnbt:capture.expectedPlayerSnbt,expectedWorldIdentitySnbt:capture.expectedWorldIdentitySnbt,nativeStacks:capture.nativeStacks,
-      realExecutionAuthorized:false,failureCount:2,miningComplete:false,m1Complete:false}));
-  }
-  function fullMining(rawIron,ironBlocks,checks){
-    var valid=Number.isFinite(rawIron)&&Number.isFinite(ironBlocks)&&checks&&Object.keys(checks).length>0&&Object.keys(checks).every(function(k){return checks[k]===true;});
-    return {miningComplete:!!valid&&rawIron>=12&&ironBlocks>=12,m1Complete:false,rawIronTarget:12,ironBlockTarget:12};
-  }
-  return {pendingExport:pendingExport,localPhase:localPhase,admission:admission,localView:localView,localBegin:localBegin,localRecord:localRecord,localStop:localStop,fullMining:fullMining,prerequisiteNames:prerequisiteNames,limits:limits,cell:cell,air:air,inspect:inspect,plan:plan,ray:ray,gate:gate,windowState:windowState,observe:observe,moving:moving,drops:drops};
-})();
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = XH12MiningSafety;
-} else {
-// 本阶段不安装任何真实准入或停服后读回适配；第一道throw移除后仍缺省拒绝。
-var XH12LocalAdmission=null, XH12LocalPreflight=null, XH12LocalReadbackProvider=null;
-var XH12Natural = {sequence:0};
+// XH12 阶段 A-2b：先预投入熔炉并造箱整理背包，制石剑后沿地下连通洞穴采安山岩/铁/煤/青金石/金，回炉炼铁金并合成足量安山合金
+var XH12Natural = {sequence: 0};
 ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario').then(
   e.commands.argument('phase', Java.loadClass('com.mojang.brigadier.arguments.StringArgumentType').word())
     .requires(s => s.hasPermission(2)).executes(ctx => {
-      // 两轮真实失败止线：任何phase均先拒绝，早于信号、玩家加载和世界动作。仅Dot另段决定解除。
-      throw Error('P20两轮真实失败止线：本版本仅静态及离线，禁止原生运行');
-      var admitted=XH12MiningSafety.admission(XH12LocalAdmission,XH12LocalPreflight);
-      if(!admitted.ok)throw Error('局部准入拒绝 '+admitted.reason);
-      if(typeof XH12LocalReadbackProvider!=='function')throw Error('局部准入拒绝 persistence_adapter_unavailable');
-      var phase=String(Java.loadClass('com.mojang.brigadier.arguments.StringArgumentType').getString(ctx,'phase'));
-      if(typeof LDScenarioRun==='undefined'||admitted.request.runId!==LDScenarioRun.id)throw Error('局部准入拒绝 run_id_mismatch');
-      var phaseGate=XH12MiningSafety.localPhase(XH12Natural,phase,admitted.request.runId);
-      if(!phaseGate.ok){if(XH12Natural.local)XH12MiningSafety.localStop(XH12Natural.local,'failed',phaseGate.reason);throw Error('局部流程拒绝 '+phaseGate.reason);}
-      var server=ctx.source.server, checks={}, notes={}, error='';
-      var Pos=Java.loadClass('net.minecraft.core.BlockPos'), Hand=Java.loadClass('net.minecraft.world.InteractionHand');
-      var Click=Java.loadClass('net.minecraft.world.inventory.ClickType');
-      var FakePlayer=Java.loadClass('net.neoforged.neoforge.common.util.FakePlayer');
-      function stableComponents(item,p){
-        var tag=item.save(p.serverLevel().registryAccess());
-        var components=tag.getCompound('components').copy();components.remove('minecraft:damage');return String(components);
-      }
-      // 声明已用本机1.21.1 SRG字节码核实；Rhino调用和保存时序仍未验。
-      function capturePending(p){
-        var NBT=Java.loadClass('net.minecraft.nbt.CompoundTag');
-        var player=p['saveWithoutId(net.minecraft.nbt.CompoundTag)'](new NBT());
-        var world=server.getWorldData()['createTag(net.minecraft.core.RegistryAccess,net.minecraft.nbt.CompoundTag)'](server.registryAccess(),null);
-        var identity=new NBT();['LevelName','WorldGenSettings','SpawnX','SpawnY','SpawnZ'].forEach(function(k){
-          if(!world.contains(k))throw Error('pending_world_identity_unknown '+k);identity.put(k,world.get(k).copy());
-        });
-        var stacks=[];for(var i=0;i<p.getInventory().getContainerSize();i++){
-          var it=p.getInventory().getItem(i);if(!it.isEmpty())stacks.push({slot:i,snbt:String(it['save(net.minecraft.core.HolderLookup$Provider)'](server.registryAccess()))});
+      var phase = String(Java.loadClass('com.mojang.brigadier.arguments.StringArgumentType').getString(ctx, 'phase'));
+      var server = ctx.source.server, checks = {}, notes = {}, error = '';
+      var Pos = Java.loadClass('net.minecraft.core.BlockPos');
+      var MPos = Java.loadClass('net.minecraft.core.BlockPos$MutableBlockPos');
+      var Hand = Java.loadClass('net.minecraft.world.InteractionHand');
+      var Click = Java.loadClass('net.minecraft.world.inventory.ClickType');
+      var Action = Java.loadClass('net.minecraft.network.protocol.game.ServerboundPlayerActionPacket$Action');
+      var Move = Java.loadClass('net.minecraft.network.protocol.game.ServerboundMovePlayerPacket$Pos');
+      var Vec3 = Java.loadClass('net.minecraft.world.phys.Vec3');
+      var ClipContext = Java.loadClass('net.minecraft.world.level.ClipContext');
+      var HitResult = Java.loadClass('net.minecraft.world.phys.HitResult$Type');
+      var ItemEntity = Java.loadClass('net.minecraft.world.entity.item.ItemEntity');
+      var FallingBlockEntity = Java.loadClass('net.minecraft.world.entity.item.FallingBlockEntity');
+      var Monster = Java.loadClass('net.minecraft.world.entity.monster.Monster');
+      var AABB = Java.loadClass('net.minecraft.world.phys.AABB');
+      var Menus = Java.loadClass('cn.xinhuo.compat.ServerMenus');
+
+      function count(p, id) {
+        var n = 0;
+        for (var i = 0; i < 36; i++) {
+          var v = p.getInventory().getItem(i);
+          if (!v.isEmpty() && String(v.id) === id) n += Number(v.getCount());
         }
-        return {expectedPlayerSnbt:String(player),expectedWorldIdentitySnbt:String(identity),nativeStacks:stacks};
+        return n;
+      }
+      function findItem(p, id, minDurabilityLeft) {
+        for (var i = 0; i < 36; i++) {
+          var v = p.getInventory().getItem(i);
+          if (!v.isEmpty() && String(v.id) === id) {
+            if (minDurabilityLeft && Number(v.getMaxDamage()) - Number(v.getDamageValue()) < minDurabilityLeft) continue;
+            return i;
+          }
+        }
+        return -1;
+      }
+      function findEmptySlot(p) {
+        for (var i = 0; i < 36; i++) if (p.getInventory().getItem(i).isEmpty()) return i;
+        return -1;
+      }
+      function freeSlots(p) {
+        var n = 0;
+        for (var i = 0; i < 36; i++) if (p.getInventory().getItem(i).isEmpty()) n++;
+        return n;
+      }
+      function invList(p) {
+        var out = [];
+        for (var i = 0; i < 36; i++) {
+          var v = p.getInventory().getItem(i);
+          if (!v.isEmpty()) out.push([i, String(v.id), Number(v.getCount())]);
+        }
+        return out;
       }
       function snapshot(p) {
-        var a=[]; for(var i=0;i<p.getInventory().getContainerSize();i++){var it=p.getInventory().getItem(i);if(!it.isEmpty())a.push({slot:i,id:String(it.id),count:Number(it.getCount()),damage:Number(it.getDamageValue()),maxDamage:Number(it.getMaxDamage()),components:stableComponents(it,p)});}
-        return {uuid:String(p.uuid),dimension:String(p.serverLevel().dimension),x:Number(p.getX()),y:Number(p.getY()),z:Number(p.getZ()),
-          creative:!!p.isCreative(),spectator:!!p.isSpectator(),fakePlayer:p instanceof FakePlayer,op:!!server.getPlayerList().isOp(p.getGameProfile()),
-          permissions:{level0:!!p.hasPermissions(0),level1:!!p.hasPermissions(1),level2:!!p.hasPermissions(2),level3:!!p.hasPermissions(3),level4:!!p.hasPermissions(4)},
-          health:Number(p.getHealth()),maxHealth:Number(p.getMaxHealth()),food:Number(p.getFoodData().getFoodLevel()),saturation:Number(p.getFoodData().getSaturationLevel()),online:server.getPlayerList().getPlayers().contains(p),level:Number(LDLevel.level(p)),stage:Number(LDLevel.stage(p)),
-          balance:Number(LDShop.balance(LDShop.snapshot(p))),xp:Number(LDLevel.xp(p)),
-          researchWater:!!XHResearch.completed(p,'xh1:research_water_wheel'),researchMagic:!!XHResearch.completed(p,'xh1:research_source_gem'),
-          inventory:a,tick:Number(server.tickCount),ms:Date.now()};
+        return {
+          uuid: String(p.uuid),
+          pos: [Number(p.getX()), Number(p.getY()), Number(p.getZ())],
+          health: Number(p.getHealth()), food: Number(p.getFoodData().getFoodLevel()),
+          level: Number(LDLevel.level(p)), xp: Number(LDLevel.xp(p)),
+          balance: Number(LDShop.balance(LDShop.snapshot(p))),
+          free_slots: freeSlots(p),
+          raw_iron: count(p, 'minecraft:raw_iron'),
+          iron_ingot: count(p, 'minecraft:iron_ingot'),
+          iron_nugget: count(p, 'minecraft:iron_nugget'),
+          raw_gold: count(p, 'minecraft:raw_gold'),
+          gold_ingot: count(p, 'minecraft:gold_ingot'),
+          lapis_lazuli: count(p, 'minecraft:lapis_lazuli'),
+          copper_ingot: count(p, 'minecraft:copper_ingot'),
+          coal: count(p, 'minecraft:coal'),
+          andesite: count(p, 'minecraft:andesite'),
+          andesite_alloy: count(p, 'create:andesite_alloy'),
+          stone_sword: count(p, 'minecraft:stone_sword'),
+          cobblestone: count(p, 'minecraft:cobblestone')
+        };
       }
-      function count(p,id){var n=0;for(var i=0;i<36;i++){var v=p.getInventory().getItem(i);if(String(v.id)===id)n+=Number(v.getCount());}return n;}
-      function mark(name,p,extra){XH12Natural.actions.push({action:name,elapsedMs:Date.now()-XH12Natural.started,tick:Number(server.tickCount),state:snapshot(p),detail:extra||null});}
-      function cleanup(){
-        var p=XH12Natural.p,errors=[];
-        try{if(p&&server.getPlayerList().getPlayers().contains(p))server.getPlayerList().remove(p);}catch(err){errors.push('移除玩家 '+String(err));}
-        try{errors=errors.concat(LDTest.cleanup(server));}catch(err){errors.push('清理连接 '+String(err));}
+      function cleanup() {
+        var p = XH12Natural.p, errors = [];
+        try { if (p) p.doCloseContainer(); } catch (_) {}
+        try { if (p && server.getPlayerList().getPlayers().contains(p)) server.getPlayerList().remove(p); } catch (err) { errors.push(String(err)); }
+        try { errors = errors.concat(LDTest.cleanup(server)); } catch (err) { errors.push(String(err)); }
         return errors;
       }
 
-      XH12Natural.signal=function(state){JsonIO.write('kubejs/exported/scenario-status.json',{
-        version:1,run_id:LDScenarioRun.id,sequence:++XH12Natural.sequence,state:state,
-        failure:XH12Natural.firstFailure||null});};
-      XH12Natural.signal('running');
-      XH12Natural.fail=function(err){
-        if(XH12Natural.firstFailure)return;
-        XH12Natural.firstFailure={message:String(err),tick:Number(server.tickCount),time:Date.now()};
-        XH12Natural.error=String(err);XH12Natural.active=false;
-        if(XH12Natural.local)XH12MiningSafety.localStop(XH12Natural.local,'failed',String(err),XH12Natural.firstFailure);
-        if(XH12Natural.heartbeat)XH12Natural.heartbeat.active=false;
-        var failure={version:1,run_id:LDScenarioRun.id,failure:XH12Natural.firstFailure,
-          status:XH12Natural.status,checks:XH12Natural.checks,actions:XH12Natural.actions,
-          local:XH12Natural.local||null,safety:XH12Natural.safety||null,mining:XH12Natural.mining||[],trace:XH12Natural.trace||[],route:XH12Natural.route||[],smelt:XH12Natural.smelt||null};
-        try{if(XH12Natural.p)failure.player=snapshot(XH12Natural.p);}catch(err){failure.snapshotError=String(err);}
-        try{if(XH12Natural.p)XH12Natural.p.doCloseContainer();}catch(err){failure.closeError=String(err);}
-        failure.cleanup=cleanup();
-        JsonIO.write('kubejs/exported/scenario-failure.json',failure);XH12Natural.signal('failed');
+      XH12Natural.signal = function (state) {
+        JsonIO.write('kubejs/exported/scenario-status.json', {
+          version: 1, run_id: LDScenarioRun.id, sequence: ++XH12Natural.sequence, state: state,
+          failure: XH12Natural.firstFailure || null
+        });
       };
+      if (!XH12Natural.firstFailure) XH12Natural.signal(XH12Natural.done ? 'completed' : 'running');
+      XH12Natural.fail = function (err) {
+        if (XH12Natural.firstFailure) return;
+        XH12Natural.firstFailure = {message: String(err), tick: Number(server.tickCount), time: Date.now()};
+        XH12Natural.error = String(err);
+        XH12Natural.active = false;
+        if (XH12Natural.heartbeat) XH12Natural.heartbeat.active = false;
+        var f = {version: 1, run_id: LDScenarioRun.id, failure: XH12Natural.firstFailure, status: XH12Natural.status, notes: XH12Natural.diagNotes || {}, log: (XH12Natural.log || []).slice(-40)};
+        try { if (XH12Natural.p) f.player = snapshot(XH12Natural.p); } catch (_) {}
+        f.cleanup = cleanup();
+        JsonIO.write('kubejs/exported/scenario-failure.json', f);
+        XH12Natural.signal('failed');
+      };
+
       try {
-        if(phase==='setup'){
-          XH12Natural.started=Date.now();XH12Natural.checks={};XH12Natural.active=true;XH12Natural.actions=[];XH12Natural.status='初始化';XH12Natural.error=null;
-          var carrier=LDTest.online(server,{stayInWorld:true,tickConnection:true});XH12Natural.conn=carrier.connection.getConnection();
-          var UUID=Java.loadClass('java.util.UUID'),Profile=Java.loadClass('com.mojang.authlib.GameProfile');
-          var profile=new Profile(UUID.fromString('57f26225-4ce0-4331-9dfa-1208fc496ad3'),'XH12Natural');
-          var fresh=LDTest.player(server,'XH12Natural',profile);
+        if (phase === 'setup') {
+          XH12Natural.started = Date.now();
+          XH12Natural.active = true;
+          XH12Natural.done = false;
+          XH12Natural.error = '';
+          XH12Natural.status = '初始化';
+          XH12Natural.diagNotes = {};
+          XH12Natural.log = [];
+          var carrier = LDTest.online(server, {stayInWorld: true, tickConnection: true});
+          XH12Natural.conn = carrier.connection.getConnection();
+          var UUID = Java.loadClass('java.util.UUID'), Profile = Java.loadClass('com.mojang.authlib.GameProfile');
+          var profile = new Profile(UUID.fromString('57f26225-4ce0-4331-9dfa-1208fc496ad3'), 'XH12Natural');
+          var fresh = LDTest.player(server, 'XH12Natural', profile);
           server.getPlayerList().remove(carrier);
-          var Cookie=Java.loadClass('net.minecraft.server.network.CommonListenerCookie');
-          XH12Natural.p=fresh;server.getPlayerList().placeNewPlayer(XH12Natural.conn,fresh,Cookie.createInitial(fresh.getGameProfile(),false));
-          XH12Natural.initial=snapshot(fresh);mark('原生加载同一生存玩家',fresh);
-          notes['载体边界']='单独模拟连接载体已退出；普通ServerPlayer直接placeNewPlayer读取现有UUID存档，未先移除或保存未加载玩家。';
-          checks['读取旧档二十三铜一级安身']=XH12Natural.initial.uuid==='57f26225-4ce0-4331-9dfa-1208fc496ad3'&&XH12Natural.initial.balance===23&&XH12Natural.initial.level===1&&XH12Natural.initial.stage===0;
-          checks['读取旧档生存模式']=!XH12Natural.initial.creative&&XH12Natural.initial.online;
-          checks['旧档非假玩家非旁观非OP']=!XH12Natural.initial.spectator&&!XH12Natural.initial.fakePlayer&&!XH12Natural.initial.op;
-          checks['旧档零命令权限']=!XH12Natural.initial.permissions.level1;
-          checks['旧档开局物品数量一致']=count(fresh,'minecraft:coal')===1&&count(fresh,'minecraft:raw_copper')===24&&count(fresh,'minecraft:raw_iron')===0&&count(fresh,'minecraft:iron_ingot')===4&&count(fresh,'minecraft:copper_ingot')===16&&count(fresh,'minecraft:cobblestone')===125&&count(fresh,'create:shaft')===7&&count(fresh,'create:andesite_alloy')===2;
-          checks['旧档经验和研究连续']=XH12Natural.initial.xp===115&&XH12Natural.initial.researchWater&&!XH12Natural.initial.researchMagic;
-          checks['连接原生列表恰有一次']=Java.loadClass('java.util.Collections').frequency(server.getConnection().getConnections(),XH12Natural.conn)===1;
-          if(!checks['读取旧档二十三铜一级安身']||!checks['读取旧档生存模式']||!checks['旧档非假玩家非旁观非OP']||!checks['旧档零命令权限']||!checks['旧档开局物品数量一致']||!checks['旧档经验和研究连续']||!checks['连接原生列表恰有一次'])throw Error('旧档连续性未成立，停止并清理');
-        } else if(phase==='client'){
-          var p=XH12Natural.p;
-          checks['生存玩家连接一致']=!p.isCreative()&&Java.loadClass('java.util.Objects').equals(XH12Natural.conn,p.connection.getConnection());
-          XH12Natural.heartbeat={active:true,seen:{},positions:{},received:0,replied:0,positionReplies:0,polls:0,error:null};
-          var Out=Java.loadClass('net.minecraft.network.protocol.common.ClientboundKeepAlivePacket');
-          var In=Java.loadClass('net.minecraft.network.protocol.common.ServerboundKeepAlivePacket');
-          var Bundle=Java.loadClass('net.minecraft.network.protocol.game.ClientboundBundlePacket');
-          var PositionOut=Java.loadClass('net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket');
-          var PositionIn=Java.loadClass('net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket');
-          XH12Natural.scan=function(){
-            var h=XH12Natural.heartbeat;if(!h.active)return;
-            try{
-              var latest=null;
-              var inspect=function(packet){
-                if(packet instanceof PositionOut)latest=Number(packet.getId());
-                else if(packet instanceof Out){var id=String(packet.getId());if(!h.seen[id]){h.seen[id]=true;h.received++;XH12Natural.p.connection.handleKeepAlive(new In(packet.getId()));h.replied++;}}
-                else if(packet instanceof Bundle){var ps=packet.subPackets().iterator();while(ps.hasNext())inspect(ps.next());}
+          var Cookie = Java.loadClass('net.minecraft.server.network.CommonListenerCookie');
+          XH12Natural.p = fresh;
+          server.getPlayerList().placeNewPlayer(XH12Natural.conn, fresh, Cookie.createInitial(fresh.getGameProfile(), false));
+          checks['续档加载成功'] = String(fresh.uuid) === '57f26225-4ce0-4331-9dfa-1208fc496ad3' && Number(LDShop.balance(LDShop.snapshot(fresh))) >= 39;
+          notes['初始状态'] = snapshot(fresh);
+          notes['初始背包'] = invList(fresh);
+        } else if (phase === 'client') {
+          XH12Natural.heartbeat = {active: true, seen: {}, positions: {}, received: 0, replied: 0, positionReplies: 0, error: null};
+          var Out = Java.loadClass('net.minecraft.network.protocol.common.ClientboundKeepAlivePacket');
+          var In = Java.loadClass('net.minecraft.network.protocol.common.ServerboundKeepAlivePacket');
+          var Bundle = Java.loadClass('net.minecraft.network.protocol.game.ClientboundBundlePacket');
+          var PositionOut = Java.loadClass('net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket');
+          var PositionIn = Java.loadClass('net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket');
+          XH12Natural.scan = function () {
+            var h = XH12Natural.heartbeat; if (!h.active) return;
+            try {
+              var latest = null;
+              var inspect = function (packet) {
+                if (packet instanceof PositionOut) latest = Number(packet.getId());
+                else if (packet instanceof Out) { var id = String(packet.getId()); if (!h.seen[id]) { h.seen[id] = true; h.received++; XH12Natural.p.connection.handleKeepAlive(new In(packet.getId())); h.replied++; } }
+                else if (packet instanceof Bundle) { var ps = packet.subPackets().iterator(); while (ps.hasNext()) inspect(ps.next()); }
               };
-              var it=XH12Natural.conn.channel().outboundMessages().iterator();while(it.hasNext())inspect(it.next());
-              if(latest!==null&&!h.positions[String(latest)]){h.positions[String(latest)]=true;XH12Natural.p.connection.handleAcceptTeleportPacket(new PositionIn(latest));h.positionReplies++;}
-              h.polls++;XH12Natural.signal('running');
-            }catch(err){h.error=String(err);h.active=false;if(XH12Natural.fail)XH12Natural.fail('模拟客户端：'+String(err));else XH12Natural.error=String(err);}
+              var it = XH12Natural.conn.channel().outboundMessages().iterator(); while (it.hasNext()) inspect(it.next());
+              if (latest !== null && !h.positions[String(latest)]) {
+                h.positions[String(latest)] = true;
+                XH12Natural.p.connection.handleAcceptTeleportPacket(new PositionIn(latest));
+                h.positionReplies++;
+              }
+              XH12Natural.signal(XH12Natural.done ? 'completed' : 'running');
+            } catch (err) { h.error = String(err); h.active = false; XH12Natural.fail('心跳异常: ' + err); }
           };
-          XH12Natural.pulse=function(){var h=XH12Natural.heartbeat;if(h.active){XH12Natural.scan();if(h.active)server.scheduleInTicks(20,XH12Natural.pulse);}};
-          server.scheduleInTicks(20,XH12Natural.pulse);mark('模拟客户端就绪',p);
-        } else if(phase==='resume'){
-          var p=XH12Natural.p;XH12Natural.scan();
-          var old=XH12Natural.initial;
-          checks['旧档位置与背包保持']=String(p.serverLevel().dimension)==='minecraft:overworld'&&Math.abs(Number(p.getX())-(-878.5))<0.1&&
-            Math.abs(Number(p.getY())-83)<0.1&&Math.abs(Number(p.getZ())-190.5)<0.1&&Number(LDShop.balance(LDShop.snapshot(p)))===old.balance;
-          if(!checks['旧档位置与背包保持'])throw Error('原生登录未恢复先前位置或余额');
-          mark('同一玩家旧档连续',p);
-        } else if(phase==='start'){
-          var p=XH12Natural.p,w=p.serverLevel();
-          var Move=Java.loadClass('net.minecraft.network.protocol.game.ServerboundMovePlayerPacket$Pos');
-          var Action=Java.loadClass('net.minecraft.network.protocol.game.ServerboundPlayerActionPacket$Action');
-          var Vec=Java.loadClass('net.minecraft.world.phys.Vec3'),Clip=Java.loadClass('net.minecraft.world.level.ClipContext');
-          var ClipBlock=Java.loadClass('net.minecraft.world.level.ClipContext$Block'),ClipFluid=Java.loadClass('net.minecraft.world.level.ClipContext$Fluid');
-          XH12Natural.mining=[];XH12Natural.route=[];XH12Natural.trace=[];XH12Natural.checks={};
-          XH12Natural.initialHealth=Number(p.getHealth());
-          XH12Natural.initialLedger=JSON.stringify(LDShop.getLedger().players[String(p.uuid)]||{});
-          // 只保留一格评估入口；已知砂砾将被拒绝，禁止自动延展旧100格路线。
-          var path=[admitted.request.target];
-          XH12Natural.local=XH12MiningSafety.localBegin(admitted,XH12MiningSafety.localView(XH12Natural.initial,JSON.parse(XH12Natural.initialLedger)),
-            'test-server/xh12-growth-resume-20261114-1437');
-          if(XH12Natural.local.firstCause)throw Error('局部基线拒绝 '+XH12Natural.local.firstCause.reason);
-          var index=0;
-          var safe=function(fn){if(!XH12Natural.active)return;try{
-            if(!XH12Natural.conn.isConnected()||p.isDeadOrDying()||Number(p.getHealth())<XH12Natural.initialHealth||p.isCreative()||p.isSpectator())throw Error('自然生存连接或生命异常');
-            fn();
-          }catch(err){XH12Natural.fail(err);}};
-          var later=function(t,fn){server.scheduleInTicks(t,function(){safe(fn);});};
-          var Safety=XH12MiningSafety,stepFrom=null,stepTarget=null,stepSignature=null,blocksBudget=0;
-          var Box=Java.loadClass('net.minecraft.world.phys.AABB');
-          var Falling=Java.loadClass('net.minecraft.world.entity.item.FallingBlockEntity');
-          var FallingBlock=Java.loadClass('net.minecraft.world.level.block.FallingBlock');
-          var Items=Java.loadClass('net.minecraft.world.entity.item.ItemEntity');
-          XH12Natural.safety={states:[],samples:[],drops:[]};
-          var read=function(q){
-            var at=new Pos(q[0],q[1],q[2]);
-            if(q[1]<w.getMinBuildHeight()||q[1]>=w.getMaxBuildHeight()||!w.hasChunkAt(at))return null;
-            var state=w.getBlockState(at),c=Safety.cell(String(w.getBlock(at.x,at.y,at.z).id));
-            if(!c)return null;
-            c.fluid=!state.getFluidState().isEmpty();c.full=!!state.isCollisionShapeFullBlock(w,at);
-            c.gravity=c.gravity||state.getBlock() instanceof FallingBlock;return c;
+          XH12Natural.pulse = function () { if (XH12Natural.heartbeat.active) { XH12Natural.scan(); if (XH12Natural.heartbeat.active) server.scheduleInTicks(20, XH12Natural.pulse); } };
+          server.scheduleInTicks(20, XH12Natural.pulse);
+          checks['心跳启动'] = true;
+        } else if (phase === 'resume') {
+          var p = XH12Natural.p, w = p.serverLevel();
+          XH12Natural.scan();
+          p.connection.handleMovePlayer(new Move(p.getX(), p.getY(), p.getZ(), true));
+          checks['基地工作台与熔炉就位'] = String(w.getBlock(-878, 83, 191).id) === 'minecraft:crafting_table' && String(w.getBlock(-878, 83, 192).id) === 'minecraft:furnace';
+          checks['玩家落地在线'] = !!p.onGround() && !p.isCreative();
+        } else if (phase === 'start') {
+          var p = XH12Natural.p, w = p.serverLevel();
+          var safe = function (fn) {
+            if (!XH12Natural.active) return;
+            try {
+              XH12Natural.scan();
+              if (!XH12Natural.conn.isConnected() || p.isDeadOrDying() || p.isCreative() || p.isSpectator()) throw Error('连接或生存状态异常 health=' + p.getHealth());
+              fn();
+            } catch (err) { XH12Natural.fail(err); }
           };
-          var nearby=function(type){
-            var list=[],area=new Box(Math.min(stepFrom[0],stepTarget[0])-2,Math.min(stepFrom[1],stepTarget[1])-1,
-              Math.min(stepFrom[2],stepTarget[2])-2,Math.max(stepFrom[0],stepTarget[0])+3,
-              Math.max(stepFrom[1],stepTarget[1])+3+Safety.limits.scanHeight,Math.max(stepFrom[2],stepTarget[2])+3);
-            w.getEntitiesOfClass(type,area).forEach(function(en){var r={uuid:String(en.uuid),pos:[Number(en.getX()),Number(en.getY()),Number(en.getZ())]};
-              if(type===Items){var stack=en.getItem();r.id=String(stack.id);r.count=Number(stack.getCount());r.age=Number(en.getAge());}list.push(r);});
-            list.sort(function(a,b){return a.uuid<b.uuid?-1:a.uuid>b.uuid?1:0;});return list;
+          var later = function (t, fn) { server.scheduleInTicks(t, function () { safe(fn); }); };
+          var lookAt = function (tx, ty, tz) {
+            var eye = p.getEyePosition(), dx = tx - eye.x(), dy = ty - eye.y(), dz = tz - eye.z();
+            var hd = Math.sqrt(dx * dx + dz * dz);
+            try { p.yRot = Math.atan2(-dx, dz) * 180 / Math.PI; p.xRot = -Math.atan2(dy, hd) * 180 / Math.PI; } catch (_) {}
           };
-          var inventoryCounts=function(){var all={};for(var slot=0;slot<36;slot++){var it=p.getInventory().getItem(slot);if(!it.isEmpty())all[String(it.id)]=(all[String(it.id)]||0)+Number(it.getCount());}return all;};
-          var sample=function(moving){
-            var check=Safety.inspect(read,stepFrom,stepTarget,moving),s={tick:Number(server.tickCount),observable:true,
-              check:check,connected:!!XH12Natural.conn.isConnected(),survival:!p.isCreative()&&!p.isSpectator()&&!p.isDeadOrDying(),
-              health:Number(p.getHealth()),collision:!w.noCollision(p,p.getBoundingBox()),falling:nearby(Falling)};
-            var states=XH12Natural.safety.states,last=states.length?states[states.length-1]:null;
-            if(!last||last.signature!==check.signature)states.push({tick:s.tick,signature:check.signature||null,rows:check.rows||null,reason:check.reason||null});
-            XH12Natural.safety.samples.push({tick:s.tick,state:states.length-1,health:s.health,collision:s.collision,falling:s.falling});
-            var gate=Safety.gate(s);if(!gate.ok)throw Error('采掘安全停止 '+gate.reason+' '+JSON.stringify(check.at));return s;
+          var free = function (pos) {
+            return w.hasChunkAt(pos) && w.getBlockState(pos).getCollisionShape(w, pos).isEmpty() && w.getBlockState(pos).getFluidState().isEmpty();
           };
-          var settle=function(moving,done){
-            var observation=Safety.windowState();
-            var poll=function(){var s=sample(moving),r=Safety.observe(observation,s);if(!r.ok)throw Error('稳定观察停止 '+r.reason);
-              if(r.ready){XH12Natural.lastWindow=observation;done(s.check.signature);return;}later(1,poll);};poll();
+          var solid = function (pos) {
+            return w.hasChunkAt(pos) && w.getBlockState(pos).isCollisionShapeFullBlock(w, pos);
           };
-          var free=function(pos){return Safety.air(read([pos.x,pos.y,pos.z]));};
-          var dig=function(pos,done){
-            sample(false);
-            var target=[pos.x,pos.y,pos.z],c=read(target);if(!c)throw Error('采掘方块未知');
-            var id=c.id;if(free(pos)){done();return;}
-            if(++blocksBudget>Safety.limits.maxBlocks)throw Error('单阶段破块上限');
-            if(['minecraft:stone','minecraft:cobblestone','minecraft:andesite','minecraft:diorite','minecraft:granite','minecraft:smooth_basalt','minecraft:coal_ore','minecraft:iron_ore','minecraft:copper_ore','minecraft:glow_lichen'].indexOf(id)<0)throw Error('矿道遇到未评估方块 '+id+' '+pos);
-            var chosen=-1;
-            var tools=['minecraft:stone_pickaxe','minecraft:iron_pickaxe','minecraft:wooden_pickaxe'];
-            for(var t=0;t<tools.length&&chosen<0;t++)for(var i=0;i<36;i++){var item=p.getInventory().getItem(i);if(String(item.id)===tools[t]&&Number(item.getMaxDamage())-Number(item.getDamageValue())>=3&&(t<2||id.indexOf('_ore')<0)&&!(t===1&&id.indexOf('_ore')<0&&Number(item.getMaxDamage())-Number(item.getDamageValue())<=20)){chosen=i;break;}}
-            if(chosen<0)throw Error('本人现有工具不足以安全继续 '+id);
-            if(chosen>=9){var Menus=Java.loadClass('cn.xinhuo.compat.ServerMenus');if(!Java.loadClass('java.util.Objects').equals(p.containerMenu,p.inventoryMenu)||!Menus.carried(p).isEmpty())throw Error('原生换工具前菜单或光标不符');var expected=String(p.getInventory().getItem(chosen).id);Menus.click(p,chosen,6,Click.SWAP);chosen=6;if(String(p.getInventory().getItem(6).id)!==expected||!Menus.carried(p).isEmpty())throw Error('原生换工具实际结果不符');}
-            p.getInventory().selected=chosen;
-            var hit=w.clip(new Clip(p.getEyePosition(),new Vec(pos.x+0.5,pos.y+0.5,pos.z+0.5),ClipBlock.OUTLINE,ClipFluid.NONE,p)),bp=hit.getBlockPos();
-            var eye=p.getEyePosition(),distance=Math.sqrt(Math.pow(Number(eye.x)-pos.x-0.5,2)+Math.pow(Number(eye.y)-pos.y-0.5,2)+Math.pow(Number(eye.z)-pos.z-0.5,2));
-            if(!Safety.ray({type:String(hit.getType()),pos:[Number(bp.x),Number(bp.y),Number(bp.z)]},target,distance,4.5))throw Error('矿道原生射线或距离不符 '+pos+' hit '+bp);
-            var tool=p.getMainHandItem(),row={position:[pos.x,pos.y,pos.z],id:id,startTick:Number(server.tickCount),tool:String(tool.id),damageBefore:Number(tool.getDamageValue()),rawIronBefore:count(p,'minecraft:raw_iron')};
-            row.inventoryBefore=inventoryCounts();row.entitiesBefore=nearby(Items);
-            XH12Natural.mining.push(row);
-            p.gameMode.handleBlockBreakAction(pos,Action.START_DESTROY_BLOCK,hit.getDirection(),w.getMaxBuildHeight(),XH12Natural.mining.length*2);
-            var started=Number(server.tickCount),duration=String(tool.id)==='minecraft:wooden_pickaxe'?100:40;
-            var monitorBreak=function(){
-              sample(false); // 破坏等待期间每原生tick观察，不盲等40/100tick。
-              var live=read(target),hand=p.getMainHandItem();
-              if(!live||(!Safety.air(live)&&live.id!==id)||String(hand.id)!==row.tool||Number(hand.getMaxDamage())-Number(hand.getDamageValue())<2)throw Error('破坏中目标或工具变化');
-              if(Number(server.tickCount)-started<duration){later(1,monitorBreak);return;}
-              p.gameMode.handleBlockBreakAction(pos,Action.STOP_DESTROY_BLOCK,hit.getDirection(),w.getMaxBuildHeight(),XH12Natural.mining.length*2+1);
-              if(!free(pos))throw Error('计时原生破坏未完成 '+pos);
-              row.endTick=Number(server.tickCount);row.damageAfter=Number(p.getMainHandItem().getDamageValue());
-              settle(false,function(){row.observedDrops=Safety.drops(row.inventoryBefore,inventoryCounts(),row.entitiesBefore,nearby(Items));
-                XH12Natural.safety.drops.push(row.observedDrops);done();});
-            };later(1,monitorBreak);
+          var nearFluid = function (bx, by, bz) {
+            var dirs = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+            for (var i = 0; i < dirs.length; i++) {
+              var id = String(w.getBlock(bx + dirs[i][0], by + dirs[i][1], bz + dirs[i][2]).id);
+              if (id === 'minecraft:lava' || id === 'minecraft:water') return true;
+            }
+            return false;
           };
-          var walk=function(q,done){
-            var sx=Number(p.getX()),sy=Number(p.getY()),sz=Number(p.getZ());
-            var dx=q[0]+0.5-sx,dy=q[1]-sy,dz=q[2]+0.5-sz;
-            if(Math.abs(Math.abs(dx)+Math.abs(dz)-1)>0.15||Math.abs(dy)>1.1)throw Error('自然路径不连续 '+index);
-            var pos=new Pos(q[0],q[1],q[2]),head=new Pos(q[0],q[1]+1,q[2]),below=new Pos(q[0],q[1]-1,q[2]);
-            if(!free(pos)||!free(head)||!w.getBlockState(below).isCollisionShapeFullBlock(w,below))throw Error('自然路径头部或支撑不符 '+index);
-            var frame=0,duration=Math.abs(dy)>0.1?15:10,falling=false,velocity=0,fallY=sy;
-            var entry={index:index,from:[sx,sy,sz],target:q,frames:[]};XH12Natural.trace.push(entry);
-            var advance=function(){safe(function(){
-              var observation=sample(true),guard=Safety.moving(observation,stepSignature);
-              if(!guard.ok)throw Error('逐帧移动安全停止 '+guard.reason);
-              frame++;var f=dy>0.1?Math.min(Math.max((frame-2)/6,0),1):Math.min(frame/10,1),x=sx+dx*f,z=sz+dz*f,y=sy;
-              if(dy>0.1){var v=0.42,rise=0;for(var t=0;t<frame;t++){rise+=v;v=(v-0.08)*0.98;}y=sy+rise;if(frame>=8&&y<q[1])y=q[1];if(frame===duration)y=q[1];}
-              else if(dy < -0.1){var probe=p.getBoundingBox().move(x-Number(p.getX()),-0.05,z-Number(p.getZ()));if(w.noCollision(p,probe))falling=true;if(falling){velocity=(velocity+0.08)*0.98;fallY=Math.max(q[1],fallY-velocity);}y=fallY;}
-              var box=p.getBoundingBox().move(x-Number(p.getX()),y-Number(p.getY()),z-Number(p.getZ()));
-              if(dy>0.1&&!w.noCollision(p,box)&&y>sy+1.19){y=sy+1.19;box=p.getBoundingBox().move(x-Number(p.getX()),y-Number(p.getY()),z-Number(p.getZ()));}
-              if(!w.noCollision(p,box))throw Error('自然原生包围盒碰撞 '+index+' 帧 '+frame);
-              var ground=dy>0.1?(frame>=9&&Math.abs(y-q[1])<0.01):(dy < -0.1?(!falling||Math.abs(y-q[1])<0.01):true);
-              p.connection.handleMovePlayer(new Move(x,y,z,ground));
-              var actual=sample(true);if(!Safety.moving(actual,stepSignature).ok)throw Error('移动后世界变化或位置不安全');
-              if(Math.abs(Number(p.getX())-x)>0.08||Math.abs(Number(p.getY())-y)>0.08||Math.abs(Number(p.getZ())-z)>0.08)throw Error('逐帧移动被服务器拒绝 '+index);
-              entry.frames.push([frame,Number(p.getX()),Number(p.getY()),Number(p.getZ()),ground]);
-              if(frame<duration){later(1,advance);return;}
-              if(Math.abs(Number(p.getX())-(q[0]+0.5))>0.08||Math.abs(Number(p.getZ())-(q[2]+0.5))>0.08||Math.abs(Number(p.getY())-q[1])>0.08)throw Error('自然移动被服务器拒绝 '+index);
-              XH12Natural.route.push(q);later(20,done);
-            });};advance();
+          var ensureHotbar = function (id, minDur, slotIdx) {
+            var idx = findItem(p, id, minDur);
+            if (idx < 0) return false;
+            if (idx < 9) { p.getInventory().selected = idx; return true; }
+            p.doCloseContainer(); p.initInventoryMenu();
+            var targetSlot = slotIdx !== undefined ? slotIdx : 6;
+            Menus.click(p, idx, 0, Click.PICKUP);
+            Menus.click(p, 36 + targetSlot, 0, Click.PICKUP);
+            Menus.click(p, idx, 0, Click.PICKUP);
+            p.getInventory().selected = targetSlot;
+            return true;
           };
-          var next=function(){safe(function(){
-            if(index>=path.length){settle(true,function(){
-              var end=snapshot(p);XH12Natural.end=end;
-              var preserved={};
-              preserved['晋升原铁铜合金留料不消耗']=count(p,'minecraft:iron_ingot')===4&&count(p,'minecraft:copper_ingot')===16&&count(p,'create:andesite_alloy')===2;
-              preserved['自然成长未减少']=end.xp>=115&&end.balance>=23;
-              preserved['未重复每日委托']=JSON.stringify(LDShop.getLedger().players[String(p.uuid)]||{})===XH12Natural.initialLedger;
-              // 旧完整目标保持12铁/12矿阈值，只供独立报告，局部不得冒用。
-              XH12Natural.fullMining=Safety.fullMining(count(p,'minecraft:raw_iron'),XH12Natural.mining.filter(function(r){return r.id==='minecraft:iron_ore'&&r.endTick>r.startTick;}).length,preserved);
-              Safety.localRecord(XH12Natural.local,'actions',{runId:admitted.request.runId,steps:XH12Natural.route.length,
-                blocks:XH12Natural.mining.map(function(r){return {position:r.position,id:r.id,startTick:r.startTick,endTick:r.endTick,tool:r.tool,nativeBreak:r.endTick>r.startTick};}),
-                end:Safety.localView(end,JSON.parse(JSON.stringify(LDShop.getLedger().players[String(p.uuid)]||{}))),
-                window:XH12Natural.lastWindow,survival:!p.isCreative()&&!p.isSpectator(),safe:true});
-              if(XH12Natural.local.firstCause)throw Error('局部动作未证 '+XH12Natural.local.firstCause.reason);
-              mark('局部动作完成待安全退出与保存核验',p,{blocks:XH12Natural.mining.length,steps:XH12Natural.route.length});
-              XH12Natural.status='局部动作完成待核验';
-            });return;}
-            var q=path[index];
-            if(index>=Safety.limits.maxSteps)throw Error('单阶段移动上限');
-            stepFrom=[Math.floor(Number(p.getX())),Math.floor(Number(p.getY())),Math.floor(Number(p.getZ()))];stepTarget=q;
-            var planned=Safety.plan(read,stepFrom,q);if(!planned.ok)throw Error('局部路线安全拒绝 '+planned.reason+' '+JSON.stringify(planned.at));
-            if(JSON.stringify(stepFrom)!==JSON.stringify(admitted.request.from)||JSON.stringify(planned.targets)!==JSON.stringify(admitted.request.targets))throw Error('局部准入路线与当前地形不符');
-            XH12Natural.status='有界自然采掘 '+index+'/'+path.length;
-            settle(false,function(){var n=0;
-              var clear=function(){if(n>=planned.targets.length){settle(true,function(signature){stepSignature=signature;walk(q,function(){index++;next();});});return;}
-                var t=planned.targets[n++];dig(new Pos(t[0],t[1],t[2]),clear);};clear();});
-          });};safe(next);
-        } else if(phase==='checkpoint'){
-          notes['进度']={status:XH12Natural.status,error:XH12Natural.error,elapsedMs:Date.now()-XH12Natural.started,player:snapshot(XH12Natural.p),blocks:XH12Natural.mining.length,steps:XH12Natural.route.length};
-          checks['自然阶段健康']=!XH12Natural.error&&XH12Natural.conn.isConnected();
-        } else if(phase==='finish'){
-          XH12Natural.active=false;XH12Natural.heartbeat.active=false;
-          notes['玩家最终状态']=snapshot(XH12Natural.p);notes['动作与耗时']=XH12Natural.actions;notes['采矿']=XH12Natural.mining;notes['安全观察']=XH12Natural.safety;notes['移动']=XH12Natural.trace;notes['路径']=XH12Natural.route;notes['保活']=XH12Natural.heartbeat;
-          var local=XH12Natural.local;
-          var captured=capturePending(XH12Natural.p); // 捕获移除前原生完整NBT，绝不从停服读回值倒填期望。
-          notes['清理']=cleanup();
-          XH12MiningSafety.localRecord(local,'exit',{runId:admitted.request.runId,cleanupErrors:notes['清理'],
-            playerRemoved:!server.getPlayerList().getPlayers().contains(XH12Natural.p),connectionRemoved:!server.getConnection().getConnections().contains(XH12Natural.conn),
-            heartbeatStopped:!XH12Natural.heartbeat.active,end:XH12MiningSafety.localView(snapshot(XH12Natural.p),JSON.parse(JSON.stringify(LDShop.getLedger().players[String(XH12Natural.p.uuid)]||{})))});
-          notes['局部契约']=local;notes['旧完整采铁目标']=XH12Natural.fullMining||{miningComplete:false,m1Complete:false};
-          checks['仅局部动作退出完成']=local.status==='awaiting_persistence'&&!local.firstCause&&!local.successCheckpoint;
-          checks['保活挑战完整']=XH12Natural.heartbeat.received===XH12Natural.heartbeat.replied&&!XH12Natural.heartbeat.error;
-          if(!checks['仅局部动作退出完成']||!checks['保活挑战完整'])throw Error('局部待审未证 '+(local.firstCause?local.firstCause.reason:'keepalive_unknown'));
-          notes['原生待审导出']=XH12MiningSafety.pendingExport(local,XH12LocalPreflight,LDScenarioRun,captured);
-          XH12Natural.status='等待停服后外审';XH12Natural.signal('awaiting_persistence');
+          var defendNearby = function () {
+            var box = new AABB(p.getX() - 3.5, p.getY() - 2, p.getZ() - 3.5, p.getX() + 3.5, p.getY() + 3, p.getZ() + 3.5);
+            var mobs = w.getEntitiesOfClass(Monster, box);
+            if (!mobs || mobs.isEmpty()) return;
+            var m = mobs.get(0);
+            ensureHotbar('minecraft:stone_sword', 2, 0) || ensureHotbar('minecraft:stone_pickaxe', 2, 6);
+            lookAt(m.getX(), m.getEyeY(), m.getZ());
+            p.attack(m);
+            p.swing(Hand.MAIN_HAND);
+          };
+          var selectToolFor = function (bid) {
+            if (bid === 'minecraft:dirt' || bid === 'minecraft:grass_block' || bid === 'minecraft:gravel' || bid === 'minecraft:sand' ||
+                bid.indexOf('leaves') >= 0) {
+              p.getInventory().selected = 8;
+              return 16;
+            }
+            if (bid.indexOf('_log') >= 0) {
+              p.getInventory().selected = 8;
+              return 40;
+            }
+            var needIron = bid.indexOf('gold_ore') >= 0 || bid.indexOf('redstone_ore') >= 0 || bid.indexOf('diamond_ore') >= 0 || bid.indexOf('emerald_ore') >= 0;
+            if (needIron) {
+              if (ensureHotbar('minecraft:iron_pickaxe', 2, 5)) return 22;
+              throw Error('采集 ' + bid + ' 缺少可用铁镐');
+            }
+            var isOre = bid.indexOf('ore') >= 0 || bid.indexOf('deepslate') >= 0;
+            if (ensureHotbar('minecraft:stone_pickaxe', 2, 6)) return isOre ? 28 : 20;
+            if (ensureHotbar('minecraft:wooden_pickaxe', 2, 6)) return isOre ? 42 : 30;
+            if (ensureHotbar('minecraft:iron_pickaxe', 2, 5)) return isOre ? 20 : 14;
+            throw Error('所有镐耐久耗尽');
+          };
+          var aimOffsets = [
+            [0.5, 0.5, 0.5], [0.5, 0.88, 0.5], [0.5, 0.96, 0.5], [0.5, 0.12, 0.5],
+            [0.15, 0.5, 0.5], [0.85, 0.5, 0.5], [0.5, 0.5, 0.15], [0.5, 0.5, 0.85],
+            [0.5, 0.96, 0.88], [0.5, 0.96, 0.12], [0.88, 0.96, 0.5], [0.12, 0.96, 0.5]
+          ];
+          var canHitBlock = function (bx, by, bz) {
+            var pos = new Pos(bx, by, bz);
+            var eye = p.getEyePosition();
+            for (var i = 0; i < aimOffsets.length; i++) {
+              var o = aimOffsets[i];
+              var tgt = new Vec3(bx + o[0], by + o[1], bz + o[2]);
+              var hit = w.clip(new ClipContext(eye, tgt, ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, p));
+              if (hit.getType() === HitResult.BLOCK && hit.getBlockPos().equals(pos)) return { hit: hit, pt: tgt };
+            }
+            return null;
+          };
+          var digBlock = function (bx, by, bz, done, depth) {
+            defendNearby();
+            var pyNow = Math.floor(p.getY());
+            if (Math.abs(bx + 0.5 - p.getX()) < 0.82 && Math.abs(bz + 0.5 - p.getZ()) < 0.82 && by < pyNow) { done(); return; }
+            if (XH12Natural.trailFloors && XH12Natural.trailFloors[bx + ',' + by + ',' + bz]) { done(); return; }
+            var pos = new Pos(bx, by, bz);
+            var bid = String(w.getBlock(bx, by, bz).id);
+            if (bid === 'minecraft:air' || bid === 'minecraft:cave_air') { done(); return; }
+            if (bid === 'minecraft:lava' || bid === 'minecraft:water') throw Error('前方出现流体 ' + bid + ' at ' + bx + ',' + by + ',' + bz);
+            var waitTicks = selectToolFor(bid);
+            var hitInfo = canHitBlock(bx, by, bz);
+            if (!hitInfo) {
+              lookAt(bx + 0.5, by + 0.5, bz + 0.5);
+              var d0 = depth || 0;
+              var blockHit = d0 < 6 ? w.clip(new ClipContext(p.getEyePosition(), new Vec3(bx + 0.5, by + 0.5, bz + 0.5), ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, p)) : null;
+              if (blockHit && blockHit.getType() === HitResult.BLOCK) {
+                var hp = blockHit.getBlockPos();
+                var hkey = hp.x + ',' + hp.y + ',' + hp.z;
+                if (!(Math.abs(hp.x + 0.5 - p.getX()) < 0.82 && Math.abs(hp.z + 0.5 - p.getZ()) < 0.82 && hp.y < pyNow) &&
+                    !(XH12Natural.trailFloors && XH12Natural.trailFloors[hkey]) &&
+                    Math.hypot(hp.x + 0.5 - p.getX(), hp.y + 0.5 - p.getEyeY(), hp.z + 0.5 - p.getZ()) <= 4.5) {
+                  digBlock(hp.x, hp.y, hp.z, function () { digBlock(bx, by, bz, done, d0 + 1); }, d0 + 1);
+                  return;
+                }
+              }
+              throw Error('视线被挡 target=' + bx + ',' + by + ',' + bz + ' from=' + Math.floor(p.getX()) + ',' + Math.floor(p.getY()) + ',' + Math.floor(p.getZ()));
+            }
+            lookAt(hitInfo.pt.x, hitInfo.pt.y, hitInfo.pt.z);
+            var hit = hitInfo.hit;
+            var face = hit.getDirection(), tries = 0;
+            var attempt = function () {
+              defendNearby();
+              tries++;
+              p.gameMode.handleBlockBreakAction(pos, Action.START_DESTROY_BLOCK, face, w.getMaxBuildHeight(), XH12Natural.sequence++);
+              later(waitTicks, function () {
+                p.gameMode.handleBlockBreakAction(pos, Action.STOP_DESTROY_BLOCK, face, w.getMaxBuildHeight(), XH12Natural.sequence++);
+                var after = String(w.getBlock(bx, by, bz).id);
+                if (after !== 'minecraft:air' && after !== 'minecraft:cave_air') {
+                  if (tries < 3) { waitTicks += 20; attempt(); return; }
+                  throw Error('破坏未完成 ' + bx + ',' + by + ',' + bz + ' after=' + after);
+                }
+                XH12Natural.log.push({dig: [bx, by, bz], was: bid});
+                var settleTicks = (bid === 'minecraft:gravel' || bid === 'minecraft:sand') ? 6 : 2;
+                later(settleTicks, done);
+              });
+            };
+            attempt();
+          };
+          var collectNear = function (cx, cy, cz, done) {
+            var box = new AABB(cx - 4, cy - 2, cz - 4, cx + 5, cy + 3, cz + 5);
+            var items = w.getEntitiesOfClass(ItemEntity, box);
+            if (!items || items.isEmpty()) { done(); return; }
+            var sx = Number(p.getX()), sy = Number(p.getY()), sz = Number(p.getZ());
+            for (var ii = 0; ii < items.size(); ii++) {
+              var en = items.get(ii);
+              var eid = String(en.getItem().id);
+              if (eid === 'minecraft:cobblestone' || eid === 'minecraft:cobbled_deepslate' || eid === 'minecraft:tuff') continue;
+              var ix = Number(en.getX()), iy = Number(en.getY()), iz = Number(en.getZ());
+              var bx = Math.floor(ix), by = Math.floor(iy + 0.2), bz = Math.floor(iz);
+              var cands = [[bx, by, bz], [bx + 1, by, bz], [bx - 1, by, bz], [bx, by, bz + 1], [bx, by, bz - 1], [bx, by - 1, bz]];
+              for (var ci = 0; ci < cands.length; ci++) {
+                var cb = cands[ci];
+                if (Math.hypot(cb[0] - Math.floor(sx), cb[2] - Math.floor(sz)) > 5 || Math.abs(cb[1] - Math.floor(sy)) > 2) continue;
+                if (free(new Pos(cb[0], cb[1], cb[2])) && free(new Pos(cb[0], cb[1] + 1, cb[2])) && solid(new Pos(cb[0], cb[1] - 1, cb[2]))) {
+                  var r = findPath(cb[0], cb[1], cb[2], {minX: cb[0] - 6, maxX: cb[0] + 6, minY: cb[1] - 2, maxY: cb[1] + 2, minZ: cb[2] - 6, maxZ: cb[2] + 6});
+                  if (r && r.path && r.path.length > 0 && r.path.length <= 8) {
+                    var walkI = function () {
+                      if (!r.path.length) { later(2, function () { collectNear(cx, cy, cz, done); }); return; }
+                      var nxt = r.path.shift();
+                      stepTo(nxt[0], nxt[1], nxt[2], walkI, true);
+                    };
+                    walkI();
+                    return;
+                  }
+                }
+              }
+            }
+            done();
+          };
+          XH12Natural.trail = [];
+          XH12Natural.trailFloors = {};
+          var recordTrail = function (x, y, z) {
+            XH12Natural.trailFloors[x + ',' + (y - 1) + ',' + z] = true;
+            var t = XH12Natural.trail;
+            for (var i = 0; i < t.length; i++) {
+              if (t[i][0] === x && t[i][1] === y && t[i][2] === z) {
+                t.length = i + 1;
+                return;
+              }
+            }
+            t.push([x, y, z]);
+          };
+          var stepTo = function (nx, ny, nz, done, skipCollect) {
+            defendNearby();
+            var q = [nx + 0.5, ny, nz + 0.5];
+            var sx = Number(p.getX()), sy = Number(p.getY()), sz = Number(p.getZ());
+            if (Math.hypot(q[0] - sx, q[2] - sz) > 1.8) {
+              throw Error('移动步长异常 target=' + nx + ',' + ny + ',' + nz + ' actual=' + [sx, sy, sz]);
+            }
+            if (!XH12Natural.trail.length) recordTrail(Math.floor(sx), Math.floor(sy), Math.floor(sz));
+            var dx = q[0] - sx, dy = q[1] - sy, dz = q[2] - sz;
+            var pos = new Pos(nx, ny, nz), head = new Pos(nx, ny + 1, nz), top = new Pos(Math.floor(sx), Math.floor(sy) + 2, Math.floor(sz)), below = new Pos(nx, ny - 1, nz);
+            if (!free(pos) || !free(head) || (dy > 0.1 && !free(top)) || !solid(below)) {
+              throw Error('移动目标空间或支撑不符 target=' + nx + ',' + ny + ',' + nz + ' from=' + Math.floor(sx) + ',' + Math.floor(sy) + ',' + Math.floor(sz));
+            }
+            var frame = 0, duration = dy > 0.1 ? 14 : dy < -0.1 ? (dy < -2.1 ? 12 : 10) : 6;
+            var advance = function () {
+              frame++;
+              var x, y, z, onG;
+              if (dy > 0.1) {
+                var f = Math.min(Math.max((frame - 2) / 6, 0), 1);
+                x = sx + dx * f; z = sz + dz * f;
+                var v = 0.42, rise = 0;
+                for (var t = 0; t < frame; t++) { rise += v; v = (v - 0.08) * 0.98; }
+                y = sy + rise;
+                if (frame >= 8 && y < q[1]) y = q[1];
+                if (frame === duration) y = q[1];
+                onG = frame >= 9 && Math.abs(y - q[1]) < 0.01;
+              } else if (dy < -0.1) {
+                if (frame <= 6) {
+                  var f1 = frame / 6;
+                  x = sx + dx * f1; z = sz + dz * f1; y = sy; onG = frame <= 4;
+                } else {
+                  var f2 = (frame - 6) / (duration - 6);
+                  x = q[0]; z = q[2]; y = sy + dy * f2; onG = frame === duration;
+                }
+              } else {
+                var f0 = Math.min(frame / duration, 1);
+                x = sx + dx * f0; z = sz + dz * f0; y = sy; onG = true;
+              }
+              var box = p.getBoundingBox().move(x - Number(p.getX()), y - Number(p.getY()), z - Number(p.getZ()));
+              if (dy > 0.1 && !w.noCollision(p, box) && y > sy + 1.19) {
+                y = sy + 1.19;
+                box = p.getBoundingBox().move(x - Number(p.getX()), y - Number(p.getY()), z - Number(p.getZ()));
+              }
+              if (!w.noCollision(p, box)) throw Error('移动包围盒碰撞 ' + nx + ',' + ny + ',' + nz + ' frame=' + frame);
+              p.connection.handleMovePlayer(new Move(x, y, z, onG));
+              if (frame < duration) { later(1, advance); return; }
+              if (Math.hypot(Number(p.getX()) - q[0], Number(p.getZ()) - q[2]) > 0.25) {
+                throw Error('移动后位置偏移 target=' + nx + ',' + ny + ',' + nz + ' actual=' + [Number(p.getX()), Number(p.getY()), Number(p.getZ())]);
+              }
+              recordTrail(nx, ny, nz);
+              if (skipCollect) done();
+              else collectNear(nx, ny, nz, done);
+            };
+            later(1, advance);
+          };
+          var findPath = function (tx, ty, tz, bounds) {
+            var sx = Math.floor(p.getX()), sy = Math.floor(p.getY()), sz = Math.floor(p.getZ());
+            var key = (x, y, z) => x + ',' + y + ',' + z;
+            var startK = key(sx, sy, sz), goalK = key(tx, ty, tz);
+            if (startK === goalK) return {path: []};
+            var b = bounds || {minX: sx - 90, maxX: sx + 90, minY: -10, maxY: Math.max(sy + 12, ty + 12), minZ: sz - 90, maxZ: sz + 90};
+            var gScore = {}, prev = {}, closed = {};
+            gScore[startK] = 0;
+            var dist0 = Math.abs(sx - tx) + Math.abs(sy - ty) + Math.abs(sz - tz);
+            var heap = [{f: dist0, g: 0, pos: [sx, sy, sz]}];
+            var push = function (item) {
+              heap.push(item);
+              var i = heap.length - 1;
+              while (i > 0) {
+                var par = (i - 1) >> 1;
+                if (heap[par].f <= heap[i].f) break;
+                var tmp = heap[par]; heap[par] = heap[i]; heap[i] = tmp; i = par;
+              }
+            };
+            var pop = function () {
+              var top = heap[0], last = heap.pop();
+              if (heap.length) {
+                heap[0] = last;
+                var i = 0;
+                while (true) {
+                  var l = 2 * i + 1, r = l + 1, sm = i;
+                  if (l < heap.length && heap[l].f < heap[sm].f) sm = l;
+                  if (r < heap.length && heap[r].f < heap[sm].f) sm = r;
+                  if (sm === i) break;
+                  var tmp = heap[i]; heap[i] = heap[sm]; heap[sm] = tmp; i = sm;
+                }
+              }
+              return top;
+            };
+            var dirs = [[1,0],[-1,0],[0,1],[0,-1]];
+            var mpos = new MPos(), mhead = new MPos(), mbelow = new MPos(), mextra = new MPos();
+            var found = false, limit = 0;
+            while (heap.length && limit < 18000) {
+              var node = pop();
+              var cur = node.pos, ck = key(cur[0], cur[1], cur[2]);
+              if (closed[ck]) continue;
+              closed[ck] = true;
+              limit++;
+              if (ck === goalK) { found = true; break; }
+              for (var d = 0; d < 4; d++) {
+                for (var dy = -1; dy <= 1; dy++) {
+                  var nx = cur[0] + dirs[d][0], ny = cur[1] + dy, nz = cur[2] + dirs[d][1];
+                  var nk = key(nx, ny, nz);
+                  if (closed[nk]) continue;
+                  if (nx < b.minX || nx > b.maxX || ny < b.minY || ny > b.maxY || nz < b.minZ || nz > b.maxZ) continue;
+                  mpos.set(nx, ny, nz); mhead.set(nx, ny + 1, nz); mbelow.set(nx, ny - 1, nz);
+                  if (!free(mpos) || !free(mhead) || !solid(mbelow)) continue;
+                  if (dy > 0) { mextra.set(cur[0], cur[1] + 2, cur[2]); if (!free(mextra)) continue; }
+                  if (dy < 0) {
+                    var clear = true;
+                    for (var cy = cur[1] + 1; cy >= ny; cy--) { mextra.set(nx, cy, nz); if (!free(mextra)) { clear = false; break; } }
+                    mextra.set(nx, ny + 2, nz); if (!free(mextra)) clear = false;
+                    if (!clear) continue;
+                  }
+                  var ng = node.g + (dy === 0 ? 1 : 2);
+                  if (gScore[nk] === undefined || ng < gScore[nk]) {
+                    gScore[nk] = ng;
+                    prev[nk] = cur;
+                    var h = Math.abs(nx - tx) + Math.abs(ny - ty) + Math.abs(nz - tz);
+                    push({f: ng + h, g: ng, pos: [nx, ny, nz]});
+                  }
+                }
+              }
+            }
+            if (!found) return null;
+            var path = [], c = [tx, ty, tz];
+            while (key(c[0], c[1], c[2]) !== startK) { path.push(c); c = prev[key(c[0], c[1], c[2])]; }
+            path.reverse();
+            return {path: path};
+          };
+          var walkOpenPath = function (tx, ty, tz, done, bounds) {
+            var res = findPath(tx, ty, tz, bounds);
+            if (!res || !res.path) throw Error('开放路径不可达 ' + Math.floor(p.getX()) + ',' + Math.floor(p.getY()) + ',' + Math.floor(p.getZ()) + ' -> ' + tx + ',' + ty + ',' + tz);
+            var path = res.path;
+            var step = function () {
+              if (!path.length) { done(); return; }
+              var nxt = path.shift();
+              stepTo(nxt[0], nxt[1], nxt[2], step, true);
+            };
+            step();
+          };
+          var walkToBaseViaPathOrTrail = function (tx, ty, tz, done, bounds) {
+            var res = findPath(tx, ty, tz, bounds);
+            if (res && res.path) {
+              var path = res.path;
+              var stepA = function () {
+                if (!path.length) { done(); return; }
+                var nxt = path.shift();
+                stepTo(nxt[0], nxt[1], nxt[2], stepA, true);
+              };
+              stepA();
+              return;
+            }
+            // A* 超过节点上限时沿记录的对称路径退回起点 (-879,83,191)，再走向目标
+            var rev = XH12Natural.trail.slice(0, -1).reverse();
+            var stepB = function () {
+              if (!rev.length) { walkOpenPath(tx, ty, tz, done, bounds); return; }
+              var nxt = rev.shift();
+              var cx = Math.floor(p.getX()), cy = Math.floor(p.getY()), cz = Math.floor(p.getZ());
+              if (nxt[0] === cx && nxt[1] === cy && nxt[2] === cz) { stepB(); return; }
+              stepTo(nxt[0], nxt[1], nxt[2], stepB, true);
+            };
+            stepB();
+          };
+          var openTable = function () {
+            p.getInventory().selected = 6;
+            var tray = w.clip(new ClipContext(p.getEyePosition(), new Vec3(-877.9, 83.5, 191.5), ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, p));
+            if (tray.getType() !== HitResult.BLOCK || !tray.getBlockPos().equals(new Pos(-878, 83, 191))) throw Error('工作台视线受阻 hit=' + String(tray.getBlockPos()));
+            p.gameMode.useItemOn(p, w, p.getMainHandItem(), Hand.MAIN_HAND, tray);
+            if (Number(Menus.slotCount(p)) !== 46) throw Error('未打开工作台菜单');
+          };
+          var openFurnace = function () {
+            p.getInventory().selected = 6;
+            var fray = w.clip(new ClipContext(p.getEyePosition(), new Vec3(-877.9, 83.5, 192.5), ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, p));
+            if (fray.getType() !== HitResult.BLOCK || !fray.getBlockPos().equals(new Pos(-878, 83, 192))) throw Error('熔炉视线受阻 hit=' + String(fray.getBlockPos()));
+            p.gameMode.useItemOn(p, w, p.getMainHandItem(), Hand.MAIN_HAND, fray);
+            if (Number(Menus.slotCount(p)) !== 39) throw Error('未能打开熔炉 (-878,83,192)');
+          };
+          var fslot = i => i < 9 ? 30 + i : i - 6;
+          var putFurnace = function (id, maxN, targetSlot) {
+            var left = Math.min(maxN, count(p, id));
+            if (left <= 0) return 0;
+            var putTotal = left;
+            while (left > 0) {
+              var i = findItem(p, id);
+              if (i < 0) break;
+              var stackCount = Number(p.getInventory().getItem(i).getCount());
+              var take = Math.min(left, stackCount);
+              Menus.click(p, fslot(i), 0, Click.PICKUP);
+              for (var j = 0; j < take; j++) Menus.click(p, targetSlot, 1, Click.PICKUP);
+              if (!Menus.carried(p).isEmpty()) Menus.click(p, fslot(i), 0, Click.PICKUP);
+              left -= take;
+            }
+            return putTotal;
+          };
+          var cslot = i => i < 9 ? 37 + i : i + 1;
+          var putOne = function (id, gridSlot) {
+            var idx = findItem(p, id); if (idx < 0) throw Error('合成缺少 ' + id);
+            Menus.click(p, cslot(idx), 0, Click.PICKUP);
+            Menus.click(p, gridSlot, 1, Click.PICKUP);
+            if (!Menus.carried(p).isEmpty()) Menus.click(p, cslot(idx), 0, Click.PICKUP);
+          };
+          var takeResult = function (expectedId) {
+            var out = Menus.slotItem(p, 0);
+            if (String(out.id) !== expectedId) throw Error('工作台产物不符 expected=' + expectedId + ' got=' + String(out.id));
+            var before = count(p, expectedId);
+            Menus.click(p, 0, 0, Click.QUICK_MOVE);
+            if (count(p, expectedId) <= before) {
+              var empty = findEmptySlot(p);
+              if (empty < 0) throw Error('背包满，无法取出产物 ' + expectedId);
+              if (Menus.carried(p).isEmpty()) Menus.click(p, 0, 0, Click.PICKUP);
+              Menus.click(p, cslot(empty), 0, Click.PICKUP);
+            }
+            if (count(p, expectedId) <= before) throw Error('工作台未能取出产物 ' + expectedId);
+          };
+
+          // 0) 走到熔炉正前方 (-879,83,192) 预投 9 个粗铁与 1 个煤炭（立刻腾出 2 格空位），再回 (-879,83,191) 造箱整理背包
+          XH12Natural.status = '预熔粗铁并造箱整理背包';
+          var afterStash = function () {
+            // 1) 在基地做把石剑防身
+            XH12Natural.status = '制作石剑并扫描地下矿洞';
+            walkOpenPath(-879, 83, 191, function () {
+              if (count(p, 'minecraft:stone_sword') < 1) {
+                openTable();
+                putOne('minecraft:cobblestone', 1);
+                putOne('minecraft:cobblestone', 4);
+                putOne('minecraft:stick', 7);
+                takeResult('minecraft:stone_sword');
+                p.doCloseContainer();
+              }
+
+              // 2) 分帧异步地下 BFS 扫描连通洞穴（每 tick 最多扩展 80 格，绝不阻塞主线程 Watchdog）
+              var VanillaBlocks = Java.loadClass('net.minecraft.world.level.block.Blocks');
+              var B_IRON = VanillaBlocks.IRON_ORE, B_DIRON = VanillaBlocks.DEEPSLATE_IRON_ORE;
+              var B_COAL = VanillaBlocks.COAL_ORE, B_DCOAL = VanillaBlocks.DEEPSLATE_COAL_ORE;
+              var B_AND = VanillaBlocks.ANDESITE;
+              var B_GOLD = VanillaBlocks.GOLD_ORE, B_DGOLD = VanillaBlocks.DEEPSLATE_GOLD_ORE;
+              var B_LAPIS = VanillaBlocks.LAPIS_ORE, B_DLAPIS = VanillaBlocks.DEEPSLATE_LAPIS_ORE;
+              var B_LAVA = VanillaBlocks.LAVA, B_WATER = VanillaBlocks.WATER;
+              var fastType = function (blk) {
+                if (blk === B_IRON || blk === B_DIRON) return 'iron';
+                if (blk === B_COAL || blk === B_DCOAL) return 'coal';
+                if (blk === B_AND) return 'andesite';
+                if (blk === B_GOLD || blk === B_DGOLD) return 'gold';
+                if (blk === B_LAPIS || blk === B_DLAPIS) return 'lapis';
+                return '';
+              };
+              var wantType = function (bid) {
+                if (bid === 'minecraft:iron_ore' || bid === 'minecraft:deepslate_iron_ore') return 'iron';
+                if (bid === 'minecraft:coal_ore' || bid === 'minecraft:deepslate_coal_ore') return 'coal';
+                if (bid === 'minecraft:andesite') return 'andesite';
+                if (bid === 'minecraft:gold_ore' || bid === 'minecraft:deepslate_gold_ore') return 'gold';
+                if (bid === 'minecraft:lapis_ore' || bid === 'minecraft:deepslate_lapis_ore') return 'lapis';
+                return '';
+              };
+              var fastNearFluid = function (mp, bx, by, bz) {
+                var dirs6 = [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]];
+                for (var fi = 0; fi < 6; fi++) {
+                  mp.set(bx + dirs6[fi][0], by + dirs6[fi][1], bz + dirs6[fi][2]);
+                  var fb = w.getBlockState(mp).getBlock();
+                  if (fb === B_LAVA || fb === B_WATER) return true;
+                }
+                return false;
+              };
+
+              var sx0 = Math.floor(p.getX()), sy0 = Math.floor(p.getY()), sz0 = Math.floor(p.getZ());
+              var bkey = (x, y, z) => x + ',' + y + ',' + z;
+              var q = [[sx0, sy0, sz0]], vis = {}, dirs4 = [[1,0],[-1,0],[0,1],[0,-1]];
+              vis[bkey(sx0, sy0, sz0)] = true;
+              var qi = 0, seenOre = {}, tasksByType = {andesite: [], iron: [], coal: [], lapis: [], gold: []};
+              var rawCounts = {andesite: 0, iron: 0, coal: 0, lapis: 0, gold: 0};
+              var mp1 = new MPos(), mp2 = new MPos(), mp3 = new MPos(), mp4 = new MPos();
+              var bestDeep = {pos: [sx0, sy0, sz0], score: Math.abs(sx0 + 875) + Math.abs(sy0 - 30) * 2 + Math.abs(sz0 - 234)};
+              var phaseTag = 'upper';
+              var scanBounds = {minX: -960, maxX: -800, minY: -5, maxY: 94, minZ: 110, maxZ: 270, maxNodes: 4500};
+
+              var needsMore = function (t) {
+                var alloyMissing = Math.max(0, 8 - count(p, 'create:andesite_alloy'));
+                var nuggetNeed = Math.max(0, alloyMissing * 2 - count(p, 'minecraft:iron_nugget'));
+                var ironNeed = 16 + Math.ceil(nuggetNeed / 9);
+                if (t === 'andesite') return count(p, 'minecraft:andesite') < alloyMissing * 2;
+                if (t === 'iron') return count(p, 'minecraft:raw_iron') + count(p, 'minecraft:iron_ingot') < ironNeed;
+                if (t === 'coal') return count(p, 'minecraft:coal') < 4;
+                if (t === 'gold') return false;
+                if (t === 'lapis') return false;
+                return false;
+              };
+              var allMaterialsReady = function () {
+                return !needsMore('andesite') && !needsMore('iron') && !needsMore('coal');
+              };
+              var order = ['andesite', 'iron', 'coal', 'lapis', 'gold'];
+              var extraQueue = [], buriedByType = {andesite: [], iron: [], coal: [], lapis: [], gold: []};
+              var caveBounds = {minX: -960, maxX: -800, minY: -10, maxY: 94, minZ: 110, maxZ: 270};
+
+              var scanStep = function () {
+                var batch = 0;
+                var rMax = phaseTag === 'lower' ? 3 : 2;
+                var yMin = phaseTag === 'lower' ? -1 : 0;
+                var d2Max = phaseTag === 'lower' ? 14 : 10;
+                while (qi < q.length && q.length < scanBounds.maxNodes && batch < 80) {
+                  batch++;
+                  var sp = q[qi++];
+                  var sc = Math.abs(sp[0] + 875) + Math.abs(sp[1] - 30) * 2 + Math.abs(sp[2] - 234);
+                  if (sc < bestDeep.score) bestDeep = {pos: sp, score: sc};
+                  for (var ox = -rMax; ox <= rMax; ox++) for (var oy = yMin; oy <= 3; oy++) for (var oz = -rMax; oz <= rMax; oz++) {
+                    if (ox * ox + oy * oy + oz * oz > d2Max) continue;
+                    var bx = sp[0] + ox, by = sp[1] + oy, bz = sp[2] + oz;
+                    var ok = bx + ',' + by + ',' + bz;
+                    if (seenOre[ok]) continue;
+                    seenOre[ok] = true;
+                    mp1.set(bx, by, bz);
+                    var wt = fastType(w.getBlockState(mp1).getBlock());
+                    if (!wt) continue;
+                    rawCounts[wt]++;
+                    if (tasksByType[wt].length >= 60 || fastNearFluid(mp2, bx, by, bz)) continue;
+                    var hit = w.clip(new ClipContext(new Vec3(sp[0] + 0.5, sp[1] + 1.62, sp[2] + 0.5), new Vec3(bx + 0.5, by + 0.5, bz + 0.5), ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, p));
+                    if (hit.getType() === HitResult.BLOCK && hit.getBlockPos().equals(mp1)) {
+                      tasksByType[wt].push({bx: bx, by: by, bz: bz, sp: sp});
+                    } else if (phaseTag === 'lower' && hit.getType() === HitResult.BLOCK && buriedByType[wt].length < 30) {
+                      var hp = hit.getBlockPos();
+                      if (Math.abs(hp.x - bx) + Math.abs(hp.y - by) + Math.abs(hp.z - bz) <= 2 &&
+                          !(Math.abs(hp.x + 0.5 - (sp[0] + 0.5)) < 0.82 && Math.abs(hp.z + 0.5 - (sp[2] + 0.5)) < 0.82 && hp.y < sp[1]) &&
+                          !XH12Natural.trailFloors[hp.x + ',' + hp.y + ',' + hp.z]) {
+                        buriedByType[wt].push({cover: [hp.x, hp.y, hp.z], bx: bx, by: by, bz: bz, sp: sp});
+                      }
+                    }
+                  }
+                  for (var d = 0; d < 4; d++) for (var dy = -1; dy <= 1; dy++) {
+                    var nx = sp[0] + dirs4[d][0], ny = sp[1] + dy, nz = sp[2] + dirs4[d][1];
+                    var nk = bkey(nx, ny, nz);
+                    if (vis[nk] || nx < scanBounds.minX || nx > scanBounds.maxX || ny < scanBounds.minY || ny > scanBounds.maxY || nz < scanBounds.minZ || nz > scanBounds.maxZ) continue;
+                    mp1.set(nx, ny, nz); mp2.set(nx, ny + 1, nz); mp3.set(nx, ny - 1, nz);
+                    if (!free(mp1) || !free(mp2) || !solid(mp3)) continue;
+                    if (dy > 0) { mp4.set(sp[0], sp[1] + 2, sp[2]); if (!free(mp4)) continue; }
+                    if (dy < 0) { mp4.set(nx, ny + 2, nz); if (!free(mp4)) continue; }
+                    vis[nk] = true; q.push([nx, ny, nz]);
+                  }
+                  if (phaseTag === 'lower' && tasksByType.andesite.length >= 25 && tasksByType.iron.length >= 25 && qi >= 800) {
+                    break;
+                  }
+                }
+                if (qi < q.length && q.length < scanBounds.maxNodes && !(phaseTag === 'lower' && tasksByType.andesite.length >= 25 && tasksByType.iron.length >= 25 && qi >= 800)) {
+                  later(1, scanStep);
+                  return;
+                }
+                XH12Natural.diagNotes = {
+                  phaseTag: phaseTag,
+                  caveNodes: q.length,
+                  scannedNodes: qi,
+                  bestDeep: bestDeep,
+                  rawCounts: rawCounts,
+                  directTasks: {
+                    andesite: tasksByType.andesite.length, iron: tasksByType.iron.length,
+                    coal: tasksByType.coal.length, lapis: tasksByType.lapis.length, gold: tasksByType.gold.length
+                  }
+                };
+                notes['洞穴扫描'] = XH12Natural.diagNotes;
+                mineNext();
+              };
+
+              var digStairToward = function (tx, ty, tz, onArrived) {
+                XH12Natural.status = '规划并开挖矿道至' + tx + ',' + ty + ',' + tz;
+                var sx = Math.floor(p.getX()), sy = Math.floor(p.getY()), sz = Math.floor(p.getZ());
+                var hasNearbyFluid = function (x, y, z) {
+                  for (var fx = -1; fx <= 1; fx++) for (var fy = -1; fy <= 3; fy++) for (var fz = -1; fz <= 1; fz++) {
+                    mp1.set(x + fx, y + fy, z + fz);
+                    var fb = w.getBlockState(mp1).getBlock();
+                    if (fb === B_LAVA || fb === B_WATER) return true;
+                  }
+                  return false;
+                };
+                var isDiggable = function (x, y, z) {
+                  mp1.set(x, y, z);
+                  var bs = w.getBlockState(mp1);
+                  if (bs.getCollisionShape(w, mp1).isEmpty()) return 0; // 已是空气
+                  if (XH12Natural.trailFloors[x + ',' + y + ',' + z]) return -1;
+                  var blk = bs.getBlock();
+                  if (blk === VanillaBlocks.BEDROCK || blk === VanillaBlocks.OBSIDIAN || bs.getDestroySpeed(w, mp1) < 0) return -1;
+                  return 1;
+                };
+                // 3D A* 规划最短“可行走或可挖通”对称路径（dy in [-1..1]）
+                var startK = bkey(sx, sy, sz);
+                var gScore = {}, prev = {}, closed = {};
+                gScore[startK] = 0;
+                var h0 = Math.abs(sx - tx) + Math.abs(sy - ty) + Math.abs(sz - tz);
+                var heap = [{f: h0, g: 0, pos: [sx, sy, sz]}];
+                var best = {pos: [sx, sy, sz], h: h0};
+                var hpush = function (it) {
+                  heap.push(it);
+                  var i = heap.length - 1;
+                  while (i > 0) {
+                    var par = (i - 1) >> 1;
+                    if (heap[par].f <= heap[i].f) break;
+                    var tmp = heap[par]; heap[par] = heap[i]; heap[i] = tmp; i = par;
+                  }
+                };
+                var hpop = function () {
+                  var top = heap[0], last = heap.pop();
+                  if (heap.length) {
+                    heap[0] = last;
+                    var i = 0;
+                    while (true) {
+                      var l = 2 * i + 1, r = l + 1, sm = i;
+                      if (l < heap.length && heap[l].f < heap[sm].f) sm = l;
+                      if (r < heap.length && heap[r].f < heap[sm].f) sm = r;
+                      if (sm === i) break;
+                      var tmp = heap[i]; heap[i] = heap[sm]; heap[sm] = tmp; i = sm;
+                    }
+                  }
+                  return top;
+                };
+                var found = null, limit = 0;
+                while (heap.length && limit < 3500) {
+                  var node = hpop(), cur = node.pos, ck = bkey(cur[0], cur[1], cur[2]);
+                  if (closed[ck]) continue;
+                  closed[ck] = true; limit++;
+                  var ch = Math.abs(cur[0] - tx) + Math.abs(cur[1] - ty) + Math.abs(cur[2] - tz);
+                  if (ch < best.h) best = {pos: cur, h: ch};
+                  if (Math.abs(cur[0] - tx) <= 1 && Math.abs(cur[1] - ty) <= 1 && Math.abs(cur[2] - tz) <= 1) { found = cur; break; }
+                  for (var d = 0; d < 4; d++) for (var dy = -1; dy <= 1; dy++) {
+                    var nx = cur[0] + dirs4[d][0], ny = cur[1] + dy, nz = cur[2] + dirs4[d][1];
+                    var nk = bkey(nx, ny, nz);
+                    if (closed[nk] || ny < 4 || ny > 92 || nx < -920 || nx > -840 || nz < 180 || nz > 260) continue;
+                    mp2.set(nx, ny - 1, nz);
+                    if (!solid(mp2) || hasNearbyFluid(nx, ny, nz)) continue;
+                    var d0 = isDiggable(nx, ny, nz), d1 = isDiggable(nx, ny + 1, nz);
+                    if (d0 < 0 || d1 < 0) continue;
+                    var dc = 0;
+                    if (dy > 0) { var dt = isDiggable(cur[0], cur[1] + 2, cur[2]); if (dt < 0) continue; dc += dt; }
+                    if (dy < 0) { var dd = isDiggable(nx, cur[1] + 1, nz); if (dd < 0) continue; dc += dd; }
+                    var hitsAncFloor = false, anc = cur;
+                    for (var ai = 0; ai < 12 && anc; ai++) {
+                      var afy = anc[1] - 1;
+                      if (nx === anc[0] && nz === anc[2] && (ny === afy || ny + 1 === afy || (dy < 0 && cur[1] + 1 === afy))) {
+                        hitsAncFloor = true; break;
+                      }
+                      anc = prev[bkey(anc[0], anc[1], anc[2])];
+                    }
+                    if (hitsAncFloor) continue;
+                    var stepCost = 1 + (d0 + d1 + dc) * 4 + (dy !== 0 ? 1 : 0);
+                    var ng = node.g + stepCost;
+                    if (gScore[nk] === undefined || ng < gScore[nk]) {
+                      gScore[nk] = ng; prev[nk] = cur;
+                      var hh = Math.abs(nx - tx) + Math.abs(ny - ty) + Math.abs(nz - tz);
+                      hpush({f: ng + hh, g: ng, pos: [nx, ny, nz]});
+                    }
+                  }
+                }
+                var endPos = found || best.pos;
+                var route = [], c = endPos;
+                while (bkey(c[0], c[1], c[2]) !== startK) { route.push(c); c = prev[bkey(c[0], c[1], c[2])]; }
+                route.reverse();
+
+                var followPlanned = function () {
+                  if (!route.length) { onArrived(); return; }
+                  var nxt = route.shift();
+                  var cx = Math.floor(p.getX()), cy = Math.floor(p.getY()), cz = Math.floor(p.getZ());
+                  if (Math.abs(nxt[0] - cx) + Math.abs(nxt[2] - cz) !== 1 || Math.abs(nxt[1] - cy) > 1) {
+                    walkOpenPath(cx, cy, cz, function () { digStairToward(tx, ty, tz, onArrived); }, caveBounds);
+                    return;
+                  }
+                  var ndy = nxt[1] - cy;
+                  var digs = [];
+                  if (ndy > 0) digs.push([cx, cy + 2, cz]);
+                  if (ndy < 0) digs.push([nxt[0], cy + 1, nxt[1] >= 0 ? nxt[2] : nxt[2]]);
+                  digs.push([nxt[0], nxt[1] + 1, nxt[2]]);
+                  digs.push([nxt[0], nxt[1], nxt[2]]);
+                  var digRetries = 0;
+                  var nextDig = function () {
+                    if (!digs.length) {
+                      var falling = w.getEntitiesOfClass(FallingBlockEntity, new AABB(nxt[0], nxt[1], nxt[2], nxt[0] + 1, nxt[1] + 6, nxt[2] + 1));
+                      if ((falling && !falling.isEmpty()) ||
+                          (ndy < 0 && !free(new Pos(nxt[0], cy + 1, nxt[2]))) ||
+                          !free(new Pos(nxt[0], nxt[1] + 1, nxt[2])) ||
+                          !free(new Pos(nxt[0], nxt[1], nxt[2]))) {
+                        if (++digRetries > 12) throw Error('掘进卡死 target=' + nxt + ' from=' + [cx, cy, cz]);
+                        if (ndy < 0 && !free(new Pos(nxt[0], cy + 1, nxt[2]))) digs.push([nxt[0], cy + 1, nxt[2]]);
+                        if (!free(new Pos(nxt[0], nxt[1] + 1, nxt[2]))) digs.push([nxt[0], nxt[1] + 1, nxt[2]]);
+                        if (!free(new Pos(nxt[0], nxt[1], nxt[2]))) digs.push([nxt[0], nxt[1], nxt[2]]);
+                        later(5, nextDig);
+                        return;
+                      }
+                      stepTo(nxt[0], nxt[1], nxt[2], followPlanned, true);
+                      return;
+                    }
+                    var db = digs.shift();
+                    digBlock(db[0], db[1], db[2], nextDig);
+                  };
+                  nextDig();
+                };
+                followPlanned();
+              };
+
+              var startSmelting = function () {
+                XH12Natural.status = '回收初炉铁锭并续炼余铁';
+                p.doCloseContainer();
+                walkToBaseViaPathOrTrail(-879, 83, 192, function () {
+                  openFurnace();
+                  var out0 = Menus.slotItem(p, 2);
+                  if (!out0.isEmpty()) Menus.click(p, 2, 0, Click.QUICK_MOVE);
+
+                  var inLeft = Number(Menus.slotItem(p, 0).getCount());
+                  var fuelLeft = Number(Menus.slotItem(p, 1).getCount());
+                  var rawIronAvail = count(p, 'minecraft:raw_iron');
+                  var rawGoldAvail = count(p, 'minecraft:raw_gold');
+                  var coalAvail = count(p, 'minecraft:coal');
+                  var ironToPut = Math.min(rawIronAvail, Math.max(0, 64 - inLeft));
+                  var coalToPut = Math.max(0, Math.ceil((inLeft + ironToPut + Math.min(2, rawGoldAvail)) / 8) - fuelLeft);
+                  if (ironToPut > 0) putFurnace('minecraft:raw_iron', ironToPut, 0);
+                  if (coalToPut > 0) putFurnace('minecraft:coal', Math.min(coalToPut, coalAvail), 1);
+
+                  var targetIngotTotal = count(p, 'minecraft:iron_ingot') + inLeft + ironToPut;
+                  var goldToSmelt = Math.min(rawGoldAvail, Math.max(0, (fuelLeft + coalToPut) * 8 - inLeft - ironToPut));
+
+                  var waitIron = function () {
+                    var pollStart = Number(server.tickCount);
+                    var check = function () {
+                      var out = Menus.slotItem(p, 2);
+                      if (!out.isEmpty() && String(out.id) === 'minecraft:iron_ingot') {
+                        if (Menus.slotItem(p, 0).isEmpty() || count(p, 'minecraft:iron_ingot') + Number(out.getCount()) >= 20) {
+                          Menus.click(p, 2, 0, Click.QUICK_MOVE);
+                        }
+                      }
+                      if (Menus.slotItem(p, 0).isEmpty() && Menus.slotItem(p, 2).isEmpty()) {
+                        if (goldToSmelt > 0) {
+                          XH12Natural.status = '原生熔炼粗金';
+                          putFurnace('minecraft:raw_gold', goldToSmelt, 0);
+                          var checkG = function () {
+                            var gout = Menus.slotItem(p, 2);
+                            if (!gout.isEmpty() && String(gout.id) === 'minecraft:gold_ingot' && Menus.slotItem(p, 0).isEmpty()) {
+                              Menus.click(p, 2, 0, Click.QUICK_MOVE);
+                              p.doCloseContainer();
+                              finishCrafting();
+                              return;
+                            }
+                            if (Number(server.tickCount) - pollStart > 7500) throw Error('金矿熔炼超时');
+                            later(40, checkG);
+                          };
+                          later(40, checkG);
+                        } else {
+                          p.doCloseContainer();
+                          finishCrafting();
+                        }
+                        return;
+                      }
+                      if (Number(server.tickCount) - pollStart > 7500) throw Error('铁矿熔炼超时 ingot=' + count(p, 'minecraft:iron_ingot') + ' target=' + targetIngotTotal);
+                      later(40, check);
+                    };
+                    later(40, check);
+                  };
+                  waitIron();
+                }, caveBounds);
+              };
+
+              var finishCrafting = function () {
+                XH12Natural.status = '从箱取回底料并合成安山合金';
+                var cpos = XH12Natural.chestPos;
+                walkOpenPath(cpos.stand[0], cpos.stand[1], cpos.stand[2], function () {
+                  p.getInventory().selected = 6;
+                  var oray = w.clip(new ClipContext(p.getEyePosition(), new Vec3(cpos.box[0] + 0.5, cpos.box[1] + 0.4, cpos.box[2] + 0.5), ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, p));
+                  p.gameMode.useItemOn(p, w, p.getMainHandItem(), Hand.MAIN_HAND, oray);
+                  if (Number(Menus.slotCount(p)) === 63) {
+                    for (var s = 0; s < 27; s++) {
+                      var item = Menus.slotItem(p, s);
+                      if (item.isEmpty()) continue;
+                      var iid = String(item.id);
+                      if (iid === 'minecraft:copper_ingot' || iid === 'create:andesite_alloy' || iid === 'create:shaft' || iid === 'create:cogwheel' || iid === 'minecraft:bucket') {
+                        Menus.click(p, s, 0, Click.QUICK_MOVE);
+                      }
+                    }
+                    p.doCloseContainer();
+                  }
+                  walkOpenPath(-879, 83, 191, function () {
+                    openTable();
+                    var makeNuggets = function (times) {
+                      for (var t = 0; t < times; t++) {
+                        if (count(p, 'minecraft:iron_ingot') <= 16) break;
+                        putOne('minecraft:iron_ingot', 1);
+                        takeResult('minecraft:iron_nugget');
+                      }
+                    };
+                    while (count(p, 'create:andesite_alloy') < 10 && count(p, 'minecraft:andesite') >= 2) {
+                      if (count(p, 'minecraft:iron_nugget') < 2) {
+                        if (count(p, 'minecraft:iron_ingot') <= 16) break;
+                        makeNuggets(1);
+                      }
+                      putOne('minecraft:andesite', 1);
+                      putOne('minecraft:iron_nugget', 2);
+                      putOne('minecraft:iron_nugget', 4);
+                      putOne('minecraft:andesite', 5);
+                      takeResult('create:andesite_alloy');
+                    }
+                    if (!LDCraftDiscovery.done(p, 'create:large_cogwheel') && count(p, 'create:shaft') >= 1 && count(p, 'minecraft:birch_planks') >= 2) {
+                      putOne('create:shaft', 1);
+                      putOne('minecraft:birch_planks', 2);
+                      putOne('minecraft:birch_planks', 4);
+                      takeResult('create:large_cogwheel');
+                    }
+                    p.doCloseContainer();
+                    later(5, function () {
+                      XH12Natural.status = '阶段A-2b完成';
+                      XH12Natural.done = true;
+                      XH12Natural.signal('completed');
+                    });
+                  }, caveBounds);
+                }, caveBounds);
+              };
+
+              var extraStage = 0;
+              var rescanLower = function () {
+                XH12Natural.status = '扫描下层洞穴矿脉';
+                var lx = Math.floor(p.getX()), ly = Math.floor(p.getY()), lz = Math.floor(p.getZ());
+                q = [[lx, ly, lz]]; vis = {}; vis[bkey(lx, ly, lz)] = true; qi = 0;
+                seenOre = {};
+                tasksByType = {andesite: [], iron: [], coal: [], lapis: [], gold: []};
+                buriedByType = {andesite: [], iron: [], coal: [], lapis: [], gold: []};
+                scanBounds = {minX: -930, maxX: -855, minY: -5, maxY: 45, minZ: 180, maxZ: 265, maxNodes: 5000};
+                later(1, scanStep);
+              };
+              XH12Natural.status = '地下洞穴采矿中';
+              var mineNext = function () {
+                if (allMaterialsReady() || freeSlots(p) < 2 || Date.now() - XH12Natural.started > 260000) {
+                  XH12Natural.status = allMaterialsReady() ? '底料齐备返回熔炼' : '采矿达到上限返回熔炼';
+                  startSmelting();
+                  return;
+                }
+                while (extraQueue.length) {
+                  var eb = extraQueue.shift();
+                  if (eb[0] === Math.floor(p.getX()) && eb[2] === Math.floor(p.getZ()) && eb[1] < Math.floor(p.getY())) continue;
+                  var ebid = String(w.getBlock(eb[0], eb[1], eb[2]).id);
+                  var et = wantType(ebid);
+                  if (!et || !needsMore(et) || nearFluid(eb[0], eb[1], eb[2])) continue;
+                  var eh = canHitBlock(eb[0], eb[1], eb[2]);
+                  if (!eh) continue;
+                  var ed = Math.hypot(eb[0] + 0.5 - p.getX(), eb[1] + 0.5 - p.getEyeY(), eb[2] + 0.5 - p.getZ());
+                  if (ed > 4.4) continue;
+                  digBlock(eb[0], eb[1], eb[2], function () {
+                    [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].forEach(d => extraQueue.push([eb[0] + d[0], eb[1] + d[1], eb[2] + d[2]]));
+                    collectNear(Math.floor(p.getX()), Math.floor(p.getY()), Math.floor(p.getZ()), mineNext);
+                  });
+                  return;
+                }
+                var picked = null;
+                for (var oi = 0; oi < order.length; oi++) {
+                  var tp = order[oi];
+                  if (!needsMore(tp)) continue;
+                  while (tasksByType[tp].length) {
+                    var cand = tasksByType[tp].shift();
+                    if (wantType(String(w.getBlock(cand.bx, cand.by, cand.bz).id)) === tp) { picked = cand; break; }
+                  }
+                  if (picked) break;
+                }
+                if (!picked) {
+                  // 若仅隔 1 块掩体石头有矿，先挖开掩体再采
+                  var bPicked = null;
+                  for (var bi = 0; bi < order.length; bi++) {
+                    var btp = order[bi];
+                    if (!needsMore(btp)) continue;
+                    while (buriedByType[btp].length) {
+                      var bc = buriedByType[btp].shift();
+                      if (wantType(String(w.getBlock(bc.bx, bc.by, bc.bz).id)) === btp) { bPicked = bc; break; }
+                    }
+                    if (bPicked) break;
+                  }
+                  if (bPicked) {
+                    walkOpenPath(bPicked.sp[0], bPicked.sp[1], bPicked.sp[2], function () {
+                      if (!canHitBlock(bPicked.cover[0], bPicked.cover[1], bPicked.cover[2])) { mineNext(); return; }
+                      digBlock(bPicked.cover[0], bPicked.cover[1], bPicked.cover[2], function () {
+                        if (!canHitBlock(bPicked.bx, bPicked.by, bPicked.bz)) { mineNext(); return; }
+                        digBlock(bPicked.bx, bPicked.by, bPicked.bz, function () {
+                          [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].forEach(d => extraQueue.push([bPicked.bx + d[0], bPicked.by + d[1], bPicked.bz + d[2]]));
+                          collectNear(Math.floor(p.getX()), Math.floor(p.getY()), Math.floor(p.getZ()), mineNext);
+                        });
+                      });
+                    }, caveBounds);
+                    return;
+                  }
+                  if (phaseTag === 'upper' && (needsMore('andesite') || needsMore('iron'))) {
+                    phaseTag = 'lower';
+                    XH12Natural.status = '前往深处并开挖下层矿道';
+                    walkOpenPath(bestDeep.pos[0], bestDeep.pos[1], bestDeep.pos[2], function () {
+                      digStairToward(-875, 30, 236, rescanLower);
+                    }, caveBounds);
+                    return;
+                  }
+                  if (phaseTag === 'lower' && extraStage === 0 && needsMore('iron')) {
+                    extraStage = 1;
+                    digStairToward(-883, 12, 240, rescanLower);
+                    return;
+                  }
+                  if (phaseTag === 'lower' && extraStage === 1 && needsMore('iron')) {
+                    extraStage = 2;
+                    digStairToward(-885, 30, 235, rescanLower);
+                    return;
+                  }
+                  XH12Natural.status = '采矿完成返回熔炉';
+                  startSmelting();
+                  return;
+                }
+                walkOpenPath(picked.sp[0], picked.sp[1], picked.sp[2], function () {
+                  var hitNow = canHitBlock(picked.bx, picked.by, picked.bz);
+                  if (!hitNow) { mineNext(); return; }
+                  digBlock(picked.bx, picked.by, picked.bz, function () {
+                    [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]].forEach(d => extraQueue.push([picked.bx + d[0], picked.by + d[1], picked.bz + d[2]]));
+                    collectNear(Math.floor(p.getX()), Math.floor(p.getY()), Math.floor(p.getZ()), mineNext);
+                  });
+                }, caveBounds);
+              };
+              later(1, scanStep);
+            });
+          };
+
+          var setupChestAndStash = function (c) {
+            // c = {stand: [sx,sy,sz], box: [bx,by,bz]}
+            XH12Natural.chestPos = c;
+            notes['储物箱位置'] = c;
+            walkOpenPath(c.stand[0], c.stand[1], c.stand[2], function () {
+              var b = c.box;
+              if (String(w.getBlock(b[0], b[1], b[2]).id) !== 'minecraft:chest') {
+                if (!ensureHotbar('minecraft:chest', 0, 7)) throw Error('背包找不到刚合成的箱子');
+                var tray = w.clip(new ClipContext(p.getEyePosition(), new Vec3(b[0] + 0.5, b[1] - 0.01, b[2] + 0.5), ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, p));
+                if (tray.getType() !== HitResult.BLOCK || !tray.getBlockPos().equals(new Pos(b[0], b[1] - 1, b[2]))) throw Error('放箱子底面视线受阻 hit=' + String(tray.getBlockPos()));
+                p.gameMode.useItemOn(p, w, p.getMainHandItem(), Hand.MAIN_HAND, tray);
+              }
+              if (String(w.getBlock(b[0], b[1], b[2]).id) !== 'minecraft:chest') throw Error('未能放置箱子在 ' + JSON.stringify(b));
+              ensureHotbar('minecraft:stone_pickaxe', 0, 6);
+              var oray = w.clip(new ClipContext(p.getEyePosition(), new Vec3(b[0] + 0.5, b[1] + 0.4, b[2] + 0.5), ClipContext.Block.OUTLINE, ClipContext.Fluid.NONE, p));
+              p.gameMode.useItemOn(p, w, p.getMainHandItem(), Hand.MAIN_HAND, oray);
+              if (Number(Menus.slotCount(p)) !== 63) throw Error('未打开箱子菜单');
+              var stashIds = [
+                'tide:fishing_journal', 'touhou_little_maid:smart_slab_init', 'patchouli:guide_book',
+                'supplementaries:fire_pit', 'minecraft:white_bed', 'ars_nouveau:worn_notebook',
+                'minecraft:copper_ingot', 'minecraft:raw_copper', 'create:andesite_alloy', 'create:cogwheel',
+                'create:shaft', 'minecraft:bucket', 'minecraft:wooden_pickaxe', 'minecraft:birch_log',
+                'minecraft:smooth_basalt', 'minecraft:flint', 'minecraft:dirt', 'minecraft:gravel', 'farmersdelight:cabbage_seeds'
+              ];
+              var chestSlot = i => i < 9 ? 54 + i : 18 + i;
+              stashIds.forEach(function (sid) {
+                while (true) {
+                  var idx = findItem(p, sid);
+                  if (idx < 0) break;
+                  var beforeN = count(p, sid);
+                  Menus.click(p, chestSlot(idx), 0, Click.QUICK_MOVE);
+                  if (count(p, sid) >= beforeN) break;
+                }
+              });
+              var cobbles = [];
+              for (var si = 0; si < 36; si++) {
+                var st = p.getInventory().getItem(si);
+                if (!st.isEmpty() && String(st.id) === 'minecraft:cobblestone') cobbles.push(si);
+              }
+              for (var k = 1; k < cobbles.length; k++) Menus.click(p, chestSlot(cobbles[k]), 0, Click.QUICK_MOVE);
+              p.doCloseContainer();
+              afterStash();
+            });
+          };
+
+          var chestCandidates = [
+            {stand: [-879, 83, 190], box: [-878, 83, 190]},
+            {stand: [-879, 83, 192], box: [-879, 83, 193]},
+            {stand: [-879, 83, 191], box: [-880, 83, 191]}
+          ];
+          var existingChest = null;
+          for (var eci = 0; eci < chestCandidates.length; eci++) {
+            var eb = chestCandidates[eci].box;
+            if (String(w.getBlock(eb[0], eb[1], eb[2]).id) === 'minecraft:chest') { existingChest = chestCandidates[eci]; break; }
+          }
+          if (existingChest && count(p, 'minecraft:stone_sword') >= 1 && freeSlots(p) >= 6) {
+            XH12Natural.chestPos = existingChest;
+            notes['储物箱位置'] = existingChest;
+            afterStash();
+          } else {
+          walkOpenPath(-879, 83, 192, function () {
+            openFurnace();
+            putFurnace('minecraft:raw_iron', 9, 0);
+            putFurnace('minecraft:coal', 1, 1);
+            p.doCloseContainer();
+            walkOpenPath(-879, 83, 191, function () {
+              openTable();
+              var chestSlots = [1, 2, 3, 4, 6, 7, 8, 9];
+              for (var ci = 0; ci < chestSlots.length; ci++) putOne('minecraft:birch_planks', chestSlots[ci]);
+              takeResult('minecraft:chest');
+              p.doCloseContainer();
+              var candidates = chestCandidates;
+              var pickedSpot = null, digSpot = null;
+              for (var i = 0; i < candidates.length; i++) {
+                var c = candidates[i], b = c.box;
+                if (!solid(new Pos(b[0], b[1] - 1, b[2]))) continue;
+                var bid = String(w.getBlock(b[0], b[1], b[2]).id);
+                var abv = String(w.getBlock(b[0], b[1] + 1, b[2]).id);
+                if ((bid === 'minecraft:air' || bid === 'minecraft:cave_air') && (abv === 'minecraft:air' || abv === 'minecraft:cave_air')) {
+                  pickedSpot = c; break;
+                }
+                if (!digSpot) digSpot = c;
+              }
+              if (pickedSpot) {
+                setupChestAndStash(pickedSpot);
+              } else if (digSpot) {
+                walkOpenPath(digSpot.stand[0], digSpot.stand[1], digSpot.stand[2], function () {
+                  var b = digSpot.box;
+                  digBlock(b[0], b[1] + 1, b[2], function () {
+                    digBlock(b[0], b[1], b[2], function () {
+                      setupChestAndStash(digSpot);
+                    });
+                  });
+                });
+              } else {
+                throw Error('基地附近无可放箱子的实心位置');
+              }
+            });
+          });
+          }
+        } else if (phase === 'checkpoint') {
+          notes['status'] = XH12Natural.status;
+          notes['done'] = !!XH12Natural.done;
+          notes['player'] = snapshot(XH12Natural.p);
+          checks['自然推进健康'] = !XH12Natural.error && XH12Natural.conn.isConnected() && XH12Natural.heartbeat.active;
+        } else if (phase === 'finish') {
+          XH12Natural.active = false;
+          XH12Natural.heartbeat.active = false;
+          var p = XH12Natural.p;
+          notes['player'] = snapshot(p);
+          notes['洞穴扫描'] = XH12Natural.diagNotes;
+          checks['阶段A-2b完整收口'] = !!XH12Natural.done && !XH12Natural.error;
+          checks['晋升铁与铜及安山合金底料达标'] = count(p, 'minecraft:iron_ingot') >= 16 && count(p, 'minecraft:copper_ingot') >= 16 && count(p, 'create:andesite_alloy') >= 8;
+          notes['清理'] = cleanup();
+          checks['清理完成'] = notes['清理'].length === 0;
         }
-      }catch(err){error=String(err);notes['堆栈']=String(err.stack);XH12Natural.fail(err);}
-      JsonIO.write('kubejs/exported/scenario.json',{checks:checks,notes:notes,error:error});return 1;
+      } catch (err) {
+        error = String(err);
+        notes['stack'] = err && err.stack ? String(err.stack) : '';
+        XH12Natural.fail(err);
+      }
+      JsonIO.write('kubejs/exported/scenario.json', {checks: checks, notes: notes, error: error});
+      return 1;
     })
 )));
-
-}

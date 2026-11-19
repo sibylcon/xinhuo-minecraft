@@ -32,6 +32,203 @@ def named_kb(path, names):
     return values
 
 
+HOST_CPU_FIELDS = ('user', 'nice', 'system', 'idle', 'iowait',
+                   'irq', 'softirq', 'steal', 'guest', 'guest_nice')
+
+
+def unknown_cpu(reason=None):
+    return {'status': 'unknown', 'reason': reason} if reason else {'status': 'unknown'}
+
+
+def cpu_clock_ticks():
+    try:
+        return int(os.sysconf('SC_CLK_TCK'))
+    except (AttributeError, OSError, TypeError, ValueError):
+        return None
+
+
+def proc_stat_suffix(raw):
+    if not raw or ') ' not in raw:
+        return None
+    return raw.rsplit(') ', 1)[1].split()
+
+
+def process_cpu(fields, expected_starttime):
+    if fields is None or len(fields) < 20:
+        return unknown_cpu('/proc进程stat字段不足')
+    try:
+        starttime = int(fields[19])
+        utime = int(fields[11])
+        stime = int(fields[12])
+    except (TypeError, ValueError):
+        return unknown_cpu('/proc进程CPU或启动字段不是整数')
+    if str(starttime) != expected_starttime or utime < 0 or stime < 0:
+        return unknown_cpu('进程启动标识改变或CPU计数无效')
+    return {'status': 'observed', 'starttime_ticks': starttime, 'utime_ticks': utime, 'stime_ticks': stime}
+
+
+def visible_cpu(path='/proc/stat'):
+    raw = text(path)
+    if raw is None:
+        return unknown_cpu('/proc/stat不可读')
+    tokens = raw.splitlines()[0].split() if raw.splitlines() else []
+    if not tokens or tokens[0] != 'cpu' or len(tokens) < 5:
+        return unknown_cpu('/proc/stat缺少可验证的cpu聚合行')
+    try:
+        values = [int(value) for value in tokens[1:]]
+    except ValueError:
+        return unknown_cpu('/proc/stat的cpu聚合字段不是整数')
+    if any(value < 0 for value in values):
+        return unknown_cpu('/proc/stat的cpu聚合计数无效')
+    return {'status': 'observed', 'ticks': dict(zip(HOST_CPU_FIELDS, values))}
+
+
+def read_comm(path):
+    try:
+        return path.read_text().rstrip('\n')
+    except (OSError, UnicodeError):
+        return None
+
+
+def find_server_thread(proc):
+    task_dir = proc / 'task'
+    try:
+        tids = sorted(int(path.name) for path in task_dir.iterdir() if path.name.isdigit())
+    except OSError:
+        return None, '任务目录不可读'
+    exact = []
+    for tid in tids:
+        comm = read_comm(task_dir / str(tid) / 'comm')
+        if comm is None:
+            return None, '存在不可读任务comm，无法确认唯一性'
+        elif comm == 'Server thread':
+            exact.append(tid)
+    if len(exact) != 1:
+        return None, 'Server thread精确comm匹配数不为1'
+    return exact[0], None
+
+
+def thread_identity(task):
+    seen = []
+    for _ in range(2):
+        comm = read_comm(task / 'comm')
+        fields = proc_stat_suffix(text(task / 'stat'))
+        if comm is None or fields is None or len(fields) < 20:
+            return None
+        try:
+            starttime = int(fields[19])
+        except ValueError:
+            return None
+        if starttime < 0:
+            return None
+        seen.append((comm, starttime))
+    return seen[0] if seen[0] == seen[1] else None
+
+
+def server_thread_schedstat(proc, state):
+    if state.get('tid') is None:
+        tid, error = find_server_thread(proc)
+        if error:
+            return unknown_cpu('Server thread未绑定: ' + error)
+        identity = thread_identity(proc / 'task' / str(tid))
+        if identity is None or identity[0] != 'Server thread':
+            return unknown_cpu('Server thread绑定身份不稳定')
+        state.update(tid=tid, starttime_ticks=identity[1])
+    task = proc / 'task' / str(state['tid'])
+    before = thread_identity(task)
+    if (before is None or before[0] != 'Server thread'
+            or before[1] != state['starttime_ticks']):
+        return unknown_cpu('已绑定Server thread身份不可读或改变')
+    raw = text(task / 'schedstat')
+    if raw is None:
+        return unknown_cpu('Server thread的schedstat不可读')
+    values = raw.split()
+    try:
+        numbers = [int(value) for value in values]
+        if len(numbers) != 3 or any(value < 0 for value in numbers):
+            raise ValueError
+    except ValueError:
+        return unknown_cpu('Server thread的schedstat残缺或计数无效')
+    if thread_identity(task) != before:
+        return unknown_cpu('schedstat读取前后Server thread身份改变')
+    return {'status': 'observed', 'tid': state['tid'], 'starttime_ticks': state['starttime_ticks'],
+            'time_on_cpu_ns': numbers[0], 'runqueue_wait_ns': numbers[1],
+            'timeslices': numbers[2]}
+
+
+CGROUP_SCOPE = '仅限测试namespace内该直接组，上级范围unknown'
+
+
+def cgroup_candidate(proc, pid, root):
+    raw = text(proc / 'cgroup')
+    lines = raw.splitlines() if raw else []
+    if len(lines) != 1 or not lines[0].startswith('0::/'):
+        return None, None, 'cgroup不是单条统一v2绝对路径'
+    membership = lines[0][3:]
+    parts = membership.split('/')[1:]
+    if (membership.startswith('//') or '\0' in membership
+            or (membership != '/' and any(part in ('', '.', '..') for part in parts))):
+        return None, None, 'cgroup路径不安全'
+    try:
+        root_path = Path(root).resolve(strict=True)
+        if not (root_path / 'cgroup.controllers').is_file():
+            return None, None, 'cgroup.controllers不存在'
+        handle = (root_path / membership.lstrip('/')).resolve(strict=True)
+        handle.relative_to(root_path)
+        pids = {int(line) for line in (text(handle / 'cgroup.procs') or '').splitlines()}
+    except (OSError, RuntimeError, ValueError):
+        return None, None, 'cgroup句柄或成员不可验证'
+    if not handle.is_dir() or pid not in pids:
+        return None, None, 'cgroup.procs不含目标PID'
+    return membership, str(handle), None
+
+
+def cgroup_cpu_values(handle):
+    cpu_max = text(Path(handle) / 'cpu.max')
+    values = cpu_max.split() if cpu_max else []
+    if (len(values) != 2 or not values[1].isdigit() or int(values[1]) <= 0
+            or (values[0] != 'max' and not (values[0].isdigit() and int(values[0]) > 0))):
+        return None, 'cpu.max不可读或值无效'
+    cpu_stat = text(Path(handle) / 'cpu.stat')
+    seen = set()
+    for line in cpu_stat.splitlines() if cpu_stat else []:
+        values = line.split()
+        if len(values) != 2 or values[0] in seen or not values[1].isdigit():
+            return None, 'cpu.stat残缺、非整数或键重复'
+        seen.add(values[0])
+    if 'usage_usec' not in seen:
+        return None, 'cpu.stat缺少usage_usec'
+    return {'cpu_max': cpu_max, 'cpu_stat': cpu_stat}, None
+
+
+def discover_cgroup(proc, pid, root='/sys/fs/cgroup'):
+    membership, handle, error = cgroup_candidate(proc, pid, root)
+    if not error:
+        _, error = cgroup_cpu_values(handle)
+    if error:
+        return {'status': 'unknown', 'scope': CGROUP_SCOPE, 'reason': error}
+    return {'status': 'observed', 'membership': membership, 'actual_handle': handle, 'scope': CGROUP_SCOPE}
+
+
+def sample_cgroup_cpu(proc, pid, info, root='/sys/fs/cgroup'):
+    if info.get('status') != 'observed':
+        return None
+    membership, handle, error = cgroup_candidate(proc, pid, root)
+    if error:
+        return unknown_cpu(error)
+    if membership != info['membership'] or handle != info['actual_handle']:
+        return unknown_cpu('cgroup成员或实际句柄改变')
+    values, error = cgroup_cpu_values(handle)
+    return unknown_cpu(error) if error else {'status': 'observed', **values}
+
+
+def sched_schedstats_control(path='/proc/sys/kernel/sched_schedstats'):
+    raw = text(path)
+    if raw is None:
+        return {'path': str(path), 'readable': False}
+    return {'path': str(path), 'readable': True, 'value': int(raw) if raw in ('0', '1') else None}
+
+
 def world_bytes(root):
     total, files, errors = 0, 0, 0
     walk_errors = []
@@ -143,18 +340,32 @@ def main():
     if '/' in args.iface or args.iface in ('.', '..'):
         ap.error('iface必须是单个网卡名')
     initial_stat = text(proc / 'stat')
-    if not initial_stat or ') ' not in initial_stat or len(initial_stat.rsplit(') ', 1)[1].split()) < 20:
+    initial_fields = proc_stat_suffix(initial_stat)
+    if initial_fields is None or len(initial_fields) < 20:
         ap.error('无法读取进程启动标识')
-    process_start_ticks = initial_stat.rsplit(') ', 1)[1].split()[19]
+    process_start_ticks = initial_fields[19]
+    try:
+        int(process_start_ticks)
+    except ValueError:
+        ap.error('无法读取进程启动标识')
     # Command line may contain credentials; only capture JVM heap flags, not raw arguments.
     try:
         argv = (proc / 'cmdline').read_bytes().split(b'\0')
         heap_flags = [x.decode(errors='replace') for x in argv if x.startswith((b'-Xms', b'-Xmx'))]
     except OSError:
         heap_flags = []
+    clock_ticks = cpu_clock_ticks()
+    server_thread = {'tid': None, 'starttime_ticks': None}
+    cpu_info = {'enabled': True, 'clock_ticks_per_second': clock_ticks,
+                'clock_ticks_source': "os.sysconf('SC_CLK_TCK')",
+                'server_thread': server_thread,
+                'cgroup': discover_cgroup(proc, args.pid),
+                'sched_schedstats': sched_schedstats_control(),
+                'thread_wait_meaning': 'schedstat为原始累计值；零等待或控制不可用均不能证明无争抢'}
     result = {'version': 1, 'pid': args.pid, 'iface': args.iface,
               'start_epoch_ms': int(time.time() * 1000), 'heap_flags': heap_flags, 'proc_start_ticks': process_start_ticks,
               'scope': '主机网卡聚合，含SSH和其他业务；内存连接不表示真实客户端带宽',
+              'cpu_info': cpu_info,
               'samples': [], 'world_samples': [], 'jstat_lines': [], 'errors': [],
               'proc_exit_seen': False, 'interrupted': False,
               'scenario_status': None, 'scenario_status_errors': []}
@@ -182,7 +393,7 @@ def main():
             if not current_stat or ') ' not in current_stat:
                 result['proc_exit_seen'] = True
                 break
-            fields = current_stat.rsplit(') ', 1)[1].split()
+            fields = proc_stat_suffix(current_stat)
             if len(fields) < 20 or fields[19] != process_start_ticks:
                 result['errors'].append('PID启动标识改变，拒绝将新进程混入样本')
                 break
@@ -195,7 +406,12 @@ def main():
                     except ValueError:
                         return None
                 row = {'elapsed_s': round(now-start, 3), 'epoch_ms': int(time.time()*1000),
-                       'tx_bytes': counter('tx_bytes'), 'rx_bytes': counter('rx_bytes')}
+                       'tx_bytes': counter('tx_bytes'), 'rx_bytes': counter('rx_bytes'),
+                       'process_cpu': process_cpu(fields, process_start_ticks),
+                       'visible_cpu': visible_cpu(),
+                       'server_thread_schedstat': server_thread_schedstat(proc, server_thread)}
+                if cpu_info['cgroup']['status'] == 'observed':
+                    row['cgroup_cpu'] = sample_cgroup_cpu(proc, args.pid, cpu_info['cgroup'])
                 row.update(named_kb(proc/'status', {'VmRSS','VmHWM','VmSwap'}))
                 row.update(named_kb('/proc/meminfo', {'MemTotal','MemAvailable','SwapTotal','SwapFree'}))
                 result['samples'].append(row)

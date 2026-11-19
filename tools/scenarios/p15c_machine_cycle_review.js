@@ -66,6 +66,21 @@ ServerEvents.commandRegistry(event => event.register(event.commands.literal('ld-
       function selectEmpty(player) {
         var inv=player.getInventory(),slot=-1;
         for (var i=0;i<9;i++) if (inv.getItem(i).isEmpty()) {slot=i;break;}
+        if (slot<0) {
+          var bag=-1, move=-1;
+          for (var j=9;j<36;j++) if (inv.getItem(j).isEmpty()) {bag=j;break;}
+          if (bag>=0) {
+            for (var k=0;k<9;k++) {
+              var id=String(inv.getItem(k).id);
+              if (id!=='minecraft:iron_ingot'&&id!=='create:iron_sheet'&&id!=='create:mechanical_press') {move=k;break;}
+            }
+          }
+          if (bag>=0&&move>=0) {
+            inv.setItem(bag,inv.getItem(move).copy());
+            inv.setItem(move,Item.of('minecraft:air'));
+            slot=move;
+          }
+        }
         if (slot<0) throw Error('热栏没有空槽，拒绝覆盖已有物品');
         inv.selected=slot;
         return slot;
@@ -138,6 +153,16 @@ ServerEvents.commandRegistry(event => event.register(event.commands.literal('ld-
           ownerStage:Number(LDLevel.stage(s.owner)),memberStatus:memberStatus};
         });
       }
+      function light() {
+        // 周期中只读原生压机/置物台的状态，避免每 tick 做分类、身份和库存全扫；
+        // 临界点再取一次完整差额快照，所有业务断言仍用完整前后数据。
+        var press=world.getBlockEntity(s.pressPos),depot=world.getBlockEntity(s.depotPos);
+        if (!press||!depot) throw Error('压机或置物台缺失');
+        var b=press.getPressingBehaviour();
+        return {serverTick:Number(server.tickCount),running:!!b.running,runningTicks:Number(b.runningTicks),
+          mode:String(b.mode),speed:Number(press.getSpeed()),held:String(depot.getHeldItem().id),
+          heldCount:Number(depot.getHeldItem().getCount())};
+      }
       function modifyOffline() {
         var before=Disk.readOffline(server,s.memberUuid);
         if (String(before.getString('status'))!=='READ_OK') throw Error('离线档读取失败');
@@ -153,10 +178,10 @@ ServerEvents.commandRegistry(event => event.register(event.commands.literal('ld-
       function tick() {
         if (Number(server.tickCount)%20===0) s.keep.forEach(scanConnection);
         if (s.mode==='first_watch') {
-          var a=snapshot();
+          var a=light();
           if (a.running && a.mode==='BELT' && a.runningTicks>=100 && a.runningTicks<120 &&
-              a.speed!==0 && a.items.iron===1 && a.items.sheet===0) {
-            s.firstBefore=a;level(s.member,0);s.firstImmediately=snapshot();s.mode='first_paused';
+              a.speed!==0 && a.held==='minecraft:iron_ingot' && a.heldCount===1) {
+            s.firstBefore=snapshot();level(s.member,0);s.firstImmediately=snapshot();s.mode='first_paused';
           }
         } else if (s.mode==='first_paused') {
           if (!s.firstReady && Number(server.tickCount)-s.firstBefore.serverTick>=20) s.firstReady=snapshot();
@@ -168,10 +193,10 @@ ServerEvents.commandRegistry(event => event.register(event.commands.literal('ld-
             s.mode='second_watch';
           }
         } else if (s.mode==='second_watch') {
-          var b=snapshot();
-          if (b.running && b.mode==='BELT' && b.runningTicks>=100 && b.runningTicks<120 &&
-              b.speed!==0 && b.items.iron===1 && b.items.sheet===1) {
-            s.secondBefore=b;s.fileChange=modifyOffline();s.secondImmediately=snapshot();s.mode='second_paused';
+          var c=light();
+          if (c.running && c.mode==='BELT' && c.runningTicks>=100 && c.runningTicks<120 &&
+              c.speed!==0 && c.held==='minecraft:iron_ingot' && c.heldCount===1) {
+            s.secondBefore=snapshot();s.fileChange=modifyOffline();s.secondImmediately=snapshot();s.mode='second_paused';
           }
         } else if (s.mode==='second_paused') {
           if (!s.secondReady && Number(server.tickCount)-s.secondBefore.serverTick>=20) s.secondReady=snapshot();

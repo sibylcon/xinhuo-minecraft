@@ -1,0 +1,39 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABC",
+    "DEF",
+    "GH "
+  ],
+  "key": {
+    "A": {
+      "item": "apotheosis:timeworn_fabric"
+    },
+    "B": {
+      "item": "apotheosis:timeworn_fabric"
+    },
+    "C": {
+      "item": "apotheosis:timeworn_fabric"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "E": {
+      "item": "minecraft:obsidian"
+    },
+    "F": {
+      "item": "minecraft:iron_ingot"
+    },
+    "G": {
+      "item": "minecraft:leather"
+    },
+    "H": {
+      "item": "minecraft:amethyst_shard"
+    }
+  },
+  "result": {
+    "id": "kubejs:enhancement_universal_6",
+    "count": 1
+  }
+}

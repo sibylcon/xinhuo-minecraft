@@ -6,6 +6,7 @@ var XHMachineHelp = (() => {
   var Teams = Java.loadClass('dev.ftb.mods.ftbteams.api.FTBTeamsAPI');
   var CERTIFICATES = 'xh11_machine_certificates_v1';
   var reasons = {
+    RULE_COMPAT_UNAVAILABLE: '旧证兼容基准不可核；离线资格暂停，旧证与意向保留，请管理员核对本包文件。',
     FILE_CHANGED: '存档已变化，旧证书不能沿用；须本人上线核定资格后正常下线重签。',
     LOWER_BOUND_UNAVAILABLE: '当前存档无法证明证书记载的资格下界；须本人上线核定，不能按旧阶恢复。',
     INVALID_CERTIFICATE_STORE: '证书记录结构异常；请管理员保留记录排查，不可清空记录强行放行。',

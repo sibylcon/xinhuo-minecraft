@@ -5,11 +5,11 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const vm=require('node:vm');
 const crypto=require('node:crypto');
-const {spawnSync}=require('node:child_process');
+const {spawnSync,execFileSync}=require('node:child_process');
 const path=require('node:path');
 const root=path.resolve(__dirname,'../..');
-const source=path.join(root,'tools/scenarios/xh12_growth.js');
-const S=require(source),tests=[];
+const contract='tools/scripts/xh12_mining_contract.cjs';
+const S=require(path.join(root,contract)),tests=[];
 const from=[0,83,0],to=[0,82,-1];
 function world(overrides={},roof=87){
   return q=>{const k=q.join(',');if(Object.hasOwn(overrides,k))return S.cell(overrides[k]);
@@ -66,13 +66,14 @@ test('掉落未拾/已拾/实体消失如实分列，不补库存不认领实体
     const a=S.drops(before,before,e,e),b=S.drops(before,{'minecraft:cobblestone':126},e,[]),c=S.drops(before,before,e,[]);
     assert.equal(a.inventoryDelta['minecraft:cobblestone'],0);assert.equal(b.inventoryDelta['minecraft:cobblestone'],1);assert.equal(c.inventoryDelta['minecraft:cobblestone'],0);
     assert.deepEqual(before,{'minecraft:cobblestone':125});assert.equal(e[0].age,23);return {unpicked:a,inventoryIncrease:b,missingEntity:c};});
-test('真实入口所有phase均先硬停止，不加载玩家/信号/动作', {phases:['setup','client','resume','start','checkpoint','finish']},()=>{
+test('P20归档入口所有phase均先硬停止，不加载玩家/信号/动作', {phases:['setup','client','resume','start','checkpoint','finish']},()=>{
     let execute,registry=0;
     const chain={then(){return this;},requires(){return this;},executes(fn){execute=fn;return this;}};
     const context={ServerEvents:{commandRegistry(fn){registry++;fn({register(){},commands:{literal(){return chain;},argument(){return chain;}}});}},
       Java:{loadClass(name){assert.equal(name,'com.mojang.brigadier.arguments.StringArgumentType');return {word(){return {};}};}},
       JsonIO:{write(){throw Error('禁止调用JsonIO');}}};
-    vm.runInNewContext(fs.readFileSync(source,'utf8'),context,{timeout:1000});assert.equal(registry,1);
+    const archived=execFileSync('git',['show','b211ae0:tools/scenarios/xh12_growth.js'],{cwd:root,encoding:'utf8'});
+    vm.runInNewContext(archived,context,{timeout:1000});assert.equal(registry,1);
     const phases=['setup','client','resume','start','checkpoint','finish'];
     for(const phase of phases)assert.throws(()=>execute({phase}),/P20两轮真实失败止线/);
     return {refused:phases,playerLoads:0,worldActions:0};});
@@ -87,9 +88,9 @@ for(const [name,steps] of Object.entries(input.routes)){
 }
 const sha=p=>crypto.createHash('sha256').update(fs.readFileSync(path.join(root,p))).digest('hex');
 const report={性质:'纯脚本离线控制反证及只读局部NBT；不等于Minecraft物理、原生动作或独立验收',
-  时间:new Date().toISOString(),真实测试失败累计:2,真实测试止线:'保持；所有phase硬拒绝',limits:S.limits,
+  时间:new Date().toISOString(),真实测试失败累计:2,归档原生适配:'P20所有phase硬拒绝，现行入口由场景预检验证',limits:S.limits,
   passed:tests.length,tests,candidateInput:input,candidateResults,source_sha256:Object.fromEntries([
-    'tools/scenarios/xh12_growth.js','tools/scripts/test_xh12_mining_safety.js','tools/scripts/xh12_local_candidates.py',
+    contract,'tools/scripts/test_xh12_mining_safety.js','tools/scripts/xh12_local_candidates.py',
     'tools/scripts/hub_terrain.py','tools/scripts/hub_city.py'].map(p=>[p,sha(p)]))};
 if(process.argv.includes('--json'))process.stdout.write(JSON.stringify(report,null,2)+'\n');
 else console.log(JSON.stringify({passed:tests.length,candidates:candidateResults.map(r=>({name:r.name,complete:r.complete,firstStop:r.results.find(s=>!s.result.ok)?.result}))},null,2));

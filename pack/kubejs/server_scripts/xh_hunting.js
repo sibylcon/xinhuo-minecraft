@@ -12,6 +12,7 @@ var XHHunting = (() => {
   var SpawnerData = Java.loadClass('net.minecraft.world.level.biome.MobSpawnSettings$SpawnerData');
   var LootrBlock = Java.loadClass('noobanidus.mods.lootr.common.api.data.blockentity.ILootrBlockEntity');
   var TriState = Java.loadClass('net.neoforged.neoforge.common.util.TriState');
+  var PlacementResult = Java.loadClass('net.neoforged.neoforge.event.entity.living.MobSpawnEvent$SpawnPlacementCheck$Result');
   var mark = 'xh6_hunting_drop_v1';
   function inDimension(level) { return !!level && String(level.dimension) === cfg.dimension; }
   function area(level, pos) {
@@ -23,9 +24,13 @@ var XHHunting = (() => {
   function position(entity) { return entity ? area(entity.level, entity.blockPosition()) : null; }
   function sector(region, pos) {
     if (!region || !region.rule.sectors) return null;
-    return region.rule.sectors.filter(row => Number(pos.z) >= row.min_z && Number(pos.z) <= row.max_z)[0] || null;
+    // AT1：可选采集带以小矩形优先匹配；未配置X界的旧南北路线仍按原Z界。
+    return region.rule.sectors.filter(row =>
+      Number(pos.z) >= row.min_z && Number(pos.z) <= row.max_z &&
+      (row.min_x === undefined || Number(pos.x) >= row.min_x) &&
+      (row.max_x === undefined || Number(pos.x) <= row.max_x))[0] || null;
   }
-  // 仅双线遗迹替换自然候选；沿原生暗度/落脚/数量上限，不主动召怪或逐tick补怪。
+  // 仅配置的遗迹路线替换自然候选；沿原生暗度/落脚/数量上限，不主动召怪或逐tick补怪。
   var spawnRows = {};
   function potentialSpawns(e) {
     var level = e.getLevel().getLevel();
@@ -62,6 +67,32 @@ var XHHunting = (() => {
     if (!region) return false;
     var p = landing(region.id); if (!p) return false;
     return Math.abs(Number(pos.x)-Number(p.x)) <= Number(cfg.safe_radius) && Math.abs(Number(pos.z)-Number(p.z)) <= Number(cfg.safe_radius);
+  }
+  // Born in Chaos 的三个原生谓词不接受猎场群系。仅六区自然候选增加例外，
+  // 保留模组各自 gamerule 与原天空/亮度限制；不覆盖其他监听器已有决定。
+  var placementRules = {'born_in_chaos_v1:door_knight':'DOORKNIGHTSPAWN',
+    'born_in_chaos_v1:skeleton_thrasher':'SKELETONTHRASHERSPAWN',
+    'born_in_chaos_v1:zombie_bruiser':'ZOMBIE_BRUISER_SPAWN'};
+  var placementErrorReported = false;
+  function placement(e) {
+    if (String(e.getResult()) !== 'DEFAULT' || String(e.getSpawnType()) !== 'NATURAL') return;
+    var id = String(EntityTypes.getKey(e.getEntityType())), field = placementRules[id];
+    if (!field) return;
+    var access = e.getLevel(), level = access.getLevel(), pos = e.getPos(), region = area(level,pos);
+    if (!region || region.id !== 'hunting_6' || safe(level,pos,region)) return;
+    var route = sector(region,pos);
+    if (!route || !route.spawns.some(row => row.type === id)) return;
+    try {
+      var rules = Java.loadClass('net.mcreator.borninchaosv.init.BornInChaosV1ModGameRules');
+      if (!access.getLevelData().getGameRules().getBoolean(rules[field])) return;
+      var light = Number(access.getMaxLocalRawBrightness(pos));
+      if (light > (access.canSeeSkyFromBelowWater(pos.above()) ? 4 : 0)) return;
+      var biome = access.getBiome(pos);
+      if (biome.is(ResourceLocation.parse('minecraft:deep_dark')) || biome.is(ResourceLocation.parse('minecraft:mushroom_fields'))) return;
+      e.setResult(PlacementResult.SUCCEED);
+    } catch (err) {
+      if (!placementErrorReported) { placementErrorReported = true; console.error('[猎场] 六区生成规则不可确认，保留原条件: ' + err); }
+    }
   }
   function spawn(e) {
     var level = e.getLevel().getLevel(); if (!inDimension(level)) return;
@@ -159,10 +190,11 @@ var XHHunting = (() => {
     if (typeof XHTrial !== 'undefined') XHTrial.observeMovement(p,region);
   }
   return {cfg:cfg, area:area, position:position, origin:origin, allowed:allowed, landing:landing, safe:safe, sector:sector,
-    potentialSpawns:potentialSpawns, spawn:spawn, damage:damage, drops:drops, pickup:pickup, interact:interact, tick:tick};
+    potentialSpawns:potentialSpawns, placement:placement, spawn:spawn, damage:damage, drops:drops, pickup:pickup, interact:interact, tick:tick};
 })();
 var XHHuntingPriority = Java.loadClass('net.neoforged.bus.api.EventPriority');
 NativeEvents.onEvent(XHHuntingPriority.LOWEST,Java.loadClass('net.neoforged.neoforge.event.level.LevelEvent$PotentialSpawns'),e => XHHunting.potentialSpawns(e));
+NativeEvents.onEvent(XHHuntingPriority.LOWEST,Java.loadClass('net.neoforged.neoforge.event.entity.living.MobSpawnEvent$SpawnPlacementCheck'),e => XHHunting.placement(e));
 NativeEvents.onEvent(XHHuntingPriority.HIGHEST,Java.loadClass('net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent'),e => XHHunting.spawn(e));
 NativeEvents.onEvent(XHHuntingPriority.HIGHEST,Java.loadClass('net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent'),e => XHHunting.damage(e));
 NativeEvents.onEvent(XHHuntingPriority.LOWEST,Java.loadClass('net.neoforged.neoforge.event.entity.living.LivingDropsEvent'),e => XHHunting.drops(e));

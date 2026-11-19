@@ -6,7 +6,7 @@ function ldAudit(srv) {
  LDShop.cats.forEach(cat=>{
    checks['category/'+cat]=LDShop.category(cat).streamSkills().count()===0;
  });
- checks['skills/config']=LDSkills.cfg.version===1;
+ checks['skills/config']=LDSkills.cfg.version===2;
  checks['market/k']=Number(LDShop.cfg.system.market_k)>0;
  checks['market/featured_mult']=Number(LDShop.cfg.system.featured_mult)>=1 && Number(LDShop.cfg.system.featured_mult)<=2;
  checks['market/featured_count']=Number(LDShop.cfg.system.featured_count)===3 && LDShop.featured().length===3;

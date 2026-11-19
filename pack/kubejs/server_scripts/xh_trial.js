@@ -108,6 +108,7 @@ var XHTrial = (() => {
       user.putBoolean('exploration',true); user.putString('exploration_rule',explorationRule);
       user.putString('exploration_region',region.id); root.put(id,user); p.server.persistentData.put(ledgerKey,root);
       p.tell('§a猎场 ' + (target === 1 ? 'I' : target === 2 ? 'II' : target === 3 ? 'III' : target === 5 ? 'IV（六阶试炼）' : 'IV') + ' 的本人探索已记录，继续完成自然怪物试炼。');
+      if (target === 1 && typeof XHResearch !== 'undefined' && typeof XHResearch.recover === 'function') XHResearch.recover(p);
     }
     forgetMovement(p);
   }
@@ -170,14 +171,23 @@ var XHTrial = (() => {
     if (record.getBoolean('ambiguous') || !isFinite(total) || !(total > 0)) return;
     var players = record.getCompound('players'), root = server.persistentData.getCompound(ledgerKey);
     var mobId = String(mob.uuid), threshold = Number(cfg.minimum_damage_fraction);
+    var credited = [];
     players.getAllKeys().forEach(k => {
       var id = String(k), value = Number(players.getDouble(id));
       if (!isFinite(value) || value <= 0 || value / total < threshold) return;
       var user = root.getCompound(id), kills = user.getCompound('kills');
       if (kills.contains(mobId) || Number(kills.getAllKeys().size()) >= Number(cfg.kills)) return;
       kills.putBoolean(mobId, true); user.put('kills', kills); root.put(id, user);
+      credited.push(id);
     });
     server.persistentData.put(ledgerKey, root);
+    if (target === 1 && credited.length && typeof XHResearch !== 'undefined' && typeof XHResearch.recover === 'function') {
+      var UUID = Java.loadClass('java.util.UUID');
+      credited.forEach(id => {
+        var online = server.getPlayerList().getPlayer(UUID.fromString(id));
+        if (online) XHResearch.recover(online);
+      });
+    }
   }
   function death(e) {
     var mob = e.getEntity();

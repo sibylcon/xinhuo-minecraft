@@ -9,6 +9,25 @@ var XHPromotion = (() => {
   function eligible(p) {
     return p instanceof ServerPlayer && !(p instanceof FakePlayer) && p.gameMode.getGameModeForPlayer() === GameType.SURVIVAL;
   }
+  // 只读恢复分类；没有接入晋升交易，未知证据不推定为首晋。
+  function recoveryKind(p, target) {
+    try {
+      if (!eligible(p) || typeof XHCivilizationMaintenanceRules === 'undefined' || !LDLevel.snapshot.ready) return 'UNKNOWN';
+      var civ = p.persistentData.getCompound('ld_civilization');
+      if (!civ.contains('version', 3) || civ.getInt('version') !== LDLevel.cfg.civilization.version ||
+          !civ.contains('stage', 3) || !civ.contains('verified_max', 3)) return 'UNKNOWN';
+      var historical = Number(civ.getInt('verified_max')), current = Number(LDLevel.stage(p));
+      if (!Number.isSafeInteger(historical) || historical < 0 || historical >= LDLevel.cfg.stages.length ||
+          !Number.isSafeInteger(current) || current < 0 || current > historical) return 'UNKNOWN';
+      for (var i = 1; i <= historical; i++) if (!LDLevel.validStageEvidence(p, i)) return 'UNKNOWN';
+      return XHCivilizationMaintenanceRules.classify(current, historical, target, true);
+    } catch (err) { return 'UNKNOWN'; }
+  }
+  function guardFirstPromotion(p, target) {
+    // 维护只允许共同模块明确的关闭态；未知状态不可按首晋处理。
+    if (typeof XHMaintenance !== 'undefined' && XHMaintenance.isDisabled(XHMaintenance.token())) return;
+    throw Error('维护模式不可核，不能办理晋升');
+  }
   function progress(p) {
     var current = LDLevel.stage(p), target = current + 1, rule = LDLevel.cfg.civilization.promotions[String(target)];
     if (!rule) return {current: current, target: target, rule: null, available: false, closed: true,
@@ -46,6 +65,7 @@ var XHPromotion = (() => {
   }
   function quote(p) {
     var current = LDLevel.stage(p), target = current + 1;
+    guardFirstPromotion(p, target);
     var value = {id: String(Java.loadClass('java.util.UUID').randomUUID()), current: current, target: target, signature: signature(current, target)};
     quotes[String(p.uuid)] = value;
     return {id: value.id};
@@ -55,6 +75,7 @@ var XHPromotion = (() => {
     if (!offered || offered.id !== token || offered.current !== LDLevel.stage(p) || offered.target !== offered.current + 1 ||
         offered.signature !== signature(offered.current, offered.target))
       throw Error('晋升条件已变化，请重新查看并确认');
+    guardFirstPromotion(p, offered.target);
     var state = progress(p);
     if (!state.ready) throw Error(state.missing.join('，'));
     return {target: state.target, rule: state.rule.id, research: state.research, trial: state.rule.trial,
@@ -78,7 +99,7 @@ var XHPromotion = (() => {
     if (!LDLevel.validStageEvidence(p, request.target) || LDLevel.stage(p) !== request.target)
       throw Error('晋升凭证核验失败，交付已回退');
   }
-  return {progress: progress, quote: quote, validate: validate, paid: paid,
+  return {progress: progress, quote: quote, validate: validate, paid: paid, recoveryKind: recoveryKind,
     forget: p => { delete quotes[String(p.uuid)]; }};
 })();
 PlayerEvents.loggedOut(e => XHPromotion.forget(e.player));

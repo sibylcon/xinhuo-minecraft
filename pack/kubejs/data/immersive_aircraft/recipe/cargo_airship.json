@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CAC",
+    "CHC",
+    "   "
+  ],
+  "key": {
+    "A": {
+      "type": "neoforge:components",
+      "items": "immersive_aircraft:airship",
+      "components": {},
+      "strict": true
+    },
+    "C": [
+      {
+        "item": "minecraft:chest"
+      }
+    ],
+    "H": [
+      {
+        "item": "immersive_aircraft:hull"
+      }
+    ]
+  },
+  "result": {
+    "id": "immersive_aircraft:cargo_airship"
+  }
+}

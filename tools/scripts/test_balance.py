@@ -118,7 +118,11 @@ class BalanceTests(unittest.TestCase):
 
     def test_guard_rejects_changed_damage(self):
         model = copy.deepcopy(self.model)
-        model.weapon_enchant['effects']['minecraft:damage'][0]['effect']['factor']['base'] = 1.99
+        clamped = model.weapon_enchant['effects']['minecraft:damage'][0]['effect']['factor']
+        clamped['value']['base'] = 1.99
+        clamped['max'] = 1.99
+        stage = next(stage for stage in model.stages if stage['weapon']['quench'])
+        self.assertGreater(model.player(stage)['physical'], self.model.player(stage)['physical'])
         with tempfile.TemporaryDirectory(prefix='v1-') as directory:
             root = Path(directory)
             card = root / balance.CARD

@@ -218,9 +218,9 @@ class Check:
             for key, val in obj.items():
                 if key in ('item', 'id') and isinstance(val, str) and ID.fullmatch(val):
                     self.ref('fluids' if val in self.reg.get('fluids', set()) else 'items', val, where)
-                elif key == 'tag':
+                elif key == 'tag' and isinstance(val, str):
                     self.ref('items', '#' + val, where)
-                elif key in ('fluid_tag', 'fluid'):
+                elif key in ('fluid_tag', 'fluid') and isinstance(val, str):
                     self.ref('fluids', ('#' if key.endswith('tag') else '') + val, where)
                 elif key not in self.NOT_ITEM_KEYS and not key.lower().endswith('color'):
                     self.validate_recipe(val, where, False)
@@ -255,16 +255,27 @@ class Check:
         known |= {k for table in self.tags.values() for k in table}
         # 原版自定义统计（Stats.CUSTOM）不在注册表快照里；T11 收藏与统计脚本直接写这两个 ID。
         known |= {'minecraft:fish_caught', 'minecraft:animals_bred'}
-        # 本人研究凭证由晋升配置声明，属于内部标识，不是注册物品。
+        # 本人研究/晋升/试炼收据由晋升配置声明，属于内部标识，不是注册物品；兼容六至九阶旧 v1 收据。
         level_config = read(self.pack / 'kubejs/config/liandong_level.json')
         for promotion in level_config.get('civilization', {}).get('promotions', {}).values():
             known.update(promotion.get('research_any', []))
-        # playsound 使用声音事件 ID；从资源声明核对，不能把它们误当物品或写进白名单。
+            for key in ('id', 'trial'):
+                if isinstance(promotion.get(key), str):
+                    known.add(promotion[key])
+        known |= {f'xh_stage{n}:promotion_v1' for n in range(6, 10)}
+        # playsound 使用声音事件 ID；铁魔法法术 ID 从其 lang 键读取，不把法术/声音当物品或写进白名单。
         for _, inner, reader in registry_static.iter_files(('assets/',)):
             parts = inner.split('/')
             if len(parts) == 3 and parts[2] == 'sounds.json':
                 sounds = registry_static.parse_json(reader())
                 if isinstance(sounds, dict): known.update(parts[1] + ':' + key for key in sounds)
+            elif inner == 'assets/irons_spellbooks/lang/en_us.json':
+                lang_obj = registry_static.parse_json(reader())
+                if isinstance(lang_obj, dict):
+                    for key in lang_obj:
+                        m = re.fullmatch(r'spell\.irons_spellbooks\.([a-z0-9_/-]+)', key)
+                        if m:
+                            known.add('irons_spellbooks:' + m[1])
         for path in (self.pack / 'kubejs/assets').glob('*/sounds.json'):
             known.update(path.parent.name + ':' + key for key in read(path))
         # 原版声音声明在客户端资产对象中，版本 jar 不包含 sounds.json。
@@ -670,7 +681,12 @@ class Check:
         if set(rows) != set(cats): self.fail(where, '奖励分类与 Pufferfish 分类不一致')
         economy_names = read(self.pack / 'kubejs/config/liandong_economy.json').get('skill_names', {})
         if set(economy_names) != set(rows): self.fail(where, '交易端技能分类须与活跃技能一致')
-        expected = {'combat': 60, 'mining': 60, 'farming': 60, 'fishing': 50, 'husbandry': 50, 'engineering': 60, 'sorcery': 60, 'spellcraft': 60}
+        expected = {
+            'combat': 60, 'mining': 60, 'farming': 60, 'fishing': 50,
+            'husbandry': 50, 'engineering': 60, 'sorcery': 60, 'spellcraft': 60,
+            'cuisine': 50, 'crafting': 50, 'enchanting': 60, 'alchemy': 50,
+            'hunting': 50, 'runecrafting': 25, 'dungeoneering': 50, 'foraging': 60,
+        }
         if {cat: row.get('max_level') for cat, row in rows.items()} != expected:
             self.fail(where, '技能上限须对应22技能表，活跃分类中不得保留旧奥术')
         if config.get('reward_level_caps') != [10, 20] or config.get('legacy_categories') != ['arcane']:
@@ -736,8 +752,12 @@ class Check:
         rule = promotions.get('1', {})
         skills = read(self.pack / 'kubejs/config/liandong_skills.json')['cats']
         cols = read(self.pack / 'kubejs/config/liandong_collections.json')['collections']
-        if set(cfg.get('skill_directions', {})) != set(skills):
+        skill_dirs = cfg.get('skill_directions', {})
+        mastery_dirs = cfg.get('sources', {}).get('skills', {}).get('mastery', {}).get('new_categories', {})
+        if set(skill_dirs) & set(mastery_dirs) or (set(skill_dirs) | set(mastery_dirs)) != set(skills):
             self.fail(path, '技能方向映射缺项或多项')
+        if set(mastery_dirs.values()) - dirs:
+            self.fail(path, 'mastery.new_categories出现未知方向')
         if set(cfg.get('collection_directions', {})) != {c['id'] for c in cols}:
             self.fail(path, '收藏方向必须对应已实现收藏，不得把计划收藏计入')
         for key in ('skill_directions', 'collection_directions'):
@@ -856,7 +876,8 @@ class Check:
         research = cfg.get('awards', {}).get(growth.get('research_award'), {})
         if research.get('source') != 'research' or research.get('period') != 'once' or research.get('xp') != growth.get('research_xp'):
             self.fail(path, '首次研究必须独立来源且一次性去重')
-        if set(growth.get('research_directions', {})) != set(rule.get('research_any', [])) or set(growth.get('research_directions', {}).values()) - dirs:
+        all_research = {r for p in promotions.values() if isinstance(p, dict) for r in p.get('research_any', [])}
+        if set(growth.get('research_directions', {})) != all_research or set(growth.get('research_directions', {}).values()) - dirs:
             self.fail(path, '真实研究路线的经验方向缺项')
         rewards = cfg.get('rewards', [])
         if [r.get('level') for r in rewards] != list(range(10, 101, 10)): self.fail(path, '旧10–100领奖档必须保留')
