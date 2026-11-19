@@ -48518,6 +48518,356 @@
       "审查组": "1.0.23审计/勘察",
       "理由": "正式/练习勘察在本人附近生成两只指定TW mob，带session标记；本场mob的drops/XP清空，离开/超时清理；不是自然刷怪或额外战利品源。",
       "负责卡": "FS1"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/resource.json#021fb596db81e6d0",
+      "指纹": "0188fee5663cc132480032719884dc99f1360af21d78bbc7806c04c6024b7759",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/resource.json#16803c6284a2c9be",
+      "指纹": "14836cea065d92731126555e019bec8343782ffbc8f4dd2b8f99df2b35d503db",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/resource.json#285daa3bf6d075b8",
+      "指纹": "1d45a194ae5801355c276d13bc457335cb8597473fff971ef5179aaad46fcf1e",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/resource.json#435c482fc793a017",
+      "指纹": "15f20a559111eba39e6c81c02c57544c8e9c9d6c06587f6e9227305cfcfc31d3",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/resource.json#7846fca9035d4936",
+      "指纹": "c8d4a57cb06d7a6a7301c6dd1ce9cb190d3d6d4f0f9fc5c36f049f4a9ce553f5",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/resource.json#80062c67f869e715",
+      "指纹": "8cad112a3d307f891b90beca4f893725e74554daafbd1c461f366351fe9b4e3c",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/resource.json#a415581b007a4035",
+      "指纹": "162be07de040538301179adfe65c746db1cb07ee092f12ea03831577f75a9641",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/resource.json#d10b36aa74a59bcf",
+      "指纹": "8c2c60d2488a9501c92484a93c5ebcf80efd21518ee2f51dc2c8f84f36daed81",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/resource.json#d10b36aa74a59bcf~2",
+      "指纹": "18a62bf4e9d4e43d73a605baaa12b62b2552ca0e6c03190c6b83b0b9089459d4",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/resource.json#d10b36aa74a59bcf~3",
+      "指纹": "3f05a088240ef6f9878f444754278d00c4b219bf8a2577b75feefcb3e5a24a98",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/resource.json#fcf04328275004d7",
+      "指纹": "fb654479f2cfc68949594955cc5d688353fdd8aab9be3b2c2f3160d3ee39ba5b",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/resource.json#021fb596db81e6d0",
+      "指纹": "5ce79853999b0a4fe51b67a523c89654d579bfe071d612f2b758e6d6e2a9bb2b",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/resource.json#0775c8903bb31100",
+      "指纹": "bf66f0d8a340a73dd7d8554ab2c032bd6acf002261a695d3b87ad620fc48289f",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/resource.json#0d95ed2d938a777a",
+      "指纹": "a2628ec480f65876a6d570db9114485c8ce47d6b49a766f86bb8063f1ea13227",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/resource.json#0fa2eb00f1365ee9",
+      "指纹": "d9f76836a746d3a26d594292fc1eb16bca19ac083c34cb3dd6cb71b3977b6e3b",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/resource.json#11290f3e2cc036b5",
+      "指纹": "9d1f0476abfdbcd107edb847d5c860c04c4e1992d1b9a64e381e333907dd3001",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/resource.json#24f17dcdf4e33700",
+      "指纹": "bbd08db7b7aa19dd9e67d9962d29bf10682e38ff438353704ca673f0270ebfc4",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/resource.json#29a761869e93440b",
+      "指纹": "e0abbb47ab6c47b6c41e2c7b444ee00782ae465b0912dbf538c4fcc48e4e830d",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/resource.json#46eb92bb023b5faa",
+      "指纹": "9d01ed17d6cac9f2a6d2597576b099d792490a557dcd649c7e42186e2eb7ddcd",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/resource.json#58f1215bdad69c4f",
+      "指纹": "543b480b0a90c338a5fd0510b4145dc8eeacc770b748ad2cdbe76df4aabcbf45",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/resource.json#600eabc2ef3fd66c",
+      "指纹": "710b19a2afef8eb0a6b517c3788ddea4b4a63eb229c02199933e4bc398982d3a",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/resource.json#619d3b9f2c8ccf32",
+      "指纹": "9218fd0dbda67bc3b45af28862714f388778f45eedb6ffad44bb1fdf297360de",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/resource.json#76e486f668cec95d",
+      "指纹": "ef735278f379a527d895e2a47df722c398bc38089e09401352d09a727054e3aa",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/resource.json#7ff594b0acc95f6f",
+      "指纹": "4c29663f0708cddb43fab5e0b5f74c68c64fb9fc009991c563a8e636b44ac0cf",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/resource.json#88a146411242e66f",
+      "指纹": "0a4511824063a14011e701624d899add8bab445b3505e65a6379037d8b7ab3e5",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/resource.json#d10b36aa74a59bcf",
+      "指纹": "4abc8d0fedfd88fa90c46bee598f621de2df3a3c644bb664752c8c99396bf23a",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/resource.json#d4da5e148f4369cb",
+      "指纹": "c13f94266db3f9e9b65822b4268570fa0a7625e9baff5dccca7cac70b8196e16",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/resource.json#d707948d14fcff4a",
+      "指纹": "274cb08d1e0ad9c1c72a98159095b257f1c06f72344242392e6d4a2b3a766eb2",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/resource.json#dfdc35e9da616c72",
+      "指纹": "f86267f545e44110c9387056432ebf1e2ea8695e8c0b72d8c22aa8283a7c1e6f",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/resource.json#e2be1969c9685553",
+      "指纹": "f4a5ae95286a00e8e90b7e3c372a58be9648b1b2cb478234b4dbcc0aeb3785fb",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/resource.json#e52a1813c4604951",
+      "指纹": "37e044f2b3546fd5c11e92749dbc01c46d0397e8ae17f676144e48f5c0b5b1d8",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/resource.json#ed1fbf27dda42c4f",
+      "指纹": "7500a104e273bc0484ec08ec44dd0ad08c32eccd92702a56199fdec310e35fc3",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/resource.json#ee0835c5bd9c2892",
+      "指纹": "8ba8b50bd70ec16e30baf35f1b87f39a5775b68890b159f9468795429db9f74a",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/resource.json#fa0806f14c176ec2",
+      "指纹": "f80201dd016006f6a8d2225336cf3ac35d7f85602dc68a6501b702e7d9744da9",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "liandong/结构维度",
+      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
+    },
+    {
+      "模组": "xinhuo_region",
+      "通道": "刷怪",
+      "来源": "test-server/mods/xinhuo-region-0.1.0.jar!/cn/xinhuo/compat/HuntingSpawnBridge.class",
+      "指纹": "b92af3561462cdfeb5bcc435ab825ceb2516254577a261ffb127351834d970b9",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "xinhuo_region/刷怪",
+      "理由": "阶段2纯Java HuntingSpawnBridge前置分流猎场与资源世界中心保护区刷怪事件，无新增刷怪。"
     }
   ]
 }

@@ -3463,6 +3463,6 @@ NativeEvents.onEvent(Java.loadClass('dev.shadowsoffire.gateways.event.GateEvent$
   var gate = e.getEntity();
   var registry = Java.loadClass('dev.shadowsoffire.gateways.gate.GatewayRegistry').INSTANCE;
   if (!gate.isValid()) return;
-  var id = String(registry.holder(gate.getGateway()).getId());
+  var id = String(registry['holder(dev.shadowsoffire.placebo.codec.CodecProvider)'](gate.getGateway()).getId());
   if (id === 'liandong:expedition_high_pressure') gate.setCustomName(Text.of('书页与重枪'));
 });

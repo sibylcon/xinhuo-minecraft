@@ -230,8 +230,8 @@ var XHHuntingPriority = Java.loadClass('net.neoforged.bus.api.EventPriority');
     new Consumer({accept: function (e) { XHHunting.potentialSpawns(e); }}),
     new Consumer({accept: function (e) { XHHunting.placement(e); }})
   );
+  Bridge.installFinalize(new Consumer({accept: function (e) { XHHunting.spawn(e); }}));
 })();
-NativeEvents.onEvent(XHHuntingPriority.HIGHEST,Java.loadClass('net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent'),e => XHHunting.spawn(e));
 NativeEvents.onEvent(XHHuntingPriority.HIGHEST,Java.loadClass('net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent'),e => XHHunting.damage(e));
 NativeEvents.onEvent(XHHuntingPriority.LOWEST,Java.loadClass('net.neoforged.neoforge.event.entity.living.LivingDropsEvent'),e => XHHunting.drops(e));
 NativeEvents.onEvent(XHHuntingPriority.HIGHEST,Java.loadClass('net.neoforged.neoforge.event.entity.player.ItemEntityPickupEvent$Pre'),e => XHHunting.pickup(e));

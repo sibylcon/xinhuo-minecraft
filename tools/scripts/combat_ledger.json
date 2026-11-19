@@ -46967,6 +46967,15 @@
       "审查组": "F51-阶段1B-11-19",
       "负责卡": "F51候选包证据校正与关键交互收口",
       "理由": "从xh_equipment.js迁移LivingIncomingDamageEvent至纯Java EquipmentAccess.register()以消除每tick跨Rhino热路径开销；监听仅对非Fake在线ServerPlayer调用reconcile()先退越阶钻石甲，不修改伤害数值或取消事件；待阶段1异模型独立R2复核。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "药水",
+      "来源": "pack/kubejs/data/liandong/dimension_type/resource.json#76e486f668cec95d",
+      "指纹": "fc265fd306ac8f40a19cb74d1a805cfa92eec6b5ca9417f9ed6dde17b63c6c0e",
+      "侧": "环境",
+      "结论": "正常",
+      "理由": "阶段2新增资源世界维度类型(liandong:resource)，关闭床/重生锚与袭击。"
     }
   ]
 }

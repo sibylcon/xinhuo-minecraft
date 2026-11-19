@@ -111,6 +111,60 @@
       "item_name": "黄铜锭",
       "min_level": 5
     },
+    "nether_quartz": {
+      "name": "下界石英收购",
+      "item": "minecraft:quartz",
+      "count": 16,
+      "pay": 42,
+      "skill": "mining",
+      "item_name": "下界石英",
+      "min_level": 20
+    },
+    "blaze_rod": {
+      "name": "烈焰棒收购",
+      "item": "minecraft:blaze_rod",
+      "count": 4,
+      "pay": 56,
+      "skill": "combat",
+      "item_name": "烈焰棒",
+      "min_level": 25
+    },
+    "glowstone_dust": {
+      "name": "荧石粉收购",
+      "item": "minecraft:glowstone_dust",
+      "count": 16,
+      "pay": 44,
+      "skill": "mining",
+      "item_name": "荧石粉",
+      "min_level": 25
+    },
+    "cloggrum_ingot": {
+      "name": "扼塞锭收购",
+      "item": "undergarden:cloggrum_ingot",
+      "count": 8,
+      "pay": 58,
+      "skill": "mining",
+      "item_name": "扼塞锭",
+      "min_level": 40
+    },
+    "ironwood_ingot": {
+      "name": "铁木锭收购",
+      "item": "twilightforest:ironwood_ingot",
+      "count": 8,
+      "pay": 68,
+      "skill": "combat",
+      "item_name": "铁木锭",
+      "min_level": 65
+    },
+    "nether_wart": {
+      "name": "下界疣收购",
+      "item": "minecraft:nether_wart",
+      "count": 32,
+      "pay": 48,
+      "skill": "farming",
+      "item_name": "下界疣",
+      "min_level": 35
+    },
     "steel": {
       "name": "钢料急单",
       "item": "mekanism:ingot_steel",

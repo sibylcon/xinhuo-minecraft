@@ -674,7 +674,7 @@ hash = "8b0a393d2fbde0be76a745724bbee811638d0ffd12495c7b95bc6543309cb418"
 
 [[files]]
 file = "kubejs/config/liandong_economy.json"
-hash = "aaf1d3610cd4c004b07ea7603848f30071663714ab72141764250a47577d67ac"
+hash = "82c46e5cf5a527c16e307d6131886ef55aa4eb51feec57d960845126b906d32f"
 
 [[files]]
 file = "kubejs/config/liandong_epoch.json"
@@ -730,7 +730,7 @@ hash = "8e22508ad5f57b4ccf3b550724ba9c3a0b27a5b21228d69214d060ece7c1097f"
 
 [[files]]
 file = "kubejs/config/liandong_menu.json"
-hash = "7d1ccabe21bf362cd3f2ea1b2a273d2c6d507ab1e33ec54cee0fc4877a109653"
+hash = "e6d3ce7c0c05005db8bfe0170b10bdd5a94c40d7ca184932bbd5bf0cfe6ab4f4"
 
 [[files]]
 file = "kubejs/config/liandong_museum.json"
@@ -758,7 +758,7 @@ hash = "7891ce6fa960896cb6250122cb60ae36abab7be1eb87dcd6c5fe3bc90720fca7"
 
 [[files]]
 file = "kubejs/config/liandong_services.json"
-hash = "71181663e32b0e15dce884c6beeaa74d225e82cb475046a97a302d97106f21e6"
+hash = "932bd17246c3a67e0ea18a20e677ec6fa0961dd1620c9e04383ce7089e6c0448"
 
 [[files]]
 file = "kubejs/config/liandong_skills.json"
@@ -2085,12 +2085,20 @@ file = "kubejs/data/liandong/dimension/hunting.json"
 hash = "7b4b378a13ee318982d2075b02e7423e4fced910716985f7396ed360c180b52c"
 
 [[files]]
+file = "kubejs/data/liandong/dimension/resource.json"
+hash = "69f7d41d63b9822fdbd4cf2e12aa749cd85a4f80f5c0402c1dd17c69ce724a9f"
+
+[[files]]
 file = "kubejs/data/liandong/dimension_type/hub.json"
 hash = "e678d8e4c77fa83126a4624ce8d80e5d150c346d78613b1049b2197f776b5cff"
 
 [[files]]
 file = "kubejs/data/liandong/dimension_type/hunting.json"
 hash = "3bbda98255cec4083d86edd19e16321fdd0a11a453ee184e0059a045cd117c55"
+
+[[files]]
+file = "kubejs/data/liandong/dimension_type/resource.json"
+hash = "b481a9ca3ad7dc3fa124850b1dca814d9da1acc5199b81d86a3ce0fbed4ccc69"
 
 [[files]]
 file = "kubejs/data/liandong/enchantment/quench_armor.json"
@@ -2106,7 +2114,7 @@ hash = "7446932b08cd89b3ecc690146478fd40a81bbedfb12db02a0877127b4d85be6c"
 
 [[files]]
 file = "kubejs/data/liandong/enhancedcelestials/lunar/event/hunting_blood_moon.json"
-hash = "30eaa4772faaa8465d6de1c428f9ac90542deecedb117e28e32c18705762a4a2"
+hash = "846377a7205003c64d45c336efd7e33cc8b149c48a234c4d77e7284c41e3adb9"
 
 [[files]]
 file = "kubejs/data/liandong/gateways/bone_1.json"
@@ -3358,7 +3366,7 @@ hash = "aa5a2b727e60c64964f2c79543a825ed34d61d9528566df74929ed7f7ee146fb"
 
 [[files]]
 file = "kubejs/server_scripts/22_guild_ui.js"
-hash = "dd382cb259e9db509fafcbb0c88b330f840989101c5ee47c25c4085769269991"
+hash = "c13ac313af83ca72a950203e4211c8675b096703a131c7cb14116bbb04a2a67f"
 
 [[files]]
 file = "kubejs/server_scripts/24_skills.js"
@@ -3554,7 +3562,7 @@ hash = "54cc38e46be3cc20c098004388218fc316684fee314dd37b861d1399281d64d7"
 
 [[files]]
 file = "kubejs/server_scripts/xh_hunting.js"
-hash = "fd17136016d19a53a006b58e92c4b424d604aeeb44948a335130877c2e6cd72e"
+hash = "8f82e8ce878d56f3521aa292473c31d4125093bd898716772807487b8eafe6c3"
 
 [[files]]
 file = "kubejs/server_scripts/xh_hunting_study.js"
@@ -3577,12 +3585,16 @@ file = "kubejs/server_scripts/xh_research.js"
 hash = "e079778f3d34c0f08e3fad0b048120be85dbedb5b70aac547e61fd1d559f26c8"
 
 [[files]]
+file = "kubejs/server_scripts/xh_resource_world.js"
+hash = "120f8b8a33af5db6dc0288ed4c67a46fad65ca672853c58d52b0f8d520e10e84"
+
+[[files]]
 file = "kubejs/server_scripts/xh_runecrafting_study.js"
 hash = "1180422607effff985b7239a721d381203f0b3d063dfe988224771fca95e3ed1"
 
 [[files]]
 file = "kubejs/server_scripts/xh_services.js"
-hash = "f56e75724ce360f9811ac2831d4813594e2506fa3ae977cc53d57a89b0f794d9"
+hash = "d36acd416e0caecd2e8b7321fd08166e8fa49c3d349c76f571859ad86a8b75b5"
 
 [[files]]
 file = "kubejs/server_scripts/xh_tower_echo_lantern.js"
@@ -3606,7 +3618,7 @@ hash = "63ae3a2072b18fedc44f98943b585178e3c531e3bb0d31c9dfa63398fe0b371a"
 
 [[files]]
 file = "kubejs/server_scripts/xh_world_rules.js"
-hash = "57d2b277eded2a65225c8ad0a0a9f6511354fcd6c95f049659dae78698cf7711"
+hash = "44cdc60aeea075b4d412fdec49fb14d119f85f684312d45648689eecc5ea3966"
 
 [[files]]
 file = "kubejs/startup_scripts/00_components.js"
@@ -4322,7 +4334,7 @@ metafile = true
 
 [[files]]
 file = "mods/xinhuo-region-0.1.0.jar"
-hash = "ba1c7e3bb4f571fab850c92540bb5f51a8295be735657e063e6838d629165cbe"
+hash = "4ac4da954372e4d1e92888f24a7b1de322897b33f8358d75dde2dada69afb798"
 
 [[files]]
 file = "mods/yungs-api.pw.toml"

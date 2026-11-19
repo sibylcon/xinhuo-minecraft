@@ -83,7 +83,8 @@
   ],
   "dim_names": {
     "minecraft:overworld": "主世界", "minecraft:the_nether": "下界", "minecraft:the_end": "末地",
-    "twilightforest:twilight_forest": "暮色森林", "undergarden:undergarden": "地下花园"
+    "twilightforest:twilight_forest": "暮色森林", "undergarden:undergarden": "地下花园",
+    "liandong:resource": "资源世界", "liandong:hunting": "猎场", "liandong:hub": "薪火主城"
   },
   "bosses": [
     "minecraft:ender_dragon", "minecraft:wither", "minecraft:elder_guardian", "minecraft:warden",

@@ -39,13 +39,16 @@ var XHWorldRules = (() => {
   }
 
   // 原生跨维度事件覆盖传送门及其他正常 changeDimension 入口；既有高阶按本人有效阶位放行。
+  var dimNames = (JsonIO.read('kubejs/config/liandong_menu.json') || {}).dim_names || {};
   function travel(e) {
     var p = e.getEntity();
     if (!(p instanceof Player)) return;
-    var rule = (access.dimensions || {})[String(e.getDimension().location())];
+    var dimId = String(e.getDimension().location());
+    var rule = (access.dimensions || {})[dimId];
     if (!rule || Number(LDLevel.stage(p)) >= Number(rule.required_stage)) return;
     e.setCanceled(true);
-    p.displayClientMessage(Text.of('进入下界需要文明' + LDLevel.cfg.stage_names[Number(rule.required_stage)] + '，请先在文明手册完成晋升。').red(), true);
+    var dimLabel = dimNames[dimId] || dimId;
+    p.displayClientMessage(Text.of('进入' + dimLabel + '需要文明' + LDLevel.cfg.stage_names[Number(rule.required_stage)] + '，请先在文明手册完成晋升。').red(), true);
   }
 
   function tick(server) {

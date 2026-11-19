@@ -41,10 +41,13 @@ var LDServices = (() => {
     var point = service.destination;
     if (!point) throw Error('这条路线尚未开放');
     var level = findLevel(p.server, point.dim), x, y, z;
+    if (point.dim === 'liandong:resource' && typeof XHResourceWorld !== 'undefined') XHResourceWorld.ensureReady(level);
     if (point.type === 'spawn') {
       var spawn = level.getSharedSpawnPos();
       x = Number(spawn.getX()); z = Number(spawn.getZ());
+      level.getChunk(x >> 4, z >> 4);
       y = Number(level.getHeight(Height.MOTION_BLOCKING_NO_LEAVES, x, z));
+      if (y <= level.getMinBuildHeight()) y = Number(spawn.getY());
     } else if (point.type === 'fixed') {
       x = point.x; y = point.y; z = point.z;
     } else throw Error('目的地配置无效');

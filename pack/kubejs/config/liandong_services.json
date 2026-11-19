@@ -99,6 +99,17 @@
         "y": 64,
         "z": 0
       }
+    },
+    "resource_world": {
+      "name": "资源世界",
+      "icon": "minecraft:diamond_pickaxe",
+      "base": 60,
+      "stage": 0,
+      "enabled": true,
+      "destination": {
+        "type": "spawn",
+        "dim": "liandong:resource"
+      }
     }
   }
 }
