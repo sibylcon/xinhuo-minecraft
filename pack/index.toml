@@ -3586,7 +3586,7 @@ hash = "e079778f3d34c0f08e3fad0b048120be85dbedb5b70aac547e61fd1d559f26c8"
 
 [[files]]
 file = "kubejs/server_scripts/xh_resource_world.js"
-hash = "120f8b8a33af5db6dc0288ed4c67a46fad65ca672853c58d52b0f8d520e10e84"
+hash = "6dea59bed0027333f4116bb4c2ab57ae386a0a249c525baa53c1213c5f27a83a"
 
 [[files]]
 file = "kubejs/server_scripts/xh_runecrafting_study.js"
@@ -3594,7 +3594,7 @@ hash = "1180422607effff985b7239a721d381203f0b3d063dfe988224771fca95e3ed1"
 
 [[files]]
 file = "kubejs/server_scripts/xh_services.js"
-hash = "d36acd416e0caecd2e8b7321fd08166e8fa49c3d349c76f571859ad86a8b75b5"
+hash = "562fac24c506c364c32877f7bd94a510f4e0f390b5958da1d2118b812499a521"
 
 [[files]]
 file = "kubejs/server_scripts/xh_tower_echo_lantern.js"

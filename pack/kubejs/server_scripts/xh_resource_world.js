@@ -14,8 +14,11 @@ var XHResourceWorld = (() => {
   var BucketItem = Java.loadClass('net.minecraft.world.item.BucketItem');
   var BlockItem = Java.loadClass('net.minecraft.world.item.BlockItem');
   var DamageTypes = Java.loadClass('net.minecraft.world.damagesource.DamageTypes');
+  var ChunkPos = Java.loadClass('net.minecraft.world.level.ChunkPos');
   var READY_KEY = 'liandong_resource_ready_v1';
+  var SAFE_Y_KEY = READY_KEY + '_safe_y';
   var cachedSafeY = null;
+  var warmLevel = null, warmStarted = 0, warmLastLog = 0;
 
   function isResource(level) {
     return !!level && String(level.dimension) === DIM;
@@ -35,21 +38,9 @@ var XHResourceWorld = (() => {
     if (Math.abs(wb.getSize() - BORDER_SIZE) > 0.1) wb.setSize(BORDER_SIZE);
   }
 
-  function ensureReady(level) {
-    if (!isResource(level)) return null;
-    ensureBorder(level);
-    var pdata = level.getServer().persistentData;
-    if (cachedSafeY !== null && pdata.getBoolean(READY_KEY)) return cachedSafeY;
-    level.getChunk(0, 0);
+  function prepareCenter(level) {
     var y = Number(level.getHeight(Height.MOTION_BLOCKING_NO_LEAVES, 0, 0));
     var safeY = Math.max(Number(level.getSeaLevel()) + 1, Math.min(240, y));
-    if (pdata.getBoolean(READY_KEY)) {
-      var spawn = level.getSharedSpawnPos();
-      if (spawn && spawn.getX() === 0 && spawn.getZ() === 0 && spawn.getY() >= level.getMinBuildHeight() + 2) {
-        cachedSafeY = Number(spawn.getY());
-        return cachedSafeY;
-      }
-    }
     for (var dx = -2; dx <= 2; dx++) {
       for (var dz = -2; dz <= 2; dz++) {
         var floor = new BlockPos(dx, safeY - 1, dz);
@@ -63,9 +54,95 @@ var XHResourceWorld = (() => {
       }
     }
     level.setDefaultSpawnPos(new BlockPos(0, safeY, 0), 0);
+    var pdata = level.getServer().persistentData;
+    pdata.putInt(SAFE_Y_KEY, safeY);
     pdata.putBoolean(READY_KEY, true);
     cachedSafeY = safeY;
     return safeY;
+  }
+
+  function storedSafeY(level) {
+    if (cachedSafeY !== null) return cachedSafeY;
+    var pdata = level.getServer().persistentData;
+    if (!pdata.getBoolean(READY_KEY) || !pdata.contains(SAFE_Y_KEY)) return null;
+    var safeY = Number(pdata.getInt(SAFE_Y_KEY));
+    if (Number.isSafeInteger(safeY) && safeY >= Number(level.getSeaLevel()) + 1 && safeY < level.getMaxBuildHeight()) {
+      cachedSafeY = safeY;
+      return cachedSafeY;
+    }
+    return null;
+  }
+
+  function releaseWarm(level) {
+    if (!warmLevel || warmLevel !== level) return;
+    try {
+      level.getChunkSource()['updateChunkForced(net.minecraft.world.level.ChunkPos,boolean)'](new ChunkPos(0, 0), false);
+    } catch (err) {
+      console.error('[资源世界] 释放预热票失败：' + String(err));
+    }
+    warmLevel = null;
+  }
+
+  function startWarm(level) {
+    if (!isResource(level) || warmLevel === level) return;
+    try {
+      // updateChunkForced 只登记强制票，不读取区块；生成由服务端异步推进。
+      level.getChunkSource()['updateChunkForced(net.minecraft.world.level.ChunkPos,boolean)'](new ChunkPos(0, 0), true);
+      warmLevel = level;
+      warmStarted = Number(level.getServer().tickCount);
+      warmLastLog = warmStarted;
+      console.info('[资源世界] 中心区块开始后台预热，服务入口在就绪前会安全拒绝');
+    } catch (err) {
+      console.error('[资源世界] 后台预热票登记失败：' + String(err));
+    }
+  }
+
+  function ensureReady(level) {
+    if (!isResource(level)) return null;
+    ensureBorder(level);
+    var saved = storedSafeY(level);
+    if (saved !== null) return saved;
+    if (level.getChunkSource().getChunkNow(0, 0)) {
+      var ready = prepareCenter(level);
+      releaseWarm(level);
+      return ready;
+    }
+    startWarm(level);
+    return null;
+  }
+
+  function requireReady(level) {
+    var y = ensureReady(level);
+    if (y === null) throw Error('资源世界准备中，请稍后再试');
+    return y;
+  }
+
+  function tick(server) {
+    if (Number(server.tickCount) % 20 !== 0) return;
+    var level = findResourceLevel(server);
+    if (!level) return;
+    ensureBorder(level);
+    var saved = storedSafeY(level);
+    if (saved !== null) {
+      releaseWarm(level);
+      return;
+    }
+    if (level.getChunkSource().getChunkNow(0, 0)) {
+      try {
+        var ready = prepareCenter(level);
+        releaseWarm(level);
+        console.info('[资源世界] 中心区块预热完成，安全落点 Y=' + ready);
+      } catch (err) {
+        console.error('[资源世界] 中心区块预热收尾失败：' + String(err));
+      }
+      return;
+    }
+    startWarm(level);
+    var now = Number(server.tickCount);
+    if (warmLevel === level && now - warmLastLog >= 200) {
+      warmLastLog = now;
+      console.info('[资源世界] 中心区块仍在后台生成，已等待 ' + Math.floor((now - warmStarted) / 20) + ' 秒');
+    }
   }
 
   function findResourceLevel(server) {
@@ -162,7 +239,7 @@ var XHResourceWorld = (() => {
   return {
     DIM: DIM, BORDER_SIZE: BORDER_SIZE, SAFE_RADIUS: SAFE_RADIUS,
     isResource: isResource, inProtectedCenter: inProtectedCenter,
-    ensureReady: ensureReady, findResourceLevel: findResourceLevel,
+    ensureReady: ensureReady, requireReady: requireReady, tick: tick, findResourceLevel: findResourceLevel,
     onBreak: onBreak, onPlace: onPlace, onRightBlock: onRightBlock,
     onExplosion: onExplosion, onDamage: onDamage, onCommand: onCommand
   };
@@ -172,6 +249,7 @@ ServerEvents.loaded(e => {
   var lv = XHResourceWorld.findResourceLevel(e.server);
   if (lv) XHResourceWorld.ensureReady(lv);
 });
+ServerEvents.tick(e => XHResourceWorld.tick(e.server));
 NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.event.entity.player.PlayerEvent$PlayerChangedDimensionEvent'), e => {
   var p = e.getEntity();
   if (p && XHResourceWorld.isResource(p.level)) XHResourceWorld.ensureReady(p.level);

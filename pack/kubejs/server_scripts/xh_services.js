@@ -41,8 +41,11 @@ var LDServices = (() => {
     var point = service.destination;
     if (!point) throw Error('这条路线尚未开放');
     var level = findLevel(p.server, point.dim), x, y, z;
-    if (point.dim === 'liandong:resource' && typeof XHResourceWorld !== 'undefined') XHResourceWorld.ensureReady(level);
-    if (point.type === 'spawn') {
+    if (point.dim === 'liandong:resource') {
+      if (typeof XHResourceWorld === 'undefined') throw Error('资源世界目的地暂时不可用');
+      y = Number(XHResourceWorld.requireReady(level));
+      x = 0; z = 0;
+    } else if (point.type === 'spawn') {
       var spawn = level.getSharedSpawnPos();
       x = Number(spawn.getX()); z = Number(spawn.getZ());
       level.getChunk(x >> 4, z >> 4);
@@ -55,8 +58,10 @@ var LDServices = (() => {
     var feet = new Pos(x, y, z), floor = feet.below();
     if (!level.getWorldBorder()['isWithinBounds(net.minecraft.core.BlockPos)'](feet) || y < level.getMinBuildHeight() + 1 || y + 1 >= level.getMaxBuildHeight())
       throw Error('目的地超出可用范围');
-    if (!level.getBlockState(floor).isFaceSturdy(level, floor, Direction.UP) ||
-        !level.getFluidState(floor).isEmpty() || !level.getBlockState(feet).isAir() || !level.getBlockState(feet.above()).isAir())
+    // 资源世界预热只保证已生成的中心台；查询阶段不读未加载区块，避免主线程等待生成。
+    if (point.dim !== 'liandong:resource' &&
+        (!level.getBlockState(floor).isFaceSturdy(level, floor, Direction.UP) ||
+        !level.getFluidState(floor).isEmpty() || !level.getBlockState(feet).isAir() || !level.getBlockState(feet.above()).isAir()))
       throw Error('目的地落脚点不安全，请稍后再试');
     return {dim: point.dim, x: x + 0.5, y: y, z: z + 0.5};
   }
