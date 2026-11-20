@@ -31,6 +31,9 @@ public final class DragonTrialAccess {
         return origin.getInt("version") == 1 && "end_fight_created".equals(origin.getString("kind"))
             && origin.hasUUID("entity") && dragon.getUUID().equals(origin.getUUID("entity"));
     }
+    public static boolean hasOrigin(EnderDragon dragon) {
+        return source(dragon);
+    }
     private static void invalidate(EnderDragon dragon) {
         CompoundTag data = dragon.getPersistentData(), record = data.getCompound(DAMAGE);
         record.putBoolean("ambiguous", true); data.put(DAMAGE, record);

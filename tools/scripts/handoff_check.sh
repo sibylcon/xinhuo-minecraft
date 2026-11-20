@@ -72,7 +72,7 @@ else
   echo "[测试服] 未运行"
 fi
 if [ "$REMOTE_TEST" = 1 ] && [ "${HANDOFF_SKIP_REMOTE_TEST:-0}" != 1 ]; then
-  for host in ld-test ld-win; do
+  for host in ld-win ld-test; do
     # Host 行可列多个别名，只查询已明确配置的测试机。
     if ! awk -v host="$host" '
       $1 == "Host" { for (i = 2; i <= NF; i++) if ($i == host) found = 1 }

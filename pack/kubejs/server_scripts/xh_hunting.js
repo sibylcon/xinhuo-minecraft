@@ -5,6 +5,7 @@ var XHHunting = (() => {
   var Player = Java.loadClass('net.minecraft.server.level.ServerPlayer');
   var Fake = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayer');
   var Mob = Java.loadClass('net.minecraft.world.entity.Mob');
+  var Vec = Java.loadClass('net.minecraft.world.phys.Vec3');
   var EntityTypes = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries').ENTITY_TYPE;
   var ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation');
   var ResourceKey = Java.loadClass('net.minecraft.resources.ResourceKey');
@@ -201,7 +202,7 @@ var XHHunting = (() => {
           var dx = Number(m.getX()) - (Number(home.x) + 0.5), dz = Number(m.getZ()) - (Number(home.z) + 0.5);
           var len = Math.hypot(dx,dz);
           var ux = len > 0.05 ? dx / len : 1, uz = len > 0.05 ? dz / len : 0;
-          m.setDeltaMovement(ux * 0.35, 0.08, uz * 0.35);
+          m.setDeltaMovement(new Vec(ux * 0.35, 0.08, uz * 0.35));
           m.hurtMarked = true;
         }
       });

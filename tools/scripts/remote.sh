@@ -5,11 +5,11 @@
 #   tools/scripts/remote.sh status     远端在不在跑、上次结果、内存磁盘
 #   tools/scripts/remote.sh sync       只推不跑
 #   tools/scripts/remote.sh shell      等于 ssh ld-test
-# 两台测试机 ld-test（PVE 容器）、ld-win（Windows WSL）：scenario/sync 自动用第一台空闲的，都忙就退出；LD_TEST_HOST 可强制指定。
+# 两台测试机 ld-win（Windows WSL）、ld-test（PVE 容器）：scenario/sync 优先 ld-win，其次第一台空闲的，都忙就退出；LD_TEST_HOST 可强制指定。
 # 本机 test-server/ 是原件，远端是镜像（每次带删除同步）；ops/ 只推 --dim/--datapack 点名的那一个目录。
 # 远端用 setsid+nohup 跑 scenario.py：Mac 断网、合盖、Ctrl-C 都不影响它走完还原。
 set -euo pipefail
-HOSTS=(ld-test ld-win)   # 两台测试机，谁空闲用谁（ld-test 优先）；LD_TEST_HOST=主机名 可强制指定
+HOSTS=(ld-win ld-test)   # 两台测试机，优先 ld-win、空闲才用；LD_TEST_HOST=主机名 可强制指定
 HOST=${LD_TEST_HOST:-}
 RDIR=minecraft
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
@@ -39,6 +39,31 @@ pick_running() {  # attach：找有锁的那台
   HOST=${HOSTS[0]}
 }
 RS=(rsync -a --no-specials --no-devices -e "ssh -o ConnectTimeout=8")
+
+sha256_file() {
+  if command -v shasum >/dev/null 2>&1; then shasum -a 256 "$1" | awk '{print $1}'
+  else sha256sum "$1" | awk '{print $1}'; fi
+}
+
+check_local_jars() {
+  # 防呆：pack/mods/*.jar 必须与 test-server/mods/ 同名 JAR 字节一致，杜绝旧 JAR 混跑。
+  local jar name dst h1 h2
+  shopt -s nullglob
+  for jar in pack/mods/*.jar; do
+    name=$(basename "$jar")
+    dst="test-server/mods/$name"
+    if [ ! -f "$dst" ]; then
+      echo "防呆拦截：缺少 $dst（请先同步：cp $jar $dst）" >&2
+      exit 2
+    fi
+    h1=$(sha256_file "$jar"); h2=$(sha256_file "$dst")
+    if [ "$h1" != "$h2" ]; then
+      echo "防呆拦截：$jar 与 $dst SHA256 不一致（pack=${h1:0:12} test-server=${h2:0:12}），请先同步后再跑：cp $jar $dst" >&2
+      exit 2
+    fi
+  done
+  shopt -u nullglob
+}
 
 lock_or_die() {
   # 测试服同时只许一个窗口：原子建锁目录；锁里 pid 已死视为残锁，清掉再建。
@@ -100,7 +125,7 @@ pull() {
 cmd=${1:-status}; shift || true
 case "$cmd" in
   shell) exec ssh "${HOST:-${HOSTS[0]}}" "$@" ;;
-  sync) pick_idle; lock_or_die; trap unlock EXIT; push; echo "已同步到 $HOST" ;;
+  sync) check_local_jars; pick_idle; lock_or_die; trap unlock EXIT; push; echo "已同步到 $HOST" ;;
   status)
     for HOST in ${LD_TEST_HOST:-${HOSTS[@]}}; do echo "== $HOST =="; ssh_ "cd $RDIR 2>/dev/null || { echo '远端还没同步过'; exit 0; }
       if pgrep -f 'unix_args[.]txt nogui' >/dev/null; then echo '测试服：在跑'; else echo '测试服：空闲'; fi
@@ -114,17 +139,35 @@ case "$cmd" in
       ''|ld-test|ld-win) ;;
       *) echo '场景只允许 ld-test 或 ld-win' >&2; exit 2 ;;
     esac
-    args=() keep_world='' keep_dim='' extra=()
+    check_local_jars
+    scen_name=$1
+    args=() keep_world='' keep_dim='' world_arg='' extra=()
     preflight_only=false
     while [ $# -gt 0 ]; do
       case "$1" in
         --dim|--datapack) p=$(relpath "$2"); extra+=("$p"); args+=("$1" "$p"); shift 2 ;;
         --keep-dim) keep_dim=$(relpath "$2"); args+=("$1" "$keep_dim"); shift 2 ;;
         --keep-world) keep_world=$2; args+=("$1" "$2"); shift 2 ;;
+        --world) world_arg=$2; args+=("$1" "$2"); shift 2 ;;
         --preflight) preflight_only=true; shift ;;
         *) args+=("$1"); shift ;;
       esac
     done
+    # 防呆：配套 *_reload.js 存在时，*_promote 必须传 --keep-world 留档（除非显式 LD_NO_KEEP_WORLD=1）。
+    if [[ "$scen_name" == *_promote ]] && [ -z "$keep_world" ] && [ "${LD_NO_KEEP_WORLD:-0}" != "1" ]; then
+      reload_pair="tools/scenarios/${scen_name%_promote}_reload.js"
+      if [ -f "$reload_pair" ]; then
+        echo "防呆拦截：检测到配套跨重启场景 ${reload_pair}，请传 --keep-world <新目录名> 留档（确需跳过加 LD_NO_KEEP_WORLD=1）" >&2
+        exit 2
+      fi
+    fi
+    # 防呆：*_reload 场景禁止在基础干净世界 t1-new-20261027 上空跑（除非显式 LD_ALLOW_BASE_RELOAD=1）。
+    if [[ "$scen_name" == *_reload ]] && [ "${LD_ALLOW_BASE_RELOAD:-0}" != "1" ]; then
+      if [ -z "$world_arg" ] || [ "$world_arg" = "t1-new-20261027" ]; then
+        echo "防呆拦截：reload 场景必须通过 --world 指定前序 --keep-world 保留的副本，禁止跑基础世界（确需跳过加 LD_ALLOW_BASE_RELOAD=1）" >&2
+        exit 2
+      fi
+    fi
     python3 tools/scripts/scenario.py "${args[@]}" --preflight
     if "$preflight_only"; then exit 0; fi
     pick_idle

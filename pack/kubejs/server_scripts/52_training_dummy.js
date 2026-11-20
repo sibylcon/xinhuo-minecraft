@@ -5,6 +5,7 @@
 var LDDummy = (() => {
   var cfg = JSON.parse(String(JsonIO.readString('kubejs/config/liandong_dummy.json')));
   var FakePlayer = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayer');
+  var Vec = Java.loadClass('net.minecraft.world.phys.Vec3');
   var TAG = 'ld_dummy', TAG_ID = 'ld_dummy_';
   var rounds = {}, lines = [], counter = 0, dups = 0;
 
@@ -57,7 +58,7 @@ var LDDummy = (() => {
       var dx = en.getX() - (d.x + 0.5), dy = en.getY() - d.y, dz = en.getZ() - (d.z + 0.5);
       if (dx * dx + dy * dy + dz * dz > 0.01) {
         en.setPos(d.x + 0.5, d.y, d.z + 0.5);
-        en.setDeltaMovement(0, 0, 0);
+        en.setDeltaMovement(new Vec(0, 0, 0));
         en.hurtMarked = true;
       }
       var idle = true;

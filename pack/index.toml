@@ -3450,7 +3450,7 @@ hash = "c99baca747193b0ef5861c8f3635852adff0d8c4d1202fc64883498447f94ba8"
 
 [[files]]
 file = "kubejs/server_scripts/52_training_dummy.js"
-hash = "c93461d810019d24ed8b09a6b0f4e15404b0b1109e53b0d6e2672322ca3a94a7"
+hash = "82fd0d01c344fee9448ada1a57578a67021c86cbb3c0c0b3097a849e94e9cd3e"
 
 [[files]]
 file = "kubejs/server_scripts/53_legacy_charm.js"
@@ -3482,7 +3482,7 @@ hash = "acff8a0a58ef3eb19817b6ea78c17f5f70bdef710234f229a5c32daf185d7aa9"
 
 [[files]]
 file = "kubejs/server_scripts/xh_alchemy_study.js"
-hash = "b6f9610dfd7037a10c9dbb5067177777a361efd13794c4d9eda6e2c1e9d4f703"
+hash = "f3ba7e985f8b368b1407693d666c653acbbefae0dae29f95669ada0aa74950f6"
 
 [[files]]
 file = "kubejs/server_scripts/xh_assistant_access.js"
@@ -3562,7 +3562,7 @@ hash = "54cc38e46be3cc20c098004388218fc316684fee314dd37b861d1399281d64d7"
 
 [[files]]
 file = "kubejs/server_scripts/xh_hunting.js"
-hash = "8f82e8ce878d56f3521aa292473c31d4125093bd898716772807487b8eafe6c3"
+hash = "eace3a5ad8a419fc12e3d9d91cc72a05e5bfcfa110fbadf1a308a3b1bff9cae6"
 
 [[files]]
 file = "kubejs/server_scripts/xh_hunting_study.js"
@@ -4334,7 +4334,7 @@ metafile = true
 
 [[files]]
 file = "mods/xinhuo-region-0.1.0.jar"
-hash = "4ac4da954372e4d1e92888f24a7b1de322897b33f8358d75dde2dada69afb798"
+hash = "e67a299c255be1bfbed50670ada47a91dd31eec43c91e5a1de078fd6aebcb74b"
 
 [[files]]
 file = "mods/yungs-api.pw.toml"

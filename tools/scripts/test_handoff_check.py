@@ -69,8 +69,8 @@ class HandoffTest(unittest.TestCase):
     def test_both_idle(self):
         lines = self.run_check({host: {'output': '空闲'} for host in ('ld-test', 'ld-win')})
         self.assertEqual(len(lines), 2)
-        self.assertIn('ld-test] 空闲', lines[0])
-        self.assertIn('ld-win] 空闲', lines[1])
+        self.assertIn('ld-win] 空闲', lines[0])
+        self.assertIn('ld-test] 空闲', lines[1])
 
     def test_running_and_locked(self):
         lines = self.run_check({
@@ -78,8 +78,8 @@ class HandoffTest(unittest.TestCase):
             'ld-win': {'output': '空闲\n·有锁'},
         })
         self.assertEqual(len(lines), 2)
-        self.assertIn('在跑 ·有锁', lines[0])
-        self.assertIn('空闲 ·有锁', lines[1])
+        self.assertIn('空闲 ·有锁', lines[0])
+        self.assertIn('在跑 ·有锁', lines[1])
 
     def test_failed_connection_is_unknown(self):
         lines = self.run_check({host: {'output': '', 'code': 255} for host in ('ld-test', 'ld-win')})

@@ -1,5 +1,5 @@
 // PHASES: run
-// F51 阶段1A 跨JVM只读复核：全新 JVM 载入自然晋升后的同 UUID XH12Natural，
+// F51 阶段1A 跨JVM复核：全新 JVM 载入自然晋升保留副本的同 UUID XH12Natural，
 // 核实二阶「开拓」阶位、等级、余额、材料、试炼凭证、收据与二阶猎场准入全部持久化保留。
 var F51Stage1AReload = {
   uuid: '57f26225-4ce0-4331-9dfa-1208fc496ad3',
@@ -34,8 +34,13 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario').t
         server.getPlayerList().placeNewPlayer(conn, p, Cookie.createInitial(gp, false));
 
         var trial = XHTrial.progress(p, 1);
+        var ledger = server.persistentData.getCompound('xh7_trial_hunting_1_v1').getCompound(F51Stage1AReload.uuid);
+        notes.creditedKills = [];
+        ledger.getCompound('kills').getAllKeys().forEach(id => notes.creditedKills.push(String(id)));
+        notes.creditedKills.sort();
         var evidence = p.persistentData.getCompound('ld_civilization_evidence').getCompound('1');
         var payment = evidence.getCompound('payment');
+        var research = String(evidence.getString('research'));
         var bal = Number(LDShop.balance(LDShop.snapshot(p)));
         var stage = Number(LDLevel.stage(p));
         var lv = Number(LDLevel.level(p));
@@ -50,24 +55,30 @@ ServerEvents.commandRegistry(e => e.register(e.commands.literal('ld-scenario').t
           copper: countItem('minecraft:copper_ingot'),
           alloy: countItem('create:andesite_alloy'),
           trial: trial,
+          research: research,
+          researchReceipt: String(p.persistentData.getCompound('ld_research').getCompound(research).getString('receipt')),
           receipt: String(payment.getString('receipt')),
           committed: payment.getBoolean('committed'),
           pending: LDShop.hasPending(p)
         };
 
-        checks['新JVM同UUID生存玩家载入'] = String(p.uuid) === F51Stage1AReload.uuid && !p.isCreative() && p.isAlive();
+        checks['新JVM同UUID生存玩家载入'] = String(p.uuid) === F51Stage1AReload.uuid && !p.isCreative() && !p.isSpectator() && p.isAlive();
         checks['二阶开拓与凭证跨JVM持久保留'] = stage === 1 && LDLevel.validStageEvidence(p, 1) && payment.getBoolean('committed') && String(payment.getString('receipt')).length > 0;
         checks['等级余额材料与无待核事务一致'] = lv >= 10 && bal === 5 && countItem('ars_nouveau:source_gem') === 1 && !LDShop.hasPending(p);
         checks['自然试炼探索与三杀跨JVM保留'] = trial.completed && trial.exploration && trial.kills >= 3;
+        checks['晋升所用本人研究凭证保留'] = XHResearch.completed(p, research) && notes.state.researchReceipt.length > 0;
         checks['二阶猎场II准入已解锁'] = !!h2Rule && XHHunting.allowed(p, {id: 'hunting_2', rule: h2Rule});
+        Object.keys(checks).forEach(function (k) { if (!checks[k]) throw Error('新JVM校验未过: ' + k); });
 
         // 跨JVM再次点击晋升不重复扣费
         LDGui.open(p, 'promotion');
         Menus.click(p, 29, 0, Click.PICKUP);
         p.doCloseContainer();
-        checks['新JVM重复点击晋升不扣费'] = Number(LDLevel.stage(p)) === 1 && Number(LDShop.balance(LDShop.snapshot(p))) === bal;
-
-        Object.keys(checks).forEach(function (k) { if (!checks[k]) throw Error('新JVM校验未过: ' + k); });
+        var afterPayment = p.persistentData.getCompound('ld_civilization_evidence').getCompound('1').getCompound('payment');
+        checks['新JVM重复点击晋升不扣费'] = Number(LDLevel.stage(p)) === 1 && Number(LDShop.balance(LDShop.snapshot(p))) === bal &&
+          countItem('minecraft:iron_ingot') === notes.state.iron && countItem('minecraft:copper_ingot') === notes.state.copper &&
+          countItem('create:andesite_alloy') === notes.state.alloy && countItem('ars_nouveau:source_gem') === notes.state.gems &&
+          String(afterPayment.getString('receipt')) === notes.state.receipt && afterPayment.getBoolean('committed') && !LDShop.hasPending(p);
       } catch (err) {
         error = String(err) + '\n' + String(err.stack || '');
       }

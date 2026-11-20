@@ -1,7 +1,7 @@
 // 炼药研究：玩家明确指向台并发起限时研究；仅确认原生生产后的有限配方首证。
 var XHAlchemyStudy = (() => {
   var SP=Java.loadClass('net.minecraft.server.level.ServerPlayer'), Fake=Java.loadClass('net.neoforged.neoforge.common.util.FakePlayer');
-  var Menu=Java.loadClass('net.minecraft.world.inventory.BrewingStandMenu'), Stand=Java.loadClass('net.minecraft.world.level.block.entity.BrewingStandBlockEntity');
+  var Menus=Java.loadClass('cn.xinhuo.compat.ServerMenus'), Stand=Java.loadClass('net.minecraft.world.level.block.entity.BrewingStandBlockEntity');
   var Stack=Java.loadClass('net.minecraft.world.item.ItemStack'), Items=Java.loadClass('net.minecraft.world.item.Items');
   var Potions=Java.loadClass('net.minecraft.world.item.alchemy.PotionContents'), Reg=Java.loadClass('net.minecraft.core.registries.BuiltInRegistries');
   var RL=Java.loadClass('net.minecraft.resources.ResourceLocation'), Identity=Java.loadClass('java.util.IdentityHashMap');
@@ -12,11 +12,6 @@ var XHAlchemyStudy = (() => {
   function potion(id) { var h=Reg.POTION.getHolder(RL.parse('minecraft:'+id)); if(!h.isPresent())throw Error('药剂不可用'); return Potions.createItemStack(Items.POTION,h.get()); }
   function equals(a,b) { return Stack.isSameItemSameComponents(a,b) && Number(a.getCount())===Number(b.getCount()); }
   function online(p) { return same(p.server.getPlayerList().getPlayer(p.getGameProfile().getId()),p); }
-  function viewers(p,stand) {
-    var out=[], list=p.server.getPlayerList().getPlayers();
-    for(var i=0;i<list.size();i++){var q=list.get(i),m=q.containerMenu;if(m instanceof Menu && same(m.getSlot(0).container,stand))out.push(q);}
-    return out;
-  }
   function arm(p) {
     if(!eligible(p))throw Error('只有生存或冒险玩家可以研究');
     var hit=p.pick(5,0,false), pos=hit.getBlockPos(), level=lv(p), stand=level.getBlockEntity(pos);
@@ -25,26 +20,24 @@ var XHAlchemyStudy = (() => {
     p.tell('§a研究已开始：请打开该酿造台，等待目录药剂酿造完成（60秒内）。');
   }
   function valid(a) {
-    var p=a.player,m=p.containerMenu;
+    var p=a.player;
     if(!eligible(p)||!online(p)||Number(p.server.tickCount)>a.until||!same(lv(p),a.level)||!a.level.hasChunkAt(a.pos)||!same(a.level.getBlockEntity(a.pos),a.stand))return false;
-    if(!a.menu||!same(m,a.menu)||!(m instanceof Menu)||!same(m.getSlot(0).container,a.stand)||!m.stillValid(p))return false;
-    var v=viewers(p,a.stand);return v.length===1&&same(v[0],p);
+    return !!a.menu&&a.menu.isBrewingStandFor(a.stand)&&a.menu.isValidFor(p)&&Menus.isSoleBrewingStandViewer(p,a.stand);
   }
   function opened(e) {
-    var p=e.getEntity(), menu=e.getContainer(), key=String(p.uuid), own=arms[key];
+    var p=e.getEntity(), menu=Menus.fromEvent(e), key=String(p.uuid), own=arms[key];
     // 任何人打开该台都使其他研究者的令牌失效，包括短暂开窗。
-    if(menu instanceof Menu) {
-      var stand=menu.getSlot(0).container;
-      Object.keys(arms).forEach(k=>{if(k!==key&&same(arms[k].stand,stand))delete arms[k];});
+    if(menu.isBrewingStand()) {
+      Object.keys(arms).forEach(k=>{if(k!==key&&menu.isBrewingStandFor(arms[k].stand))delete arms[k];});
     }
     if(!own)return;
-    if(!eligible(p)||!same(p,own.player)||own.menu||!(menu instanceof Menu)||!same(menu.getSlot(0).container,own.stand)) { delete arms[key];return; }
+    if(!eligible(p)||!same(p,own.player)||own.menu||!menu.isBrewingStandFor(own.stand)) { delete arms[key];return; }
     own.menu=menu;
     if(!valid(own))delete arms[key];
   }
   function closed(e) {
     var p=e.getEntity(),key=String(p.uuid),a=arms[key];
-    if(a&&same(a.player,p)&&a.menu&&same(a.menu,e.getContainer()))delete arms[key];
+    if(a&&same(a.player,p)&&a.menu&&a.menu.same(Menus.fromEvent(e)))delete arms[key];
   }
   function tick(server) {
     Object.keys(arms).forEach(k=>{try{var a=arms[k];if(!online(a.player)||Number(server.tickCount)>a.until||!a.level.hasChunkAt(a.pos)||!same(a.level.getBlockEntity(a.pos),a.stand)||(a.menu&&!valid(a)))delete arms[k];}catch(err){delete arms[k];}});
@@ -93,7 +86,7 @@ var XHAlchemyStudy = (() => {
       var before=[],slot=-1;
       for(var i=0;i<3;i++){var s=e.getItem(i);before.push(s.copy());if(!s.isEmpty()){if(slot!==-1)return;slot=i;}}
       if(slot<0||!equals(before[slot],potion('awkward')))return;
-      var c={arm:a,menu:a.player.containerMenu,ingredient:ingredient.copy(),before:before,slot:slot,family:family};
+      var c={arm:a,ingredient:ingredient.copy(),before:before,slot:slot,family:family};
       captures.put(stand,c);
       a.player.server.scheduleInTicks(1,()=>{if(captures.containsKey(stand))captures.remove(stand);});
       return;
@@ -101,7 +94,7 @@ var XHAlchemyStudy = (() => {
     var c=captures.get(stand);captures.remove(stand);
     if(!c||c==='invalid')return;
     var a=c.arm,p=a.player,id=String(p.uuid);
-    if(arms[id]!==a||!same(a.level,level)||!same(p.containerMenu,c.menu)||!valid(a))return;
+    if(arms[id]!==a||!same(a.level,level)||!valid(a))return;
     var now=e.getItem(3),n=Number(c.ingredient.getCount())-1;
     if(n===0 ? !now.isEmpty() : !(Stack.isSameItemSameComponents(now,c.ingredient)&&Number(now.getCount())===n))return;
     var expected=potion(cfg.families[c.family].output);
