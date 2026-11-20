@@ -1,17 +1,14 @@
 # 薪火 · 当前状态
 
-- **11-20 16:25 规则减负与工具防呆**：经用户授权更新 `AGENTS.md`、`docs/规则/协作流程.md`、`ACCEPTANCE.md`，确立机/人验收分界与夹具止损逃生阀（停止无头战斗 AI 内耗、纯夹具/文档改动 R0 自检）。`tools/scripts/remote.sh` 补齐三项硬防呆（`pack/mods` 与 `test-server/mods` JAR 哈希对齐、配套 reload 漏 `--keep-world` 拦截、`_reload` 误跑基础世界拦截），`bash -n` 及预检实测通过。
-- **11-20 16:25 阶段3小尾巴定性与修脚本**：复核 `1456` 第 18 击（`before=11.03998 → after=1.00000`）证实“龙伤多 1.0”系原版 `EnderDragon.hurt()` 致命一击 `reallyHurt()` 扣至 0 后立刻 `setHealth(1.0F)` 切入 `Dying` 导致的外层脚本观测偏差，`DragonTrialAccess` 业务账本完全精确；已修 `f51_stage3_dragon_receipt_promote.js` 濒死钳位统计并加精确对齐断言，同时为 `f51_stage3_end_walk_promote.js` 补齐 `cleanup` 清理与断言（均过 `node --check`）。
-- **11-20 15:52 工作台**：最小修复完成，Terra/high 在 ld-win 候选 JAR 冷 JVM 独立 **103/103**、20.0 TPS、`cleanup=[]`，`RecipeBookCategories` 1→0。证据 `tools/reports/f51/1120-工作台菜单最小修复.md`、`1120-工作台菜单独立R2.md`。
-- **11-20 15:08 阶段3异模型复核**：DeepSeek V4.1 Flash/max 亲跑原生龙 **20/20**、工作台接目标9 **21/21**、新 JVM **6/6**、末地步行晋升7 **11/11**（9 唯一），均退出 0、20.0 TPS；证据 `tools/reports/f51/1120-阶段3异模型独立复核.md`。
-- **11-20 15:50 阶段1A停写战斗机器人**：`1545` 获自然探索/Lv10 但东出口回撤 11 次 0/3 杀；业务源未反证，按新夹具止损逃生阀不再折腾无头战斗 AI，自然战斗转真人客户端验。证据 `tools/reports/f51/1120-阶段1A独立R2续跑与止损.md`。
-- **阶段2已提交**：`99c86bd` + `7623916`（HEAD）；**性能缺口**：旧负载 native p95 46.33ms、busy p95 54.90ms（目标 ≤45ms），待重验。
+- **11-20 17:04 QA-M1 完整压测全绿（`2e1eb9a`）**：Gemini 4 Neon（Medium）在 `ld-win` 对干净基线 `2e1eb9a` 跑完 900.05 秒 + 同窗监控（`qa_m1-1120-1646.json`），**39/39 通过、退出 0**、18002 tick 0 丢样、平均 **20.0011 TPS**、`native p95 16.82ms`、`busy p95 19.37ms`（均远低于 45ms）、异常签名 32 种（零新增）；注：`ld-win` 性能高于 `ld-test` 4C8G 容器（旧 `ld-test` 4C8G 记录为 20.018 TPS / native p95 46.33ms）。
+- **11-20 16:45 本地收拢提交 + 17 条战利品表定性**：确认既有日志 17 条 `LootDataType` ERROR 为未装可选模组 `dye_depot` 等无害残留；37 个已验改动提交 `2e1eb9a`，`verify_release --source-only --require-checkout` **1061 项 0 错**，`datacheck.py` 退出 0（各层未记录问题 0）。
+- **11-20 16:25 规则减负与工具防呆**：修订 `AGENTS.md`/`协作流程.md`/`ACCEPTANCE.md` 确立机/人分界与夹具止损逃生阀；`remote.sh` 补 JAR 哈希对齐、配套 reload 留档与 `_reload` 禁跑基础世界三项硬防呆。阶段 3 龙伤多 `1.0` 已定性为原版 `EnderDragon.hurt()` 濒死 `setHealth(1.0F)` 外层观测偏差（业务账本精确），并补齐末地 `cleanup` 断言（`ld-test` 已证 `cleanup=[]`）。
+- **工作台与阶段 2/3 核心链**：工作台菜单修复经 Terra/high 独立冷 JVM **103/103**（`RecipeBookCategories` 1→0）；阶段 3 关键链经 DeepSeek V4.1 Flash/max 独立亲跑全绿；阶段 2 已提交（`99c86bd`+`7623916`）；阶段 1A 停止折腾无头战斗 AI，自然战斗转真人客户端验。
 
 ## 下一步
 
-- 授权窗口统一整理提交当前已验改动，清零 `--require-checkout`；
-- 重跑并达标 QA-M1 性能压测（p95 ≤45ms）；
-- 转入真人客户端实玩验收（自然战斗、成长节奏与界面手感）。
+- 服务端基线已清洁就绪；直接进入**真人客户端试玩验收**，按真实游玩反馈迭代体验/数值；
+- 若准备上线发版，需用户本轮另行明确授权构建新候选包、推送与正式服更新（另注意正式服 12 Mbps 公网出口带宽上限）。
 
 ## 版本与边界
 
