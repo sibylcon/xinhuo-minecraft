@@ -396,11 +396,17 @@ def reference_matrix(d, stage, attr, entities, stages, reference, comparison=Fal
                     raise ValueError('矩阵未建模淬炼运算：' + effect['type'])
                 factor *= balance.level_value(effect['factor'], quench)
         armor_add = 0
+        toughness_add = 0
         if quench:
             for effect in model.armor_enchant['effects']['minecraft:attributes']:
-                if effect['attribute'] != 'minecraft:generic.armor' or effect['operation'] != 'add_value':
+                if effect['operation'] != 'add_value':
                     raise ValueError('矩阵未建模护甲淬炼运算')
-                armor_add += len(gear['护甲']) * balance.level_value(effect['amount'], quench)
+                if effect['attribute'] == 'minecraft:generic.armor':
+                    armor_add += len(gear['护甲']) * balance.level_value(effect['amount'], quench)
+                elif effect['attribute'] == 'minecraft:generic.armor_toughness':
+                    toughness_add += len(gear['护甲']) * balance.level_value(effect['amount'], quench)
+                else:
+                    raise ValueError('矩阵未建模护甲淬炼运算')
         sources.append({'层': '淬炼', '等级': quench,
             '材料逐级来源阶': [{'等级': n, '物品': step['material'], '来源阶': stage(step['material'])}
                 for n, step in enumerate(model.quench['steps'], 1)],
@@ -415,7 +421,7 @@ def reference_matrix(d, stage, attr, entities, stages, reference, comparison=Fal
             '附魔后单击': value('attack_damage', gear['武器']['单击']) * factor,
             '攻速': gear['武器']['攻速'], '生命': min(1024, value('max_health', 20)),
             '护甲': min(30, value('armor', gear['总护甲'] + armor_add)),
-            '韧性': min(20, value('armor_toughness', gear['总韧性'])), '保护EPF': 0,
+            '韧性': min(20, value('armor_toughness', gear['总韧性'] + toughness_add)), '保护EPF': 0,
             '能飞': bool(flights), '飞行来源': [{'物品': i, '来源阶': stage(i)} for i in sorted(set(flights))],
             '倍率来源': sources, '属性修饰': mods,
             '边界': '两档为已建模层参考：两档装备均取可达基础最优；普通尚无容易取得证明；满配未含附魔/词缀/宝石/饰品，不能当上限。技能满级不等于玩家实际已练满。'})

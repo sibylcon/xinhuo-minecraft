@@ -11,7 +11,7 @@ var XHExpeditionPreparation = (() => {
   var targets = [
     {id:'hunting_v', name:'猎场 V · 双线采材', icon:'ae2:certus_quartz_crystal', page:'handbook_hunting',
       use:'北线晶材接处理器/线缆；南线奥术料接奥术锭/戒指/魔法布',
-      note:'沿原猎场行程报价；箱中收益不保证，牛奶也会清除有益效果'},
+      note:'备妥猎场渡资；牛奶会清除所有药水效果'},
     {id:'labyrinth', name:'暮境迷阵', icon:'minecraft:tripwire_hook', page:'gates', gate:'liandong:expedition_advanced_labyrinth',
       use:'整场一套水晶4/矿石2，可另备材料接线缆或重现方块；非人均',
       note:'原门珠：宝石4/钢2/奥术精华2/铁币1；共享3命，失败耗珠'},
@@ -22,12 +22,12 @@ var XHExpeditionPreparation = (() => {
   var goods = {
     chicken:{id:'farmersdelight:chicken_sandwich', name:'鸡肉三明治', max:16, step:1, page:'cuisine_routes', source:'面包/熟鸡肉/叶菜/胡萝卜各1，原生手合；可另选鳕鱼卷'},
     cod:{id:'farmersdelight:cod_roll', name:'鳕鱼卷', max:16, step:1, page:'cuisine_routes', source:'刀切鳕鱼；2鱼片+熟米饭1原生手合2卷'},
-    bow:{id:'minecraft:bow', name:'原版弓', max:2, step:1, page:'handbook_equipment', source:'原生线3+木棍3；持有不证明耐久、资格或伤害'},
+    bow:{id:'minecraft:bow', name:'弓', max:2, step:1, page:'handbook_equipment', source:'线3+木棍3；出发前记得检查耐久'},
     arrow:{id:'minecraft:arrow', name:'普通箭', max:256, step:8, page:'handbook_equipment', source:'原生燧石/木棍/羽毛各1得4；已有二阶压机骨头路线得8'},
     shield:{id:'minecraft:shield', name:'盾', max:2, step:1, page:'handbook_equipment', source:'原生木板6+铁锭1；格挡和剩余耐久未读取'},
     pick:{id:'minecraft:iron_pickaxe', name:'铁镐', max:4, step:1, page:'handbook_equipment', source:'原生铁锭3+木棍2；不表示能挖所有目标，也不合并其它材质'},
     milk:{id:'minecraft:milk_bucket', name:'牛奶桶', max:4, step:1, page:'living_expedition', source:'铁锭3造桶，对牛取奶；清负面也清有益效果'},
-    scroll:{id:'irons_spellbooks:scroll', name:'可选 · 隐形 I 卷轴', max:8, step:1, page:'handbook_magic_ink', source:'原卷轴台：稀有墨1+纸1+绿宝石1，选原生允许的隐形I；不保证避敌', component:'invisibility'},
+    scroll:{id:'irons_spellbooks:scroll', name:'可选 · 隐形 I 卷轴', max:8, step:1, page:'handbook_magic_ink', source:'卷轴台：稀有墨1+纸1+绿宝石1；隐身后仍要小心行踪', component:'invisibility'},
     torch:{id:'minecraft:torch', name:'火把', max:64, step:4, page:'handbook_hunting', source:'原生煤或木炭1+木棍1得4；采材照明自备'},
     gate_labyrinth:{id:'gateways:gate_pearl', name:'暮境迷阵 · 门珠', max:4, step:1, page:'gates', component:'liandong:expedition_advanced_labyrinth', source:'原门珠配方；一场由开门者带1即可，可调0由队友开门'},
     gate_high_pressure:{id:'gateways:gate_pearl', name:'书页与重枪 · 门珠', max:4, step:1, page:'gates', component:'liandong:expedition_high_pressure', source:'原门珠配方含壳1；一场开门者带1，可调0由队友开门'}

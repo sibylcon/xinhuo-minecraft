@@ -4,16 +4,6 @@
   ],
   "slots": [
     "curio",
-    "back",
-    "belt",
-    "body",
-    "bracelet",
-    "charm",
-    "head",
-    "hands",
-    "necklace",
-    "ring",
-    "feet",
-    "spellbook"
+    "back"
   ]
 }

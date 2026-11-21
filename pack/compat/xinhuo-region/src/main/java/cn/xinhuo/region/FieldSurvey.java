@@ -208,25 +208,25 @@ public final class FieldSurvey {
         var tag=rewardData(p,false);
         if (tag==null) return true;
         if (!tag.contains(REWARD_KEY)) return true;
-        if (!tag.contains(REWARD_KEY,4)) throw new IllegalStateException("领奖记录异常，原值保留。");
+        if (!tag.contains(REWARD_KEY,4)) throw new IllegalStateException("行囊旧账未稳，行装原样保留。");
         long last=tag.getLong(REWARD_KEY);
         if (last<0 || last>now) throw new IllegalStateException("领奖时间异常或系统时间回退，原值保留。");
         return now-last>=REWARD_INTERVAL;
     }
     private static String beginMode(ServerPlayer p,long generation,boolean formal) {
-        MinecraftServer server=p.getServer(); if (p instanceof FakePlayer || !server.isSameThread()) return "本人服务端状态不可用。";
-        if (!epoch(server,generation)) return "旧界面已失效。";
-        State st=state(server); if (find(p)!=null) return "已有勘察进行中；可先撤离。";
-        if (server.getPlayerList().getPlayer(p.getUUID())!=p || !p.isAlive() || !p.gameMode.isSurvival() || st.cooldown.getOrDefault(p.getUUID(),0L)>System.currentTimeMillis()) return "当前不可开始或仍在冷却。";
-        if (formal) try { if (!rewardReady(p,System.currentTimeMillis())) return "正式勘探领奖间隔未到（上次领取后1小时）。"; }
-        catch (RuntimeException ex) { return "正式勘探暂不可用："+ex.getMessage(); }
-        try { if (CooperativeFieldSurvey.overlaps(p.serverLevel(),p.blockPosition()) || !site(p)) return "场地检查未通过：选择采集带开阔地，远离他人、领地和容器。"; key(server,true); }
-        catch (Exception | LinkageError ex) { return "场地、保护或来源登记不可用，未开始。"; }
+        MinecraftServer server=p.getServer(); if (p instanceof FakePlayer || !server.isSameThread()) return "§7[低语] 请亲手在勘察带落足。";
+        if (!epoch(server,generation)) return "§7[低语] 旧风已经散去，重新开启勘察。";
+        State st=state(server); if (find(p)!=null) return "§7[低语] 这一程还没收束，先回起点撤离。";
+        if (server.getPlayerList().getPlayer(p.getUUID())!=p || !p.isAlive() || !p.gameMode.isSurvival() || st.cooldown.getOrDefault(p.getUUID(),0L)>System.currentTimeMillis()) return "§7[低语] 风息未平，稍等片刻再出发。";
+        if (formal) try { if (!rewardReady(p,System.currentTimeMillis())) return "§7[低语] 好酒还需一炷香，再回勘探领赏。"; }
+        catch (RuntimeException ex) { return "§7[低语] 行囊旧账未稳，稍后再启程。"; }
+        try { if (CooperativeFieldSurvey.overlaps(p.serverLevel(),p.blockPosition()) || !site(p)) return "§7[低语] 去采集带开阔处，避开人群、炉器和他人篱笆。"; key(server,true); }
+        catch (Exception | LinkageError ex) { return "§7[低语] 风向还没定，稍后再布勘察帐。"; }
         Session s=new Session(UUID.randomUUID().toString(),p,formal); st.active.put(s.id,s);
         try {
             if (!spawn(s,"twilightforest:kobold",-8,0) || !spawn(s,"twilightforest:helmet_crab",8,1)) throw new IllegalStateException("生成失败");
-            return formal ? "正式勘探开始：100秒内本人击败两只、到东西两侧各走5格，回起点3格内选择撤出材料；离开20格或撤离取消。" : "勘察练习开始：100秒内击败两只，并到起点东西两侧各走5格；离开20格或再次撤离即结束。本场敌人不掉物品和经验。";
-        } catch (Exception ex) { stop(p,generation); return "生成未完成，活动取消；已生成的本场实体将清理。"; }
+            return formal ? "§b[行旅] 百息之内斩二兽，走东西各五步，回起点选收获。" : "勘察练习开始：100秒内击败两只，并到起点东西两侧各走5格；离开20格或再次撤离即结束。本场敌人不掉物品和经验。";
+        } catch (Exception ex) { stop(p,generation); return "§7[低语] 帐外雾气未散，稍后再开一程。"; }
     }
     private static boolean spawn(Session s,String type,int dx,int slot) throws java.io.IOException {
         var id=ResourceLocation.parse(type); if (!BuiltInRegistries.ENTITY_TYPE.containsKey(id)) return false;
@@ -262,11 +262,11 @@ public final class FieldSurvey {
         return "";
     }
     public static String deepen(ServerPlayer p,long generation) {
-        MinecraftServer server=p.getServer(); if (p instanceof FakePlayer || !server.isSameThread()) return "本人服务端状态不可用。";
+        MinecraftServer server=p.getServer(); if (p instanceof FakePlayer || !server.isSameThread()) return "§7[低语] 两人并肩，勘察才成程。";
         if (!epoch(server,generation)) return "旧界面已失效。";
         Session s=find(p); if (s==null || !s.formal || !ownerValid(s,server)) return "没有有效的正式勘探。";
         if (s.deepPhase!=0) return "已选择深入，不能改回基础撤出。";
-        if (s.dead.size()!=2 || !s.west || !s.east) return "先完成本人击败两只和东西两侧行动。";
+        if (s.dead.size()!=2 || !s.west || !s.east) return "§7[低语] 先斩下两声兽吼，再走东西两步。";
         if (p.distanceToSqr(s.center.getX()+0.5,s.center.getY(),s.center.getZ()+0.5)>9) return "请回起点3格内选择深入。";
         for (int z : new int[]{-9,9}) {
             BlockPos q=s.center.offset(0,0,z);
@@ -279,21 +279,21 @@ public final class FieldSurvey {
         return "已放弃基础收获：1200 tick内先到北侧8至11格、左右及高差2格内潜行80 tick，再去南侧同样取样并返回。";
     }
     public static String extract(ServerPlayer p,long generation,String choice) {
-        MinecraftServer server=p.getServer(); if (p instanceof FakePlayer || !server.isSameThread()) return "本人服务端状态不可用。";
+        MinecraftServer server=p.getServer(); if (p instanceof FakePlayer || !server.isSameThread()) return "§7[低语] 两人并肩，勘察才成程。";
         if (!epoch(server,generation)) return "旧界面已失效。";
         Session s=find(p); if (s==null || !s.formal || !ownerValid(s,server)) return "没有有效的正式勘探；没有发放材料。";
-        if (s.dead.size()!=2 || !s.west || !s.east) return "现场目标未完成：本人击败两只并到东西两侧各5格。";
+        if (s.dead.size()!=2 || !s.west || !s.east) return "§7[低语] 先斩下两声兽吼，再走东西两步。";
         if (p.distanceToSqr(s.center.getX()+0.5,s.center.getY(),s.center.getZ()+0.5)>9) return "请回起点3格内再选择撤出。";
         boolean professional="professional".equals(choice);
         if (s.deepPhase!=0 && !professional) return "已选择深入，不能领取基础材料。";
         if (professional && s.deepPhase!=3) return "请先完成深入后的南北两点取样。";
         String item = "industry".equals(choice) ? "minecraft:slime_ball" : "magic".equals(choice) ? "irons_spellbooks:arcane_essence" : professional ? "create:sturdy_sheet" : null;
-        if (item==null) return "未知材料选择，未结算。";
+        if (item==null) return "§7[低语] 先想好要带哪种收获。";
         ResourceLocation id=ResourceLocation.parse(item);
-        if (!BuiltInRegistries.ITEM.containsKey(id)) return "材料不可用，未结算。";
+        if (!BuiltInRegistries.ITEM.containsKey(id)) return "§7[低语] 这份收获还没进营火，另选一样。";
         long now=System.currentTimeMillis();
-        try { if (!rewardReady(p,now)) return "领奖间隔未到，本次未结算。"; }
-        catch (RuntimeException ex) { return "领奖记录不可用，原值保留。"; }
+        try { if (!rewardReady(p,now)) return "§7[低语] 好酒还需一炷香，稍后再领。"; }
+        catch (RuntimeException ex) { return "§7[低语] 行囊旧账未稳，稍后再领。"; }
         int slot=p.getInventory().getFreeSlot();
         if (slot<0 || !p.getInventory().getItem(slot).isEmpty()) return "背包没有空格；请整理后在时限内重试，或自行撤离。";
         ItemStack output=new ItemStack(BuiltInRegistries.ITEM.get(id),2);
@@ -305,6 +305,6 @@ public final class FieldSurvey {
             if (!p.getInventory().getItem(slot).isEmpty()) return "已结算但背包状态改变；请检查背包，本次不自动补发。";
             p.getInventory().setItem(slot,output);
             return "已撤出，获得"+(professional?"坚固板2":"industry".equals(choice)?"黏液球2":"奥术精华2")+"；正式领取间隔1小时。";
-        } catch (RuntimeException ex) { return "结算状态不确定，请先检查背包；本次不自动补发。"; }
+        } catch (RuntimeException ex) { return "§7[低语] 行囊晃了一下，稍后再清点收获。"; }
     }
 }

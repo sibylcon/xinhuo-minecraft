@@ -80,7 +80,7 @@ public final class ApothicCombatAccess {
             if (cap > 0) used += allowed / cap;
             views.put(entry.getKey(), new View(nativeValue, baseline, allowed, cap, nativeValue));
         }
-        double share = Math.max(1, used / CombatRules.APOTHIC_CAPACITY);
+        double share = Math.max(1, used / CombatRules.apothicCapacity(stage));
         views.replaceAll((id, v) -> {
             // Unusual sign interactions must not increase a native/debuffed value.
             double effective = v.nativeValue() <= v.baseline() ? v.nativeValue() : v.baseline() + v.gain() / share;

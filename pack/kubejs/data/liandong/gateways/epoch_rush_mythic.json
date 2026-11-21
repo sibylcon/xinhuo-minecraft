@@ -1,0 +1,19 @@
+{
+  "type": "gateways:normal",
+  "size": "large",
+  "color": "#E1A23A",
+  "waves": [
+    {"max_wave_time": 6600, "setup_time": 200, "entities": [{"type": "gateways:standard", "entity": "cataclysm:ancient_remnant", "count": 2, "nbt": {"has_necklace": true}}]},
+    {"max_wave_time": 6600, "setup_time": 200, "entities": [{"type": "gateways:standard", "entity": "cataclysm:maledictus", "count": 2}, {"type": "gateways:standard", "entity": "cataclysm:the_harbinger", "count": 1, "nbt": {"Is_Act": true}}]},
+    {"max_wave_time": 7200, "setup_time": 200, "entities": [{"type": "gateways:standard", "entity": "cataclysm:netherite_monstrosity", "count": 3}, {"type": "gateways:standard", "entity": "cataclysm:ignis", "count": 2}]}
+  ],
+  "rewards": [
+    {"type": "gateways:stack", "stack": {"id": "kubejs:enhancement_universal_10", "count": 1}},
+    {"type": "apotheosis:affix_item", "rarities": ["apotheosis:mythic"]},
+    {"type": "apotheosis:true_random_gem", "purities": ["perfect"]},
+    {"type": "gateways:command", "command": "advancement grant <summoner> only liandong:gates/epoch_rush_mythic", "desc": "liandong.gates.epoch_rush_mythic.reward"},
+    {"type": "gateways:experience", "experience": 12000, "orb_size": 100}
+  ],
+  "rules": {"lives": 2, "requires_nearby_player": true, "leash_range": 80, "spacing": 64},
+  "failures": [{"type": "gateways:mob_effect", "effect": "minecraft:slowness", "duration": 900, "amplifier": 1}]
+}

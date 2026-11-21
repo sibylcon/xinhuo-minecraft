@@ -1,0 +1,30 @@
+{
+  "name": "十阶文明总览：从安身到薪传",
+  "icon": "minecraft:knowledge_book",
+  "category": "patchouli:02_civilization",
+  "sortnum": 6,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "《薪火》将百余模组的精华编织为循序渐进的十重境界：$(br)$(6)一阶·安身 → 二阶·开拓 → 三阶·精工 → 四阶·启灵 → 五阶·远征$()$(br)$(5)六阶·御能 → 七阶·破界 → 八阶·化境 → 九阶·登极 → 十阶·薪传$()$(br2)每点燃一阶，都伴随全新的维度、器械、法术与战力上限。",
+      "title": "薪火十阶全景"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "· $(2)永久取消维护降阶$()：你点燃的每一阶文明都永恒铭刻，离线再久也不会扣费退阶；$(br)· $(2)提前造机自动追溯$()：若你提前亲手造出下一阶研究器械，系统会悄悄记下这份技艺，等你步入对应阶位时自动完成悟道，绝不白干！",
+      "title": "永不降阶与提前悟道"
+    },
+    {
+      "type": "patchouli:relations",
+      "title": "分阶详解直达",
+      "entries": [
+        "patchouli:02_civilization/stage_1_to_3",
+        "patchouli:02_civilization/stage_4_to_6",
+        "patchouli:02_civilization/stage_7_to_10",
+        "patchouli:02_civilization/xp_and_skills"
+      ],
+      "text": "按你当前的文明阶位，翻阅下方对应章节即可查清全部升级所需。"
+    }
+  ]
+}

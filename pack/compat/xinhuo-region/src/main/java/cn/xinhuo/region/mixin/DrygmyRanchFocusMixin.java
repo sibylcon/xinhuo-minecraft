@@ -100,7 +100,7 @@ public abstract class DrygmyRanchFocusMixin {
                     p.getServer().getPlayerList().getPlayer(p.getUUID())!=p ||
                     p.distanceToSqr(be.getBlockPos().getX()+0.5,be.getBlockPos().getY()+0.5,be.getBlockPos().getZ()+0.5)>64 ||
                     !xinhuo$personalArea(p.getUUID())) {
-                user.displayClientMessage(Component.literal("牧场聚焦需本人覆盖周围10格的个人领地，附近不可有未知特殊魔源；未更改。"),true); return;
+                user.displayClientMessage(Component.literal("§7[低语] 牧场要守在自家十格之内。"),true); return;
             }
             CompoundTag prior=xinhuo$record();
             CompoundTag next=prior==null ? new CompoundTag() : prior.copy();
@@ -108,9 +108,10 @@ public abstract class DrygmyRanchFocusMixin {
             next.putInt("version",1); next.putInt("mode",mode); next.putUUID("owner",p.getUUID());
             committing=true;
             be.getPersistentData().put(XINHUO_KEY,next); be.setChanged();
-            p.displayClientMessage(Component.literal("牧场产物："+(mode==0?"原生全部":mode==1?"牛羊":"鸡兔")+"；不消耗书。"),true);
+            p.displayClientMessage(Component.literal("§e[工坊] 牧场出品："+(mode==0?"百草牛羊":mode==1?"牛羊":"鸡兔")+"。"),true);
         } catch (RuntimeException | LinkageError ex) {
-            user.displayClientMessage(Component.literal(committing ? "牧场聚焦状态不确定，请勿连点；稍后核对。" : "牧场聚焦暂不可用，未修改记录。"),true);
+            user.displayClientMessage(Component.literal(committing ? "§7[低语] 炉火晃了一下，稍后再点。"
+                : "§7[低语] 牧场稍歇，旧簿未动。"),true);
         }
     }
     @Inject(method="generateItems",at=@At("HEAD"),cancellable=true)

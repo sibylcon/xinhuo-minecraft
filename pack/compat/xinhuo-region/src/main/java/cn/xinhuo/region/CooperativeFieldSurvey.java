@@ -39,29 +39,29 @@ public final class CooperativeFieldSurvey {
         if (server==null || !epoch(server,e) || a==b || a instanceof FakePlayer || b instanceof FakePlayer ||
             server.getPlayerList().getPlayer(a.getUUID())!=a || server.getPlayerList().getPlayer(b.getUUID())!=b ||
             !a.isAlive() || !b.isAlive() || !a.gameMode.isSurvival() || !b.gameMode.isSurvival() ||
-            a.serverLevel()!=b.serverLevel() || a.distanceToSqr(b)>36 || id==null || id.length()>80) return "参与者状态或距离不可用。";
+            a.serverLevel()!=b.serverLevel() || a.distanceToSqr(b)>36 || id==null || id.length()>80) return "§7[低语] 两人靠近些，同踏一片霜原。";
         State st=state(server); ServerLevel l=a.serverLevel(); BlockPos c=a.blockPosition();
-        if(st.sites.size()>=32 || st.sites.containsKey(id)) return "场地已满，请稍后再试。";
-        for(Reservation r:st.sites.values()) if(r.a.equals(a.getUUID()) || r.b.equals(a.getUUID()) || r.a.equals(b.getUUID()) || r.b.equals(b.getUUID())) return "已有双人勘察。";
+        if(st.sites.size()>=32 || st.sites.containsKey(id)) return "§7[低语] 这片霜原帐篷已满，稍迟一刻。";
+        for(Reservation r:st.sites.values()) if(r.a.equals(a.getUUID()) || r.b.equals(a.getUUID()) || r.a.equals(b.getUUID()) || r.b.equals(b.getUUID())) return "§7[低语] 你们还有一程勘察未收束。";
         try {
-            if(overlaps(l,c) || FieldSurvey.overlaps(l,c) || !FTBChunksAPI.api().isManagerLoaded()) return "场地冲突或领地检查不可用。";
+            if(overlaps(l,c) || FieldSurvey.overlaps(l,c) || !FTBChunksAPI.api().isManagerLoaded()) return "§7[低语] 这里已有帐篷，去更空旷处。";
             var manager=FTBChunksAPI.api().getManager();
             for(int x=c.getX()-32;x<=c.getX()+32;x+=16) for(int z=c.getZ()-32;z<=c.getZ()+32;z+=16) {
                 BlockPos q=new BlockPos(x,c.getY(),z);
-                if(!l.hasChunkAt(q) || !area(l,q) || manager.getChunk(new ChunkDimPos(l,q))!=null) return "场地区块未加载、越界或存在领地。";
+                if(!l.hasChunkAt(q) || !area(l,q) || manager.getChunk(new ChunkDimPos(l,q))!=null) return "§7[低语] 去采集带的无人空地扎帐。";
             }
-            if(!area(l,c.offset(32,0,32)) || !area(l,c.offset(-32,0,-32))) return "场地靠近采集带边界。";
+            if(!area(l,c.offset(32,0,32)) || !area(l,c.offset(-32,0,-32))) return "§7[低语] 离边界远些，帐篷才稳。";
             for(int x=-16;x<=16;x++) for(int z=-16;z<=16;z++) for(int y=-4;y<=4;y++) {
-                BlockPos q=c.offset(x,y,z); if(!l.hasChunkAt(q) || l.getBlockEntity(q)!=null) return "附近有方块实体或区块未加载。";
+                BlockPos q=c.offset(x,y,z); if(!l.hasChunkAt(q) || l.getBlockEntity(q)!=null) return "§7[低语] 周边有炉器挡风，挪开再试。";
             }
             for(int x:new int[]{-10,0,10}) {
                 BlockPos q=c.offset(x,0,0);
-                if(!l.getBlockState(q.below()).isFaceSturdy(l,q.below(),net.minecraft.core.Direction.UP) || !l.getBlockState(q).isAir() || !l.getBlockState(q.above()).isAir()) return "观察点或采样点缺少落脚空间。";
+                if(!l.getBlockState(q.below()).isFaceSturdy(l,q.below(),net.minecraft.core.Direction.UP) || !l.getBlockState(q).isAir() || !l.getBlockState(q.above()).isAir()) return "§7[低语] 先清出能站能望的三步路。";
             }
-            for(ServerPlayer p:l.players()) if(p!=a && p!=b && p.distanceToSqr(c.getX()+.5,c.getY(),c.getZ()+.5)<64*64) return "附近有其他玩家。";
-            if(!l.getEntities(a,new AABB(c).inflate(10),v->v instanceof Mob && v.isAlive()).isEmpty()) return "附近有生物，请另选场地。";
+            for(ServerPlayer p:l.players()) if(p!=a && p!=b && p.distanceToSqr(c.getX()+.5,c.getY(),c.getZ()+.5)<64*64) return "§7[低语] 这片霜原留给旁人了，再走走。";
+            if(!l.getEntities(a,new AABB(c).inflate(10),v->v instanceof Mob && v.isAlive()).isEmpty()) return "§7[低语] 兽群就在附近，先另择空地。";
             st.sites.put(id,new Reservation(l,c,a.getUUID(),b.getUUID())); return "";
-        } catch(Exception | LinkageError ex) { return "场地或保护检查不可用。"; }
+        } catch(Exception | LinkageError ex) { return "§7[低语] 霜风未定，稍后再试。"; }
     }
     public static boolean valid(MinecraftServer server,long e,String id) {
         if (!epoch(server,e)) return false;

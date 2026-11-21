@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "allowed_dimensions": [
     "liandong:hunting"
   ],
@@ -7,56 +7,65 @@
     {
       "dimension": "liandong:hunting",
       "id": "hunting_1",
-      "min_x": -2048,
-      "max_x": -64,
-      "min_z": -1024,
-      "max_z": 1024,
+      "min_x": -1600,
+      "max_x": 0,
+      "min_z": -1000,
+      "max_z": 1000,
       "tier": "HAVEN"
     },
     {
       "dimension": "liandong:hunting",
       "id": "hunting_2",
-      "min_x": 64,
-      "max_x": 2048,
-      "min_z": -1024,
-      "max_z": 1024,
+      "min_x": 1,
+      "max_x": 1600,
+      "min_z": -1000,
+      "max_z": 1000,
       "tier": "HAVEN"
     },
     {
       "dimension": "liandong:hunting",
       "id": "hunting_3",
-      "min_x": -1024,
-      "max_x": 1024,
-      "min_z": -3072,
-      "max_z": -1088,
+      "min_x": -1600,
+      "max_x": 1600,
+      "min_z": -2600,
+      "max_z": -1001,
       "tier": "FRONTIER"
     },
     {
       "dimension": "liandong:hunting",
       "id": "hunting_4",
-      "min_x": -1024,
-      "max_x": 1024,
-      "min_z": 1088,
-      "max_z": 3072,
+      "min_x": -1600,
+      "max_x": 1600,
+      "min_z": 1001,
+      "max_z": 2600,
       "tier": "FRONTIER"
     },
     {
       "dimension": "liandong:hunting",
       "id": "hunting_5",
-      "min_x": 2112,
-      "max_x": 4096,
-      "min_z": -1024,
-      "max_z": 1024,
-      "tier": "FRONTIER"
+      "min_x": 1601,
+      "max_x": 3600,
+      "min_z": -2600,
+      "max_z": 2600,
+      "tier": "ASCENT"
     },
     {
       "dimension": "liandong:hunting",
       "id": "hunting_6",
-      "min_x": -4096,
-      "max_x": -2112,
-      "min_z": -1024,
-      "max_z": 1024,
-      "tier": "FRONTIER"
+      "min_x": -3600,
+      "max_x": -1601,
+      "min_z": -2600,
+      "max_z": 2600,
+      "tier": "SUMMIT"
+    },
+    {
+      "dimension": "liandong:hunting",
+      "id": "hunting_7",
+      "min_x": -1600,
+      "max_x": 1600,
+      "min_z": -4200,
+      "max_z": -2601,
+      "tier": "PINNACLE"
     }
   ]
 }

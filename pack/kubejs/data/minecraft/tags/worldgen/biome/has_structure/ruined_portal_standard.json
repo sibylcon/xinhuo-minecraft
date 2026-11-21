@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
-    "liandong:hunting"
+    "liandong:hunting",
+    "liandong:hunting_woods",
+    "liandong:hunting_highlands",
+    "liandong:hunting_mire",
+    "liandong:hunting_frost"
   ]
 }

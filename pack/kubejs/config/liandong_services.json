@@ -3,7 +3,7 @@
   "currency": "copper",
   "quote_seconds": 60,
   "discount_per_level": 0.0015,
-  "minimum_multiplier": 0.6,
+  "minimum_multiplier": 0.65,
   "services": {
     "public_spawn": {
       "name": "生存公共驿站",
@@ -17,37 +17,37 @@
       }
     },
     "hunting_1": {
-      "name": "猎场 I",
+      "name": "一区 · 古原前哨",
       "icon": "minecraft:iron_sword",
-      "base": 50,
+      "base": 40,
       "stage": 0,
       "enabled": true,
       "destination": {
         "type": "fixed",
         "dim": "liandong:hunting",
-        "x": -128,
+        "x": -800,
         "y": 64,
         "z": 0
       }
     },
     "hunting_2": {
-      "name": "猎场 II",
+      "name": "二区 · 迷雾幽林",
       "icon": "minecraft:shield",
-      "base": 75,
+      "base": 65,
       "stage": 1,
       "enabled": true,
       "destination": {
         "type": "fixed",
         "dim": "liandong:hunting",
-        "x": 128,
+        "x": 800,
         "y": 64,
         "z": 0
       }
     },
     "hunting_3": {
-      "name": "猎场 III",
+      "name": "三区 · 赤岩裂谷",
       "icon": "minecraft:blaze_powder",
-      "base": 100,
+      "base": 95,
       "stage": 2,
       "enabled": true,
       "destination": {
@@ -55,13 +55,13 @@
         "dim": "liandong:hunting",
         "x": 0,
         "y": 64,
-        "z": -1152
+        "z": -1800
       }
     },
     "hunting_4": {
-      "name": "猎场 IV",
+      "name": "四区 · 瘴泽遗城",
       "icon": "minecraft:ender_pearl",
-      "base": 125,
+      "base": 130,
       "stage": 3,
       "enabled": true,
       "destination": {
@@ -69,35 +69,49 @@
         "dim": "liandong:hunting",
         "x": 0,
         "y": 64,
-        "z": 1152
+        "z": 1800
       }
     },
     "hunting_5": {
-      "name": "猎场 V · 双线遗迹",
-      "icon": "minecraft:shield",
-      "base": 150,
+      "name": "五区 · 双线霜瘴原",
+      "icon": "minecraft:snowball",
+      "base": 170,
       "stage": 4,
       "enabled": true,
       "destination": {
         "type": "fixed",
         "dim": "liandong:hunting",
-        "x": 2176,
+        "x": 2400,
         "y": 64,
         "z": 0
       }
     },
     "hunting_6": {
-      "name": "猎场 VI · 重甲荒原",
-      "icon": "minecraft:iron_axe",
-      "base": 175,
+      "name": "六区 · 重甲荒原",
+      "icon": "minecraft:netherite_axe",
+      "base": 220,
       "stage": 5,
       "enabled": true,
       "destination": {
         "type": "fixed",
         "dim": "liandong:hunting",
-        "x": -2176,
+        "x": -2400,
         "y": 64,
         "z": 0
+      }
+    },
+    "hunting_7": {
+      "name": "七区 · 烬界禁地",
+      "icon": "minecraft:netherite_sword",
+      "base": 300,
+      "stage": 7,
+      "enabled": true,
+      "destination": {
+        "type": "fixed",
+        "dim": "liandong:hunting",
+        "x": 0,
+        "y": 64,
+        "z": -3400
       }
     },
     "resource_world": {

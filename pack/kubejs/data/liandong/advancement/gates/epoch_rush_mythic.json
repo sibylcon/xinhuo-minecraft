@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "gateways"
+    }
+  ],
+  "criteria": {
+    "clear": {
+      "trigger": "gateways:finish_gateway",
+      "conditions": {
+        "gateway": "liandong:epoch_rush_mythic"
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "gateways:gate_pearl",
+      "components": {
+        "gateways:gateway": "liandong:epoch_rush_mythic"
+      }
+    },
+    "title": {
+      "translate": "liandong.gates.epoch_rush_mythic.title"
+    },
+    "description": {
+      "translate": "liandong.gates.epoch_rush_mythic.desc"
+    },
+    "frame": "challenge",
+    "announce_to_chat": true,
+    "show_toast": true,
+    "hidden": false
+  },
+  "parent": "liandong:gates/epoch_rush_hero"
+}

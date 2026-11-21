@@ -66,7 +66,7 @@ public final class FieldArcheryCourse {
         NeoForge.EVENT_BUS.addListener(FieldArcheryCourse::death);
         NeoForge.EVENT_BUS.addListener(FieldArcheryCourse::stopped);
     }
-    private static void say(ServerPlayer p,String s) {p.displayClientMessage(Component.literal(s),false);}
+    private static void say(ServerPlayer p,String s) {p.displayClientMessage(Component.literal(PlayerText.prefix(s)),false);}
     private static boolean player(ServerPlayer p) {
         return !(p instanceof FakePlayer) && p.isAlive() && !p.isCreative() && !p.isSpectator() && p.getServer()!=null && p.getServer().isSameThread() &&
           p.getServer().getPlayerList().getPlayer(p.getUUID())==p;
@@ -89,28 +89,28 @@ public final class FieldArcheryCourse {
         return targetValid(p.serverLevel(),p,c.targets[0]) && targetValid(p.serverLevel(),p,c.targets[1]);
     }
     private static boolean atStart(ServerPlayer p,Course c) {return p.position().distanceToSqr(Vec3.atBottomCenterOf(c.start))<=2.25;}
-    private static void cancelRun(ServerPlayer p,Course c,String reason) {if(c.run!=null) {c.run=null;say(p,"射术本场取消："+reason);}}
+    private static void cancelRun(ServerPlayer p,Course c,String reason) {if(c.run!=null) {c.run=null;say(p,"§7[低语] 这场试箭先收弓："+reason);}}
     private static void chat(ServerChatEvent e) {
         String raw=e.getRawText();if(!(raw.equals(PREFIX)||raw.startsWith(PREFIX+" "))) return;
         e.setCanceled(true);ServerPlayer p=e.getPlayer(); if(!player(p) || p.containerMenu!=p.inventoryMenu) return;
         try {
             String[] a=raw.trim().split("\\s+");
             if(a.length==2 && a[1].equals("起点")) {
-                if(!personal(p.serverLevel(),p,p.blockPosition())) {say(p,"起点须在本人个人领地和已加载区块。" );return;}
-                if(!COURSES.containsKey(p.getUUID()) && COURSES.size()>=MAX_PLAYERS) {say(p,"场地登记繁忙。" );return;}
+                if(!personal(p.serverLevel(),p,p.blockPosition())) {say(p,"§7[低语] 起点要在自家醒着的土地上。" );return;}
+                if(!COURSES.containsKey(p.getUUID()) && COURSES.size()>=MAX_PLAYERS) {say(p,"§7[低语] 靶场正忙，稍候再立桩。" );return;}
                 COURSES.put(p.getUUID(),new Course(p.serverLevel().dimension(),p.blockPosition().immutable()));
-                say(p,"起点已记；输入 !射术 靶1 或 靶2，再到靶前持木棍潜行右键标靶。" );return;
+                say(p,"§e[工坊] 靶位起点已立；输入 !射术 靶1 或 靶2，再到靶前持木棍潜行右键标靶。" );return;
             }
-            Course c=COURSES.get(p.getUUID());if(c==null) {say(p,"先在本人领地输入 !射术 起点。" );return;}
+            Course c=COURSES.get(p.getUUID());if(c==null) {say(p,"§7[低语] 先在自家场地立下起点。" );return;}
             if(a.length==2 && (a[1].equals("靶1")||a[1].equals("靶2"))) {
-                cancelRun(p,c,"重新选择靶位");c.selecting=a[1].equals("靶1")?0:1;
-                say(p,"请到目标前持木棍潜行右键原版标靶；背面须紧贴石头，且两者在本人领地。" );return;
+                cancelRun(p,c,"重新标靶");c.selecting=a[1].equals("靶1")?0:1;
+                say(p,"§7[低语] 到靶前持木棒潜行一点，靶背贴石。" );return;
             }
-            if(a.length==2 && a[1].equals("取消")) {cancelRun(p,c,"本人取消");COURSES.remove(p.getUUID());say(p,"临时场地已清除，个人纪录保留。" );return;}
+            if(a.length==2 && a[1].equals("取消")) {cancelRun(p,c,"收弓歇息");COURSES.remove(p.getUUID());say(p,"§e[工坊] 靶场已清，旧绩仍记在册。" );return;}
             if(a.length==3 && a[1].equals("开始") && (a[2].equals("近")||a[2].equals("远"))) {start(p,c,a[2]);return;}
             if(a.length==3 && a[1].equals("记录") && (a[2].equals("近")||a[2].equals("远"))) {showRecord(p,c,a[2]);return;}
-            say(p,"用法：!射术 起点 / 靶1 / 靶2 / 开始 近 / 开始 远 / 记录 近 / 记录 远 / 取消。" );
-        } catch(RuntimeException | LinkageError ex) {Course c=COURSES.get(p.getUUID());if(c!=null)c.run=null;say(p,"射术状态不可验证，本场未计。" );}
+            say(p,"§7[低语] 试箭口令：!射术 起点 / 靶1 / 靶2 / 开始 近 / 开始 远 / 记录 近 / 记录 远 / 取消。" );
+        } catch(RuntimeException | LinkageError ex) {Course c=COURSES.get(p.getUUID());if(c!=null)c.run=null;say(p,"§7[低语] 靶场风急，这场先收弓。" );}
     }
     private static void selectTarget(PlayerInteractEvent.RightClickBlock e) {
         if(!(e.getEntity() instanceof ServerPlayer p) || !player(p) || e.getHand()!=InteractionHand.MAIN_HAND || !p.isShiftKeyDown() ||
@@ -122,11 +122,11 @@ public final class FieldArcheryCourse {
             Direction face=e.getFace();Target t=new Target(pos.immutable(),face);
             if(!l.dimension().equals(c.dimension) || p.distanceToSqr(Vec3.atCenterOf(pos))>36 || !targetValid(l,p,t) ||
                 Vec3.atBottomCenterOf(c.start).distanceToSqr(Vec3.atCenterOf(pos))>24*24) {
-                say(p,"靶须在本人的同维领地、起点24格内，水平射击面背后紧贴石头。" );return;
+                say(p,"§7[低语] 靶要立在24步内，靶背贴石。" );return;
             }
             int which=c.selecting;c.targets[which]=t;c.selecting=-1;
-            say(p,"已登记第"+(which+1)+"靶及正面；回起点输入 !射术 开始 近 或 远。" );
-        } catch(RuntimeException | LinkageError ex) {c.selecting=-1;say(p,"目标不可验证，未登记。" );}
+            say(p,"§e[工坊] 第"+(which+1)+"靶已标稳；回起点输入 !射术 开始 近 或 远。" );
+        } catch(RuntimeException | LinkageError ex) {c.selecting=-1;say(p,"§7[低语] 这面靶没认稳，靠近些再点。" );}
     }
     private static boolean distanceValid(Course c,String mode) {
         double min=mode.equals("近")?5:12, max=mode.equals("近")?12:24;
@@ -136,9 +136,9 @@ public final class FieldArcheryCourse {
     }
     private static void start(ServerPlayer p,Course c,String mode) {
         c.run=null;
-        if(!courseValid(p,c) || !atStart(p,c) || !distanceValid(c,mode)) {say(p,"需返回起点，两靶及石背板有效；近程5–12格，远程12–24格。" );return;}
+        if(!courseValid(p,c) || !atStart(p,c) || !distanceValid(c,mode)) {say(p,"§7[低语] 回到起点且两靶背石立稳后再开弓（近程 5–12 格，远程 12–24 格）。" );return;}
         c.selecting=-1;c.run=new Run(mode,System.nanoTime());
-        say(p,"射术开始：120秒内站在起点范围，按第1、2靶顺序射击；每靶至少"+(mode.equals("近")?10:5)+"分。" );
+        say(p,"§e[工坊] 试箭开始！120 秒内立足起点依次射中第 1、2 靶（每靶至少 "+(mode.equals("近")?10:5)+" 分）。" );
     }
     public static void launched(ServerLevel level,Entity entity,net.minecraft.world.entity.LivingEntity shooter,ItemStack weapon) {
         if(!(shooter instanceof ServerPlayer p) || !player(p) || entity.getClass()!=Arrow.class || !(entity instanceof Arrow arrow) || arrow.getOwner()!=p ||
@@ -147,11 +147,11 @@ public final class FieldArcheryCourse {
         Course c=COURSES.get(p.getUUID());if(c==null || c.run==null) return;
         try {
             Run r=c.run;long now=System.nanoTime();int tick=p.getServer().getTickCount();
-            if(!validRun(p,c,now)) {cancelRun(p,c,"离开起点、场地失效或超时");return;}
+            if(!validRun(p,c,now)) {cancelRun(p,c,"离开起点、场地变化或超时");return;}
             if(r.lastShotTick==tick) return;
             r.lastShotTick=tick;r.shots.entrySet().removeIf(x->now-x.getValue().at()>SHOT_TTL || x.getValue().arrow().get()==null);
             if(r.shots.size()<MAX_SHOTS)r.shots.put(arrow.getUUID(),new Shot(new WeakReference<>(arrow),now));
-        } catch(RuntimeException | LinkageError ex) {cancelRun(p,c,"发射状态不可验证");}
+        } catch(RuntimeException | LinkageError ex) {cancelRun(p,c,"弓弦忽乱，暂歇片刻");}
     }
     private static boolean validRun(ServerPlayer p,Course c,long now) {
         return c.run!=null && now-c.run.started<=LIMIT && atStart(p,c) && courseValid(p,c);
@@ -162,16 +162,17 @@ public final class FieldArcheryCourse {
         try {
             Run r=c.run;long now=System.nanoTime();Shot shot=r.shots.remove(projectile.getUUID());
             if(shot==null || shot.arrow().get()!=projectile || now-shot.at()>SHOT_TTL) return;
-            if(!validRun(p,c,now)) {cancelRun(p,c,"离开起点、场地失效或超时");return;}
+            if(!validRun(p,c,now)) {cancelRun(p,c,"离开起点、场地变化或超时");return;}
             Target target=c.targets[r.index];
-            if(!target.pos().equals(hit.getBlockPos()) || target.face()!=hit.getDirection()) {say(p,"命中顺序或射击面不符，本箭不计。" );return;}
-            int score=score(hit);if(score<(r.mode.equals("近")?10:5)) {say(p,"本箭 "+score+" 分，未达到本模式要求；请重射。" );return;}
+            if(!target.pos().equals(hit.getBlockPos()) || target.face()!=hit.getDirection()) {say(p,"§7[低语] 这一箭偏了靶序或正面，再搭一箭试试。" );return;}
+            int score=score(hit);if(score<(r.mode.equals("近")?10:5)) {say(p,"§7[低语] 本箭 "+score+" 分，力道尚欠些火候，再射一箭。" );return;}
             r.score+=score;r.index++;
-            if(r.index<2) {say(p,"第1靶 "+score+" 分；继续射第2靶。" );return;}
+            if(r.index<2) {say(p,"§e[工坊] 第 1 靶 "+score+" 分！瞄准第 2 靶。" );return;}
             long ms=(now-r.started)/1_000_000L;String mode=r.mode;int total=r.score;c.run=null;
-            say(p,"完成"+mode+"程："+total+"/30分，用时"+ms+"毫秒；无奖励或晋升资格。" );
+            String sec=String.format(java.util.Locale.ROOT,"%.1f",ms/1000.0);
+            say(p,"§e[工坊] 箭中靶心！"+mode+"程成绩 "+total+" / 30 分（用时 "+sec+" 秒）");
             writeRecord(p,c,mode,total,ms);
-        } catch(RuntimeException | LinkageError ex) {cancelRun(p,c,"命中状态不可验证");}
+        } catch(RuntimeException | LinkageError ex) {cancelRun(p,c,"风势忽变，暂歇片刻");}
     }
     private static int score(BlockHitResult hit) {
         Vec3 v=hit.getLocation();double x=Math.abs((v.x-Math.floor(v.x))-.5),y=Math.abs((v.y-Math.floor(v.y))-.5),z=Math.abs((v.z-Math.floor(v.z))-.5);
@@ -181,13 +182,13 @@ public final class FieldArcheryCourse {
     private static void tick(PlayerTickEvent.Post e) {
         if(!(e.getEntity() instanceof ServerPlayer p) || p.tickCount%10!=0) return;
         Course c=COURSES.get(p.getUUID());if(c==null || c.run==null) return;
-        try {if(!validRun(p,c,System.nanoTime()))cancelRun(p,c,"离开起点、场地失效或超时");}
-        catch(RuntimeException | LinkageError ex) {cancelRun(p,c,"场地不可验证");}
+        try {if(!validRun(p,c,System.nanoTime()))cancelRun(p,c,"离开起点、场地变化或超时");}
+        catch(RuntimeException | LinkageError ex) {cancelRun(p,c,"场地暂歇");}
     }
     private static void logout(PlayerEvent.PlayerLoggedOutEvent e) {COURSES.remove(e.getEntity().getUUID());}
     private static void dimension(PlayerEvent.PlayerChangedDimensionEvent e) {COURSES.remove(e.getEntity().getUUID());}
     private static void death(LivingDeathEvent e) {
-        if(e.getEntity() instanceof ServerPlayer p) {Course c=COURSES.get(p.getUUID());if(c!=null)cancelRun(p,c,"本人死亡");}
+        if(e.getEntity() instanceof ServerPlayer p) {Course c=COURSES.get(p.getUUID());if(c!=null)cancelRun(p,c,"§7[低语] 火光暗了，试箭收弓。");}
     }
     private static void stopped(ServerStoppedEvent e) {COURSES.clear();}
     private static String key(Course c,String mode) {
@@ -209,21 +210,25 @@ public final class FieldArcheryCourse {
         return entry.contains("score",3) && entry.contains("ms",4) && entry.getInt("score")>=2 && entry.getInt("score")<=30 && entry.getLong("ms")>=0 && entry.getLong("ms")<=120000;
     }
     private static void writeRecord(ServerPlayer p,Course c,String mode,int score,long ms) {
-        CompoundTag data=records(p,false);if(data==null) {say(p,"旧纪录数据异常，保留原值，本场未写纪录。" );return;}
+        CompoundTag data=records(p,false);if(data==null) {say(p,"§7[低语] 旧榜墨迹不清，暂未落笔。" );return;}
         String k=key(c,mode);
-        if(data.contains(k) && (!data.contains(k,10) || !validRecord(data.getCompound(k)))) {say(p,"该场地旧纪录异常，保留原值。" );return;}
-        if(!data.contains(k) && data.size()>=MAX_RECORDS) {say(p,"纪录已满32项，旧纪录保留，本场未写入。" );return;}
+        if(data.contains(k) && (!data.contains(k,10) || !validRecord(data.getCompound(k)))) {say(p,"§7[低语] 这座靶场的旧榜已糊，暂未覆写。" );return;}
+        if(!data.contains(k) && data.size()>=MAX_RECORDS) {say(p,"§7[低语] 靶场名册已满 32 处，旧榜不动。" );return;}
         if(data.contains(k)) {CompoundTag old=data.getCompound(k);int prior=old.getInt("score");long time=old.getLong("ms");
-            if(score<prior || (score==prior && ms>=time)) {say(p,"原最佳 "+prior+"/30分，"+time+"毫秒。" );return;}}
-        CompoundTag target=records(p,true);if(target==null) {say(p,"纪录不可用，旧数据保留。" );return;}
+            if(score<prior || (score==prior && ms>=time)) {
+                String oldSec=String.format(java.util.Locale.ROOT,"%.1f",time/1000.0);
+                say(p,"§7[低语] 最佳纪录仍是 "+prior+" / 30 分（用时 "+oldSec+" 秒）。" );return;}}
+        CompoundTag target=records(p,true);if(target==null) {say(p,"§7[低语] 榜册眼下翻不开，旧榜照旧。" );return;}
         CompoundTag entry=new CompoundTag();entry.putInt("score",score);entry.putLong("ms",ms);target.put(k,entry);
-        say(p,"本场成为此场地及模式的个人最佳；持久保存待服务器存档。" );
+        say(p,"§e[工坊] 刷新了你的靶场最佳纪录！" );
     }
     private static void showRecord(ServerPlayer p,Course c,String mode) {
-        if(!courseValid(p,c) || !distanceValid(c,mode)) {say(p,"先登记并确认适用于该模式的两个有效靶。" );return;}
-        CompoundTag data=records(p,false);if(data==null) {say(p,"纪录数据异常，保留原值。" );return;}
-        String k=key(c,mode);if(!data.contains(k)) {say(p,"此场地和模式尚无个人纪录。" );return;}
-        if(!data.contains(k,10) || !validRecord(data.getCompound(k))) {say(p,"此场地纪录异常，保留原值。" );return;}
-        CompoundTag r=data.getCompound(k);say(p,"此场地"+mode+"程个人最佳："+r.getInt("score")+"/30分，"+r.getLong("ms")+"毫秒。" );
+        if(!courseValid(p,c) || !distanceValid(c,mode)) {say(p,"§7[低语] 先立稳起点与两座靶再翻榜。" );return;}
+        CompoundTag data=records(p,false);if(data==null) {say(p,"§7[低语] 榜册墨迹不清，暂且合上。" );return;}
+        String k=key(c,mode);if(!data.contains(k)) {say(p,"§7[低语] 这座"+mode+"程靶场尚未留下最佳纪录。" );return;}
+        if(!data.contains(k,10) || !validRecord(data.getCompound(k))) {say(p,"§7[低语] 这处旧榜已糊，改日重立便是。" );return;}
+        CompoundTag r=data.getCompound(k);
+        String sec=String.format(java.util.Locale.ROOT,"%.1f",r.getLong("ms")/1000.0);
+        say(p,"§e[工坊] "+mode+"程个人最佳："+r.getInt("score")+" / 30 分（用时 "+sec+" 秒）。" );
     }
 }

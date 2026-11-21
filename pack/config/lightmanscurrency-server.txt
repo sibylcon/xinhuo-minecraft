@@ -205,7 +205,7 @@
 	#The percentage of the final bid that will be collected as a fee instead of being given to the auctions owner when the auction is completed
 	#Range: 0 -> 99
 	#Default: 0
-	auctionFeeRate=0
+	auctionFeeRate=3
 	#A flat fee paid on the creation of an auction by the player submitting it
 	#If they are unable to pay this fee, they will not be able to submit any auctions
 	#See the wiki for Money Value format: https://github.com/Lightman314/LightmansCurrency/wiki/Money-Value-Arguments

@@ -1,0 +1,51 @@
+[general]
+	restrictedWaystones = ["PLAYER"]
+	defaultVisibility = "ACTIVATION"
+	allowEveryoneToManageGlobalWaystones = false
+	allowedVisibilities = []
+	warpStoneUseTime = 32
+	warpPlateUseTime = 15
+	warpPlateCooldownTime = 20
+	scrollUseTime = 32
+
+[inventoryButton]
+	inventoryButton = ""
+	inventoryButtonX = 58
+	inventoryButtonY = 60
+	creativeInventoryButtonX = 88
+	creativeInventoryButtonY = 33
+
+[worldGen]
+	wildWaystoneStyle = "BIOME"
+	chunksBetweenWildWaystones = 25
+	wildWaystonesDimensionAllowList = ["minecraft:overworld", "minecraft:the_nether", "minecraft:the_end"]
+	wildWaystonesDimensionDenyList = []
+	nameGenerationMode = "PRESET_FIRST"
+	nameGenerationTemplate = "{MrPork}"
+	nameGenerationPresets = []
+	spawnInVillages = "REGULAR"
+
+[teleports]
+	enableCosts = true
+	enableCooldowns = true
+	enableDurability = true
+	warpRequirements = ["[is_not_interdimensional] scaled_add_xp_cost(distance, 0.01)", "[is_interdimensional] add_xp_cost(27)", "[source_is_warp_plate] multiply_xp_cost(0)", "[source_is_scroll] multiply_xp_cost(0)", "[target_is_global] multiply_xp_cost(0)", "[target_is_fleeting_memorial] multiply_xp_cost(0)", "min_xp_cost(0)", "max_xp_cost(27)", "[source_is_inventory_button] add_cooldown(inventory_button, 300)"]
+	transportPets = "DISABLED"
+	transportLeashed = "ENABLED"
+	entityDenyList = ["minecraft:wither"]
+	enableModifiers = true
+
+[client]
+	disableTextGlow = false
+
+[compatibility]
+	journeyMap = true
+	preferJourneyMapIntegrationMod = true
+	dynmap = true
+	fixVanillaTeleportBug = false
+
+[blueMap]
+	enabled = true
+	includeWaystones = true
+	includeSharestones = true
+	includeUndiscoveredWaystones = false

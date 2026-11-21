@@ -92,7 +92,7 @@ public final class IronCombatAccess {
     public static boolean mayUseAuditedSpell(LivingEntity caster, String spellId) {
         if (!(caster instanceof ServerPlayer player) || !EquipmentAbilityAccess.realPlayer(player)) return true;
         if (CombatRules.spellLevelCap(spellId, CombatRules.stage(player)) != 0) return true;
-        player.displayClientMessage(Component.literal("火球需文明第四阶启灵；卷轴和书内法术保留，可先准备墨水与法袍。"), true);
+        player.displayClientMessage(Component.literal("§c火球尚需【四阶·启灵】之力；卷轴与书页中的火种仍会留存。"), true);
         return false;
     }
     public static double powerScale(ServerPlayer player, AbstractSpell spell) {
@@ -205,7 +205,7 @@ public final class IronCombatAccess {
         if (!(player instanceof ServerPlayer serverPlayer)) return true; // client prediction; server is authoritative
         var r = CombatRules.limits(serverPlayer);
         boolean allowed = r == null || after <= r.upgradeMax();
-        if (!allowed) serverPlayer.displayClientMessage(Component.literal("本阶冷却升级已到上限；输入保留，已有升级按本阶能力生效。"), true);
+        if (!allowed) serverPlayer.displayClientMessage(Component.literal("§c本阶冷却淬炼已到极限；原有书页与升级仍会留存。"), true);
         return allowed;
     }
     private static int cooldownUpgrades(ItemStack stack) {

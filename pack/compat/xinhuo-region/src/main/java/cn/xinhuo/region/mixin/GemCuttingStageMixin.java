@@ -21,7 +21,7 @@ public abstract class GemCuttingStageMixin {
                                 @Local GemCuttingRecipe recipe) {
         if (player instanceof ServerPlayer server && recipe instanceof PurityUpgradeRecipe upgrade
             && !CombatRules.mayUpgradeGem(server, upgrade.purity().ordinal())) {
-            server.displayClientMessage(Component.literal("当前文明阶还不能进行这一级宝石切割；晋升后可继续。材料未消耗。"), true);
+            server.displayClientMessage(Component.literal("§7[低语] 火候未至，晋升后再来切这枚宝石。"), true);
             result.setReturnValue(false);
         }
     }

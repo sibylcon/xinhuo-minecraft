@@ -1,0 +1,19 @@
+{
+  "type": "gateways:normal",
+  "size": "large",
+  "color": "#7B2ED0",
+  "waves": [
+    {"max_wave_time": 6000, "setup_time": 200, "entities": [{"type": "gateways:standard", "entity": "cataclysm:maledictus", "count": 1}]},
+    {"max_wave_time": 6000, "setup_time": 200, "entities": [{"type": "gateways:standard", "entity": "cataclysm:the_harbinger", "count": 2, "nbt": {"Is_Act": true}}]},
+    {"max_wave_time": 6600, "setup_time": 200, "entities": [{"type": "gateways:standard", "entity": "cataclysm:netherite_monstrosity", "count": 2}]}
+  ],
+  "rewards": [
+    {"type": "gateways:stack", "stack": {"id": "kubejs:enhancement_universal_9", "count": 1}},
+    {"type": "gateways:stack", "stack": {"id": "apotheosis:sigil_of_socketing", "count": 2}},
+    {"type": "gateways:stack", "stack": {"id": "apotheosis:gem_dust", "count": 48}},
+    {"type": "gateways:command", "command": "advancement grant <summoner> only liandong:gates/epoch_rush_hero", "desc": "liandong.gates.epoch_rush_hero.reward"},
+    {"type": "gateways:experience", "experience": 7000, "orb_size": 100}
+  ],
+  "rules": {"lives": 2, "requires_nearby_player": true, "leash_range": 72, "spacing": 56},
+  "failures": [{"type": "gateways:mob_effect", "effect": "minecraft:weakness", "duration": 600, "amplifier": 0}]
+}

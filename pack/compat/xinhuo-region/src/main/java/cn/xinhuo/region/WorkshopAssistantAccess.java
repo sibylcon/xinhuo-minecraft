@@ -3,6 +3,8 @@ package cn.xinhuo.region;
 import dev.ftb.mods.ftbchunks.api.FTBChunksAPI;
 import dev.ftb.mods.ftbchunks.api.Protection;
 import dev.ftb.mods.ftblibrary.math.ChunkDimPos;
+import java.util.Collections;
+import java.util.Set;
 import java.util.UUID;
 import java.util.WeakHashMap;
 import java.util.function.Function;
@@ -18,10 +20,13 @@ public final class WorkshopAssistantAccess {
     private static volatile Function<ServerPlayer, Integer> limits;
     private record LimitCache(int tick, int value) {}
     private static final WeakHashMap<ServerPlayer, LimitCache> LIMIT_CACHE = new WeakHashMap<>();
+    private static final Set<ServerPlayer> INTRO_SEEN = Collections.newSetFromMap(new WeakHashMap<>());
     private WorkshopAssistantAccess() {}
 
     /** 回调返回本人当前限额；未安装、异常或超范围一律拒绝。 */
     public static void install(Function<ServerPlayer, Integer> callback) { limits = callback; LIMIT_CACHE.clear(); }
+    public static boolean hasIntroSeen(ServerPlayer player) { return INTRO_SEEN.contains(player); }
+    public static void markIntroSeen(ServerPlayer player) { INTRO_SEEN.add(player); }
     private static boolean real(ServerPlayer player) {
         if (player == null || player instanceof FakePlayer || !player.isAlive() || player.isCreative() || player.isSpectator()) return false;
         MinecraftServer server = player.getServer();

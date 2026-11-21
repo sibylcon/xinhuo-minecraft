@@ -1,4 +1,52 @@
-# 精确限制已确认的逆向配方；正向配方不受影响。
+# 严格收口暮色拆解台：仅允许基础原版与暮色日常配方，禁止拆解钻石/下界合金/高阶模组装备与战利品成品，并禁止替换标签原料。
 ["Uncrafting Table"]
-disableUncraftingRecipes = ["twilightforest:giant_log_to_oak_planks", "irons_spellbooks:magic_cloth", "sophisticatedbackpacks:stack_upgrade_tier_1", "sophisticatedbackpacks:stack_upgrade_tier_1_from_starter", "sophisticatedstorage:backpack_stack_upgrade_tier_1_from_storage_stack_upgrade_tier_2", "sophisticatedstorage:stack_upgrade_tier_2", "sophisticatedstorage:stack_upgrade_tier_2_from_tier_1_plus", "apotheosis:gateways/tiered/summit", "apotheosis:gateways/tiered/ascent", "liandong:gateways/expedition_advanced_labyrinth", "liandong:gateways/rot_2", "liandong:gateways/bone_2", "liandong:gateways/void_2", "liandong:gateways/deep", "liandong:gateways/epoch_1", "liandong:gateways/expedition_extract_second", "minecraft:stone_brick_stairs", "minecraft:deepslate_brick_stairs"]
+uncraftingXpCostMultiplier = 2.0
+disableIngredientSwitching = true
+blacklistedUncraftingModIds = ["minecraft", "twilightforest"]
+flipIdList = true
+disableUncraftingRecipes = [
+  "twilightforest:giant_log_to_oak_planks",
+  "irons_spellbooks:magic_cloth",
+  "sophisticatedbackpacks:stack_upgrade_tier_1",
+  "sophisticatedbackpacks:stack_upgrade_tier_1_from_starter",
+  "sophisticatedstorage:backpack_stack_upgrade_tier_1_from_storage_stack_upgrade_tier_2",
+  "sophisticatedstorage:stack_upgrade_tier_2",
+  "sophisticatedstorage:stack_upgrade_tier_2_from_tier_1_plus",
+  "apotheosis:gateways/tiered/summit",
+  "apotheosis:gateways/tiered/ascent",
+  "liandong:gateways/expedition_advanced_labyrinth",
+  "liandong:gateways/rot_2",
+  "liandong:gateways/bone_2",
+  "liandong:gateways/void_2",
+  "liandong:gateways/deep",
+  "liandong:gateways/epoch_1",
+  "liandong:gateways/expedition_extract_second",
+  "minecraft:stone_brick_stairs",
+  "minecraft:deepslate_brick_stairs",
+  "minecraft:diamond_helmet",
+  "minecraft:diamond_chestplate",
+  "minecraft:diamond_leggings",
+  "minecraft:diamond_boots",
+  "minecraft:diamond_sword",
+  "minecraft:diamond_pickaxe",
+  "minecraft:diamond_axe",
+  "minecraft:diamond_shovel",
+  "minecraft:diamond_hoe",
+  "minecraft:diamond_block",
+  "minecraft:netherite_helmet",
+  "minecraft:netherite_chestplate",
+  "minecraft:netherite_leggings",
+  "minecraft:netherite_boots",
+  "minecraft:netherite_sword",
+  "minecraft:netherite_pickaxe",
+  "minecraft:netherite_axe",
+  "minecraft:netherite_shovel",
+  "minecraft:netherite_hoe",
+  "minecraft:netherite_ingot",
+  "minecraft:netherite_block",
+  "minecraft:enchanting_table",
+  "minecraft:anvil",
+  "minecraft:beacon",
+  "minecraft:ender_chest"
+]
 flipRecipeList = false

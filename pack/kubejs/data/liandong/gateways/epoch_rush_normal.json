@@ -1,0 +1,18 @@
+{
+  "type": "gateways:normal",
+  "size": "large",
+  "color": "#C05A28",
+  "waves": [
+    {"max_wave_time": 6000, "setup_time": 200, "entities": [{"type": "gateways:standard", "entity": "cataclysm:ancient_remnant", "count": 1, "nbt": {"has_necklace": true}}]},
+    {"max_wave_time": 6000, "setup_time": 200, "entities": [{"type": "gateways:standard", "entity": "cataclysm:the_harbinger", "count": 1, "nbt": {"Is_Act": true}}]},
+    {"max_wave_time": 6000, "setup_time": 200, "entities": [{"type": "gateways:standard", "entity": "cataclysm:ignis", "count": 1}]}
+  ],
+  "rewards": [
+    {"type": "gateways:stack", "stack": {"id": "kubejs:enhancement_universal_8", "count": 1}},
+    {"type": "gateways:stack", "stack": {"id": "apotheosis:gem_dust", "count": 32}},
+    {"type": "gateways:command", "command": "advancement grant <summoner> only liandong:gates/epoch_rush_normal", "desc": "liandong.gates.epoch_rush_normal.reward"},
+    {"type": "gateways:experience", "experience": 4000, "orb_size": 100}
+  ],
+  "rules": {"lives": 3, "requires_nearby_player": true, "leash_range": 64, "spacing": 48},
+  "failures": [{"type": "gateways:mob_effect", "effect": "minecraft:slowness", "duration": 600, "amplifier": 0}]
+}

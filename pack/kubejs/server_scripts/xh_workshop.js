@@ -21,6 +21,85 @@ var XHWorkshop = (() => {
   }
   function valid(b) { return b.contains('version', 3) && b.getInt('version') === 1 && b.hasUUID('placer') && b.hasUUID('manager') &&
     b.contains('registered', 1) && (b.getByte('registered') === 0 || b.getByte('registered') === 1) && (!b.contains('team') || b.hasUUID('team')); }
+  function rememberOwned(p, dim, x, y, z, kind) {
+    if (!p || !p.persistentData) return;
+    try {
+      var raw = String(p.persistentData.getString('xh_workshop_owned_v1') || '');
+      var list = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(list)) list = [];
+      var key = dim + '|' + x + ',' + y + ',' + z;
+      var found = false;
+      for (var i = 0; i < list.length; i++) {
+        if (list[i] && (list[i].dim + '|' + list[i].x + ',' + list[i].y + ',' + list[i].z) === key) {
+          list[i].kind = kind;
+          found = true;
+          break;
+        }
+      }
+      if (!found) {
+        list.push({ dim: dim, x: x, y: y, z: z, kind: kind });
+        if (list.length > 24) list = list.slice(list.length - 24);
+      }
+      p.persistentData.putString('xh_workshop_owned_v1', JSON.stringify(list));
+    } catch (err) {}
+  }
+  function findLevel(server, dimStr) {
+    if (!server) return null;
+    var found = null;
+    server.getAllLevels().forEach(l => { if (!found && String(l.dimension) === String(dimStr)) found = l; });
+    return found;
+  }
+  function listOwned(p) {
+    if (!p || !p.persistentData) return [];
+    var out = [];
+    try {
+      var raw = String(p.persistentData.getString('xh_workshop_owned_v1') || '');
+      var list = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(list)) return [];
+      var kept = [];
+      var myId = uuid(p);
+      for (var i = 0; i < list.length; i++) {
+        var r = list[i];
+        if (!r || typeof r.x !== 'number' || typeof r.y !== 'number' || typeof r.z !== 'number') continue;
+        var item = { dim: String(r.dim || 'minecraft:overworld'), x: r.x, y: r.y, z: r.z, kind: String(r.kind || 'mekanism:metallurgic_infuser'), loaded: false, registered: false, teamShared: false, role: 'UNKNOWN' };
+        var lvl = findLevel(p.server, item.dim);
+        var pos = new Pos(item.x, item.y, item.z);
+        if (lvl && lvl.hasChunkAt(pos)) {
+          var blockId = String(lvl.getBlock(pos).id);
+          if (!ids[blockId]) continue; // 机器已被拆走，从远程列表自动清理
+          item.kind = blockId;
+          var be = lvl.getBlockEntity(pos);
+          if (be) {
+            var b = state(be);
+            if (valid(b)) {
+              item.loaded = true;
+              item.registered = b.getBoolean('registered');
+              item.teamShared = b.hasUUID('team');
+              item.role = String(b.getUUID('manager')) === myId ? 'MANAGER' : (teammate(p, b) ? 'MEMBER' : 'OTHER');
+              if (item.role === 'OTHER') continue;
+            }
+          }
+        }
+        kept.push({ dim: item.dim, x: item.x, y: item.y, z: item.z, kind: item.kind });
+        out.push(item);
+      }
+      if (kept.length !== list.length) {
+        p.persistentData.putString('xh_workshop_owned_v1', JSON.stringify(kept));
+      }
+    } catch (err) {}
+    return out;
+  }
+  function selectAt(p, x, y, z) {
+    var entity = target(p, x, y, z), identity = new Identity();
+    identity.put(entity, true);
+    var pos = new Pos(x, y, z);
+    return {
+      x: x, y: y, z: z,
+      dimension: String(p.serverLevel().dimension),
+      identity: identity,
+      kind: String(p.serverLevel().getBlock(pos).id)
+    };
+  }
   function placed(e) {
     var p = e.entity, block = e.block;
     if (!real(p) || !ids[String(block.id)]) return;
@@ -28,10 +107,14 @@ var XHWorkshop = (() => {
     if (!entity || entity.getPersistentData().contains(KEY)) return;
     var same = new Identity(); same.put(entity, true);
     var id = p.getGameProfile().getId();
+    var kind = String(block.id);
+    var dim = String(level.dimension);
+    var bx = Number(pos.getX()), by = Number(pos.getY()), bz = Number(pos.getZ());
     p.server.scheduleInTicks(1, () => {
       if (!same.containsKey(level.getBlockEntity(pos)) || entity.getPersistentData().contains(KEY)) return;
       var b = new Tag(); b.putInt('version', 1); b.putUUID('placer', id); b.putUUID('manager', id); b.putBoolean('registered', false);
       entity.getPersistentData().put(KEY, b); entity.setChanged();
+      rememberOwned(p, dim, bx, by, bz, kind);
     });
   }
   function state(entity) { return entity.getPersistentData().getCompound(KEY); }
@@ -221,7 +304,7 @@ var XHWorkshop = (() => {
     var online = known ? p.server.getPlayerList().getPlayer(b.getUUID('manager')) : null;
     var managerName = online && !(online instanceof Fake) ? String(online.getGameProfile().getName()) : '';
     return {recordKnown:known, registered:known && b.getBoolean('registered'), manager:manager,
-      managerName:managerName, managerNameSource:managerName ? 'ONLINE_PROFILE' : 'UNAVAILABLE',
+      managerName:managerName, managerOnline:!!managerName,
       role:known && manager === uuid(p) ? 'MANAGER' : member ? 'MEMBER' : 'OTHER',
       personalAllowed:personal, requiredStage:required, teamShared:known && b.hasUUID('team'), member:!!member,
       invitation:invitationState(p, entity, b, personal), production:productionState(entity)};
@@ -230,56 +313,76 @@ var XHWorkshop = (() => {
   function clearOffers(entity) { Object.keys(offers).forEach(id => { if (offers[id].identity.containsKey(entity)) delete offers[id]; }); }
   function action(p, op, x, y, z, name) {
     var e = target(p, x, y, z), b = state(e), id = uuid(p);
-    if (!valid(b)) throw Error('没有可核实的新放置记录；旧机器保持原状，不可认领。');
+    if (!valid(b)) throw Error('这台旧设备未登记工坊记录，原样保持不变。');
     var owner = String(b.getUUID('manager')) === id;
     if (op === 'status') {
       var view = managementState(p, e);
-      var lines = ['登记：' + (b.getBoolean('registered') ? '已登记' : '待放置者登记') + '；你是' + (owner ? '管理者' : teammate(p, b) ? '共享队员' : '其他玩家') + '。',
-        '管理者：' + (view.managerName || '离线名称不可核实') + '；UUID ' + view.manager + '。本人设备资格：' + (view.personalAllowed ? '已达到。' : '未达到；合法队伍共享仅放宽交互，不替代本人研究。'),
-        '待接交接：' + view.invitation.reason + (view.invitation.present ? ' 剩余约' + view.invitation.remainingSeconds + '秒。' : ''),
-        '生产资格：' + view.production.reason,
-        '队伍共享：' + (b.hasUUID('team') ? '已启用，仅绑定队伍的当前成员，且管理者仍须属于该队伍。' : '关闭。') + ' 原生安全模式和领地权限仍生效。',
-        '已登记两设备的界面供取、按钮和已接配置/滴管操作会复查当前资格，失权后关闭或拒绝；机内材料保留，由当前合格玩家取回或恢复资格后操作。已登记设备的持续加工另按管理者或合法共享成员现核，失权暂缓并保留材料、能量、进度和产物，资格恢复后继续；管线准入及材料归属沿原有规则，本人研究仍须本人完成。'];
+      var lines = ['状态：' + (b.getBoolean('registered') ? '已登记' : '待登记') + ' · 身份：' + (owner ? '管理者' : teammate(p, b) ? '共享队友' : '访客'),
+        '管理者：' + (view.managerName || '当前离线') + ' · 本人阶位资格：' + (view.personalAllowed ? '已满足' : '未达到，可通过队伍共享协同操作'),
+        '队伍共享：' + (b.hasUUID('team') ? '已开启（仅绑定队伍成员可共用）' : '未开启')];
+      if (view.invitation.present) lines.push('待接交接：' + view.invitation.reason + '（剩余约 ' + view.invitation.remainingSeconds + ' 秒）');
       return lines;
     }
     if (op === 'accept') {
       var offer = offers[id];
-      if (!offer || Date.now() > offer.until || !offer.identity.containsKey(e) || offer.owner !== String(b.getUUID('manager')) || !b.getBoolean('registered')) throw Error('没有有效交接邀请；邀请60秒内有效且双方须在设备附近。');
+      if (!offer || Date.now() > offer.until || !offer.identity.containsKey(e) || offer.owner !== String(b.getUUID('manager')) || !b.getBoolean('registered')) throw Error('当前没有有效的交接邀请（邀请 60 秒内有效且双方须在设备附近）。');
       var from = p.server.getPlayerList().getPlayer(b.getUUID('manager'));
       if (!real(from) || String(from.serverLevel().dimension) !== String(p.serverLevel().dimension)) throw Error('原管理者须在线并在同维度附近。');
       target(from, x, y, z);
-      if (!teammate(p, b) || !LDAccess.allowed(p, LDAccess.itemStage(Item.of(String(p.serverLevel().getBlock(new Pos(x,y,z)).id))))) throw Error('接收者须是当前共享队员且本人达到设备资格。');
+      if (!teammate(p, b) || !LDAccess.allowed(p, LDAccess.itemStage(Item.of(String(p.serverLevel().getBlock(new Pos(x,y,z)).id))))) throw Error('接收者须为当前队伍成员且本人达到该设备阶位。');
       b.putUUID('manager', p.getGameProfile().getId()); save(e, b); clearOffers(e);
-      return ['交接完成：你现在管理该设备。队伍共享设置沿用；物品与原生安全设置未改变。'];
+      rememberOwned(p, String(p.serverLevel().dimension), x, y, z, String(p.serverLevel().getBlock(new Pos(x, y, z)).id));
+      return ['交接完成！你现在是这台设备的管理者，队伍共享与机内物品已完整保留。'];
     }
-    if (!owner) throw Error('仅记录中的管理者可操作；不能凭附近位置认领。');
+    if (!owner) throw Error('只有这台设备的管理者才能更改共享设置。');
     if (op === 'register') {
-      if (b.getBoolean('registered')) throw Error('设备已经登记。');
-      if (!LDAccess.allowed(p, LDAccess.itemStage(Item.of(String(p.serverLevel().getBlock(new Pos(x,y,z)).id))))) throw Error('本人尚未达到设备资格。');
-      b.putBoolean('registered', true); save(e, b); return ['登记完成。使用 share 开启当前队伍共享；默认关闭。'];
+      if (b.getBoolean('registered')) throw Error('这台设备已经登记过了。');
+      if (!LDAccess.allowed(p, LDAccess.itemStage(Item.of(String(p.serverLevel().getBlock(new Pos(x,y,z)).id))))) throw Error('你尚未达到这台设备的解锁阶位。');
+      b.putBoolean('registered', true); save(e, b);
+      rememberOwned(p, String(p.serverLevel().dimension), x, y, z, String(p.serverLevel().getBlock(new Pos(x, y, z)).id));
+      return ['登记成功！现在可以开启队伍共享，让同队伙伴一起使用。'];
     }
-    if (!b.getBoolean('registered')) throw Error('请先 register 登记。');
+    if (!b.getBoolean('registered')) throw Error('请先登记这台设备。');
     if (op === 'share') {
-      var t = team(p); if (!t) throw Error('请先使用 FTB Teams 建立或加入队伍，并邀请队员。');
-      clearOffers(e); b.putUUID('team', t.getId()); save(e, b); return ['已绑定当前队伍；当前队员可在管理者或队伍成员资格有效时交互。通过 FTB Teams 邀请或移除成员，或使用 unshare 撤销。'];
+      var t = team(p); if (!t) throw Error('请先在「同伴与领地」中创建或加入队伍。');
+      clearOffers(e); b.putUUID('team', t.getId()); save(e, b);
+      return ['已开启队伍共享！当前同队伙伴均可共同使用这台设备。'];
     }
-    if (op === 'unshare') { clearOffers(e); b.remove('team'); save(e, b); return ['已关闭队伍共享。失去操作资格的已登记设备界面将在原生下一次检查时关闭，后续已接玩家操作会拒绝；本人已达阶仍可使用。机内材料保留，可由合格玩家取回；持续加工另核管理者或合法共享成员资格，无合格者即暂停；物流仍沿原规则。']; }
+    if (op === 'unshare') { clearOffers(e); b.remove('team'); save(e, b); return ['已关闭队伍共享，设备内物品与能量完整保留。']; }
     if (op === 'offer') {
       var recipient = p.server.getPlayerList().getPlayerByName(name);
-      if (!real(recipient) || !teammate(recipient, b)) throw Error('接收者须在线且属于已共享的当前队伍。');
+      if (!real(recipient) || !teammate(recipient, b)) throw Error('接收队友须在线且属于当前共享队伍。');
       if (uuid(recipient) === id) throw Error('不能向自己交接。');
       var identity = new Identity(); identity.put(e, true);
       offers[uuid(recipient)] = {identity:identity, owner:id, until:Date.now()+60000};
-      recipient.sendSystemMessage(Text.of('工坊交接邀请：60秒内看准同一设备，用 /ld-workshop open 接受交接；或输入 /ld-workshop accept ' + x + ' ' + y + ' ' + z));
-      return ['已向在线队员发送60秒交接邀请；完成前你仍是管理者。'];
+      var notice = '§e工坊交接邀请：请在 60 秒内潜行空手右键这台设备，打开「共享工坊」接受交接。';
+      if (typeof XHUiBus !== 'undefined') XHUiBus.chat(recipient, 'workshop', notice);
+      else recipient.sendSystemMessage(Text.of(notice));
+      return ['已向队友发出 60 秒交接邀请，对方确认前仍由你管理。'];
     }
     throw Error('未知操作。');
   }
   LiveAccess.install(new (Java.loadClass('java.util.function.BiFunction'))({apply: liveDenial}));
   Production.install(new (Java.loadClass('java.util.function.BiFunction'))({apply: productionTag}));
-  return {placed:placed, sharedInteraction:sharedInteraction, action:action, select:select, selectedAction:selectedAction, selectedState:selectedState, productionState:productionState};
+  return {placed:placed, sharedInteraction:sharedInteraction, action:action, select:select, selectAt:selectAt, selectedAction:selectedAction, selectedState:selectedState, productionState:productionState, listOwned:listOwned, ids:ids};
 })();
 BlockEvents.placed(e => XHWorkshop.placed(e));
+BlockEvents.rightClicked(e => {
+  if (String(e.hand) !== 'MAIN_HAND') return;
+  if (!e.player || !e.player.isShiftKeyDown() || !e.player.getMainHandItem().isEmpty()) return;
+  if (!XHWorkshop.ids[String(e.block.id)]) return;
+  try {
+    var pos = e.block.pos;
+    var sel = XHWorkshop.selectAt(e.player, Number(pos.x), Number(pos.y), Number(pos.z));
+    if (typeof LDGui !== 'undefined' && LDGui && LDGui.open) {
+      LDGui.open(e.player, 'workshop', { selection: sel });
+    }
+  } catch (err) {
+    if (typeof XHUiBus !== 'undefined') XHUiBus.action(e.player, 0, 40, '§c' + String(err.message || err));
+    else e.player.tell('§c' + String(err.message || err));
+  }
+  e.cancel();
+});
 ServerEvents.commandRegistry(e => {
   var C = e.commands, I = Java.loadClass('com.mojang.brigadier.arguments.IntegerArgumentType');
   var S = Java.loadClass('com.mojang.brigadier.arguments.StringArgumentType');

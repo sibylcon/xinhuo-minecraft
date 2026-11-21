@@ -332,7 +332,7 @@ var LDCollections = (() => {
       var reserve = promotion ? promotion.items.filter(it => it.id === row.icon)[0] : null;
       if (reserve) lines.push('收藏上交自动预留下次晋升所需 ' + row.name + '×' + reserve.count);
       lines.push('只收所选普通成品数量；晋升料自动保护，机器和法术书用料可原地保留');
-      lines.push('上交累计与本人研究分别记录');
+      lines.push('收藏上交与工艺研习各自记录');
     }
     return lines;
   }

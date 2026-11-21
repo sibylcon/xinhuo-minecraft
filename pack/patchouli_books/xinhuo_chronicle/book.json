@@ -1,0 +1,11 @@
+{
+  "name": "薪火录",
+  "landing_text": "薪火相传，工巧与奥法并行。$(br2)本录收纳从初入薪火主城到十阶·薪传的全部脉络：工业产线、双系奥法、农牧酿造、荒原猎场、淬火锻造与同盟共筑。$(br2)$(o)愿每一盏炉火，都照亮你的远行。$()",
+  "version": 1,
+  "book_texture": "patchouli:textures/gui/book_red.png",
+  "model": "patchouli:book_red",
+  "show_progress": false,
+  "show_toasts": false,
+  "use_resource_pack": true,
+  "creative_tab": "minecraft:tools_and_utilities"
+}

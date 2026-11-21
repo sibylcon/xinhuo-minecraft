@@ -2,10 +2,17 @@
   "placement": {
     "type": "minecraft:random_spread",
     "salt": 34222645,
-    "separation": 15,
-    "spacing": 40
+    "separation": 7,
+    "spacing": 18
   },
   "structures": [
-    {"structure": "liandong:hunting_ruin", "weight": 1}
+    {
+      "structure": "liandong:hunting_ruin",
+      "weight": 3
+    },
+    {
+      "structure": "liandong:hunting_outpost",
+      "weight": 2
+    }
   ]
 }

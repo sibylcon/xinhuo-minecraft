@@ -2030,7 +2030,22 @@
     "liandong.gates.clear_boss_remnant.title": "通关·首领门·远古遗骸",
     "liandong.gates.clear_boss_remnant.desc": "击败首领门·远古遗骸的全部敌人，领到通关奖励。",
     "liandong.gates.clear_boss_frostmaw.title": "通关·首领门·霜颚",
-    "liandong.gates.clear_boss_frostmaw.desc": "击败首领门·霜颚的全部敌人，领到通关奖励。"
+    "liandong.gates.clear_boss_frostmaw.desc": "击败首领门·霜颚的全部敌人，领到通关奖励。",
+    "liandong.gates.epoch_rush_normal.title": "破阵·初纪烬火",
+    "liandong.gates.epoch_rush_normal.desc": "平息【初纪·烬火余响】，收下顶级重锻秘宝。",
+    "liandong.gates.epoch_rush_normal.reward": "授予初纪破阵者印记与顶级重锻秘宝",
+    "liandong.gates.epoch_rush_hero.title": "镇星·中纪陨落",
+    "liandong.gates.epoch_rush_hero.desc": "走过【中纪·群星陨落】，让神化重铸材与荣誉一同入囊。",
+    "liandong.gates.epoch_rush_hero.reward": "授予中纪镇星者印记、荣誉遗物与神化重铸材",
+    "liandong.gates.epoch_rush_mythic.title": "薪传·终纪永燃",
+    "liandong.gates.epoch_rush_mythic.desc": "踏破【终纪·薪火永燃】，成为薪火纪元的不朽传说。",
+    "liandong.gates.epoch_rush_mythic.reward": "授予终纪薪传者印记、神话词缀与完美宝石"
+  },
+  "gateways": {
+    "liandong/epoch_rush_normal": "初纪 · 烬火余响",
+    "liandong/epoch_rush_hero": "中纪 · 群星陨落",
+    "liandong/epoch_rush_mythic": "终纪 · 薪火永燃",
+    "liandong/epoch_1": "初纪 · 终极门"
   },
   "curios": {
     "curios.identifier.epoch_relic": "纪元遗物",

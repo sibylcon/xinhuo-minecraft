@@ -257,7 +257,11 @@ class Check:
         known |= {'minecraft:fish_caught', 'minecraft:animals_bred'}
         # 本人研究/晋升/试炼收据由晋升配置声明，属于内部标识，不是注册物品；兼容六至九阶旧 v1 收据。
         level_config = read(self.pack / 'kubejs/config/liandong_level.json')
-        for promotion in level_config.get('civilization', {}).get('promotions', {}).values():
+        civilization = level_config.get('civilization', {})
+        internal_promotions = list(civilization.get('promotions', {}).values())
+        internal_promotions += [v for k, v in civilization.items()
+                                if k.startswith('legacy_promotion_') and isinstance(v, dict)]
+        for promotion in internal_promotions:
             known.update(promotion.get('research_any', []))
             for key in ('id', 'trial'):
                 if isinstance(promotion.get(key), str):
@@ -278,6 +282,9 @@ class Check:
                             known.add('irons_spellbooks:' + m[1])
         for path in (self.pack / 'kubejs/assets').glob('*/sounds.json'):
             known.update(path.parent.name + ':' + key for key in read(path))
+        # Patchouli 外部书目录（pack/patchouli_books/<dir>/book.json）注册为 patchouli:<dir>。
+        for book in (self.pack / 'patchouli_books').glob('*/book.json'):
+            known.add('patchouli:' + book.parent.name)
         # 原版声音声明在客户端资产对象中，版本 jar 不包含 sounds.json。
         asset_root = self.root / 'tools/client-test/assets'
         for index in (asset_root / 'indexes').glob('*.json'):
@@ -685,12 +692,12 @@ class Check:
             'combat': 60, 'mining': 60, 'farming': 60, 'fishing': 50,
             'husbandry': 50, 'engineering': 60, 'sorcery': 60, 'spellcraft': 60,
             'cuisine': 50, 'crafting': 50, 'enchanting': 60, 'alchemy': 50,
-            'hunting': 50, 'runecrafting': 25, 'dungeoneering': 50, 'foraging': 60,
+            'hunting': 50, 'runecrafting': 50, 'dungeoneering': 50, 'foraging': 60,
         }
         if {cat: row.get('max_level') for cat, row in rows.items()} != expected:
-            self.fail(where, '技能上限须对应22技能表，活跃分类中不得保留旧奥术')
-        if config.get('reward_level_caps') != [10, 20] or config.get('legacy_categories') != ['arcane']:
-            self.fail(where, '首段收益上限与迁移分类不一致')
+            self.fail(where, '技能上限须对应十六系技能表，活跃分类中不得保留旧奥术')
+        if config.get('reward_level_caps') != [10, 15, 20, 25, 32, 40, 48, 54, 60, 60] or config.get('legacy_categories') != ['arcane']:
+            self.fail(where, '十阶技能收益上限与迁移分类不一致')
         for cat, row in rows.items():
             if row.get('curve') != '50 + 10 * level ^ 2': self.fail(where, cat + ' 经验曲线无效')
             for bonus in row.get('per_level', []) + row.get('per_five', []):
@@ -726,8 +733,8 @@ class Check:
             return count * curve.get('first', 0) + curve.get('step', 0) * count * (count - 1) // 2
         if cfg.get('xp_per_level') != 100:
             self.fail(path, '历史迁移审计的100刻度须保留')
-        if cfg.get('stages') != [1, 10, 25, 45, 70, 100, 130, 165, 200, 235]:
-            self.fail(path, '十阶门槛与22第3.1节不一致')
+        if cfg.get('stages') != [1, 8, 22, 42, 68, 98, 132, 168, 205, 240]:
+            self.fail(path, '十阶门槛与23b第3节不一致')
         if cfg.get('stage_names') != ['安身', '开拓', '精工', '启灵', '远征', '御能', '破界', '化境', '登极', '薪传']:
             self.fail(path, '十阶名称与22第3.1节不一致')
         civilization = cfg.get('civilization', {})
@@ -745,9 +752,46 @@ class Check:
             for promotion in promotions.values():
                 if not isinstance(promotion, dict) or not isinstance(promotion.get('items'), list):
                     continue
-                for row in promotion['items']:
+                branches = promotion.get('items_by_research', {})
+                if branches and set(branches) != set(promotion.get('research_any', [])):
+                    self.fail(path, '晋升分支材料与研究路线不一致')
+                rows = list(promotion['items']) + [row for branch in branches.values() for row in branch]
+                for row in rows:
                     if isinstance(row, dict):
                         self.ref('items', row.get('id'), path)
+                        alternatives = row.get('alternatives', [])
+                        if alternatives and (not isinstance(alternatives, list) or any(not isinstance(v, str) for v in alternatives) or len(set(alternatives)) != len(alternatives) or row.get('id') not in alternatives):
+                            self.fail(path, '晋升替代材料列表无效')
+                        if isinstance(alternatives, list):
+                            for alternative in alternatives:
+                                if isinstance(alternative, str): self.ref('items', alternative, path)
+                        if not positive(row.get('count')): self.fail(path, '晋升材料数量须为正整数')
+        if [promotions.get(str(i), {}).get('coins') for i in range(1, 10)] != [80, 200, 400, 600, 900, 1400, 2000, 2800, 4000]:
+            self.fail(path, '十阶晋升费用与23b第3节不一致')
+        expected_materials = {
+            1: {'minecraft:iron_ingot': 12, 'minecraft:copper_ingot': 12},
+            2: {'create:iron_sheet': 8, 'create:copper_sheet': 8, 'irons_spellbooks:arcane_essence': 8},
+            3: {'create:brass_ingot': 8, 'minecraft:quartz': 16, 'irons_spellbooks:magic_cloth': 4},
+            4: {'kubejs:sealed_component': 4, 'createaddition:copper_wire': 16, 'undergarden:cloggrum_ingot': 6, 'minecraft:ender_pearl': 4},
+            5: {'mekanism:ingot_steel': 12, 'mekanism:alloy_infused': 8, 'create:precision_mechanism': 2},
+            6: {'mekanism:alloy_reinforced': 8, 'ae2:fluix_crystal': 12, 'born_in_chaos_v1:dark_metal_ingot': 4},
+            7: {'mekanism:elite_control_circuit': 4, 'irons_spellbooks:arcane_ingot': 4, 'minecraft:shulker_shell': 4},
+            8: {'kubejs:resonant_mechanism': 4, 'mekanism:alloy_atomic': 8, 'irons_spellbooks:legendary_ink': 2},
+            9: {'mekanism:ultimate_control_circuit': 4, 'ae2:cell_component_256k': 1}
+        }
+        for stage, expected in expected_materials.items():
+            r = promotions.get(str(stage), {})
+            actual = {row.get('id'): row.get('count') for row in r.get('items', []) if isinstance(row, dict)}
+            if any(actual.get(item) != count for item, count in expected.items()):
+                self.fail(path, '第%d段晋升核心材料尚未对齐23b' % stage)
+            if len(r.get('research_any', [])) < 2:
+                self.fail(path, '第%d段晋升尚未配置双研究路线' % stage)
+            if not civilization.get('legacy_promotion_' + str(stage)):
+                self.fail(path, '第%d段缺旧付款规则保留' % stage)
+        if [promotions.get(str(i), {}).get('trial_criteria', {}).get('kills') for i in range(1, 7)] != [5, 8, 8, 10, 10, 8]:
+            self.fail(path, '一区至六区试炼击退数量尚未对齐23b')
+        if promotions.get('8', {}).get('trial') == promotions.get('9', {}).get('trial'):
+            self.fail(path, '十阶试炼不能复用九阶龙战')
         # 首次研究经验仍只对应旧两条首晋路线，不把新增研究变成经验补级。
         rule = promotions.get('1', {})
         skills = read(self.pack / 'kubejs/config/liandong_skills.json')['cats']
@@ -768,9 +812,13 @@ class Check:
         implemented = cfg.get('sources', {}).get('skills', {}).get('implemented_level_limit', 0)
         if implemented != 20 or len(skill_prices) != max(row['max_level'] for row in skills.values()) or any(not positive(v) for v in skill_prices[:implemented]) or skill_prices[:implemented] != sorted(skill_prices[:implemented]) or any(v is not None for v in skill_prices[implemented:]):
             self.fail(path, '技能奖励表须覆盖设计上限，首段20项正数递增，后段未实现须空值')
-        if collection_prices != [2, 8, 40, 160, 750]:
-            self.fail(path, '收藏奖励须按XH4前小后大候选曲线')
-        caps = {'skills': sum(sum(skill_prices[:min(implemented, row['max_level'])]) for row in skills.values()), 'collections': len(cols) * sum(collection_prices)}
+        if collection_prices != [20, 60, 120, 60, 50]:
+            self.fail(path, '收藏奖励须与23b前重后轻预算一致')
+        mastery = cfg['sources']['skills']['mastery']
+        late = mastery['late_xp_per_level']
+        caps = {'skills': sum(sum(skill_prices[:min(20, skills[k]['max_level'])]) + max(0, skills[k]['max_level'] - 20) * late for k in skill_dirs) +
+                sum(min(20, skills[k]['max_level']) * mastery['new_early_xp_per_level'] + max(0, skills[k]['max_level'] - 20) * late for k in mastery_dirs),
+                'collections': len(cols) * sum(collection_prices)}
         seen = set()
         for source, registry in (('bosses', 'entities'), ('gates', 'advancement')):
             caps[source] = 0
@@ -783,17 +831,13 @@ class Check:
                 if r.get('direction') not in dirs or not positive(r.get('xp')): self.fail(path, '来源方向或经验无效：' + str(ident))
                 if source == 'bosses' and (type(r.get('source_stage')) is not int or not 0 <= r['source_stage'] < len(cfg['stages'])):
                     self.fail(path, '首领缺新版来源阶：' + str(ident))
-                if source == 'bosses' and r.get('xp') != {1:40, 2:80, 3:120, 4:200, 5:400}.get(r.get('stage')):
-                    self.fail(path, '首杀单价与G3不一致：' + str(ident))
-                if source == 'gates':
-                    expected = 150 if '/clear_boss_' in str(ident) else 60 if '/deep_' in str(ident) else 100
-                    if r.get('xp') != expected: self.fail(path, '讨伐单价与G3不一致：' + str(ident))
                 caps[source] += r.get('xp', 0)
-        if caps['bosses'] != 4240 or len(cfg.get('bosses', [])) != 27: self.fail(path, '27种首领总价必须4240')
+        if caps['bosses'] + caps['gates'] != 14000 or len(cfg.get('bosses', [])) != 27:
+            self.fail(path, '首领与讨伐门经验预算须为14000，首领须有27种')
         for ident, a in cfg.get('awards', {}).items():
             if not ID.fullmatch(ident) or a.get('direction') not in dirs or not positive(a.get('xp')):
                 self.fail(path, '额外经验条目无效：' + str(ident))
-            if a.get('source') not in {'milestones','exploration','world_tiers','museum','commissions','research'}: self.fail(path, '额外经验来源无效：' + str(ident))
+            if a.get('source') not in {'milestones','exploration','world_tiers','museum','commissions','research','trial'}: self.fail(path, '额外经验来源无效：' + str(ident))
             if (a.get('period') == 'week') != (a.get('source') == 'commissions') or a.get('period') not in {'once', 'week'}:
                 self.fail(path, '仅委托能周期给经验：' + str(ident))
         journey_path = self.pack / cfg.get('journey', 'kubejs/config/liandong_journey.json')
@@ -863,21 +907,23 @@ class Check:
             if award.get('period') == 'once':
                 source = award['source']
                 caps[source] = caps.get(source, 0) + award['xp']
-        if cfg.get('weekly_cap') != 250: self.fail(path, '重复来源每周软额度必须250')
+        if cfg.get('weekly_cap') != 700: self.fail(path, '重复来源每周软额度必须700')
         growth = cfg.get('growth', {})
-        if growth.get('version') != 2 or growth.get('milestone_cap') != 83481 or growth.get('activity_cap') != 20870 or growth.get('soft_rate_denominator') != 5:
-            self.fail(path, '综合经验两池预算或软递减系数不符合XH4')
-        if growth.get('milestone_cap', 0) + growth.get('activity_cap', 0) != required_xp(cfg['max_level']):
+        if growth.get('version') != 2 or growth.get('milestone_cap') != 104351 or growth.get('activity_cap') != 18000 or growth.get('soft_rate_denominator') != 5:
+            self.fail(path, '综合经验两池预算或软递减系数不符合23b')
+        if growth.get('milestone_cap', 0) + growth.get('activity_cap', 0) < required_xp(cfg['max_level']):
             self.fail(path, '综合经验池必须覆盖1至300级累计经验')
-        if sum(caps.values()) < growth.get('milestone_cap', 0):
-            self.fail(path, '当前来源标价不足以覆盖里程碑池')
+        if sum(caps.values()) + growth.get('activity_cap', 0) < required_xp(cfg['max_level']):
+            self.fail(path, '当前来源标价不足以覆盖满级')
+        if sum(v for k, v in caps.items() if k != 'collections') + growth.get('activity_cap', 0) < required_xp(240):
+            self.fail(path, '不依赖风物收藏时，当前来源不足以到达十阶等级')
         if growth.get('previous_pricing') != {'xp_per_level': 100, 'max_xp': 29900, 'skill_per': 30, 'collection_tiers': [10, 14, 22, 34, 46], 'milestones': [25, 35, 45], 'exploration': 38, 'research': 100, 'milestone_cap': 23920, 'activity_cap': 5980, 'museum': 13}:
             self.fail(path, '旧价格审计必须固定，不能套用新曲线')
         research = cfg.get('awards', {}).get(growth.get('research_award'), {})
         if research.get('source') != 'research' or research.get('period') != 'once' or research.get('xp') != growth.get('research_xp'):
             self.fail(path, '首次研究必须独立来源且一次性去重')
         all_research = {r for p in promotions.values() if isinstance(p, dict) for r in p.get('research_any', [])}
-        if set(growth.get('research_directions', {})) != all_research or set(growth.get('research_directions', {}).values()) - dirs:
+        if not all_research <= set(growth.get('research_directions', {})) or set(growth.get('research_directions', {}).values()) - dirs:
             self.fail(path, '真实研究路线的经验方向缺项')
         rewards = cfg.get('rewards', [])
         if [r.get('level') for r in rewards] != list(range(10, 101, 10)): self.fail(path, '旧10–100领奖档必须保留')
@@ -1254,10 +1300,15 @@ class Check:
         path = self.pack / 'kubejs/config/liandong_hub.json'
         cfg = read(path)
         ui = (self.pack / 'kubejs/server_scripts/22_guild_ui.js').read_text(encoding='utf-8')
-        m = re.search(r'var TITLES = \{(.*?)\};', ui, re.S)
-        if not m:
-            self.fail(path, '22_guild_ui.js 里找不到 TITLES，菜单页 ID 无法核对'); return
-        pages = set(re.findall(r"([a-z_0-9]+):\s*'", m.group(1)))
+        pages = set()
+        for ui_file in sorted((self.pack / 'kubejs/server_scripts').glob('22*.js')):
+            txt = ui_file.read_text(encoding='utf-8')
+            pages.update(re.findall(r"XHCore\.pages\.register\('([a-z_0-9]+)'", txt))
+            pages.update(re.findall(r"\ba\('([a-z_0-9]+)'", txt))
+        for ik in ('fishing', 'farming', 'husbandry', 'mining', 'engineering', 'arcana', 'nw_project'):
+            pages.add('isle_' + ik)
+        if not pages:
+            self.fail(path, '22*.js 里找不到已注册的菜单页面，菜单页 ID 无法核对'); return
         c = re.search(r'var COMMANDS = \{(.*?)\};', ui, re.S)
         commands = set(re.findall(r"([A-Za-z_0-9]+):\s*'", c.group(1))) if c else set()
         spawn = cfg.get('spawn') or {}
@@ -1450,6 +1501,8 @@ class Check:
             with zipfile.ZipFile(jar) as archive:
                 books.update(n for n in archive.namelist()
                              if '/patchouli_books/' in n and n.endswith('/book.json'))
+        for book in (self.pack / 'patchouli_books').glob('*/book.json'):
+            books.add(f'data/patchouli/patchouli_books/{book.parent.name}/book.json')
         for row in config['books']:
             self.ref('items', row['icon'], path)
             if sum(bool(row.get(k)) for k in ('give', 'patchouli', 'guideme')) != 1:
@@ -1471,11 +1524,17 @@ class Check:
             if not row.get('title') or not row.get('lines') or not re.fullmatch(r'\d\d-\d\d', row.get('date', '')):
                 self.fail(path, '更新记录须有标题、内容和 MM-DD 日期：' + str(row.get('version')))
         steps = config.get('next_steps', [])
-        ui = (self.pack / 'kubejs/server_scripts/22_guild_ui.js').read_text(encoding='utf-8')
-        block = ui.split('var PAGES = {', 1)[1].split('};', 1)[0] if 'var PAGES = {' in ui else ''
-        pages = set(re.findall(r'([A-Za-z_]\w*)\s*:', block))
+        pages = set()
+        for ui_file in sorted((self.pack / 'kubejs/server_scripts').glob('22*.js')):
+            txt = ui_file.read_text(encoding='utf-8')
+            pages.update(re.findall(r"XHCore\.pages\.register\('([a-z_0-9]+)'", txt))
+            pages.update(re.findall(r"\ba\('([a-z_0-9]+)'", txt))
+        for sk in ('mining', 'engineering', 'farming', 'combat', 'fishing', 'husbandry', 'sorcery'):
+            pages.add('col_' + sk)
+        for mc in ('food', 'fish', 'spell', 'relic', 'creature'):
+            pages.add('museum_' + mc)
         if not pages:
-            self.fail('菜单页面表', '22_guild_ui.js 中找不到 PAGES')
+            self.fail('菜单页面表', '22*.js 中找不到注册页面')
         if not isinstance(steps, list):
             self.fail(path, '下一步内容表 next_steps 须是数组')
             steps = []

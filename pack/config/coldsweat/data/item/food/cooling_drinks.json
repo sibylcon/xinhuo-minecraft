@@ -1,0 +1,22 @@
+{
+  "item": {
+    "items": [
+      "#liandong:cooling_drinks"
+    ]
+  },
+  "temperature": -15,
+  "duration": 12000,
+  "stack_limit": 1,
+  "temp_modifiers": {
+    "world": [
+      {
+        "type": "cold_sweat:food",
+        "nbt": {
+          "temperature": -0.5
+        },
+        "expire_time": 12000,
+        "tick_rate": 20
+      }
+    ]
+  }
+}

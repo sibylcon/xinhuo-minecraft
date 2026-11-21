@@ -185,7 +185,7 @@
 			
 			# Should be the /back command only be used for returning to the last death point?
 			# Default: false
-			only_on_death: false
+			only_on_death: true
 			
 			# Warm-up time before /back command executes (in seconds)
 			# You can override this with FTB Ranks using ftbessentials.back.warmup
@@ -279,7 +279,7 @@
 			# Blacklisted dimension ID's for /rtp (player *must not* be in any of these dimensions)
 			# Wildcarded dimensions (e.g. 'somemod:*') are supported
 			# Default: ["minecraft:the_end"]
-			dimension_blacklist: ["minecraft:the_end", "liandong:hub"]
+			dimension_blacklist: ["minecraft:the_end", "liandong:hub", "liandong:hunting", "liandong:resource", "minecraft:the_nether", "twilightforest:twilight_forest", "undergarden:undergarden"]
 			
 			# Whitelisted dimension ID's for /rtp (if non-empty, player *must* be in one of these dimensions)
 			# Wildcarded dimensions (e.g. 'somemod:*') are supported

@@ -23344,20 +23344,6 @@
     {
       "模组": "liandong",
       "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension_type/hub.json#ea541dcd03d841b9",
-      "指纹": "cca9eeb79b0d20ec9c7958e84c9848dc12cdc4a209b35b69631cc8cb24c97bc9",
-      "证据": [
-        "\"piglin_safe\": false, \"bed_works\": true, \"respawn_anchor_works\": false, \"has_raids\": false,"
-      ],
-      "侧": "世界生成",
-      "结论": "正常",
-      "理由": "世界生成定义（结构/结构集/维度/标签）：由生成器按数据执行，结构内怪与刷怪笼另计。",
-      "审查组": "liandong/结构维度/精确",
-      "审查依据": "V8 世界生成数据与实现"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
       "来源": "pack/kubejs/data/liandong/tags/worldgen/structure/map_tier_2.json#021fb596db81e6d0",
       "指纹": "1d9626dbc778d2875c712dbe765df84ce14afd02b730620cbc9a431119d6703a",
       "证据": [
@@ -47611,616 +47597,6 @@
     {
       "模组": "liandong",
       "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#021fb596db81e6d0",
-      "指纹": "c46b7c4123729fd5fa40268f55e1e0a442b39000de0c0ccaa98dcf91de1a2009",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#021fb596db81e6d0~2",
-      "指纹": "46aa1e1af13f7b4fdccd50fa881f26aceee7bc083a5c1efae91ca23e88ed71dc",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#021fb596db81e6d0~3",
-      "指纹": "45d9664a7c1a42d65c5a8f62d5631792f18f80e02e7ece42eea7c6e83113fea7",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#021fb596db81e6d0~4",
-      "指纹": "29701dcf4f8ab876c4f9e8fed54092d1b7dcfc6c2503845fb052d6ad181c451b",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#021fb596db81e6d0~5",
-      "指纹": "4718be9a3ce27d6e43def6be312cd1ecc5f900b188e1f3fdb58107aba9d130c9",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#1072871122d6b6d2",
-      "指纹": "f17f50c0173cc8b91b198191e0912cb542c26a18cb7e5ccb5c7ba89f5634e952",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#164e348a239eaa20",
-      "指纹": "e1570eb01ae2d4044cea9675204e56568cce13648c7b606a03727b290d189e4f",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#16803c6284a2c9be",
-      "指纹": "823950ac691b012a7a9893f99c3ceb03056b28aac3e932e5c2bdb81450dc483f",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#16d1586c073b3835",
-      "指纹": "b87ba6599c5dcafeea556b7d27cb4349eaf5041ebc73e4d435aea03cdf6e654c",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#283342331adf4fdd",
-      "指纹": "7ec403749fd9532b2cd34c5e09c15ff67094cd695dec2c312d14a81c0e4081c0",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#302fce414a90e178",
-      "指纹": "bdd5531b7aff123f55b7f49626f669d37ea0cee77a7c96ee27be7543f8322ed7",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#33afc0d6492a0109",
-      "指纹": "78a32641747d88618d423265ced7f001b285e5e69cbd9483af30266bfda06ca4",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#39d4b54e0416be65",
-      "指纹": "2faabf3e9992a68b77a55d2cc23e6e25d6936e89e9da96464acc45bbcbfe0e03",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#43797a7f86388c69",
-      "指纹": "034dc562fcea462041f311276fb054391dee8c7f05fd114303e3322f103a9efe",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#4dea14a682de230e",
-      "指纹": "8b2a29edc5ccf292613e3785bec18d5d90260014731c7b332f222403668e8df4",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#6042b65be32dfda3",
-      "指纹": "c3fbc6363bfc8de7fa555263d1e7a1804a146c5ff34b4ca49db76c0d48a4b6d7",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#7ff961dc4641222a",
-      "指纹": "337357aaa1343dc6e1cd4900fbdbd4e0cb24f2297ee2abd32e31d1eec7d496e3",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#8b05311989885acf",
-      "指纹": "7637be34687ae4f42fb193eedb92a1b9b298b54f3e6c21c39194092d3f933a02",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#98bba7a8f1663e1f",
-      "指纹": "1ca5a341f864bc1b214890f66d21deacc72594d515c9f34afbea415e543e0e79",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#bf0e0de8c6d59d30",
-      "指纹": "05a0ca8e371ee9df0c94b2adcc615bffd4e13e17aed8c08bbca8b741ef2475e9",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#c208e08b0054bb79",
-      "指纹": "f3574e53c8a14ffe88995892cd61e6ec3a6fba1070eb2d67f403766b2b42f46e",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#cfae0d4248f7142f",
-      "指纹": "3f1549f1762e64a38bc6620a9fba6cbe7a7da342635e6bc04f746bc179a02790",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#d10b36aa74a59bcf",
-      "指纹": "0753468d0149164d8859b390addf1c2c50723f14c51276903bcf5d661053d179",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#d10b36aa74a59bcf~2",
-      "指纹": "8b76953ac63a20c3d1f422017a870b4e24c37ce53a6d2a9bd0d8aa24a005f780",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#d10b36aa74a59bcf~3",
-      "指纹": "266e7ce386e7ce1ee168203b99947a7582e49692bb21315df568979806518f6f",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#d10b36aa74a59bcf~4",
-      "指纹": "c96bdc911a99f0544d66de2a7d44e29a9b2a59bd4d7315800f9e94018289ac8e",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#e52a1813c4604951",
-      "指纹": "3e71790ac0999cd59f792d56fcf8d78b3dada3b7ec44dd6a4b4df9e91a7f34c8",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#e52a1813c4604951~2",
-      "指纹": "08d45ed70bdd2078c917f0eea804529d7ba4433f37efe68bb6ce36b5c28d13b7",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#e52a1813c4604951~3",
-      "指纹": "68e6296d86cca66501400f23d153f8fcaedf75c57601e85ee20ed359419447c8",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#e6fb300150d31a64",
-      "指纹": "a0299d4bac1134c6ac4f999e099875cbce2fc93436cb7ea82f7ec54be3fe079b",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#f3a65d30503dbdab",
-      "指纹": "85b0f9e16d834a3ac212892c11a46817275874cda3384e0eda5900c2c7a203c8",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#f3a65d30503dbdab~2",
-      "指纹": "242f5f199a8e5f278963f9edffa9e857431a74a66c8c3f9111e327a242225bad",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场维度采用原生flat、专用群系及结构集，保留旧世界。真实付费入场局部已证，完整正式区与自然旅程仍待。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#021fb596db81e6d0",
-      "指纹": "44e80c9089b888a55fb8ad45345ae8342dd92354a42ca81cb86e11a5a84a51be",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#0775c8903bb31100",
-      "指纹": "80badb8ed50b049f389ac84fcabe3bb9c88f0aab2cef2e683183558495011b39",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#0d95ed2d938a777a",
-      "指纹": "b64441dae3ade49be4ee3febf2e9b8f61449f7c2368342bd44855d5ed16c7d0e",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#0fa2eb00f1365ee9",
-      "指纹": "599ec1d7c49abaca1506ad9dc18412aa8d0cfe8c13d2367b5344d13de54c89ea",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#11290f3e2cc036b5",
-      "指纹": "d28e8ff0260a6092ec0ba52b4e711b0ed5be53f030ce4d2c351937e2f346dbcf",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#1fdc6c628d90075e",
-      "指纹": "b7edf584f2a2dff059d664eddc639cc008fff570e3312f3b9434b307be0676dc",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#24798fa3c1832812",
-      "指纹": "0c4e98a6d766b9c3eb9df9406abebffd21465150287afa2729231bb931a59b0f",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#24f17dcdf4e33700",
-      "指纹": "6618db3eb2cc70d710342754e8124adc16613d0e32fc9bd372705208809130e2",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#29a761869e93440b",
-      "指纹": "3a8e7dfaab64ee85c951d8fde5adce413e42bcc00b111b6ee25723ccad267d2f",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#600eabc2ef3fd66c",
-      "指纹": "0ed32d394f734b828f750d83b27094b37de08bda7626e7ffbd19ec1cfba71397",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#619d3b9f2c8ccf32",
-      "指纹": "9e0651fddfbf80ae099589c088683eb3d2111e27247d2acab1f49245a933163a",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#76e486f668cec95d",
-      "指纹": "db60e99e4d265080fb62f4f625c90c7cc9b0359567a4025a3b4f448c4366d0d8",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#7ff594b0acc95f6f",
-      "指纹": "4ddee49ff55ba877e850ea78120a64e878c0be6e39e98130bd96bd8fce216f92",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#88a146411242e66f",
-      "指纹": "51e5c935311dc472484c1f445937f5cceffbe08e96763db72990c3c98830d408",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#abb8a7fd3d0a8ac2",
-      "指纹": "2abbe83d7754eead5d377746b67b7fdc7a086c4705529603099cb74eac854adf",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#d10b36aa74a59bcf",
-      "指纹": "eec75896d2e479edca972065f57a6d7c3ceb27c7d2692ecdc72f7c3c5cbe1b9b",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#d4da5e148f4369cb",
-      "指纹": "b0f1659b316d680fc101f97c6ed6bfc6dc4fde0ad036c249222ac7f406921ca4",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#d707948d14fcff4a",
-      "指纹": "ee21eb6ac7aba1cc34e0479de9a2cafc36ed0a06ccde1053261e3d022c6debc6",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#d788487f787e4fae",
-      "指纹": "3c81202601adef2cc3f8910c5895e18ea93bcf7992aaef24b680926ac6fb2e27",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#dfdc35e9da616c72",
-      "指纹": "23b8dd25045e6a0adfe517ff7cac16f18082b8fa1f074c182b37a03bc11bdbfb",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#e52a1813c4604951",
-      "指纹": "85ddfff65c7673e7e1a5ab53d00921cdd2a1ae016c4d8b46694758ecf500b104",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#ed1fbf27dda42c4f",
-      "指纹": "c93c7d3a4451031083d917b79d04b6882dfbad4c03a1d6af19392313a59bbb04",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#fa0806f14c176ec2",
-      "指纹": "c414b8a7b07de4b39983257cbec8748d3021009d39d96d03003a4b5b4c5d82e1",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6新增猎场专用维度类型，原生天空、昼夜、光照和高度规则，只供新猎场引用，不改生存或资源世界。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/tags/worldgen/structure/hunting_ruin.json#021fb596db81e6d0",
-      "指纹": "89c43bf55802c34aff0a4b8db7bf4b7757b91474d094e165d5751188a278bdab",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6标签仅含liandong:hunting_ruin，运行态0354自然定位及地表Lootr已证；标签用于定位，不直接授物或刷怪。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/tags/worldgen/structure/hunting_ruin.json#0355adaa80ed7825",
-      "指纹": "80db65ae9a21491eae5ca10de4a61c8b1299753b4cd5558c465070e86c7815ae",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6标签仅含liandong:hunting_ruin，运行态0354自然定位及地表Lootr已证；标签用于定位，不直接授物或刷怪。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/tags/worldgen/structure/hunting_ruin.json#17135071eb7f6875",
-      "指纹": "8e495ca345663f336b22d2b62a459f1964afa27252c9a93cd7f8a96772cb61ef",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6标签仅含liandong:hunting_ruin，运行态0354自然定位及地表Lootr已证；标签用于定位，不直接授物或刷怪。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/tags/worldgen/structure/hunting_ruin.json#32da1fd952cc56ef",
-      "指纹": "289b49be72c09a1e59e28247e36c7aae8cd31953a03b89653467c007b157c577",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6标签仅含liandong:hunting_ruin，运行态0354自然定位及地表Lootr已证；标签用于定位，不直接授物或刷怪。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/tags/worldgen/structure/hunting_ruin.json#cfae0d4248f7142f",
-      "指纹": "c71aa6e24c02fbc828671c315cc83f3e0c8282910321dbb89092948622cde6fa",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6标签仅含liandong:hunting_ruin，运行态0354自然定位及地表Lootr已证；标签用于定位，不直接授物或刷怪。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/tags/worldgen/structure/hunting_ruin.json#d10b36aa74a59bcf",
-      "指纹": "24e8ac5ea855bc2b05598d74d9937ff3b35ae4d14555d1e3ba896c9ac679f881",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6标签仅含liandong:hunting_ruin，运行态0354自然定位及地表Lootr已证；标签用于定位，不直接授物或刷怪。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
       "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_ruin.json#021fb596db81e6d0",
       "指纹": "0970262f2b4b8a14d975882b1a93a6d42582f2ebea05b97b5e5da1d91869382c",
       "侧": "环境",
@@ -48399,116 +47775,6 @@
       "理由": "11-14 XH6猎场专属原生ruined_portal类型/模板，仅on_land_surface。0354实际定位自然Lootr箱y66；玩家接近和合法奖励完整独立仍待。"
     },
     {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#021fb596db81e6d0",
-      "指纹": "a1f4cac0b0f7781f7a2d324846da3fc370ff5eb323edfe9d34562be12bf15c78",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6猎场专属结构集，沿原版随机间距与盐，仅本猎场flat structure_overrides引用。自然结构已实证，未覆写旧世界。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#076af2a57f4a406d",
-      "指纹": "a88aa526248e10cd2fdbfb709b4e2e0c33648121b5332dd0e0b5ce721943941c",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6猎场专属结构集，沿原版随机间距与盐，仅本猎场flat structure_overrides引用。自然结构已实证，未覆写旧世界。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#673de382e5b0f1c8",
-      "指纹": "26cadf5a933f1bdb6fc4934c64a84f3176bc3ef13a6ef448c6856d63fb45f03f",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6猎场专属结构集，沿原版随机间距与盐，仅本猎场flat structure_overrides引用。自然结构已实证，未覆写旧世界。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#7dd87f3a245b3ae4",
-      "指纹": "f32658af38ec90c0e9fd2b544a218276318762379e3e256de0af9d976ca3318d",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6猎场专属结构集，沿原版随机间距与盐，仅本猎场flat structure_overrides引用。自然结构已实证，未覆写旧世界。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#954b1d2e3ebcfebb",
-      "指纹": "d7fa72fc0f18f9b3c27f4d094ac77ddc6595314771e15ad4da5740955249da9d",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6猎场专属结构集，沿原版随机间距与盐，仅本猎场flat structure_overrides引用。自然结构已实证，未覆写旧世界。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#9955b1993fe6928b",
-      "指纹": "d86a2d805d91c5768c6a7b8b128d07632d536064ac67043ceeba59b5c46d52ad",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6猎场专属结构集，沿原版随机间距与盐，仅本猎场flat structure_overrides引用。自然结构已实证，未覆写旧世界。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#9b4945e5a22013d5",
-      "指纹": "5d5d4f6b4375ede08f61ee1693ea2aede587cd555777e5c71df620a1ce75cc65",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6猎场专属结构集，沿原版随机间距与盐，仅本猎场flat structure_overrides引用。自然结构已实证，未覆写旧世界。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#baed1e0637a90876",
-      "指纹": "0e95866e22641389a3a9dd81638ea6b0b0a3b4f041c89d0db365b703f2b755f0",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6猎场专属结构集，沿原版随机间距与盐，仅本猎场flat structure_overrides引用。自然结构已实证，未覆写旧世界。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#cfae0d4248f7142f",
-      "指纹": "12741a04816bac7a3dc8e68ea30bb6227506a0b0682395bd2a703064a087dac0",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6猎场专属结构集，沿原版随机间距与盐，仅本猎场flat structure_overrides引用。自然结构已实证，未覆写旧世界。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#d10b36aa74a59bcf",
-      "指纹": "c39da13c152478d6f6995bba16463f750be95a5473f7df6a163893fa7cb3a202",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6猎场专属结构集，沿原版随机间距与盐，仅本猎场flat structure_overrides引用。自然结构已实证，未覆写旧世界。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#e52a1813c4604951",
-      "指纹": "592874db744ed1880d633bb5474e224a75dfe0a76ef96ce370ac6769e42ae205",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6猎场专属结构集，沿原版随机间距与盐，仅本猎场flat structure_overrides引用。自然结构已实证，未覆写旧世界。"
-    },
-    {
       "模组": "xinhuo_region",
       "通道": "刷怪",
       "来源": "test-server/mods/xinhuo-region-0.1.0.jar!/cn/xinhuo/region/FieldSurvey.class",
@@ -48534,16 +47800,6 @@
       "通道": "结构维度",
       "来源": "pack/kubejs/data/liandong/dimension/resource.json#16803c6284a2c9be",
       "指纹": "14836cea065d92731126555e019bec8343782ffbc8f4dd2b8f99df2b35d503db",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "liandong/结构维度",
-      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/resource.json#285daa3bf6d075b8",
-      "指纹": "1d45a194ae5801355c276d13bc457335cb8597473fff971ef5179aaad46fcf1e",
       "侧": "环境",
       "结论": "正常",
       "审查组": "liandong/结构维度",
@@ -48614,16 +47870,6 @@
       "通道": "结构维度",
       "来源": "pack/kubejs/data/liandong/dimension/resource.json#d10b36aa74a59bcf~3",
       "指纹": "3f05a088240ef6f9878f444754278d00c4b219bf8a2577b75feefcb3e5a24a98",
-      "侧": "环境",
-      "结论": "正常",
-      "审查组": "liandong/结构维度",
-      "理由": "阶段2新增独立资源世界维度与维度类型(liandong:resource)，使用fixed(meadow)+overworld错开主世界地形并保留结构/矿物。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "结构维度",
-      "来源": "pack/kubejs/data/liandong/dimension/resource.json#fcf04328275004d7",
-      "指纹": "fb654479f2cfc68949594955cc5d688353fdd8aab9be3b2c2f3160d3ee39ba5b",
       "侧": "环境",
       "结论": "正常",
       "审查组": "liandong/结构维度",
@@ -48868,6 +48114,1411 @@
       "结论": "正常",
       "审查组": "xinhuo_region/刷怪",
       "理由": "阶段2纯Java HuntingSpawnBridge前置分流猎场与资源世界中心保护区刷怪事件，无新增刷怪。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#021fb596db81e6d0",
+      "指纹": "c46b7c4123729fd5fa40268f55e1e0a442b39000de0c0ccaa98dcf91de1a2009",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#021fb596db81e6d0~2",
+      "指纹": "46aa1e1af13f7b4fdccd50fa881f26aceee7bc083a5c1efae91ca23e88ed71dc",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#021fb596db81e6d0~3",
+      "指纹": "45d9664a7c1a42d65c5a8f62d5631792f18f80e02e7ece42eea7c6e83113fea7",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#021fb596db81e6d0~4",
+      "指纹": "29701dcf4f8ab876c4f9e8fed54092d1b7dcfc6c2503845fb052d6ad181c451b",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#021fb596db81e6d0~5",
+      "指纹": "4718be9a3ce27d6e43def6be312cd1ecc5f900b188e1f3fdb58107aba9d130c9",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#021fb596db81e6d0~6",
+      "指纹": "395ea4225a4235403125af6c0e9149627ab276e28240acc9ce5f7a0601dcbcdd",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#0d25306d504d5590",
+      "指纹": "02555b2871548c3e73608a94879f084b3eb2760ebbbaf38060303dc963a66d88",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#0d25306d504d5590~2",
+      "指纹": "7dce85e41385ecde7fc5ccd7eec9c1b29a156e5c1fe567e2e2afcae1188cea09",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#0d25306d504d5590~3",
+      "指纹": "cc79ef85566ac230529049829ff2b38c2ca9d7332bf0af88fabae20da2af075a",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#0d25306d504d5590~4",
+      "指纹": "fc168f45deafd7cb93b86e2b6c8637c30128448cecf60a99bcb59528d539369f",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#0d25306d504d5590~5",
+      "指纹": "9c5ce4edbc27078cbe345a82c38cede6bf541aec9a747d1d09d66a34da48c8a0",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#1072871122d6b6d2",
+      "指纹": "f17f50c0173cc8b91b198191e0912cb542c26a18cb7e5ccb5c7ba89f5634e952",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#16803c6284a2c9be",
+      "指纹": "823950ac691b012a7a9893f99c3ceb03056b28aac3e932e5c2bdb81450dc483f",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#1b29a9d4ac2de837",
+      "指纹": "21007696f3433c80c282c71230e8297406d7415994a1276a3425e43b0f9bf0fd",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#1b29a9d4ac2de837~2",
+      "指纹": "8276093be48fdb15f573d3c80b597c97fab0abdabafae1d5c911f3b206f97f4a",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#1b29a9d4ac2de837~3",
+      "指纹": "4ed493456336929087b743f5aa10be8ec8830e7f2e5a36c21cef516f4df704e4",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#1b29a9d4ac2de837~4",
+      "指纹": "d47b8a6b7923458d61360546465e8f4b41dd7d4cd935878ecd3e0b195ab1548a",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#1b29a9d4ac2de837~5",
+      "指纹": "4cf4eee92ee11f6b8faec8ee9be10b8526ef191eba632e14fd42e6481131838a",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#1f0bfd028eaad30e",
+      "指纹": "e997fca43428abace5516795a0dc8271f996aa0635398cb1f4bd5f19d3492caf",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#1f0bfd028eaad30e~2",
+      "指纹": "1cb4cae35140f68397bf1527f432bace05dde8d96fd1fa0fe28ba53808f7381a",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#1f0bfd028eaad30e~3",
+      "指纹": "c54691100227cfbe51d3d44262f9841c8d55c3e92116a9645178f464c8af4d2f",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#1f0bfd028eaad30e~4",
+      "指纹": "60084abc0f1edc40f946bbf6606966ad4b4b73f374889760e83ae07c3fd5d7f6",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#1f0bfd028eaad30e~5",
+      "指纹": "86a99d95b95792492520500ae0704f2dac30e3a884e8a567621617791c13a58c",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#24c0f24d7edbf0b5",
+      "指纹": "9ea55baa5f67503457ecbae9e5b7816b26cae1b9eb3b02b5d602d52d07731f6c",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#3038535499f2fc6d",
+      "指纹": "5051db96610ba442a4646f30064acdf90159911a33360a7765307784af5e246e",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#313555df1cd1c940",
+      "指纹": "85fcf103b183b33f44e20ba967fe6eb7249bdcb6b460d40d2a3445c65fefeb64",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#3dd60d1af87d25e2",
+      "指纹": "ded72162a04020c23f9522dcb2531774b17f8ce1636600bff3e44688084b3b71",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#3fc26ca839956103",
+      "指纹": "47993bf4fe6c9ae986a95f942e294650be7a294fab01f273856a4e6621027a72",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#404115dfebbc585b",
+      "指纹": "8eba30d02632b2a0d734dc2c509427d0cbbe35752dfc9368b6214f4cc9c8673d",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#422e3eae18fd6e3e",
+      "指纹": "96b32ab3b6b0d400af6ac2c7eaaafeefad74b44c2c52845ca5b3392ba802ec99",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#435c482fc793a017",
+      "指纹": "082eeab27f9f871efab4ea453812a2250a249a8feb9f8c0a8c8c5a6bdb7baf63",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#5bab96c572a66ab9",
+      "指纹": "4b7408b4118c983c76975e33f85a0507a5ae7c860bef1e72ecbb0ab6f54a4661",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#5bf646005df4f598",
+      "指纹": "c9e6aab638b552881fb9a588151a2f05fcbc2440811cf10fd7efc0cadcd39357",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#5e94ff445b90e0a8",
+      "指纹": "9037a017d53611907a1d103e0621579a5331a9cff5a730a439f8c18543c89227",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#600469beaf32a1aa",
+      "指纹": "14495a9cde54a50139f99a061bed32157900e17e2da670469d76a62338c00e98",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#6086fde12c30969c",
+      "指纹": "5daeb61f35cab9819eb1c8cbaa287c218524739e317d8c2284565f22b99277bf",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#7430b57666a984f7",
+      "指纹": "4c14d6f1a4f8fb317ec7a3ad526d134a2a5c14c93083e03ec303b00091703b36",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#7430b57666a984f7~2",
+      "指纹": "1df5548b1f3ba3d1a8770587ef51eb99f1adcd3bfce7b618718d1522d4f8e187",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#7430b57666a984f7~3",
+      "指纹": "dc0f38bee6e0ebb55766fbf6f8450d8d8b99adc1060615598aad5a18cdb1e3a4",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#7430b57666a984f7~4",
+      "指纹": "91508f7211e5cf0c4c616d360eaf067be40aa8eb177da7295c299eab1e9aa19a",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#7430b57666a984f7~5",
+      "指纹": "4b3c53481eff0f718a50658c92ed4b3d53283563fe076aa7740563f1ba4385b8",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#7846fca9035d4936",
+      "指纹": "490c2da4aaec1ce3fec2b779bb6426e0e5187c4031adbad627da03dff8a8d744",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#7bf1412f5f826a8a",
+      "指纹": "30d262f59665e5a1739589d2ccb21fb90dc89a4ad6ed2e59342729992e086bfa",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#834c38768f2b2316",
+      "指纹": "4dfcaea384962845c9ec7d4b2de74fccdad1330ae0ece2d835cc0333b6cfdfdb",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#8b05311989885acf",
+      "指纹": "7637be34687ae4f42fb193eedb92a1b9b298b54f3e6c21c39194092d3f933a02",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#93b22c5802b4089b",
+      "指纹": "bb9d38ca7427c319402d1f306c72a33895e5f2a9411e82ef1f9652ff7737b502",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#97080dbda72dcb36",
+      "指纹": "2f5c0566c7bc985238ebf9f3f2c0fd7710a78bd77194105df43ffdc8a538a8de",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#a415581b007a4035",
+      "指纹": "0f44c0092e2ceda8f75c7266f7b21317f3ff8e0577c99a6853fd5c245b3758df",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#b81b077b8c7ca31d",
+      "指纹": "12559d54c95e29b032e40d60f203c8f5a02cb04f41829a9e92cdec192675efb7",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#b8e786f043b50fd2",
+      "指纹": "c77d91529cfc8b493ffc85e32c500db43f82b5a6fd0885ffe9fc5721d0068c03",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#bbcd89a937fcdd5f",
+      "指纹": "c7600e58e3aabbf5cd6e477297c48a7905a5c30c34ac0fc727763cd78d8e7bfb",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#cfae0d4248f7142f",
+      "指纹": "3f1549f1762e64a38bc6620a9fba6cbe7a7da342635e6bc04f746bc179a02790",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#d10b36aa74a59bcf",
+      "指纹": "0753468d0149164d8859b390addf1c2c50723f14c51276903bcf5d661053d179",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#d10b36aa74a59bcf~2",
+      "指纹": "8b76953ac63a20c3d1f422017a870b4e24c37ce53a6d2a9bd0d8aa24a005f780",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#d10b36aa74a59bcf~3",
+      "指纹": "266e7ce386e7ce1ee168203b99947a7582e49692bb21315df568979806518f6f",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#d10b36aa74a59bcf~4",
+      "指纹": "c96bdc911a99f0544d66de2a7d44e29a9b2a59bd4d7315800f9e94018289ac8e",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#d10b36aa74a59bcf~5",
+      "指纹": "8925376402ed9caa7fee626fe033963ca6ba718841edab246a7f51cbbfd7770a",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#d10b36aa74a59bcf~6",
+      "指纹": "c59f685ab0312d565a4a0bb209e4159ea2a9f22dcf1c23d910318fc3340cb2f3",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#d10b36aa74a59bcf~7",
+      "指纹": "98541fb1225e2a6eb4552bf9da130603699eeeb154e31359a9cbe16bc1f4ecdc",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#d10b36aa74a59bcf~8",
+      "指纹": "a4342b5e578a1aa947459caa6da6bf13498edecf8badd61115a8961aab14337f",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#d10b36aa74a59bcf~9",
+      "指纹": "4bd191f199e9657f32c910ea0b11a066380a27c4eb419b775f59074649bc10a1",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#da55a8491feb8098",
+      "指纹": "241f0c02724eb4a74c9912f3ded0cec7a919e2aac273ba5eb5a94a1449fcddf8",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#da55a8491feb8098~2",
+      "指纹": "0e81970e655fcec734f4d7071f778738c6b0998e2feeb0c560bdd7c506a169b6",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#e02acf5db8281b57",
+      "指纹": "f61df72402f11f4ee4118db951469114cb67e5a1602cd240825179919dd7a058",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#e52a1813c4604951",
+      "指纹": "3e71790ac0999cd59f792d56fcf8d78b3dada3b7ec44dd6a4b4df9e91a7f34c8",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#e52a1813c4604951~2",
+      "指纹": "08d45ed70bdd2078c917f0eea804529d7ba4433f37efe68bb6ce36b5c28d13b7",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#e52a1813c4604951~3",
+      "指纹": "68e6296d86cca66501400f23d153f8fcaedf75c57601e85ee20ed359419447c8",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#e52a1813c4604951~4",
+      "指纹": "720669b5860e1bf4afbd1a2b3becad25e37e9616704ff3f9d847ceccd82534ad",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#f316684430c366c0",
+      "指纹": "de8697efd99857f6070a8caccda4fc86d88072c63d3aa379638bf1bf056b2da0",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#f58fa7fa36d3695d",
+      "指纹": "4b1d4c91f88ae3add05742b57eab2c4988da5d578009a93750020e6ede157fda",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#f81f8fca089a9e45",
+      "指纹": "f4aa2edd1c7bc52edf24d88f92a7835cf79a3127a85e1c4213f1c06f1f8e3462",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/hunting.json#fa15883e79489dc1",
+      "指纹": "1e1167c61f6d4ea21a24847a9cdf2568f32414e9acc0c274711ccdb3aa3c329f",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#021fb596db81e6d0",
+      "指纹": "44e80c9089b888a55fb8ad45345ae8342dd92354a42ca81cb86e11a5a84a51be",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#0775c8903bb31100",
+      "指纹": "80badb8ed50b049f389ac84fcabe3bb9c88f0aab2cef2e683183558495011b39",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#0d95ed2d938a777a",
+      "指纹": "b64441dae3ade49be4ee3febf2e9b8f61449f7c2368342bd44855d5ed16c7d0e",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#0fa2eb00f1365ee9",
+      "指纹": "599ec1d7c49abaca1506ad9dc18412aa8d0cfe8c13d2367b5344d13de54c89ea",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#11290f3e2cc036b5",
+      "指纹": "d28e8ff0260a6092ec0ba52b4e711b0ed5be53f030ce4d2c351937e2f346dbcf",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#24f17dcdf4e33700",
+      "指纹": "6618db3eb2cc70d710342754e8124adc16613d0e32fc9bd372705208809130e2",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#29a761869e93440b",
+      "指纹": "3a8e7dfaab64ee85c951d8fde5adce413e42bcc00b111b6ee25723ccad267d2f",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#46eb92bb023b5faa",
+      "指纹": "1549facd647798263a3a08fcedc15fd969a8083786c1de72ebd620bebc5affca",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#58f1215bdad69c4f",
+      "指纹": "dbecef3900c77e0a5e7588549aa0752c13e53a2c7c1dc3e658daa6058469f6b1",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#600eabc2ef3fd66c",
+      "指纹": "0ed32d394f734b828f750d83b27094b37de08bda7626e7ffbd19ec1cfba71397",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#619d3b9f2c8ccf32",
+      "指纹": "9e0651fddfbf80ae099589c088683eb3d2111e27247d2acab1f49245a933163a",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#76e486f668cec95d",
+      "指纹": "db60e99e4d265080fb62f4f625c90c7cc9b0359567a4025a3b4f448c4366d0d8",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#7ff594b0acc95f6f",
+      "指纹": "4ddee49ff55ba877e850ea78120a64e878c0be6e39e98130bd96bd8fce216f92",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#88a146411242e66f",
+      "指纹": "51e5c935311dc472484c1f445937f5cceffbe08e96763db72990c3c98830d408",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#d10b36aa74a59bcf",
+      "指纹": "eec75896d2e479edca972065f57a6d7c3ceb27c7d2692ecdc72f7c3c5cbe1b9b",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#d4da5e148f4369cb",
+      "指纹": "b0f1659b316d680fc101f97c6ed6bfc6dc4fde0ad036c249222ac7f406921ca4",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#d707948d14fcff4a",
+      "指纹": "ee21eb6ac7aba1cc34e0479de9a2cafc36ed0a06ccde1053261e3d022c6debc6",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#dfdc35e9da616c72",
+      "指纹": "23b8dd25045e6a0adfe517ff7cac16f18082b8fa1f074c182b37a03bc11bdbfb",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#e52a1813c4604951",
+      "指纹": "85ddfff65c7673e7e1a5ab53d00921cdd2a1ae016c4d8b46694758ecf500b104",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#ed1fbf27dda42c4f",
+      "指纹": "c93c7d3a4451031083d917b79d04b6882dfbad4c03a1d6af19392313a59bbb04",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#ee0835c5bd9c2892",
+      "指纹": "52e277bef8d5f86c4f7bc3c53723e3bc47f714bc39965bec2627d91fc87589f4",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#fa0806f14c176ec2",
+      "指纹": "c414b8a7b07de4b39983257cbec8748d3021009d39d96d03003a4b5b4c5d82e1",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/tags/worldgen/structure/hunting_ruin.json#021fb596db81e6d0",
+      "指纹": "89c43bf55802c34aff0a4b8db7bf4b7757b91474d094e165d5751188a278bdab",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/tags/worldgen/structure/hunting_ruin.json#0355adaa80ed7825",
+      "指纹": "80db65ae9a21491eae5ca10de4a61c8b1299753b4cd5558c465070e86c7815ae",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/tags/worldgen/structure/hunting_ruin.json#17135071eb7f6875",
+      "指纹": "8e495ca345663f336b22d2b62a459f1964afa27252c9a93cd7f8a96772cb61ef",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/tags/worldgen/structure/hunting_ruin.json#71ecffe9cb3411e7",
+      "指纹": "225da83cf3b15c7d84f4cbaa6cfc90134d646fff4097ed7afa316e188dc21cc8",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/tags/worldgen/structure/hunting_ruin.json#cfae0d4248f7142f",
+      "指纹": "c71aa6e24c02fbc828671c315cc83f3e0c8282910321dbb89092948622cde6fa",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/tags/worldgen/structure/hunting_ruin.json#d10b36aa74a59bcf",
+      "指纹": "24e8ac5ea855bc2b05598d74d9937ff3b35ae4d14555d1e3ba896c9ac679f881",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/tags/worldgen/structure/hunting_ruin.json#eb066a36a9ccdabf",
+      "指纹": "4baeef1c7a710ee73bb9b8df150a06e71f65f0e3136542d9ae70a8313550b829",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_outpost.json#021fb596db81e6d0",
+      "指纹": "8f33c50739851f321e73bf372a6a5e20d4f11d6a4af0336f476811a09f93c047",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_outpost.json#23224609e6c78c00",
+      "指纹": "2b08cd6ab3fe84be5fbe48f960b14fdaee7693e080c4e008c86681cc5747bbca",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_outpost.json#32a565257fca45e1",
+      "指纹": "c513e18894d1113eb6e26cd688e5ffcef010aa91e427e46d17e571149adf59c8",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_outpost.json#3cf2b0548ae3f5c3",
+      "指纹": "f56375fe44bb6d28e801e0cff3d79cfb2a752303aa0aa697b29df62100d2c5b7",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_outpost.json#50e465a53129625e",
+      "指纹": "4543b8444211d0346ffc2d56c1ff54ffa3283027db9620123490ac2cfad061c1",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_outpost.json#68297ca7494cee23",
+      "指纹": "166a87b81a30b318e7e0f10541e23f07b7a139b81ef56de2b267dd8a4a34ffea",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_outpost.json#68c5caba923a6eee",
+      "指纹": "c5365bc9653ab8a7601ff144a251bf55b071818757b97f24f47aa7dacfdb247a",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_outpost.json#6ccdfd289c28af11",
+      "指纹": "d3fce58fd8ce751d303db28ebda6e5c6b6eff3bfc0cca82691b594b694a01440",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_outpost.json#b241cc2d9266e956",
+      "指纹": "4879ec91d749c6513b23840cf63f12cb7f8c6e939768e257c45f98a8e7e4074f",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_outpost.json#bad4c8fc68381e0c",
+      "指纹": "355a4872d0caab1d2b5218362df9358a52c810be561e52519e58d7ce686d955f",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_outpost.json#d10b36aa74a59bcf",
+      "指纹": "5c9654b45f2aba4805771206fb9f04f5c72b963f3f5829918db2ee5a75545913",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_outpost.json#d79f2e5fc93e8b73",
+      "指纹": "358f341e0eae25469a6fa9168b422a47638832541baaffb9ee1cb4b18fe77a7d",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_outpost.json#e52a1813c4604951",
+      "指纹": "dcba84f003439128014bb43b56aeee9377d79944d9a89d43bfe9486d3f7f625f",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_outpost.json#f3a03ffed60f0dd7",
+      "指纹": "befa68798eb3d4fb9691bc60b26124d9d39ef4c8f3a0b981f6d56f63e133910d",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/worldgen/structure/hunting_outpost.json#f3e70c8bb4a70882",
+      "指纹": "362dfbaa2a6cb02b40b776fd6d4e388e02d78f5a7d109d984ccf97a12fc0f03d",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#021fb596db81e6d0",
+      "指纹": "a1f4cac0b0f7781f7a2d324846da3fc370ff5eb323edfe9d34562be12bf15c78",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#021fb596db81e6d0~2",
+      "指纹": "6f7b58bfc69ee7c66202369a73487556295ef79a3aa05a3dac5c32874fd8f5d9",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#021fb596db81e6d0~3",
+      "指纹": "2fe6d17e0f5bd43a41fba944034fc1d3b13fd6a9da87e365426c0114b3c52b11",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#39a355b777cf153f",
+      "指纹": "03e3327cf2c45811f7afca024f0475cd4d02d0e4816424b47345647bf6fa2b87",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#673de382e5b0f1c8",
+      "指纹": "26cadf5a933f1bdb6fc4934c64a84f3176bc3ef13a6ef448c6856d63fb45f03f",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#7dd87f3a245b3ae4",
+      "指纹": "f32658af38ec90c0e9fd2b544a218276318762379e3e256de0af9d976ca3318d",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#87ea29d5fc1dde78",
+      "指纹": "851c281a7357ddc5a8be8600ab2c1ffd61729051cbff6363b8aa8099f2b48ded",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#8d99c80fe0448fc2",
+      "指纹": "fc5ed9021b9d04835dcbddefab44e83ba27e9faff9e21a9ea7887e1c1f7b1e6b",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#9955b1993fe6928b",
+      "指纹": "d86a2d805d91c5768c6a7b8b128d07632d536064ac67043ceeba59b5c46d52ad",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#9b4945e5a22013d5",
+      "指纹": "5d5d4f6b4375ede08f61ee1693ea2aede587cd555777e5c71df620a1ce75cc65",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#ad6b753cbb02358c",
+      "指纹": "fe47255c7b3c4dde17f1a9d20367936bc3974f83ec5c31432e431b3c2c316957",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#bfd01e5d495c8c19",
+      "指纹": "477ef6c84e51146d4700c49742562b2c7e3480b80dcfec1bb4bf271829198320",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#cfae0d4248f7142f",
+      "指纹": "12741a04816bac7a3dc8e68ea30bb6227506a0b0682395bd2a703064a087dac0",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#d10b36aa74a59bcf",
+      "指纹": "c39da13c152478d6f6995bba16463f750be95a5473f7df6a163893fa7cb3a202",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#d10b36aa74a59bcf~2",
+      "指纹": "d493de67262abdd9c66fd39e7c94f1e68900d7ddd28fe17176816440f732c125",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#e52a1813c4604951",
+      "指纹": "592874db744ed1880d633bb5474e224a75dfe0a76ef96ce370ac6769e42ae205",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#e52a1813c4604951~2",
+      "指纹": "ee024e8477821038016c0ac96b681074e91b4ff3fd9a427e51dba91848b364dd",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/worldgen/structure_set/hunting_ruins.json#f6aadd3784c1ea43",
+      "指纹": "d5fba02708b7839d1973e0d5b7bce99377b8f98654c236cd7415488df7f8e88c",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：由flat切换为overworld噪声+5陆地群系、调密遗迹与前哨结构（刷怪与箱子仍受xh_hunting按区严格隔离），ld-win实测8/8、20.0 TPS。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/resource.json#00c1756115d02a28",
+      "指纹": "0574e18073109aa176ae6bd35ee085fb7ed8985f758dd4caf74411988893076f",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "W4-通道收口",
+      "理由": "资源世界 dimension 使用 minecraft:overworld preset；地形按原版主世界生成，不额外注入掉落或经济通道。",
+      "负责卡": "W4"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension/resource.json#b81b077b8c7ca31d",
+      "指纹": "660b027ae4fc241803b37bf2c2f83d11f0f5867c1b9a41d1195b27b6d947ac9b",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "W4-通道收口",
+      "理由": "资源世界 noise settings 使用 minecraft:multi_noise；仅世界生成参数，不含刷怪/掉落加成。",
+      "负责卡": "W4"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/hub.json#f76c3797ce48b752",
+      "指纹": "3d008d0d799ce7294fc8d9a64da06e0e920cd19dec578d7729af169feec31d1c",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "W4-通道收口",
+      "理由": "主城维度类型关闭猪灵安全、床与重生锚、袭击；固定主城属性，防越界复活/袭击，不发放资源。",
+      "负责卡": "W4"
+    },
+    {
+      "模组": "liandong",
+      "通道": "结构维度",
+      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#e2be1969c9685553",
+      "指纹": "5c1566e2e800324a731e1c28da8ba790112c03c8fe8dd6eafac56c0d162276f2",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "W4-通道收口",
+      "理由": "猎场维度类型关闭床工作，配合猎场规则限制睡床跳过；不产生物品或货币。",
+      "负责卡": "W4"
+    },
+    {
+      "模组": "liandong",
+      "通道": "刷怪",
+      "来源": "pack/kubejs/data/apothic_spawners/recipe/spawner_modifiers/*",
+      "侧": "环境",
+      "结论": "不需管",
+      "审查组": "W7-刷怪笼收口",
+      "理由": "只把无光、无玩家、无 AI 和极短延迟四种刷怪笼改造配方改为不可用或抬到 min_delay=100；属于数据配方，不写死生成或发物。",
+      "负责卡": "W7"
+    },
+    {
+      "模组": "xinhuo_region",
+      "通道": "刷怪",
+      "来源": "test-server/mods/xinhuo-region-0.1.0.jar!/cn/xinhuo/region/WorkshopAssistantMove.class",
+      "指纹": "ddd7e47791a54f9b774864c0e577d3bd29311472341ca3b4b219cd813cb3b67b",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "W8-工坊收炉落下",
+      "理由": "收炉只在空间预检、空仓和原方块移除后放置打包物品实体；失败路径保留原方块或把已生成物品落回玩家脚下，不生成材料或额外助手。",
+      "负责卡": "W8"
     }
   ]
 }

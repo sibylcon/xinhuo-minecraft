@@ -2,14 +2,20 @@ package cn.xinhuo.compat;
 
 import cn.xinhuo.region.mixin.ArmorSlotAccessMixin.EquipmentChangesInvoker;
 import com.mojang.logging.LogUtils;
+import java.util.Collection;
+import java.util.HashSet;
 import java.util.Optional;
+import java.util.Set;
 import java.util.function.BiPredicate;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.EventPriority;
@@ -29,6 +35,9 @@ public final class EquipmentAccess {
         EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET
     };
     private static volatile BiPredicate<ServerPlayer, ItemStack> policy;
+    private static volatile Set<Item> restrictedItems = Set.of(
+        Items.DIAMOND_HELMET, Items.DIAMOND_CHESTPLATE, Items.DIAMOND_LEGGINGS, Items.DIAMOND_BOOTS
+    );
     private static boolean registered;
 
     private EquipmentAccess() {}
@@ -53,9 +62,26 @@ public final class EquipmentAccess {
         policy = checker;
     }
 
+    public static void installRestrictedIds(Collection<String> ids) {
+        Set<Item> next = new HashSet<>();
+        if (ids != null) {
+            for (String raw : ids) {
+                ResourceLocation rl = ResourceLocation.tryParse(raw);
+                if (rl != null && BuiltInRegistries.ITEM.containsKey(rl)) {
+                    Item item = BuiltInRegistries.ITEM.get(rl);
+                    if (item != Items.AIR) next.add(item);
+                }
+            }
+        }
+        next.add(Items.DIAMOND_HELMET);
+        next.add(Items.DIAMOND_CHESTPLATE);
+        next.add(Items.DIAMOND_LEGGINGS);
+        next.add(Items.DIAMOND_BOOTS);
+        restrictedItems = Set.copyOf(next);
+    }
+
     private static boolean restricted(ItemStack stack) {
-        return stack.is(Items.DIAMOND_HELMET) || stack.is(Items.DIAMOND_CHESTPLATE)
-            || stack.is(Items.DIAMOND_LEGGINGS) || stack.is(Items.DIAMOND_BOOTS);
+        return !stack.isEmpty() && restrictedItems.contains(stack.getItem());
     }
 
     public static boolean mayEquip(ServerPlayer player, ItemStack stack) {
@@ -222,6 +248,6 @@ public final class EquipmentAccess {
         conflict.put("old_original", oldTag.copy());
         conflict.put("new_original", newTag.copy());
         newData.put(KEY, conflict);
-        LOGGER.error("[薪火] 重生护甲暂存冲突，两份原始数据已封存待核查：{}", newPlayer.getUUID());
+        LOGGER.error("[薪火] 重生护甲暂存冲突，两份原始数据已封存待复核：{}", newPlayer.getUUID());
     }
 }

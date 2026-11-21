@@ -22,7 +22,7 @@ public final class CombatRules {
         public double cap(int stage) { return caps.get(stage); }
     }
     public static final Map<ResourceLocation, AttributeLimit> APOTHIC_ATTRIBUTES;
-    public static final double APOTHIC_CAPACITY;
+    private static final double[] APOTHIC_CAPACITIES = new double[10];
     private static final int STAGE_COUNT = 10;
     private static final double[] APOTHIC_REDUCTION_CAPS = new double[STAGE_COUNT];
     private static final double[] RELICS_RAGE_CAPS = new double[STAGE_COUNT];
@@ -60,7 +60,22 @@ public final class CombatRules {
                 }
             }
             JsonObject apoth = root.getAsJsonObject("apothic_attributes");
-            APOTHIC_CAPACITY = number(apoth, "shared_capacity", 1, 3);
+            var shared = apoth.get("shared_capacity");
+            if (shared.isJsonArray()) {
+                JsonArray values = shared.getAsJsonArray();
+                if (values.size() != STAGE_COUNT) throw new IllegalArgumentException("shared capacity stages");
+                for (int i = 0; i < STAGE_COUNT; i++) {
+                    double value = values.get(i).getAsDouble();
+                    if (!Double.isFinite(value) || value < 1 || value > 3.5
+                        || (i > 0 && value < APOTHIC_CAPACITIES[i - 1]))
+                        throw new IllegalArgumentException("shared capacity");
+                    APOTHIC_CAPACITIES[i] = value;
+                }
+            } else {
+                // 旧标量配置仍可读；新配置必须逐阶声明，避免再次把后期容量压回首阶。
+                double value = number(apoth, "shared_capacity", 1, 3);
+                java.util.Arrays.fill(APOTHIC_CAPACITIES, value);
+            }
             Map<ResourceLocation, AttributeLimit> attributes = new LinkedHashMap<>();
             for (var element : apoth.getAsJsonArray("attributes")) {
                 JsonObject a = element.getAsJsonObject();
@@ -188,6 +203,9 @@ public final class CombatRules {
     }
     public static double reductionBaseCap(int stage) {
         return isLimitedStage(stage) ? APOTHIC_REDUCTION_CAPS[stage] : -1;
+    }
+    public static double apothicCapacity(int stage) {
+        return APOTHIC_CAPACITIES[normalizedStage(stage)];
     }
     public static double rageGloveBonusCap(int stage) {
         return isLimitedStage(stage) ? RELICS_RAGE_CAPS[stage] : -1;

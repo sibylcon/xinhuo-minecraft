@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "daily_copper": 200,
+  "daily_copper": 150,
   "daily_orders": 4,
   "orders": {
     "grain": {
@@ -89,17 +89,17 @@
       "item": "ars_nouveau:source_gem",
       "count": 16,
       "pay": 30,
-      "skill": "combat",
+      "skill": "sorcery",
       "item_name": "魔源宝石",
       "min_level": 0
     },
     "building": {
       "name": "建设石材",
-      "item": "minecraft:stone_bricks",
+      "item": "minecraft:polished_deepslate",
       "count": 64,
-      "pay": 16,
+      "pay": 18,
       "skill": "engineering",
-      "item_name": "石砖",
+      "item_name": "磨制深板岩",
       "min_level": 0
     },
     "brass": {
@@ -152,7 +152,7 @@
       "item": "twilightforest:ironwood_ingot",
       "count": 8,
       "pay": 68,
-      "skill": "combat",
+      "skill": "mining",
       "item_name": "铁木锭",
       "min_level": 65
     },
@@ -268,9 +268,9 @@
       "name": "精英电路备货",
       "item": "mekanism:elite_control_circuit",
       "item_name": "精英控制电路",
-      "min_level": 40,
-      "count": 64,
-      "pay": 180,
+      "min_level": 100,
+      "count": 16,
+      "pay": 220,
       "skill": "engineering"
     },
     "bulk_arcane": {
@@ -307,7 +307,7 @@
       "min_level": 40,
       "count": 32,
       "pay": 140,
-      "skill": "farming"
+      "skill": "cuisine"
     },
     "bulk_honey": {
       "name": "蜂场蜜块",
@@ -373,34 +373,43 @@
       "min_level": 25
     },
     "legacy_storage": {
-      "name": "薪传 · 远征储备",
-      "item": "minecraft:ender_chest",
+      "name": "薪传 · 精密工坊",
+      "item": "create:precision_mechanism",
       "count": 4,
-      "pay": 45,
+      "pay": 180,
       "skill": "engineering",
-      "item_name": "末影箱",
+      "item_name": "精密构件",
       "min_level": 235,
       "min_stage": 9
     },
     "legacy_library": {
-      "name": "薪传 · 图书室",
-      "item": "minecraft:bookshelf",
-      "count": 8,
-      "pay": 20,
-      "skill": "engineering",
-      "item_name": "书架",
+      "name": "薪传 · 奥术储备",
+      "item": "irons_spellbooks:arcane_ingot",
+      "count": 4,
+      "pay": 220,
+      "skill": "spellcraft",
+      "item_name": "奥术锭",
       "min_level": 235,
       "min_stage": 9
     },
     "legacy_lighting": {
-      "name": "薪传 · 街道照明",
-      "item": "minecraft:lantern",
-      "count": 32,
-      "pay": 16,
-      "skill": "engineering",
-      "item_name": "灯笼",
+      "name": "薪传 · 盛宴佳肴",
+      "item": "farmersdelight:steak_and_potatoes",
+      "count": 8,
+      "pay": 160,
+      "skill": "cuisine",
+      "item_name": "牛排配马铃薯",
       "min_level": 235,
       "min_stage": 9
+    },
+    "bulk_hay_bale": {
+      "name": "农庄储草",
+      "item": "minecraft:hay_block",
+      "item_name": "干草块",
+      "min_level": 40,
+      "count": 32,
+      "pay": 85,
+      "skill": "farming"
     }
   },
   "goods": {},
@@ -440,7 +449,7 @@
         "name": "石砖",
         "item": "minecraft:stone_bricks",
         "count": 64,
-        "cost": 16
+        "cost": 24
       },
       "wool": {
         "name": "白色羊毛",
@@ -555,6 +564,12 @@
         "item": "minecraft:ender_pearl",
         "count": 4,
         "cost": 60
+      },
+      "emerald": {
+        "name": "绿宝石",
+        "item": "minecraft:emerald",
+        "count": 1,
+        "cost": 16
       }
     },
     "sell": {
@@ -737,6 +752,12 @@
         "item": "minecraft:quartz",
         "count": 16,
         "pay": 4
+      },
+      "emerald": {
+        "name": "绿宝石",
+        "item": "minecraft:emerald",
+        "count": 4,
+        "pay": 8
       }
     },
     "market_k": 6,
@@ -917,10 +938,10 @@
           "count": 1,
           "cost": 30
         },
-        "basic_control_circuit": {
-          "item": "mekanism:basic_control_circuit",
-          "count": 1,
-          "cost": 30
+        "piston": {
+          "item": "minecraft:piston",
+          "count": 4,
+          "cost": 25
         }
       }
     },
@@ -964,7 +985,7 @@
   "project_shop": {
     "_说明": "X7a 大工程第一段点亮西北岛后开张的工程铺，只在主城这间铺子卖；X7b 读本表接交易。",
     "island": "nw",
-    "name": "林间工坊",
+    "name": "林间秘宝工坊",
     "goods": {
       "drive": {
         "name": "ME 驱动器",
@@ -995,19 +1016,47 @@
         "item": "minecraft:netherite_upgrade_smithing_template",
         "count": 1,
         "cost": 2500
+      },
+      "magnet2": {
+        "name": "高级磁铁升级",
+        "item": "sophisticatedbackpacks:advanced_magnet_upgrade",
+        "count": 1,
+        "cost": 550
+      },
+      "stack_tier2": {
+        "name": "铁质堆叠升级",
+        "item": "sophisticatedbackpacks:stack_upgrade_tier_2",
+        "count": 1,
+        "cost": 900
+      },
+      "nether_star": {
+        "name": "下界之星",
+        "item": "minecraft:nether_star",
+        "count": 1,
+        "cost": 3000
       }
     }
   },
   "quota_tiers": [
     {
-      "min_level": 40,
-      "daily_orders": 6,
-      "daily_copper": 900
+      "min_level": 25,
+      "daily_orders": 5,
+      "daily_copper": 280
     },
     {
-      "min_level": 80,
+      "min_level": 68,
+      "daily_orders": 6,
+      "daily_copper": 450
+    },
+    {
+      "min_level": 132,
+      "daily_orders": 7,
+      "daily_copper": 650
+    },
+    {
+      "min_level": 205,
       "daily_orders": 8,
-      "daily_copper": 1600
+      "daily_copper": 850
     }
   ],
   "starter_orders": [

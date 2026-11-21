@@ -1035,11 +1035,21 @@ def modeled_sources(wanted):
                     前提='单个原版高炉；忽略燃料与烹饪时间的乐观上界；输入可续另核；不是Mek电炉速率',
                     代码出处='Minecraft 1.21.1 AbstractFurnaceBlockEntity.serverTick：cookingProgress达到cookingTotalTime后调用burn一次并清零')
                 row.pop('未验证')
-            if r['ty'] in ('create:milling', 'create:mixing', 'create:crushing', 'create:compacting', 'create:filling', 'create:deploying', 'create:sequenced_assembly', 'create:pressing', 'create:splashing'):
+            if r['ty'] == 'create:sandpaper_polishing':
+                count = r.get('n', 1)
+                row.update(每小时上界=math.ceil(HOUR / 32) * count,
+                    推导=f'单玩家连续打磨每次使用时长32T；ceil(72000/32)×每批产量{count}',
+                    前提='单玩家连续打磨的加工能力上界；忽略砂纸8点耐久、补纸、输入供应与物品交互；不代表自动产能或实际速率',
+                    代码出处='Create jar:com.simibubi.create.content.equipment.sandPaper.SandPaperItem：durability(8)，getUseDuration返回32，finishUsingItem执行抛光并消耗1耐久')
+                row.pop('未验证')
+            if r['ty'] in ('create:milling', 'create:mixing', 'create:crushing', 'create:compacting', 'create:filling', 'create:deploying', 'create:sequenced_assembly', 'create:pressing', 'create:splashing', 'create:cutting'):
                 raw, recipe_path = recipe_data.get(r['id'], ({}, None))
                 if not raw and r['id'].startswith('sliceanddice:cooking/'):
                     raw = {'results': [{'id': r['o'], 'count': r.get('n', 1)}]}
                     recipe_path = 'x4dump真实配方:' + r['id'] + '；sliceanddice Ingredients.createRecipe使用withSingleItemOutput'
+                if not raw and r['id'].startswith('createoreexcavation:cutting/'):
+                    raw = {'results': [{'id': r['o'], 'count': r.get('n', 1)}]}
+                    recipe_path = 'createoreexcavation-1.21-1.6.8.jar:data/createoreexcavation/recipe/' + r['id'].split(':', 1)[1] + '.json'
                 results = raw.get('results', [])
                 count = sum(o.get('count', 1) for o in results
                             if o.get('id', o.get('item')) == r['o'])
@@ -1067,7 +1077,8 @@ def modeled_sources(wanted):
                     'create:mixing': 'MechanicalMixerBlockEntity.tick：runningTicks==20分支至多applyBasinRecipe一次',
                     'create:crushing': 'CrushingWheelControllerBlockEntity.tick/applyRecipe：每tick至多applyRecipe一次，按输入栈count逐个rollResults',
                     'create:pressing': 'MechanicalPressBlockEntity.tick → PressingBehaviour.tryProcess：每tick至多apply一次，宽上界忽略加工时间与传送间隔',
-                    'create:splashing': 'EncasedFanBlockEntity.tick → BeltProcessingBehaviour/FanProcessingType：每tick至多处理一次清洗配方，宽上界忽略加工时间与传送间隔'}[r['ty']]
+                    'create:splashing': 'EncasedFanBlockEntity.tick → BeltProcessingBehaviour/FanProcessingType：每tick至多处理一次清洗配方，宽上界忽略加工时间与传送间隔',
+                    'create:cutting': 'SawBlockEntity.tick → applyRecipe：每tick至多applyRecipe一次，消耗1输入；宽上界忽略加工时间与传送间隔'}[r['ty']]
                 row.update(每小时上界=HOUR * input_max * count,
                     推导=f'单机每tick至多处理一次×每次最多{input_max}批×每批最大产出{count}×72000',
                     前提='推算宽上界，忽略加工时间与概率，供料供能输出空间充足；非可再生供给；不含外部改写堆叠组件',

@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "gateways"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "liandong",
+  "pattern": [
+    "EIE",
+    "GCG",
+    "KEK"
+  ],
+  "key": {
+    "E": {"item": "cataclysm:abyssal_egg"},
+    "I": {"item": "cataclysm:ignitium_ingot"},
+    "G": {"item": "kubejs:resonant_mechanism"},
+    "C": {"item": "gateways:gate_pearl"},
+    "K": {"item": "lightmanscurrency:coin_gold"}
+  },
+  "result": {
+    "id": "gateways:gate_pearl",
+    "count": 1,
+    "components": {
+      "gateways:gateway": "liandong:epoch_rush_normal",
+      "minecraft:lore": [
+        "{\"text\":\"§7收束旧日霸主残响的赤铜界珠\",\"italic\":false}",
+        "{\"text\":\"§e用途：开启十阶递升试炼，考验团队配合与临场应变\",\"italic\":false}"
+      ]
+    }
+  }
+}

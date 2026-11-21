@@ -100,7 +100,7 @@ var XHTowerEcho = (() => {
         return direction(r.dx,r.dz) + ' · ' + Math.round(Math.sqrt(r.d2)) + '格 · ' + vertical;
       });
       // 构造反馈也在提交前；开始写冷却即进入提交阶段，异常时不回补或重试。
-      var message = Text.of('回响灯 · ' + label(s.mode) + '：' + lines.join('；') + (s.mode === 'item' ? '（不代表归属）' : ''));
+      var message = Text.of('§b[行旅] 提灯微亮，' + label(s.mode) + '：' + lines.join('；'));
       phase = '提交中';
       cooldowns.put(key,now + COOLDOWN_MS);
       fuel.shrink(1);

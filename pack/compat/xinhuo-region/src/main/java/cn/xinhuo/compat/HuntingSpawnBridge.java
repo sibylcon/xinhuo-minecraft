@@ -98,6 +98,8 @@ public final class HuntingSpawnBridge {
             return;
         }
         if (!huntingDim.equals(dim)) return;
+        // 区块生成在 Worker 线程；那里跨入 Rhino 会与主线程的命令/脚本锁互相等待。
+        if (!sl.getServer().isSameThread()) return;
         Consumer<FinalizeSpawnEvent> cb = finalizeHandler;
         if (cb != null) cb.accept(event);
     }
@@ -110,6 +112,7 @@ public final class HuntingSpawnBridge {
         if (!huntingDim.equals(sl.dimension().location())) return;
         String regionId = RegionRules.regionIdAt(sl, event.getPos());
         if (regionId == null || !sectorRegions.contains(regionId)) return;
+        if (!sl.getServer().isSameThread()) return;
         cb.accept(event);
     }
 
@@ -121,6 +124,7 @@ public final class HuntingSpawnBridge {
         ServerLevel sl = event.getLevel().getLevel();
         if (sl == null || !huntingDim.equals(sl.dimension().location())) return;
         if (!"hunting_6".equals(RegionRules.regionIdAt(sl, event.getPos()))) return;
+        if (!sl.getServer().isSameThread()) return;
         cb.accept(event);
     }
 }

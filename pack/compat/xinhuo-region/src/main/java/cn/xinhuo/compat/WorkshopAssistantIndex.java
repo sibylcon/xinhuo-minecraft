@@ -121,7 +121,7 @@ public final class WorkshopAssistantIndex {
         return encode(new State(0, List.of()));
     }
 
-    /** 每条保留/活跃/待核记录都占额；上限须由调用方提供已核的本人当前值。 */
+    /** 每条保留/活跃/待复核记录都占额；上限须由调用方提供已核的本人当前值。 */
     public static byte[] reserve(State state, UUID owner, Site site, UUID instance, int ownerLimit) {
         Objects.requireNonNull(state); Objects.requireNonNull(owner); Objects.requireNonNull(site); Objects.requireNonNull(instance);
         if (ownerLimit < 1 || ownerLimit > MAX_OWNER_LIMIT || state.occupied(owner) >= ownerLimit || state.entries.size() >= MAX_ROWS)
@@ -139,8 +139,8 @@ public final class WorkshopAssistantIndex {
     }
 
     /**
-     * 方块已与索引对应的判断须由调用方独立证明；不保证区块与索引跨崩溃一致。
-     * 对待核记录不提供自动恢复路径。
+     * 方块已与索引对应的判断须由调用方独立证明；区块与索引跨崩溃时须复核。
+     * 对复核记录不提供自动恢复路径。
      */
     public static byte[] activateVerifiedReservation(State state, UUID owner, Site site, UUID instance,
                                                       boolean independentlyVerifiedBinding) {

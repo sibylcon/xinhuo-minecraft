@@ -1,5 +1,5 @@
-// 账房：单线程、先模拟完整背包、两槽代际日志、玩家存档提交标记。
-// 只处理主背包36格实体币；钱包/银行需先从LC取出。绝不以标签估价。
+// 账房：单线程、先模拟完整背包与钱包、两槽代际日志、玩家存档提交标记。
+// 支持主背包散币 + 装备钱包（含 Curios 槽）+ 主背包钱包联合结算，绝不以标签估价。
 var LDShop = (() => {
   var NbtIo = Java.loadClass('net.minecraft.nbt.NbtIo');
   var NbtSize = Java.loadClass('net.minecraft.nbt.NbtAccounter');
@@ -8,9 +8,13 @@ var LDShop = (() => {
   var RL = Java.loadClass('net.minecraft.resources.ResourceLocation');
   var Stack = Java.loadClass('net.minecraft.world.item.ItemStack');
   var Compound = Java.loadClass('net.minecraft.nbt.CompoundTag');
+  var WalletItem = Java.loadClass('io.github.lightman314.lightmanscurrency.common.items.WalletItem');
+  var WalletHandler = Java.loadClass('io.github.lightman314.lightmanscurrency.common.attachments.WalletHandler');
+  var WalletMenuBase = Java.loadClass('io.github.lightman314.lightmanscurrency.common.menus.wallet.WalletMenuBase');
   var cfg = JsonIO.read('kubejs/config/liandong_economy.json');
   var cats = Object.keys(JSON.parse(String(JsonIO.readString('kubejs/config/liandong_economy.json'))).skill_names);
   var coins = ['copper','iron','gold','emerald','diamond','netherite'].map(n=>'lightmanscurrency:coin_'+n);
+  var customKinds = {}; // 供未来新玩法扩展 registerKind(kind, handler)
   var ledger, file, generation=0;
   function copy(v) { return JSON.parse(JSON.stringify(v)); }
   function day() { return String(Java.loadClass('java.time.LocalDate').now(Java.loadClass('java.time.ZoneId').of('Asia/Shanghai'))); }
@@ -221,7 +225,7 @@ var LDShop = (() => {
     var gen=generation+1,payload=JSON.stringify(ledger),slot=gen%2;
     JsonIO.write(file+'.'+slot+'.json',{generation:gen,payload:payload,checksum:JsonIO.getJsonHashString(payload)});
     var check=readSlot(slot);
-    if(!check||check.generation!==gen||JSON.stringify(check.data)!==payload)throw Error('公会账本写入核验失败');
+    if(!check||check.generation!==gen||JSON.stringify(check.data)!==payload)throw Error('账房暂歇，请联系管理员查看');
     generation=gen;
   }
   function load(server) {
@@ -242,8 +246,69 @@ var LDShop = (() => {
     if (!opt.isPresent()) throw Error('技能树未加载');
     return opt.get();
   }
-  function snapshot(p) {var a=[];for(var i=0;i<36;i++) a.push(p.getInventory().getItem(i).copy());return a;}
-  function apply(p,a) {for(var i=0;i<36;i++)p.getInventory().setItem(i,a[i].copy());p.getInventory().setChanged();}
+  function formatCoins(copper) {
+    if (typeof XHCore !== 'undefined' && XHCore.text && XHCore.text.formatCoins) {
+      return XHCore.text.formatCoins(copper);
+    }
+    var raw = Math.floor(Number(copper) || 0);
+    var neg = raw < 0;
+    var v = Math.abs(raw);
+    if (v === 0) return '0 铜';
+    var parts = [];
+    if (v >= 100000) { var n = Math.floor(v / 100000); parts.push(n + ' 下界币'); v -= n * 100000; }
+    if (v >= 10000) { var d = Math.floor(v / 10000); parts.push(d + ' 钻'); v -= d * 10000; }
+    if (v >= 100) { var g = Math.floor(v / 100); parts.push(g + ' 金'); v -= g * 100; }
+    if (v > 0 || !parts.length) parts.push(v + ' 铜');
+    return (neg ? '-' : '') + parts.join(' ');
+  }
+  function isWalletStack(s) {
+    if (!s || s.isEmpty()) return false;
+    try { return s.getItem() instanceof WalletItem; } catch (err) { return false; }
+  }
+  function readEquippedWallet(p) {
+    if (!p) return null;
+    try {
+      var wh = WalletHandler.get(p);
+      if (!wh) return null;
+      var w = wh.getWallet();
+      return isWalletStack(w) ? w.copy() : null;
+    } catch (err) { return null; }
+  }
+  function writeEquippedWallet(p, walletStack) {
+    if (!p || !walletStack) return;
+    try {
+      var wh = WalletHandler.get(p);
+      if (wh) {
+        wh.setWallet(walletStack.copy());
+        try { WalletMenuBase.OnWalletUpdated(p); } catch (e2) {}
+      }
+    } catch (err) {
+      throw Error('同步装备钱包失败：' + String(err));
+    }
+  }
+  function attachWalletMeta(arr, equippedWallet) {
+    Object.defineProperty(arr, '_equippedWallet', {
+      value: equippedWallet || null, writable: true, enumerable: false, configurable: true
+    });
+    Object.defineProperty(arr, '_equippedWalletChanged', {
+      value: false, writable: true, enumerable: false, configurable: true
+    });
+    return arr;
+  }
+  function snapshot(p) {
+    var a=[];
+    for(var i=0;i<36;i++) a.push(p.getInventory().getItem(i).copy());
+    return attachWalletMeta(a, readEquippedWallet(p));
+  }
+  function apply(p,a,forceWallet) {
+    for(var i=0;i<36;i++)p.getInventory().setItem(i,a[i].copy());
+    p.getInventory().setChanged();
+    if((a._equippedWalletChanged || forceWallet) && a._equippedWallet) {
+      writeEquippedWallet(p, a._equippedWallet);
+    } else {
+      try { WalletMenuBase.OnWalletUpdated(p); } catch (err) {}
+    }
+  }
   function plain(s,id) {return !s.isEmpty() && Stack.isSameItemSameComponents(s,Item.of(id));}
   function remove(a,id,n) {
     var available=0;a.forEach(s=>{if(plain(s,id))available+=s.getCount();});
@@ -255,11 +320,192 @@ var LDShop = (() => {
     for(var i=0;i<36&&n>0;i++)if(a[i].isEmpty()){var take=Math.min(n,Item.of(id).getMaxStackSize());a[i]=Item.of(id,take);n-=take;}
     if(n>0)throw Error('主背包空间不足，请先整理');
   }
-  function balance(a) {var v=0;a.forEach(s=>{coins.forEach((id,i)=>{if(plain(s,id))v+=s.getCount()*Math.pow(10,i);});});return v;}
-  function money(a,delta) {
-    var v=balance(a)+delta;if(v<0)throw Error('实体币不足：还差 '+(-v)+' 铜，钱包/银行里的币要取出放到主背包');
-    a.forEach(s=>{coins.forEach(id=>{if(plain(s,id))s.setCount(0);});});
-    for(var i=coins.length-1;i>=0;i--){var n=Math.floor(v/Math.pow(10,i));if(n)add(a,coins[i],n);v-=n*Math.pow(10,i);}
+  function looseBalance(a) {
+    var v=0;
+    for(var idx=0;idx<a.length;idx++){
+      var s=a[idx];
+      if(!s || s.isEmpty()) continue;
+      for(var i=0;i<coins.length;i++){
+        if(plain(s,coins[i])){v+=s.getCount()*Math.pow(10,i);break;}
+      }
+    }
+    return v;
+  }
+  function walletCopper(walletStack) {
+    if (!isWalletStack(walletStack)) return 0;
+    try {
+      var wrapper = WalletItem.getDataWrapper(walletStack);
+      if (!wrapper || !wrapper.valid()) return 0;
+      var cont = wrapper.getContents();
+      var size = cont.getContainerSize();
+      var total = 0;
+      for (var slot = 0; slot < size; slot++) {
+        var st = cont.getItem(slot);
+        if (!st || st.isEmpty()) continue;
+        for (var i = 0; i < coins.length; i++) {
+          if (plain(st, coins[i])) { total += st.getCount() * Math.pow(10, i); break; }
+        }
+      }
+      return total;
+    } catch (err) { return 0; }
+  }
+  // 将目标铜数按最大面额整币写回钱包副本，保留钱包中非硬币项；返回因格数不足未能装入的余铜
+  function setWalletCopper(walletStack, targetCopper) {
+    var v = Math.max(0, Math.floor(Number(targetCopper) || 0));
+    var wrapper = WalletItem.getDataWrapper(walletStack);
+    if (!wrapper || !wrapper.valid()) return v;
+    var cont = wrapper.getContents();
+    var size = cont.getContainerSize();
+    // 1. 清空原有合法硬币槽，保留非硬币项
+    for (var slot = 0; slot < size; slot++) {
+      var st = cont.getItem(slot);
+      if (!st || st.isEmpty()) continue;
+      for (var c = 0; c < coins.length; c++) {
+        if (plain(st, coins[c])) { cont.setItem(slot, Stack.EMPTY); break; }
+      }
+    }
+    // 2. 从大面额到小面额尽量填入空槽
+    var rem = v;
+    for (var i = coins.length - 1; i >= 0 && rem > 0; i--) {
+      var unit = Math.pow(10, i);
+      var count = Math.floor(rem / unit);
+      if (count <= 0) continue;
+      var maxStack = Item.of(coins[i]).getMaxStackSize();
+      for (var slot2 = 0; slot2 < size && count > 0; slot2++) {
+        if (cont.getItem(slot2).isEmpty()) {
+          var put = Math.min(count, maxStack);
+          cont.setItem(slot2, Item.of(coins[i], put));
+          count -= put;
+          rem -= put * unit;
+        }
+      }
+    }
+    wrapper.setContents(cont, null);
+    return rem;
+  }
+  function collectWallets(a) {
+    var list = [];
+    if (a._equippedWallet && isWalletStack(a._equippedWallet)) {
+      list.push({ kind: 'equipped', stack: a._equippedWallet, copper: walletCopper(a._equippedWallet) });
+    }
+    for (var i = 0; i < a.length; i++) {
+      if (isWalletStack(a[i])) {
+        list.push({ kind: 'bag', index: i, stack: a[i], copper: walletCopper(a[i]) });
+      }
+    }
+    return list;
+  }
+  function rewriteLooseCoins(a, targetCopper) {
+    var v = Math.max(0, Math.floor(Number(targetCopper) || 0));
+    for (var idx = 0; idx < a.length; idx++) {
+      var s = a[idx];
+      if (!s || s.isEmpty()) continue;
+      for (var c = 0; c < coins.length; c++) {
+        if (plain(s, coins[c])) { s.setCount(0); break; }
+      }
+    }
+    for (var i = coins.length - 1; i >= 0; i--) {
+      var unit = Math.pow(10, i);
+      var n = Math.floor(v / unit);
+      if (n > 0) add(a, coins[i], n);
+      v -= n * unit;
+    }
+  }
+  function walletBalance(p) {
+    var total = 0;
+    var eq = readEquippedWallet(p);
+    if (eq) total += walletCopper(eq);
+    if (p && p.getInventory) {
+      for (var i = 0; i < 36; i++) {
+        var st = p.getInventory().getItem(i);
+        if (isWalletStack(st)) total += walletCopper(st);
+      }
+    }
+    return total;
+  }
+  function bagBalance(p) {
+    if (!p || !p.getInventory) return 0;
+    var a = [];
+    for (var i = 0; i < 36; i++) a.push(p.getInventory().getItem(i));
+    return looseBalance(a);
+  }
+  function totalBalance(p) {
+    return bagBalance(p) + walletBalance(p);
+  }
+  // 兼容两种入参：传 Player 返回「钱包+主背包总额」；传 snapshot 数组返回「数组散币+数组内钱包+附着装备钱包总额」
+  function balance(target) {
+    if (!target) return 0;
+    if (!Array.isArray(target)) {
+      if (target.getInventory) return totalBalance(target);
+      return 0;
+    }
+    var v = looseBalance(target);
+    var wallets = collectWallets(target);
+    for (var i = 0; i < wallets.length; i++) v += wallets[i].copper;
+    return v;
+  }
+  // 钱包 + 主背包联合结算（优先扣散币、不足自动扣钱包；收款/找零优先入钱包，放不下自动入主背包）
+  function money(a, delta) {
+    var d = Math.floor(Number(delta) || 0);
+    if (d === 0) return;
+    var loose = looseBalance(a);
+    var wallets = collectWallets(a);
+    var walletSum = 0;
+    for (var i = 0; i < wallets.length; i++) walletSum += wallets[i].copper;
+    var total = loose + walletSum;
+    if (total + d < 0) {
+      throw Error('余额不足：还差 ' + formatCoins(-(total + d)) + '（已合并计算钱包与主背包）');
+    }
+    if (d > 0) {
+      // 发奖/收款/找零：优先合并入装备钱包 -> 主背包钱包 -> 主背包散币
+      var remAdd = d;
+      for (var wIdx = 0; wIdx < wallets.length && remAdd > 0; wIdx++) {
+        var w = wallets[wIdx];
+        var overflow = setWalletCopper(w.stack, w.copper + remAdd);
+        if (overflow < w.copper + remAdd) {
+          if (w.kind === 'equipped') a._equippedWalletChanged = true;
+          remAdd = overflow;
+        }
+      }
+      if (remAdd > 0) {
+        rewriteLooseCoins(a, loose + remAdd);
+      }
+      return;
+    }
+    // d < 0 扣款：先用主背包散币，不够再依次从装备钱包、主背包钱包无缝扣减
+    var need = -d;
+    if (loose >= need) {
+      rewriteLooseCoins(a, loose - need);
+      return;
+    }
+    var remNeed = need - loose;
+    var looseAfter = 0;
+    for (var k = 0; k < wallets.length && remNeed > 0; k++) {
+      var wk = wallets[k];
+      if (wk.copper <= 0) continue;
+      var take = Math.min(wk.copper, remNeed);
+      var leftInWallet = wk.copper - take;
+      var spill = setWalletCopper(wk.stack, leftInWallet);
+      if (wk.kind === 'equipped') a._equippedWalletChanged = true;
+      remNeed -= take;
+      looseAfter += spill;
+    }
+    rewriteLooseCoins(a, looseAfter);
+  }
+  // 供外部模块（如独立服务/工坊/未来新系统）直接执行原子扣/发款（含钱包联算与回滚保护）
+  function pay(p, delta) {
+    var a = snapshot(p);
+    money(a, delta);
+    apply(p, a);
+    if (typeof XHCore !== 'undefined') {
+      XHCore.events.emit('trade.completed', { player: p, kind: 'direct_pay', key: '', delta: delta });
+    }
+    return totalBalance(p);
+  }
+  // 面向未来扩展：允许新玩法注册自定义金融级事务类型（自动继承两槽账本 + 钱包联算 + 回滚）
+  function registerKind(kind, handler) {
+    if (!kind || typeof handler !== 'function') throw Error('注册交易类型需要有效名称与处理函数');
+    customKinds[String(kind)] = handler;
   }
   function flushSkills(server,p) {
     server.overworld().getDataStorage().save();
@@ -267,7 +513,7 @@ var LDShop = (() => {
     Java.loadClass('net.neoforged.neoforge.common.IOUtilities').waitUntilIOWorkerComplete();
     var expected=new Compound();Skills.exportPlayerData(p,expected);
     var saved=NbtIo.readCompressed(String(server.getWorldPath(LevelResource.ROOT))+'/data/puffish_skills.dat',NbtSize.unlimitedHeap());
-    if(!saved.getCompound('data').getCompound('players').getCompound(String(p.uuid)).equals(expected))throw Error('技能存档写入核验失败，交易锁定等待恢复');
+    if(!saved.getCompound('data').getCompound('players').getCompound(String(p.uuid)).equals(expected))throw Error('技艺记录暂时无法保存，请联系管理员查看');
   }
   function hasPending(p) { return !!(ledger && ledger.pending[String(p.uuid)]); }
   // 独立的锁定收据槽；未注册为技能类别，无经验/点数/节点，不出现在技能页。
@@ -281,9 +527,9 @@ var LDShop = (() => {
       var data = categories.getCompound(k);
       if (found || data.getBoolean('unlocked') || data.getInt('experience') !== 0 || data.getInt('level') !== 0 ||
           !data.getCompound('points').isEmpty() || !data.getList('unlocked_skills', 8).isEmpty())
-        throw Error('技能奖励收据异常，保留数据待核');
+        throw Error('技艺奖励暂时无法结算，请联系管理员查看');
       found = k.slice(receiptPrefix.length);
-      if (!/^[a-f0-9-]{36}$/.test(found)) throw Error('技能奖励收据无效');
+      if (!/^[a-f0-9-]{36}$/.test(found)) throw Error('技艺奖励暂时无法结算，请联系管理员查看');
     });
     return found;
   }
@@ -301,7 +547,7 @@ var LDShop = (() => {
     var current = new Compound(); Skills.exportPlayerData(p, current);
     var receipt = rewardReceipt(current);
     if (receipt === pending.tx) return;
-    if (receipt !== r.previousReceipt) throw Error('技能奖励收据不连续，保留数据待核');
+    if (receipt !== r.previousReceipt) throw Error('技艺奖励暂时无法结算，请联系管理员查看');
     // 同一同步调用中写XP与收据；无落盘/延迟回调间隙。恢复只前向追加一次。
     try {
       LDSkills.experience(r.cat).addTotal(p, r.amount);
@@ -312,7 +558,7 @@ var LDShop = (() => {
       marked.put('categories', categories);
       Skills.importPlayerData(p, marked);
       var check = new Compound(); Skills.exportPlayerData(p, check);
-      if (rewardReceipt(check) !== pending.tx) throw Error('技能奖励收据未确认');
+      if (rewardReceipt(check) !== pending.tx) throw Error('技艺奖励暂时无法结算，请联系管理员查看');
     } catch (err) {
       // 仅回滚本同步调用；current是刚导出的当前态，绝不使用pending历史快照。
       Skills.importPlayerData(p, current);
@@ -389,7 +635,9 @@ var LDShop = (() => {
     } catch (err) { return false; }
   }
   function knownV2Kind(kind) {
-    return typeof kind === 'string' && ['sell','bounty','weekly_claim','buy','sysbuy','islebuy','project_start','project_deliver','project_claim',
+    if (typeof kind !== 'string') return false;
+    if (customKinds[kind]) return true;
+    return ['sell','bounty','weekly_claim','buy','sysbuy','islebuy','project_start','project_deliver','project_claim',
       'coop_start','coop_join','coop_deliver','coop_leave','coop_claim','promotion','service','service_refund','syssell',
       'craft_discovery','cuisine_discovery','enchant_study','alchemy_study','hunting_study','runecrafting_study','dungeon_study'].indexOf(kind) >= 0;
   }
@@ -496,7 +744,7 @@ var LDShop = (() => {
     var next=copy(before), actualToday=day(), today=kind==='weekly_claim'?actualToday:(date||actualToday);
     // 时钟回拨不重复刷新；时间仅允许单调前进，睡觉/游戏时间不能刷新。
     if(today>next.day){next.day=today;next.earned=0;next.orders=0;next.used={};next.trained={};}
-    var a=snapshot(p), original=snapshot(p);var cat=null, reward=null, o=null, g=null, got=0, service=null, promotion=null, cooperative=null, weeklyCredit=0;
+    var a=snapshot(p), original=snapshot(p);var cat=null, reward=null, o=null, g=null, got=0, service=null, promotion=null, cooperative=null, weeklyCredit=0, customResult=null;
     if(kind==='sell') {
       o=cfg.orders[key];if(!o)throw Error('未知订单');
       if(todayOrders(p,today).indexOf(key)<0)throw Error('这单今天没有');
@@ -527,19 +775,25 @@ var LDShop = (() => {
     } else if(kind==='sysbuy') {
       g=cfg.system.buy[key];if(!g)throw Error('未知商品');money(a,-g.cost);add(a,g.item,g.count);
     } else if(kind==='islebuy') {
-      var ik=String(key).split('/'), isle=cfg.island&&cfg.island[ik[0]];
-      g=isle&&isle.goods[ik[1]];if(!g)throw Error('没有这件货');
+      var ik=String(key).split('/');
+      if(ik[0]==='nw_project') {
+        g=cfg.project_shop && cfg.project_shop.goods && cfg.project_shop.goods[ik[1]];
+      } else {
+        var isle=cfg.island&&cfg.island[ik[0]];
+        g=isle&&isle.goods[ik[1]];
+      }
+      if(!g)throw Error('没有这件货');
       if(typeof LDHub==='undefined'||!LDHub.isHub(p))throw Error('只有在主城的岛上才能找师傅买');
       money(a,-g.cost);add(a,g.item,g.count);
     } else if(kind==='project_start' || kind==='project_deliver' || kind==='project_claim') {
-      if (!(p instanceof ServerPlayer) || p instanceof FakePlayer || p.isCreative() || p.isSpectator()) throw Error('请用本人生存角色办理薪传项目');
+      if (!(p instanceof ServerPlayer) || p instanceof FakePlayer || p.isCreative() || p.isSpectator()) throw Error('请以生存旅人的身份参与薪传项目');
       if (kind==='project_start' && LDLevel.stage(p)<9) throw Error('达到薪传阶后可以开始项目');
       var change=projectChange(next.legacy_project,kind,key,day(),kind==='project_start' ? String(Java.loadClass('java.util.UUID').randomUUID()) : null);
       change.removed.forEach(row=>remove(a,row.id,Number(row.count)));
       change.added.forEach(row=>add(a,row.id,Number(row.count)));
       next.legacy_project=change.project;
     } else if(['coop_start','coop_join','coop_deliver','coop_leave','coop_claim'].indexOf(kind)>=0) {
-      if (!(p instanceof ServerPlayer) || p instanceof FakePlayer || p.isCreative() || p.isSpectator()) throw Error('请用本人生存角色办理协作工程');
+      if (!(p instanceof ServerPlayer) || p instanceof FakePlayer || p.isCreative() || p.isSpectator()) throw Error('请以生存旅人的身份参与协作工程');
       cooperative=XHCooperative.change(ledger,XHCooperative.actor(p),kind,key,String(Java.loadClass('java.util.UUID').randomUUID()));
       cooperative.removed.forEach(row=>remove(a,row.id,row.count));
       cooperative.added.forEach(row=>add(a,row.id,row.count));
@@ -548,6 +802,11 @@ var LDShop = (() => {
       promotion=XHPromotion.validate(p,key);
       promotion.items.forEach(row=>remove(a,row.id,row.count));
       money(a,-promotion.coins);
+      if (promotion.starterGift) {
+        for (var giftIndex = 0; giftIndex < 2; giftIndex++)
+          add(a, Math.random() < 0.5 ? 'kubejs:enhancement_attack_1' : 'kubejs:enhancement_defense_1', 1);
+        money(a,50);
+      }
     } else if(kind==='service') {
       service = LDServices.validate(p, key);
       money(a, -service.cost);
@@ -559,6 +818,15 @@ var LDShop = (() => {
       got=price(key,today);
       if(got<1)throw Error('最近收得太多了，过两天价钱会回来。');
       remove(a,o.item,o.count);money(a,got);
+    } else if(customKinds[kind]) {
+      customResult = customKinds[kind]({
+        server: server, player: p, kind: kind, key: key, today: today,
+        before: before, next: next, snapshot: a,
+        remove: function (id, n) { remove(a, id, n); },
+        add: function (id, n) { add(a, id, n); },
+        money: function (d) { money(a, d); },
+        formatCoins: formatCoins
+      });
     } else throw Error('未知交易');
     var oldData=p.getPersistentData().copy();
     var tx=String(Java.loadClass('java.util.UUID').randomUUID());
@@ -577,10 +845,11 @@ var LDShop = (() => {
       if(kind==='promotion')XHPromotion.paid(p,promotion,tx);
       if(kind==='service')LDServices.paid(p, service);
       if(kind==='service_refund')LDServices.refunded(p, service);
+      if(customResult && typeof customResult.onCommit === 'function') customResult.onCommit(p, tx);
       p.getPersistentData().putString('liandong_shop_tx',tx);
     } catch(e) {
       if(applied){
-        apply(p,original);
+        apply(p,original,!!a._equippedWalletChanged);
         var data=p.getPersistentData(), keys=[];data.getAllKeys().forEach(k=>keys.push(String(k)));
         keys.forEach(k=>data.remove(k));data.merge(oldData);
       }
@@ -597,28 +866,37 @@ var LDShop = (() => {
     flushSkills(server,p);
     savePlayer(server, p, saveAdapter);
     completeReward(p, ledger.pending[id]);
-    var delta = promotion ? -promotion.coins : service ? (kind === 'service' ? -service.cost : service.cost) :
+    if (promotion) {
+      try { XHPromotion.celebrate(p, promotion); }
+      catch (feedback) { console.warn('[薪火] 晋升庆贺未能播放：' + feedback); }
+    }
+    var delta = customResult ? Number(customResult.delta || 0) :
+      promotion ? -promotion.coins + (promotion.starterGift ? 50 : 0) : service ? (kind === 'service' ? -service.cost : service.cost) :
       kind === 'syssell' ? got : kind === 'weekly_claim' ? weeklyCredit : kind === 'sell' ? o.pay : kind === 'bounty' || kind.indexOf('project_') === 0 || kind.indexOf('coop_') === 0 ? 0 : -g.cost;
     console.info('[ldtel] trade '+String(p.getGameProfile().getName())+' '+kind+' '+key+' '+delta);
+    if (typeof XHCore !== 'undefined') {
+      XHCore.events.emit('trade.completed', { player: p, kind: kind, key: key, delta: delta });
+    }
+    if(customResult && customResult.message)return String(customResult.message);
     if(kind==='promotion')return '已晋升文明'+levelCfg.stage_names[promotion.target]+'，可使用本阶设备和装备。';
-    if(kind==='service')return '行程已付款：'+service.name+'，'+service.cost+' 铜。';
-    if(kind==='service_refund')return '行程已退款，返还 '+service.cost+' 铜。';
+    if(kind==='service')return '行程已付款：'+service.name+'，'+formatCoins(service.cost)+'。';
+    if(kind==='service_refund')return '行程已退款，返还 '+formatCoins(service.cost)+'。';
     if(kind==='bounty')return '本周悬赏奖励已领取：骸骨印记 ×'+g.count+'。';
-    if(kind==='weekly_claim')return '周补回已领取：'+weeklyCredit+' 铜；不占今日委托额度。';
+    if(kind==='weekly_claim')return '周补回已领取：'+formatCoins(weeklyCredit)+'；不占今日委托额度。';
     if(kind.indexOf('coop_')===0)return '协作记录已提交；共享进度与本人材料权益已更新。';
     if(kind==='project_start')return '项目已开始；按所选成果的三阶段清单交付。';
     if(kind==='project_deliver')return '材料已交付，项目进度已记录。';
     if(kind==='project_claim')return '项目完成，所选成果已领取并记入个人记录。';
-    if(kind==='syssell')return '成交，得 '+got+' 铜。现价 '+price(key,today)+' 铜。';
+    if(kind==='syssell')return '成交，得 '+formatCoins(got)+'。现价 '+formatCoins(price(key,today))+'。';
     if(kind==='sysbuy'||kind==='islebuy')return '购买成功。';
-    return '成交'+(gained>0?'，'+cfg.skill_names[o.skill]+'经验 +'+gained:'')+'。今天 '+next.orders+'/'+quota(p).daily_orders+' 单，收入 '+next.earned+'/'+quota(p).daily_copper+' 铜。';
+    return '成交'+(gained>0?'，'+cfg.skill_names[o.skill]+'经验 +'+gained:'')+'。今天 '+next.orders+'/'+quota(p).daily_orders+' 单，收入 '+formatCoins(next.earned)+'/'+formatCoins(quota(p).daily_copper)+'。';
   }
   function textMenu(p) {
-    p.tell('§6【账房】§r 账房只认主背包里的钱和货。10 铜 = 1 铁币，10 铁 = 1 金币；北京时间零点换新，每天 '+quota(p).daily_orders+' 张委托、最多 '+quota(p).daily_copper+' 铜，每张限交一次。');
-    todayOrders(p).forEach(k=>{var o=cfg.orders[k];p.tell(Text.of('§a[交货] '+o.name+'：'+o.count+' × '+o.item_name+' → '+o.pay+'铜').clickRunCommand('/guild sell '+k));});
+    p.tell('§6【账房】§r 自动合并结算钱包与主背包货币（100 铜 = 1 金）；北京时间零点换新，每天 '+quota(p).daily_orders+' 张委托、最多 '+formatCoins(quota(p).daily_copper)+'，每张限交一次。');
+    todayOrders(p).forEach(k=>{var o=cfg.orders[k];p.tell(Text.of('§a[交货] '+o.name+'：'+o.count+' × '+o.item_name+' → '+formatCoins(o.pay)).clickRunCommand('/guild sell '+k));});
     p.tell(Text.of('§b[周补回] 查看资格或领取').clickRunCommand('/guild weekly'));
     p.tell(Text.of('§b[我的档案]').clickRunCommand('/guild'));
-    p.tell('领地扩容走莱特曼原生命令 /lcclaims buy claim：每区块 2 金币，最多 64 块；/lcclaims info 查询。强加载买不到。/lcterminal 开交易终端，能建店、拍卖。');
+    p.tell('领地扩容走 /lcclaims buy claim（每区块 2 金，最多 64 块）；/lcterminal 可开交易终端。');
   }
   function menu(p) {
     try {
@@ -626,7 +904,7 @@ var LDShop = (() => {
     } catch (err) { console.error('[公会] 图形菜单打开失败，回退聊天菜单：'+err); }
     textMenu(p);
   }
-  return {weeklyStamp:weeklyStamp,trackWeekly:trackWeekly,weeklyView:weeklyView,hasPending:hasPending,skillReward:skillReward,completeReward:completeReward,quota:quota,bountyWeek:bountyWeek,bounties:bounties,bountyState:bountyState,bountyLocation:bountyLocation,load:load,recover:recover,transact:transact,projectView:projectView,projectDefinitions:projectDefinitions,projectPhase:projectPhase,projectValid:projectValid,menu:menu,textMenu:textMenu,today:day,todayOrders:todayOrders,category:category,cfg:cfg,cats:cats,snapshot:snapshot,apply:apply,maintenancePreview:maintenancePreview,savePlayer:savePlayer,balance:balance,money:money,price:price,featured:featured,getLedger:()=>ledger,persist:persist};
+  return {weeklyStamp:weeklyStamp,trackWeekly:trackWeekly,weeklyView:weeklyView,hasPending:hasPending,skillReward:skillReward,completeReward:completeReward,quota:quota,bountyWeek:bountyWeek,bounties:bounties,bountyState:bountyState,bountyLocation:bountyLocation,load:load,recover:recover,transact:transact,projectView:projectView,projectDefinitions:projectDefinitions,projectPhase:projectPhase,projectValid:projectValid,menu:menu,textMenu:textMenu,today:day,todayOrders:todayOrders,category:category,cfg:cfg,cats:cats,snapshot:snapshot,apply:apply,maintenancePreview:maintenancePreview,savePlayer:savePlayer,balance:balance,totalBalance:totalBalance,walletBalance:walletBalance,bagBalance:bagBalance,formatCoins:formatCoins,pay:pay,registerKind:registerKind,money:money,price:price,featured:featured,getLedger:()=>ledger,persist:persist};
 })();
 ServerEvents.loaded(e=>{LDShop.load(e.server);console.info('[公会] 账本已加载；订单与六系技能接口就绪');});
 PlayerEvents.loggedIn(e=>{LDShop.recover(e.player);});

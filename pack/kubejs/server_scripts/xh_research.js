@@ -3,15 +3,43 @@ var XHResearch = (() => {
   var ServerPlayer = Java.loadClass('net.minecraft.server.level.ServerPlayer');
   var FakePlayer = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayer');
   var water = 'xh1:research_water_wheel', magic = 'xh1:research_source_gem';
-  var workshop = 'xh14:research_workshop', processing = 'xh_stage4:research_processing', sourceWorkshop = 'xh_stage5:research_source_workshop', industry = 'xh_stage6:research_industry', storage = 'xh_stage7:research_storage', synthesis = 'xh_stage8:research_synthesis', nuclear = 'xh_stage9:research_chemical_equipment';
+  var processing = 'xh_stage4:research_processing', sourceWorkshop = 'xh_stage5:research_source_workshop', industry = 'xh_stage6:research_industry', storage = 'xh_stage7:research_storage', synthesis = 'xh_stage8:research_synthesis', nuclear = 'xh_stage9:research_chemical_equipment';
+  var processedWorkshop = 'xh14:research_workshop_processed_v2', scrollForge = 'xh14:research_scroll_forge_v2';
+  var netheriteBook = 'xh_stage8:research_netherite_book_w4', archmageBook = 'xh_stage9:research_archmage_book_w4';
   var legacy = 'xh_stage10:research_legacy_workshop', enchanterBow = 'xh_stage9:research_enchanter_bow';
   var magicManufacture = 'xh_stage6:research_magic_equipment', spellTurret = 'xh_stage7:research_spell_turret', inkWorkshop = 'xh_stage8:research_ink_workshop';
+  var biodiesel = 'xh_stage5:research_biodiesel', arcaneAnvil = 'xh_stage5:research_arcane_anvil', epochKey = 'xh_stage10:research_epoch_key';
   var ServerMenus = Java.loadClass('cn.xinhuo.compat.ServerMenus');
+  var Stack = Java.loadClass('net.minecraft.world.item.ItemStack');
   var RL = Java.loadClass('net.minecraft.resources.ResourceLocation');
+  var ResourceKey = Java.loadClass('net.minecraft.resources.ResourceKey');
+  var Registries = Java.loadClass('net.minecraft.core.registries.Registries');
+  var BlockPos = Java.loadClass('net.minecraft.core.BlockPos');
+  var Compound = Java.loadClass('net.minecraft.nbt.CompoundTag');
   var Identity = Java.loadClass('java.util.IdentityHashMap');
   var wheel = 'create:water_wheel', chamber = 'ars_nouveau:imbuement_chamber';
   var waterReceipts = 'xh7_verified_water_v1';
-  var pending = {}, byPosition = {}, placedNow = {}, retryRefresh = {}, Objects = Java.loadClass('java.util.Objects');
+  var pending = {}, byPosition = {}, placedNow = {}, retryRefresh = {}, wheelWatches = {}, chamberWatches = {}, Objects = Java.loadClass('java.util.Objects');
+  var researchRules = [
+    {id: processedWorkshop, stage: 1, keys: ['workshop_press', 'workshop_mill'], advancements: true},
+    {id: scrollForge, stage: 1, keys: ['w4_scroll_forge']},
+    {id: processing, stage: 2, keys: ['processing_mixer', 'processing_fan']},
+    {id: sourceWorkshop, stage: 2, keys: ['source_link', 'source_jar']},
+    {id: biodiesel, stage: 3, keys: ['biodiesel_fermenter']},
+    {id: arcaneAnvil, stage: 3, keys: ['arcane_anvil']},
+    {id: magicManufacture, stage: 4, keys: ['magic_apparatus', 'magic_brazier']},
+    {id: industry, stage: 4, keys: ['industry_infuser', 'industry_enrichment']},
+    {id: storage, stage: 5, keys: ['storage_drive', 'storage_terminal']},
+    {id: spellTurret, stage: 5, keys: ['magic_turret_base']},
+    {id: synthesis, stage: 6, keys: ['synthesis_unit', 'synthesis_purifier']},
+    {id: inkWorkshop, stage: 6, keys: ['ink_cauldron', 'ink_forge']},
+    {id: netheriteBook, stage: 6, keys: ['w4_netherite_book']},
+    {id: nuclear, stage: 7, keys: ['chemical_reaction', 'chemical_activator']},
+    {id: enchanterBow, stage: 7, keys: ['magic_bow_raw']},
+    {id: archmageBook, stage: 7, keys: ['w4_archmage_book']},
+    {id: legacy, stage: 8, keys: ['legacy_chest', 'legacy_bookshelf']},
+    {id: epochKey, stage: 8, keys: ['epoch_key']}
+  ];
   function same(a, b) { return Objects.equals(a, b); }
   function identical(a, b) { var references = new Identity(); references.put(a, true); return references.containsKey(b); }
   function eligible(p) { return p instanceof ServerPlayer && !(p instanceof FakePlayer) && !p.isCreative() && !p.isSpectator(); }
@@ -59,12 +87,18 @@ var XHResearch = (() => {
   }
   function recover(p) {
     if (!eligible(p)) return;
+    watchWheel(p);
+    watchChamber(p);
+    syncResearch(p);
     var receipt = p.server.persistentData.getCompound(waterReceipts).getCompound(String(p.uuid));
     if (receipt.getBoolean('power') && receipt.getInt('version') === LDLevel.cfg.civilization.version &&
         String(receipt.getString('kind')) === String(LDLevel.cfg.growth.evidence_kind)) {
       if (!data(p).getBoolean('power')) mark(p, 'power');
       if (!completed(p, water)) checkWater(p);
     }
+    var magicReceipt = p.server.persistentData.getCompound('xh_w4_magic_receipts').getCompound(String(p.uuid));
+    if (magicReceipt.getBoolean('infusion') && magicReceipt.getInt('version') === LDLevel.cfg.civilization.version &&
+        !completed(p, magic)) { mark(p, 'infusion'); issue(p, magic); }
     var uuid = String(p.uuid), award = LDLevel.cfg.growth.research_award;
     [water, magic].forEach(id => {
       if (!completed(p, id)) return;
@@ -75,7 +109,7 @@ var XHResearch = (() => {
         // grantOnce 已写奖但 refresh 抛错时，同一运行期重试派生状态；重登也会由等级系统刷新。
         if (retryRefresh[uuid]) LDLevel.refresh(p);
         delete retryRefresh[uuid];
-        if (gained > 0) p.tell('§a本人研究已完成：' + (id === water ? '水轮动力' : '基础灌注') + '，已获得首次研究经验。');
+        if (gained > 0) p.tell(id === water ? '§6[薪火] §e水轮飞转，你领悟了【借水为力】之艺！（薪火经验 +300）' : '§6[薪火] §d紫晶凝辉，你踏入了【初窥奥法】之门！（薪火经验 +300）');
       } catch (err) {
         retryRefresh[uuid] = true;
         console.warn('[XH7] 本人研究经验待重试 玩家=' + uuid + ' 原因=' + err);
@@ -90,23 +124,71 @@ var XHResearch = (() => {
     proof.putInt('version', LDLevel.cfg.civilization.version); proof.putBoolean('completed', true);
     proof.putString('player', String(p.uuid)); proof.putString('research', id);
     proof.putString('kind', LDLevel.cfg.growth.evidence_kind);
-    proof.putString('receipt', 'xh7:' + (id === water ? 'water_wheel' : id === magic ? 'source_gem' : id === workshop ? 'workshop' : id === processing ? 'processing' : id === industry ? 'industry' : id === magicManufacture ? 'magic_equipment' : id === storage ? 'storage' : id === spellTurret ? 'spell_turret' : id === synthesis ? 'synthesis' : id === inkWorkshop ? 'ink_workshop' : id === nuclear ? 'chemical_equipment' : id === enchanterBow ? 'enchanter_bow' : id === legacy ? 'legacy_workshop' : 'source_workshop') + '/' + String(p.uuid));
+    proof.putString('receipt', 'xh7:' + (id === water ? 'water_wheel' : id === magic ? 'source_gem' : id === processing ? 'processing' : id === industry ? 'industry' : id === magicManufacture ? 'magic_equipment' : id === storage ? 'storage' : id === spellTurret ? 'spell_turret' : id === synthesis ? 'synthesis' : id === inkWorkshop ? 'ink_workshop' : id === nuclear ? 'chemical_equipment' : id === enchanterBow ? 'enchanter_bow' : id === legacy ? 'legacy_workshop' : id === processedWorkshop ? 'workshop_processed' : id === scrollForge ? 'scroll_forge' : id === biodiesel ? 'biodiesel' : id === arcaneAnvil ? 'arcane_anvil' : id === epochKey ? 'epoch_key' : 'source_workshop') + '/' + String(p.uuid));
     root.put(id, proof); p.persistentData.put('ld_research', root);
-    if (id === legacy) p.tell('§a薪传研究已记录：本人制造末影箱和书架；未判定建筑建成。');
-    if (id === nuclear) p.tell('§a本人化工设备制造研究已记录；这只证明制造，设备运行与安全另行确认。');
-    if (id === enchanterBow) p.tell('§a本人原料新制施法弓研究已记录，可作八升九选择；铭刻与使用沿原生，法术弓箭不作龙证承诺。');
-    if (id === inkWorkshop) p.tell('§a本人墨水与卷轴工坊制造研究已记录，可作七升八选择；未证明炼墨、撰写或施法。');
-    if (id === synthesis) p.tell('§a本人高级设备制造研究已完成；供电与运行需另行确认。');
-    if (id === storage) p.tell('§a本人 AE2 存储设备制造研究已完成；供电、联网与运行需另行确认。');
-    if (id === spellTurret) p.tell('§a本人基础法术炮塔制造研究已完成，可作六升七研究选择；供源、施法与自动收获需另行确认。');
-    if (id === industry) p.tell('§a本人基础工业设备制造研究已完成；供电和运行需另行确认。');
-    if (id === magicManufacture) p.tell('§a本人魔法设备制造研究已完成，可作五升六研究选择；仅证明制造，设备运行需另行确认。');
-    if (id === sourceWorkshop) p.tell('§a本人魔源设备制造研究已完成；设备运行需另行确认。');
-    if (id === processing) p.tell('§a本人加工研究已完成：动力搅拌器与鼓风机。');
-    if (id === workshop) p.tell('§a本人设备制造研究已完成：动力压印机与磨石。');
+    var rNames = {};
+    rNames[water] = '水轮动力启蒙';
+    rNames[magic] = '魔源灌注启蒙';
+    rNames[processedWorkshop] = '机械压印与磨粉';
+    rNames[scrollForge] = '卷轴锻造台';
+    rNames[netheriteBook] = '下界合金法术书';
+    rNames[archmageBook] = '大法师法术书';
+    rNames[processing] = '动力搅拌器与鼓风机';
+    rNames[sourceWorkshop] = '农艺魔源链接器与魔源罐';
+    rNames[industry] = '冶金灌注机与富集室';
+    rNames[magicManufacture] = '附魔装置与仪式火盆';
+    rNames[storage] = 'ME 驱动器与终端';
+    rNames[spellTurret] = '基础法术炮塔';
+    rNames[synthesis] = '净化室与合成单元';
+    rNames[inkWorkshop] = '炼金坩埚与卷轴锻造台';
+    rNames[nuclear] = '加压反应室与中子活化器';
+    rNames[enchanterBow] = '施法弓匠造';
+    rNames[legacy] = '薪传传承工坊';
+    rNames[biodiesel] = '生物柴油发酵釜';
+    rNames[arcaneAnvil] = '奥术铁砧';
+    rNames[epochKey] = '初纪元钥';
+    var title = rNames[id] || '工艺研习';
+    if (typeof XHFx !== 'undefined') {
+      XHFx.play(p, 'research', { name: title });
+    }
+    if (id !== water && id !== magic && typeof XHUiBus !== 'undefined') {
+      XHUiBus.chat(p, 'xinhuo', '§e工艺研习顿悟「§6' + title + '§e」，你已掌握本阶晋升所需的工艺门槛！');
+    } else if (id !== water && id !== magic) {
+      p.tell('§a工艺研习完成：「' + title + '」！');
+    }
+    if (typeof XHCore !== 'undefined') {
+      XHCore.events.emit('hud.invalidate', { player: p, force: false });
+    }
     recover(p);
+    if (id !== water && id !== magic) LDLevel.refresh(p);
   }
-  function checkWater(p) { var d = data(p); if (d.getBoolean('alloy') && d.getBoolean('shaft') && d.getBoolean('power')) issue(p, water); }
+  function checkWater(p) { var d = data(p); if (d.getBoolean('power')) issue(p, water); }
+  // 设备可提前做；先保留本人动作，达到对应阶位后再签发研究收据。
+  function syncResearch(p) {
+    if (!eligible(p)) return;
+    var d = data(p), stage = LDLevel.stage(p);
+    researchRules.forEach(rule => {
+      if (stage < rule.stage || completed(p, rule.id)) return;
+      var made = rule.keys.every(key => d.getBoolean(key));
+      var advanced = rule.advancements && advDone(p, 'create:mechanical_press') && advDone(p, 'create:millstone');
+      if (made || advanced) issue(p, rule.id);
+    });
+  }
+  function rawArchmageBook(inventory) {
+    if (Number(inventory.getContainerSize()) !== 9) return false;
+    var counts = {book:0, pearl:0, emerald:0, totem:0, star:0, tribute:0};
+    for (var i = 0; i < 9; i++) {
+      var stack = inventory.getItem(i), id = String(stack.id);
+      if (id === 'ars_nouveau:apprentice_spell_book') counts.book++;
+      else if (Ingredient.of('#c:ender_pearls').test(stack)) counts.pearl++;
+      else if (Ingredient.of('#c:gems/emerald').test(stack)) counts.emerald++;
+      else if (id === 'minecraft:totem_of_undying') counts.totem++;
+      else if (id === 'minecraft:nether_star') counts.star++;
+      else if (id === 'ars_nouveau:wilden_tribute') counts.tribute++;
+      else return false;
+    }
+    return counts.book === 1 && counts.pearl === 3 && counts.emerald === 2 && counts.totem === 1 && counts.star === 1 && counts.tribute === 1;
+  }
   // MG1：基础炮塔也可由旋转炮塔还原，必须核原料格；不把已有成品转换算新制造。
   // 本包只认安装原配方的魔源宝石/金锭/红石块；事件在结果槽扣输入前触发。
   function baseTurretInputs(inventory) {
@@ -159,100 +241,151 @@ var XHResearch = (() => {
     }
     return false;
   }
+  function arcaneAnvilInputs(inventory) {
+    if (Number(inventory.getContainerSize()) !== 9) return false;
+    var pattern = ['minecraft:amethyst_block', 'minecraft:amethyst_block', 'minecraft:amethyst_block',
+      '', 'minecraft:diamond', '',
+      'minecraft:polished_deepslate', 'minecraft:anvil', 'minecraft:polished_deepslate'];
+    for (var i = 0; i < 9; i++) {
+      var stack = inventory.getItem(i), expected = pattern[i];
+      if (expected === '') { if (!stack.isEmpty()) return false; }
+      else if (expected === 'minecraft:diamond') { if (!Ingredient.of('#c:gems/diamond').test(stack)) return false; }
+      else if (String(stack.id) !== expected) return false;
+    }
+    return true;
+  }
   function crafted(e) {
     var p = e.player; if (!eligible(p)) return;
     var id = String(e.item.id);
-    if (id === 'ars_nouveau:spell_bow') {
-      if (LDLevel.stage(p) < 7 || !identical(p.server.getPlayerList().getPlayer(p.getGameProfile().getId()), p) ||
-          !ServerMenus.isValidCraftingSlotContainer(p, e.inventory) || !enchanterBowInputs(e.inventory)) return;
-      mark(p, 'magic_bow_raw'); issue(p, enchanterBow);
-      return;
+    var online = identical(p.server.getPlayerList().getPlayer(p.getGameProfile().getId()), p);
+    if ((id === 'irons_spellbooks:netherite_spell_book' || id === 'ars_nouveau:archmage_spell_book') &&
+        online && ServerMenus.isValidCraftingSlotContainer(p, e.inventory)) {
+      if (id === 'irons_spellbooks:netherite_spell_book') mark(p, 'w4_netherite_book');
+      else if (rawArchmageBook(e.inventory)) mark(p, 'w4_archmage_book');
+    }
+    if (id === 'irons_spellbooks:scroll_forge' && online &&
+        ServerMenus.isValidCraftingSlotContainer(p, e.inventory) && inkWorkshopInputs(e.inventory, id)) {
+      mark(p, 'w4_scroll_forge');
+    }
+    if (id === 'ars_nouveau:spell_bow' && online &&
+        ServerMenus.isValidCraftingSlotContainer(p, e.inventory) && enchanterBowInputs(e.inventory)) {
+      mark(p, 'magic_bow_raw');
     }
     if (id === 'irons_spellbooks:alchemist_cauldron' || id === 'irons_spellbooks:scroll_forge') {
-      if (LDLevel.stage(p) < 6 || !identical(p.server.getPlayerList().getPlayer(p.getGameProfile().getId()), p) ||
-          !ServerMenus.isValidCraftingSlotContainer(p, e.inventory) || !inkWorkshopInputs(e.inventory, id)) return;
-      mark(p, id === 'irons_spellbooks:alchemist_cauldron' ? 'ink_cauldron' : 'ink_forge');
-      var inkActions = data(p);
-      if (inkActions.getBoolean('ink_cauldron') && inkActions.getBoolean('ink_forge')) issue(p, inkWorkshop);
-      return;
+      if (online && ServerMenus.isValidCraftingSlotContainer(p, e.inventory) && inkWorkshopInputs(e.inventory, id))
+        mark(p, id === 'irons_spellbooks:alchemist_cauldron' ? 'ink_cauldron' : 'ink_forge');
     }
-    if (id === 'ars_nouveau:basic_spell_turret') {
-      if (LDLevel.stage(p) < 5 || !identical(p.server.getPlayerList().getPlayer(p.getGameProfile().getId()), p) ||
-          !ServerMenus.isValidCraftingSlotContainer(p, e.inventory) || !baseTurretInputs(e.inventory)) return;
-      mark(p, 'magic_turret_base'); issue(p, spellTurret);
-      return;
+    if (id === 'ars_nouveau:basic_spell_turret' && online &&
+        ServerMenus.isValidCraftingSlotContainer(p, e.inventory) && baseTurretInputs(e.inventory)) {
+      mark(p, 'magic_turret_base');
     }
     if (id === 'ars_nouveau:enchanting_apparatus' || id === 'ars_nouveau:ritual_brazier') {
       // MR1：只认当前在线本人在有效工作台菜单内取出合成结果，事件容器须为该菜单的合成格。
-      if (LDLevel.stage(p) < 4 || !identical(p.server.getPlayerList().getPlayer(p.getGameProfile().getId()), p) ||
-          !ServerMenus.isValidCraftingSlotContainer(p, e.inventory)) return;
-      mark(p, id === 'ars_nouveau:enchanting_apparatus' ? 'magic_apparatus' : 'magic_brazier');
-      var magicActions = data(p);
-      if (magicActions.getBoolean('magic_apparatus') && magicActions.getBoolean('magic_brazier')) issue(p, magicManufacture);
-      return;
+      if (online && ServerMenus.isValidCraftingSlotContainer(p, e.inventory))
+        mark(p, id === 'ars_nouveau:enchanting_apparatus' ? 'magic_apparatus' : 'magic_brazier');
     }
-    if (id === 'minecraft:ender_chest' || id === 'minecraft:bookshelf') {
-      if (LDLevel.stage(p) < 8) return;
+    if (id === 'minecraft:ender_chest' || id === 'minecraft:bookshelf')
       mark(p, id === 'minecraft:ender_chest' ? 'legacy_chest' : 'legacy_bookshelf');
-      var legacyActions = data(p);
-      if (legacyActions.getBoolean('legacy_chest') && legacyActions.getBoolean('legacy_bookshelf')) issue(p, legacy);
-      return;
-    }
-    if (id === 'mekanism:pressurized_reaction_chamber' || id === 'mekanism:solar_neutron_activator') {
-      if (LDLevel.stage(p) < 7) return;
+    if (id === 'mekanism:pressurized_reaction_chamber' || id === 'mekanism:solar_neutron_activator')
       mark(p, id === 'mekanism:pressurized_reaction_chamber' ? 'chemical_reaction' : 'chemical_activator');
-      var chemicalActions = data(p);
-      if (chemicalActions.getBoolean('chemical_reaction') && chemicalActions.getBoolean('chemical_activator')) issue(p, nuclear);
-      return;
-    }
-    if (id === 'ae2:crafting_unit' || id === 'mekanism:purification_chamber') {
-      if (LDLevel.stage(p) < 6) return;
+    if (id === 'ae2:crafting_unit' || id === 'mekanism:purification_chamber')
       mark(p, id === 'ae2:crafting_unit' ? 'synthesis_unit' : 'synthesis_purifier');
-      var synthesisActions = data(p);
-      if (synthesisActions.getBoolean('synthesis_unit') && synthesisActions.getBoolean('synthesis_purifier')) issue(p, synthesis);
-      return;
-    }
-    if (id === 'ae2:drive' || id === 'ae2:terminal') {
-      if (LDLevel.stage(p) < 5) return;
+    if (id === 'ae2:drive' || id === 'ae2:terminal')
       mark(p, id === 'ae2:drive' ? 'storage_drive' : 'storage_terminal');
-      var storageActions = data(p);
-      if (storageActions.getBoolean('storage_drive') && storageActions.getBoolean('storage_terminal')) issue(p, storage);
-      return;
-    }
-    if (id === 'mekanism:metallurgic_infuser' || id === 'mekanism:enrichment_chamber') {
-      if (LDLevel.stage(p) < 4) return;
+    if (id === 'mekanism:metallurgic_infuser' || id === 'mekanism:enrichment_chamber')
       mark(p, id === 'mekanism:metallurgic_infuser' ? 'industry_infuser' : 'industry_enrichment');
-      var industryActions = data(p);
-      if (industryActions.getBoolean('industry_infuser') && industryActions.getBoolean('industry_enrichment')) issue(p, industry);
-      return;
-    }
-    if (id === 'ars_nouveau:agronomic_sourcelink' || id === 'ars_nouveau:source_jar') {
-      if (LDLevel.stage(p) < 3) return;
+    if (id === 'ars_nouveau:agronomic_sourcelink' || id === 'ars_nouveau:source_jar')
       mark(p, id === 'ars_nouveau:agronomic_sourcelink' ? 'source_link' : 'source_jar');
-      var sourceActions = data(p);
-      if (sourceActions.getBoolean('source_link') && sourceActions.getBoolean('source_jar')) issue(p, sourceWorkshop);
-      return;
-    }
-    if (id === 'create:mechanical_mixer' || id === 'create:encased_fan') {
-      if (LDLevel.stage(p) < 2) return;
+    if (id === 'create:mechanical_mixer' || id === 'create:encased_fan')
       mark(p, id === 'create:mechanical_mixer' ? 'processing_mixer' : 'processing_fan');
-      var action3 = data(p);
-      if (action3.getBoolean('processing_mixer') && action3.getBoolean('processing_fan')) issue(p, processing);
-      return;
-    }
-    if (id === 'create:mechanical_press' || id === 'create:millstone') {
-      if (LDLevel.stage(p) < 1) return;
+    if (id === 'create:mechanical_press' || id === 'create:millstone')
       mark(p, id === 'create:mechanical_press' ? 'workshop_press' : 'workshop_mill');
-      var action = data(p);
-      if (action.getBoolean('workshop_press') && action.getBoolean('workshop_mill')) issue(p, workshop);
+    if (id === 'createdieselgenerators:bulk_fermenter' && online &&
+        ServerMenus.isValidCraftingSlotContainer(p, e.inventory)) {
+      mark(p, 'biodiesel_fermenter');
+    }
+    if (id === 'irons_spellbooks:arcane_anvil' && online &&
+        ServerMenus.isValidCraftingSlotContainer(p, e.inventory) && arcaneAnvilInputs(e.inventory)) {
+      mark(p, 'arcane_anvil');
+    }
+    if (id === 'gateways:gate_pearl' && online && ServerMenus.isValidCraftingSlotContainer(p, e.inventory) &&
+        Stack.isSameItemSameComponents(e.item, Item.of('gateways:gate_pearl[gateways:gateway="liandong:epoch_1"]'))) {
+      mark(p, 'epoch_key');
+    }
+    if (id === 'create:andesite_alloy' || id === 'create:shaft') {
+      recover(p);
+      mark(p, id === 'create:shaft' ? 'shaft' : 'alloy'); checkWater(p);
       return;
     }
-    if (id !== 'create:andesite_alloy' && id !== 'create:shaft') return;
-    recover(p);
-    mark(p, id === 'create:shaft' ? 'shaft' : 'alloy'); checkWater(p);
+    syncResearch(p);
   }
   function posKey(level, pos) { return String(level.dimension) + '/' + pos.x + '/' + pos.y + '/' + pos.z; }
   function cancel(key) { var job = byPosition[key]; if (!job) return; delete byPosition[key]; delete pending[job.uuid]; }
+  function watchWheel(p) {
+    var uuid = String(p.uuid), saved = p.persistentData.getCompound('xh_w4_wheel_watch');
+    if (wheelWatches[uuid] || completed(p, water) || !saved.contains('dimension', 8)) return;
+    var server = p.server, actor = p.getGameProfile().getId(), job = {};
+    var dimension = String(saved.getString('dimension'));
+    var level = server.getLevel(ResourceKey.create(Registries.DIMENSION, RL.parse(dimension)));
+    var pos = new BlockPos(saved.getInt('x'), saved.getInt('y'), saved.getInt('z'));
+    if (!level) return;
+    wheelWatches[uuid] = job;
+    function stepWheel() {
+      if (wheelWatches[uuid] !== job) return;
+      var current = server.getPlayerList().getPlayer(actor);
+      if (!current || !eligible(current) || completed(current, water)) { delete wheelWatches[uuid]; return; }
+      if (level.hasChunkAt(pos)) {
+        var be = level.getBlockEntity(pos);
+        if (!be || String(level.getBlock(pos).id) !== wheel || String(be.getPersistentData().getString('xh7_placed_by')) !== uuid) {
+          delete wheelWatches[uuid]; current.persistentData.remove('xh_w4_wheel_watch'); return;
+        }
+        if (Number(be.getSpeed()) !== 0 && Number(be.flowScore) !== 0) {
+          delete wheelWatches[uuid]; current.persistentData.remove('xh_w4_wheel_watch');
+          recordWater(server, uuid, Number(LDLevel.cfg.civilization.version), String(LDLevel.cfg.growth.evidence_kind));
+          recover(current); return;
+        }
+      }
+      server.scheduleInTicks(40, stepWheel);
+    }
+    server.scheduleInTicks(2, stepWheel);
+  }
+  function watchChamber(p) {
+    var uuid = String(p.uuid), saved = p.persistentData.getCompound('xh_w4_chamber_watch');
+    if (chamberWatches[uuid] || completed(p, magic) || !saved.contains('dimension', 8)) return;
+    var server = p.server, actor = p.getGameProfile().getId(), marker = {};
+    var level = server.getLevel(ResourceKey.create(Registries.DIMENSION, RL.parse(String(saved.getString('dimension')))));
+    var pos = new BlockPos(saved.getInt('x'), saved.getInt('y'), saved.getInt('z'));
+    if (!level) return;
+    var key = posKey(level, pos); chamberWatches[uuid] = marker;
+    function stepChamber() {
+      if (chamberWatches[uuid] !== marker) return;
+      var current = server.getPlayerList().getPlayer(actor);
+      if (!current && !byPosition[key]) { delete chamberWatches[uuid]; return; }
+      if (current && completed(current, magic)) { delete chamberWatches[uuid]; return; }
+      if (level.hasChunkAt(pos)) {
+        var be = level.getBlockEntity(pos);
+        if (!be || String(level.getBlock(pos).id) !== chamber || String(be.getPersistentData().getString('xh7_placed_by')) !== uuid) {
+          delete chamberWatches[uuid]; if (current) current.persistentData.remove('xh_w4_chamber_watch'); return;
+        }
+        if (!byPosition[key] && !pending[uuid]) {
+          var stack = be.getItem(0), input = String(stack.id);
+          if (input === 'minecraft:lapis_lazuli' || input === 'minecraft:amethyst_shard') {
+            var recipe = be.getRecipeNow();
+            if (recipe && String(recipe.value().getResultItem(level.registryAccess()).id) === 'ars_nouveau:source_gem') {
+              var cost = Number(recipe.value().getSourceCost(be));
+              if (cost > 200) {
+                var job = {p: current || p, level: level, pos: pos, be: be, key: key, uuid: uuid, input: input,
+                  stack: stack, source: Number(be.getSource()), ticks: timer(be, level), cost: cost, start: Number(server.tickCount)};
+                pending[uuid] = job; byPosition[key] = job; server.scheduleInTicks(1, () => step(job));
+              }
+            }
+          }
+        }
+      }
+      server.scheduleInTicks(10, stepChamber);
+    }
+    server.scheduleInTicks(2, stepChamber);
+  }
   function placed(e) {
     var p = e.entity, b = e.block, id = String(b.id); if (!eligible(p) || (id !== wheel && id !== chamber)) return;
     recover(p);
@@ -263,6 +396,17 @@ var XHResearch = (() => {
       delete placedNow[key];
       if (!same(level.getBlockEntity(pos), be) || String(level.getBlock(pos).id) !== id) return;
       var tag = be.getPersistentData(); tag.putString('xh7_placed_by', uuid); be.setChanged();
+      if (id === wheel) {
+        var watch = new Compound(); watch.putString('dimension', String(level.dimension));
+        watch.putInt('x', pos.x); watch.putInt('y', pos.y); watch.putInt('z', pos.z);
+        p.persistentData.put('xh_w4_wheel_watch', watch);
+        delete wheelWatches[uuid]; watchWheel(p);
+      } else if (id === chamber) {
+        var chamberWatch = new Compound(); chamberWatch.putString('dimension', String(level.dimension));
+        chamberWatch.putInt('x', pos.x); chamberWatch.putInt('y', pos.y); chamberWatch.putInt('z', pos.z);
+        p.persistentData.put('xh_w4_chamber_watch', chamberWatch);
+        delete chamberWatches[uuid]; watchChamber(p);
+      }
     });
   }
   function timer(be, level) { return Number(be.saveWithFullMetadata(level.registryAccess()).getInt('craftTicks')); }
@@ -277,7 +421,11 @@ var XHResearch = (() => {
     // 原生完成：同一输入对象运行至计时结束，setItem 重置为100，同时扣配方魔源；同 tick 自充10或外部补200。
     var delta = job.cost - (job.source - source);
     if (id === 'ars_nouveau:source_gem' && job.ticks <= 1 && ticks === 100 && [0, 10, 200].indexOf(delta) >= 0) {
-      mark(p, 'infusion'); cancel(job.key); issue(p, magic); return;
+      var root = p.server.persistentData.getCompound('xh_w4_magic_receipts'), receipt = root.getCompound(job.uuid);
+      receipt.putInt('version', LDLevel.cfg.civilization.version); receipt.putBoolean('infusion', true);
+      root.put(job.uuid, receipt); p.server.persistentData.put('xh_w4_magic_receipts', root);
+      var online = p.server.getPlayerList().getPlayer(p.getGameProfile().getId());
+      cancel(job.key); if (online) recover(online); return;
     }
     cancel(job.key);
   }
@@ -285,7 +433,7 @@ var XHResearch = (() => {
     if (String(e.hand) !== 'MAIN_HAND') return;
     var p = e.player, b = e.block, id = String(b.id); if (id !== wheel && id !== chamber) return;
     var level = b.level, pos = b.pos, key = posKey(level, pos), be = level.getBlockEntity(pos);
-    if (id === chamber) cancel(key);
+    if (id === chamber && byPosition[key]) return;
     if (!eligible(p)) return;
     recover(p);
     if (!be) return;
@@ -329,41 +477,18 @@ var XHResearch = (() => {
     });
   }
   function lines(p) {
-    var d = data(p), ok = s => d.getBoolean(s) ? '已完成' : '未完成';
-    if (LDLevel.stage(p) === 4) return ['五阶本人制造研究 · 工业/魔法任选一路；仅记制造，不证明运行。',
-      '工业' + (completed(p, industry) ? '已完成' : '未完成') + '：亲手合成冶金灌注机' + ok('industry_infuser') + '、富集室' + ok('industry_enrichment') + '。',
-      '魔法' + (completed(p, magicManufacture) ? '已完成' : '未完成') + '：本人在工作台合成附魔装置' + ok('magic_apparatus') + '、仪式火盆' + ok('magic_brazier') + '；购买、代制与委托装配不计。',
-      '仍需 Lv100、猎场 IV 自然骷髅本人试炼及原钱料；留钢锭、灌注合金、基础电路与魔源宝石。'];
-    if (LDLevel.stage(p) === 5) return ['六阶本人制造研究 · AE2/魔法任选一路；仅证明制造。',
-      'AE2' + (completed(p, storage) ? '已完成' : '未完成') + '：ME驱动器' + ok('storage_drive') + '、终端' + ok('storage_terminal') + '；不记联网或运行。',
-      '魔法' + (completed(p, spellTurret) ? '已完成' : '未完成') + '：基础法术炮塔' + ok('magic_turret_base') + '；六阶后本人工作台用宝石4、金锭4、红石块1制造；转换、买入与代制不计。',
-      '炮塔接已学收获、自然供源与红石；实际施法/收获不作本人生产证明。',
-      '仍需Lv130、暮色本人步行、900铜与原强化合金/电路/福鲁伊克斯/魔源宝石；研究不额外给经验或金币。'];
-    if (LDLevel.stage(p) === 6) return ['七阶本人制造研究 · 工业/墨水卷轴任选；仅证明制造。',
-      '工业' + (completed(p, synthesis) ? '已完成' : '未完成') + '：净化室' + ok('synthesis_purifier') + '、AE2合成单元' + ok('synthesis_unit') + '；原路线保留。',
-      '魔法' + (completed(p, inkWorkshop) ? '已完成' : '未完成') + '：七阶后本人原料工作台造炼金坩埚' + ok('ink_cauldron') + '、卷轴锻造台' + ok('ink_forge') + '；买入、代制、旧物不计。',
-      '坩埚分级炼墨，墨水+纸+触媒选原生卷轴，供探索或法术书；实际炼制/施法另验。',
-      '仍需Lv165、末地本人步行、1500铜和强化合金8/福鲁伊克斯8/末地石16/魔源宝石8；无额外研究奖励。'];
-    if (LDLevel.stage(p) === 8) return ['九阶本人传承制造研究' + (completed(p, legacy) ? '已完成' : '未完成') + '：亲手合成末影箱' + ok('legacy_chest') + '、书架' + ok('legacy_bookshelf') + '；仅记制造，不判建筑。', '复用本人末地龙战收据；Lv235及钱料齐备后可晋升。'];
-    if (LDLevel.stage(p) >= 9) return ['薪传供货：委托页自选末影箱、书架或灯笼；交付消耗成品，收入受每日额度限制。', '收入可买石砖、玻璃、地图或补给；自行建造、交易或收藏，不自动认定公共建筑。'];
-    if (LDLevel.stage(p) === 7) return ['八阶本人制造研究 · 化工/施法弓任选；仅证明制造。',
-      '化工' + (completed(p, nuclear) ? '已完成' : '未完成') + '：加压反应室' + ok('chemical_reaction') + '、太阳能中子活化器' + ok('chemical_activator') + '；原路线保留。',
-      '魔法' + (completed(p, enchanterBow) ? '已完成' : '未完成') + '：八阶后本人工作台原料新制施法弓' + ok('magic_bow_raw') + '；魔源块1、金块1、操纵精华1、木棍3、线3；旧弓/染色/买入/代制不计。',
-      '施法弓沿原生抄写台铭刻、法力与弹药；其法术箭不承诺计龙证。可选跳跃戒指备机动，不加研究门。',
-      '仍需Lv200、本人限定来源龙战有效贡献及正常死亡、2000铜与强化合金8/精英电路4/末地石32/魔源宝石8；无额外研究奖励。'];
-    if (LDLevel.stage(p) === 3) return ['四阶本人制造研究' + (completed(p, sourceWorkshop) ? '已完成' : '未完成') + '：亲手合成农艺魔源链接器' + ok('source_link') + '、魔源罐' + ok('source_jar') + '；仅记制造，不记运行。', '猎场 IV 本人步行探索并有效参与自然末影人；留铜线、末影珍珠、石英和魔源宝石。'];
-    if (LDLevel.stage(p) === 2) return ['三阶本人加工研究' + (completed(p, processing) ? '已完成' : '未完成') + '：亲手合成动力搅拌器' + ok('processing_mixer') + '、鼓风机' + ok('processing_fan') + '。',
-      '猎场 III 本人步行探索并参与击败自然女巫；另在下界本人步行探索。晋升留黄铜、石英、魔源宝石与铁板。'];
-    if (LDLevel.stage(p) >= 1) return ['设备制造研究' + (completed(p, workshop) ? '已完成' : '未完成') + '：二阶本人亲手合成动力压印机' + ok('workshop_press') + '、磨石' + ok('workshop_mill') + '。',
-      '猎场 II：从安全落点步行探索，并参与击败自然骷髅；压制铁板、铜板与魔源宝石、骨头请为晋升留料。'];
-    var promotion = LDLevel.cfg.civilization.promotions['1'], items = promotion.items, criteria = promotion.trial_criteria;
-    var need = id => { var r = items.filter(x => x.id === id)[0]; return r ? Number(r.count) : 0; };
-    return ['本人研究（两路任选） · 水轮' + (completed(p, water) ? '已完成' : '未完成') + ' / 灌注' + (completed(p, magic) ? '已完成' : '未完成'),
-      '科技：亲制安山合金' + ok('alloy') + '、传动杆' + ok('shaft') + '；本人放置水轮通水后右键检查：' + ok('power'),
-      '魔法：本人放置灌注室，右键投入青金石或紫水晶碎片并等待成品；' + ok('infusion'),
-      '收藏上交会消耗材料，晋升请另留安山合金×' + need('create:andesite_alloy') + '、魔源宝石×' + need('ars_nouveau:source_gem') + '；猎场 I 本人探索并击败' + Number(criteria.kills) + '只自然僵尸（本人有效伤害至少' + (Number(criteria.minimum_damage_fraction) * 100) + '%）'];
+    var stage = LDLevel.stage(p), rule = LDLevel.cfg.civilization.promotions[String(stage + 1)];
+    if (!rule) return ['薪火长明，愿你的技艺与故事继续传承。'];
+    var result = ['本阶工艺研习：' + (rule.research_any.length > 1 ? '两路任选' : '完成下列工艺')];
+    rule.research_any.forEach(id => {
+      var detail = rule.research_details && rule.research_details[id];
+      result.push((completed(p, id) ? '§a已完成 · ' : '§e待完成 · ') + (detail || '继续探索本阶工艺。'));
+    });
+    if (rule.trial_details) result.push('§7试炼：' + rule.trial_details);
+    result.push('§7等级、钱料与缺口可在文明晋升页查看。');
+    return result;
   }
-  function logout(p) { var uuid = String(p.uuid), job = pending[uuid]; if (job) cancel(job.key); delete retryRefresh[uuid]; }
+  function logout(p) { var uuid = String(p.uuid); delete retryRefresh[uuid]; delete wheelWatches[uuid]; }
   return {placed: placed, crafted: crafted, clicked: clicked, lines: lines, completed: completed, logout: logout, recover: recover};
 })();
 BlockEvents.placed(e => XHResearch.placed(e));
@@ -375,7 +500,8 @@ PlayerEvents.advancement(e => {
   var id = String(e.advancement.holder().id());
   if (id === 'minecraft:story/upgrade_tools' || id === 'liandong:journey/furnace' ||
       id === 'minecraft:story/smelt_iron' || id === 'create:copper' ||
-      id === 'minecraft:story/iron_tools' || id === 'lightmanscurrency:currency/myfirstpenny') {
+      id === 'minecraft:story/iron_tools' || id === 'lightmanscurrency:currency/myfirstpenny' ||
+      id === 'create:mechanical_press' || id === 'create:millstone') {
     XHResearch.recover(e.player);
   }
 });

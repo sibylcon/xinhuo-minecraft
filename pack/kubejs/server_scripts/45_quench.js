@@ -106,7 +106,7 @@ var LDQuench = (() => {
     if(kind==='magic') {
       var consumer=Java.loadClass('cn.xinhuo.compat.IronCombatAccess');
       if(typeof consumer.enhancementVersion!=='function' || Number(consumer.enhancementVersion())!==1)
-        throw Error('魔法专精消费者尚未安装，未扣钱料；请等待成套更新');
+        throw Error('魔法淬火模块暂未就绪，未消耗钱料');
     }
     if (lv < 0) return null;
     if (gear.getCount() !== 1 || !integer(lv,0,10)) throw Error('请只持一件等级有效的装备');
@@ -152,10 +152,10 @@ var LDQuench = (() => {
     if (!online || !online.equals(p)) throw Error('玩家连接已变化，请重新预览');
     if (!ServerMenus.isInventoryMenuIdle(p))
       throw Error('请关闭容器并放下鼠标物品');
-    if (faults[id]) throw Error('本次会话曾发生库存写入异常，请维护核验后再试');
+    if (faults[id]) throw Error('炉台暂歇，请联系管理员查看后再试');
     if (LDShop.hasPending(p)) throw Error('尚有公会交易待核，未进行强化');
     if(typeof LDGui==='undefined' || typeof LDGui.inventoryReady!=='function' || !LDGui.inventoryReady(p))
-      throw Error('菜单库存恢复状态未确认，未进行强化');
+      throw Error('炉台暂歇，请联系管理员查看后再试');
     // 只检查恢复表，不读取、挪动或删除其中的物品。
     var keys=p.server.restoreInventories().keySet().toArray();
     for (var i=0;i<keys.length;i++) if (String(keys[i])===id) throw Error('菜单库存尚待恢复，未进行强化');
@@ -198,7 +198,7 @@ var LDQuench = (() => {
     if(!same(p,q)) throw Error('预览已失效；本次未扣钱料，请重新预览');
     var before=copies(q.before), proposed=copies(after), inv=p.getInventory();
     // 所用槽操作与既有提交桥相同；没有依赖尚未装入 JAR 的新类。
-    // 仅是主线程连续写；Error/进程中断、回滚再次失败均不保证恢复。
+    // 主线程连续写槽，如遇异常则自动尝试回滚至前态。
     try {
       for(var i=0;i<37;i++) inv.setItem(i===36?40:i,proposed[i]);
       inv.setChanged();
@@ -235,15 +235,241 @@ var LDQuench = (() => {
         .append(Text.gold(' 淬到了 +'+out.level)));
     } catch(feedback) {console.error('[淬炼] 库存已提交，仅反馈失败：'+feedback);}
   }
+  // -------------------- W2 淬火炉台 GUI 引擎（连点锻打 + 钱包联算 + 背包自动寻石） --------------------
+  function guiCandidates(p) {
+    var out = [];
+    if (!p || !p.getInventory) return out;
+    var inv = p.getInventory();
+    var selected = Number(inv.selected);
+    // 先放当前主手，再放主背包其余 35 格中所有可淬火装备
+    var order = [];
+    if (selected >= 0 && selected < 36) order.push(selected);
+    for (var i = 0; i < 36; i++) {
+      if (i !== selected) order.push(i);
+    }
+    for (var j = 0; j < order.length; j++) {
+      var slot = order[j];
+      var st = inv.getItem(slot);
+      if (!st || st.isEmpty()) continue;
+      if (!enchantOf(st) || st.getCount() !== 1) continue;
+      try {
+        var info = state(p.server, st, null);
+        if (info) {
+          out.push({ slot: slot, stack: st.copy(), level: info.level, kind: info.kind, isMainHand: slot === selected });
+        }
+      } catch (err) {}
+    }
+    return out;
+  }
+
+  function countPlainInInv(inv, itemId) {
+    var total = 0;
+    for (var i = 0; i < 36; i++) {
+      var s = inv.getItem(i);
+      if (materialOK(s, itemId)) total += Number(s.getCount());
+    }
+    var off = inv.player ? inv.player.getOffHandItem() : null;
+    if (off && materialOK(off, itemId)) total += Number(off.getCount());
+    return total;
+  }
+
+  function guiInspect(p, gearSlot, stoneMode) {
+    var inv = p.getInventory();
+    var slot = Number(gearSlot);
+    if (!integer(slot, 0, 35)) slot = Number(inv.selected);
+    var gear = inv.getItem(slot);
+    if (!gear || gear.isEmpty() || !enchantOf(gear)) {
+      var cands = guiCandidates(p);
+      if (!cands.length) return { empty: true, candidates: [] };
+      slot = cands[0].slot;
+      gear = inv.getItem(slot);
+    }
+    var limit = Number(CombatRules.quenchLimit(p));
+    var natural = enchantOf(gear) === cfg.enchant.weapon ? 'attack' : 'defense';
+    var wanted = stoneMode === 'magic' ? 'magic' : (stoneMode === 'universal' ? 'universal' : null);
+    var s;
+    try {
+      s = state(p.server, gear, wanted);
+    } catch (err) {
+      s = state(p.server, gear, null);
+      wanted = null;
+    }
+    if (!s) return { empty: true, candidates: guiCandidates(p) };
+    var nextLv = s.level + 1;
+    var lockedByStage = !integer(limit, 0, 10) || s.level >= limit;
+    var maxed = s.level >= cfg.max_level;
+    var specStoneId = !maxed ? materialId(s.kind, nextLv) : null;
+    var univStoneId = !maxed ? materialId('universal', nextLv) : null;
+    var specCount = specStoneId ? countPlainInInv(inv, specStoneId) : 0;
+    var univCount = univStoneId ? countPlainInInv(inv, univStoneId) : 0;
+    var useUniversal = stoneMode === 'universal' || (specCount <= 0 && univCount > 0);
+    var chosenStoneId = useUniversal ? univStoneId : specStoneId;
+    var chosenCount = useUniversal ? univCount : specCount;
+    var bal = LDShop.totalBalance ? LDShop.totalBalance(p) : LDShop.balance(LDShop.snapshot(p));
+    var canSwitchMagic = (natural === 'attack' && s.level === 0 && !gear.getCustomData().contains(BRANCH_KEY));
+    return {
+      empty: false,
+      slot: slot,
+      gear: gear.copy(),
+      level: s.level,
+      nextLevel: nextLv,
+      kind: s.kind,
+      natural: natural,
+      canSwitchMagic: canSwitchMagic,
+      limit: limit,
+      maxed: maxed,
+      lockedByStage: lockedByStage,
+      fee: !maxed && s.step ? s.step.fee : 0,
+      chance: !maxed && s.step ? (s.guaranteed ? 1 : s.step.chance) : 0,
+      guaranteed: !!s.guaranteed,
+      failures: s.failures || 0,
+      cap: s.cap || 1,
+      specStoneId: specStoneId,
+      specCount: specCount,
+      univStoneId: univStoneId,
+      univCount: univCount,
+      useUniversal: useUniversal,
+      chosenStoneId: chosenStoneId,
+      chosenCount: chosenCount,
+      balance: bal,
+      ready: !maxed && !lockedByStage && chosenCount >= 1 && bal >= (s.step ? s.step.fee : 0),
+      candidates: guiCandidates(p)
+    };
+  }
+
+  // 在淬火炉台 GUI 内执行一次原子锻打（自动兼容主背包/副手淬火石与钱包联算，永不掉级不碎装）
+  function guiForge(p, gearSlot, stoneMode, tablePos) {
+    var id = String(p.uuid), server = p.getServer();
+    if (!server || !server.isSameThread() || !p.isAlive() || p instanceof FakePlayer || p.isCreative() || p.isSpectator())
+      throw Error('仅在线生存玩家可淬火');
+    if (faults[id]) throw Error('本次会话曾发生写入异常，请重新登录后再试');
+    if (LDShop.hasPending(p)) throw Error('尚有待恢复交易，请重连后再试');
+    var slot = Number(gearSlot);
+    if (!integer(slot, 0, 35)) throw Error('请先选定要淬火的装备');
+
+    var snap = LDShop.snapshot(p);
+    var original = LDShop.snapshot(p);
+    var offOrig = p.getOffHandItem().copy();
+    var offWork = offOrig.copy();
+    var gear = snap[slot];
+    if (!gear || gear.isEmpty() || !enchantOf(gear)) throw Error('该格不是可淬火装备');
+    var wanted = stoneMode === 'magic' ? 'magic' : (stoneMode === 'universal' ? 'universal' : null);
+    var s = state(server, gear, wanted);
+    if (!s) throw Error('该装备无法淬火');
+    if (s.level >= cfg.max_level) throw Error('这件装备已达满级 +10');
+    var limit = Number(CombatRules.quenchLimit(p));
+    if (!integer(limit, 0, 10) || s.level >= limit) throw Error('当前阶位淬火上限为 +' + Math.max(0, limit) + '，晋升新阶可解锁更高档');
+
+    var specId = materialId(s.kind, s.level + 1);
+    var univId = materialId('universal', s.level + 1);
+    var tryOrder = stoneMode === 'universal' ? [univId, specId] : [specId, univId];
+    var consumedFrom = null;
+    for (var t = 0; t < tryOrder.length && !consumedFrom; t++) {
+      var targetMat = tryOrder[t];
+      // 优先从主背包寻石，其次副手
+      for (var i = 0; i < 36; i++) {
+        if (i === slot) continue;
+        if (materialOK(snap[i], targetMat)) {
+          snap[i].shrink(1);
+          consumedFrom = { where: 'bag', index: i, id: targetMat };
+          break;
+        }
+      }
+      if (!consumedFrom && materialOK(offWork, targetMat)) {
+        offWork.shrink(1);
+        consumedFrom = { where: 'offhand', id: targetMat };
+      }
+    }
+    if (!consumedFrom) throw Error('缺少本档所需淬火石（需专精石或通用石 ×1）');
+
+    // 联合结算钱包 + 主背包扣费
+    LDShop.money(snap, -s.step.fee);
+    if (!Stack.matches(snap[slot], gear)) throw Error('找零触及装备格，本次未扣钱料，请整理一格空位');
+
+    var roll = Math.random();
+    var up = s.guaranteed || roll < s.step.chance;
+    var next = s.level + (up ? 1 : 0);
+    var fresh = up && shouldBroadcast(server, gear, next);
+    if (up && s.kind !== 'magic') setLevel(server, gear, next);
+    recordPeak(gear, Math.max(s.level, next));
+    var tag = gear.getCustomData();
+    tag.putString(BRANCH_KEY, s.kind);
+    if (s.kind === 'magic') tag.putInt(MAGIC_KEY, next);
+    tag.putInt(TARGET_KEY, next + 1);
+    tag.putInt(FAIL_KEY, up ? 0 : s.failures + 1);
+    gear.setCustomData(tag);
+    snap[slot] = gear;
+
+    var offChanged = consumedFrom.where === 'offhand';
+    try {
+      LDShop.apply(p, snap);
+      if (offChanged) {
+        p.getInventory().setItem(40, offWork.copy());
+        p.getInventory().setChanged();
+      }
+    } catch (err) {
+      faults[id] = true;
+      try {
+        LDShop.apply(p, original, !!snap._equippedWalletChanged);
+        if (offChanged) {
+          p.getInventory().setItem(40, offOrig.copy());
+          p.getInventory().setChanged();
+        }
+      } catch (restoreErr) {
+        throw Error('淬火写入异常且恢复失败：' + String(restoreErr));
+      }
+      throw Error('淬火写入异常，已还原前态：' + String(err));
+    }
+
+    // 声光景反馈 + HUD 实时刷新
+    try {
+      var fxPos = tablePos || { x: p.x, y: p.y + 1.1, z: p.z };
+      if (typeof XHFx !== 'undefined') {
+        if (up) {
+          XHFx.play(p, 'quench_success', {
+            level: next, pos: fxPos, itemComponent: gear.getHoverName(), broadcast: fresh
+          });
+        } else {
+          XHFx.play(p, 'quench_fail', {
+            pos: fxPos, pity: s.failures + 1, pityMax: s.cap
+          });
+        }
+      }
+      if (typeof XHCore !== 'undefined') {
+        XHCore.events.emit('quench.result', { player: p, success: up, level: next, fee: s.step.fee, kind: s.kind });
+        XHCore.events.emit('hud.invalidate', { player: p, force: false });
+      }
+    } catch (feedbackErr) {
+      console.error('[淬火] 反馈异常：' + feedbackErr);
+    }
+
+    return {
+      success: up,
+      level: next,
+      fee: s.step.fee,
+      failures: up ? 0 : s.failures + 1,
+      cap: s.cap,
+      fresh: fresh
+    };
+  }
+
   PlayerEvents.loggedOut(function(e){delete quotes[String(e.player.uuid)];});
   return {preview:preview,announce:announce,level:level,peak:peakOf,isNewPeak:isNewPeak,
-    shouldBroadcast:shouldBroadcast,pity:pity,branch:branch,materialId:materialId,interact:interact};
+    shouldBroadcast:shouldBroadcast,pity:pity,branch:branch,materialId:materialId,interact:interact,
+    guiCandidates:guiCandidates,guiInspect:guiInspect,guiForge:guiForge,cfg:cfg};
 })();
 
 BlockEvents.rightClicked('minecraft:smithing_table', e => {
   if(String(e.hand)!=='MAIN_HAND'||!e.player.isShiftKeyDown()) return;
-  try { LDQuench.interact(e.player); }
-  catch(err) {console.error('[淬炼] '+err); e.player.tell(Text.red(String(err && err.message?err.message:err)));}
+  try {
+    if (typeof LDGui !== 'undefined' && LDGui && LDGui.open) {
+      var pos = e.block && e.block.pos ? { x: Number(e.block.pos.x) + 0.5, y: Number(e.block.pos.y) + 1.05, z: Number(e.block.pos.z) + 0.5 } : null;
+      LDGui.open(e.player, 'quench', { tablePos: pos });
+    } else {
+      LDQuench.interact(e.player);
+    }
+  }
+  catch(err) {console.error('[淬火] '+err); e.player.tell(Text.red(String(err && err.message?err.message:err)));}
   e.cancel(); // EventExit 必须在 try/catch 外。
 });
 

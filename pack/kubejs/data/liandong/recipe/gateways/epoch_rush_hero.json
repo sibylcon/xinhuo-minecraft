@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "gateways"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "liandong",
+  "pattern": [
+    "SNS",
+    "GCG",
+    "KMK"
+  ],
+  "key": {
+    "S": {"item": "cataclysm:essence_of_the_storm"},
+    "N": {"item": "minecraft:netherite_ingot"},
+    "G": {"item": "kubejs:resonant_mechanism"},
+    "C": {"item": "gateways:gate_pearl"},
+    "M": {"item": "kubejs:mark_void"},
+    "K": {"item": "lightmanscurrency:coin_gold"}
+  },
+  "result": {
+    "id": "gateways:gate_pearl",
+    "count": 1,
+    "components": {
+      "gateways:gateway": "liandong:epoch_rush_hero",
+      "minecraft:lore": [
+        "{\"text\":\"§7星辉与灾厄交缠的深紫界珠\",\"italic\":false}",
+        "{\"text\":\"§e用途：开启英雄级连续首领车轮战，掉落珍稀神化重铸材与荣誉遗物\",\"italic\":false}"
+      ]
+    }
+  }
+}

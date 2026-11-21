@@ -25,7 +25,7 @@ import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.storage.LevelResource;
 import net.neoforged.neoforge.common.IOUtilities;
 
-/** 登记与区块分别存档；回读不保证 fsync 或跨存档原子性。 */
+/** 登记与区块分别存档；回读不自动推定 fsync 或跨存档原子性。 */
 public final class WorkshopAssistantRegistry extends SavedData {
     // 文件名不变：原 v2 数据可原位读取；首个搬迁动作后内容升级为 v3。
     private static final String NAME = "xinhuo_workshop_assistants_v2";
@@ -210,15 +210,30 @@ public final class WorkshopAssistantRegistry extends SavedData {
                 e.dimension().equals(dim) && e.pos().equals(pos)) return e.instance();
         return null;
     }
+    private static String dimLabel(String dim) {
+        return switch (dim) {
+            case "minecraft:overworld" -> "生存世界";
+            case "minecraft:the_nether" -> "下界";
+            case "minecraft:the_end" -> "末地";
+            case "liandong:hub" -> "薪火主城";
+            case "liandong:hunting" -> "荒原猎场";
+            case "liandong:resource" -> "资源世界";
+            case "twilightforest:twilight_forest" -> "暮色森林";
+            case "undergarden:undergarden" -> "幽暗花园";
+            default -> "异界";
+        };
+    }
+
     /** 只列登记中的本人位置；不加载区块，不声明现场仍存在方块。 */
     List<String> ownerSites(UUID owner) {
-        if (!valid || owner == null) throw new IllegalStateException("登记状态不可核");
+        if (!valid || owner == null) throw new IllegalStateException("炉册尚在整顿");
         List<String> result = new ArrayList<>();
         for (Entry e : entries) {
             if (!e.owner().equals(owner) || e.status() == Status.RETIRED) continue;
-            result.add(e.status().name() + " " + site(e.dimension(), e.pos()) + " " + e.instance());
+            String stateText = e.status() == Status.MOVING ? "迁徙中" : "运转中";
+            result.add("§7· [" + stateText + "] " + dimLabel(e.dimension()) + " (" + e.pos().getX() + ", " + e.pos().getY() + ", " + e.pos().getZ() + ")");
             if (e.status() == Status.MOVING && e.destination() != null)
-                result.add("MOVING_DESTINATION " + site(e.destinationDimension(), e.destination()) + " " + e.instance());
+                result.add("§7· [新炉位] " + dimLabel(e.destinationDimension()) + " (" + e.destination().getX() + ", " + e.destination().getY() + ", " + e.destination().getZ() + ")");
         }
         return List.copyOf(result);
     }
@@ -231,6 +246,19 @@ public final class WorkshopAssistantRegistry extends SavedData {
     }
     /** 调用方必须先独立确认现场及磁盘均无原实体；只留墓碑，不回收物品。 */
     boolean retireMissing(ServerLevel level, BlockPos pos, UUID owner, UUID instance) {
+        if (level == null || !level.getServer().isSameThread() || !matches(level, pos, owner, instance)) return false;
+        for (int i = 0; i < entries.size(); i++) {
+            Entry e = entries.get(i);
+            if (e.status() == Status.ACTIVE && e.owner().equals(owner) && e.instance().equals(instance) &&
+                e.dimension().equals(dimension(level)) && e.pos().equals(pos)) {
+                entries.set(i, new Entry(e.owner(), e.dimension(), e.pos(), e.instance(), Status.RETIRED, null, null, null, 0));
+                return commit(level.getServer());
+            }
+        }
+        return false;
+    }
+    /** 控制层已从现场取回空炉并生成独立打包实例后，只退役旧登记。 */
+    boolean retireReclaimed(ServerLevel level, BlockPos pos, UUID owner, UUID instance) {
         if (level == null || !level.getServer().isSameThread() || !matches(level, pos, owner, instance)) return false;
         for (int i = 0; i < entries.size(); i++) {
             Entry e = entries.get(i);

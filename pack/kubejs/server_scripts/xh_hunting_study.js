@@ -87,22 +87,29 @@ var XHHuntingStudy = (() => {
     LDShop.persist();p.persistentData.putString('liandong_shop_tx',tx);LDShop.savePlayer(p.server,p);LDShop.completeReward(p,l.pending[uuid]);
     LDSkillFeedback.later(p);p.tell('§a狩猎图鉴：本人终结 '+rows[id].name+'；狩猎经验 +120。输入 /hunting_atlas 查看记录。');
   }
+  var Projectile = Java.loadClass('net.minecraft.world.entity.projectile.Projectile');
   function killed(e) {
     var src=e.getSource(),p=src?(typeof src.getEntity==='function'?src.getEntity():src.actual):null,target=e.getTarget(),direct=src?(typeof src.getDirectEntity==='function'?src.getDirectEntity():src.immediate):null;
-    if(!eligible(p) || !target || !same(direct,p) || !p.server || !same(p.server.getPlayerList().getPlayer(p.getGameProfile().getId()),p))return;
+    var bySelf = same(direct, p) || (direct instanceof Projectile && same(direct.getOwner(), p));
+    if(!eligible(p) || !target || !bySelf || !p.server || !same(p.server.getPlayerList().getPlayer(p.getGameProfile().getId()),p))return;
     var id=targetId(target);if(!id)return;
     try { commit(p,id,elite(target)); } catch(err) { console.error('[狩猎图鉴] 事务待恢复 '+err);p.tell('§c狩猎记录暂未确认，请重新连接后查看。'); }
   }
   function show(p) {
-    if(!eligible(p))throw Error('只有生存或冒险玩家可以查看本人图鉴');
-    var held=observeMaterials(p),state=progress(p);p.tell('§6狩猎图鉴 '+state.completed+'/'+state.total+'：本人终结各记一次，不追溯历史。');
-    Object.keys(rows).forEach(id=>{var t=state.atlas.targets[id]||{seen:[]};p.tell('§e'+rows[id].name+'：本人接敌 '+t.seen.length+'/8（上限）；'+(state.marks[id]===true?'已终结':'待终结')+'；神化标记'+(t.eliteKilled?'已终结':t.eliteSeen?'接敌见过':'未知')+'；难度未知。');if(t.seen.length||state.marks[id])p.tell('§a'+rows[id].info);});
-    p.tell('§7接敌是本人近距离、目标未隐身且视线无遮挡的攻击尝试；后续仍可能取消或未命中。');
-    Object.keys(materials).forEach(id=>{var m=materials[id],n=Math.min(m.need,held[id]),best=state.atlas.materials[id]||0;p.tell('§b持有观察 '+m.name+'：当前 '+n+'/'+m.need+'，曾持有 '+best+'/'+m.need+'；'+m.use+'。');});
-    p.tell('§7材料仅检查本人主背包，不扣物、不发奖、不推断掉落或击杀归属。来源未知。');
-    p.tell('§7线索：原模组在含对应普通怪物的群系加入变异怪候选；生成受实际配置与区域限制。');
-    p.tell('§7只记本人直接伤害终结；来源未分类，重复召唤或刷怪不再发经验。');
-    p.tell('§7他人终结、普通机器、假人、创造、旁观与投射物终结不计。');
+    if (!eligible(p)) throw Error('请以生存或冒险状态查阅狩猎图鉴');
+    var held = observeMaterials(p), state = progress(p);
+    p.tell('§6[薪火] §e狩猎图鉴（' + state.completed + '/' + state.total + '）§7— 亲手击败特殊强敌即可点亮条目');
+    Object.keys(rows).forEach(id => {
+      var t = state.atlas.targets[id] || {seen: []};
+      p.tell('§e' + rows[id].name + '§7：交锋 ' + t.seen.length + '/8 · ' + (state.marks[id] === true ? '§a已点亮' : '§7待讨伐') +
+        (t.eliteKilled ? ' · §6已斩精英' : t.eliteSeen ? ' · §e曾遇精英' : ''));
+      if (t.seen.length || state.marks[id]) p.tell('§a  ' + rows[id].info);
+    });
+    Object.keys(materials).forEach(id => {
+      var m = materials[id], n = Math.min(m.need, held[id]), best = state.atlas.materials[id] || 0;
+      p.tell('§b' + m.name + '§7：行囊 ' + n + '/' + m.need + '（最高 ' + best + '/' + m.need + '）— ' + m.use);
+    });
+    p.tell('§7[低语] 近战、弓弩与法术亲手终结皆可入册；荒原深处与常见群系均有它们的踪迹。');
   }
   return {progress:progress,killed:killed,show:show,encounter:encounter};
 })();

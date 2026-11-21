@@ -27,12 +27,13 @@ public final class RegionMod {
         cn.xinhuo.compat.AircraftSupplyPad.register();
         cn.xinhuo.compat.SourceCannonSupply.register();
         cn.xinhuo.compat.PhysicalProvisioning.register();
-        cn.xinhuo.compat.OnlineMaterialBarter.register();
         cn.xinhuo.compat.FieldWaterIrrigation.register();
         cn.xinhuo.compat.FieldArcheryCourse.register();
         cn.xinhuo.compat.LivestockCareStation.register();
         cn.xinhuo.compat.HuntingSpawnBridge.register();
         cn.xinhuo.compat.EquipmentAccess.register();
+        cn.xinhuo.compat.VillagerTradeGovernance.register();
         RegionRules.load(); FieldSurvey.register(); HarbingerEnvironment.register(); ThermalAncientEnvironment.register(); IgnisMaledictusEnvironment.register();
+        WorkshopAssistantBlock.registerSneakWrench();
     }
 }

@@ -1,5 +1,9 @@
 package cn.xinhuo.region;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+
 /** Pure arithmetic for a bounded basic-resource assistant. No storage or item mutations. */
 public final class WorkshopAssistantRules {
     public static final int MAX_LEVEL = 12;
@@ -27,7 +31,9 @@ public final class WorkshopAssistantRules {
     public record Settlement(State state, int produced, int fuelUsed, long elapsedUsedTicks,
                              boolean elapsedCapped) {}
     public record UpgradeCost(String itemId, int count) {}
-
+    public static Item upgradeItem(UpgradeCost cost) {
+        return BuiltInRegistries.ITEM.get(ResourceLocation.parse(cost.itemId()));
+    }
     private WorkshopAssistantRules() {}
 
     public static int capacity(int level) {

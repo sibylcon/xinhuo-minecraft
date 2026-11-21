@@ -1,0 +1,35 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "gateways"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "liandong",
+  "pattern": [
+    "RLR",
+    "GCG",
+    "KEK"
+  ],
+  "key": {
+    "R": {"item": "kubejs:epoch_relic_1"},
+    "L": {"item": "minecraft:dragon_head"},
+    "G": {"item": "mekanism:alloy_atomic"},
+    "C": {"item": "gateways:gate_pearl"},
+    "E": {"item": "cataclysm:abyssal_egg"},
+    "K": {"item": "lightmanscurrency:coin_gold"}
+  },
+  "result": {
+    "id": "gateways:gate_pearl",
+    "count": 1,
+    "components": {
+      "gateways:gateway": "liandong:epoch_rush_mythic",
+      "minecraft:lore": [
+        "{\"text\":\"§7唯有登极者方能托举的炽金界珠\",\"italic\":false}",
+        "{\"text\":\"§e用途：开启神话级终极首领连战，赢取薪传专属纪念遗物与不朽称号\",\"italic\":false}"
+      ]
+    }
+  }
+}

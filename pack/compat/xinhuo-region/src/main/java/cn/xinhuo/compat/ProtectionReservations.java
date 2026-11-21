@@ -103,7 +103,7 @@ public final class ProtectionReservations {
             return false;
         }
         if (!row.ready(now)) {
-            hint(p, "帷幕与圣坠共用本人保护等待：约" + (remaining(row.next, now) / 20.0) + "秒；换装、重登不缩短。");
+            hint(p, "§7[低语] 帷篷与圣坠同守一炉，还需约" + (remaining(row.next, now) / 20.0) + "秒；换装、重登都等风过。");
             return false;
         }
         return true;
@@ -133,6 +133,6 @@ public final class ProtectionReservations {
             if (now < row.hint) return;
             row.hint = after(now, 100, 0);
         }
-        p.displayClientMessage(Component.literal(message), true);
+        p.displayClientMessage(Component.literal(PlayerText.prefix(message)), true);
     }
 }

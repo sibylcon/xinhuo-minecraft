@@ -34,7 +34,7 @@ public final class SourceCannonSupply {
         var team=claim.getTeamData().getTeam();
         return team!=null && team.isPlayerTeam() && p.getUUID().equals(team.getId());
     }
-    private static void say(ServerPlayer p,String text) { p.displayClientMessage(Component.literal(text),true); }
+    private static void say(ServerPlayer p,String text) { p.displayClientMessage(Component.literal(PlayerText.prefix(text)),true); }
     private static void use(PlayerInteractEvent.RightClickBlock e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p instanceof FakePlayer || !(e.getLevel() instanceof ServerLevel level) ||
             e.getHand()!=InteractionHand.MAIN_HAND || !p.isShiftKeyDown() || !p.getMainHandItem().is(Items.SPYGLASS) ||
@@ -45,27 +45,27 @@ public final class SourceCannonSupply {
         e.setCanceled(true); e.setCancellationResult(InteractionResult.CONSUME);
         boolean committing=false, locked=false;
         try {
-            if (busy) { say(p,"补给正在处理，请稍后再试。"); return; }
+            if (busy) { say(p,"§7[低语] 炮膛正忙，稍后再添。"); return; }
             busy=true; locked=true;
             if (!level.hasChunkAt(jarPos) || p.distanceToSqr(pos.getX()+0.5,pos.getY()+0.5,pos.getZ()+0.5)>36 ||
                 !personal(level,p,pos) || !personal(level,p,jarPos) ||
                 FTBChunksAPI.api().getManager().shouldPreventInteraction(p,e.getHand(),pos,Protection.INTERACT_BLOCK,null) ||
                 FTBChunksAPI.api().getManager().shouldPreventInteraction(p,e.getHand(),jarPos,Protection.INTERACT_BLOCK,null) ||
                 !JAR.equals(BuiltInRegistries.BLOCK.getKey(level.getBlockState(jarPos).getBlock()))) {
-                say(p,"需要本人个人领地中的建筑炮及正上方普通魔源罐。"); return;
+                say(p,"§7[低语] 自家院里的建筑炮上，放一只普通魔源罐。"); return;
             }
             var cb=level.getBlockEntity(pos); var jb=level.getBlockEntity(jarPos);
             if (cb==null || cb.getClass()!=SchematicannonBlockEntity.class || jb==null || jb.getClass()!=SourceJarTile.class || cb.isRemoved() || jb.isRemoved()) {
-                say(p,"建筑炮或魔源罐不可验证，未补给。"); return;
+                say(p,"§7[低语] 先摆稳建筑炮与魔源罐再引流。"); return;
             }
             var cannon=(SchematicannonBlockEntity)cb; var jar=(SourceJarTile)jb;
             var storage=jar.getSourceStorage();
             if (!storage.getClass().getName().equals("com.hollingsworth.arsnouveau.common.block.tile.SourceJarTile$1") ||
                 cannon.hasCreativeCrate || cannon.remainingFuel!=0 || storage.getSource()<COST || storage.getSource()>storage.getSourceCapacity()) {
-                say(p,"须为普通魔源罐至少1000魔源，且建筑炮燃料额度为零。"); return;
+                say(p,"§7[低语] 需魔源罐满一千魔源，且建筑炮余火已尽。"); return;
             }
             int shots=cannon.getShotsPerGunpowder();
-            if (shots<=0 || shots>1000000) { say(p,"建筑炮燃料配置不可用，未补给。"); return; }
+            if (shots<=0 || shots>1000000) { say(p,"§7[低语] 这座炮眼下吃不进魔源，先查查炮膛。"); return; }
             int source=storage.getSource();
             // Exact installed storage inherits setSource as a field-only mutation; no callbacks occur between the two writes.
             committing=true;
@@ -74,9 +74,9 @@ public final class SourceCannonSupply {
             cannon.sendUpdate=true;
             cannon.setChanged();
             jar.updateBlock();
-            say(p,"已消耗1000魔源，补充"+shots+"次原生火药射击额度；建筑材料仍须自行提供。");
+            say(p,"§e[工坊] 魔源入炉，为建筑炮蓄下"+shots+"次火光。");
         } catch (RuntimeException | LinkageError ex) {
-            say(p,committing?"补给状态不确定，请先检查魔源罐和建筑炮，勿重复操作。":"补给不可用，未消耗魔源。");
+            say(p,committing?"§7[低语] 炉光晃了一下，稍后再点。":"§7[低语] 火药仓暂歇，魔源未动。");
         } finally { if (locked) busy=false; }
     }
 }

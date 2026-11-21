@@ -11,8 +11,8 @@ var XHAtlasPublication = (() => {
   var Identity = Java.loadClass('java.util.IdentityHashMap');
   var sections = {
     'twilightforest:naga_courtyard': {name:'娜迦庭院', text:'空旷庭院适合观察走位与退路。娜迦鳞片可用于原生装备，获取仍要自行面对危险。'},
-    'twilightforest:lich_tower': {name:'巫妖塔', text:'塔内楼层和视野影响行动。书房可能找到奥术精华，可留作法师装备或墨水；战利品不保证。'},
-    'twilightforest:dark_tower': {name:'黑暗高塔', text:'高处注意火球与坠落，恶魂陷阱需原生充能。炽热之泪可用于装备与工坊，战利品不保证。'}
+    'twilightforest:lich_tower': {name:'巫妖塔', text:'塔内楼层错落，留心视野。书房或有奥术精华，可制法师装备与墨水。'},
+    'twilightforest:dark_tower': {name:'黑暗高塔', text:'高处留心火球与坠落，恶魂陷阱需充能。炽热之泪可用于装备与工坊。'}
   };
   var themes = {
     court_tower: {title:'薪火·庭塔考察', name:'庭院与巫妖塔', ids:['twilightforest:naga_courtyard','twilightforest:lich_tower'],
@@ -51,7 +51,7 @@ var XHAtlasPublication = (() => {
   function book(chapters,theme) {
     var pages=new ArrayList();
     var t=theme ? themes[theme] : null;
-    pages.add(Filterable.passThrough(Text.of(t ? (t.title+'\n\n主题：'+t.name+'\n\n到访与计划不证明击败首领、清理遗迹或取得战利品。') : '薪火·暮色考察\n\n实地探险图册\n\n本册为本人到访记录与计划，不证明击败首领、清理遗迹或取得战利品。')));
+    pages.add(Filterable.passThrough(Text.of(t ? (t.title+'\n\n主题：'+t.name+'\n\n山川在册，远路待行。') : '薪火·暮色考察\n\n实地探险图册\n\n山川在册，远路待行。')));
     if (t) pages.add(Filterable.passThrough(Text.of('主题比较\n\n'+t.comparison+'\n\n本册仅作观察与回访计划，并非通关证明。')));
     chapters.forEach(function(c,i) {
       pages.add(Filterable.passThrough(Text.of('第'+(i+1)+'章 '+c.name+'\n到访：'+c.date+' UTC\n计划：'+c.mark+'\n\n'+c.text)));

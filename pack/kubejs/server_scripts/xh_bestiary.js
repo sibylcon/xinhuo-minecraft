@@ -132,8 +132,8 @@ var XHBestiary = (() => {
   function show(p,i){
     if(!real(p)||!rows[i-1])throw Error('目标不存在');var r=rows[i-1],d=state(p),t=d.targets[r.id]||{seen:[],drops:{}},n=kills(p,r);
     tell(p,'§6'+r.name+' · '+r.id+(d.plan===r.id?' · 当前准备目标':''));
-    tell(p,'§7配置猎场：'+(r.regions.length?r.regions.map(x=>x.id+'（文明'+(x.stage+1)+'起）').join('、'):'未登记；不保证该实体在此生成。'));
-    tell(p,'§e首次观察 '+(t.seen.length?'已记录':'待本人近距可见接敌')+'；原版本人击杀统计 '+n+'。统计不证明自然来源、贡献占比或难度。');
+    tell(p,'§7猎场线索：'+(r.regions.length?r.regions.map(x=>x.id+'（'+(x.stage+1)+'阶起）').join('、'):'尚无线索'));
+    tell(p,'§e初次相遇 '+(t.seen.length?'已记录':'走近目标即可记录')+'；击败 '+n+' 次。');
     if(t.terminal)tell(p,'§e本人近战或本人投射物终结取样 '+t.terminal.instances.length+'/8；独立精英终结取样 '+t.terminal.elite.length+'/8。新事件记录的最高原版世界难度 '+t.terminal.maxWorldDifficulty+'，样本满后仍更新最高值；不是怪物生成档或战力。');
     else tell(p,'§7尚无本模块的新终结样本；不从旧统计倒推精英与难度。');
     if(t.sample){var s=t.sample;tell(p,'§b上次实见样本：最大生命 '+s.health+' / 护甲 '+s.armor+'；装备 '+(s.gear.join('、')||'未见装备')+'。仅该样本，不是全物种固定值。');tell(p,'§7观察地点 '+s.world+'；当时原版世界难度 '+s.difficulty+'；本人神化档 '+s.playerTier+'。后者不是怪物生成档位，历史最高生成难度未知。');}

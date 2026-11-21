@@ -43,15 +43,15 @@ public final class ExpeditionSupplyBlock extends BaseEntityBlock {
         if (level.isClientSide) return InteractionResult.SUCCESS;
         if (!(level.getBlockEntity(pos) instanceof ExpeditionSupplyBlockEntity be)) return InteractionResult.FAIL;
         if (player.isShiftKeyDown()) {
-            if (be.busy()) { be.stop(); player.displayClientMessage(Component.literal("已取消后续脉冲；投掷器已排队的一次仍可能执行，请检查箱子。"), false); }
+            if (be.busy()) { be.stop(); player.displayClientMessage(Component.literal("§e[工坊] 分流暂停，箱口那一趟稍后自己落下。"), false); }
             else {
                 int mode = (state.getValue(MODE) + 1) % 4;
                 level.setBlock(pos, state.setValue(MODE, mode), 2);
-                player.displayClientMessage(Component.literal("野营分流台：" + describe(mode)), false);
+                player.displayClientMessage(Component.literal("§e[工坊] 野营分流：" + describe(mode)), false);
             }
-        } else if (be.busy()) player.displayClientMessage(Component.literal("分流台正运行；潜行空手右键取消后续脉冲。"), false);
-        else if (be.start(state.getValue(MODE))) player.displayClientMessage(Component.literal("开始 " + describe(state.getValue(MODE)) + "；仅发脉冲，不保证物资交付。"), false);
-        else player.displayClientMessage(Component.literal("相邻区块未加载，未启动；请先检查四周与接线。"), false);
+        } else if (be.busy()) player.displayClientMessage(Component.literal("§7[低语] 分流台正在转，潜行轻点可停。"), false);
+        else if (be.start(state.getValue(MODE))) player.displayClientMessage(Component.literal("§e[工坊] 营火微响，" + describe(state.getValue(MODE)) + " 开始分送。"), false);
+        else player.displayClientMessage(Component.literal("§7[低语] 四周夜色未醒，先照亮并接好箱口。"), false);
         return InteractionResult.CONSUME;
     }
     private static String describe(int mode) { return ((mode & 1) == 0 ? "北侧口粮甲" : "东侧口粮乙") + "2次＋" + ((mode & 2) == 0 ? "南侧箭" : "西侧火把") + "8次"; }

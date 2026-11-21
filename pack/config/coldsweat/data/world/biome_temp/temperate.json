@@ -11,8 +11,7 @@
     "minecraft:dark_forest",
     "minecraft:taiga",
     "minecraft:old_growth_pine_taiga",
-    "minecraft:old_growth_spruce_taiga",
-    "liandong:hunting"
+    "minecraft:old_growth_spruce_taiga"
   ],
   "min_temp": 0.95,
   "max_temp": 1.0,

@@ -58,7 +58,7 @@ public final class AircraftSupplyPad {
             && p.containerMenu==p.inventoryMenu && hand==InteractionHand.MAIN_HAND && p.isShiftKeyDown()
             && p.getMainHandItem().is(Items.SPYGLASS);
     }
-    private static void message(Player p,String s) { p.displayClientMessage(Component.literal(s),true); }
+    private static void message(Player p,String s) { p.displayClientMessage(Component.literal(PlayerText.prefix(s)),true); }
     private static boolean personal(ServerLevel level,UUID owner,int x,int z) {
         if (!FTBChunksAPI.api().isManagerLoaded()) return false;
         var claimed=FTBChunksAPI.api().getManager().getChunk(new ChunkDimPos(level.dimension(),x,z));
@@ -103,13 +103,13 @@ public final class AircraftSupplyPad {
             SELECTED.remove(p.getUUID());
             if (p.distanceToSqr(pos.getX()+0.5,pos.getY()+0.5,pos.getZ()+0.5)>36 || !oneTank(level,pos,tank,p.getUUID()) ||
                 FTBChunksAPI.api().getManager().shouldPreventInteraction(p,e.getHand(),pos,Protection.INTERACT_BLOCK,null)) {
-                message(p,"仅可选择本人领地内稳定、独立的单块Create储罐。"); return;
+                message(p,"§7[低语] 选自家院内那座独稳的水箱。"); return;
             }
             long now=System.nanoTime(); SELECTED.entrySet().removeIf(x -> now-x.getValue().at()>TTL);
-            if (SELECTED.size()>=CAPACITY) { message(p,"补给选择繁忙，请稍后重试。"); return; }
+            if (SELECTED.size()>=CAPACITY) { message(p,"§7[低语] 储罐正忙，稍候再试。"); return; }
             SELECTED.put(p.getUUID(),new Selection(level,pos.immutable(),new WeakReference<>(tank),now));
-            message(p,"已选择储罐，30秒内持望远镜潜行点附近停稳的空机。");
-        } catch (RuntimeException | LinkageError ex) { message(p,"储罐或权限不可验证，未选择。"); }
+            message(p,"§e[工坊] 已选定生物柴油储罐，30秒内持望远镜潜行点附近停稳的空机即可添油。");
+        } catch (RuntimeException | LinkageError ex) { message(p,"§7[低语] 先站在自家院内的独立储罐旁再点。"); }
     }
     private static void transfer(PlayerInteractEvent.EntityInteract e) {
         if (!operator(e.getEntity(),e.getHand()) || !(e.getTarget() instanceof EngineVehicle plane)) return;
@@ -136,26 +136,26 @@ public final class AircraftSupplyPad {
                 !personalAircraft(level,p.getUUID(),plane) ||
                 FTBChunksAPI.api().getManager().shouldPreventInteraction(p,hand,selected.pos(),Protection.INTERACT_BLOCK,null) ||
                 FTBChunksAPI.api().getManager().shouldPreventInteraction(p,hand,plane.blockPosition(),Protection.INTERACT_ENTITY,plane)) {
-                message(p,"补给条件变化：需本人领地、独立储罐及附近停稳的无人空机。"); return;
+                message(p,"§7[低语] 水箱稳住，空机停近些，再添补给。"); return;
             }
             var inv=tank.getTankInventory(); FluidStack current=inv.getFluid();
             if (current.isEmpty() || current.getAmount()<1000 || !FUEL.equals(BuiltInRegistries.FLUID.getKey(current.getFluid())) || !current.isComponentsPatchEmpty()) {
-                message(p,"储罐需至少1000mB默认组件生物柴油，未转移。"); return;
+                message(p,"§7[低语] 储罐里还差整桶生物柴油，先补满再添。"); return;
             }
             // EngineVehicle checks the normal bucket as an item before fluid fuel.
             int value=Utils.getItemFuelTime(new net.minecraft.world.item.ItemStack(current.getFluid().getBucket()));
             if (value<=0) value=Utils.getFluidFuelTime(current.getFluid());
             int[] fuel=((AircraftSupplyAccessMixin)(Object)plane).xinhuo$fuel(); int index=-1;
             var slots=plane.getInventoryDescription().getSlots(immersive_aircraft.entity.inventory.VehicleInventoryDescription.BOILER);
-            if (value<=0 || fuel==null || fuel.length>32 || slots==null || slots.size()>32) { message(p,"原生燃料规则不可用，未转移。"); return; }
+            if (value<=0 || fuel==null || fuel.length>32 || slots==null || slots.size()>32) { message(p,"§7[低语] 这架飞艇的锅炉眼下接不上柴油。"); return; }
             for(int i=0;i<fuel.length && i<slots.size();i++) if(fuel[i]>=0 && fuel[i]<=1000 && fuel[i]<=Integer.MAX_VALUE-value) { index=i; break; }
-            if (index<0) { message(p,"没有符合原生补油阈值的引擎缓冲，未转移。"); return; }
+            if (index<0) { message(p,"§e[工坊] 飞艇燃料舱尚满，暂不需再添。"); return; }
             int tick=p.getServer().getTickCount();
             VEHICLE_TICK.entrySet().removeIf(x -> x.getValue()!=tick); PLAYER_TICK.entrySet().removeIf(x -> x.getValue()!=tick);
             key=net.minecraft.core.GlobalPos.of(level.dimension(),selected.pos());
             if (VEHICLE_TICK.containsKey(plane.getUUID()) || PLAYER_TICK.containsKey(p.getUUID()) ||
                 VEHICLE_TICK.size()>=CAPACITY || PLAYER_TICK.size()>=CAPACITY || BUSY_PLAYER.contains(p.getUUID()) ||
-                BUSY_PLANE.contains(plane.getUUID()) || BUSY_TANK.contains(key)) { message(p,"补给正在处理，请稍后重选。"); return; }
+                BUSY_PLANE.contains(plane.getUUID()) || BUSY_TANK.contains(key)) { message(p,"§7[低语] 正在添油，稍候片刻再点。"); return; }
             BUSY_PLAYER.add(p.getUUID()); BUSY_PLANE.add(plane.getUUID()); BUSY_TANK.add(key); locked=true;
             VEHICLE_TICK.put(plane.getUUID(),tick); PLAYER_TICK.put(p.getUUID(),tick);
             // FluidStack is final and setAmount is a direct field write in this exact installed API.
@@ -165,9 +165,9 @@ public final class AircraftSupplyPad {
             fuel[index]+=value;
             inv.setFluid(current.isEmpty()?FluidStack.EMPTY:current);
             tank.setChanged();
-            message(p,"已转移1000mB生物柴油，增加"+value+"燃料单位；非机主认证。");
+            message(p,"§e[工坊] 燃料舱已加满 1 桶生物柴油，引擎蓄势待发！");
         } catch (RuntimeException | LinkageError ex) {
-            message(p,committing?"补给状态不确定，请先检查飞机与储罐，不要重复操作。":"补给不可用，未转移。");
+            message(p,committing?"§7[低语] 油路晃了一下，先看看油箱和储罐。":"§7[低语] 暂未添上燃料，储罐原封未动。");
         } finally {
             if (locked) { BUSY_PLAYER.remove(p.getUUID()); BUSY_PLANE.remove(plane.getUUID()); BUSY_TANK.remove(key); }
         }

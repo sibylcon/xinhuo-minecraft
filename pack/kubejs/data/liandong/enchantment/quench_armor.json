@@ -27,11 +27,26 @@
           "type": "minecraft:clamped",
           "value": {
             "type": "minecraft:linear",
-            "base": 0.3,
-            "per_level_above_first": 0.3
+            "base": 0.5,
+            "per_level_above_first": 0.5
           },
           "min": 0.0,
-          "max": 3.0
+          "max": 5.0
+        }
+      },
+      {
+        "id": "liandong:enchantment.quench_armor_toughness",
+        "attribute": "minecraft:generic.armor_toughness",
+        "operation": "add_value",
+        "amount": {
+          "type": "minecraft:clamped",
+          "value": {
+            "type": "minecraft:linear",
+            "base": 0.2,
+            "per_level_above_first": 0.2
+          },
+          "min": 0.0,
+          "max": 2.0
         }
       }
     ]

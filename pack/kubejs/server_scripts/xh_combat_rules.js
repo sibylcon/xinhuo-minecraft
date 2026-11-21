@@ -21,10 +21,21 @@ var XHCombat = (() => {
   var Attributes = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries').ATTRIBUTE;
   var RL = Java.loadClass('net.minecraft.resources.ResourceLocation');
   var cache = new (Java.loadClass('java.util.WeakHashMap'))();
+  var GatewayPearl = Java.loadClass('dev.shadowsoffire.gateways.item.GatePearlItem');
   // BI1：值内仅普通数据；不会经值反向强引用 weak key、物品或属性实例。
   var builds = new (Java.loadClass('java.util.WeakHashMap'))();
   var BUILD_TTL = 300000;
   function real(p) { return p instanceof Player && !(p instanceof Fake); }
+  function pearlStage(stack) {
+    if (stack.isEmpty() || !(stack.getItem() instanceof GatewayPearl)) return 0;
+    var gateway = stack.get(Java.loadClass('dev.shadowsoffire.gateways.GatewayObjects').GATEWAY_COMPONENT);
+    if (!gateway || !gateway.isBound()) return 0;
+    var id = String(gateway.getId());
+    if (id === 'liandong:epoch_rush_normal') return 9;
+    if (id === 'liandong:epoch_rush_hero') return 9;
+    if (id === 'liandong:epoch_rush_mythic') return 9;
+    return 0;
+  }
   function online(p) {
     if (!real(p) || !p.isAlive()) return false;
     var same = new Identity(); same.put(p, true);
@@ -79,7 +90,7 @@ var XHCombat = (() => {
       negativeTermGranularity: 'native_net_amp_stats_attribute_random', inputGestureVerified: false,
       poisonCovered: false, automationCovered: false, unknownAttributionCovered: false,
       laterDamageHealingListenersCovered: false, nativeUnverified: true};
-    out.apothic = {sharedCapacity: Number(Rules.APOTHIC_CAPACITY), attributes: [],
+    out.apothic = {sharedCapacity: Number(Rules.apothicCapacity(stage)), attributes: [],
       nativeUnverified: true, hiddenAbilitiesCovered: false};
     var views = Apothic.views(p), used = 0;
     Rules.APOTHIC_ATTRIBUTES.entrySet().forEach(function(entry) {
@@ -220,6 +231,7 @@ var XHCombat = (() => {
     builds.put(p, copy);
   }
   return {growthLevel: growthLevel, hearthLevel: hearthLevel, quenchLimit: quenchLimit, refresh: refresh, reconcile: reconcile,
+    pearlStage: pearlStage,
     summary: summary, sample: sample, recorded: recorded, remember: remember, clearBuild: function(p) { builds.remove(p); },
     forget: function(p) { builds.remove(p); cache.remove(p); Apothic.forget(p); }, real: real, iron: Iron};
 })();
@@ -233,3 +245,68 @@ NativeEvents.onEvent(XHCombatPriority.HIGHEST, Java.loadClass('io.redspace.irons
 PlayerEvents.loggedOut(e => XHCombat.forget(e.player));
 PlayerEvents.loggedIn(e => XHCombat.refresh(e.player));
 PlayerEvents.respawned(e => { XHCombat.forget(e.player); XHCombat.refresh(e.player); });
+function XHCheckEpochPearlUse(e) {
+  var p = e.getEntity();
+  var stack = typeof e.getItemStack === 'function' ? e.getItemStack() : null;
+  if ((!stack || stack.isEmpty()) && p && typeof e.getHand === 'function') stack = p.getItemInHand(e.getHand());
+  var required = stack ? XHCombat.pearlStage(stack) : 0;
+  if (!required || (XHCombat.real(p) && Number(LDLevel.stage(p)) >= required)) return;
+  e.setCanceled(true);
+  if (typeof e.setCancellationResult === 'function') {
+    e.setCancellationResult(Java.loadClass('net.minecraft.world.InteractionResult').FAIL);
+  }
+  if (XHCombat.real(p)) {
+    p.displayClientMessage(Text.of('§c此物蕴含【十阶·薪传】之力，火候未至尚难驾驭 §7(薪火仪可查晋升条件)'), true);
+  }
+}
+NativeEvents.onEvent(XHCombatPriority.HIGHEST, Java.loadClass('net.neoforged.neoforge.event.entity.player.PlayerInteractEvent$RightClickItem'), XHCheckEpochPearlUse);
+NativeEvents.onEvent(XHCombatPriority.HIGHEST, Java.loadClass('net.neoforged.neoforge.event.entity.player.PlayerInteractEvent$RightClickBlock'), XHCheckEpochPearlUse);
+var XHEpochRush = (() => {
+  var Registry = Java.loadClass('dev.shadowsoffire.gateways.gate.GatewayRegistry').INSTANCE;
+  var rows = {
+    'liandong:epoch_rush_normal': {
+      name: '初纪 · 烬火余响',
+      display: '【初纪·烬火余响】',
+      color: '§6',
+      open: '§e<玩家> §f拉开了 §6【初纪·烬火余响】§f 讨伐之门，旧日霸主再度苏醒！',
+      win: '§e<玩家> §f平息了 §6【初纪·烬火余响】§f，赢得绝世重锻秘宝！'
+    },
+    'liandong:epoch_rush_hero': {
+      name: '中纪 · 群星陨落',
+      display: '【中纪·群星陨落】',
+      color: '§d',
+      open: '§e<玩家> §f撕裂苍穹，唤出 §d【中纪·群星陨落】§f 讨伐之门！',
+      win: '§e<玩家> §f于 §d【中纪·群星陨落】§f 中力挽狂澜，威震云海！'
+    },
+    'liandong:epoch_rush_mythic': {
+      name: '终纪 · 薪火永燃',
+      display: '【终纪·薪火永燃】',
+      color: '§6',
+      open: '§e<玩家> §f高举炽金界珠，开启至高试炼 §6【终纪·薪火永燃】§f！',
+      win: '§e<玩家> §f踏破 §6【终纪·薪火永燃】§f，成为薪火纪元不朽传说！'
+    }
+  };
+  function gateId(gate) {
+    if (!gate.isValid()) return '';
+    return String(Registry['holder(dev.shadowsoffire.placebo.codec.CodecProvider)'](gate.getGateway()).getId());
+  }
+  function announce(p, row) {
+    var player = String(p.getGameProfile().getName());
+    var message = Text.of('§6[薪火] ' + row.replace(/<玩家>/g, player));
+    p.server.players.forEach(target => target.displayClientMessage(message, false));
+  }
+  return {rows: rows, gateId: gateId, announce: announce};
+})();
+NativeEvents.onEvent(XHCombatPriority.HIGHEST, Java.loadClass('dev.shadowsoffire.gateways.event.GateEvent$Opened'), e => {
+  var gate = e.getEntity(), row = XHEpochRush.rows[XHEpochRush.gateId(gate)];
+  if (!row) return;
+  gate.setCustomName(Text.of(row.name));
+  var player = gate.summonerOrClosest();
+  if (player) XHEpochRush.announce(player, row.open);
+});
+NativeEvents.onEvent(XHCombatPriority.HIGHEST, Java.loadClass('dev.shadowsoffire.gateways.event.GateEvent$Completed'), e => {
+  var gate = e.getEntity(), row = XHEpochRush.rows[XHEpochRush.gateId(gate)];
+  if (!row) return;
+  var player = gate.summonerOrClosest();
+  if (player) XHEpochRush.announce(player, row.win);
+});

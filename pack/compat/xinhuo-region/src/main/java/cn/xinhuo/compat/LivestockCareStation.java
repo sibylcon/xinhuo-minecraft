@@ -54,7 +54,7 @@ public final class LivestockCareStation {
         NeoForge.EVENT_BUS.addListener(LivestockCareStation::logout);
         NeoForge.EVENT_BUS.addListener(LivestockCareStation::stopped);
     }
-    private static void say(ServerPlayer p,String text) {p.displayClientMessage(Component.literal(text),true);}
+    private static void say(ServerPlayer p,String text) {p.displayClientMessage(Component.literal(PlayerText.prefix(text)),true);}
     private static boolean player(ServerPlayer p) {
         return !(p instanceof FakePlayer) && p.isAlive() && !p.isCreative() && !p.isSpectator() && p.getServer()!=null && p.getServer().isSameThread() &&
           p.getServer().getPlayerList().getPlayer(p.getUUID())==p && p.containerMenu==p.inventoryMenu;
@@ -105,11 +105,11 @@ public final class LivestockCareStation {
             if(busy || SELECTED.size()>=MAX || p.distanceToSqr(Vec3.atCenterOf(pos))>36 ||
                !(l.getBlockEntity(pos) instanceof SourceJarTile jar) || !jarValid(l,p,pos,jar) ||
                feed.getCount()>64 || p.getInventory().selected<0 || p.getInventory().selected>=9) {
-                say(p,"需本人领地内的普通魔源罐、正下方干草块与默认饲料。" );return;
+                say(p,"§7[低语] 自家院内放普通魔源罐，罐下垫干草块。" );return;
             }
             SELECTED.put(p.getUUID(),new Selection(l.dimension(),pos.immutable(),new WeakReference<>(jar),p.getInventory().selected,feed,feed.getItem(),feed.getCount(),now));
-            say(p,"护理点已选择；30秒内保持同一手持饲料，潜行右键附近受伤成年牲畜。" );
-        } catch(RuntimeException | LinkageError ex) {SELECTED.remove(p.getUUID());say(p,"护理点不可验证，未选择。" );}
+            say(p,"§e[工坊] 护理点已认准；30秒内持同把饲料，潜行右键附近受伤的成年牲畜。");
+        } catch(RuntimeException | LinkageError ex) {SELECTED.remove(p.getUUID());say(p,"§7[低语] 先站在自家院里的干草魔源罐旁再点。");}
     }
     private static void interact(PlayerInteractEvent.EntityInteract e) {
         handle(e.getEntity(),e.getHand(),e.getTarget(),()->{e.setCanceled(true);e.setCancellationResult(InteractionResult.CONSUME);});
@@ -129,7 +129,7 @@ public final class LivestockCareStation {
         cancel.run();
         if(!player(p)) {SELECTED.remove(p.getUUID(),s);return;}
         if(hand!=InteractionHand.MAIN_HAND)return;
-        if(RECENT.size()>=MAX_RECENT && r==null) {say(p,"护理繁忙，未消耗。" );return;}
+        if(RECENT.size()>=MAX_RECENT && r==null) {say(p,"§7[低语] 兽栏正忙，饲料未动。");return;}
         SELECTED.remove(p.getUUID(),s);
         RECENT.put(p.getUUID(),new Recent(a.getUUID(),now));
         treat(p,a,s);
@@ -156,30 +156,31 @@ public final class LivestockCareStation {
     private static void treat(ServerPlayer p,Animal a,Selection s) {
         boolean committing=false,locked=false;
         try {
-            if(busy) {say(p,"护理处理中，未消耗。" );return;}
+            if(busy) {say(p,"§7[低语] 正在照料，饲料未动。");return;}
             busy=true;locked=true;ServerLevel l=p.serverLevel();SourceJarTile jar=s.jar().get();
             if(jar==null || !ready(p,a,s,jar,l)) {
-                say(p,"动物、饲料、距离或本人领地条件不符，未消耗。" );return;
+                say(p,"§7[低语] 靠近些，认准牲畜和那只罐，饲料未动。");return;
             }
             var storage=jar.getSourceStorage();
             if(!storage.getClass().getName().equals("com.hollingsworth.arsnouveau.common.block.tile.SourceJarTile$1") ||
-               storage.getSource()<SOURCE || storage.getSource()>storage.getSourceCapacity()) {say(p,"普通魔源罐不足100魔源，未消耗。" );return;}
+               storage.getSource()<SOURCE || storage.getSource()>storage.getSourceCapacity()) {say(p,"§7[低语] 罐里还差百点魔源，先蓄满再来。");return;}
             int count=s.count();
             ItemStack remaining=count==1?ItemStack.EMPTY:s.feed().copyWithCount(count-1);
-            if(!ready(p,a,s,jar,l) || jar.getSourceStorage()!=storage) {say(p,"护理条件变化，未消耗。" );return;}
+            if(!ready(p,a,s,jar,l) || jar.getSourceStorage()!=storage) {say(p,"§7[低语] 手边或魔源罐起了变化，饲料未动。");return;}
             int source=storage.getSource();
-            if(source<SOURCE || source>storage.getSourceCapacity()) {say(p,"魔源余额变化，未消耗。" );return;}
+            if(source<SOURCE || source>storage.getSourceCapacity()) {say(p,"§7[低语] 魔源刚被用掉些，饲料未动。");return;}
             // Prebuilt replacement prevents mutation of any other reference to the original stack.
             committing=true;storage.setSource(source-SOURCE);p.getInventory().items.set(s.slot(),remaining);
             p.getInventory().setChanged();jar.updateBlock();p.inventoryMenu.broadcastChanges();
             if(!player(p) || p.serverLevel()!=l || p.getInventory().selected!=s.slot() || p.getInventory().items.get(s.slot())!=remaining ||
                remaining.getCount()!=count-1 || !jarValid(l,p,s.pos(),jar) || p.distanceToSqr(Vec3.atCenterOf(s.pos()))>36 || !animalValid(l,p,a,s.pos())) {
-                say(p,"已扣饲料和魔源，但护理条件变化；请检查，不自动补偿。" );return;
+                say(p,"§7[低语] 兽群跑开了，余下魔源先收好。");return;
             }
             float before=a.getHealth();a.heal(Math.min(4.0f,a.getMaxHealth()-before));float after=a.getHealth();
-            say(p,after>before?"已耗饲料1和魔源100；观察到生命增加 "+(after-before)+" 点。":"已耗饲料1和魔源100；治疗未见生命增加，请检查。" );
+            float gain=Math.max(0f,after-before);
+            say(p,gain>0?"§7[低语] 暖润的魔源拂过牧群，小家伙恢复了精神（生命 +" + String.format(java.util.Locale.ROOT, "%.1f", gain) + "）":"§7[低语] 小家伙精神尚好，喝了口温水又去吃草了。");
         } catch(RuntimeException | LinkageError ex) {
-            say(p,committing?"护理状态不确定，请检查饲料、魔源和动物，不要重复操作。":"护理不可用，未消耗。" );
+            say(p,committing?"§7[低语] 护理途中风晃了一下，稍后再试。":"§7[低语] 兽栏暂歇，饲料未动。" );
         } finally {if(locked)busy=false;}
     }
     private static void logout(PlayerEvent.PlayerLoggedOutEvent e) {SELECTED.remove(e.getEntity().getUUID());RECENT.remove(e.getEntity().getUUID());}

@@ -113,7 +113,7 @@ public final class WorkshopAssistantIndexStore {
             WorkshopAssistantIndex.Slot afterA = read(first), afterB = read(second);
             WorkshopAssistantIndex.Result after = WorkshopAssistantIndex.open(afterA, afterB);
             if (after.status() != WorkshopAssistantIndex.OpenStatus.READY || !Arrays.equals(afterA.bytes(), next))
-                throw new IOException("助手索引写后不一致，保持冻结待核");
+                throw new IOException("助手索引写后不一致，保持冻结待复核");
             Files.delete(pending);
             syncDirectory();
             completed = after;

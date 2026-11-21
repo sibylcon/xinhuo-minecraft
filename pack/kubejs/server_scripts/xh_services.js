@@ -20,8 +20,15 @@ var LDServices = (() => {
   function record(p, value) { p.getPersistentData().putString(RECEIPT, JSON.stringify(value)); }
   function cost(base, level) {
     if (!Number.isSafeInteger(base) || base < 0 || base > 1000000) throw Error('服务价格无效');
-    if (!Number.isFinite(level) || level < 1) throw Error('当前等级暂时读不到');
+    if (!Number.isFinite(level) || level < 0) throw Error('当前等级暂时读不到');
     return Math.ceil(base * Math.max(cfg.minimum_multiplier, 1 - cfg.discount_per_level * level));
+  }
+  function firstHuntingFree(p, key) {
+    return key === 'hunting_1' && !!p && !!p.getPersistentData && !p.getPersistentData().getBoolean('xh_hunting1_free_used');
+  }
+  function effectiveCost(p, key, base, level) {
+    if (firstHuntingFree(p, key)) return 0;
+    return cost(base, level);
   }
   function row(p, key) {
     if (LDLevel.isFake(p)) throw Error('请由玩家本人使用旅行服务');
@@ -37,7 +44,7 @@ var LDServices = (() => {
     if (!found) throw Error('目的地暂时不可用，请稍后再试');
     return found;
   }
-  function destination(p, service) {
+  function destination(p, key, service) {
     var point = service.destination;
     if (!point) throw Error('这条路线尚未开放');
     var level = findLevel(p.server, point.dim), x, y, z;
@@ -45,6 +52,10 @@ var LDServices = (() => {
       if (typeof XHResourceWorld === 'undefined') throw Error('资源世界目的地暂时不可用');
       y = Number(XHResourceWorld.requireReady(level));
       x = 0; z = 0;
+    } else if (point.dim === 'liandong:hunting') {
+      if (typeof XHHunting === 'undefined') throw Error('猎场目的地暂时不可用');
+      x = point.x; z = point.z;
+      y = Number(XHHunting.requireLandingY(level, key));
     } else if (point.type === 'spawn') {
       var spawn = level.getSharedSpawnPos();
       x = Number(spawn.getX()); z = Number(spawn.getZ());
@@ -58,8 +69,8 @@ var LDServices = (() => {
     var feet = new Pos(x, y, z), floor = feet.below();
     if (!level.getWorldBorder()['isWithinBounds(net.minecraft.core.BlockPos)'](feet) || y < level.getMinBuildHeight() + 1 || y + 1 >= level.getMaxBuildHeight())
       throw Error('目的地超出可用范围');
-    // 资源世界预热只保证已生成的中心台；查询阶段不读未加载区块，避免主线程等待生成。
-    if (point.dim !== 'liandong:resource' &&
+    // 资源世界与猎场前哨预热已保证中心石台就绪；查询阶段不读未加载区块，避免主线程等待生成。
+    if (point.dim !== 'liandong:resource' && point.dim !== 'liandong:hunting' &&
         (!level.getBlockState(floor).isFaceSturdy(level, floor, Direction.UP) ||
         !level.getFluidState(floor).isEmpty() || !level.getBlockState(feet).isAir() || !level.getBlockState(feet.above()).isAir()))
       throw Error('目的地落脚点不安全，请稍后再试');
@@ -76,7 +87,8 @@ var LDServices = (() => {
     var service = cfg.services[key];
     if (!service) throw Error('没有这项服务');
     var level = LDLevel.level(p), result = {key: key, name: service.name, icon: service.icon,
-      base: service.base, cost: cost(service.base, level), level: level, available: false, reason: ''};
+      base: service.base, cost: effectiveCost(p, key, service.base, level), freeFirst: firstHuntingFree(p, key),
+      level: level, available: false, reason: ''};
     try { row(p, key); result.available = true; }
     catch (err) { result.reason = String(err.message || err); }
     return result;
@@ -85,10 +97,10 @@ var LDServices = (() => {
     if (LDShop.getLedger().pending[String(p.uuid)]) throw Error('有待恢复交易，请重新连接后再使用');
     var prior = receipt(p);
     if (prior && (prior.state === 'paid' || prior.state === 'travelling')) throw Error('还有已付款行程，请先继续行程或退款');
-    var service = row(p, key), point = destination(p, service);
+    var service = row(p, key), point = destination(p, key, service);
     if (at(p, point)) throw Error('你已经在目的地附近');
     var request = {id: String(UUID.randomUUID()), key: key, name: service.name,
-      cost: cost(service.base, LDLevel.level(p)), destination: point, expires: Date.now() + cfg.quote_seconds * 1000};
+      cost: effectiveCost(p, key, service.base, LDLevel.level(p)), destination: point, expires: Date.now() + cfg.quote_seconds * 1000};
     quotes[String(p.uuid)] = request;
     return copy(request);
   }
@@ -97,14 +109,17 @@ var LDServices = (() => {
     if (!request || request.id !== token || Date.now() > request.expires) throw Error('报价已失效，请重新选择路线');
     var prior = receipt(p);
     if (prior && (prior.state === 'paid' || prior.state === 'travelling')) throw Error('还有已付款行程，请先继续行程或退款');
-    var service = row(p, request.key), point = destination(p, service);
-    if (request.cost !== cost(service.base, LDLevel.level(p)) || JSON.stringify(point) !== JSON.stringify(request.destination))
+    var service = row(p, request.key), point = destination(p, request.key, service);
+    if (request.cost !== effectiveCost(p, request.key, service.base, LDLevel.level(p)) || JSON.stringify(point) !== JSON.stringify(request.destination))
       throw Error('价格或目的地已变化，请重新报价');
     if (at(p, point)) throw Error('你已经在目的地附近');
     return copy(request);
   }
   function paid(p, request) {
     var value = copy(request); value.version = 1; value.state = 'paid';
+    if (request.key === 'hunting_1' && request.cost === 0) {
+      p.getPersistentData().putBoolean('xh_hunting1_free_used', true);
+    }
     record(p, value);
   }
   function refundable(p, token) {
@@ -136,7 +151,7 @@ var LDServices = (() => {
   function finish(p, value, saveAdapter, maintenance) {
     // 若上次已传送、尚未来得及确认存盘，则只补存完成标记。
     if (!at(p, value.destination)) {
-      var service = row(p, value.key), point = destination(p, service);
+      var service = row(p, value.key), point = destination(p, value.key, service);
       if (JSON.stringify(point) !== JSON.stringify(value.destination)) throw Error(value.state === 'paid' ? '目的地已变化，可退回原行程费用' : '已派发行程的目的地已变化，请稍后继续或联系维护者');
       var level = findLevel(p.server, point.dim);
       value.state = 'travelling';
@@ -202,7 +217,7 @@ var LDServices = (() => {
     return message;
   }
   return {cfg: cfg, cost: cost, preview: preview, quote: quote, validate: validate, receipt: receipt,
-    checkedDestination: (p, key) => destination(p, row(p, key)),
+    checkedDestination: (p, key) => destination(p, key, row(p, key)),
     paid: paid, refundable: refundable, refunded: refunded, confirm: confirm, refund: refund,
     maintain: maintain,
     forget: p => { delete quotes[String(p.uuid)]; }};

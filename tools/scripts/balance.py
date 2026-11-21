@@ -123,11 +123,17 @@ class Model:
                 else:
                     raise ValueError('未建模淬炼伤害效果：' + effect['type'])
         armor_add = 0
+        toughness_add = 0
         if a['quench']:
             for effect in self.armor_enchant['effects']['minecraft:attributes']:
-                if effect['attribute'] != 'minecraft:generic.armor' or effect['operation'] != 'add_value':
+                if effect['operation'] != 'add_value':
                     raise ValueError('未建模盔甲淬炼效果')
-                armor_add += 4 * level_value(effect['amount'], a['quench'])
+                if effect['attribute'] == 'minecraft:generic.armor':
+                    armor_add += 4 * level_value(effect['amount'], a['quench'])
+                elif effect['attribute'] == 'minecraft:generic.armor_toughness':
+                    toughness_add += 4 * level_value(effect['amount'], a['quench'])
+                else:
+                    raise ValueError('未建模盔甲淬炼效果')
         sharp = 0.5 * w['sharpness'] + 0.5 if w['sharpness'] else 0
         damage = (w['base'] + sharp + wa.get('violent', 0) + 0.12 * stage['combat_level'] + add)
         damage *= (1 + wa.get('murderous', 0)) * multiply
@@ -136,7 +142,7 @@ class Model:
                     speed=w['speed'] * (1 + wa.get('graceful', 0)),
                     giant=wa.get('giant_slaying', 0), piercing=wa.get('piercing', 0),
                     armor=(a['base'] + armor_add + aa.get('ironforged', 0)) * (1 + aa.get('adamantine', 0)),
-                    toughness=a['toughness'] + aa.get('steel_touched', 0), epf=a['epf'],
+                    toughness=a['toughness'] + toughness_add + aa.get('steel_touched', 0), epf=a['epf'],
                     hp=20 + 0.3 * stage['combat_level'] + aa.get('blessed', 0))
 
     def mob_config(self, mob):

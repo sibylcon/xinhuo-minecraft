@@ -1,0 +1,12 @@
+ovenRequiresCookingOil = false
+showIngredientIcon = true
+cowJarMilkPerTick = 1
+compressedCowJarMilkMultiplier = 9.0
+sinkRequiresWater = true
+disallowOvenAutomation = false
+ovenCookTimeMultiplier = 1.0
+allowVeryToastedBread = true
+excludedRecipes = []
+cowJarEnabled = true
+largeCounters = false
+ovenFuelTimeMultiplier = 0.33

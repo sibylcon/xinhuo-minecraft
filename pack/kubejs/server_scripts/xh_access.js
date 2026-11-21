@@ -31,7 +31,7 @@ var LDAccess = (() => {
     if (allowed(p, required)) return;
     e.setCanceled(true);
     if (p instanceof ServerPlayer && !(p instanceof FakePlayer))
-      p.displayClientMessage(Text.of('需要文明' + LDLevel.cfg.stage_names[required] + '，可先持有，晋升后使用。').red(), true);
+      p.displayClientMessage(Text.of('§c此物蕴含【' + LDLevel.cfg.stage_names[required] + '】之力，火候未至尚难驾驭 §7(薪火仪可查晋升条件)').red(), true);
   }
   function rightBlock(e) {
     var p = e.getEntity();
@@ -50,7 +50,7 @@ var LDAccess = (() => {
       var menuBefore = ServerMenus.containerId(p);
       p.server.scheduleInTicks(1, () => {
         if (ServerMenus.containerId(p) === menuBefore && !(p instanceof FakePlayer))
-          p.displayClientMessage(Text.of('手持物品需要文明' + LDLevel.cfg.stage_names[held] + '才能使用。').red(), true);
+          p.displayClientMessage(Text.of('§c此物蕴含【' + LDLevel.cfg.stage_names[held] + '】之力，火候未至尚难驾驭 §7(薪火仪可查晋升条件)').red(), true);
       });
     }
   }

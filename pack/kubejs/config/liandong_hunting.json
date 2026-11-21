@@ -2,7 +2,7 @@
   "version": 1,
   "exploration_rule": "xh6:walk_v1",
   "dimension": "liandong:hunting",
-  "safe_radius": 16,
+  "safe_radius": 18,
   "exploration_walk_cm": 2400,
   "exploration_distance": 20,
   "sample_ticks": 10,
@@ -15,7 +15,46 @@
         "minecraft:zombie",
         "minecraft:husk",
         "minecraft:spider"
-      ]
+      ],
+      "sectors": [
+        {
+          "id": "wilds",
+          "name": "荒野",
+          "min_z": -1000,
+          "max_z": 1000,
+          "loot_table": "liandong:hunting/supply_1",
+          "spawns": [
+            {
+              "type": "minecraft:zombie",
+              "weight": 45,
+              "min": 1,
+              "max": 2
+            },
+            {
+              "type": "minecraft:husk",
+              "weight": 30,
+              "min": 1,
+              "max": 2
+            },
+            {
+              "type": "minecraft:spider",
+              "weight": 25,
+              "min": 1,
+              "max": 2
+            }
+          ]
+        }
+      ],
+      "landing": {
+        "x": -800,
+        "z": 0
+      },
+      "bounds": {
+        "min_x": -1600,
+        "max_x": 0,
+        "min_z": -1000,
+        "max_z": 1000
+      }
     },
     "hunting_2": {
       "stage": 1,
@@ -23,8 +62,54 @@
       "monsters": [
         "minecraft:skeleton",
         "minecraft:stray",
-        "minecraft:bogged"
-      ]
+        "minecraft:bogged",
+        "born_in_chaos_v1:decaying_zombie"
+      ],
+      "sectors": [
+        {
+          "id": "wilds",
+          "name": "荒野",
+          "min_z": -1000,
+          "max_z": 1000,
+          "loot_table": "liandong:hunting/supply_2",
+          "spawns": [
+            {
+              "type": "minecraft:skeleton",
+              "weight": 40,
+              "min": 1,
+              "max": 2
+            },
+            {
+              "type": "minecraft:stray",
+              "weight": 30,
+              "min": 1,
+              "max": 2
+            },
+            {
+              "type": "minecraft:bogged",
+              "weight": 25,
+              "min": 1,
+              "max": 2
+            },
+            {
+              "type": "born_in_chaos_v1:decaying_zombie",
+              "weight": 10,
+              "min": 1,
+              "max": 1
+            }
+          ]
+        }
+      ],
+      "landing": {
+        "x": 800,
+        "z": 0
+      },
+      "bounds": {
+        "min_x": 1,
+        "max_x": 1600,
+        "min_z": -1000,
+        "max_z": 1000
+      }
     },
     "hunting_3": {
       "stage": 2,
@@ -33,8 +118,81 @@
         "minecraft:zombie",
         "minecraft:skeleton",
         "minecraft:creeper",
-        "minecraft:witch"
-      ]
+        "minecraft:witch",
+        "irons_spellbooks:cultist",
+        "irons_spellbooks:necromancer",
+        "born_in_chaos_v1:restless_spirit",
+        "minecraft:wither_skeleton"
+      ],
+      "sectors": [
+        {
+          "id": "wilds",
+          "name": "荒野",
+          "min_z": -2600,
+          "max_z": -1001,
+          "loot_table": "liandong:hunting/supply_3",
+          "spawns": [
+            {
+              "type": "minecraft:zombie",
+              "weight": 25,
+              "min": 1,
+              "max": 2
+            },
+            {
+              "type": "minecraft:skeleton",
+              "weight": 25,
+              "min": 1,
+              "max": 2
+            },
+            {
+              "type": "minecraft:creeper",
+              "weight": 25,
+              "min": 1,
+              "max": 2
+            },
+            {
+              "type": "minecraft:witch",
+              "weight": 18,
+              "min": 1,
+              "max": 2
+            },
+            {
+              "type": "irons_spellbooks:cultist",
+              "weight": 20,
+              "min": 1,
+              "max": 1
+            },
+            {
+              "type": "irons_spellbooks:necromancer",
+              "weight": 10,
+              "min": 1,
+              "max": 1
+            },
+            {
+              "type": "born_in_chaos_v1:restless_spirit",
+              "weight": 25,
+              "min": 1,
+              "max": 1
+            },
+            {
+              "type": "minecraft:wither_skeleton",
+              "weight": 12,
+              "min": 1,
+              "max": 1
+            }
+          ]
+        }
+      ],
+      "landing": {
+        "x": 0,
+        "z": -1800
+      },
+      "bounds": {
+        "min_x": -1600,
+        "max_x": 1600,
+        "min_z": -2600,
+        "max_z": -1001
+      }
     },
     "hunting_4": {
       "stage": 3,
@@ -44,8 +202,87 @@
         "minecraft:spider",
         "minecraft:creeper",
         "minecraft:witch",
-        "minecraft:enderman"
-      ]
+        "minecraft:enderman",
+        "minecraft:cave_spider",
+        "born_in_chaos_v1:decaying_zombie",
+        "mutantmonsters:mutant_zombie",
+        "minecraft:bogged"
+      ],
+      "sectors": [
+        {
+          "id": "wilds",
+          "name": "荒野",
+          "min_z": 1001,
+          "max_z": 2600,
+          "loot_table": "liandong:hunting/supply_4",
+          "spawns": [
+            {
+              "type": "minecraft:skeleton",
+              "weight": 20,
+              "min": 1,
+              "max": 2
+            },
+            {
+              "type": "minecraft:spider",
+              "weight": 20,
+              "min": 1,
+              "max": 2
+            },
+            {
+              "type": "minecraft:creeper",
+              "weight": 20,
+              "min": 1,
+              "max": 2
+            },
+            {
+              "type": "minecraft:witch",
+              "weight": 18,
+              "min": 1,
+              "max": 2
+            },
+            {
+              "type": "minecraft:enderman",
+              "weight": 22,
+              "min": 1,
+              "max": 2
+            },
+            {
+              "type": "minecraft:cave_spider",
+              "weight": 25,
+              "min": 1,
+              "max": 1
+            },
+            {
+              "type": "born_in_chaos_v1:decaying_zombie",
+              "weight": 28,
+              "min": 1,
+              "max": 1
+            },
+            {
+              "type": "mutantmonsters:mutant_zombie",
+              "weight": 12,
+              "min": 1,
+              "max": 1
+            },
+            {
+              "type": "minecraft:bogged",
+              "weight": 13,
+              "min": 1,
+              "max": 1
+            }
+          ]
+        }
+      ],
+      "landing": {
+        "x": 0,
+        "z": 1800
+      },
+      "bounds": {
+        "min_x": -1600,
+        "max_x": 1600,
+        "min_z": 1001,
+        "max_z": 2600
+      }
     },
     "hunting_5": {
       "stage": 4,
@@ -56,7 +293,9 @@
         "minecraft:cave_spider",
         "twilightforest:slime_beetle",
         "twilightforest:helmet_crab",
-        "twilightforest:kobold"
+        "twilightforest:kobold",
+        "irons_spellbooks:cryomancer",
+        "mutantmonsters:mutant_skeleton"
       ],
       "sectors": [
         {
@@ -91,7 +330,7 @@
         {
           "id": "frost",
           "name": "北线 · 霜弩遗迹",
-          "min_z": -1024,
+          "min_z": -2600,
           "max_z": -1,
           "loot_table": "liandong:hunting/supply_6",
           "spawns": [
@@ -106,6 +345,12 @@
               "weight": 40,
               "min": 1,
               "max": 2
+            },
+            {
+              "type": "irons_spellbooks:cryomancer",
+              "weight": 15,
+              "min": 1,
+              "max": 1
             }
           ]
         },
@@ -113,7 +358,7 @@
           "id": "venom",
           "name": "南线 · 瘴箭遗迹",
           "min_z": 0,
-          "max_z": 1024,
+          "max_z": 2600,
           "loot_table": "liandong:hunting/supply_5",
           "spawns": [
             {
@@ -127,24 +372,41 @@
               "weight": 40,
               "min": 1,
               "max": 2
+            },
+            {
+              "type": "mutantmonsters:mutant_skeleton",
+              "weight": 12,
+              "min": 1,
+              "max": 1
             }
           ]
         }
-      ]
+      ],
+      "landing": {
+        "x": 2400,
+        "z": 0
+      },
+      "bounds": {
+        "min_x": 1601,
+        "max_x": 3600,
+        "min_z": -2600,
+        "max_z": 2600
+      }
     },
     "hunting_6": {
       "stage": 5,
       "monsters": [
         "born_in_chaos_v1:door_knight",
         "born_in_chaos_v1:skeleton_thrasher",
-        "born_in_chaos_v1:zombie_bruiser"
+        "born_in_chaos_v1:zombie_bruiser",
+        "mutantmonsters:mutant_enderman"
       ],
       "sectors": [
         {
           "id": "stronghold",
           "name": "重甲荒原",
-          "min_z": -1024,
-          "max_z": 1024,
+          "min_z": -2600,
+          "max_z": 2600,
           "loot_table": "liandong:hunting/stronghold_6",
           "spawns": [
             {
@@ -164,10 +426,81 @@
               "weight": 40,
               "min": 1,
               "max": 1
+            },
+            {
+              "type": "mutantmonsters:mutant_enderman",
+              "weight": 10,
+              "min": 1,
+              "max": 1
             }
           ]
         }
-      ]
+      ],
+      "landing": {
+        "x": -2400,
+        "z": 0
+      },
+      "bounds": {
+        "min_x": -3600,
+        "max_x": -1601,
+        "min_z": -2600,
+        "max_z": 2600
+      }
+    },
+    "hunting_7": {
+      "stage": 7,
+      "loot_table": "liandong:hunting/supply_7",
+      "monsters": [
+        "cataclysm:ignited_revenant",
+        "cataclysm:ignited_berserker",
+        "irons_spellbooks:pyromancer",
+        "born_in_chaos_v1:fallen_chaos_knight"
+      ],
+      "sectors": [
+        {
+          "id": "wilds",
+          "name": "烬界禁地",
+          "min_z": -4200,
+          "max_z": -2601,
+          "loot_table": "liandong:hunting/supply_7",
+          "spawns": [
+            {
+              "type": "cataclysm:ignited_revenant",
+              "weight": 35,
+              "min": 1,
+              "max": 1
+            },
+            {
+              "type": "cataclysm:ignited_berserker",
+              "weight": 35,
+              "min": 1,
+              "max": 1
+            },
+            {
+              "type": "irons_spellbooks:pyromancer",
+              "weight": 25,
+              "min": 1,
+              "max": 1
+            },
+            {
+              "type": "born_in_chaos_v1:fallen_chaos_knight",
+              "weight": 25,
+              "min": 1,
+              "max": 1
+            }
+          ]
+        }
+      ],
+      "landing": {
+        "x": 0,
+        "z": -3400
+      },
+      "bounds": {
+        "min_x": -1600,
+        "max_x": 1600,
+        "min_z": -4200,
+        "max_z": -2601
+      }
     }
   }
 }

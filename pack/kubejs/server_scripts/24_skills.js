@@ -8,6 +8,8 @@ var LDSkills = (() => {
   var Collections = Java.loadClass('java.util.Collections');
   var FakePlayer = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayer');
   var ForestryBridge = Java.loadClass('cn.xinhuo.compat.ForestryBridge');
+  var ItemTags = Java.loadClass('net.minecraft.tags.ItemTags');
+  var MobEffectInstance = Java.loadClass('net.minecraft.world.effect.MobEffectInstance');
   var cfg = JSON.parse(String(JsonIO.readString('kubejs/config/liandong_skills.json')));
   var CATS = Object.keys(cfg.cats);
   function category(cat) { return API.getCategory(RL.parse('liandong:' + cat)).get(); }
@@ -26,7 +28,12 @@ var LDSkills = (() => {
   function bonus(cat, lv, p) {
     lv = Math.min(lv, p ? rewardLimit(p) : cfg.reward_level_caps[cfg.reward_level_caps.length - 1]);
     var c = cfg.cats[cat], out = [];
-    if (cat === 'foraging') out.push({label: '额外原木概率', value: cfg.forestry.extra_chance_per_level * lv, pct: true});
+    if (cat === 'foraging') {
+      out.push({label: '斧掘速度', value: 0.015 * lv, pct: true});
+      out.push({label: '额外原木概率', value: cfg.forestry.extra_chance_per_level * lv, pct: true});
+    }
+    if (cat === 'hunting') out.push({label: '精英与首领伤害', value: 0.006 * lv, pct: true});
+    if (cat === 'alchemy') out.push({label: '药水与酒茶时长', value: Math.min(0.75, 0.015 * lv), pct: true});
     c.per_level.forEach(b => out.push({label: b.label, value: b.amount * lv, pct: !!b.pct}));
     c.per_five.forEach(b => out.push({label: b.label, value: b.amount * Math.floor(lv / 5), pct: !!b.pct}));
     if (c.bounty) out.push({label: '丰收（矿石与成熟作物）', value: c.bounty.chance * lv, pct: true});
@@ -61,6 +68,11 @@ var LDSkills = (() => {
     return rewards(cat, lv, lv + 1).concat(['+' + copper(cat, lv, lv + 1) + ' 铜']).join(' · ');
   }
   function apply(p) {
+    // 旧版伐木/狩猎修饰符作用于全部采掘或全部射击；迁移到限定场景的事件处理。
+    [['foraging','apothic_attributes:mining_speed'], ['hunting','apothic_attributes:arrow_damage']].forEach(row => {
+      var h = Reg.ATTRIBUTE.getHolder(RL.parse(row[1]));
+      if (h.isPresent()) { var inst = p.getAttribute(h.get()); if (inst) inst['removeModifier(net.minecraft.resources.ResourceLocation)'](RL.parse('liandong:skill_' + row[0] + '_l0')); }
+    });
     cfg.arcane_migration.modifiers.forEach(row => {
       var holder = Reg.ATTRIBUTE.getHolder(RL.parse(row.attr));
       if (holder.isPresent()) {
@@ -137,6 +149,19 @@ var LDSkills = (() => {
     p.persistentData.putLong('liandong_skill_copper', Number(p.persistentData.getLong('liandong_skill_copper')) + n);
     var delivered = payPending(p);
     return rewards(cat, oldLv, newLv).concat(['+' + n + ' 铜' + (delivered ? '' : '（整理背包后发放）')]).join(' · ');
+  }
+  function releaseStage(p) {
+    if (LDShop.hasPending(p)) return false;
+    var paid = p.persistentData.getCompound('liandong_skill_reward_levels'), n = 0;
+    CATS.forEach(cat => {
+      var before = Number(paid.getInt(cat)), after = effectiveLevel(p, cat);
+      if (after > before) { n += copper(cat, before, after); paid.putInt(cat, after); }
+    });
+    p.persistentData.put('liandong_skill_reward_levels', paid);
+    if (n > 0) p.persistentData.putLong('liandong_skill_copper', Number(p.persistentData.getLong('liandong_skill_copper')) + n);
+    apply(p);
+    if (n > 0) payPending(p);
+    return true;
   }
   function migrate(p) {
     if (LDShop.hasPending(p)) return;
@@ -290,14 +315,44 @@ var LDSkills = (() => {
     p.setStatusMessage(Text.green('丰收！'));
     console.info('[技能] 丰收 ' + cat);
   }
+  function axeSpeed(e) {
+    var p = e.getEntity();
+    if (!p || !p.isPlayer() || p instanceof FakePlayer || !p.getMainHandItem()['is(net.minecraft.tags.TagKey)'](ItemTags.AXES)) return;
+    e.setNewSpeed(Number(e.getNewSpeed()) * (1 + 0.015 * effectiveLevel(p, 'foraging')));
+  }
+  function huntDamage(e) {
+    var p = e.getSource().actual, mob = e.getEntity();
+    if (!p || !p.isPlayer() || p instanceof FakePlayer || !mob) return;
+    var data = mob.getPersistentData();
+    if (!(typeof LDLevel !== 'undefined' && LDLevel.isBoss(mob)) && !data.getBoolean('apoth.miniboss') && !data.getBoolean('apoth.boss')) return;
+    var amount = Number(e.getNewDamage());
+    if (amount > 0) e.setNewDamage(amount * (1 + 0.006 * effectiveLevel(p, 'hunting')));
+  }
+  function extendDrink(e) {
+    var p = e.getEntity();
+    if (!p || !p.isPlayer() || p instanceof FakePlayer || !p.isUsingItem()) return;
+    var id = String(p.getUseItem().id);
+    if (id !== 'minecraft:potion' && !/^vinery:.*wine$/.test(id) &&
+        !/^herbalbrews:.*(tea|coffee)$/.test(id) &&
+        ['brewinandchewin:beer','brewinandchewin:rice_wine','brewinandchewin:strongroot_ale','brewinandchewin:pale_jane'].indexOf(id) < 0) return;
+    var effect = e.getEffectInstance(), duration = Number(effect.getDuration());
+    if (duration <= 1 || effect.isInfiniteDuration() || !effect.getEffect().value().isBeneficial()) return;
+    var extra = Math.min(0.75, 0.015 * effectiveLevel(p, 'alchemy'));
+    if (extra <= 0) return;
+    var extended = Math.min(2147483647, Math.floor(duration * (1 + extra)));
+    effect.update(new MobEffectInstance(effect.getEffect(), extended, effect.getAmplifier(), effect.isAmbient(), effect.isVisible(), effect.showIcon()));
+  }
   return {cfg: cfg, CATS: CATS, experience: experience, level: level, info: info, bonus: bonus, fmt: fmt, nextText: nextText,
-    apply: apply, onLevel: onLevel, masteryPractice: masteryPractice, migrate: migrate, splitCredit: splitCredit, effectiveLevel: effectiveLevel,
-    rewardLimit: rewardLimit, orderXp: orderXp, orderXpAmount: orderXpAmount, harvest: harvest, payPending: payPending, markPlaced: markPlaced, wasPlaced: wasPlaced, forgetPlaced: forgetPlaced, breakXp: breakXp};
+    apply: apply, onLevel: onLevel, releaseStage: releaseStage, masteryPractice: masteryPractice, migrate: migrate, splitCredit: splitCredit, effectiveLevel: effectiveLevel,
+    rewardLimit: rewardLimit, orderXp: orderXp, orderXpAmount: orderXpAmount, harvest: harvest, axeSpeed: axeSpeed, huntDamage: huntDamage, extendDrink: extendDrink, payPending: payPending, markPlaced: markPlaced, wasPlaced: wasPlaced, forgetPlaced: forgetPlaced, breakXp: breakXp};
 })();
 PlayerEvents.loggedIn(e => { LDSkills.migrate(e.player); LDSkills.apply(e.player); });
 PlayerEvents.respawned(e => LDSkills.apply(e.player));
 BlockEvents.placed(e => LDSkills.markPlaced(e));
 BlockEvents.broken(e => { LDSkills.breakXp(e); LDSkills.harvest(e); });
+NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.event.entity.player.PlayerEvent$BreakSpeed'), e => LDSkills.axeSpeed(e));
+NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.event.entity.living.LivingDamageEvent$Pre'), e => LDSkills.huntDamage(e));
+NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.event.entity.living.MobEffectEvent$Applicable'), e => LDSkills.extendDrink(e));
 
 // 料理多样首作只复用现有烹饪经验与CR1收据；锅/机器取出不推断制作归属。
 var LDCuisine = (() => {

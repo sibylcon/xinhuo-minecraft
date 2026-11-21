@@ -1,3 +1,14 @@
-# 初始即可看到环境温度，便于玩家准备远行。
+# 初始即可看到环境温度，便于玩家准备远行；同时将寒域内衬登记为强力耐暑内衬。
+[Insulation]
+"Insulation Ingredients" = [
+	["minecraft:leather", 1, 1],
+	["cold_sweat:chameleon_molt", 2, 0.0085, "adaptive"],
+	["cold_sweat:hoglin_hide", 0, 2],
+	["cold_sweat:goat_fur", 2, 0],
+	["#minecraft:wool", 1.5, 0],
+	["minecraft:rabbit_hide", 0, 1.5],
+	["kubejs:frost_lining", 0, 3]
+]
+
 ["Item Functions"]
 "Require Thermometer" = false

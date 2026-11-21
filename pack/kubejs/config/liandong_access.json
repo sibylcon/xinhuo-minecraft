@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "说明": "使用端分项；required_stage为LDLevel.stage零基索引。所列设备的玩家放置及右键入口沿现有检查；持续生产仅机械压机已实现提交核权，其他缓存、共有人和自动化未封口。",
+  "version": 2,
+  "说明": "使用端阶位表。持有、交易、已放设备与旧存物品保留；穿戴、放置和右键按阶位放行。",
   "items": [
     {
       "required_stage": 1,
@@ -11,13 +11,7 @@
         "create:windmill_bearing",
         "create:mechanical_harvester",
         "create:mechanical_plough",
-        "create:mechanical_saw"
-      ],
-      "依据": "XH1现行文明表开拓的风车、研磨、压制与农机；持有和原料零件仍允许"
-    },
-    {
-      "required_stage": 1,
-      "ids": [
+        "create:mechanical_saw",
         "minecraft:diamond_helmet",
         "minecraft:diamond_chestplate",
         "minecraft:diamond_leggings",
@@ -28,7 +22,7 @@
         "minecraft:diamond_shovel",
         "minecraft:diamond_hoe"
       ],
-      "依据": "XH1现行文明表开拓的钻石类装备；本批只证手持穿戴与近战入口"
+      "依据": "二阶开拓的钻石装备、风车、研磨、压制与农机入口"
     },
     {
       "required_stage": 2,
@@ -38,74 +32,412 @@
         "create:mechanical_drill",
         "create:mechanical_crafter",
         "create:deployer",
-        "create:blaze_burner"
+        "create:blaze_burner",
+        "ars_nouveau:apprentice_spell_book",
+        "irons_spellbooks:scroll_forge",
+        "immersive_aircraft:airship",
+        "immersive_aircraft:engine",
+        "immersive_aircraft:gyroscope",
+        "mekanismtools:osmium_helmet",
+        "mekanismtools:osmium_chestplate",
+        "mekanismtools:osmium_leggings",
+        "mekanismtools:osmium_boots",
+        "mekanismtools:osmium_sword",
+        "mekanismtools:osmium_axe",
+        "mekanismtools:osmium_pickaxe",
+        "mekanismtools:osmium_shovel",
+        "mekanismtools:osmium_hoe",
+        "mekanismtools:osmium_paxel"
       ],
-      "依据": "XH14精工批量搅拌、鼓风加工、钻探和装配；原生配方与既有高阶使用保留，持续生产归属覆盖仍仅压机已实现"
+      "依据": "三阶精工的机械美食、法术研究、轻艇与锇制装备入口"
     },
     {
-      "required_stage": 2,
+      "required_stage": 3,
       "ids": [
-        "ars_nouveau:apprentice_spell_book",
-        "irons_spellbooks:scroll_forge"
+        "apothic_enchanting:library",
+        "sophisticatedbackpacks:stack_upgrade_tier_2",
+        "sophisticatedstorage:stack_upgrade_tier_2",
+        "ars_elemental:air_boots",
+        "ars_elemental:air_boots_heavy",
+        "ars_elemental:air_chestplate",
+        "ars_elemental:air_focus",
+        "ars_elemental:air_hat",
+        "ars_elemental:air_helmet",
+        "ars_elemental:air_hood",
+        "ars_elemental:air_leggings",
+        "ars_elemental:air_leggings_heavy",
+        "ars_elemental:air_pants",
+        "ars_elemental:air_robes",
+        "ars_elemental:air_shoes",
+        "ars_elemental:air_tunic",
+        "ars_elemental:aqua_boots",
+        "ars_elemental:aqua_boots_heavy",
+        "ars_elemental:aqua_chestplate",
+        "ars_elemental:aqua_hat",
+        "ars_elemental:aqua_helmet",
+        "ars_elemental:aqua_hood",
+        "ars_elemental:aqua_leggings",
+        "ars_elemental:aqua_leggings_heavy",
+        "ars_elemental:aqua_pants",
+        "ars_elemental:aqua_robes",
+        "ars_elemental:aqua_shoes",
+        "ars_elemental:aqua_tunic",
+        "ars_elemental:earth_boots",
+        "ars_elemental:earth_boots_heavy",
+        "ars_elemental:earth_chestplate",
+        "ars_elemental:earth_focus",
+        "ars_elemental:earth_hat",
+        "ars_elemental:earth_helmet",
+        "ars_elemental:earth_hood",
+        "ars_elemental:earth_leggings",
+        "ars_elemental:earth_leggings_heavy",
+        "ars_elemental:earth_pants",
+        "ars_elemental:earth_robes",
+        "ars_elemental:earth_shoes",
+        "ars_elemental:earth_tunic",
+        "ars_elemental:fire_boots",
+        "ars_elemental:fire_boots_heavy",
+        "ars_elemental:fire_chestplate",
+        "ars_elemental:fire_focus",
+        "ars_elemental:fire_hat",
+        "ars_elemental:fire_helmet",
+        "ars_elemental:fire_hood",
+        "ars_elemental:fire_leggings",
+        "ars_elemental:fire_leggings_heavy",
+        "ars_elemental:fire_pants",
+        "ars_elemental:fire_robes",
+        "ars_elemental:fire_shoes",
+        "ars_elemental:fire_tunic",
+        "ars_elemental:necrotic_focus",
+        "ars_elemental:water_focus"
       ],
-      "依据": "XH14精工低阶法术研究；学徒书保留原生升级与法术，卷轴锻造保留原生墨水及媒介"
+      "依据": "四阶启灵的神化图书馆、二级扩容与元素法袍、进阶魔符入口"
     },
     {
       "required_stage": 4,
       "ids": [
         "mekanism:metallurgic_infuser",
-        "mekanism:enrichment_chamber"
+        "mekanism:enrichment_chamber",
+        "productivebees:spawn_egg_configurable_bee",
+        "ars_nouveau:agronomic_sourcelink",
+        "irons_spellbooks:nature_rune",
+        "irons_spellbooks:affinity_ring_nature",
+        "productivebees:advanced_acacia_beehive",
+        "productivebees:advanced_acacia_canvas_beehive",
+        "productivebees:advanced_aspen_canvas_beehive",
+        "productivebees:advanced_atmospheric_aspen_beehive",
+        "productivebees:advanced_atmospheric_grimwood_beehive",
+        "productivebees:advanced_atmospheric_kousa_beehive",
+        "productivebees:advanced_atmospheric_morado_beehive",
+        "productivebees:advanced_atmospheric_rosewood_beehive",
+        "productivebees:advanced_atmospheric_yucca_beehive",
+        "productivebees:advanced_autumnity_maple_beehive",
+        "productivebees:advanced_bamboo_beehive",
+        "productivebees:advanced_bamboo_canvas_beehive",
+        "productivebees:advanced_biomesoplenty_dead_beehive",
+        "productivebees:advanced_biomesoplenty_fir_beehive",
+        "productivebees:advanced_biomesoplenty_hellbark_beehive",
+        "productivebees:advanced_biomesoplenty_jacaranda_beehive",
+        "productivebees:advanced_biomesoplenty_magic_beehive",
+        "productivebees:advanced_biomesoplenty_mahogany_beehive",
+        "productivebees:advanced_biomesoplenty_palm_beehive",
+        "productivebees:advanced_biomesoplenty_redwood_beehive",
+        "productivebees:advanced_biomesoplenty_umbran_beehive",
+        "productivebees:advanced_biomesoplenty_willow_beehive",
+        "productivebees:advanced_birch_beehive",
+        "productivebees:advanced_birch_canvas_beehive",
+        "productivebees:advanced_cherry_beehive",
+        "productivebees:advanced_cherry_canvas_beehive",
+        "productivebees:advanced_comb_canvas_beehive",
+        "productivebees:advanced_concrete_canvas_beehive",
+        "productivebees:advanced_crimson_beehive",
+        "productivebees:advanced_crimson_canvas_beehive",
+        "productivebees:advanced_dark_oak_beehive",
+        "productivebees:advanced_dark_oak_canvas_beehive",
+        "productivebees:advanced_dead_canvas_beehive",
+        "productivebees:advanced_driftwood_canvas_beehive",
+        "productivebees:advanced_fir_canvas_beehive",
+        "productivebees:advanced_grimwood_canvas_beehive",
+        "productivebees:advanced_hellbark_canvas_beehive",
+        "productivebees:advanced_jacaranda_canvas_beehive",
+        "productivebees:advanced_jungle_beehive",
+        "productivebees:advanced_jungle_canvas_beehive",
+        "productivebees:advanced_kousa_canvas_beehive",
+        "productivebees:advanced_magic_canvas_beehive",
+        "productivebees:advanced_mahogany_canvas_beehive",
+        "productivebees:advanced_mangrove_beehive",
+        "productivebees:advanced_mangrove_canvas_beehive",
+        "productivebees:advanced_maple_canvas_beehive",
+        "productivebees:advanced_oak_beehive",
+        "productivebees:advanced_oak_canvas_beehive",
+        "productivebees:advanced_palm_canvas_beehive",
+        "productivebees:advanced_redwood_canvas_beehive",
+        "productivebees:advanced_regions_unexplored_baobab_beehive",
+        "productivebees:advanced_regions_unexplored_blackwood_beehive",
+        "productivebees:advanced_regions_unexplored_blue_bioshroom_beehive",
+        "productivebees:advanced_regions_unexplored_cobalt_beehive",
+        "productivebees:advanced_regions_unexplored_cypress_beehive",
+        "productivebees:advanced_regions_unexplored_dead_beehive",
+        "productivebees:advanced_regions_unexplored_eucalyptus_beehive",
+        "productivebees:advanced_regions_unexplored_green_bioshroom_beehive",
+        "productivebees:advanced_regions_unexplored_joshua_beehive",
+        "productivebees:advanced_regions_unexplored_kapok_beehive",
+        "productivebees:advanced_regions_unexplored_larch_beehive",
+        "productivebees:advanced_regions_unexplored_magnolia_beehive",
+        "productivebees:advanced_regions_unexplored_maple_beehive",
+        "productivebees:advanced_regions_unexplored_mauve_beehive",
+        "productivebees:advanced_regions_unexplored_palm_beehive",
+        "productivebees:advanced_regions_unexplored_pine_beehive",
+        "productivebees:advanced_regions_unexplored_pink_bioshroom_beehive",
+        "productivebees:advanced_regions_unexplored_redwood_beehive",
+        "productivebees:advanced_regions_unexplored_socotra_beehive",
+        "productivebees:advanced_regions_unexplored_willow_beehive",
+        "productivebees:advanced_regions_unexplored_yellow_bioshroom_beehive",
+        "productivebees:advanced_river_canvas_beehive",
+        "productivebees:advanced_rosewood_canvas_beehive",
+        "productivebees:advanced_snake_block_beehive",
+        "productivebees:advanced_snake_block_canvas_beehive",
+        "productivebees:advanced_spruce_beehive",
+        "productivebees:advanced_spruce_canvas_beehive",
+        "productivebees:advanced_umbran_canvas_beehive",
+        "productivebees:advanced_upgrade_aquatic_driftwood_beehive",
+        "productivebees:advanced_upgrade_aquatic_river_beehive",
+        "productivebees:advanced_warped_beehive",
+        "productivebees:advanced_warped_canvas_beehive",
+        "productivebees:advanced_willow_canvas_beehive",
+        "productivebees:advanced_wisteria_canvas_beehive",
+        "productivebees:advanced_yucca_canvas_beehive",
+        "productivebees:expansion_box_acacia",
+        "productivebees:expansion_box_acacia_canvas",
+        "productivebees:expansion_box_aspen_canvas",
+        "productivebees:expansion_box_atmospheric_aspen",
+        "productivebees:expansion_box_atmospheric_grimwood",
+        "productivebees:expansion_box_atmospheric_kousa",
+        "productivebees:expansion_box_atmospheric_morado",
+        "productivebees:expansion_box_atmospheric_rosewood",
+        "productivebees:expansion_box_atmospheric_yucca",
+        "productivebees:expansion_box_autumnity_maple",
+        "productivebees:expansion_box_bamboo",
+        "productivebees:expansion_box_bamboo_canvas",
+        "productivebees:expansion_box_biomesoplenty_dead",
+        "productivebees:expansion_box_biomesoplenty_fir",
+        "productivebees:expansion_box_biomesoplenty_hellbark",
+        "productivebees:expansion_box_biomesoplenty_jacaranda",
+        "productivebees:expansion_box_biomesoplenty_magic",
+        "productivebees:expansion_box_biomesoplenty_mahogany",
+        "productivebees:expansion_box_biomesoplenty_palm",
+        "productivebees:expansion_box_biomesoplenty_redwood",
+        "productivebees:expansion_box_biomesoplenty_umbran",
+        "productivebees:expansion_box_biomesoplenty_willow",
+        "productivebees:expansion_box_birch",
+        "productivebees:expansion_box_birch_canvas",
+        "productivebees:expansion_box_cherry",
+        "productivebees:expansion_box_cherry_canvas",
+        "productivebees:expansion_box_comb_canvas",
+        "productivebees:expansion_box_concrete_canvas",
+        "productivebees:expansion_box_crimson",
+        "productivebees:expansion_box_crimson_canvas",
+        "productivebees:expansion_box_dark_oak",
+        "productivebees:expansion_box_dark_oak_canvas",
+        "productivebees:expansion_box_dead_canvas",
+        "productivebees:expansion_box_driftwood_canvas",
+        "productivebees:expansion_box_fir_canvas",
+        "productivebees:expansion_box_grimwood_canvas",
+        "productivebees:expansion_box_hellbark_canvas",
+        "productivebees:expansion_box_jacaranda_canvas",
+        "productivebees:expansion_box_jungle",
+        "productivebees:expansion_box_jungle_canvas",
+        "productivebees:expansion_box_kousa_canvas",
+        "productivebees:expansion_box_magic_canvas",
+        "productivebees:expansion_box_mahogany_canvas",
+        "productivebees:expansion_box_mangrove",
+        "productivebees:expansion_box_mangrove_canvas",
+        "productivebees:expansion_box_maple_canvas",
+        "productivebees:expansion_box_oak",
+        "productivebees:expansion_box_oak_canvas",
+        "productivebees:expansion_box_palm_canvas",
+        "productivebees:expansion_box_redwood_canvas",
+        "productivebees:expansion_box_regions_unexplored_baobab",
+        "productivebees:expansion_box_regions_unexplored_blackwood",
+        "productivebees:expansion_box_regions_unexplored_blue_bioshroom",
+        "productivebees:expansion_box_regions_unexplored_cobalt",
+        "productivebees:expansion_box_regions_unexplored_cypress",
+        "productivebees:expansion_box_regions_unexplored_dead",
+        "productivebees:expansion_box_regions_unexplored_eucalyptus",
+        "productivebees:expansion_box_regions_unexplored_green_bioshroom",
+        "productivebees:expansion_box_regions_unexplored_joshua",
+        "productivebees:expansion_box_regions_unexplored_kapok",
+        "productivebees:expansion_box_regions_unexplored_larch",
+        "productivebees:expansion_box_regions_unexplored_magnolia",
+        "productivebees:expansion_box_regions_unexplored_maple",
+        "productivebees:expansion_box_regions_unexplored_mauve",
+        "productivebees:expansion_box_regions_unexplored_palm",
+        "productivebees:expansion_box_regions_unexplored_pine",
+        "productivebees:expansion_box_regions_unexplored_pink_bioshroom",
+        "productivebees:expansion_box_regions_unexplored_redwood",
+        "productivebees:expansion_box_regions_unexplored_socotra",
+        "productivebees:expansion_box_regions_unexplored_willow",
+        "productivebees:expansion_box_regions_unexplored_yellow_bioshroom",
+        "productivebees:expansion_box_river_canvas",
+        "productivebees:expansion_box_rosewood_canvas",
+        "productivebees:expansion_box_snake_block",
+        "productivebees:expansion_box_snake_block_canvas",
+        "productivebees:expansion_box_spruce",
+        "productivebees:expansion_box_spruce_canvas",
+        "productivebees:expansion_box_umbran_canvas",
+        "productivebees:expansion_box_upgrade_aquatic_driftwood",
+        "productivebees:expansion_box_upgrade_aquatic_river",
+        "productivebees:expansion_box_warped",
+        "productivebees:expansion_box_warped_canvas",
+        "productivebees:expansion_box_willow_canvas",
+        "productivebees:expansion_box_wisteria_canvas",
+        "productivebees:expansion_box_yucca_canvas"
       ],
-      "依据": "五阶基础工业关键设备：本人放置和右键沿现有使用端检查；持有、交易和普通原料生产不锁，持续生产与已有机器缓存未覆盖。"
+      "依据": "五阶远征的工业灌注、富集与普通产矿蜂、铁魔法土系护身入口"
     },
     {
       "required_stage": 5,
       "ids": [
+        "ae2:controller",
+        "ae2:drive",
+        "ae2:terminal",
+        "ae2:crafting_terminal",
+        "ae2:charger",
+        "ae2:inscriber",
+        "ae2:energy_acceptor",
+        "ae2:energy_cell",
         "mekanism:basic_enriching_factory",
-        "mekanism:advanced_enriching_factory"
+        "mekanism:advanced_enriching_factory",
+        "mekanism:elite_enriching_factory",
+        "mekanism:ultimate_enriching_factory",
+        "kubejs:hearth",
+        "artifacts:helium_flamingo"
       ],
-      "依据": "六阶富集工厂：仅列举真实玩家放置和右键入口；持续生产、自动输入与共享归属未覆盖。"
+      "依据": "六阶御能的 ME 基础仓储、富集工厂、心火炉与真飞行入口"
     },
     {
       "required_stage": 6,
       "ids": [
-        "ae2:crafting_unit",
+        "ae2:pattern_provider",
+        "ae2:cable_pattern_provider",
         "ae2:molecular_assembler",
-        "ae2:pattern_provider"
+        "ae2:crafting_unit",
+        "ae2:crafting_accelerator",
+        "ae2:1k_crafting_storage",
+        "ae2:4k_crafting_storage",
+        "ae2:16k_crafting_storage",
+        "ae2:64k_crafting_storage",
+        "ae2:256k_crafting_storage",
+        "sophisticatedbackpacks:stack_upgrade_tier_3",
+        "sophisticatedbackpacks:stack_upgrade_tier_4",
+        "sophisticatedstorage:stack_upgrade_tier_3",
+        "sophisticatedstorage:stack_upgrade_tier_4",
+        "productivebees:heated_centrifuge",
+        "productivebees:powered_centrifuge",
+        "productivebees:incubator",
+        "productivebees:breeding_chamber",
+        "productivebees:gene_indexer"
       ],
-      "依据": "七阶自动合成的列举方块，仅玩家放置和右键入口；网络请求、其他接口、共享及旧资产运行未纳管。"
+      "依据": "七阶破界的 ME 自动合成、三四级扩容与高阶产矿蜂入口"
+    },
+    {
+      "required_stage": 7,
+      "ids": [
+        "fluxnetworks:flux_core",
+        "fluxnetworks:flux_controller",
+        "fluxnetworks:flux_plug",
+        "fluxnetworks:flux_point",
+        "fluxnetworks:basic_flux_storage",
+        "fluxnetworks:herculean_flux_storage",
+        "fluxnetworks:gargantuan_flux_storage",
+        "ae2wtlib:wireless_universal_terminal",
+        "mekanism:digital_miner",
+        "mekanism:quantum_entangloporter",
+        "mekanism:teleporter"
+      ],
+      "依据": "八阶化境的无限电网、无线通用终端、数字矿机与量子传送入口"
+    },
+    {
+      "required_stage": 8,
+      "ids": [
+        "mekanismgenerators:fission_reactor_casing",
+        "mekanismgenerators:fusion_reactor_controller",
+        "mekanism:mekasuit_helmet",
+        "mekanism:mekasuit_bodyarmor",
+        "mekanism:mekasuit_pants",
+        "mekanism:mekasuit_boots",
+        "mekanism:meka_tool",
+        "mekanism:ultimate_control_circuit",
+        "mekanism:portable_teleporter"
+      ],
+      "依据": "九阶登极的裂变聚变、能源甲整机件与终极电路入口"
     }
   ],
   "iron_spells": {
     "irons_spellbooks:heal": {
       "required_stage": 1,
-      "依据": "开拓基础辅助法术；本批治疗卷轴局部入口"
+      "依据": "开拓基础辅助法术"
+    },
+    "irons_spellbooks:angel_wing": {
+      "required_stage": 5,
+      "依据": "六阶御能起的短时真飞行法术"
     }
   },
   "ars_parts": {
     "ars_nouveau:glyph_heal": {
       "required_stage": 1,
-      "依据": "开拓基础组合/辅助；Ars原生治疗为TWO，本批自我治疗收包路径"
+      "依据": "开拓基础组合法术"
     },
     "ars_nouveau:glyph_harvest": {
       "required_stage": 1,
-      "依据": "XH14开拓生产辅助：土之精华与铁锄学习，配合新手书触碰收获；不替代本人研究"
+      "依据": "开拓生产辅助法术"
+    },
+    "ars_nouveau:glyph_glide": {
+      "required_stage": 2,
+      "依据": "三阶精工轻滑翔魔符"
+    },
+    "ars_nouveau:glyph_leap": {
+      "required_stage": 2,
+      "依据": "三阶精工弹射飞跃魔符"
+    },
+    "ars_nouveau:glyph_launch": {
+      "required_stage": 2,
+      "依据": "三阶精工弹射升空魔符"
+    },
+    "ars_nouveau:glyph_bounce": {
+      "required_stage": 2,
+      "依据": "三阶精工弹跳缓冲魔符"
     }
   },
   "dimensions": {
     "minecraft:the_nether": {
       "required_stage": 2,
-      "依据": "XH14沿用十阶总设计：精工（三阶）起进入下界；已证三阶以上沿用原传送门和物资来源"
+      "依据": "三阶精工起进入下界"
+    },
+    "twilightforest:twilight_forest": {
+      "required_stage": 2,
+      "依据": "三阶精工起进入暮色森林"
+    },
+    "undergarden:undergarden": {
+      "required_stage": 3,
+      "依据": "四阶启灵起进入幽暗花园"
+    },
+    "minecraft:the_end": {
+      "required_stage": 6,
+      "依据": "七阶破界起进入末地"
+    },
+    "liandong:hunting": {
+      "required_stage": 0,
+      "依据": "猎场大门与各区分层规则另行执行"
+    },
+    "liandong:resource": {
+      "required_stage": 0,
+      "依据": "资源世界入口与重置规则另行执行"
     }
   },
-  "unproven": [
-    "背包换装与已穿效果",
-    "远程与被动伤害",
-    "其他法术及自动施法",
-    "持续生产/缓存/共享/自动请求",
-    "区域原生生成与掉落",
-    "冶金灌注机与富集室的持续运行、已有机器、自动输入和共享归属",
-    "富集工厂持续生产、自动输入和共享归属；AE2普通存取与网络权限未纳管",
-    "AE2自动合成请求者及网络归属、其他接口、持续运行和失权未纳管"
+  "limits": [
+    "穿戴与手持效果由装备桥处理",
+    "维度拦截沿用跨维度事件",
+    "设备持续生产仅机械压机接入既有生产门"
   ]
 }

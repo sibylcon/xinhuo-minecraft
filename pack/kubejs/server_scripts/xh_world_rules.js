@@ -4,6 +4,7 @@ var XHWorldRules = (() => {
   var cfg = JsonIO.read('kubejs/config/liandong_worlds.json');
   var access = JSON.parse(String(JsonIO.readString('kubejs/config/liandong_access.json')));
   var Player = Java.loadClass('net.minecraft.server.level.ServerPlayer');
+  var Fake = Java.loadClass('net.neoforged.neoforge.common.util.FakePlayer');
   var MobEffects = Java.loadClass('net.minecraft.world.effect.MobEffects');
   var CompoundTag = Java.loadClass('net.minecraft.nbt.CompoundTag');
   var Result = Java.loadClass('net.neoforged.neoforge.event.entity.living.MobEffectEvent$Applicable$Result');
@@ -38,7 +39,41 @@ var XHWorldRules = (() => {
     if (cfg.prevent_raids && home(p.level)) p.removeEffect(MobEffects.RAID_OMEN);
   }
 
-  // 原生跨维度事件覆盖传送门及其他正常 changeDimension 入口；既有高阶按本人有效阶位放行。
+  function protectedDimension(level) {
+    var id = String(level.dimension);
+    return id === 'liandong:hunting' || id === 'liandong:resource';
+  }
+
+  function denyPlace(e) {
+    var p = e.entity;
+    if (!protectedDimension(e.level) || !(p instanceof Player)) return;
+    var id = String(e.block.id);
+    if (id.indexOf('waystones:') !== 0) return;
+    p.displayClientMessage(Text.of('§7[低语] 此地地脉紊乱，石碑无法扎根；请借营地归途石碑往返主城。'), false);
+    e.cancel();
+  }
+
+  function command(e) {
+    var source = e.getParseResults().getContext().getSource();
+    var p = source ? source.getPlayer() : null;
+    if (!(p instanceof Player) || p instanceof Fake) return;
+    var cmd = String(e.getParseResults().getReader().getString() || '').trim().toLowerCase();
+    cmd = cmd.replace(/^\//, '').replace(/^ftbessentials:/, '');
+    var cut = cmd.indexOf(' ');
+    var name = cut < 0 ? cmd : cmd.substring(0, cut);
+    if (name === 'enderchest' || name === 'ec') {
+      if (typeof LDAccess === 'undefined' || !LDAccess.allowed(p, 2)) {
+        e.setCanceled(true);
+        p.displayClientMessage(Text.of('§c随身密匣需先点燃【三阶·精工】§7（薪火仪可查晋升条件）'), false);
+      }
+      return;
+    }
+    if (name !== 'rtp' || !protectedDimension(p.level)) return;
+    e.setCanceled(true);
+    p.displayClientMessage(Text.of('§7[低语] 此地岔路被雾封住，先回营地石碑再启程。'), false);
+  }
+
+  // 原生跨维度事件覆盖传送门及其他正常 changeDimension 入口；老玩家保留有效阶位。
   var dimNames = (JsonIO.read('kubejs/config/liandong_menu.json') || {}).dim_names || {};
   function travel(e) {
     var p = e.getEntity();
@@ -48,7 +83,7 @@ var XHWorldRules = (() => {
     if (!rule || Number(LDLevel.stage(p)) >= Number(rule.required_stage)) return;
     e.setCanceled(true);
     var dimLabel = dimNames[dimId] || dimId;
-    p.displayClientMessage(Text.of('进入' + dimLabel + '需要文明' + LDLevel.cfg.stage_names[Number(rule.required_stage)] + '，请先在文明手册完成晋升。').red(), true);
+    p.displayClientMessage(Text.of('§c前方迷雾尚浓，踏入【' + dimLabel + '】需达【' + LDLevel.cfg.stage_names[Number(rule.required_stage)] + '】'), true);
   }
 
   function tick(server) {
@@ -58,9 +93,12 @@ var XHWorldRules = (() => {
   }
 
   return {cfg: cfg, home: home, explosion: explosion, applicable: applicable,
-    stopRaids: stopRaids, clearOmen: clearOmen, travel: travel, tick: tick};
+    stopRaids: stopRaids, clearOmen: clearOmen, travel: travel, denyPlace: denyPlace, command: command, tick: tick};
 })();
-NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent'), e => XHWorldRules.travel(e));
+var XHWorldRulesPriority = Java.loadClass('net.neoforged.bus.api.EventPriority');
+NativeEvents.onEvent(XHWorldRulesPriority.HIGHEST, Java.loadClass('net.neoforged.neoforge.event.CommandEvent'), e => XHWorldRules.command(e));
+NativeEvents.onEvent(XHWorldRulesPriority.HIGHEST, Java.loadClass('net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent'), e => XHWorldRules.travel(e));
+BlockEvents.placed(e => XHWorldRules.denyPlace(e));
 NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.event.level.ExplosionEvent$Detonate'), e => XHWorldRules.explosion(e));
 NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.event.entity.living.MobEffectEvent$Applicable'), e => XHWorldRules.applicable(e));
 PlayerEvents.loggedIn(e => XHWorldRules.clearOmen(e.player));

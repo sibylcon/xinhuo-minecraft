@@ -1,9 +1,6 @@
-// 助手搬迁不创建物品；需先在原设备空仓确认。
-// 与本地兼容JAR同批接入；实际游戏运行仍须另验。
+// W8：六步 /assistant_move 与 /assistant_move_cancel 已废止，改为空手或持扳手潜行右键空炉直接打包回收。
 ServerEvents.commandRegistry(e=>{
   var Move=Java.loadClass('cn.xinhuo.region.WorkshopAssistantMove');
-  e.register(e.commands.literal('assistant_move').executes(c=>Move.resume(c.source.getPlayerOrException())));
-  e.register(e.commands.literal('assistant_move_cancel').executes(c=>Move.cancel(c.source.getPlayerOrException())));
   e.register(e.commands.literal('assistant_sites').executes(c=>Move.sites(c.source.getPlayerOrException())));
   var Int=Java.loadClass('com.mojang.brigadier.arguments.IntegerArgumentType'), C=e.commands;
   e.register(C.literal('assistant_reconcile').then(C.argument('x',Int.integer(-30000000,30000000))

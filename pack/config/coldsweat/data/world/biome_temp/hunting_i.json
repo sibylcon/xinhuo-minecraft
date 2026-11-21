@@ -1,0 +1,6 @@
+{
+  "biomes": ["liandong:hunting"],
+  "min_temp": 0.95,
+  "max_temp": 1.05,
+  "units": "mc"
+}

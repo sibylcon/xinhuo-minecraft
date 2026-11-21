@@ -1,0 +1,19 @@
+{
+  "name": "共享工坊：机器登记与队员交接",
+  "icon": "mekanism:metallurgic_infuser",
+  "category": "patchouli:07_alliance",
+  "sortnum": 32,
+  "read_by_default": true,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "造好了昂贵的冶金灌注机、富集工厂或应用能源核心，想让队友一起顺畅使用？$(br2)只需$(6)潜行空手右键$()对应高阶机器，即可打开共享工坊面板，一键开启$(2)队伍共用$()！",
+      "title": "高阶机器一键队伍共享"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "打开$(6)薪火仪 → 同盟工坊$()，可远程一览名下全部已登记机器的坐标与共用状态。$(br2)若你想把整条产线托付给队友打理，在面板中一键即可完成机器交接，分工清晰不打架！",
+      "title": "远程总览与无缝交接"
+    }
+  ]
+}

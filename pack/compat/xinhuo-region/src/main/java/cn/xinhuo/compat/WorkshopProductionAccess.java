@@ -51,13 +51,13 @@ public final class WorkshopProductionAccess {
     private static CompoundTag evaluate(BlockEntity tile, boolean advanceSearch) {
         boolean supported = supported(tile);
         if (!supported || !WorkshopMenuAccess.managed(tile)) {
-            return result(supported, false, true, "UNMANAGED", "不纳入薪火生产资格管理；沿原有原生规则。");
+            return result(supported, false, true, "UNMANAGED", "§7[低语] 这台机器随原生炉规运转。");
         }
         if (tile.getLevel() == null || tile.getLevel().isClientSide || tile.isRemoved()
             || tile.getLevel().getServer() == null || !tile.getLevel().getServer().isSameThread()
             || !tile.getLevel().hasChunkAt(tile.getBlockPos())
             || tile.getLevel().getBlockEntity(tile.getBlockPos()) != tile) {
-            return result(true, true, false, "INVALID_CONTEXT", "设备当前实体或服务器上下文不可核实；暂缓加工，机内资产保留。");
+            return result(true, true, false, "INVALID_CONTEXT", "§7[低语] 炉膛晃了一下，先让它歇口气；炉料未动。");
         }
         BiFunction<BlockEntity, Boolean, CompoundTag> checker = policy;
         if (checker != null) {
@@ -89,6 +89,6 @@ public final class WorkshopProductionAccess {
                 }
             }
         }
-        return result(true, true, false, "POLICY_UNAVAILABLE", "生产资格暂不可核实；暂缓加工，机内资产保留。");
+        return result(true, true, false, "POLICY_UNAVAILABLE", "§7[低语] 火候还没醒来，炉料安然无恙。");
     }
 }

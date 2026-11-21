@@ -19,6 +19,7 @@ var XHResourceWorld = (() => {
   var SAFE_Y_KEY = READY_KEY + '_safe_y';
   var cachedSafeY = null;
   var warmLevel = null, warmStarted = 0, warmLastLog = 0;
+  var STATION_KEY = 'xh_resource_station_w5_v1';
 
   function isResource(level) {
     return !!level && String(level.dimension) === DIM;
@@ -73,6 +74,25 @@ var XHResourceWorld = (() => {
     return null;
   }
 
+  function ensureStation(level, y) {
+    if (y === null || !level.getChunkSource().getChunkNow(0, 0)) return false;
+    var data = level.getServer().persistentData;
+    if (data.getBoolean(STATION_KEY)) return true;
+    var stone = new BlockPos(2, y, 0), fire = new BlockPos(-2, y, 0);
+    var bs = level.getBlockState(stone), fs = level.getBlockState(fire);
+    if ((!bs.isAir() && String(bs.getBlock().getId()) !== 'minecraft:lodestone') || (!fs.isAir() && String(fs.getBlock().getId()) !== 'minecraft:campfire')) {
+      console.warn('[资源世界] 驿站位置被占用，保留原方块'); return false;
+    }
+    level.setBlock(stone, Blocks.LODESTONE.defaultBlockState(), 3);
+    level.setBlock(fire, Blocks.CAMPFIRE.defaultBlockState(), 3);
+    var text = JSON.stringify({text:'§b✦ 薪火归途石碑 §7（右键免费返回主城圣殿）'}).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    level.getServer().runCommandSilent('execute in ' + DIM + ' run summon minecraft:text_display 2.5 ' + (y + 2.5) + ' 0.5 {billboard:"center",alignment:"center",Tags:["xh_resource_return"],text:\'' + text + '\'}');
+    var notice = JSON.stringify({text:'§7本界每 4 周重置，请勿建永久家园'}).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    level.getServer().runCommandSilent('execute in ' + DIM + ' run summon minecraft:text_display 0.5 ' + (y + 2.5) + ' 2.5 {billboard:"center",alignment:"center",Tags:["xh_resource_notice"],text:\'' + notice + '\'}');
+    data.putBoolean(STATION_KEY, true);
+    return true;
+  }
+
   function releaseWarm(level) {
     if (!warmLevel || warmLevel !== level) return;
     try {
@@ -101,11 +121,11 @@ var XHResourceWorld = (() => {
     if (!isResource(level)) return null;
     ensureBorder(level);
     var saved = storedSafeY(level);
-    if (saved !== null) return saved;
+    if (saved !== null) { ensureStation(level, saved); return saved; }
     if (level.getChunkSource().getChunkNow(0, 0)) {
       var ready = prepareCenter(level);
       releaseWarm(level);
-      return ready;
+      ensureStation(level, ready); return ready;
     }
     startWarm(level);
     return null;
@@ -124,12 +144,14 @@ var XHResourceWorld = (() => {
     ensureBorder(level);
     var saved = storedSafeY(level);
     if (saved !== null) {
+      ensureStation(level, saved);
       releaseWarm(level);
       return;
     }
     if (level.getChunkSource().getChunkNow(0, 0)) {
       try {
         var ready = prepareCenter(level);
+        ensureStation(level, ready);
         releaseWarm(level);
         console.info('[资源世界] 中心区块预热完成，安全落点 Y=' + ready);
       } catch (err) {
@@ -184,6 +206,12 @@ var XHResourceWorld = (() => {
     var p = e.getEntity();
     if (!(p instanceof ServerPlayer) || !isResource(p.level) || admin(p)) return;
     var block = p.level.getBlockState(e.getPos()).getBlock();
+    var sy = storedSafeY(p.level), pos = e.getPos();
+    if (sy !== null && pos.getX() === 2 && pos.getY() === sy && pos.getZ() === 0 && String(block.getId()) === 'minecraft:lodestone') {
+      e.setCanceled(true);
+      if (typeof LDHub !== 'undefined') { LDHub.toHub(p); p.persistentData.remove('ld_hub_prev'); LDHub.warp(p, 'south'); }
+      return;
+    }
     if (block instanceof BedBlock || block instanceof RespawnAnchorBlock) {
       e.setCanceled(true);
       deny(p, '资源世界不可设置重生点');
@@ -211,7 +239,7 @@ var XHResourceWorld = (() => {
   function onDamage(e) {
     var target = e.getEntity(), src = e.getSource();
     if (!target || !isResource(target.level)) return;
-    var attacker = src ? src.getEntity() : null;
+    var attacker = src ? src.actual : null;
     if (target instanceof ServerPlayer && inProtectedPos(target.blockPosition())) {
       if (attacker instanceof Mob || (src && src.is(DamageTypes.MOB_PROJECTILE))) {
         e.setCanceled(true);
@@ -228,7 +256,7 @@ var XHResourceWorld = (() => {
     var src = e.getParseResults().getContext().getSource();
     var p = src ? src.getPlayer() : null;
     if (!p || !isResource(p.level) || admin(p)) return;
-    var cmd = String(e.getParseResults().getReader().getString() || '').trim().toLowerCase().replace(/^\//, '');
+    var cmd = String(e.getParseResults().getReader().getString() || '').trim().toLowerCase().replace(/^\//, '').replace(/^ftbessentials:/, '');
     if (cmd === 'sethome' || cmd.indexOf('sethome ') === 0 || cmd.indexOf('home set') === 0 ||
         cmd.indexOf('ftbessentials:' + 'sethome') === 0) {
       e.setCanceled(true);
@@ -252,7 +280,16 @@ ServerEvents.loaded(e => {
 ServerEvents.tick(e => XHResourceWorld.tick(e.server));
 NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.event.entity.player.PlayerEvent$PlayerChangedDimensionEvent'), e => {
   var p = e.getEntity();
-  if (p && XHResourceWorld.isResource(p.level)) XHResourceWorld.ensureReady(p.level);
+  if (p && XHResourceWorld.isResource(p.level)) {
+    XHResourceWorld.ensureReady(p.level);
+    p.server.scheduleInTicks(2, function () {
+      if (!XHResourceWorld.isResource(p.level)) return;
+      var name = String(p.getGameProfile().getName());
+      p.server.runCommandSilent('title ' + name + ' times 5 40 5');
+      p.server.runCommandSilent('title ' + name + ' subtitle ' + JSON.stringify({text:'§7山海万象任你采掘 · 每四周轮转重置'}));
+      p.server.runCommandSilent('title ' + name + ' title ' + JSON.stringify({text:'§b无 垠 资 源 界'}));
+    });
+  }
 });
 NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.event.level.BlockEvent$BreakEvent'), e => XHResourceWorld.onBreak(e));
 NativeEvents.onEvent(Java.loadClass('net.neoforged.neoforge.event.level.BlockEvent$EntityPlaceEvent'), e => XHResourceWorld.onPlace(e));

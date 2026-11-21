@@ -57,17 +57,38 @@ var XHTrialDungeon = (() => {
     return best;
   }
   function member(p){var key=members[uid(p)],s=key&&sessions[key],row=s&&s.people[uid(p)];return row&&!row.away&&same(row.player,p)?s:null;}
-  function announce(s,msg){Object.keys(s.people).forEach(k=>{var row=s.people[k],p=row.player;if(!row.away&&real(p))p.tell('§e试炼密室：'+msg);});}
+  function fmtDuration(ticks) {
+    var sec = Math.max(0, Math.floor(Number(ticks || 0) / 20));
+    if (typeof XHCore !== 'undefined' && XHCore.text && XHCore.text.formatDurationSeconds) {
+      return XHCore.text.formatDurationSeconds(sec);
+    }
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return m > 0 ? (m + ' 分 ' + s + ' 秒') : (s + ' 秒');
+  }
+  function announce(s,msg){
+    Object.keys(s.people).forEach(k=>{
+      var row=s.people[k],p=row.player;
+      if(!row.away&&real(p)) {
+        if (typeof XHUiBus !== 'undefined') XHUiBus.chat(p, 'xinhuo', '§e试炼密室：' + msg);
+        else p.tell('§e试炼密室：'+msg);
+      }
+    });
+  }
   function close(s,msg){if(sessions[s.key]!==s)return;delete sessions[s.key];Object.keys(s.people).forEach(k=>{if(members[k]===s.key)delete members[k];});announce(s,msg);}
   function active(s){var tick=Number(s.server.tickCount);return sessions[s.key]===s&&same(serverRef,s.server)&&tick>=s.started&&tick-s.started<=limit;}
   function start(p,ominous){
     if(typeof ominous!=='boolean')throw Error('请选择普通或凶兆难度');
-    var proof=structure(p),id=uid(p);if(members[id])throw Error('请先离开已有挑战');if(sessions[proof.key])throw Error('此密室已有挑战；队长在场且战斗未开始可加入，否则请等待结束');
-    if(Object.keys(sessions).length>=maxRuns)throw Error('挑战繁忙，请稍后再试');
+    var proof=structure(p),id=uid(p);if(members[id])throw Error('请先退出当前挑战');if(sessions[proof.key])throw Error('此密室已有挑战；在战斗开始前可加入队友队伍');
+    if(Object.keys(sessions).length>=maxRuns)throw Error('当前秘境较忙，请稍后再试');
     serverRef=p.server;var s={key:proof.key,server:p.server,level:proof.level,start:proof.start,started:Number(p.server.tickCount),owner:id,people:{},rooms:{},cleared:{},breeze:false,deaths:0,pending:false,ominous:ominous,side:null};
     s.people[id]={player:p,kills:0};sessions[s.key]=s;members[id]=s.key;
-    p.tell('§a'+(ominous?'凶兆':'普通')+'密室挑战开始：同伴在12格内输入 /trial_run join，首个刷怪笼登记前加入；每场最多5人。');
-    p.tell('§e登记两个同难度活跃刷怪笼并击败其敌人和疾风人；想做寻宝支线，先打开另一类型宝库并等确认，最后再开启本难度宝库。');
+    var msg = '§a' + (ominous ? '凶兆' : '普通') + '密室挑战已开启！同伴在 12 格内打开「薪火仪 → 秘境试炼」即可加入（最多 5 人）。';
+    if (typeof XHUiBus !== 'undefined') {
+      XHUiBus.chat(p, 'xinhuo', msg);
+      XHUiBus.chat(p, 'xinhuo', '§7激活并清理两处不同区段的同难度刷怪笼与疾风人，最后开启本难度宝库完成评级。');
+    } else {
+      p.tell(msg);
+    }
   }
   function join(p){
     if(members[uid(p)]){resume(p);return;}var proof=structure(p),s=sessions[proof.key];
@@ -128,8 +149,13 @@ var XHTrialDungeon = (() => {
     }
     var list=Object.keys(s.people).map(k=>s.people[k]).filter(r=>!r.away&&r.kills>0&&inRun(s,r.player));
     var ticks=Number(s.server.tickCount)-s.started,result=scoreResult(ticks,s.deaths,list.length,s.ominous,side);
-    close(s,'完成！评级 '+result.grade+'（'+result.score+'分），服务器刻 '+ticks+'，记录死亡 '+s.deaths+'；'+(s.ominous?'凶兆':'普通')+'难度，寻宝支线'+(side?'已完成':'未完成')+'。');
-    list.forEach(r=>{try{reward(r.player,result.amount);}catch(err){console.error('[密室] 本人成长待恢复 '+err);try{r.player.tell('§c成长记录未确认，请重连查看；原生宝库奖励不变。');}catch(ignored){}}});
+    close(s,'挑战完成！评级 §6'+result.grade+'（'+result.score+'分）§e，耗时 '+fmtDuration(ticks)+'，倒地 '+s.deaths+' 次；'+(s.ominous?'凶兆':'普通')+'难度，寻宝支线'+(side?'已完成':'未触发')+'。');
+    list.forEach(r=>{
+      try{
+        reward(r.player,result.amount);
+        if (typeof XHFx !== 'undefined') XHFx.play(r.player, 'trial_complete', { area: s.ominous ? '凶兆试炼密室' : '试炼密室' });
+      }catch(err){console.error('[密室] 成长记录待恢复 '+err);try{r.player.tell('§c成长记录将在重连后自动补发，宝库战利品已保留。');}catch(ignored){}}
+    });
   }
   function settleRooms(s){
     Object.keys(s.rooms).forEach(key=>{var r=s.rooms[key];try{
@@ -192,25 +218,54 @@ var XHTrialDungeon = (() => {
       settleRooms(s);
     });
   }
-  function show(p){var s=member(p);if(!s){p.tell('§6试炼密室：普通 /trial_run start，凶兆 /trial_run start ominous；同伴靠近后 /trial_run join。');
-      p.tell('§7凶兆由原版试炼之兆触发；对应钥匙和两种宝库需自行寻找，不保证本处都有。');
-      p.tell('§7断线后2400服务器刻内可输入 /trial_run resume；服务器重启后本场不会恢复。');return;}
-    p.tell('§6本场 '+(s.ominous?'凶兆':'普通')+'：已完成区段 '+count(s)+'/2，疾风人 '+(s.breeze?'已确认':'待确认')+'；成员 '+Object.keys(s.people).length+'/5，寻宝支线'+(s.side?'已确认':'未完成')+'。');
-    p.tell('§7右键同难度已激活的刷怪笼登记，亲自击杀其敌人，等待原生出奖；难度变化会中止本场。');
-    p.tell('§7可选：先开启另一类型宝库并等待确认，再到不同结构区段开启本难度宝库。宝库、钥匙、原生战利品均不保证。');
-    p.tell('§7限36000服务器刻；死亡或断线后有2400服务器刻返回宽限，重启、全员离开或结构卸载可能中断。/trial_run leave 可撤退。');
-    p.tell('§7完成100分，超过12000刻减10，记录死亡每次减10、最多减40；A/B/C为240/210/180经验，协作+60、凶兆+90、团队寻宝支线+60。');}
-  function leave(p){var s=member(p);if(!s)throw Error('当前没有挑战');if(uid(p)===s.owner){close(s,'发起者撤退，本场结束；原生战利品保留。');return;}delete s.people[uid(p)];delete members[uid(p)];p.tell('§e已退出本场，原生战利品保留。');}
+  function view(p) {
+    var id = uid(p), key = members[id], s = key && sessions[key], row = s && s.people[id];
+    var dailyCount = 0;
+    try {
+      var l = LDShop.getLedger();
+      if (l && l.players && l.players[id]) dailyCount = daily(l.players[id], LDShop.today()).count;
+    } catch (err) {}
+    if (!s || !active(s) || !row) {
+      return { active: false, away: false, dailyCount: dailyCount, dailyMax: 5 };
+    }
+    var elapsedTicks = Math.max(0, Number(s.server.tickCount) - s.started);
+    return {
+      active: true,
+      away: !!row.away,
+      isOwner: s.owner === id,
+      ominous: !!s.ominous,
+      cleared: count(s),
+      roomsTotal: 2,
+      breeze: !!s.breeze,
+      side: !!s.side,
+      deaths: Number(s.deaths || 0),
+      members: Object.keys(s.people).length,
+      maxPlayers: maxPlayers,
+      elapsedText: fmtDuration(elapsedTicks),
+      dailyCount: dailyCount,
+      dailyMax: 5
+    };
+  }
+  function show(p){
+    if (typeof LDGui !== 'undefined' && LDGui && LDGui.open) { LDGui.open(p, 'dungeon'); return; }
+    var v = view(p);
+    if(!v.active){
+      p.tell('§6试炼密室：打开「薪火仪 → 秘境试炼」即可一键发起普通/凶兆挑战或加入队友。');
+      return;
+    }
+    p.tell('§6本场 '+(v.ominous?'凶兆':'普通')+'：已完成区段 '+v.cleared+'/2，疾风人 '+(v.breeze?'已击败':'待击败')+'；队伍 '+v.members+'/5，耗时 '+v.elapsedText+'。');
+  }
+  function leave(p){var s=member(p);if(!s)throw Error('当前没有进行中的挑战');if(uid(p)===s.owner){close(s,'队长已撤退，本场挑战结束，宝库战利品保留。');return;}delete s.people[uid(p)];delete members[uid(p)];p.tell('§e已退出本场挑战，战利品不受影响。');}
   function logout(p){
     var id=uid(p),key=members[id],s=key&&sessions[key],row=s&&s.people[id];
     if(!row||!same(row.player,p))return;
     row.away=true;row.returnUntil=Number(s.server.tickCount)+2400;
-    announce(s,'一名成员离线，有2400服务器刻重进宽限；离线期间不计贡献或领奖。');
+    announce(s,'一名同伴暂离，2 分钟内重连可自动续接本场挑战。');
   }
   function resume(p){
     var id=uid(p),key=members[id],s=key&&sessions[key],row=s&&s.people[id],now=Number(p.server.tickCount);
-    if(!row||!row.away||!active(s)||!real(p)||!same(p.server,s.server)||row.returnUntil===undefined||now>row.returnUntil)throw Error('没有可恢复的本人挑战，或重进宽限已过');
-    row.player=p;row.away=false;p.tell('§a已恢复本人本场身份；请在宽限内返回密室，已卸载的战斗点需重新登记。');
+    if(!row||!row.away||!active(s)||!real(p)||!same(p.server,s.server)||row.returnUntil===undefined||now>row.returnUntil)throw Error('当前没有可续接的挑战，或已超过 2 分钟重连宽限');
+    row.player=p;row.away=false;p.tell('§a已续接本场密室挑战，请尽快返回密室继续战斗。');
   }
   function login(p){
     var key=members[uid(p)],s=key&&sessions[key],row=s&&s.people[uid(p)];
@@ -221,7 +276,7 @@ var XHTrialDungeon = (() => {
     if(!row||!active(s)||!real(p)||!same(p.server,s.server)||row.player.isAlive())return;
     row.player=p;
   }
-  return {start:start,join:join,show:show,leave:leave,logout:logout,login:login,resume:resume,respawn:respawn,click:click,killed:killed,death:death,tick:tick};
+  return {start:start,join:join,show:show,view:view,fmtDuration:fmtDuration,leave:leave,logout:logout,login:login,resume:resume,respawn:respawn,click:click,killed:killed,death:death,tick:tick};
 })();
 var XHTrialDungeonPriority=Java.loadClass('net.neoforged.bus.api.EventPriority');
 function xhTrialDungeonSafe(label,fn){try{fn();}catch(err){console.warn('[密室] '+label+' 未能确认：'+err);}}

@@ -25,15 +25,31 @@ var LDSkillFeedback = (() => {
     if (leveled) {
       line = Text.gold(NAMES[id] + ' 升到 ' + lv + ' 级！').bold(true)
         .append(Text.gray(' ')).append(Text.green(reward));
-      p.tell(line);
+      if (typeof XHUiBus !== 'undefined') XHUiBus.chat(p, 'xinhuo', line);
+      else p.tell(line);
     } else {
       line = Text.aqua('+' + gained + ' ' + NAMES[id]);
       line = line.append(Text.gray('  ' + lv + '级 ')).append(bar(cur, need));
       line = line.append(Text.gray(need > 0 ? ' ' + cur + '/' + need : ' 满级'));
     }
     last[String(p.uuid)] = line.getString();
-    p.setStatusMessage(line);
-    if (leveled) p.server.runCommandSilent('playsound minecraft:entity.player.levelup player ' + p.username + ' ' + p.x + ' ' + p.y + ' ' + p.z + ' 0.6 1.2');
+    // P2 技能经验条走 XHUiBus 仲裁，绝不顶掉正在显示的 P0 门禁警告或 P1 试炼/淬火提示；升级走 P1。
+    if (typeof XHUiBus !== 'undefined') {
+      XHUiBus.action(p, leveled ? 1 : 2, leveled ? 30 : 0, line);
+    } else {
+      p.setStatusMessage(line);
+    }
+    if (leveled) {
+      var sfxOn = typeof XHCore === 'undefined' || XHCore.prefs.getBool(p, 'xh_sfx_skill', true);
+      if (sfxOn) {
+        if (typeof XHFx !== 'undefined') XHFx.sound(p, 'minecraft:entity.player.levelup', 0.6, 1.2);
+        else p.server.runCommandSilent('playsound minecraft:entity.player.levelup player ' + p.username + ' ' + p.x + ' ' + p.y + ' ' + p.z + ' 0.6 1.2');
+      }
+      if (typeof XHCore !== 'undefined') {
+        XHCore.events.emit('skill.levelup', { player: p, skill: id, level: lv, reward: reward });
+        XHCore.events.emit('hud.invalidate', { player: p, force: false });
+      }
+    }
   }
   function check(p) {
     if (!p || !p.isPlayer() || LDShop.hasPending(p)) return;
@@ -91,5 +107,10 @@ BlockEvents.broken(e => LDSkillFeedback.later(e.player));
 EntityEvents.death(e => LDSkillFeedback.later(e.source.player));
 ItemEvents.crafted(e => LDSkillFeedback.later(e.player));
 ServerEvents.tick(e => {
-  if (e.server.tickCount % 40 === 0) e.server.players.forEach(p => LDSkillFeedback.check(p));
+  if (e.server.tickCount % 40 === 0) {
+    e.server.players.forEach(p => {
+      LDSkillFeedback.check(p);
+      if (typeof XHUiBus !== 'undefined') XHUiBus.syncHud(p, false);
+    });
+  }
 });

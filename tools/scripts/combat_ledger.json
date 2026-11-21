@@ -30776,16 +30776,6 @@
     {
       "模组": "liandong",
       "通道": "代码给物品",
-      "来源": "pack/kubejs/server_scripts/22_guild_ui.js#aaa515ff20e0615a",
-      "指纹": "19c4c4fcefcc9be34bc7991a28a6d4e24b68086ce6dae5394e9cc8ea5a2e6ce2",
-      "侧": "待核（玩家/怪物/环境尚未分定）",
-      "结论": "存量待核",
-      "审查组": "liandong/代码给物品",
-      "理由": "11-11总监调整授权存量收口；本行仅有静态通道候选，尚无已确认的直接授予/叠加证据，当前按低证据风险留C域待核；其余域仍需各自建账。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "代码给物品",
       "来源": "pack/kubejs/server_scripts/26_collections.js#591e83e88c5a98bc",
       "指纹": "0af172e92602ee0b72831e97b638d1de8124e57b52e4c24e59de28931d6c4eef",
       "侧": "待核（玩家/怪物/环境尚未分定）",
@@ -31477,16 +31467,6 @@
       "通道": "数量耐久",
       "来源": "pack/kubejs/data/apotheosis/rarities/mythic.json#9d778fc862e195f4",
       "指纹": "be4c80260bd90b83dd68a4baeb0bec701789b2b230c13f2cda777ddb3c185085",
-      "侧": "待核（玩家/怪物/环境尚未分定）",
-      "结论": "存量待核",
-      "审查组": "liandong/数量耐久",
-      "理由": "11-11总监调整授权存量收口；本行仅有静态通道候选，尚无已确认的直接授予/叠加证据，当前按低证据风险留C域待核；其余域仍需各自建账。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "数量耐久",
-      "来源": "pack/kubejs/server_scripts/20_economy.js#eec7f2c5e1e564f1",
-      "指纹": "84b1df2b12c7832196ff3fc1b3f3a837f15d30dfbbfb8ca26db1b7bd191505a0",
       "侧": "待核（玩家/怪物/环境尚未分定）",
       "结论": "存量待核",
       "审查组": "liandong/数量耐久",
@@ -46468,16 +46448,6 @@
     {
       "模组": "liandong",
       "通道": "药水",
-      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#76e486f668cec95d",
-      "指纹": "3c187a6dd426a3224f4bc6dd2aff591adcaed4aa9f0a17ec1c5249860195a9a8",
-      "侧": "环境",
-      "结论": "不需管",
-      "审查组": "P20/XH6/XH11-11-14",
-      "理由": "11-14 XH6本文件effects为环境颜色或维度天空效果ID，已核完整JSON，此处未向实体施加药水。"
-    },
-    {
-      "模组": "liandong",
-      "通道": "药水",
       "来源": "pack/kubejs/data/liandong/worldgen/biome/hunting.json#5ae51124212265ec",
       "指纹": "95be7e4d885cb400e0bd1f18c389a421b60839e6a2a6384826c203dc40471945",
       "侧": "环境",
@@ -46762,28 +46732,6 @@
     {
       "模组": "liandong",
       "通道": "属性",
-      "来源": "pack/kubejs/server_scripts/22_guild_ui.js#d83a405bf91850a6",
-      "指纹": "c4fb82ce2af9e311093150ca81876d938d9196c782246a7b32075b1db68698fb",
-      "侧": "内部元数据",
-      "结论": "不需管",
-      "审查组": "1.0.23审计/界面",
-      "理由": "公会界面只遍历/匹配属性行做只读对照，不添加或改写属性修饰符。",
-      "负责卡": "BI1"
-    },
-    {
-      "模组": "liandong",
-      "通道": "属性",
-      "来源": "pack/kubejs/server_scripts/22_guild_ui.js#fcdbc46532ae74cf",
-      "指纹": "c9bc0fc3494fd0a884e567098fcd2af0e9e133a7a53df72361d1462e8fbb8efb",
-      "侧": "内部元数据",
-      "结论": "不需管",
-      "审查组": "1.0.23审计/界面",
-      "理由": "公会界面只遍历/匹配属性行做只读对照，不添加或改写属性修饰符。",
-      "负责卡": "BI1"
-    },
-    {
-      "模组": "liandong",
-      "通道": "属性",
       "来源": "pack/kubejs/server_scripts/xh_combat_rules.js#10802e887a369e28",
       "指纹": "b7bf352ee3ac2b6771df6d26b9e2a5c4e7cd98f7eb00f111f6fdf93a67986b89",
       "侧": "玩家",
@@ -46806,12 +46754,12 @@
     {
       "模组": "liandong",
       "通道": "属性",
-      "来源": "pack/kubejs/server_scripts/xh_combat_rules.js#98f3c2ceb66580db",
-      "指纹": "cea69d6690e6ff853518e4452bec9f869a92cf06cf0477ea25cdb5b569cd25ed",
+      "来源": "pack/kubejs/server_scripts/xh_combat_rules.js#d8fc6edf8286af9a",
+      "指纹": "5306a29a9487bed182f26b67039866551bb44da93f6f54f84330a12c30f24c6d",
       "侧": "玩家",
       "结论": "正常",
       "审查组": "1.0.23审计/战力",
-      "理由": "只读取本人当前属性、计算共享前/后视图并校验属性条目完整；不写入属性，不发放物品。",
+      "理由": "只读取本人当前属性与阶位共享容量、计算共享前/后视图并校验属性条目完整；不写入属性，不发放物品。",
       "负责卡": "BI1/CC1"
     },
     {
@@ -46851,11 +46799,11 @@
       "模组": "xinhuo_region",
       "通道": "回血",
       "来源": "test-server/mods/xinhuo-region-0.1.0.jar!/cn/xinhuo/compat/LivestockCareStation.class",
-      "指纹": "84833b011df7a573877afe8e6c0287903c391ddf0149c15e8ed203f27606d0fa",
+      "指纹": "5f66869eb254a48b06f41edc93aaeffcfaab252eeda36cbc37c7494b57f0cdc1",
       "侧": "玩家",
       "结论": "正常",
       "审查组": "1.0.23审计/牧场",
-      "理由": "护理站只对本人领地内、条件复核通过的动物heal上限4，扣1饲料+100魔源；不改变最大生命/无敌。",
+      "理由": "W8 仅清洗玩家聊天提示词去除免责黑话，实际治疗逻辑与 100 魔源扣费未变。",
       "负责卡": "LP1"
     },
     {
@@ -46895,11 +46843,11 @@
       "模组": "xinhuo_region",
       "通道": "改伤害",
       "来源": "test-server/mods/xinhuo-region-0.1.0.jar!/cn/xinhuo/compat/AircraftSupplyPad.class",
-      "指纹": "6f24c5051f73e23f5d76da471acb62e73c7b26555a2862b9630f38cacea15bc0",
+      "指纹": "497905ac4e67d7acb90408cdb5e53304827fe2d6d9db52d371a5f4af458e54e8",
       "侧": "玩家",
       "结论": "正常",
       "审查组": "1.0.23审计/远征",
-      "理由": "setAmount为FluidStack直接写字段，不是伤害事件；补给只从本人领地独立单罐扣1000mB生物柴油并在停稳空机原生燃料缓冲加对应值，单tick锁。",
+      "理由": "W8 仅清洗玩家聊天提示词去除禁用词，飞艇柴油补给逻辑与伤害字段未变。",
       "负责卡": "EM1/EP1"
     },
     {
@@ -46961,12 +46909,12 @@
       "模组": "xinhuo_region",
       "通道": "改伤害",
       "来源": "test-server/mods/xinhuo-region-0.1.0.jar!/cn/xinhuo/compat/EquipmentAccess.class",
-      "指纹": "4663f22e8a53b2218051f4901cc66f5286ac03ed4b042007865278c2ef65e647",
+      "指纹": "64d81fb450b201b584a80c3e793b7f21df1f79d1dff974cb1acbe593863bedd1",
       "侧": "玩家",
       "结论": "存量待核",
       "审查组": "F51-阶段1B-11-19",
       "负责卡": "F51候选包证据校正与关键交互收口",
-      "理由": "从xh_equipment.js迁移LivingIncomingDamageEvent至纯Java EquipmentAccess.register()以消除每tick跨Rhino热路径开销；监听仅对非Fake在线ServerPlayer调用reconcile()先退越阶钻石甲，不修改伤害数值或取消事件；待阶段1异模型独立R2复核。"
+      "理由": "W7 整改：EquipmentAccess.restricted 由硬编码 4 件钻石甲改为由 xh_equipment.js 同步 liandong_access.json 全量受控物品，LivingIncomingDamageEvent 仍仅调用 reconcile() 卸下越阶护甲，不改伤害值。"
     },
     {
       "模组": "liandong",
@@ -46976,6 +46924,231 @@
       "侧": "环境",
       "结论": "正常",
       "理由": "阶段2新增资源世界维度类型(liandong:resource)，关闭床/重生锚与袭击。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "药水",
+      "来源": "pack/kubejs/data/liandong/dimension_type/hunting.json#76e486f668cec95d",
+      "指纹": "3c187a6dd426a3224f4bc6dd2aff591adcaed4aa9f0a17ec1c5249860195a9a8",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：群系effects仅视觉雾色/天色/水色参数，不含药水效果，无战力加成。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "药水",
+      "来源": "pack/kubejs/data/liandong/worldgen/biome/hunting_frost.json#5ae51124212265ec",
+      "指纹": "02087cba0ef09cfbb630e535012b76b6b14ad37b9787d95c2a61aaa30e985408",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：群系effects仅视觉雾色/天色/水色参数，不含药水效果，无战力加成。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "药水",
+      "来源": "pack/kubejs/data/liandong/worldgen/biome/hunting_highlands.json#5ae51124212265ec",
+      "指纹": "ac4763e5f9e4670484e6135c13003127a8785fa336ee07136db05092764febfe",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：群系effects仅视觉雾色/天色/水色参数，不含药水效果，无战力加成。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "药水",
+      "来源": "pack/kubejs/data/liandong/worldgen/biome/hunting_mire.json#5ae51124212265ec",
+      "指纹": "b7aa5d99d32b4415b83ca02296eecad95d036fa5cacab7526c2adca85f867f2e",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：群系effects仅视觉雾色/天色/水色参数，不含药水效果，无战力加成。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "药水",
+      "来源": "pack/kubejs/data/liandong/worldgen/biome/hunting_woods.json#5ae51124212265ec",
+      "指纹": "538abb6e68b919e4b5be9d0f39f500ac4c2836bf406571a174683b533c899063",
+      "侧": "环境",
+      "结论": "正常",
+      "审查组": "hunting-world-11-20",
+      "理由": "11-20 猎场世界自然多群系升级：群系effects仅视觉雾色/天色/水色参数，不含药水效果，无战力加成。"
+    },
+    {
+      "模组": "liandong",
+      "通道": "代码给物品",
+      "来源": "pack/kubejs/server_scripts/22a_ui_growth.js#86453163602993dc",
+      "指纹": "15f0a794ac18f5e7fc7516bb16fec9bcf7512a999c802e5ee159c7b7e5d7bcf9",
+      "侧": "玩家",
+      "结论": "正常",
+      "审查组": "W4-通道收口",
+      "理由": "指南书领取只发 liandong_menu.json 中带 give 的随身手册；背包已有同 ID 时拒绝，不产经济物。丢弃后可重领属便利性设计，指南书不参与货币/兑换。",
+      "负责卡": "W4"
+    },
+    {
+      "模组": "liandong",
+      "通道": "代码给物品",
+      "来源": "pack/kubejs/server_scripts/22c_ui_economy.js#19fafb216a72a988",
+      "指纹": "014eff4a142daf487b4dda16dd8847f79a474825b2c4cb58e6d7f4e3550b65b2",
+      "侧": "玩家",
+      "结论": "正常",
+      "审查组": "W4-通道收口",
+      "理由": "每日行会小礼需薪火 Lv.3；先写入当日 giftKey 再发配置物品，按日去重，不能重复领取。",
+      "负责卡": "W4"
+    },
+    {
+      "模组": "liandong",
+      "通道": "代码给物品",
+      "来源": "pack/kubejs/server_scripts/40_station_intro.js#3be8ac079bd720ed",
+      "指纹": "1c1a4601f0572298255d92fd997040c6553627621ca2469939785986190f055d",
+      "侧": "玩家",
+      "结论": "正常",
+      "审查组": "W4-通道收口",
+      "理由": "首登面包×4与火盆、白床同属一次性行囊；先置 xh_wild_kit_given 再发，后续登录不再触发。",
+      "负责卡": "W4"
+    },
+    {
+      "模组": "liandong",
+      "通道": "传送",
+      "来源": "pack/kubejs/server_scripts/50_hub.js#a7cb21f6ea71f83f",
+      "指纹": "dbabe72da7c09b34ce76d6db74d0ff90da2063d35d9240b43377d611c6bb4ba7",
+      "侧": "玩家",
+      "结论": "正常",
+      "审查组": "W4-通道收口",
+      "理由": "免费回尸点每次死亡只保留一次：读本人 ld_last_death 坐标，传送前把 free_ready 置 false；无目标维度时拒绝，不新增付费绕行。",
+      "负责卡": "W4"
+    },
+    {
+      "模组": "liandong",
+      "通道": "传送",
+      "来源": "pack/kubejs/server_scripts/50_hub.js#b057928ae383ebf3",
+      "指纹": "20c7d26f692e4e4f52cd8b05833d75bc9035e9cd6d5d185b5371f105a3f516e5",
+      "侧": "玩家",
+      "结论": "正常",
+      "审查组": "W4-通道收口",
+      "理由": "野外门返回主世界：目标取既有床/重生点或世界出生点，只做回程，不跨阶开放新目的地或发资源。",
+      "负责卡": "W4"
+    },
+    {
+      "模组": "liandong",
+      "通道": "属性",
+      "来源": "pack/kubejs/data/liandong/enchantment/quench_armor.json#e803e1fcf546d6ca",
+      "指纹": "fa296e452d01c7842e4e75dbfb9e276744499535769ca12594543c4df652703a",
+      "侧": "玩家",
+      "结论": "正常",
+      "审查组": "W4-通道收口",
+      "理由": "护甲淬炼韧性词条：每级+0.2，clamped 上限2.0；固定数据定义，无运行时叠加/复制入口。",
+      "负责卡": "W4"
+    },
+    {
+      "模组": "liandong",
+      "通道": "改伤害",
+      "来源": "pack/kubejs/server_scripts/24_skills.js#4bcf8204d7ab73c7",
+      "指纹": "afbec39604e078ab82f75ce29bbe4267684ba5b3ca3ad103a0260c459299d909",
+      "侧": "玩家",
+      "结论": "正常",
+      "审查组": "W4-通道收口",
+      "理由": "只对首领/精英且原伤害>0时乘1+0.006×有效狩猎等级；有效等级受阶位 reward_level_caps 封顶，不绕过分类上限或签试炼。",
+      "负责卡": "W4"
+    },
+    {
+      "模组": "liandong",
+      "通道": "数量耐久",
+      "来源": "pack/kubejs/server_scripts/20_economy.js#7001ab413f0a0575",
+      "指纹": "b4659f4743c2786201fbb2b7710b4b0efe05d8651ecd8cf9508354544811d14f",
+      "侧": "内部元数据",
+      "结论": "不需管",
+      "审查组": "W4-通道收口",
+      "理由": "钱包散币重写先清空原硬币堆，再按同一铜总值重建面额；只归并，不增币。",
+      "负责卡": "W4"
+    },
+    {
+      "模组": "liandong",
+      "通道": "数量耐久",
+      "来源": "pack/kubejs/server_scripts/22_guild_ui.js#7851eb0aa98a48c1",
+      "指纹": "7999670d1177316367db932005891bf89ef85fa97838a72bd9aca4e4530a465a",
+      "侧": "内部元数据",
+      "结论": "不需管",
+      "审查组": "W4-通道收口",
+      "理由": "菜单图标显示数量仅 Math.min(64, floor(count)) 截断，不生成或发放物品。",
+      "负责卡": "W4"
+    },
+    {
+      "模组": "liandong",
+      "通道": "经验",
+      "来源": "pack/kubejs/config/liandong_skills.json#d16397145edd0389",
+      "指纹": "dc5c33425af5c961dc39a69b3e4390f497578be6828922cb64de38610e231f0e",
+      "侧": "玩家",
+      "结论": "正常",
+      "审查组": "W4-通道收口",
+      "理由": "附魔专精经验收益为 apothic_attributes:experience_gained 每级+1.5%（add_multiplied_base）；只乘原版经验掉落，等级按 reward_level_caps 封顶。",
+      "负责卡": "W4"
+    },
+    {
+      "模组": "liandong",
+      "通道": "药水",
+      "来源": "pack/kubejs/server_scripts/50_hub.js#dedd58e51095b907",
+      "指纹": "e3513fdd21cc9058898cbcbc7ceb340cecdd981cfc247164e533435639dd3a5e",
+      "侧": "玩家",
+      "结论": "正常",
+      "审查组": "W4-通道收口",
+      "理由": "免费回尸成功后给8秒抗性 V 缓冲，仅本次回尸触发；LDSpawnSafety 缺失时同义命令兜底，不叠加其他战斗增益。",
+      "负责卡": "W4"
+    },
+    {
+      "模组": "liandong",
+      "通道": "药水",
+      "来源": "pack/kubejs/server_scripts/xh_hunting.js#7d1f09dc9a3060de",
+      "指纹": "b02476fe3ce01ee5056fb8448aae0b46beede0d2012a2459afcc606195b5588b",
+      "侧": "玩家",
+      "结论": "正常",
+      "审查组": "W4-通道收口",
+      "理由": "猎场安全区营地再生：仅在着陆点4格内且当前无再生时给60T再生 I，已有再生不刷新/不叠加。",
+      "负责卡": "W4"
+    },
+    {
+      "模组": "liandong",
+      "通道": "药水",
+      "来源": "pack/kubejs/server_scripts/93_antidote_meals.js#f683cd2c33d6244d",
+      "指纹": "72a72afc5400f8822cb47715718aefebdb3fa3a5c8e2bb8b8b6d17b6bc500d8c",
+      "侧": "玩家",
+      "结论": "正常",
+      "审查组": "W6-抗毒茶点",
+      "理由": "只对 liandong:antidote_meals 食物生效：清除原版中毒，并在 60 秒内补自然主义抗毒效果；不发放物品、不写入账本。",
+      "负责卡": "W6"
+    },
+    {
+      "模组": "liandong",
+      "通道": "饰品格",
+      "来源": "pack/kubejs/data/touhou_little_maid/curios/entities/curios.json*",
+      "侧": "怪物/伙伴",
+      "结论": "存量待核",
+      "审查组": "W7-女仆槽位",
+      "理由": "女仆只保留 curio 与 back 两格，收掉十二格饰品位；实体归属与产出不进入玩家首杀/研究账本。",
+      "负责卡": "W7"
+    },
+    {
+      "模组": "xinhuo_region",
+      "通道": "数量耐久",
+      "来源": "test-server/mods/xinhuo-region-0.1.0.jar!/cn/xinhuo/region/WorkshopAssistantMenu.class",
+      "指纹": "2b68e2cdc4b43f5900773b84bfb1553d82743a4ccaab678d8ab1f3c90ef950ab",
+      "侧": "玩家",
+      "结论": "正常",
+      "审查组": "W8-工坊菜单快捷移动",
+      "理由": "只调整菜单显示与 Shift 移动后的栈数量；真实库存由同一实体容器承接，无额外物品生成，满槽时不复制。",
+      "负责卡": "W8"
+    },
+    {
+      "模组": "xinhuo_region",
+      "通道": "附魔等级",
+      "来源": "test-server/mods/xinhuo-region-0.1.0.jar!/cn/xinhuo/compat/VillagerTradeGovernance$GovernedBookListing.class",
+      "指纹": "0d9c2d369926d306a44dfdffd59b4f0973709c1ea172a82f9583d8b847b5c018",
+      "侧": "玩家",
+      "结论": "正常",
+      "审查组": "W7-通道收口",
+      "负责卡": "W7",
+      "理由": "W7 整改：全阶图书管理员附魔书交易上限治理，对 1-2 级禁宝藏附魔并钳制等级上限（Lv1/Lv2），3-5 级钳制上限（Lv3/Lv4）并调高绿宝石价格，仅收敛附魔书等级，不赋予额外强化等级。"
     }
   ]
 }

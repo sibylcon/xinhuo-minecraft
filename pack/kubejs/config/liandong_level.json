@@ -40,15 +40,15 @@
   ],
   "stages": [
     1,
-    10,
-    25,
-    45,
-    70,
-    100,
-    130,
-    165,
-    200,
-    235
+    8,
+    22,
+    42,
+    68,
+    98,
+    132,
+    168,
+    205,
+    240
   ],
   "skill_directions": {
     "combat": "combat",
@@ -140,17 +140,17 @@
           "dungeoneering": "exploration"
         },
         "new_early_xp_per_level": 5,
-        "late_xp_per_level": 10
+        "late_xp_per_level": 15
       }
     },
     "collections": {
       "name": "收藏",
       "tiers": [
-        2,
-        8,
-        40,
-        160,
-        750
+        20,
+        60,
+        120,
+        60,
+        50
       ],
       "how": "每种收藏各档只计一次"
     },
@@ -184,11 +184,15 @@
     },
     "activity": {
       "name": "亲手行为",
-      "how": "自然矿石与成熟作物；每周前250全额，之后20%"
+      "how": "自然矿石与成熟作物；每周前700全额，之后20%"
     },
     "research": {
       "name": "首次研究",
       "how": "本人有效研究记录首次完成"
+    },
+    "trial": {
+      "name": "试炼",
+      "how": "每阶试炼首次完成"
     }
   },
   "collection_directions": {
@@ -268,189 +272,189 @@
     {
       "id": "twilightforest:naga",
       "stage": 1,
-      "xp": 40,
+      "xp": 93,
       "direction": "combat",
       "source_stage": 3
     },
     {
       "id": "mowziesmobs:ferrous_wroughtnaut",
       "stage": 1,
-      "xp": 40,
+      "xp": 93,
       "direction": "combat",
       "source_stage": 1
     },
     {
       "id": "twilightforest:lich",
       "stage": 2,
-      "xp": 80,
+      "xp": 185,
       "direction": "combat",
       "source_stage": 3
     },
     {
       "id": "twilightforest:minoshroom",
       "stage": 2,
-      "xp": 80,
+      "xp": 185,
       "direction": "combat",
       "source_stage": 3
     },
     {
       "id": "mowziesmobs:frostmaw",
       "stage": 2,
-      "xp": 80,
+      "xp": 185,
       "direction": "combat",
       "source_stage": 2
     },
     {
       "id": "mowziesmobs:umvuthi",
       "stage": 2,
-      "xp": 80,
+      "xp": 185,
       "direction": "combat",
       "source_stage": 2
     },
     {
       "id": "mowziesmobs:sculptor",
       "stage": 2,
-      "xp": 80,
+      "xp": 185,
       "direction": "combat",
       "source_stage": 2
     },
     {
       "id": "minecraft:elder_guardian",
       "stage": 2,
-      "xp": 80,
+      "xp": 185,
       "direction": "combat",
       "source_stage": 2
     },
     {
       "id": "twilightforest:hydra",
       "stage": 3,
-      "xp": 120,
+      "xp": 278,
       "direction": "combat",
       "source_stage": 3
     },
     {
       "id": "twilightforest:knight_phantom",
       "stage": 3,
-      "xp": 120,
+      "xp": 278,
       "direction": "combat",
       "source_stage": 3
     },
     {
       "id": "twilightforest:alpha_yeti",
       "stage": 3,
-      "xp": 120,
+      "xp": 278,
       "direction": "combat",
       "source_stage": 3
     },
     {
       "id": "minecraft:wither",
       "stage": 3,
-      "xp": 120,
+      "xp": 278,
       "direction": "combat",
       "source_stage": 3
     },
     {
       "id": "cataclysm:netherite_monstrosity",
       "stage": 3,
-      "xp": 120,
+      "xp": 278,
       "direction": "combat",
       "source_stage": 3
     },
     {
       "id": "cataclysm:ignis",
       "stage": 3,
-      "xp": 120,
+      "xp": 278,
       "direction": "combat",
       "source_stage": 3
     },
     {
       "id": "irons_spellbooks:dead_king",
       "stage": 3,
-      "xp": 120,
+      "xp": 278,
       "direction": "combat",
       "source_stage": 3
     },
     {
       "id": "irons_spellbooks:fire_boss",
       "stage": 3,
-      "xp": 120,
+      "xp": 278,
       "direction": "combat",
       "source_stage": 3
     },
     {
       "id": "undergarden:forgotten_guardian",
       "stage": 3,
-      "xp": 120,
+      "xp": 278,
       "direction": "combat",
       "source_stage": 4
     },
     {
       "id": "cataclysm:ancient_remnant",
       "stage": 4,
-      "xp": 200,
+      "xp": 464,
       "direction": "combat",
       "source_stage": 4
     },
     {
       "id": "cataclysm:maledictus",
       "stage": 4,
-      "xp": 200,
+      "xp": 464,
       "direction": "combat",
       "source_stage": 4
     },
     {
       "id": "cataclysm:the_harbinger",
       "stage": 4,
-      "xp": 200,
+      "xp": 464,
       "direction": "combat",
       "source_stage": 4
     },
     {
       "id": "minecraft:warden",
       "stage": 4,
-      "xp": 200,
+      "xp": 464,
       "direction": "combat",
       "source_stage": 4
     },
     {
       "id": "twilightforest:snow_queen",
       "stage": 4,
-      "xp": 200,
+      "xp": 464,
       "direction": "combat",
       "source_stage": 6
     },
     {
       "id": "twilightforest:ur_ghast",
       "stage": 4,
-      "xp": 200,
+      "xp": 463,
       "direction": "combat",
       "source_stage": 6
     },
     {
       "id": "minecraft:ender_dragon",
       "stage": 4,
-      "xp": 200,
+      "xp": 463,
       "direction": "combat",
       "source_stage": 6
     },
     {
       "id": "cataclysm:ender_guardian",
       "stage": 5,
-      "xp": 400,
+      "xp": 927,
       "direction": "combat",
       "source_stage": 6
     },
     {
       "id": "cataclysm:the_leviathan",
       "stage": 5,
-      "xp": 400,
+      "xp": 927,
       "direction": "combat",
       "source_stage": 5
     },
     {
       "id": "cataclysm:scylla",
       "stage": 5,
-      "xp": 400,
+      "xp": 927,
       "direction": "combat",
       "source_stage": 5
     }
@@ -458,87 +462,87 @@
   "gates": [
     {
       "id": "liandong:gates/clear_rot_1",
-      "xp": 100,
+      "xp": 232,
       "direction": "combat"
     },
     {
       "id": "liandong:gates/clear_rot_2",
-      "xp": 100,
+      "xp": 232,
       "direction": "combat"
     },
     {
       "id": "liandong:gates/clear_bone_1",
-      "xp": 100,
+      "xp": 232,
       "direction": "combat"
     },
     {
       "id": "liandong:gates/clear_bone_2",
-      "xp": 100,
+      "xp": 232,
       "direction": "combat"
     },
     {
       "id": "liandong:gates/clear_void_1",
-      "xp": 100,
+      "xp": 232,
       "direction": "combat"
     },
     {
       "id": "liandong:gates/clear_void_2",
-      "xp": 100,
+      "xp": 232,
       "direction": "combat"
     },
     {
       "id": "liandong:gates/clear_boss_ignis",
-      "xp": 150,
+      "xp": 348,
       "direction": "combat"
     },
     {
       "id": "liandong:gates/clear_boss_monstrosity",
-      "xp": 150,
+      "xp": 348,
       "direction": "combat"
     },
     {
       "id": "liandong:gates/clear_boss_harbinger",
-      "xp": 150,
+      "xp": 348,
       "direction": "combat"
     },
     {
       "id": "liandong:gates/clear_boss_maledictus",
-      "xp": 150,
+      "xp": 348,
       "direction": "combat"
     },
     {
       "id": "liandong:gates/clear_boss_remnant",
-      "xp": 150,
+      "xp": 348,
       "direction": "combat"
     },
     {
       "id": "liandong:gates/clear_boss_frostmaw",
-      "xp": 150,
+      "xp": 348,
       "direction": "combat"
     },
     {
       "id": "liandong:gates/deep_10",
-      "xp": 60,
+      "xp": 139,
       "direction": "combat"
     },
     {
       "id": "liandong:gates/deep_20",
-      "xp": 60,
+      "xp": 139,
       "direction": "combat"
     },
     {
       "id": "liandong:gates/deep_30",
-      "xp": 60,
+      "xp": 139,
       "direction": "combat"
     },
     {
       "id": "liandong:gates/deep_40",
-      "xp": 60,
+      "xp": 139,
       "direction": "combat"
     },
     {
       "id": "liandong:gates/deep_50",
-      "xp": 60,
+      "xp": 139,
       "direction": "combat"
     }
   ],
@@ -576,1729 +580,1729 @@
     "liandong:museum_food_1": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_2": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_3": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_4": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_5": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_6": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_7": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_8": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_9": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_10": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_11": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_12": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_13": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_14": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_15": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_16": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_17": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_18": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_19": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_20": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_21": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_22": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_23": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_24": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_25": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_26": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_27": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_28": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_29": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_30": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_31": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_32": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_33": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_34": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_35": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_36": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_37": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_38": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_39": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_40": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_41": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_42": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_43": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_44": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_45": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_46": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_47": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_48": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_49": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_50": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_51": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_52": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_53": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_54": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_55": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_56": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_57": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_58": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_59": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_food_60": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_1": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_2": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_3": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_4": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_5": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_6": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_7": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_8": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_9": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_10": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_11": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_12": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_13": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_14": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_15": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_16": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_17": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_18": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_19": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_20": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_21": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_22": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_23": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_24": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_25": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_26": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_27": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_28": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_29": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_30": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_31": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_32": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_33": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_34": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_35": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_36": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_37": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_38": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_39": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_40": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_41": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_42": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_43": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_44": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_45": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_46": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_47": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_48": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_49": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_50": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_51": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_52": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_53": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_54": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_55": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_56": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_57": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_58": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_59": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_60": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_61": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_62": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_63": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_64": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_65": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_66": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_67": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_68": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_69": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_70": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_71": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_72": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_73": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_74": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_75": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_76": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_77": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_78": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_79": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_fish_80": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_spell_1": {
       "source": "museum",
       "direction": "magic",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_spell_2": {
       "source": "museum",
       "direction": "magic",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_spell_3": {
       "source": "museum",
       "direction": "magic",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_spell_4": {
       "source": "museum",
       "direction": "magic",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_spell_5": {
       "source": "museum",
       "direction": "magic",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_spell_6": {
       "source": "museum",
       "direction": "magic",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_spell_7": {
       "source": "museum",
       "direction": "magic",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_spell_8": {
       "source": "museum",
       "direction": "magic",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_spell_9": {
       "source": "museum",
       "direction": "magic",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_spell_10": {
       "source": "museum",
       "direction": "magic",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_spell_11": {
       "source": "museum",
       "direction": "magic",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_spell_12": {
       "source": "museum",
       "direction": "magic",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_spell_13": {
       "source": "museum",
       "direction": "magic",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_spell_14": {
       "source": "museum",
       "direction": "magic",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_spell_15": {
       "source": "museum",
       "direction": "magic",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_spell_16": {
       "source": "museum",
       "direction": "magic",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_spell_17": {
       "source": "museum",
       "direction": "magic",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_spell_18": {
       "source": "museum",
       "direction": "magic",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_spell_19": {
       "source": "museum",
       "direction": "magic",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_spell_20": {
       "source": "museum",
       "direction": "magic",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_spell_21": {
       "source": "museum",
       "direction": "magic",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_spell_22": {
       "source": "museum",
       "direction": "magic",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_spell_23": {
       "source": "museum",
       "direction": "magic",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_spell_24": {
       "source": "museum",
       "direction": "magic",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_spell_25": {
       "source": "museum",
       "direction": "magic",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_spell_26": {
       "source": "museum",
       "direction": "magic",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_spell_27": {
       "source": "museum",
       "direction": "magic",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_spell_28": {
       "source": "museum",
       "direction": "magic",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_spell_29": {
       "source": "museum",
       "direction": "magic",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_spell_30": {
       "source": "museum",
       "direction": "magic",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_spell_31": {
       "source": "museum",
       "direction": "magic",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_spell_32": {
       "source": "museum",
       "direction": "magic",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_1": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_2": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_3": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_4": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_5": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_6": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_7": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_8": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_9": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_10": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_11": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_12": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_13": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_14": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_15": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_16": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_17": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_18": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_19": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_20": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_21": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_22": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_23": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_24": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_25": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_26": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_27": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_28": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_29": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_30": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_31": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_32": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_33": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_34": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_35": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_36": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_37": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_38": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_39": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_40": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_41": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_42": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_43": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_44": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_45": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_46": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_47": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_48": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_49": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_50": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_51": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_52": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_53": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_54": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_55": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_56": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_57": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_58": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_59": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_60": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_61": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_62": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_63": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_64": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_65": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_66": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_67": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_68": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_69": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_70": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_71": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_72": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_73": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_74": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_75": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_relic_76": {
       "source": "museum",
       "direction": "exploration",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_1": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_2": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_3": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_4": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_5": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_6": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_7": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_8": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_9": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_10": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_11": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_12": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_13": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_14": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_15": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_16": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_17": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_18": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_19": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_20": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_21": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_22": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_23": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_24": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_25": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_26": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_27": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_28": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_29": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_30": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_31": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_32": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_33": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_34": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_35": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_36": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_37": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_38": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_39": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:museum_creature_40": {
       "source": "museum",
       "direction": "agriculture",
-      "xp": 35,
+      "xp": 40,
       "period": "once"
     },
     "liandong:hub_treasure_01": {
@@ -2550,7 +2554,7 @@
     "liandong:research_first": {
       "source": "research",
       "direction": "engineering",
-      "xp": 400,
+      "xp": 300,
       "period": "once"
     },
     "liandong:stage0_second_research": {
@@ -2594,9 +2598,119 @@
       "direction": "combat",
       "xp": 350,
       "period": "once"
+    },
+    "liandong:w4_trial_1": {
+      "source": "trial",
+      "direction": "combat",
+      "xp": 400,
+      "period": "once"
+    },
+    "liandong:w4_research_2": {
+      "source": "research",
+      "direction": "engineering",
+      "xp": 500,
+      "period": "once",
+      "stage": 2
+    },
+    "liandong:w4_trial_2": {
+      "source": "trial",
+      "direction": "combat",
+      "xp": 500,
+      "period": "once"
+    },
+    "liandong:w4_research_3": {
+      "source": "research",
+      "direction": "engineering",
+      "xp": 600,
+      "period": "once",
+      "stage": 3
+    },
+    "liandong:w4_trial_3": {
+      "source": "trial",
+      "direction": "combat",
+      "xp": 600,
+      "period": "once"
+    },
+    "liandong:w4_research_4": {
+      "source": "research",
+      "direction": "engineering",
+      "xp": 700,
+      "period": "once",
+      "stage": 4
+    },
+    "liandong:w4_trial_4": {
+      "source": "trial",
+      "direction": "combat",
+      "xp": 700,
+      "period": "once"
+    },
+    "liandong:w4_research_5": {
+      "source": "research",
+      "direction": "engineering",
+      "xp": 800,
+      "period": "once",
+      "stage": 5
+    },
+    "liandong:w4_trial_5": {
+      "source": "trial",
+      "direction": "combat",
+      "xp": 800,
+      "period": "once"
+    },
+    "liandong:w4_research_6": {
+      "source": "research",
+      "direction": "engineering",
+      "xp": 900,
+      "period": "once",
+      "stage": 6
+    },
+    "liandong:w4_trial_6": {
+      "source": "trial",
+      "direction": "combat",
+      "xp": 900,
+      "period": "once"
+    },
+    "liandong:w4_research_7": {
+      "source": "research",
+      "direction": "engineering",
+      "xp": 1000,
+      "period": "once",
+      "stage": 7
+    },
+    "liandong:w4_trial_7": {
+      "source": "trial",
+      "direction": "combat",
+      "xp": 1140,
+      "period": "once"
+    },
+    "liandong:w4_research_8": {
+      "source": "research",
+      "direction": "engineering",
+      "xp": 1100,
+      "period": "once",
+      "stage": 8
+    },
+    "liandong:w4_trial_8": {
+      "source": "trial",
+      "direction": "combat",
+      "xp": 1500,
+      "period": "once"
+    },
+    "liandong:w4_research_9": {
+      "source": "research",
+      "direction": "engineering",
+      "xp": 1200,
+      "period": "once",
+      "stage": 9
+    },
+    "liandong:w4_trial_9": {
+      "source": "trial",
+      "direction": "combat",
+      "xp": 1500,
+      "period": "once"
     }
   },
-  "weekly_cap": 250,
+  "weekly_cap": 700,
   "attributes": [
     {
       "attr": "minecraft:generic.max_health",
@@ -2850,7 +2964,7 @@
       {
         "stage": 1,
         "name": "开拓",
-        "level": 10,
+        "level": 8,
         "technology": "风车、研磨、压制、农机",
         "magic": "基础组合/辅助",
         "adventure": "钻石类装备、猎场 II",
@@ -2865,7 +2979,7 @@
       {
         "stage": 2,
         "name": "精工",
-        "level": 25,
+        "level": 22,
         "technology": "批量加工、初阶矿脉工程",
         "magic": "低阶法术研究",
         "adventure": "下界入门、猎场 III、初级讨伐门",
@@ -2875,12 +2989,12 @@
         "loop": "采集或探索取得投入，生产与实战消耗，产物用于研究、订单或下一阶准备",
         "research_direction": "批量加工/矿脉工程、低阶法术研究、生产委托方向",
         "trial_direction": "猎场II个人战斗及探索，随后开放下界与III区",
-        "status": "二阶本人研究和猎场II试炼达成后可正式晋升"
+        "status": "完成工艺研习与幽林试炼后即可晋升"
       },
       {
         "stage": 3,
         "name": "启灵",
-        "level": 45,
+        "level": 42,
         "technology": "动能电力转换、初阶附魔工业",
         "magic": "自动魔源、仪式",
         "adventure": "暮色前期、猎场 IV",
@@ -2890,42 +3004,42 @@
         "loop": "采集或探索取得投入，生产与实战消耗，产物用于研究、订单或下一阶准备",
         "research_direction": "动能发电/附魔工业、自动魔源/仪式方向",
         "trial_direction": "猎场III及下界个人探索考核，随后开放暮色前期与IV区",
-        "status": "三阶本人加工研究、猎场III及下界试炼和交付达成后可晋升；后续体验待验证"
+        "status": "完成加工研习、赤岩与下界试炼并备齐钱料后即可晋升"
       },
       {
         "stage": 4,
         "name": "远征",
-        "level": 70,
+        "level": 68,
         "technology": "Mekanism 基础工业、初阶倍矿",
         "magic": "法术专精/合成",
-        "adventure": "地下花园初阶、猎场 IV（猎场 V 尚未配置）",
+        "adventure": "幽暗花园初阶、猎场 IV（猎场 V 尚未配置）",
         "learn": "倍矿工序或法术专精配方，核原料与副产物",
         "growth": "本阶等级资格、个人研究与收益可见，后续等级不自动授阶",
-        "content": "Mekanism 基础工业与初阶倍矿；原生法术、地下花园初阶与猎场 IV；猎场 V 尚未配置",
+        "content": "Mekanism 基础工业与初阶倍矿；原生法术、幽暗花园初阶与猎场 IV；猎场 V 尚未配置",
         "loop": "采集或探索取得投入，生产与实战消耗，产物用于研究、订单或下一阶准备",
         "research_direction": "基础工业倍矿、法术专精/合成、生活供应方向",
-        "trial_direction": "猎场IV个人步行探索及自然末影人有效参与；地下花园和猎场V不作为前置",
-        "status": "四阶本人制造研究、猎场IV个人试炼与交付达成后可晋升；原生工业和地下花园运行未验"
+        "trial_direction": "猎场IV个人步行探索及自然末影人有效参与；幽暗花园和猎场V不作为前置",
+        "status": "四阶本人制造研究、猎场IV个人试炼与交付达成后可晋升；原生工业和幽暗花园运行未验"
       },
       {
         "stage": 5,
         "name": "御能",
-        "level": 100,
+        "level": 98,
         "technology": "基础工厂升级、能源缓冲与 AE2 基础存储",
         "magic": "基础法术炮塔定点收获、自然供源与可选传源；原仪式/护甲/远征耗材继续可用",
-        "adventure": "地下花园探索、猎场 IV（V/VI 尚未配置）",
+        "adventure": "幽暗花园探索、猎场 IV（V/VI 尚未配置）",
         "learn": "富集工厂与储能，探索 AE2 基础存储及其供电",
         "growth": "本阶等级资格、个人研究与收益可见，后续等级不自动授阶",
-        "content": "Mekanism 富集工厂与能源缓冲；AE2 基础存储；地下花园原生装备与猎场 IV",
+        "content": "Mekanism 富集工厂与能源缓冲；AE2 基础存储；幽暗花园原生装备与猎场 IV",
         "loop": "采集或探索取得投入，生产与实战消耗，产物用于研究、订单或下一阶准备",
-        "research_direction": "六升七研究任选：本人制造ME驱动器与终端，或按原料配方制造基础法术炮塔；不证明运行",
+        "research_direction": "六升七研习任选：制造晶网驱动器与终端，或按配方制造基础法术炮塔",
         "trial_direction": "猎场 IV 本人再次步行并有效参与自然骷髅；不要求六阶设备或新世界",
-        "status": "五阶本人制造、猎场 IV 本人试炼与交付达成后可晋升；设备运行与实际体验未验"
+        "status": "完成工艺研习、猎场四区试炼并备齐钱料后即可晋升"
       },
       {
         "stage": 6,
         "name": "破界",
-        "level": 130,
+        "level": 132,
         "technology": "高级矿物处理、AE2 自动合成",
         "magic": "炼金坩埚与卷轴锻造台：分级制墨、触媒选卷轴、探索与法术书准备；原魔源与配装路线保留",
         "adventure": "末地、暮色后段、猎场 VII",
@@ -2935,12 +3049,12 @@
         "loop": "采集或探索取得投入，生产与实战消耗，产物用于研究、订单或下一阶准备",
         "research_direction": "七升八研究任选：本人制造净化室+AE2合成单元，或原料工作台制造炼金坩埚+卷轴锻造台；仅证明制造",
         "trial_direction": "六阶本人暮色步行探索；猎场VI/VII尚未配置",
-        "status": "六升七配置与七阶部分用途已落盘；运行与完整内容待验证"
+        "status": "完成工艺研习、暮色探索并备齐钱料后即可晋升"
       },
       {
         "stage": 7,
         "name": "化境",
-        "level": 165,
+        "level": 168,
         "technology": "高级电网/裂变、通量网络",
         "magic": "原料新制施法弓研究可替代化工；原生铭刻远射与可选跳跃戒指备战，原预算不变",
         "adventure": "高阶首领、猎场 VIII",
@@ -2949,13 +3063,13 @@
         "content": "高级电网/裂变、通量网络；复合仪式；高阶首领、猎场 VIII",
         "loop": "采集或探索取得投入，生产与实战消耗，产物用于研究、订单或下一阶准备",
         "research_direction": "化工两设备或本人原料新制施法弓任选；龙战、等级与钱料另须满足",
-        "trial_direction": "八阶本人生存参与限定来源末地龙，以已支持手段累计至少该龙最大生命20%有效净伤，并完成该龙正常战斗死亡",
+        "trial_direction": "在末地生存迎战末影龙，造成至少其最大生命两成的伤害并将其击败",
         "status": "八升九魔法/工业研究选择已配置，仅静；真实施法、机动、龙战及完整八阶未验"
       },
       {
         "stage": 8,
         "name": "登极",
-        "level": 200,
+        "level": 205,
         "technology": "聚变、MekaSuit 高阶研究",
         "magic": "终局魔法研究",
         "adventure": "猎场 IX、最高级材料",
@@ -2970,7 +3084,7 @@
       {
         "stage": 9,
         "name": "薪传",
-        "level": 235,
+        "level": 240,
         "technology": "全科技、文明工程",
         "magic": "终局法术",
         "adventure": "猎场 X、终局远征与公共传承",
@@ -2979,45 +3093,37 @@
         "content": "全科技、文明工程；终局法术；猎场 X、终局远征与公共传承",
         "loop": "自选供货消耗成品换有限铜币；用收入购买建材或远征补给，自行建设和收藏",
         "research_direction": "九阶本人亲手制作末影箱与书架；只记制造",
-        "trial_direction": "复用本人末地战斗新龙的有效贡献收据",
+        "trial_direction": "完成末地龙战",
         "status": "晋升与有限供货静态配置；公共建筑检测与完整终局未实现"
       }
     ],
     "promotions": {
       "1": {
         "stage": 1,
-        "id": "xh1:promotion_2_v2",
+        "id": "xh1:promotion_2_v3_choice",
         "enabled": true,
-        "level": 10,
+        "level": 8,
         "research_any": [
           "xh1:research_water_wheel",
           "xh1:research_source_gem"
         ],
         "trial": "xh1:trial_hunting_1",
-        "coins": 100,
+        "coins": 80,
         "items": [
           {
             "id": "minecraft:iron_ingot",
-            "count": 16
+            "count": 12
           },
           {
             "id": "minecraft:copper_ingot",
-            "count": 16
-          },
-          {
-            "id": "create:andesite_alloy",
-            "count": 8
-          },
-          {
-            "id": "ars_nouveau:source_gem",
-            "count": 4
+            "count": 12
           }
         ],
         "research_details": {
-          "xh1:research_water_wheel": "本人搭建有水推动的水轮动力并完成安山合金、传动杆基础制造，XH13/XH7核真实动作",
-          "xh1:research_source_gem": "本人搭建灌注室并用青金石或紫水晶完成一次基础灌注，XH13/XH7核真实动作"
+          "xh1:research_water_wheel": "放置水轮，通水运转后领悟借水为力。",
+          "xh1:research_source_gem": "放置灌注室，用青金石或紫水晶炼成魔源宝石。"
         },
-        "trial_details": "本人从猎场I安全落点通过实际步行进入探索区域，并在该区击败自然僵尸。所需只数与本人有效伤害占比读取trial_criteria；购买掉落、机械击杀和队友独杀不计。实际探索由XH6建立独立持久凭证，XH7合流核验。正式判据再次变更时须更新rule.id。",
+        "trial_details": "踏足一区·古原，离开营地探索至少24格，并击退5只荒原敌人。",
         "trial_criteria": {
           "dimension": "liandong:hunting",
           "region": "hunting_1",
@@ -3027,21 +3133,63 @@
             "NATURAL",
             "CHUNK_GENERATION"
           ],
-          "kills": 3,
+          "kills": 5,
           "minimum_damage_fraction": 0.25,
-          "exploration_required": true
+          "exploration_required": true,
+          "enemy_category": true
+        },
+        "items_by_research": {
+          "xh1:research_water_wheel": [
+            {
+              "id": "create:andesite_alloy",
+              "count": 8
+            },
+            {
+              "id": "create:shaft",
+              "count": 8
+            }
+          ],
+          "xh1:research_source_gem": [
+            {
+              "id": "ars_nouveau:source_gem",
+              "count": 6
+            },
+            {
+              "id": "ars_nouveau:blue_archwood_log",
+              "count": 16,
+              "alternatives": [
+                "ars_nouveau:red_archwood_log",
+                "ars_nouveau:blue_archwood_log",
+                "ars_nouveau:purple_archwood_log",
+                "ars_nouveau:green_archwood_log",
+                "ars_nouveau:red_archwood_wood",
+                "ars_nouveau:blue_archwood_wood",
+                "ars_nouveau:green_archwood_wood",
+                "ars_nouveau:purple_archwood_wood",
+                "ars_nouveau:stripped_blue_archwood_log",
+                "ars_nouveau:stripped_blue_archwood_wood",
+                "ars_nouveau:stripped_green_archwood_log",
+                "ars_nouveau:stripped_green_archwood_wood",
+                "ars_nouveau:stripped_red_archwood_log",
+                "ars_nouveau:stripped_red_archwood_wood",
+                "ars_nouveau:stripped_purple_archwood_log",
+                "ars_nouveau:stripped_purple_archwood_wood"
+              ]
+            }
+          ]
         }
       },
       "2": {
         "stage": 2,
-        "id": "xh14:promotion_3_v1",
+        "id": "xh14:promotion_3_v2",
         "enabled": true,
-        "level": 25,
+        "level": 22,
         "research_any": [
-          "xh14:research_workshop"
+          "xh14:research_workshop_processed_v2",
+          "xh14:research_scroll_forge_v2"
         ],
-        "trial": "xh14:trial_hunting_2",
-        "coins": 250,
+        "trial": "xh14:trial_hunting_2_v2",
+        "coins": 200,
         "items": [
           {
             "id": "create:iron_sheet",
@@ -3052,18 +3200,38 @@
             "count": 8
           },
           {
-            "id": "ars_nouveau:source_gem",
-            "count": 8
+            "id": "farmersdelight:beef_stew",
+            "count": 4,
+            "alternatives": [
+              "farmersdelight:beef_stew",
+              "farmersdelight:chicken_soup",
+              "farmersdelight:vegetable_soup",
+              "farmersdelight:fish_stew",
+              "farmersdelight:baked_cod_stew",
+              "farmersdelight:noodle_soup",
+              "farmersdelight:pumpkin_soup",
+              "farmersdelight:bacon_and_eggs",
+              "farmersdelight:steak_and_potatoes",
+              "farmersdelight:pasta_with_meatballs",
+              "farmersdelight:roasted_mutton_chops",
+              "farmersdelight:ratatouille",
+              "farmersdelight:stuffed_pumpkin",
+              "farmersdelight:mutton_wrap",
+              "farmersdelight:chicken_sandwich",
+              "farmersdelight:hamburger",
+              "farmersdelight:egg_sandwich"
+            ]
           },
           {
-            "id": "minecraft:bone",
-            "count": 16
+            "id": "irons_spellbooks:arcane_essence",
+            "count": 8
           }
         ],
         "research_details": {
-          "xh14:research_workshop": "二阶本人亲手合成动力压印机与磨石，记录设备制造；不以购买或持有成品代替。"
+          "xh14:research_workshop_processed_v2": "用动力压印机与磨石各加工一次。",
+          "xh14:research_scroll_forge_v2": "亲手制作卷轴锻造台。"
         },
-        "trial_details": "本人从猎场II安全落点实际步行探索，并对自然骷髅造成有效伤害。",
+        "trial_details": "探索二区·幽林，并击退8只林间敌人。",
         "trial_criteria": {
           "dimension": "liandong:hunting",
           "region": "hunting_2",
@@ -3072,43 +3240,55 @@
             "NATURAL",
             "CHUNK_GENERATION"
           ],
-          "kills": 3,
+          "kills": 8,
           "minimum_damage_fraction": 0.25,
-          "exploration_required": true
+          "exploration_required": true,
+          "enemy_category": true
         }
       },
       "3": {
         "stage": 3,
-        "id": "xh_stage4:promotion_v1",
+        "id": "xh_stage4:promotion_v1_w4",
         "enabled": true,
-        "level": 45,
+        "level": 42,
         "research_any": [
-          "xh_stage4:research_processing"
+          "xh_stage4:research_processing",
+          "xh_stage5:research_source_workshop"
         ],
-        "trial": "xh_stage4:trial_hunting_3_nether",
+        "trial": "xh_stage4:trial_hunting_3_nether_w4",
         "coins": 400,
         "items": [
           {
             "id": "create:brass_ingot",
-            "count": 6
+            "count": 8
           },
           {
             "id": "minecraft:quartz",
-            "count": 12
+            "count": 16
           },
           {
-            "id": "ars_nouveau:source_gem",
-            "count": 8
+            "id": "irons_spellbooks:magic_cloth",
+            "count": 4
           },
           {
-            "id": "create:iron_sheet",
-            "count": 8
+            "id": "herbalbrews:black_tea",
+            "count": 4,
+            "alternatives": [
+              "herbalbrews:black_tea",
+              "herbalbrews:green_tea",
+              "herbalbrews:oolong_tea",
+              "herbalbrews:coffee",
+              "vinery:apple_wine",
+              "brewinandchewin:beer",
+              "brewinandchewin:rice_wine"
+            ]
           }
         ],
         "research_details": {
-          "xh_stage4:research_processing": "三阶本人亲手合成动力搅拌器和鼓风机，交易或持有成品不计。"
+          "xh_stage4:research_processing": "亲手制作动力搅拌器与鼓风机，领悟高阶机械加工。",
+          "xh_stage5:research_source_workshop": "亲手制作农艺魔源链接器与魔源罐，搭起自给魔源工坊。"
         },
-        "trial_details": "本人步行探索猎场III并有效参与击败自然女巫，另在下界本人步行探索。",
+        "trial_details": "探索三区·赤岩裂谷，击退8敌，并踏足下界。",
         "trial_criteria": {
           "dimension": "liandong:hunting",
           "region": "hunting_3",
@@ -3117,45 +3297,48 @@
             "NATURAL",
             "CHUNK_GENERATION"
           ],
-          "kills": 2,
+          "kills": 8,
           "minimum_damage_fraction": 0.25,
           "exploration_required": true,
           "nether_walk_cm": 2400,
-          "nether_distance": 20
+          "nether_distance": 20,
+          "enemy_category": true
         }
       },
       "4": {
         "stage": 4,
-        "id": "xh_stage5:promotion_v1",
+        "id": "xh_stage5:promotion_v1_w4",
         "enabled": true,
-        "level": 70,
+        "level": 68,
         "research_any": [
-          "xh_stage5:research_source_workshop"
+          "xh_stage5:research_biodiesel",
+          "xh_stage5:research_arcane_anvil"
         ],
-        "trial": "xh_stage5:trial_hunting_4",
-        "coins": 500,
+        "trial": "xh_stage5:trial_hunting_4_w4",
+        "coins": 600,
         "items": [
           {
+            "id": "kubejs:sealed_component",
+            "count": 4
+          },
+          {
             "id": "createaddition:copper_wire",
-            "count": 8
+            "count": 16
+          },
+          {
+            "id": "undergarden:cloggrum_ingot",
+            "count": 6
           },
           {
             "id": "minecraft:ender_pearl",
-            "count": 3
-          },
-          {
-            "id": "minecraft:quartz",
-            "count": 8
-          },
-          {
-            "id": "ars_nouveau:source_gem",
-            "count": 8
+            "count": 4
           }
         ],
         "research_details": {
-          "xh_stage5:research_source_workshop": "四阶本人亲手合成农艺魔源链接器和魔源罐；仅证明制造，未证明运行。"
+          "xh_stage5:research_biodiesel": "亲手组装生物柴油发酵釜，开启燃油动力新篇。",
+          "xh_stage5:research_arcane_anvil": "亲手打造奥术铁砧，掌握高阶法器锻造。"
         },
-        "trial_details": "本人步行探索猎场IV并有效参与击败自然末影人。",
+        "trial_details": "探索四区·瘴泽遗城，击退10敌与1只精英或突变怪。",
         "trial_criteria": {
           "dimension": "liandong:hunting",
           "region": "hunting_4",
@@ -3164,172 +3347,217 @@
             "NATURAL",
             "CHUNK_GENERATION"
           ],
-          "kills": 2,
+          "kills": 10,
           "minimum_damage_fraction": 0.25,
-          "exploration_required": true
+          "exploration_required": true,
+          "enemy_category": true,
+          "elite_required": true
         }
       },
       "5": {
         "stage": 5,
-        "id": "xh_stage6:promotion_v2_magic_choice",
+        "id": "xh_stage6:promotion_v2_magic_choice_w4",
         "enabled": true,
-        "level": 100,
+        "level": 98,
         "research_any": [
           "xh_stage6:research_industry",
           "xh_stage6:research_magic_equipment"
         ],
-        "trial": "xh_stage6:trial_hunting_4_skeleton",
-        "coins": 650,
+        "trial": "xh_stage6:trial_hunting_5_v2",
+        "coins": 900,
         "items": [
           {
             "id": "mekanism:ingot_steel",
-            "count": 8
+            "count": 12
           },
           {
             "id": "mekanism:alloy_infused",
-            "count": 4
-          },
-          {
-            "id": "mekanism:basic_control_circuit",
-            "count": 4
-          },
-          {
-            "id": "ars_nouveau:source_gem",
             "count": 8
+          },
+          {
+            "id": "butchery:bottle_of_blood",
+            "count": 3
+          },
+          {
+            "id": "tide:soulscale",
+            "count": 3
+          },
+          {
+            "id": "create:precision_mechanism",
+            "count": 2
           }
         ],
         "research_details": {
-          "xh_stage6:research_industry": "五阶本人亲手合成冶金灌注机和富集室；仅证明制造，不证明供电或运行。",
-          "xh_stage6:research_magic_equipment": "五阶本人在工作台亲手合成附魔装置和仪式火盆；购买、代制和委托装配不计，仅证明制造，不证明运行。"
+          "xh_stage6:research_industry": "五阶亲手合成冶金灌注机和富集室。",
+          "xh_stage6:research_magic_equipment": "五阶在工作台亲手合成附魔装置和仪式火盆。"
         },
-        "trial_details": "五阶本人从猎场IV安全落点再次步行探索，并有效参与击败自然骷髅。",
+        "trial_details": "踏足五区·霜瘴原南北双线，击退10敌。",
         "trial_criteria": {
           "dimension": "liandong:hunting",
-          "region": "hunting_4",
-          "entity": "minecraft:skeleton",
+          "region": "hunting_5",
+          "enemy_category": true,
           "spawn_reasons": [
             "NATURAL",
             "CHUNK_GENERATION"
           ],
-          "kills": 3,
+          "kills": 10,
           "minimum_damage_fraction": 0.25,
-          "exploration_required": true
+          "exploration_required": true,
+          "dual_sampling": true
         }
       },
       "6": {
         "stage": 6,
-        "id": "xh_stage7:promotion_v2_magic_choice",
+        "id": "xh_stage7:promotion_v2_magic_choice_w4",
         "enabled": true,
-        "level": 130,
+        "level": 132,
         "research_any": [
           "xh_stage7:research_storage",
           "xh_stage7:research_spell_turret"
         ],
-        "trial": "xh_stage7:trial_twilight_walk",
-        "coins": 900,
+        "trial": "xh_stage7:trial_hunting_6_v2",
+        "coins": 1400,
         "items": [
           {
             "id": "mekanism:alloy_reinforced",
-            "count": 4
-          },
-          {
-            "id": "mekanism:basic_control_circuit",
-            "count": 4
+            "count": 8
           },
           {
             "id": "ae2:fluix_crystal",
-            "count": 8
+            "count": 12
           },
           {
-            "id": "ars_nouveau:source_gem",
-            "count": 8
+            "id": "twilightforest:naga_scale",
+            "count": 4,
+            "alternatives": [
+              "twilightforest:naga_scale",
+              "twilightforest:fiery_blood"
+            ]
+          },
+          {
+            "id": "born_in_chaos_v1:dark_metal_ingot",
+            "count": 4
           }
         ],
         "research_details": {
-          "xh_stage7:research_storage": "六阶本人亲手合成 ME 驱动器和终端；仅证明制造，不证明供电、联网或运行。",
-          "xh_stage7:research_spell_turret": "六阶后本人在有效工作台以魔源宝石4、金锭4、红石块1按原配方制造基础法术炮塔；旋转炮塔还原、购买、代制不计。仅证明制造，不证明施法、供源或自动收获。"
+          "xh_stage7:research_storage": "六阶亲手合成晶网驱动器和终端。",
+          "xh_stage7:research_spell_turret": "六阶后在工作台用魔源宝石4、金锭4、红石块1制造基础法术炮塔。"
         },
-        "trial_details": "六阶本人在暮色森林步行探索，累计至少24米并离起点至少20米。",
+        "trial_details": "在六区·重甲荒原击退8敌，并击败娜迦或巫妖。",
         "trial_criteria": {
-          "dimension": "twilightforest:twilight_forest",
-          "walk_cm": 2400,
-          "distance": 20
+          "dimension": "liandong:hunting",
+          "region": "hunting_6",
+          "enemy_category": true,
+          "entities_any": [
+            "born_in_chaos_v1:door_knight",
+            "born_in_chaos_v1:skeleton_thrasher",
+            "born_in_chaos_v1:zombie_bruiser"
+          ],
+          "spawn_reasons": [
+            "NATURAL",
+            "CHUNK_GENERATION"
+          ],
+          "kills": 8,
+          "minimum_damage_fraction": 0.25,
+          "exploration_required": true,
+          "boss_any": [
+            "twilightforest:naga",
+            "twilightforest:lich"
+          ]
         }
       },
       "7": {
         "stage": 7,
-        "id": "xh_stage8:promotion_v2_magic_choice",
+        "id": "xh_stage8:promotion_v2_magic_choice_w4",
         "enabled": true,
-        "level": 165,
+        "level": 168,
         "research_any": [
           "xh_stage8:research_synthesis",
-          "xh_stage8:research_ink_workshop"
+          "xh_stage8:research_netherite_book_w4"
         ],
-        "trial": "xh_stage8:trial_end_walk",
-        "coins": 1500,
-        "items": [
-          {
-            "id": "mekanism:alloy_reinforced",
-            "count": 8
-          },
-          {
-            "id": "ae2:fluix_crystal",
-            "count": 8
-          },
-          {
-            "id": "minecraft:end_stone",
-            "count": 16
-          },
-          {
-            "id": "ars_nouveau:source_gem",
-            "count": 8
-          }
-        ],
-        "research_details": {
-          "xh_stage8:research_synthesis": "七阶本人合成净化室和AE2合成单元；只证明制造，不证明供电或运行。",
-          "xh_stage8:research_ink_workshop": "七阶后本人在有效工作台按原生九格原料配方制造炼金坩埚与卷轴锻造台；买入、旧物、代制和机器产出不计。仅证明制造，不证明炼墨、撰写、施法或持续生产。"
-        },
-        "trial_details": "七阶本人在末地生存步行64米且离起点48米，传送或跨维重新起步。",
-        "trial_criteria": {
-          "dimension": "minecraft:the_end",
-          "walk_cm": 6400,
-          "distance": 48
-        }
-      },
-      "8": {
-        "stage": 8,
-        "id": "xh_stage9:promotion_v2_magic_choice",
-        "enabled": true,
-        "level": 200,
-        "research_any": [
-          "xh_stage9:research_chemical_equipment",
-          "xh_stage9:research_enchanter_bow"
-        ],
-        "trial": "xh_stage9:trial_dragon_melee_v1",
+        "trial": "xh_stage8:trial_end_boss_v2",
         "coins": 2000,
         "items": [
-          {
-            "id": "mekanism:alloy_reinforced",
-            "count": 8
-          },
           {
             "id": "mekanism:elite_control_circuit",
             "count": 4
           },
           {
-            "id": "minecraft:end_stone",
-            "count": 32
+            "id": "irons_spellbooks:arcane_ingot",
+            "count": 4
           },
           {
-            "id": "ars_nouveau:source_gem",
-            "count": 8
+            "id": "mowziesmobs:ice_crystal",
+            "count": 2,
+            "alternatives": [
+              "mowziesmobs:ice_crystal",
+              "cataclysm:ancient_metal_ingot",
+              "cataclysm:ignitium_ingot",
+              "cataclysm:cursium_ingot"
+            ]
+          },
+          {
+            "id": "minecraft:shulker_shell",
+            "count": 4
           }
         ],
         "research_details": {
-          "xh_stage9:research_chemical_equipment": "八阶本人亲手制造加压反应室与太阳能中子活化器；仅证明制造，不证明运行。",
-          "xh_stage9:research_enchanter_bow": "八阶后本人在有效原版工作台按原料配方新制魔艺施法弓；原料为魔源块1、金块1、操纵精华1、木棍3、线3。购买、代制、装置升级旧弓与染色不计；仅证明制造，不证明铭刻或龙战。"
+          "xh_stage8:research_synthesis": "七阶亲手合成净化室和晶网合成单元。",
+          "xh_stage8:research_netherite_book_w4": "亲手打造下界合金法术书。"
         },
-        "trial_details": "八阶生存玩家本人近战、原版弓弩射箭或法术书投射物＋伤害，对末地战斗新龙造成累计至少该龙最大生命20%的有效净伤害，并完成该龙的正常战斗死亡。",
+        "trial_details": "探索末地主岛，并击败霜魔、远古遗骸或先驱者。",
+        "trial_criteria": {
+          "dimension": "minecraft:the_end",
+          "walk_cm": 6400,
+          "distance": 48,
+          "boss_any": [
+            "mowziesmobs:frostmaw",
+            "cataclysm:ancient_remnant",
+            "cataclysm:the_harbinger"
+          ]
+        }
+      },
+      "8": {
+        "stage": 8,
+        "id": "xh_stage9:promotion_v2_magic_choice_w4",
+        "enabled": true,
+        "level": 205,
+        "research_any": [
+          "xh_stage9:research_chemical_equipment",
+          "xh_stage9:research_archmage_book_w4"
+        ],
+        "trial": "xh_stage9:trial_dragon_melee_v1",
+        "coins": 2800,
+        "items": [
+          {
+            "id": "kubejs:resonant_mechanism",
+            "count": 4
+          },
+          {
+            "id": "mekanism:alloy_atomic",
+            "count": 8
+          },
+          {
+            "id": "irons_spellbooks:legendary_ink",
+            "count": 2
+          },
+          {
+            "id": "farmersdelight:steak_and_potatoes",
+            "count": 4,
+            "alternatives": [
+              "farmersdelight:steak_and_potatoes",
+              "farmersdelight:bacon_and_eggs",
+              "farmersdelight:pasta_with_meatballs",
+              "farmersdelight:roasted_mutton_chops",
+              "farmersdelight:honey_glazed_ham"
+            ]
+          }
+        ],
+        "research_details": {
+          "xh_stage9:research_chemical_equipment": "八阶亲手制造加压反应室与太阳能中子活化器。",
+          "xh_stage9:research_archmage_book_w4": "亲手将学徒法术书升级为大法师法术书。"
+        },
+        "trial_details": "八阶生存迎战末影龙，以近战、弓弩或法术造成至少其最大生命两成的伤害并将其击败。",
         "trial_criteria": {
           "dimension": "minecraft:the_end",
           "minimum_max_health_fraction": 0.2,
@@ -3339,54 +3567,314 @@
       },
       "9": {
         "stage": 9,
-        "id": "xh_stage10:promotion_v1",
+        "id": "xh_stage10:promotion_v1_w4",
         "enabled": true,
-        "level": 235,
+        "level": 240,
         "research_any": [
-          "xh_stage10:research_legacy_workshop"
+          "xh_stage10:research_legacy_workshop",
+          "xh_stage10:research_epoch_key"
         ],
-        "trial": "xh_stage9:trial_dragon_melee_v1",
-        "coins": 2500,
+        "trial": "xh_stage10:trial_final_v2",
+        "coins": 4000,
         "items": [
           {
-            "id": "mekanism:elite_control_circuit",
+            "id": "mekanism:ultimate_control_circuit",
             "count": 4
           },
           {
-            "id": "minecraft:end_stone",
-            "count": 32
+            "id": "cataclysm:abyssal_egg",
+            "count": 1,
+            "alternatives": [
+              "cataclysm:abyssal_egg",
+              "cataclysm:essence_of_the_storm"
+            ]
           },
           {
-            "id": "ars_nouveau:source_gem",
-            "count": 8
+            "id": "ae2:cell_component_256k",
+            "count": 1
           },
           {
-            "id": "ae2:fluix_crystal",
-            "count": 8
+            "id": "farmersdelight:honey_glazed_ham",
+            "count": 4,
+            "alternatives": [
+              "farmersdelight:steak_and_potatoes",
+              "farmersdelight:bacon_and_eggs",
+              "farmersdelight:pasta_with_meatballs",
+              "farmersdelight:roasted_mutton_chops",
+              "farmersdelight:honey_glazed_ham"
+            ]
           }
         ],
         "research_details": {
-          "xh_stage10:research_legacy_workshop": "九阶本人亲手合成末影箱和书架；仅记制造，不判建筑或网络运行。"
+          "xh_stage10:research_legacy_workshop": "亲手造出末影箱与书架，为薪传工坊立下藏书与虚空之基。",
+          "xh_stage10:research_epoch_key": "亲手炼成「初纪」纪元钥匙，开启终局讨伐之门。"
         },
-        "trial_details": "复用八升九已经签发的本人末地战斗新龙收据：生存近战、原版弓弩或法术书投射物＋伤害的有效净伤害至少该龙最大生命20%，正常战斗死亡；无收据仍须本人完成。",
+        "trial_details": "通关初纪终极讨伐门，或击败焰魔、利维坦。",
         "trial_criteria": {
-          "dimension": "minecraft:the_end",
-          "minimum_max_health_fraction": 0.2,
-          "source": "end_fight_created",
-          "damage": "direct_player_melee_or_personal_vanilla_arrow",
-          "reuse": "xh_stage9:trial_dragon_melee_v1"
+          "boss_any": [
+            "cataclysm:ignis",
+            "cataclysm:the_leviathan"
+          ]
         }
       }
+    },
+    "legacy_promotion_1": {
+      "id": "xh1:promotion_2_v2",
+      "level": 10,
+      "research_any": [
+        "xh1:research_water_wheel",
+        "xh1:research_source_gem"
+      ],
+      "trial": "xh1:trial_hunting_1",
+      "coins": 100,
+      "items": [
+        {
+          "id": "minecraft:iron_ingot",
+          "count": 16
+        },
+        {
+          "id": "minecraft:copper_ingot",
+          "count": 16
+        },
+        {
+          "id": "create:andesite_alloy",
+          "count": 8
+        },
+        {
+          "id": "ars_nouveau:source_gem",
+          "count": 4
+        }
+      ]
+    },
+    "legacy_promotion_2": {
+      "id": "xh14:promotion_3_v1",
+      "level": 25,
+      "research_any": [
+        "xh14:research_workshop"
+      ],
+      "trial": "xh14:trial_hunting_2",
+      "coins": 250,
+      "items": [
+        {
+          "id": "create:iron_sheet",
+          "count": 8
+        },
+        {
+          "id": "create:copper_sheet",
+          "count": 8
+        },
+        {
+          "id": "ars_nouveau:source_gem",
+          "count": 8
+        },
+        {
+          "id": "minecraft:bone",
+          "count": 16
+        }
+      ]
+    },
+    "legacy_promotion_3": {
+      "id": "xh_stage4:promotion_v1",
+      "level": 45,
+      "research_any": [
+        "xh_stage4:research_processing"
+      ],
+      "trial": "xh_stage4:trial_hunting_3_nether",
+      "coins": 400,
+      "items": [
+        {
+          "id": "create:brass_ingot",
+          "count": 6
+        },
+        {
+          "id": "minecraft:quartz",
+          "count": 12
+        },
+        {
+          "id": "ars_nouveau:source_gem",
+          "count": 8
+        },
+        {
+          "id": "create:iron_sheet",
+          "count": 8
+        }
+      ]
+    },
+    "legacy_promotion_4": {
+      "id": "xh_stage5:promotion_v1",
+      "level": 70,
+      "research_any": [
+        "xh_stage5:research_source_workshop"
+      ],
+      "trial": "xh_stage5:trial_hunting_4",
+      "coins": 500,
+      "items": [
+        {
+          "id": "createaddition:copper_wire",
+          "count": 8
+        },
+        {
+          "id": "minecraft:ender_pearl",
+          "count": 3
+        },
+        {
+          "id": "minecraft:quartz",
+          "count": 8
+        },
+        {
+          "id": "ars_nouveau:source_gem",
+          "count": 8
+        }
+      ]
+    },
+    "legacy_promotion_5": {
+      "id": "xh_stage6:promotion_v2_magic_choice",
+      "level": 100,
+      "research_any": [
+        "xh_stage6:research_industry",
+        "xh_stage6:research_magic_equipment"
+      ],
+      "trial": "xh_stage6:trial_hunting_4_skeleton",
+      "coins": 650,
+      "items": [
+        {
+          "id": "mekanism:ingot_steel",
+          "count": 8
+        },
+        {
+          "id": "mekanism:alloy_infused",
+          "count": 4
+        },
+        {
+          "id": "mekanism:basic_control_circuit",
+          "count": 4
+        },
+        {
+          "id": "ars_nouveau:source_gem",
+          "count": 8
+        }
+      ]
+    },
+    "legacy_promotion_6": {
+      "id": "xh_stage7:promotion_v2_magic_choice",
+      "level": 130,
+      "research_any": [
+        "xh_stage7:research_storage",
+        "xh_stage7:research_spell_turret"
+      ],
+      "trial": "xh_stage7:trial_twilight_walk",
+      "coins": 900,
+      "items": [
+        {
+          "id": "mekanism:alloy_reinforced",
+          "count": 4
+        },
+        {
+          "id": "mekanism:basic_control_circuit",
+          "count": 4
+        },
+        {
+          "id": "ae2:fluix_crystal",
+          "count": 8
+        },
+        {
+          "id": "ars_nouveau:source_gem",
+          "count": 8
+        }
+      ]
+    },
+    "legacy_promotion_7": {
+      "id": "xh_stage8:promotion_v2_magic_choice",
+      "level": 165,
+      "research_any": [
+        "xh_stage8:research_synthesis",
+        "xh_stage8:research_ink_workshop"
+      ],
+      "trial": "xh_stage8:trial_end_walk",
+      "coins": 1500,
+      "items": [
+        {
+          "id": "mekanism:alloy_reinforced",
+          "count": 8
+        },
+        {
+          "id": "ae2:fluix_crystal",
+          "count": 8
+        },
+        {
+          "id": "minecraft:end_stone",
+          "count": 16
+        },
+        {
+          "id": "ars_nouveau:source_gem",
+          "count": 8
+        }
+      ]
+    },
+    "legacy_promotion_8": {
+      "id": "xh_stage9:promotion_v2_magic_choice",
+      "level": 200,
+      "research_any": [
+        "xh_stage9:research_chemical_equipment",
+        "xh_stage9:research_enchanter_bow"
+      ],
+      "trial": "xh_stage9:trial_dragon_melee_v1",
+      "coins": 2000,
+      "items": [
+        {
+          "id": "mekanism:alloy_reinforced",
+          "count": 8
+        },
+        {
+          "id": "mekanism:elite_control_circuit",
+          "count": 4
+        },
+        {
+          "id": "minecraft:end_stone",
+          "count": 32
+        },
+        {
+          "id": "ars_nouveau:source_gem",
+          "count": 8
+        }
+      ]
+    },
+    "legacy_promotion_9": {
+      "id": "xh_stage10:promotion_v1",
+      "level": 235,
+      "research_any": [
+        "xh_stage10:research_legacy_workshop"
+      ],
+      "trial": "xh_stage9:trial_dragon_melee_v1",
+      "coins": 2500,
+      "items": [
+        {
+          "id": "mekanism:elite_control_circuit",
+          "count": 4
+        },
+        {
+          "id": "minecraft:end_stone",
+          "count": 32
+        },
+        {
+          "id": "ars_nouveau:source_gem",
+          "count": 8
+        },
+        {
+          "id": "ae2:fluix_crystal",
+          "count": 8
+        }
+      ]
     }
   },
   "growth": {
     "version": 2,
-    "milestone_cap": 83481,
-    "activity_cap": 20870,
+    "milestone_cap": 104351,
+    "activity_cap": 18000,
     "soft_rate_denominator": 5,
     "mining_xp": 1,
     "harvest_xp": 1,
-    "research_xp": 400,
+    "research_xp": 300,
     "research_award": "liandong:research_first",
     "evidence_kind": "xh4:research-complete-v1",
     "research_directions": {
@@ -3395,15 +3883,22 @@
       "xh14:research_workshop": "engineering",
       "xh_stage4:research_processing": "engineering",
       "xh_stage5:research_source_workshop": "magic",
+      "xh_stage5:research_biodiesel": "engineering",
+      "xh_stage5:research_arcane_anvil": "magic",
       "xh_stage6:research_industry": "engineering",
       "xh_stage6:research_magic_equipment": "magic",
       "xh_stage7:research_storage": "engineering",
       "xh_stage7:research_spell_turret": "magic",
       "xh_stage8:research_synthesis": "engineering",
       "xh_stage8:research_ink_workshop": "magic",
+      "xh_stage8:research_netherite_book_w4": "magic",
       "xh_stage9:research_chemical_equipment": "engineering",
       "xh_stage9:research_enchanter_bow": "magic",
-      "xh_stage10:research_legacy_workshop": "engineering"
+      "xh_stage9:research_archmage_book_w4": "magic",
+      "xh_stage10:research_legacy_workshop": "engineering",
+      "xh_stage10:research_epoch_key": "engineering",
+      "xh14:research_workshop_processed_v2": "engineering",
+      "xh14:research_scroll_forge_v2": "magic"
     },
     "previous_pricing": {
       "xp_per_level": 100,
@@ -3426,6 +3921,38 @@
       "milestone_cap": 23920,
       "activity_cap": 5980,
       "museum": 13
+    },
+    "w4_previous": {
+      "collection_tiers": [
+        2,
+        8,
+        40,
+        160,
+        750
+      ],
+      "activity_cap": 20870
+    },
+    "stage_research_awards": {
+      "1": "liandong:research_first",
+      "2": "liandong:w4_research_2",
+      "3": "liandong:w4_research_3",
+      "4": "liandong:w4_research_4",
+      "5": "liandong:w4_research_5",
+      "6": "liandong:w4_research_6",
+      "7": "liandong:w4_research_7",
+      "8": "liandong:w4_research_8",
+      "9": "liandong:w4_research_9"
+    },
+    "stage_trial_awards": {
+      "1": "liandong:w4_trial_1",
+      "2": "liandong:w4_trial_2",
+      "3": "liandong:w4_trial_3",
+      "4": "liandong:w4_trial_4",
+      "5": "liandong:w4_trial_5",
+      "6": "liandong:w4_trial_6",
+      "7": "liandong:w4_trial_7",
+      "8": "liandong:w4_trial_8",
+      "9": "liandong:w4_trial_9"
     }
   },
   "xp_curve": {

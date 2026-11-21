@@ -107,7 +107,9 @@ var LDLevel = (() => {
     Object.keys(cfg.awards).forEach(id => {
       var a = cfg.awards[id];
       var price = previous && (a.source === 'research' || a.source === 'museum') ? old[a.source] : a.xp;
-      if (a.period !== 'week') add(a.source, a.source === 'research' ? (String(p.persistentData.getString('ld_level_research_direction')) || a.direction) : a.direction, once.getBoolean(id) ? price : 0, price);
+      if (a.period !== 'week') add(a.source, a.source === 'research' ?
+        (String(p.persistentData.getString(a.stage ? 'ld_level_research_direction_' + a.stage : 'ld_level_research_direction')) || a.direction) : a.direction,
+        once.getBoolean(id) ? price : 0, price);
     });
     Object.keys(dirs).forEach(dir => add('commissions', dir, integer(weekly.getLong(dir)), 0));
     var activity = pile(p, 'ld_level_activity_totals');
@@ -192,7 +194,7 @@ var LDLevel = (() => {
     if (finished) return '本批已完成，已有技能成长保留';
     var added = Object.prototype.hasOwnProperty.call(m.new_categories, cat);
     var price = added && lv < 20 ? m.new_early_xp_per_level : lv >= 20 ? m.late_xp_per_level : cfg.sources.skills.levels[lv];
-    return '下级方向与里程碑各 +' + price + '；综合受池上限与保留影响';
+    return '下一级：薪火经验与方向经验各 +' + price;
   }
   function directions(p) {
     var dirs = earnedParts(p).directions, floors = pile(p, 'ld_dir_floor'), out = {};
@@ -219,9 +221,8 @@ var LDLevel = (() => {
   function verifiedStage(p) {
     var record = pile(p, 'ld_civilization');
     if (record.getInt('version') !== cfg.civilization.version || integer(record.getInt('verified_max')) === 0) return 0;
-    var eligible = 0, currentLevel = level(p);
-    cfg.stages.forEach((threshold, index) => { if (currentLevel >= threshold) eligible = index; });
-    return Math.min(eligible, integer(record.getInt('verified_max')));
+    // verified_max 是已提交的阶位，不因新版等级门槛上调而回退旧档。
+    return Math.min(cfg.stages.length - 1, integer(record.getInt('verified_max')));
   }
   // 仅接受服务器为新版条件签发的持久记录；背包、旧阶、旧等级不补个人凭证。
   function validStageEvidence(p, target) {
@@ -229,6 +230,21 @@ var LDLevel = (() => {
     if (!rule || !rule.enabled) return false;
     var proof = pile(p, 'ld_civilization_evidence').getCompound(String(target));
     var payment = proof.getCompound('payment'), items = payment.getCompound('items');
+    var legacyCandidate = cfg.civilization['legacy_promotion_' + target];
+    var v1Compatibility = {
+      5: ['xh_stage6:promotion_v1','xh_stage6:research_industry'],
+      6: ['xh_stage7:promotion_v1','xh_stage7:research_storage'],
+      7: ['xh_stage8:promotion_v1','xh_stage8:research_synthesis'],
+      8: ['xh_stage9:promotion_v1','xh_stage9:research_chemical_equipment']
+    };
+    var previousVersion = v1Compatibility[target];
+    var legacy = legacyCandidate && (String(proof.getString('rule')) === legacyCandidate.id ||
+      (previousVersion && String(proof.getString('rule')) === previousVersion[0] && String(proof.getString('research')) === previousVersion[1])) ? legacyCandidate : null;
+    if (legacy) return proof.getInt('version') === cfg.civilization.version &&
+      String(proof.getString('player')) === String(p.uuid) && Number(proof.getInt('level')) >= legacy.level &&
+      legacy.research_any.indexOf(String(proof.getString('research'))) >= 0 && String(proof.getString('trial')) === legacy.trial &&
+      payment.getBoolean('committed') && /^[a-zA-Z0-9_.:/-]{1,120}$/.test(String(payment.getString('receipt'))) &&
+      Number(payment.getLong('coins')) >= legacy.coins && legacy.items.every(r => Number(items.getInt(r.id)) >= r.count);
     // MR1/MG1/MG2/MG3只扩对应研究选择：旧v1已支付的原工业/AE证据仍按下方全部原条件核验。
     // 不接受新魔法研究冒用旧ID，不跨晋升兼容，不据此重新签发或补发奖励。
     var compatibleRule = String(proof.getString('rule')) === rule.id ||
@@ -252,7 +268,8 @@ var LDLevel = (() => {
       String(proof.getString('trial')) === rule.trial &&
       payment.getBoolean('committed') && /^[a-zA-Z0-9_.:/-]{1,120}$/.test(String(payment.getString('receipt'))) &&
       Number(payment.getLong('coins')) >= rule.coins &&
-      rule.items.every(r => Number(items.getInt(r.id)) >= r.count);
+      rule.items.concat(rule.items_by_research && rule.items_by_research[String(proof.getString('research'))] || []).every(r =>
+        (r.alternatives || [r.id]).reduce((n, id) => n + Number(items.getInt(id)), 0) >= r.count);
   }
   function migrateCivilization(p) {
     var previous = pile(p, 'ld_civilization'), version = previous.getInt('version');
@@ -290,10 +307,32 @@ var LDLevel = (() => {
     if (isFake(p)) return false;
     if (integer(p.persistentData.getInt('ld_growth_version')) > cfg.growth.version) throw Error('未知新版经验存档，禁止覆盖');
     if (pile(p, 'ld_civilization').getInt('version') > cfg.civilization.version) throw Error('未知新版阶位存档，禁止覆盖');
+    if (!p.persistentData.getBoolean('ld_w4_research_repriced')) {
+      if (integer(p.persistentData.getInt('ld_growth_version')) === 2 && pile(p, 'ld_level_awards').getBoolean(cfg.growth.research_award))
+        p.persistentData.putLong('ld_growth_retained_xp', integer(p.persistentData.getLong('ld_growth_retained_xp')) + 100);
+      p.persistentData.putBoolean('ld_w4_research_repriced', true);
+    }
+    if (cfg.growth.w4_previous && !p.persistentData.getBoolean('ld_w4_pool_repriced')) {
+      var compensation = 0, oldPrices = cfg.growth.w4_previous.collection_tiers;
+      if (integer(p.persistentData.getInt('ld_growth_version')) === 2) {
+        var claimed = pile(p, 'liandong_col_claimed');
+        LDCollections.cfg.collections.forEach(c => {
+          var n = Math.min(c.tiers.length, integer(claimed.getInt(c.id)));
+          var oldTotal = oldPrices.slice(0, n).reduce((a, b) => a + b, 0);
+          var newTotal = cfg.sources.collections.tiers.slice(0, n).reduce((a, b) => a + b, 0);
+          compensation += Math.max(0, oldTotal - newTotal);
+        });
+        var weekly = pile(p, 'ld_level_weekly_totals'), activity = pile(p, 'ld_level_activity_totals');
+        var total = Object.keys(cfg.directions).reduce((n, dir) => n + integer(weekly.getLong(dir)) + integer(activity.getLong(dir)), 0);
+        compensation += Math.max(0, Math.min(total, cfg.growth.w4_previous.activity_cap) - Math.min(total, cfg.growth.activity_cap));
+      }
+      p.persistentData.putLong('ld_growth_retained_xp', integer(p.persistentData.getLong('ld_growth_retained_xp')) + compensation);
+      p.persistentData.putBoolean('ld_w4_pool_repriced', true);
+    }
     LDSkills.migrate(p);
     var id = String(p.uuid), row = snapshot.players[id];
     // G2/G5的锁表定稿后可刷新快照：只抬高floor，不重算补偿、不重发奖励。
-    if (row && !snapshot.ready) throw Error('迁移只读快照未核完整，禁止写玩家进度');
+    if (row && !snapshot.ready) throw Error('旅人档案暂时无法读取，请联系管理员查看');
     if (row) {
       p.persistentData.putInt('ld_stage_floor', Math.max(integer(p.persistentData.getInt('ld_stage_floor')), integer(row.stage_floor)));
       var floors = pile(p, 'ld_dir_floor');
@@ -424,6 +463,7 @@ var LDLevel = (() => {
   function refresh(p) {
     if (isFake(p)) return;
     migrate(p);
+    syncStageAwards(p);
     p.persistentData.putLong('ld_growth_xp', xp(p));
     var server = p.server, board = server.getScoreboard(), name = String(p.getGameProfile().getName());
     var obj = board.getObjective('ld_level');
@@ -447,6 +487,26 @@ var LDLevel = (() => {
     if (once.getBoolean(id)) return 0;
     once.putBoolean(id, true); p.persistentData.put('ld_level_awards', once);
     refresh(p); return a.xp;
+  }
+  function syncStageAwards(p) {
+    if (!cfg.growth.stage_research_awards || !cfg.growth.stage_trial_awards) return;
+    var once = pile(p, 'ld_level_awards');
+    for (var n = 1; n < cfg.stages.length; n++) {
+      var rule = cfg.civilization.promotions[String(n)];
+      if (!rule) continue;
+      var researchId = cfg.growth.stage_research_awards[String(n)];
+      if (n > 1 && researchId && !once.getBoolean(researchId) && typeof XHResearch !== 'undefined') {
+        var done = rule.research_any.filter(id => XHResearch.completed(p, id))[0];
+        if (done) {
+          once.putBoolean(researchId, true);
+          p.persistentData.putString('ld_level_research_direction_' + n, cfg.growth.research_directions[done]);
+        }
+      }
+      var trialId = cfg.growth.stage_trial_awards[String(n)];
+      if (trialId && !once.getBoolean(trialId) && typeof XHTrial !== 'undefined' && XHTrial.completed(p, n))
+        once.putBoolean(trialId, true);
+    }
+    p.persistentData.put('ld_level_awards', once);
   }
   // 周计数按原始经验累计，零头持久保存；每周软递减不丢小额行为。
   function repeatXp(p, amount, direction, token, source) {

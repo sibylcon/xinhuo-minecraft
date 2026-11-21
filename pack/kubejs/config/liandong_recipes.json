@@ -1938,10 +1938,718 @@
         "id": "irons_spellbooks:fire_ale",
         "count": 1
       }
+    },
+
+    "liandong:flux_core": {
+      "type": "minecraft:crafting_shaped",
+      "pattern": [
+        "ASA",
+        "SES",
+        "ASA"
+      ],
+      "key": {
+        "A": {
+          "item": "mekanism:alloy_atomic"
+        },
+        "S": {
+          "item": "ars_nouveau:source_gem_block"
+        },
+        "E": {
+          "item": "cataclysm:abyssal_egg"
+        }
+      },
+      "result": {
+        "id": "fluxnetworks:flux_core",
+        "count": 1
+      }
+    },
+    "liandong:wireless_universal_terminal": {
+      "type": "minecraft:crafting_shapeless",
+      "category": "misc",
+      "ingredients": [
+        {
+          "item": "ae2:wireless_crafting_terminal"
+        },
+        {
+          "item": "fluxnetworks:flux_core"
+        },
+        {
+          "item": "cataclysm:essence_of_the_storm"
+        }
+      ],
+      "result": {
+        "id": "ae2wtlib:wireless_universal_terminal",
+        "count": 1
+      }
+    },
+    "liandong:digital_miner": {
+      "type": "minecraft:crafting_shaped",
+      "pattern": [
+        "RT",
+        "WD"
+      ],
+      "key": {
+        "R": {
+          "item": "mekanism:robit"
+        },
+        "T": {
+          "item": "mekanism:teleportation_core"
+        },
+        "W": {
+          "item": "cataclysm:witherite_ingot"
+        },
+        "D": {
+          "item": "createoreexcavation:drilling_machine"
+        }
+      },
+      "result": {
+        "id": "mekanism:digital_miner",
+        "count": 1
+      }
+    },
+    "liandong:frost_lining": {
+      "type": "minecraft:crafting_shaped",
+      "pattern": [
+        "IFI",
+        "FGF",
+        "IFI"
+      ],
+      "key": {
+        "I": {
+          "item": "mowziesmobs:ice_crystal"
+        },
+        "F": {
+          "item": "irons_spellbooks:frozen_bone"
+        },
+        "G": {
+          "item": "cold_sweat:goat_fur"
+        }
+      },
+      "result": {
+        "id": "kubejs:frost_lining",
+        "count": 4
+      }
+    },
+    "liandong:frost_magic_quench_6": {
+      "type": "minecraft:crafting_shaped",
+      "pattern": [
+        "IFI",
+        "FTF",
+        "IFI"
+      ],
+      "key": {
+        "I": {
+          "item": "mowziesmobs:ice_crystal"
+        },
+        "F": {
+          "item": "irons_spellbooks:frozen_bone"
+        },
+        "T": {
+          "item": "apotheosis:timeworn_fabric"
+        }
+      },
+      "result": {
+        "id": "kubejs:enhancement_magic_6",
+        "count": 1
+      }
+    },
+    "liandong:fusion_reactor_controller": {
+      "type": "minecraft:crafting_shaped",
+      "pattern": [
+        "FCF",
+        "GER",
+        "FBF"
+      ],
+      "key": {
+        "F": {
+          "item": "mekanismgenerators:fusion_reactor_frame"
+        },
+        "C": {
+          "item": "mekanism:ultimate_control_circuit"
+        },
+        "G": {
+          "item": "minecraft:glass_pane"
+        },
+        "E": {
+          "item": "cataclysm:essence_of_the_storm"
+        },
+        "R": {
+          "item": "kubejs:resonant_mechanism"
+        },
+        "B": {
+          "item": "mekanism:basic_chemical_tank"
+        }
+      },
+      "result": {
+        "id": "mekanismgenerators:fusion_reactor_controller",
+        "count": 1
+      }
+    },
+    "liandong:ultimate_energy_cube": {
+      "type": "minecraft:crafting_shapeless",
+      "category": "misc",
+      "ingredients": [
+        {
+          "item": "mekanism:alloy_atomic"
+        },
+        {
+          "item": "mekanism:alloy_atomic"
+        },
+        {
+          "item": "mekanism:alloy_atomic"
+        },
+        {
+          "item": "mekanism:alloy_atomic"
+        },
+        {
+          "item": "mekanism:energy_tablet"
+        },
+        {
+          "item": "mekanism:energy_tablet"
+        },
+        {
+          "item": "mekanism:elite_energy_cube"
+        },
+        {
+          "item": "cataclysm:essence_of_the_storm"
+        },
+        {
+          "item": "kubejs:resonant_mechanism"
+        }
+      ],
+      "result": {
+        "id": "mekanism:ultimate_energy_cube",
+        "count": 1
+      }
+    },
+    "liandong:quench/universal_4_boss": {
+      "type": "minecraft:crafting_shapeless",
+      "category": "misc",
+      "ingredients": [
+        {
+          "item": "twilightforest:naga_scale"
+        },
+        {
+          "item": "apotheosis:timeworn_fabric"
+        },
+        {
+          "item": "minecraft:quartz"
+        }
+      ],
+      "result": {
+        "id": "kubejs:enhancement_universal_4",
+        "count": 1
+      }
+    },
+    "liandong:quench/universal_5_boss": {
+      "type": "minecraft:crafting_shapeless",
+      "category": "misc",
+      "ingredients": [
+        {
+          "item": "twilightforest:fiery_blood"
+        },
+        {
+          "item": "apotheosis:timeworn_fabric"
+        },
+        {
+          "item": "minecraft:gold_ingot"
+        }
+      ],
+      "result": {
+        "id": "kubejs:enhancement_universal_5",
+        "count": 1
+      }
+    },
+    "liandong:quench/universal_6_boss": {
+      "type": "minecraft:crafting_shapeless",
+      "category": "misc",
+      "ingredients": [
+        {
+          "item": "undergarden:froststeel_ingot"
+        },
+        {
+          "item": "apotheosis:timeworn_fabric"
+        },
+        {
+          "item": "minecraft:diamond"
+        }
+      ],
+      "result": {
+        "id": "kubejs:enhancement_universal_6",
+        "count": 1
+      }
+    },
+    "liandong:quench/universal_7_boss": {
+      "type": "minecraft:crafting_shapeless",
+      "category": "misc",
+      "ingredients": [
+        {
+          "item": "twilightforest:naga_scale"
+        },
+        {
+          "item": "twilightforest:fiery_blood"
+        },
+        {
+          "item": "undergarden:froststeel_ingot"
+        },
+        {
+          "item": "apotheosis:luminous_crystal_shard"
+        }
+      ],
+      "result": {
+        "id": "kubejs:enhancement_universal_7",
+        "count": 1
+      }
+    },
+    "liandong:ars_iron/fire_robes": {
+      "type": "minecraft:crafting_shapeless",
+      "category": "misc",
+      "ingredients": [
+        {
+          "item": "ars_nouveau:arcanist_robes"
+        },
+        {
+          "item": "ars_elemental:mark_of_mastery"
+        },
+        {
+          "item": "minecraft:netherite_ingot"
+        },
+        {
+          "item": "ars_nouveau:fire_essence"
+        },
+        {
+          "item": "ars_nouveau:fire_essence"
+        },
+        {
+          "item": "irons_spellbooks:magic_cloth"
+        },
+        {
+          "item": "irons_spellbooks:fire_rune"
+        },
+        {
+          "item": "ars_nouveau:magebloom_fiber"
+        }
+      ],
+      "result": {
+        "id": "ars_elemental:fire_robes",
+        "count": 1
+      }
+    },
+    "liandong:ars_iron/aqua_robes": {
+      "type": "minecraft:crafting_shapeless",
+      "category": "misc",
+      "ingredients": [
+        {
+          "item": "ars_nouveau:arcanist_robes"
+        },
+        {
+          "item": "ars_elemental:mark_of_mastery"
+        },
+        {
+          "item": "minecraft:netherite_ingot"
+        },
+        {
+          "item": "ars_nouveau:water_essence"
+        },
+        {
+          "item": "ars_nouveau:water_essence"
+        },
+        {
+          "item": "irons_spellbooks:magic_cloth"
+        },
+        {
+          "item": "irons_spellbooks:ice_rune"
+        },
+        {
+          "item": "ars_nouveau:magebloom_fiber"
+        }
+      ],
+      "result": {
+        "id": "ars_elemental:aqua_robes",
+        "count": 1
+      }
+    },
+    "liandong:ars_iron/earth_robes": {
+      "type": "minecraft:crafting_shapeless",
+      "category": "misc",
+      "ingredients": [
+        {
+          "item": "ars_nouveau:arcanist_robes"
+        },
+        {
+          "item": "ars_elemental:mark_of_mastery"
+        },
+        {
+          "item": "minecraft:netherite_ingot"
+        },
+        {
+          "item": "ars_nouveau:earth_essence"
+        },
+        {
+          "item": "ars_nouveau:earth_essence"
+        },
+        {
+          "item": "irons_spellbooks:magic_cloth"
+        },
+        {
+          "item": "irons_spellbooks:nature_rune"
+        },
+        {
+          "item": "ars_nouveau:magebloom_fiber"
+        }
+      ],
+      "result": {
+        "id": "ars_elemental:earth_robes",
+        "count": 1
+      }
+    },
+    "liandong:ars_iron/air_robes": {
+      "type": "minecraft:crafting_shapeless",
+      "category": "misc",
+      "ingredients": [
+        {
+          "item": "ars_nouveau:arcanist_robes"
+        },
+        {
+          "item": "ars_elemental:mark_of_mastery"
+        },
+        {
+          "item": "minecraft:netherite_ingot"
+        },
+        {
+          "item": "ars_nouveau:air_essence"
+        },
+        {
+          "item": "ars_nouveau:air_essence"
+        },
+        {
+          "item": "irons_spellbooks:magic_cloth"
+        },
+        {
+          "item": "irons_spellbooks:lightning_rune"
+        },
+        {
+          "item": "ars_nouveau:magebloom_fiber"
+        }
+      ],
+      "result": {
+        "id": "ars_elemental:air_robes",
+        "count": 1
+      }
+    },
+    "liandong:upgrade_orb_source_assembly": {
+      "type": "create:sequenced_assembly",
+      "ingredient": {
+        "item": "irons_spellbooks:arcane_ingot"
+      },
+      "loops": 1,
+      "transitional_item": {
+        "id": "irons_spellbooks:arcane_ingot"
+      },
+      "results": [
+        {
+          "id": "irons_spellbooks:upgrade_orb"
+        }
+      ],
+      "sequence": [
+        {
+          "type": "create:deploying",
+          "ingredients": [
+            {
+              "item": "irons_spellbooks:arcane_ingot"
+            },
+            {
+              "item": "irons_spellbooks:arcane_ingot"
+            }
+          ],
+          "results": [
+            {
+              "id": "irons_spellbooks:arcane_ingot"
+            }
+          ]
+        },
+        {
+          "type": "create:deploying",
+          "ingredients": [
+            {
+              "item": "irons_spellbooks:arcane_ingot"
+            },
+            {
+              "item": "irons_spellbooks:arcane_ingot"
+            }
+          ],
+          "results": [
+            {
+              "id": "irons_spellbooks:arcane_ingot"
+            }
+          ]
+        },
+        {
+          "type": "create:deploying",
+          "ingredients": [
+            {
+              "item": "irons_spellbooks:arcane_ingot"
+            },
+            {
+              "item": "irons_spellbooks:arcane_ingot"
+            }
+          ],
+          "results": [
+            {
+              "id": "irons_spellbooks:arcane_ingot"
+            }
+          ]
+        },
+        {
+          "type": "create:deploying",
+          "ingredients": [
+            {
+              "item": "irons_spellbooks:arcane_ingot"
+            },
+            {
+              "item": "irons_spellbooks:cinder_essence"
+            }
+          ],
+          "results": [
+            {
+              "id": "irons_spellbooks:arcane_ingot"
+            }
+          ]
+        },
+        {
+          "type": "create:deploying",
+          "ingredients": [
+            {
+              "item": "irons_spellbooks:arcane_ingot"
+            },
+            {
+              "item": "irons_spellbooks:cinder_essence"
+            }
+          ],
+          "results": [
+            {
+              "id": "irons_spellbooks:arcane_ingot"
+            }
+          ]
+        },
+        {
+          "type": "create:deploying",
+          "ingredients": [
+            {
+              "item": "irons_spellbooks:arcane_ingot"
+            },
+            {
+              "item": "irons_spellbooks:cinder_essence"
+            }
+          ],
+          "results": [
+            {
+              "id": "irons_spellbooks:arcane_ingot"
+            }
+          ]
+        },
+        {
+          "type": "create:deploying",
+          "ingredients": [
+            {
+              "item": "irons_spellbooks:arcane_ingot"
+            },
+            {
+              "item": "irons_spellbooks:cinder_essence"
+            }
+          ],
+          "results": [
+            {
+              "id": "irons_spellbooks:arcane_ingot"
+            }
+          ]
+        },
+        {
+          "type": "create:deploying",
+          "ingredients": [
+            {
+              "item": "irons_spellbooks:arcane_ingot"
+            },
+            {
+              "item": "irons_spellbooks:mithril_ingot"
+            }
+          ],
+          "results": [
+            {
+              "id": "irons_spellbooks:arcane_ingot"
+            }
+          ]
+        },
+        {
+          "type": "create:deploying",
+          "ingredients": [
+            {
+              "item": "irons_spellbooks:arcane_ingot"
+            },
+            {
+              "item": "ars_nouveau:source_gem_block"
+            }
+          ],
+          "results": [
+            {
+              "id": "irons_spellbooks:arcane_ingot"
+            }
+          ]
+        },
+        {
+          "type": "create:pressing",
+          "ingredients": [
+            {
+              "item": "irons_spellbooks:arcane_ingot"
+            }
+          ],
+          "results": [
+            {
+              "id": "irons_spellbooks:arcane_ingot"
+            }
+          ]
+        }
+      ]
+    },
+    "liandong:bulk/enriched_iron": {
+      "type": "mekanism:metallurgic_infusing",
+      "chemical_input": {
+        "amount": 90,
+        "chemical": "mekanism:carbon"
+      },
+      "item_input": {
+        "count": 1,
+        "item": "minecraft:iron_block"
+      },
+      "output": {
+        "count": 9,
+        "id": "mekanism:enriched_iron"
+      },
+      "per_tick_usage": false
+    },
+    "liandong:bulk/steel_dust": {
+      "type": "mekanism:metallurgic_infusing",
+      "chemical_input": {
+        "amount": 90,
+        "chemical": "mekanism:carbon"
+      },
+      "item_input": {
+        "count": 9,
+        "item": "mekanism:enriched_iron"
+      },
+      "output": {
+        "count": 9,
+        "id": "mekanism:dust_steel"
+      },
+      "per_tick_usage": false
+    },
+    "liandong:bulk/steel_block": {
+      "type": "mekanism:metallurgic_infusing",
+      "chemical_input": {
+        "amount": 180,
+        "chemical": "mekanism:carbon"
+      },
+      "item_input": {
+        "count": 1,
+        "item": "minecraft:iron_block"
+      },
+      "output": {
+        "count": 1,
+        "id": "mekanism:block_steel"
+      },
+      "per_tick_usage": false
+    },
+    "liandong:bulk/redstone": {
+      "type": "mekanism:enriching",
+      "input": {
+        "count": 1,
+        "item": "minecraft:redstone_block"
+      },
+      "output": {
+        "count": 9,
+        "id": "mekanism:enriched_redstone"
+      }
+    },
+    "liandong:bulk/diamond": {
+      "type": "mekanism:enriching",
+      "input": {
+        "count": 1,
+        "item": "minecraft:diamond_block"
+      },
+      "output": {
+        "count": 9,
+        "id": "mekanism:enriched_diamond"
+      }
+    },
+    "liandong:bulk/obsidian_dust": {
+      "type": "mekanism:crushing",
+      "input": {
+        "count": 9,
+        "item": "minecraft:obsidian"
+      },
+      "output": {
+        "count": 36,
+        "id": "mekanism:dust_obsidian"
+      }
+    },
+    "liandong:bulk/enriched_refined_obsidian": {
+      "type": "mekanism:enriching",
+      "input": {
+        "count": 9,
+        "item": "mekanism:dust_refined_obsidian"
+      },
+      "output": {
+        "count": 9,
+        "id": "mekanism:enriched_refined_obsidian"
+      }
+    },
+    "liandong:bulk/sealed_component": {
+      "type": "create:compacting",
+      "ingredients": [
+        {
+          "item": "minecraft:leather"
+        },
+        {
+          "item": "minecraft:leather"
+        },
+        {
+          "tag": "liandong:wax"
+        },
+        {
+          "tag": "liandong:wax"
+        },
+        {
+          "tag": "c:plates/iron"
+        },
+        {
+          "tag": "c:plates/iron"
+        }
+      ],
+      "results": [
+        {
+          "id": "kubejs:sealed_component",
+          "count": 4
+        }
+      ]
     }
   },
   "removed": [
     "immersive_aircraft:engine",
+    "fluxnetworks:flux_core",
+    "ae2wtlib:wireless_universal_terminal/ae",
+    "ae2wtlib:wireless_universal_terminal/ce",
+    "ae2wtlib:wireless_universal_terminal/ca",
+    "ae2wtlib:wireless_universal_terminal/upgrade_pattern_encoding",
+    "ae2wtlib:wireless_universal_terminal/upgrade_pattern_acces",
+    "ae2wtlib:wireless_universal_terminal/upgrade_crafting",
+    "mekanism:digital_miner",
+    "mekanismgenerators:reactor/controller",
+    "mekanism:energy_cube/ultimate",
+    "ars_elemental:fire_robes",
+    "ars_elemental:aqua_robes",
+    "ars_elemental:earth_robes",
+    "ars_elemental:air_robes",
+    "irons_spellbooks:upgrade_orb",
     "mekanism:control_circuit/ultimate",
     "irons_spellbooks:netherite_spell_book",
     "cataclysm:burning_ashes",

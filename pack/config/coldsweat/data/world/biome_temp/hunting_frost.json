@@ -1,0 +1,6 @@
+{
+  "biomes": ["liandong:hunting_frost"],
+  "min_temp": -0.55,
+  "max_temp": -0.35,
+  "units": "mc"
+}
