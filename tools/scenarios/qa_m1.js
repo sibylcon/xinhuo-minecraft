@@ -496,11 +496,27 @@ ServerEvents.commandRegistry(e => e.register(
         p.setGameMode(GT.SURVIVAL);
         var role=i<3?'gather':'hunt',
           level=role==='gather'?overworld:hunting;
-        var inv=p.getInventory(), freeSlots=[];
+        var inv=p.getInventory(), freeSlots=[], setupMoves=[], needSlots=role==='gather'?2:1;
         for (var hotbar=0;hotbar<9;hotbar++) {
           if (inv.getItem(hotbar).isEmpty()) freeSlots.push(hotbar);
         }
-        if (freeSlots.length<(role==='gather'?2:1)) {
+        if (freeSlots.length<needSlots) {
+          for (var hotbar=0;hotbar<8 && freeSlots.length<needSlots;hotbar++) {
+            var hs=inv.getItem(hotbar);
+            if (hs.isEmpty()) continue;
+            for (var bag=9;bag<36;bag++) {
+              if (inv.getItem(bag).isEmpty()) {
+                setupMoves.push({from:hotbar,to:bag,id:String(hs.id),count:Number(hs.getCount())});
+                inv.setItem(bag,hs);
+                inv.setItem(hotbar,Item.empty);
+                inv.setChanged();
+                freeSlots.push(hotbar);
+                break;
+              }
+            }
+          }
+        }
+        if (freeSlots.length<needSlots) {
           throw Error(name+' 热栏空位不足，不能安全准备工具与空手槽');
         }
         var toolSlot=freeSlots[0], emptySlot=role==='gather'?freeSlots[1]:-1;
@@ -541,7 +557,7 @@ ServerEvents.commandRegistry(e => e.register(
           fixtureSpawns:0,
           toolSlot:toolSlot,
           emptySlot:emptySlot,
-          slotMoves:[],
+          slotMoves:setupMoves,
           balanceStart:Number(LDShop.balance(LDShop.snapshot(p))),
           toolResets:0,
           readyTick:Number(server.getTickCount())+3

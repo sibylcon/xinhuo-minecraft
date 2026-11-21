@@ -1,19 +1,18 @@
 # 薪火 · 当前状态
 
-- **11-21 波次 B 终局独立 R2 收口通过（复核入口：Antigravity / `Gemini 4 Neon (High)`；未提供 Codex 元数据）**：已完成对 `Gemini 4 Hydrogen (High)` 波次 B（W6–W8）全部 7 类阻断缺陷与 P2 项整改，以及 19:15–19:16 提示/《薪火录》/Tooltip 抛光改动的独立源码核验、静态门禁与 `ld-win` 终版 JAR 亲跑；复核中额外捕获并修复 `pack/kubejs/client_scripts/10_tooltips.js` 在 KubeJS 7 中误用旧接口 `e.addAdvanced` 的 P0 客户端缺陷（改用 `e.modify(...).dynamic(...)` + `ItemEvents.dynamicTooltips(...)`）。
-- **终版产物与验证（均在最终代码与终版 JAR 之后执行）**：
-  - 兼容模组 JAR：`pack/mods/xinhuo-region-0.1.0.jar` 与 `test-server/mods/xinhuo-region-0.1.0.jar` 一致（SHA256 `44bc36fb7ba6cd7bd7a0dc6b617f3f502be2f5270e4057fe866d376c861510a5`）；`packwiz` 已刷新（`1230` entries）；Patchouli 85 份 JSON 全合法且黑话扫描 0 命中。
-  - 静态：`datacheck.py` exit 0（引用 2590 项、问题 0，通道 52611 行问题 0，测试服配置与包一致）；`verify_release.py --source-only` exit 0（1230 项 0 错）；`10_tooltips.js` `node --check` exit 0。
-  - `ld-win` 独立 R2 亲跑：`w7_wave_b`（`27/27`，TPS `20.0`，`w7_wave_b-1121-2216.json`）、`w8_wave_b`（`16/16`，留存世界 `w8-wave-b-r2-1121-22`，TPS `20.0`，`w8_wave_b-1121-2217.json`）、`w8_wave_b_reload`（`5/5`，TPS `20.0`，`sites=1` / `assistantLevel=2` / `waterAfter=980` / `moistureAfter=7`，`w8_wave_b_reload-1121-2219.json`）。
-- **报告**：`tools/reports/w8/1121-波次B终局R2收口-Gemini4Neon.md`（未测：客户端耐暑内衬体温条/Tooltip 悬停与《薪火录》翻阅、野外自然战斗、合体 `QA-M1` 900s 压测；非阻断 P3：`FieldSurvey.java#L305`、`#L279` 与 `liandong_level.json#L2927` 文案残留待下次文案/Java 迭代；二次核对 `tools/reports/w8/1121-波次B终局R2二次核对-DeepSeekFlash.md`）。
+- **11-21 1.0.24 已正式发布至 `mc-node` 与 8080 客户端增量（执行入口：Antigravity / `Gemini 4 Neon (High)`；未提供 Codex 元数据）**：已完成 23 精品化重塑（W1–W8）归档提交（`643a5c1`）、发版前合体 `QA-M1` 900s 压测、升版构建与全门禁校验、正式服平滑升级及客户端自动更新切换与公网校验。
+- **发版前验证与构建**：
+  - `ld-win` 合体 `QA-M1` 900.04s + `--qa-monitor`（`qa_m1.js` 补入 1 格热栏腾挪，`test_qa_m1_p0.js` 6/6 通过）：`39/39` 通过、退出 `0`，`18002` 连续 tick 0 丢样，平均 **TPS `20.0013`**，`nativeMs` p50 `15.09ms` / p95 `20.35ms`，`busyMs` p50 `15.50ms` / p95 `25.19ms`；同窗监控 900 样本完整覆盖（峰值 RSS `4853308 KiB`）；ERROR/WARN 签名 32 种（零游戏业务新增）；见 `tools/reports/scenario/qa_m1-1121-2310.json`。
+  - 静态与构建：`pw refresh`（1230 entries）、`datacheck.py` 退出 0（引用 2590 项 0 错，通道 52611 行 0 错）、`verify_release.py` 退出 0（内容 1077、客户端 131、服务端 145）。
+- **正式服 `mc-node` 与 8080 增量**：
+  - `mc update` 退出 `0`：永久 `pre-update,keep` 快照 **`e92c80e0`**；新服 `active/running`，自动拉起 `0`，**`20.000 TPS`（`2.479 ms/tick`）**，`release.json` 为 `1.0.24`；KubeJS startup `4/4`、server `77/77`、联动验收 `149` 项全过、0 错误；启动段 ERROR 签名 `18` 种（较旧版 `19` 降 1，零新增）；24 项玩家/进度/账本文件零变化。
+  - `publish_autoupdate.sh 1.0.24` 退出 `0`（1363 文件，`/srv/liandong-pack/current -> 1.0.24`）；公网 8080 校验 `pack.toml` / `index.toml` / `xinhuo-region` / `liandong_menu.json` 全过。
+- **发布证据与公告**：`docs/公告/1.0.24.md`、`docs/玩家安装说明.md`、`tools/reports/release/1.0.24-发版核对.md`、`tools/reports/release/1.0.24-发布执行.json`。
 
 ## 下一步
 
-- 当前 `23` 精品化重塑（W1–W8）核心施工与波次 B R2 已收口，待用户确认后续授权：
-  1. 统筹窗口执行本地 `git commit` 归档当前成果；
-  2. 如需发版前再跑合体 `QA-M1` 900s 压测，或由用户进隔离客户端真人试玩爽感验收；
-  3. 正式授权构建发布新版本。
+- 观察正式服 `1.0.24` 上线后日志与运行稳定性；未测边界（图形客户端实际画面交互、野外自然战斗与长程在线）随实际运行观察收口。
 
 ## 版本与边界
 
-- 最近授权发布 `1.0.23`；`F47`/旧 `dispatch.py` 停用；未提交/未推送/未发版，未碰正式服。
+- 当前已发布线上版本：`1.0.24`（永久快照 `e92c80e0`）；`F47`/旧 `dispatch.py` 停用；`main` 分支已提交并推送 `origin/main`。
