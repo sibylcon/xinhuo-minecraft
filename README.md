@@ -1,3 +1,28 @@
+# Xinhuo （薪火） — an AI-built Minecraft modpack & live server
+
+**Minecraft 1.21.1 · NeoForge · Java 21** — a long-running co-op modpack
+for 2–5 players where technology, adventure, daily life, magic and
+building are wired together through custom recipes, an in-game economy,
+skills, levels and world events, instead of sitting side by side as
+disconnected mods.
+
+This project is developed primarily by orchestrating AI coding agents —
+planning, implementation, static checks, scenario QA and release
+verification — under human direction and review. Current release
+**v1.0.24** (2026-11-21) runs on a live server with client auto-update;
+the pre-release gate included a 900-second combined QA run (39/39 checks,
+avg. 20.0 TPS) and 149 cross-mod linkage acceptance checks, all passing.
+
+> 中文：薪火是一个为 2～5 人长期游玩设计的联动整合包（MC 1.21.1 /
+> NeoForge / Java 21），科技、冒险、生活、魔法、建筑由配方、经济、
+> 技能、等级与世界事件串联。项目主要由 AI 编码 agent 在人工指挥与
+> 审核下推进规划、实现、静检、场景 QA 与发版验证；当前线上版本
+> v1.0.24（2026-11-21），含客户端自动更新。
+
+（以下为项目内部入口文档 / Internal project entry below.）
+
+---
+
 # 薪火 · 项目入口
 
 MC 1.21.1 / NeoForge / Java 21，为2～5人长期游玩的联动整合包；科技、冒险、生活、魔法、建筑由配方、经济、技能、等级与世界事件串联。
